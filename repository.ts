@@ -1,0 +1,643 @@
+import { LEARNING_GOAL_PRESETS } from "./k/src/engine/lexicalIntelligence";
+import { SENTENCES_BY_ID } from "./b/src/data/sentences";
+import { buildDailyRecommendation } from "./t/src/engine/planner";
+import { buildAdaptiveDailyPlan } from "./k/src/engine/planner";
+import { contentService } from "./k/src/services/contentLoader";
+import { reviewEventToEvidenceEvent } from "./t/src/convergence/evidenceAdapter";
+import { toUnifiedLearningEvidenceEvent } from "./k/src/convergence/evidenceAdapter";
+import { openDB } from "idb";
+import { createInMemoryFoundationsRepository as foundation } from "./t/src/convergence/repository";
+import { createInMemoryKotobaRepository as kotoba } from "./k/src/storage/repository";
+import { p05 } from "./k/src/convergence/p05";
+import {
+  createInMemoryRepository as bunsho,
+  toAsyncRepository,
+} from "./b/src/convergence/repository";
+import { partitionReviewTargetEnvelopes } from "./t/src/convergence/schedulerAdapter";
+import { readSharedReviewTargets } from "./b/src/convergence/reviewRows";
+import {
+  exportSharedMigrationPackageEnvelope as exportT,
+  validateCompleteMigrationExport,
+} from "./t/src/convergence/migrationExport";
+import { validateCompleteMigrationExport as validateK } from "./k/src/convergence/migrationExport";
+import { validateMigrationExportBundle } from "./b/src/convergence/migrationExport";
+import {
+  parseAndValidateBackup,
+  envelopeToSnapshot,
+} from "./t/src/services/backup";
+import { validateBackupJson } from "./k/src/engine/backup";
+import type {
+  LearningEvidenceEvent,
+  ReviewTargetEnvelope,
+} from "./t/src/convergence/sharedContract";
+
+export const db = openDB("thiepn-japanese-unified", 1, {
+  upgrade(d) {
+    for (const s of ["state", "events", "imports"]) d.createObjectStore(s);
+  },
+});
+export const changed = () => window.dispatchEvent(new Event("learner"));
+export const failure = (e: unknown) =>
+  window.dispatchEvent(new CustomEvent("storageError", { detail: String(e) }));
+export const today = () => new Date().toLocaleDateString("sv-SE");
+export function due(rows: ReviewTargetEnvelope[]) {
+  const time = Date.now(),
+    date = today();
+  return rows.filter(
+    (x) =>
+      !x.suspended &&
+      (x.due.precision === "instant"
+        ? Date.parse(x.due.dueAt) <= time
+        : x.due.dueDate <= date),
+  );
+}
+export async function connect() {
+  const d = await db;
+  const rows = await Promise.all(
+    ["t", "k", "b"].map((key) => d.get("state", key)),
+  );
+  const [t, k, b] = rows.map((x) => x?.data);
+  const rev = Object.fromEntries(
+    ["t", "k", "b"].map((key, i) => [key, rows[i]?.rev ?? 0]),
+  );
+  const pendingB = new Map<string, LearningEvidenceEvent>();
+  let tail = Promise.resolve(),
+    blocked = false;
+  function enqueue(
+    key: string,
+    snapshot: () => Promise<any>,
+    event?: string,
+    proof?: LearningEvidenceEvent,
+  ) {
+    const task = tail.then(async () => {
+      if (blocked) throw Error("Reload to recover the last saved revision");
+      const data = await snapshot();
+      const tx = d.transaction(["state", "events"], "readwrite"),
+        store = tx.objectStore("state");
+      const prev = await store.get(key);
+      if ((prev?.rev ?? 0) !== rev[key])
+        throw Error("Another tab changed progress. Reload before continuing.");
+      if (key === "b") {
+        const existing = new Set(
+          prev?.data.state.committedReviewEventIds ?? [],
+        );
+        for (const id of data.state.committedReviewEventIds ?? [])
+          if (!existing.has(id)) {
+            await tx.objectStore("events").add(true, "commit/b/" + id);
+            const proof = pendingB.get(id);
+            if (proof)
+              await tx.objectStore("events").add(proof, "bunsho/" + id);
+          }
+      }
+      if (event)
+        await tx.objectStore("events").add(true, "commit/" + key + "/" + event);
+      if (proof)
+        await tx
+          .objectStore("events")
+          .add(proof, proof.sourceApp + "/" + proof.eventId);
+      await store.put({ data, rev: rev[key] + 1 }, key);
+      await tx.done;
+      rev[key]++;
+      changed();
+    });
+    tail = task.catch((e) => {
+      blocked = true;
+      failure(e);
+    });
+    return task;
+  }
+  const tr = foundation(
+      { ...t?.state, storageStatus: "indexeddb" },
+      t?.recordings,
+    ),
+    kr = kotoba(k),
+    br = bunsho(b?.state);
+  if (b?.rollback) br.saveRollback(b.rollback);
+  // Keep the in-memory mutation and its durable snapshot together. A second
+  // command may not change the first command's snapshot while IndexedDB waits.
+  let mutations = Promise.resolve();
+  function persist<T extends object>(
+    repo: T,
+    key: string,
+    snapshot: () => Promise<any>,
+  ): T {
+    return new Proxy(repo, {
+      get(obj, p: string) {
+        const f = Reflect.get(obj, p);
+        if (p === "kind" && key === "t") return "host-supplied";
+        if (
+          typeof f !== "function" ||
+          /^(get|load|read|subscribe|export|validate|parse)/.test(p)
+        )
+          return f;
+        return (...args: any[]) => {
+          if (blocked) throw Error("Storage conflict. Reload required.");
+          if (p === "commitReview" || p === "commitReviewTransaction") {
+            const { reviewEvent: e, target, updatedTarget: m } = args[0];
+            if (
+              e &&
+              (!e.eventId?.trim() ||
+                e.targetId !== (target?.targetId ?? m?.id) ||
+                (m &&
+                  (e.testedAbility !== m.ability ||
+                    e.nextRevision !== m.revision)) ||
+                (target &&
+                  (e.kanaId !== target.kanaId || e.skill !== target.skill)))
+            )
+              throw Error("Review target mismatch");
+          }
+          if (key === "b") {
+            const result = f.apply(obj, args);
+            const snap = { state: br.load(), rollback: br.loadRollback() };
+            enqueue(key, async () => snap);
+            return result;
+          }
+          const command = mutations.then(async () => {
+            if (blocked) throw Error("Storage conflict. Reload required.");
+            const value = await f.apply(obj, args);
+            if (value?.committed !== false) {
+              const event = args[0]?.reviewEvent;
+              const proof = !event
+                ? undefined
+                : key === "k"
+                  ? toUnifiedLearningEvidenceEvent(event, args[0].updatedTarget)
+                  : reviewEventToEvidenceEvent(event, {
+                      isAssessment:
+                        args[0].checkpoint?.purpose === "assessment",
+                      exerciseId: event.exerciseId,
+                      responseTimeMs: args[0].attempt?.responseTimeMs,
+                    });
+              await enqueue(key, snapshot, event?.eventId, proof);
+            }
+            return value;
+          });
+          mutations = command.then(
+            () => {},
+            () => {},
+          );
+          return command;
+        };
+      },
+    });
+  }
+  const T = persist(tr, "t", async () => ({
+    state: await tr.loadState(),
+    recordings: await tr.loadRecordings(),
+  }));
+  const K = persist(kr, "k", async () => ({
+    ...(await kr.loadFullState()),
+    localStorage: k?.localStorage,
+    recordings: await kr.getAllRecordings(),
+  }));
+  const B = persist(br, "b", async () => br.load());
+  async function evidence(e: LearningEvidenceEvent) {
+    if (
+      !e.eventId?.trim() ||
+      !e.entity.id ||
+      (e.senseRef && e.senseRef.lexemeId !== e.entity.id)
+    )
+      throw Error("Invalid event");
+    if (e.entity.domain === "lexical" && e.sourceApp !== "kotoba") {
+      if (
+        e.evidenceClass !== "exposure" ||
+        e.metadata?.resolution !== "confirmed"
+      )
+        return;
+      e = { ...e, eligibleForScheduling: false, appliedToSchedule: false };
+    }
+    if (e.sourceApp === "bunsho") pendingB.set(e.eventId, e);
+    await tail;
+    pendingB.delete(e.eventId);
+    if (blocked) throw Error("Progress was not saved");
+    const tx = d.transaction("events", "readwrite"),
+      id = e.sourceApp + "/" + e.eventId;
+    if (!(await tx.store.get(id))) await tx.store.add(e, id);
+    await tx.done;
+  }
+  function plansFor(
+    audioAvailable: boolean,
+    s: ReturnType<typeof tr.getSnapshot>,
+    l: Awaited<ReturnType<typeof kr.loadFullState>>,
+  ) {
+    const kana = buildDailyRecommendation({
+      targets: Object.values(s.targets),
+      lessonProgress: s.lessons,
+      confusions: Object.values(s.confusions),
+      settings: s.settings,
+      now: new Date(),
+    });
+    const words = buildAdaptiveDailyPlan({
+      preferences: l.preferences,
+      targets: l.memoryTargets.filter((x) => !x.archivedReason),
+      confusions: l.confusions,
+      lessonProgress: l.lessonProgress,
+      curriculum: contentService.curriculum,
+      audioAvailable,
+    });
+    return {
+      kana,
+      words,
+      checkpoint: s.activeCheckpoint,
+      wordResume: l.studySessions.some(
+        (x) => !x.completedAt && x.currentIndex < x.queue.length,
+      ),
+    };
+  }
+  async function plan(audioAvailable: boolean) {
+    return plansFor(audioAvailable, tr.getSnapshot(), await kr.loadFullState());
+  }
+  async function buildSummary(audio: boolean) {
+    const t = tr.getSnapshot(),
+      b = br.load(),
+      k = await kr.loadFullState();
+    const plans = plansFor(audio, t, k);
+    const kana = partitionReviewTargetEnvelopes(
+      Object.values(t.targets).filter(
+        (x) =>
+          !x.suspended &&
+          (t.settings.includeHandwriting || x.skill !== "handwriting") &&
+          (audio || x.skill !== "audio_discrimination"),
+      ),
+      { desiredRetention: t.settings.desiredRetention, revision: t.revision },
+    ).envelopes;
+    // Keep unavailable historical records in backups, never offer them as playable.
+    const mined = new Set(
+      (b.minedSentences ?? []).filter((x) => x.reviewActive).map((x) => x.id),
+    );
+    const grammar = Object.keys(b.grammarRecords ?? {}).length
+      ? (await import("./b/src/data/grammarCatalog")).GRAMMAR_BY_ID
+      : {};
+    const sentence = readSharedReviewTargets(b).scheduled.filter((x) => {
+      if (x.suspended) return false;
+      const id = x.sourceTargetId;
+      return x.entity.kind === "grammar-target"
+        ? Object.hasOwn(grammar, id) && b.grammarRecords?.[id]?.grammarId === id
+        : (Object.hasOwn(SENTENCES_BY_ID, id) || mined.has(id)) &&
+            b.records[id]?.sentenceId === id;
+    });
+    const targets = k.memoryTargets.filter(
+      (x) =>
+        !x.archivedReason &&
+        !x.suspended &&
+        (audio || x.ability !== "vocab-listening") &&
+        (k.preferences.handwritingEnabled || x.ability !== "kanji-handwriting"),
+    );
+    const all = [
+      ...kana,
+      ...targets.map((x) => p05.scheduler.toReviewTargetEnvelope(x)),
+      ...sentence,
+    ];
+    const rows = due([
+      ...kana,
+      ...plans.words.unifiedDueTargets.map((x) =>
+        p05.scheduler.toReviewTargetEnvelope(x),
+      ),
+      ...sentence,
+    ]);
+    const date = today(),
+      log = b.dailyLogs[date];
+    const kanaToday = t.sessions.filter((x) => x.localDate === date);
+    const wordToday = k.exerciseAttempts.filter((x) => x.localDate === date);
+    const newKana = new Set(kanaToday.flatMap((x) => x.introducedKanaIds)).size;
+    const newWords = new Set(
+      targets
+        .filter(
+          (x) => new Date(x.createdAt).toLocaleDateString("sv-SE") === date,
+        )
+        .map((x) => x.entityId),
+    ).size;
+    const knownMinutes = Math.floor(
+      (kanaToday.reduce((n, x) => n + x.activeMs, 0) +
+        wordToday.reduce((n, x) => n + (x.durationMs || 0), 0)) /
+        60000,
+    );
+    const completedToday =
+      t.reviewEvents.filter((x) => x.localDate === date && !x.undone).length +
+      k.reviewEvents.filter(
+        (x) => x.localDate === date && !x.undoneByEventId && !x.isUndoOfEventId,
+      ).length +
+      (log?.reviewsCompletedCount ?? 0);
+    return {
+      rows,
+      all,
+      plans,
+      goal: t.settings.dailyGoalMinutes,
+      focus: LEARNING_GOAL_PRESETS.find(
+        (p) => p.id === k.preferences.activeGoalPreset,
+      ),
+      wordLevel: k.preferences.selectedLevel,
+      courseLevel:
+        b.settings.academyFocus?.sentenceCourse ?? b.settings.selectedLevel,
+      completed: t.sessions.length,
+      words: k.memoryTargets.filter((x) => !x.archivedReason).length,
+      sentences: Object.keys(b.records).length,
+      grammar: Object.keys(b.grammarRecords ?? {}).length,
+      bResume: Object.keys(b.sessionCheckpoints ?? {}).length > 0,
+      mistakes: (b.mistakes ?? []).filter(
+        (x) => !x.resolved && x.academy !== "assessment",
+      ).length,
+      introduced: Object.keys(t.lessons).length,
+      dailyNew: Math.max(
+        0,
+        b.settings.dailyNewTarget -
+          newKana -
+          newWords -
+          (log?.newStudiedCount ?? 0),
+      ),
+      completedToday,
+      knownMinutes,
+      log,
+    };
+  }
+  let cached:
+    { tag: string; data: ReturnType<typeof buildSummary> } | undefined;
+  function summary(audio: boolean) {
+    const tag = [
+      rev.t,
+      rev.k,
+      rev.b,
+      audio,
+      Math.floor(Date.now() / 60000),
+      !!contentService.curriculum,
+    ].join("/");
+    if (!cached || cached.tag !== tag) {
+      const data = buildSummary(audio);
+      cached = { tag, data };
+      void data.catch(() => {
+        if (cached?.data === data) cached = undefined;
+      });
+    }
+    return cached.data;
+  }
+  async function workload(audio: boolean) {
+    return (await summary(audio)).rows;
+  }
+  async function exportWords(includeRecordingBlobs: boolean) {
+    await flush();
+    const { buildCompleteMigrationExport } =
+      await import("./k/src/convergence/migrationExport");
+    return buildCompleteMigrationExport({
+      repository: K,
+      localStorageSnapshot: k?.localStorage ?? {},
+      includeRecordingBlobs,
+    });
+  }
+  async function exportSentences() {
+    await flush();
+    const { buildCompleteMigrationExportFromRepository } =
+      await import("./b/src/convergence/migrationExport");
+    return buildCompleteMigrationExportFromRepository(toAsyncRepository(B));
+  }
+  async function backup() {
+    await flush();
+    const { buildSharedMigrationPackageEnvelopeFromRepository: exportB } =
+      await import("./b/src/convergence/sharedAdapters");
+    return {
+      format: "thiepn-1",
+      bundles: await Promise.all([
+        exportT(T, {
+          includeRecordingBlobs: true,
+          sessionStorageSnapshot: t?.state?.sessionState ?? {
+            studyTimer: null,
+            flashcardPrefs: null,
+            customPracticePrefs: null,
+          },
+        }),
+        p05.exportMigration(K, k?.localStorage),
+        exportB(toAsyncRepository(B)),
+      ]),
+      profile: await d.get("state", "profile"),
+      "shared-texts/b": await d.get("state", "shared-texts/b"),
+      "shared-texts/k": await d.get("state", "shared-texts/k"),
+      collection: await d.get("state", "collection"),
+      events: (await d.getAll("events")).filter((x) => x?.eventId),
+      originals: (await d.getAll("imports")).filter(
+        (x) => typeof x === "string",
+      ),
+    };
+  }
+  async function ingest(text: string) {
+    await flush();
+    const raw = JSON.parse(text),
+      items = raw.format === "thiepn-1" ? raw.bundles : [raw];
+    const hash = Array.from(
+      new Uint8Array(
+        await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)),
+      ),
+    ).join("-");
+    if (!Array.isArray(items) || !items.length) throw Error("Empty backup");
+    const entries = new Map<string, any>();
+    const blobs = (a: any[]) =>
+      a
+        .filter((x) => x.dataBase64)
+        .map((x) => ({
+          ...x,
+          recordingId: x.attachmentId ?? x.id,
+          blob: new Blob(
+            [Uint8Array.from(atob(x.dataBase64), (c) => c.charCodeAt(0))],
+            { type: x.mimeType },
+          ),
+        }));
+    for (const item of items) {
+      const x = item.originalBundle ?? item;
+      if (!x || typeof x !== "object") throw Error("Invalid bundle");
+      const domain = x.rawRecords
+        ? "t"
+        : x.rawStorage
+          ? "k"
+          : x.rawState
+            ? "b"
+            : null;
+      if (domain && entries.has(domain))
+        throw Error("Duplicate module in backup");
+      if (
+        item.originalBundle &&
+        (item.unifiedContractVersion !== "2.0.0" ||
+          item.sourceApp !== x.manifest?.sourceApp)
+      )
+        throw Error("Mismatched envelope");
+      if (x.rawRecords && validateCompleteMigrationExport(x).ok)
+        entries.set("t", {
+          state: x.rawRecords,
+          recordings: blobs(x.attachments.recordings),
+        });
+      else if (x.rawStorage && validateK(JSON.stringify(x)).valid)
+        entries.set("k", {
+          ...x.rawStorage.indexedDb,
+          localStorage: x.rawStorage.localStorage,
+          recordings: blobs(x.manifest.attachmentInventory ?? []),
+        });
+      else if (x.rawState && validateMigrationExportBundle(x).valid)
+        entries.set("b", { state: x.rawState, rollback: x.rollbackSnapshot });
+      else {
+        const f = parseAndValidateBackup(text),
+          l = validateBackupJson(text),
+          s = br.parseBackupJson(text);
+        if (f.ok && f.envelope)
+          entries.set("t", { state: envelopeToSnapshot(f.envelope) });
+        else if (l.valid && l.payload) {
+          const temp = kotoba();
+          await temp.restoreValidatedBackup(l.payload);
+          entries.set("k", await temp.loadFullState());
+        } else if (s.state) entries.set("b", { state: s.state });
+        else throw Error("Unsupported or invalid backup");
+      }
+    }
+    await tail;
+    const tx = d.transaction(["imports", "state", "events"], "readwrite"),
+      archive = tx.objectStore("imports"),
+      states = tx.objectStore("state");
+    if (await archive.getKey(hash)) return "Already imported";
+    await archive.add(text, hash);
+    const skipped: string[] = [];
+    for (const [key, data] of entries) {
+      if (await states.getKey(key)) {
+        skipped.push(key);
+        continue;
+      }
+      await states.add({ data, rev: 1 }, key);
+    }
+    if (raw.format === "thiepn-1") {
+      for (const key of [
+        "profile",
+        "collection",
+        "shared-texts/b",
+        "shared-texts/k",
+      ])
+        if (raw[key] && !(await states.getKey(key)))
+          await states.add(raw[key], key);
+      for (const e of raw.events ?? [])
+        if (e?.eventId) {
+          const owner =
+            e.sourceApp === "foundations"
+              ? "t"
+              : e.sourceApp === "kotoba"
+                ? "k"
+                : e.sourceApp === "bunsho"
+                  ? "b"
+                  : null;
+          if (!owner || !entries.has(owner) || skipped.includes(owner))
+            continue;
+          const id = e.sourceApp + "/" + e.eventId;
+          if (!(await tx.objectStore("events").getKey(id)))
+            await tx.objectStore("events").add(e, id);
+        }
+    }
+    await tx.done;
+    return skipped.length
+      ? "Original archived. Existing modules kept unchanged: " +
+          skipped.join(", ")
+      : "Import complete";
+  }
+  // Share only explicit learner saves. Keep source IDs and local reading progress
+  // separate. Never infer a vocabulary sense or activate a review from a save.
+  async function shareTexts(to: "k" | "b") {
+    const state = br.load(),
+      words = await kr.loadFullState();
+    const prefix = "thiepn:shared:";
+    const sources = tr
+      .getSnapshot()
+      .hubWorkspace.captureItems.filter(
+        (c) =>
+          !c.done &&
+          (c.target === "general" ||
+            c.target === (to === "k" ? "kotoba" : "bunshou")),
+      )
+      .map((c) => ({
+        id: prefix + "capture:" + c.id,
+        title: c.text.slice(0, 60),
+        text: c.text,
+        date: c.createdAt,
+      }));
+    if (to === "k") {
+      for (const doc of state.personalTexts ?? [])
+        if (!doc.id.startsWith(prefix))
+          sources.push({
+            id: prefix + "bunsho:" + doc.id,
+            title: doc.title,
+            text: doc.rawText,
+            date: doc.createdDate,
+          });
+      for (const row of state.minedSentences ?? [])
+        sources.push({
+          id: prefix + "sentence:" + row.id,
+          title: row.sourceTitle,
+          text: row.japanese,
+          date: row.savedDate,
+        });
+    } else {
+      for (const doc of words.savedTexts)
+        if (!doc.id.startsWith(prefix) && doc.text.length <= 20000)
+          sources.push({
+            id: prefix + "kotoba:" + doc.id,
+            title: doc.title,
+            text: doc.text,
+            date: doc.createdAt,
+          });
+    }
+    const seenKey = "shared-texts/" + to;
+    const seen = new Set<string>((await d.get("state", seenKey)) ?? []);
+    const existing = new Set(
+      (to === "k" ? words.savedTexts : (state.personalTexts ?? [])).map(
+        (doc) => doc.id,
+      ),
+    );
+    const additions = sources.filter(
+      (x) => x.text.trim() && !seen.has(x.id) && !existing.has(x.id),
+    );
+    if (!additions.length) return;
+    if (to === "b") {
+      B.save({
+        ...state,
+        personalTexts: [
+          ...(state.personalTexts ?? []),
+          ...additions.map((x) => ({
+            id: x.id,
+            title: x.title,
+            rawText: x.text,
+            createdDate: x.date.slice(0, 10),
+          })),
+        ],
+      });
+      await tail;
+    } else {
+      for (const x of additions) {
+        const date = x.date.length === 10 ? x.date + "T00:00:00.000Z" : x.date;
+        await K.savePersonalText({
+          id: x.id,
+          title: x.title,
+          text: x.text,
+          createdAt: date,
+          updatedAt: date,
+          source: x.id.startsWith(prefix + "capture:")
+            ? "Foundations"
+            : "Bunsho",
+          scrollPosition: 0,
+          minedIds: [],
+        });
+      }
+    }
+    if (!blocked)
+      await d.put("state", [...seen, ...additions.map((x) => x.id)], seenKey);
+  }
+  async function flush() {
+    await mutations;
+    await tail;
+    if (blocked) throw Error("Storage conflict. Reload required.");
+  }
+  return {
+    T,
+    K,
+    B,
+    flush,
+    shareTexts,
+    plan,
+    evidence,
+    summary,
+    workload,
+    exportWords,
+    exportSentences,
+    backup,
+    ingest,
+  };
+}

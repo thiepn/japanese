@@ -1,0 +1,3080 @@
+{
+  "generatedAt": "2026-11-26T11:48:23.738Z",
+  "mode": "baseline",
+  "protectedA1FingerprintSha256": "3b84584d0bc8b436ba0f7f9d61b75d60faa76df64fa0f24536e18d34c19f34e6",
+  "totals": {
+    "courses": 10,
+    "coursesComplete": 0,
+    "units": 112,
+    "unitsComplete": 0,
+    "sentencesAuthored": 2232,
+    "sentencesPlanned": 5420,
+    "sentencesKoreanValid": 1104,
+    "readingsAuthored": 106,
+    "readingsPlanned": 260,
+    "readingsKoreanValid": 62,
+    "grammarLessons": 112,
+    "grammarContrasts": 40,
+    "grammarTargetsCataloged": 420,
+    "grammarTargetsWithDedicatedDetail": 0,
+    "grammarTargetsComplete": 0,
+    "grammarStatusCounts": {
+      "CATALOG_ONLY": 50,
+      "PARTIAL_INSTRUCTION": 370
+    },
+    "unitQuickChecks": 224,
+    "courseObjectiveItems": 60,
+    "courseOpenTasks": 20,
+    "placementItems": 25
+  },
+  "validation": {
+    "sentenceCorpusValid": true,
+    "sentenceErrors": 0,
+    "readingCorpusValid": true,
+    "readingErrors": 0,
+    "nearDuplicatePairsAt088": 0,
+    "manifestPlannedReadings": 260
+  },
+  "courses": [
+    {
+      "level": "A1.1",
+      "title": "Foundations of Polite Japanese",
+      "units": {
+        "authored": 10,
+        "planned": 10,
+        "complete": 0
+      },
+      "sentences": {
+        "authored": 310,
+        "planned": 310,
+        "remaining": 0,
+        "koreanValid": 0,
+        "koreanMissing": 310
+      },
+      "readings": {
+        "authored": 15,
+        "planned": 15,
+        "remaining": 0,
+        "koreanValid": 5,
+        "koreanMissing": 10
+      },
+      "grammarTargets": {
+        "total": 25,
+        "planned": 25,
+        "dedicatedInstruction": 0,
+        "complete": 0
+      },
+      "assessments": {
+        "unitQuickChecks": 20,
+        "courseObjectiveItems": 6,
+        "courseOpenTasks": 2
+      },
+      "courseComplete": false
+    },
+    {
+      "level": "A1.2",
+      "title": "Everyday Actions & Impressions",
+      "units": {
+        "authored": 10,
+        "planned": 10,
+        "complete": 0
+      },
+      "sentences": {
+        "authored": 310,
+        "planned": 310,
+        "remaining": 0,
+        "koreanValid": 0,
+        "koreanMissing": 310
+      },
+      "readings": {
+        "authored": 15,
+        "planned": 15,
+        "remaining": 0,
+        "koreanValid": 5,
+        "koreanMissing": 10
+      },
+      "grammarTargets": {
+        "total": 25,
+        "planned": 25,
+        "dedicatedInstruction": 0,
+        "complete": 0
+      },
+      "assessments": {
+        "unitQuickChecks": 20,
+        "courseObjectiveItems": 6,
+        "courseOpenTasks": 2
+      },
+      "courseComplete": false
+    },
+    {
+      "level": "A2.1",
+      "title": "Connected Everyday Japanese",
+      "units": {
+        "authored": 12,
+        "planned": 12,
+        "complete": 0
+      },
+      "sentences": {
+        "authored": 216,
+        "planned": 450,
+        "remaining": 234,
+        "koreanValid": 144,
+        "koreanMissing": 72
+      },
+      "readings": {
+        "authored": 10,
+        "planned": 20,
+        "remaining": 10,
+        "koreanValid": 7,
+        "koreanMissing": 3
+      },
+      "grammarTargets": {
+        "total": 35,
+        "planned": 35,
+        "dedicatedInstruction": 0,
+        "complete": 0
+      },
+      "assessments": {
+        "unitQuickChecks": 24,
+        "courseObjectiveItems": 6,
+        "courseOpenTasks": 2
+      },
+      "courseComplete": false
+    },
+    {
+      "level": "A2.2",
+      "title": "Extended Everyday Communication",
+      "units": {
+        "authored": 12,
+        "planned": 12,
+        "complete": 0
+      },
+      "sentences": {
+        "authored": 216,
+        "planned": 450,
+        "remaining": 234,
+        "koreanValid": 144,
+        "koreanMissing": 72
+      },
+      "readings": {
+        "authored": 10,
+        "planned": 25,
+        "remaining": 15,
+        "koreanValid": 7,
+        "koreanMissing": 3
+      },
+      "grammarTargets": {
+        "total": 40,
+        "planned": 40,
+        "dedicatedInstruction": 0,
+        "complete": 0
+      },
+      "assessments": {
+        "unitQuickChecks": 24,
+        "courseObjectiveItems": 6,
+        "courseOpenTasks": 2
+      },
+      "courseComplete": false
+    },
+    {
+      "level": "B1.1",
+      "title": "Independent Communication",
+      "units": {
+        "authored": 12,
+        "planned": 12,
+        "complete": 0
+      },
+      "sentences": {
+        "authored": 216,
+        "planned": 600,
+        "remaining": 384,
+        "koreanValid": 144,
+        "koreanMissing": 72
+      },
+      "readings": {
+        "authored": 10,
+        "planned": 30,
+        "remaining": 20,
+        "koreanValid": 7,
+        "koreanMissing": 3
+      },
+      "grammarTargets": {
+        "total": 50,
+        "planned": 50,
+        "dedicatedInstruction": 0,
+        "complete": 0
+      },
+      "assessments": {
+        "unitQuickChecks": 24,
+        "courseObjectiveItems": 6,
+        "courseOpenTasks": 2
+      },
+      "courseComplete": false
+    },
+    {
+      "level": "B1.2",
+      "title": "Complex Relationships & Perspectives",
+      "units": {
+        "authored": 12,
+        "planned": 12,
+        "complete": 0
+      },
+      "sentences": {
+        "authored": 216,
+        "planned": 600,
+        "remaining": 384,
+        "koreanValid": 144,
+        "koreanMissing": 72
+      },
+      "readings": {
+        "authored": 10,
+        "planned": 30,
+        "remaining": 20,
+        "koreanValid": 7,
+        "koreanMissing": 3
+      },
+      "grammarTargets": {
+        "total": 50,
+        "planned": 50,
+        "dedicatedInstruction": 0,
+        "complete": 0
+      },
+      "assessments": {
+        "unitQuickChecks": 24,
+        "courseObjectiveItems": 6,
+        "courseOpenTasks": 2
+      },
+      "courseComplete": false
+    },
+    {
+      "level": "B2.1",
+      "title": "Nuance, Precision & Argumentation",
+      "units": {
+        "authored": 12,
+        "planned": 12,
+        "complete": 0
+      },
+      "sentences": {
+        "authored": 204,
+        "planned": 750,
+        "remaining": 546,
+        "koreanValid": 144,
+        "koreanMissing": 60
+      },
+      "readings": {
+        "authored": 9,
+        "planned": 30,
+        "remaining": 21,
+        "koreanValid": 6,
+        "koreanMissing": 3
+      },
+      "grammarTargets": {
+        "total": 55,
+        "planned": 55,
+        "dedicatedInstruction": 0,
+        "complete": 0
+      },
+      "assessments": {
+        "unitQuickChecks": 24,
+        "courseObjectiveItems": 6,
+        "courseOpenTasks": 2
+      },
+      "courseComplete": false
+    },
+    {
+      "level": "B2.2",
+      "title": "Formal & Professional Japanese",
+      "units": {
+        "authored": 12,
+        "planned": 12,
+        "complete": 0
+      },
+      "sentences": {
+        "authored": 204,
+        "planned": 750,
+        "remaining": 546,
+        "koreanValid": 144,
+        "koreanMissing": 60
+      },
+      "readings": {
+        "authored": 9,
+        "planned": 35,
+        "remaining": 26,
+        "koreanValid": 6,
+        "koreanMissing": 3
+      },
+      "grammarTargets": {
+        "total": 55,
+        "planned": 55,
+        "dedicatedInstruction": 0,
+        "complete": 0
+      },
+      "assessments": {
+        "unitQuickChecks": 24,
+        "courseObjectiveItems": 6,
+        "courseOpenTasks": 2
+      },
+      "courseComplete": false
+    },
+    {
+      "level": "C1.1",
+      "title": "Advanced Comprehension & Interpretation",
+      "units": {
+        "authored": 10,
+        "planned": 10,
+        "complete": 0
+      },
+      "sentences": {
+        "authored": 170,
+        "planned": 600,
+        "remaining": 430,
+        "koreanValid": 120,
+        "koreanMissing": 50
+      },
+      "readings": {
+        "authored": 9,
+        "planned": 30,
+        "remaining": 21,
+        "koreanValid": 6,
+        "koreanMissing": 3
+      },
+      "grammarTargets": {
+        "total": 45,
+        "planned": 45,
+        "dedicatedInstruction": 0,
+        "complete": 0
+      },
+      "assessments": {
+        "unitQuickChecks": 20,
+        "courseObjectiveItems": 6,
+        "courseOpenTasks": 2
+      },
+      "courseComplete": false
+    },
+    {
+      "level": "C1.2",
+      "title": "Flexible Expression & Advanced Discourse",
+      "units": {
+        "authored": 10,
+        "planned": 10,
+        "complete": 0
+      },
+      "sentences": {
+        "authored": 170,
+        "planned": 600,
+        "remaining": 430,
+        "koreanValid": 120,
+        "koreanMissing": 50
+      },
+      "readings": {
+        "authored": 9,
+        "planned": 30,
+        "remaining": 21,
+        "koreanValid": 6,
+        "koreanMissing": 3
+      },
+      "grammarTargets": {
+        "total": 40,
+        "planned": 40,
+        "dedicatedInstruction": 0,
+        "complete": 0
+      },
+      "assessments": {
+        "unitQuickChecks": 20,
+        "courseObjectiveItems": 6,
+        "courseOpenTasks": 2
+      },
+      "courseComplete": false
+    }
+  ],
+  "units": [
+    {
+      "unitId": "a11-u01",
+      "level": "A1.1",
+      "title": "Greetings & First Introductions",
+      "sentences": {
+        "authored": 31,
+        "planned": 31,
+        "remaining": 0,
+        "koreanValid": 0
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 1,
+        "remaining": 0,
+        "koreanValid": 0
+      },
+      "grammarTargets": {
+        "total": 3,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "a11-u02",
+      "level": "A1.1",
+      "title": "Things Around Us & Demonstratives",
+      "sentences": {
+        "authored": 31,
+        "planned": 31,
+        "remaining": 0,
+        "koreanValid": 0
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 1,
+        "remaining": 0,
+        "koreanValid": 0
+      },
+      "grammarTargets": {
+        "total": 3,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "a11-u03",
+      "level": "A1.1",
+      "title": "Places, Here & There",
+      "sentences": {
+        "authored": 31,
+        "planned": 31,
+        "remaining": 0,
+        "koreanValid": 0
+      },
+      "readings": {
+        "authored": 2,
+        "planned": 1,
+        "remaining": 0,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 2,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "a11-u04",
+      "level": "A1.1",
+      "title": "Numbers, Time & Schedules",
+      "sentences": {
+        "authored": 31,
+        "planned": 31,
+        "remaining": 0,
+        "koreanValid": 0
+      },
+      "readings": {
+        "authored": 2,
+        "planned": 2,
+        "remaining": 0,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 3,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "a11-u05",
+      "level": "A1.1",
+      "title": "Existence — People, Pets & Things",
+      "sentences": {
+        "authored": 31,
+        "planned": 31,
+        "remaining": 0,
+        "koreanValid": 0
+      },
+      "readings": {
+        "authored": 2,
+        "planned": 2,
+        "remaining": 0,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 3,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "a11-u06",
+      "level": "A1.1",
+      "title": "Everyday Actions & Direct Objects",
+      "sentences": {
+        "authored": 31,
+        "planned": 31,
+        "remaining": 0,
+        "koreanValid": 0
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 2,
+        "remaining": 1,
+        "koreanValid": 0
+      },
+      "grammarTargets": {
+        "total": 3,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "a11-u07",
+      "level": "A1.1",
+      "title": "Going, Coming & Transport",
+      "sentences": {
+        "authored": 31,
+        "planned": 31,
+        "remaining": 0,
+        "koreanValid": 0
+      },
+      "readings": {
+        "authored": 2,
+        "planned": 2,
+        "remaining": 0,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 3,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "a11-u08",
+      "level": "A1.1",
+      "title": "Action Locations & Daily Habits",
+      "sentences": {
+        "authored": 31,
+        "planned": 31,
+        "remaining": 0,
+        "koreanValid": 0
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 2,
+        "remaining": 1,
+        "koreanValid": 0
+      },
+      "grammarTargets": {
+        "total": 2,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "a11-u09",
+      "level": "A1.1",
+      "title": "Describing with い-Adjectives",
+      "sentences": {
+        "authored": 31,
+        "planned": 31,
+        "remaining": 0,
+        "koreanValid": 0
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 1,
+        "remaining": 0,
+        "koreanValid": 0
+      },
+      "grammarTargets": {
+        "total": 2,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "a11-u10",
+      "level": "A1.1",
+      "title": "な-Adjectives, Likes & Family",
+      "sentences": {
+        "authored": 31,
+        "planned": 31,
+        "remaining": 0,
+        "koreanValid": 0
+      },
+      "readings": {
+        "authored": 2,
+        "planned": 1,
+        "remaining": 0,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 1,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "a12-u01",
+      "level": "A1.2",
+      "title": "Past Events & Weekend Memories",
+      "sentences": {
+        "authored": 31,
+        "planned": 31,
+        "remaining": 0,
+        "koreanValid": 0
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 2,
+        "remaining": 1,
+        "koreanValid": 0
+      },
+      "grammarTargets": {
+        "total": 3,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "a12-u02",
+      "level": "A1.2",
+      "title": "Past Impressions & Descriptions",
+      "sentences": {
+        "authored": 31,
+        "planned": 31,
+        "remaining": 0,
+        "koreanValid": 0
+      },
+      "readings": {
+        "authored": 2,
+        "planned": 1,
+        "remaining": 0,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 3,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "a12-u03",
+      "level": "A1.2",
+      "title": "Daily Routines & Connected Actions",
+      "sentences": {
+        "authored": 31,
+        "planned": 31,
+        "remaining": 0,
+        "koreanValid": 0
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 2,
+        "remaining": 1,
+        "koreanValid": 0
+      },
+      "grammarTargets": {
+        "total": 3,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "a12-u04",
+      "level": "A1.2",
+      "title": "Polite Requests & Classroom Phrases",
+      "sentences": {
+        "authored": 31,
+        "planned": 31,
+        "remaining": 0,
+        "koreanValid": 0
+      },
+      "readings": {
+        "authored": 2,
+        "planned": 1,
+        "remaining": 0,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 2,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "a12-u05",
+      "level": "A1.2",
+      "title": "Invitations & Making Plans",
+      "sentences": {
+        "authored": 31,
+        "planned": 31,
+        "remaining": 0,
+        "koreanValid": 0
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 2,
+        "remaining": 1,
+        "koreanValid": 0
+      },
+      "grammarTargets": {
+        "total": 2,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "a12-u06",
+      "level": "A1.2",
+      "title": "Shopping, Counters & Ordering Food",
+      "sentences": {
+        "authored": 31,
+        "planned": 31,
+        "remaining": 0,
+        "koreanValid": 0
+      },
+      "readings": {
+        "authored": 2,
+        "planned": 2,
+        "remaining": 0,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 3,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "a12-u07",
+      "level": "A1.2",
+      "title": "Ongoing Actions & Present Status",
+      "sentences": {
+        "authored": 31,
+        "planned": 31,
+        "remaining": 0,
+        "koreanValid": 0
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 1,
+        "remaining": 0,
+        "koreanValid": 0
+      },
+      "grammarTargets": {
+        "total": 3,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "a12-u08",
+      "level": "A1.2",
+      "title": "Wishes, Hobbies & Leisure",
+      "sentences": {
+        "authored": 31,
+        "planned": 31,
+        "remaining": 0,
+        "koreanValid": 0
+      },
+      "readings": {
+        "authored": 2,
+        "planned": 1,
+        "remaining": 0,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 2,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "a12-u09",
+      "level": "A1.2",
+      "title": "Simple Reasons & Connected Ideas",
+      "sentences": {
+        "authored": 31,
+        "planned": 31,
+        "remaining": 0,
+        "koreanValid": 0
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 2,
+        "remaining": 1,
+        "koreanValid": 0
+      },
+      "grammarTargets": {
+        "total": 2,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "a12-u10",
+      "level": "A1.2",
+      "title": "Comparisons & Favorite Choices",
+      "sentences": {
+        "authored": 31,
+        "planned": 31,
+        "remaining": 0,
+        "koreanValid": 0
+      },
+      "readings": {
+        "authored": 2,
+        "planned": 1,
+        "remaining": 0,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 2,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "a21-u01",
+      "level": "A2.1",
+      "title": "Plain and Polite Japanese",
+      "sentences": {
+        "authored": 18,
+        "planned": 35,
+        "remaining": 17,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 1,
+        "remaining": 0,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 3,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "a21-u02",
+      "level": "A2.1",
+      "title": "Conjugation Foundations",
+      "sentences": {
+        "authored": 18,
+        "planned": 35,
+        "remaining": 17,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 0,
+        "planned": 1,
+        "remaining": 1,
+        "koreanValid": 0
+      },
+      "grammarTargets": {
+        "total": 3,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "a21-u03",
+      "level": "A2.1",
+      "title": "Connecting Actions",
+      "sentences": {
+        "authored": 18,
+        "planned": 35,
+        "remaining": 17,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 1,
+        "remaining": 0,
+        "koreanValid": 0
+      },
+      "grammarTargets": {
+        "total": 3,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "a21-u04",
+      "level": "A2.1",
+      "title": "Requests and Instructions",
+      "sentences": {
+        "authored": 18,
+        "planned": 35,
+        "remaining": 17,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 1,
+        "remaining": 0,
+        "koreanValid": 0
+      },
+      "grammarTargets": {
+        "total": 3,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "a21-u05",
+      "level": "A2.1",
+      "title": "Permission and Prohibition",
+      "sentences": {
+        "authored": 18,
+        "planned": 35,
+        "remaining": 17,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 2,
+        "remaining": 1,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 3,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "a21-u06",
+      "level": "A2.1",
+      "title": "Actions and Routines",
+      "sentences": {
+        "authored": 18,
+        "planned": 35,
+        "remaining": 17,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 2,
+        "remaining": 1,
+        "koreanValid": 0
+      },
+      "grammarTargets": {
+        "total": 3,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "a21-u07",
+      "level": "A2.1",
+      "title": "Experiences",
+      "sentences": {
+        "authored": 18,
+        "planned": 40,
+        "remaining": 22,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 2,
+        "remaining": 1,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 3,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "a21-u08",
+      "level": "A2.1",
+      "title": "Desires and Preferences",
+      "sentences": {
+        "authored": 18,
+        "planned": 40,
+        "remaining": 22,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 2,
+        "remaining": 1,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 3,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "a21-u09",
+      "level": "A2.1",
+      "title": "Ability",
+      "sentences": {
+        "authored": 18,
+        "planned": 40,
+        "remaining": 22,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 2,
+        "remaining": 1,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 3,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "a21-u10",
+      "level": "A2.1",
+      "title": "Plans and Intentions",
+      "sentences": {
+        "authored": 18,
+        "planned": 40,
+        "remaining": 22,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 0,
+        "planned": 2,
+        "remaining": 2,
+        "koreanValid": 0
+      },
+      "grammarTargets": {
+        "total": 3,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "a21-u11",
+      "level": "A2.1",
+      "title": "Comparisons and Choices",
+      "sentences": {
+        "authored": 18,
+        "planned": 40,
+        "remaining": 22,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 2,
+        "remaining": 1,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 3,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "a21-u12",
+      "level": "A2.1",
+      "title": "Invitations and Arrangements",
+      "sentences": {
+        "authored": 18,
+        "planned": 40,
+        "remaining": 22,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 2,
+        "remaining": 1,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 2,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "a22-u01",
+      "level": "A2.2",
+      "title": "Reasons and Explanations",
+      "sentences": {
+        "authored": 18,
+        "planned": 35,
+        "remaining": 17,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 2,
+        "planned": 2,
+        "remaining": 0,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 3,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "a22-u02",
+      "level": "A2.2",
+      "title": "Simultaneous Activities",
+      "sentences": {
+        "authored": 18,
+        "planned": 35,
+        "remaining": 17,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 2,
+        "remaining": 1,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 3,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "a22-u03",
+      "level": "A2.2",
+      "title": "Before and After",
+      "sentences": {
+        "authored": 18,
+        "planned": 35,
+        "remaining": 17,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 0,
+        "planned": 2,
+        "remaining": 2,
+        "koreanValid": 0
+      },
+      "grammarTargets": {
+        "total": 3,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "a22-u04",
+      "level": "A2.2",
+      "title": "Giving and Receiving",
+      "sentences": {
+        "authored": 18,
+        "planned": 35,
+        "remaining": 17,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 2,
+        "remaining": 1,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 3,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "a22-u05",
+      "level": "A2.2",
+      "title": "Obligations and Advice",
+      "sentences": {
+        "authored": 18,
+        "planned": 35,
+        "remaining": 17,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 2,
+        "remaining": 1,
+        "koreanValid": 0
+      },
+      "grammarTargets": {
+        "total": 3,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "a22-u06",
+      "level": "A2.2",
+      "title": "Describing People and Objects",
+      "sentences": {
+        "authored": 18,
+        "planned": 35,
+        "remaining": 17,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 0,
+        "planned": 2,
+        "remaining": 2,
+        "koreanValid": 0
+      },
+      "grammarTargets": {
+        "total": 3,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "a22-u07",
+      "level": "A2.2",
+      "title": "Relative Clauses",
+      "sentences": {
+        "authored": 18,
+        "planned": 40,
+        "remaining": 22,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 2,
+        "remaining": 1,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 3,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "a22-u08",
+      "level": "A2.2",
+      "title": "Reporting Statements",
+      "sentences": {
+        "authored": 18,
+        "planned": 40,
+        "remaining": 22,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 2,
+        "remaining": 1,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 3,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "a22-u09",
+      "level": "A2.2",
+      "title": "Changes and Habits",
+      "sentences": {
+        "authored": 18,
+        "planned": 40,
+        "remaining": 22,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 0,
+        "planned": 2,
+        "remaining": 2,
+        "koreanValid": 0
+      },
+      "grammarTargets": {
+        "total": 4,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "a22-u10",
+      "level": "A2.2",
+      "title": "Everyday Conditions",
+      "sentences": {
+        "authored": 18,
+        "planned": 40,
+        "remaining": 22,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 0,
+        "planned": 2,
+        "remaining": 2,
+        "koreanValid": 0
+      },
+      "grammarTargets": {
+        "total": 4,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "a22-u11",
+      "level": "A2.2",
+      "title": "Trying and Preparing",
+      "sentences": {
+        "authored": 18,
+        "planned": 40,
+        "remaining": 22,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 2,
+        "planned": 2,
+        "remaining": 0,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 4,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "a22-u12",
+      "level": "A2.2",
+      "title": "Everyday Problem-Solving",
+      "sentences": {
+        "authored": 18,
+        "planned": 40,
+        "remaining": 22,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 3,
+        "remaining": 2,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 4,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b11-u01",
+      "level": "B1.1",
+      "title": "Connected Narration",
+      "sentences": {
+        "authored": 18,
+        "planned": 50,
+        "remaining": 32,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 2,
+        "remaining": 1,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 4,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b11-u02",
+      "level": "B1.1",
+      "title": "Time and Event Boundaries",
+      "sentences": {
+        "authored": 18,
+        "planned": 50,
+        "remaining": 32,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 2,
+        "remaining": 1,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 4,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b11-u03",
+      "level": "B1.1",
+      "title": "Conditional Systems",
+      "sentences": {
+        "authored": 18,
+        "planned": 50,
+        "remaining": 32,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 2,
+        "planned": 2,
+        "remaining": 0,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 4,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b11-u04",
+      "level": "B1.1",
+      "title": "Passive Constructions",
+      "sentences": {
+        "authored": 18,
+        "planned": 50,
+        "remaining": 32,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 2,
+        "planned": 2,
+        "remaining": 0,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 4,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b11-u05",
+      "level": "B1.1",
+      "title": "Causative Constructions",
+      "sentences": {
+        "authored": 18,
+        "planned": 50,
+        "remaining": 32,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 0,
+        "planned": 2,
+        "remaining": 2,
+        "koreanValid": 0
+      },
+      "grammarTargets": {
+        "total": 4,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b11-u06",
+      "level": "B1.1",
+      "title": "Causative-Passive",
+      "sentences": {
+        "authored": 18,
+        "planned": 50,
+        "remaining": 32,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 2,
+        "remaining": 1,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 4,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b11-u07",
+      "level": "B1.1",
+      "title": "Benefactive Expressions",
+      "sentences": {
+        "authored": 18,
+        "planned": 50,
+        "remaining": 32,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 0,
+        "planned": 3,
+        "remaining": 3,
+        "koreanValid": 0
+      },
+      "grammarTargets": {
+        "total": 4,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b11-u08",
+      "level": "B1.1",
+      "title": "Purpose and Goals",
+      "sentences": {
+        "authored": 18,
+        "planned": 50,
+        "remaining": 32,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 2,
+        "planned": 3,
+        "remaining": 1,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 4,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b11-u09",
+      "level": "B1.1",
+      "title": "Expectations and Predictions",
+      "sentences": {
+        "authored": 18,
+        "planned": 50,
+        "remaining": 32,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 0,
+        "planned": 3,
+        "remaining": 3,
+        "koreanValid": 0
+      },
+      "grammarTargets": {
+        "total": 4,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b11-u10",
+      "level": "B1.1",
+      "title": "Reporting Information",
+      "sentences": {
+        "authored": 18,
+        "planned": 50,
+        "remaining": 32,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 0,
+        "planned": 3,
+        "remaining": 3,
+        "koreanValid": 0
+      },
+      "grammarTargets": {
+        "total": 4,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b11-u11",
+      "level": "B1.1",
+      "title": "Impressions and Appearances",
+      "sentences": {
+        "authored": 18,
+        "planned": 50,
+        "remaining": 32,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 3,
+        "remaining": 2,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 5,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b11-u12",
+      "level": "B1.1",
+      "title": "Independent Decisions",
+      "sentences": {
+        "authored": 18,
+        "planned": 50,
+        "remaining": 32,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 0,
+        "planned": 3,
+        "remaining": 3,
+        "koreanValid": 0
+      },
+      "grammarTargets": {
+        "total": 5,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b12-u01",
+      "level": "B1.2",
+      "title": "Transitivity and Event Structure",
+      "sentences": {
+        "authored": 18,
+        "planned": 50,
+        "remaining": 32,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 2,
+        "remaining": 1,
+        "koreanValid": 0
+      },
+      "grammarTargets": {
+        "total": 4,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b12-u02",
+      "level": "B1.2",
+      "title": "Resultant States",
+      "sentences": {
+        "authored": 18,
+        "planned": 50,
+        "remaining": 32,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 2,
+        "remaining": 1,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 4,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b12-u03",
+      "level": "B1.2",
+      "title": "Completion and Consequences",
+      "sentences": {
+        "authored": 18,
+        "planned": 50,
+        "remaining": 32,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 2,
+        "remaining": 1,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 4,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b12-u04",
+      "level": "B1.2",
+      "title": "Inference and Evidence",
+      "sentences": {
+        "authored": 18,
+        "planned": 50,
+        "remaining": 32,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 2,
+        "planned": 2,
+        "remaining": 0,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 4,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b12-u05",
+      "level": "B1.2",
+      "title": "Reported Information",
+      "sentences": {
+        "authored": 18,
+        "planned": 50,
+        "remaining": 32,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 0,
+        "planned": 2,
+        "remaining": 2,
+        "koreanValid": 0
+      },
+      "grammarTargets": {
+        "total": 4,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b12-u06",
+      "level": "B1.2",
+      "title": "Concession and Contrast",
+      "sentences": {
+        "authored": 18,
+        "planned": 50,
+        "remaining": 32,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 2,
+        "planned": 2,
+        "remaining": 0,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 4,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b12-u07",
+      "level": "B1.2",
+      "title": "Nominalization",
+      "sentences": {
+        "authored": 18,
+        "planned": 50,
+        "remaining": 32,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 0,
+        "planned": 3,
+        "remaining": 3,
+        "koreanValid": 0
+      },
+      "grammarTargets": {
+        "total": 4,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b12-u08",
+      "level": "B1.2",
+      "title": "Tendencies and Changes",
+      "sentences": {
+        "authored": 18,
+        "planned": 50,
+        "remaining": 32,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 3,
+        "remaining": 2,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 4,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b12-u09",
+      "level": "B1.2",
+      "title": "Degree and Limitation",
+      "sentences": {
+        "authored": 18,
+        "planned": 50,
+        "remaining": 32,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 3,
+        "remaining": 2,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 4,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b12-u10",
+      "level": "B1.2",
+      "title": "Decisions and Arrangements",
+      "sentences": {
+        "authored": 18,
+        "planned": 50,
+        "remaining": 32,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 0,
+        "planned": 3,
+        "remaining": 3,
+        "koreanValid": 0
+      },
+      "grammarTargets": {
+        "total": 4,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b12-u11",
+      "level": "B1.2",
+      "title": "Persuasion and Disagreement",
+      "sentences": {
+        "authored": 18,
+        "planned": 50,
+        "remaining": 32,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 3,
+        "remaining": 2,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 5,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b12-u12",
+      "level": "B1.2",
+      "title": "Independent Expression",
+      "sentences": {
+        "authored": 18,
+        "planned": 50,
+        "remaining": 32,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 0,
+        "planned": 3,
+        "remaining": 3,
+        "koreanValid": 0
+      },
+      "grammarTargets": {
+        "total": 5,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b21-u01",
+      "level": "B2.1",
+      "title": "Qualification and Partial Negation",
+      "sentences": {
+        "authored": 17,
+        "planned": 60,
+        "remaining": 43,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 2,
+        "planned": 2,
+        "remaining": 0,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 4,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b21-u02",
+      "level": "B2.1",
+      "title": "Necessity and Inevitability",
+      "sentences": {
+        "authored": 17,
+        "planned": 60,
+        "remaining": 43,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 2,
+        "remaining": 1,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 4,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b21-u03",
+      "level": "B2.1",
+      "title": "Complex Modality",
+      "sentences": {
+        "authored": 17,
+        "planned": 60,
+        "remaining": 43,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 2,
+        "remaining": 1,
+        "koreanValid": 0
+      },
+      "grammarTargets": {
+        "total": 4,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b21-u04",
+      "level": "B2.1",
+      "title": "Advanced Conditions",
+      "sentences": {
+        "authored": 17,
+        "planned": 60,
+        "remaining": 43,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 0,
+        "planned": 2,
+        "remaining": 2,
+        "koreanValid": 0
+      },
+      "grammarTargets": {
+        "total": 4,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b21-u05",
+      "level": "B2.1",
+      "title": "Concession and Rejected Assumptions",
+      "sentences": {
+        "authored": 17,
+        "planned": 60,
+        "remaining": 43,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 0,
+        "planned": 2,
+        "remaining": 2,
+        "koreanValid": 0
+      },
+      "grammarTargets": {
+        "total": 4,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b21-u06",
+      "level": "B2.1",
+      "title": "Cause and Consequence",
+      "sentences": {
+        "authored": 17,
+        "planned": 60,
+        "remaining": 43,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 2,
+        "remaining": 1,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 5,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b21-u07",
+      "level": "B2.1",
+      "title": "Scope and Emphasis",
+      "sentences": {
+        "authored": 17,
+        "planned": 65,
+        "remaining": 48,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 3,
+        "remaining": 2,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 5,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b21-u08",
+      "level": "B2.1",
+      "title": "Comparison and Evaluation",
+      "sentences": {
+        "authored": 17,
+        "planned": 65,
+        "remaining": 48,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 3,
+        "remaining": 2,
+        "koreanValid": 0
+      },
+      "grammarTargets": {
+        "total": 5,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b21-u09",
+      "level": "B2.1",
+      "title": "Indirect Communication",
+      "sentences": {
+        "authored": 17,
+        "planned": 65,
+        "remaining": 48,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 3,
+        "remaining": 2,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 5,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b21-u10",
+      "level": "B2.1",
+      "title": "Register and Interpersonal Nuance",
+      "sentences": {
+        "authored": 17,
+        "planned": 65,
+        "remaining": 48,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 0,
+        "planned": 3,
+        "remaining": 3,
+        "koreanValid": 0
+      },
+      "grammarTargets": {
+        "total": 5,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b21-u11",
+      "level": "B2.1",
+      "title": "Complex Noun Modification",
+      "sentences": {
+        "authored": 17,
+        "planned": 65,
+        "remaining": 48,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 3,
+        "remaining": 2,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 5,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b21-u12",
+      "level": "B2.1",
+      "title": "Structured Argumentation",
+      "sentences": {
+        "authored": 17,
+        "planned": 65,
+        "remaining": 48,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 0,
+        "planned": 3,
+        "remaining": 3,
+        "koreanValid": 0
+      },
+      "grammarTargets": {
+        "total": 5,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b22-u01",
+      "level": "B2.2",
+      "title": "Respectful Language",
+      "sentences": {
+        "authored": 17,
+        "planned": 60,
+        "remaining": 43,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 3,
+        "remaining": 2,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 4,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b22-u02",
+      "level": "B2.2",
+      "title": "Humble and Courteous Language",
+      "sentences": {
+        "authored": 17,
+        "planned": 60,
+        "remaining": 43,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 0,
+        "planned": 3,
+        "remaining": 3,
+        "koreanValid": 0
+      },
+      "grammarTargets": {
+        "total": 4,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b22-u03",
+      "level": "B2.2",
+      "title": "Formal Requests and Correspondence",
+      "sentences": {
+        "authored": 17,
+        "planned": 60,
+        "remaining": 43,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 0,
+        "planned": 3,
+        "remaining": 3,
+        "koreanValid": 0
+      },
+      "grammarTargets": {
+        "total": 4,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b22-u04",
+      "level": "B2.2",
+      "title": "Written and Spoken Register",
+      "sentences": {
+        "authored": 17,
+        "planned": 60,
+        "remaining": 43,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 3,
+        "remaining": 2,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 4,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b22-u05",
+      "level": "B2.2",
+      "title": "Abstract Explanations",
+      "sentences": {
+        "authored": 17,
+        "planned": 60,
+        "remaining": 43,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 3,
+        "remaining": 2,
+        "koreanValid": 0
+      },
+      "grammarTargets": {
+        "total": 4,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b22-u06",
+      "level": "B2.2",
+      "title": "Evidence and Attribution",
+      "sentences": {
+        "authored": 17,
+        "planned": 60,
+        "remaining": 43,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 3,
+        "remaining": 2,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 5,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b22-u07",
+      "level": "B2.2",
+      "title": "Reservations and Conditions",
+      "sentences": {
+        "authored": 17,
+        "planned": 65,
+        "remaining": 48,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 3,
+        "remaining": 2,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 5,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b22-u08",
+      "level": "B2.2",
+      "title": "Formal Logical Relationships",
+      "sentences": {
+        "authored": 17,
+        "planned": 65,
+        "remaining": 48,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 0,
+        "planned": 3,
+        "remaining": 3,
+        "koreanValid": 0
+      },
+      "grammarTargets": {
+        "total": 5,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b22-u09",
+      "level": "B2.2",
+      "title": "Perspectives and Controversy",
+      "sentences": {
+        "authored": 17,
+        "planned": 65,
+        "remaining": 48,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 2,
+        "planned": 3,
+        "remaining": 1,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 5,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b22-u10",
+      "level": "B2.2",
+      "title": "Summarizing Formal Information",
+      "sentences": {
+        "authored": 17,
+        "planned": 65,
+        "remaining": 48,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 0,
+        "planned": 3,
+        "remaining": 3,
+        "koreanValid": 0
+      },
+      "grammarTargets": {
+        "total": 5,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b22-u11",
+      "level": "B2.2",
+      "title": "Professional Problem-Solving",
+      "sentences": {
+        "authored": 17,
+        "planned": 65,
+        "remaining": 48,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 2,
+        "planned": 3,
+        "remaining": 1,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 5,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b22-u12",
+      "level": "B2.2",
+      "title": "Reasoned Formal Positions",
+      "sentences": {
+        "authored": 17,
+        "planned": 65,
+        "remaining": 48,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 0,
+        "planned": 2,
+        "remaining": 2,
+        "koreanValid": 0
+      },
+      "grammarTargets": {
+        "total": 5,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "c11-u01",
+      "level": "C1.1",
+      "title": "Advanced Limitation and Emphasis",
+      "sentences": {
+        "authored": 17,
+        "planned": 60,
+        "remaining": 43,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 0,
+        "planned": 3,
+        "remaining": 3,
+        "koreanValid": 0
+      },
+      "grammarTargets": {
+        "total": 4,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "c11-u02",
+      "level": "C1.1",
+      "title": "Advanced Concession",
+      "sentences": {
+        "authored": 17,
+        "planned": 60,
+        "remaining": 43,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 3,
+        "remaining": 2,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 4,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "c11-u03",
+      "level": "C1.1",
+      "title": "Implicit Assumptions",
+      "sentences": {
+        "authored": 17,
+        "planned": 60,
+        "remaining": 43,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 3,
+        "remaining": 2,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 4,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "c11-u04",
+      "level": "C1.1",
+      "title": "Ellipsis and Reference",
+      "sentences": {
+        "authored": 17,
+        "planned": 60,
+        "remaining": 43,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 0,
+        "planned": 3,
+        "remaining": 3,
+        "koreanValid": 0
+      },
+      "grammarTargets": {
+        "total": 4,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "c11-u05",
+      "level": "C1.1",
+      "title": "Subtle Modality",
+      "sentences": {
+        "authored": 17,
+        "planned": 60,
+        "remaining": 43,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 3,
+        "remaining": 2,
+        "koreanValid": 0
+      },
+      "grammarTargets": {
+        "total": 4,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "c11-u06",
+      "level": "C1.1",
+      "title": "Rhetorical Relationships",
+      "sentences": {
+        "authored": 17,
+        "planned": 60,
+        "remaining": 43,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 3,
+        "remaining": 2,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 5,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "c11-u07",
+      "level": "C1.1",
+      "title": "Stylistic Variation",
+      "sentences": {
+        "authored": 17,
+        "planned": 60,
+        "remaining": 43,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 3,
+        "remaining": 2,
+        "koreanValid": 0
+      },
+      "grammarTargets": {
+        "total": 5,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "c11-u08",
+      "level": "C1.1",
+      "title": "Advanced Formal Prose",
+      "sentences": {
+        "authored": 17,
+        "planned": 60,
+        "remaining": 43,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 3,
+        "remaining": 2,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 5,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "c11-u09",
+      "level": "C1.1",
+      "title": "Literary Perspective",
+      "sentences": {
+        "authored": 17,
+        "planned": 60,
+        "remaining": 43,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 2,
+        "planned": 3,
+        "remaining": 1,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 5,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "c11-u10",
+      "level": "C1.1",
+      "title": "Complex Argument Interpretation",
+      "sentences": {
+        "authored": 17,
+        "planned": 60,
+        "remaining": 43,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 3,
+        "remaining": 2,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 5,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "c12-u01",
+      "level": "C1.2",
+      "title": "Advanced Argumentative Structure",
+      "sentences": {
+        "authored": 17,
+        "planned": 60,
+        "remaining": 43,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 2,
+        "planned": 3,
+        "remaining": 1,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 4,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "c12-u02",
+      "level": "C1.2",
+      "title": "Synthesis of Multiple Perspectives",
+      "sentences": {
+        "authored": 17,
+        "planned": 60,
+        "remaining": 43,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 3,
+        "remaining": 2,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 4,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "c12-u03",
+      "level": "C1.2",
+      "title": "Nuanced Evaluation",
+      "sentences": {
+        "authored": 17,
+        "planned": 60,
+        "remaining": 43,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 0,
+        "planned": 3,
+        "remaining": 3,
+        "koreanValid": 0
+      },
+      "grammarTargets": {
+        "total": 4,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "c12-u04",
+      "level": "C1.2",
+      "title": "Academic Discourse",
+      "sentences": {
+        "authored": 17,
+        "planned": 60,
+        "remaining": 43,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 0,
+        "planned": 3,
+        "remaining": 3,
+        "koreanValid": 0
+      },
+      "grammarTargets": {
+        "total": 4,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "c12-u05",
+      "level": "C1.2",
+      "title": "Professional Discourse",
+      "sentences": {
+        "authored": 17,
+        "planned": 60,
+        "remaining": 43,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 3,
+        "remaining": 2,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 4,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "c12-u06",
+      "level": "C1.2",
+      "title": "Persuasive Communication",
+      "sentences": {
+        "authored": 17,
+        "planned": 60,
+        "remaining": 43,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 3,
+        "remaining": 2,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 4,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "c12-u07",
+      "level": "C1.2",
+      "title": "Literary Style and Ambiguity",
+      "sentences": {
+        "authored": 17,
+        "planned": 60,
+        "remaining": 43,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 3,
+        "remaining": 2,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 4,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "c12-u08",
+      "level": "C1.2",
+      "title": "Advanced Register Switching",
+      "sentences": {
+        "authored": 17,
+        "planned": 60,
+        "remaining": 43,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 3,
+        "remaining": 2,
+        "koreanValid": 1
+      },
+      "grammarTargets": {
+        "total": 4,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "c12-u09",
+      "level": "C1.2",
+      "title": "Summarization and Mediation",
+      "sentences": {
+        "authored": 17,
+        "planned": 60,
+        "remaining": 43,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 3,
+        "remaining": 2,
+        "koreanValid": 0
+      },
+      "grammarTargets": {
+        "total": 4,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "c12-u10",
+      "level": "C1.2",
+      "title": "Capstone Discourse Integration",
+      "sentences": {
+        "authored": 17,
+        "planned": 60,
+        "remaining": 43,
+        "koreanValid": 12
+      },
+      "readings": {
+        "authored": 1,
+        "planned": 3,
+        "remaining": 2,
+        "koreanValid": 0
+      },
+      "grammarTargets": {
+        "total": 4,
+        "complete": 0,
+        "dedicatedInstruction": 0
+      },
+      "unitQuickChecks": 2,
+      "unitComplete": false
+    }
+  ]
+}

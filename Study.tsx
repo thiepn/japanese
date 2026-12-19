@@ -1,0 +1,782 @@
+import { Finder, Preferences } from "./Product";
+import { RoundBar } from "./RoundBar";
+import React, { useEffect, useState } from "react";
+import { TopNav, type AppScreen } from "./b/src/components/TopNav";
+import {
+  PRIMARY_NAV_REGISTRY,
+  getPrimaryNavLabel,
+} from "./b/src/utils/navigation";
+import { daily } from "./daily";
+import { failure } from "./repository";
+import {
+  ArrowRight,
+  ChevronRight,
+  Clock3,
+  Search,
+  CheckCircle2,
+} from "lucide-react";
+import art from "./k/src/assets/images/hero_kotoba_studio_1795269971304.jpg";
+import type { UiLanguage } from "./t/src/convergence/sharedContract";
+
+type Report = Awaited<
+  ReturnType<NonNullable<Window["japaneseHost"]>["summary"]>
+>;
+const go = (path: string) => window.japaneseNavigate(path);
+export const destination = (page: string) =>
+  page === "today" ? "/" : "/?view=" + page;
+const K = "/?module=kotoba&section=",
+  B = "/?module=bunshou&section=",
+  T = "/?module=foundations&section=";
+const reviews = [
+  T + "review#hub",
+  K + "review&kind=lexeme",
+  K + "review&kind=kanji",
+  B + "review&kind=grammar",
+  B + "review&kind=sentence",
+];
+const text = (lang: string) => (s: string) => {
+  const a = s.split("|");
+  return a[lang === "ko" ? 1 : lang === "de" ? 2 : 0] || a[0];
+};
+const labels = [
+  "Kana|가나|Kana",
+  "Vocabulary|어휘|Wortschatz",
+  "Kanji|한자|Kanji",
+  "Grammar|문법|Grammatik",
+  "Sentences|문장|Sätze",
+];
+const voice = () =>
+  window.speechSynthesis?.getVoices().some((v) => v.lang.startsWith("ja")) ??
+  false;
+function useReport() {
+  const [data, set] = useState<Report>();
+  useEffect(() => {
+    let n = 0;
+    async function load() {
+      const id = ++n;
+      try {
+        const next = await window.japaneseHost!.summary(voice());
+        if (id === n) set(next);
+      } catch (e) {
+        if (id === n) failure(e);
+      }
+    }
+    const timer = setInterval(load, 60000);
+    const on = () => {
+      void load();
+    };
+    on();
+    window.addEventListener("learner", on);
+    window.addEventListener("focus", on);
+    window.speechSynthesis?.addEventListener("voiceschanged", on);
+    return () => {
+      ++n;
+      clearInterval(timer);
+      window.removeEventListener("learner", on);
+      window.removeEventListener("focus", on);
+      window.speechSynthesis?.removeEventListener("voiceschanged", on);
+    };
+  }, []);
+  return data;
+}
+function useLanguage() {
+  const [lang, set] = useState(document.documentElement.lang as UiLanguage);
+  useEffect(() => {
+    const update = () => set(document.documentElement.lang as UiLanguage);
+    update();
+    window.addEventListener("profilechange", update);
+    return () => window.removeEventListener("profilechange", update);
+  }, []);
+  return lang;
+}
+export function SharedBar({
+  page,
+  change,
+}: {
+  page: string;
+  lang: UiLanguage;
+  change: (next: UiLanguage) => void;
+}) {
+  const lang = useLanguage(),
+    s = useReport();
+  return (
+    <>
+      {" "}
+      <TopNav
+        activeScreen={page as AppScreen}
+        onNavigate={(p) => go(destination(p))}
+        onOpenSearch={() => window.dispatchEvent(new Event("find-study"))}
+        dueCount={s?.rows.length ?? 0}
+        uiLanguage={lang}
+        onChangeUiLanguage={change}
+      />
+      <ActivityLinks lang={lang} />
+      {page === "settings" && <SettingsLinks lang={lang} />}
+      {page === "review" &&
+        !new URLSearchParams(location.search).has("round") &&
+        new URLSearchParams(location.search).has("module") &&
+        s && <ReviewLinks report={s} lang={lang} />}
+      {page === "review" && s && (
+        <RoundBar report={s} lang={lang} paths={reviews} labels={labels} />
+      )}
+      <Finder lang={lang} />
+    </>
+  );
+}
+type Tile = [string, string, string, string];
+const learn: Tile[] = [
+  [
+    "あ",
+    labels[0],
+    "Hiragana, katakana & writing|히라가나, 가타카나와 쓰기|Hiragana, Katakana und Schreiben",
+    T + "course#academy",
+  ],
+  [
+    "言",
+    labels[1],
+    "Words, readings & usage|단어, 읽기와 용법|Wörter, Lesungen und Gebrauch",
+    K + "vocabulary",
+  ],
+  [
+    "字",
+    labels[2],
+    "Components, readings & Hanja|부수, 읽기와 한자 추론|Bausteine, Lesungen und Hanja",
+    K + "kanji",
+  ],
+  [
+    "文",
+    labels[3],
+    "Patterns in context|문맥 속 문형|Satzmuster im Kontext",
+    B + "grammar",
+  ],
+  [
+    "話",
+    labels[4],
+    "Courses & dialogues|코스와 대화|Kurse und Dialoge",
+    B + "sentences",
+  ],
+  [
+    "読",
+    "Reading|독해|Lesen",
+    "Passages & comprehension|지문과 독해 연습|Texte und Verständnis",
+    B + "reading",
+  ],
+];
+const practice: Tile[] = [
+  [
+    "書",
+    "Kana studio|가나 연습|Kana üben",
+    "Writing, recall & listening|쓰기, 회상과 듣기|Schreiben, Abruf und Hören",
+    T + "practice#practice",
+  ],
+  [
+    "遊",
+    "Kana games|가나 게임|Kana-Spiele",
+    "Speed, recognition & recall|속도와 문자 인식|Tempo und Erkennung",
+    T + "games#games",
+  ],
+  [
+    "語",
+    "Vocabulary lab|어휘 실습|Wortschatztraining",
+    "Production, nuance, counters & collocations|산출, 뉘앙스, 조수사와 연어|Abruf, Nuancen, Zählwörter und Kollokationen",
+    K + "practice",
+  ],
+  [
+    "漢",
+    "Kanji & Hanja|한자와 한자어|Kanji und Hanja",
+    "Writing and inference|쓰기와 추론|Schreiben und Herleiten",
+    K + "practice&tab=hanja",
+  ],
+  [
+    "文",
+    "Sentence production|문장 산출|Satzproduktion",
+    "Recall & transformation|회상과 변환|Abruf und Umformung",
+    B + "practice&tab=sentences",
+  ],
+  [
+    "活",
+    "Grammar in use|문법 응용|Grammatik anwenden",
+    "Conjugation & patterns|활용과 문형|Konjugation und Satzmuster",
+    B + "practice&tab=grammar",
+  ],
+  [
+    "耳",
+    "Listening|듣기|Hören",
+    "Dictation & recognition|받아쓰기와 듣기|Diktat und Erkennen",
+    B + "practice&tab=listening",
+  ],
+  [
+    "声",
+    "Conversation|회화|Konversation",
+    "Dialogue & pronunciation|대화와 발음|Dialog und Aussprache",
+    B + "practice&tab=application",
+  ],
+  [
+    "試",
+    "Assessments|평가|Tests",
+    "Mixed practice & level tests|통합 연습과 레벨 평가|Gemischte Übungen und Einstufung",
+    B + "practice&tab=mixed&assess=1",
+  ],
+];
+const library: Tile[] = [
+  [
+    "辞",
+    "Dictionary|사전|Wörterbuch",
+    "Meanings, examples & nuance|뜻, 예문과 뉘앙스|Bedeutungen, Beispiele und Nuancen",
+    K + "dictionary",
+  ],
+  [
+    "本",
+    "Personal reader|개인 리더|Eigene Texte",
+    "Immersion, documents & subtitles|몰입 학습, 문서와 자막|Lektüre, Dokumente und Untertitel",
+    K + "immersion",
+  ],
+  [
+    "栞",
+    "Sentence library|문장 보관함|Satzbibliothek",
+    "Saved sentences, texts & notes|저장한 문장, 글과 메모|Gespeicherte Sätze, Texte und Notizen",
+    B + "library",
+  ],
+  [
+    "単",
+    "Word collections|단어 모음|Wortsammlungen",
+    "Decks & smart collections|덱과 스마트 모음|Stapel und intelligente Sammlungen",
+    K + "dictionary&tab=library",
+  ],
+  [
+    "記",
+    "Vocabulary notes|어휘 노트|Wortschatznotizen",
+    "Personal notes & corrections|개인 노트와 교정|Notizen und Korrekturen",
+    K + "dictionary&tab=notebook",
+  ],
+  [
+    "比",
+    "Word contrasts|어휘 비교|Wortvergleich",
+    "Compare similar expressions|유사 표현 비교|Ähnliche Ausdrücke vergleichen",
+    K + "dictionary&tab=compare",
+  ],
+  learn[2],
+  learn[3],
+  [
+    "仮",
+    "Kana charts|가나 표|Kana-Tabellen",
+    "Sounds & examples|발음과 예문|Laute und Beispiele",
+    T + "charts#charts",
+  ],
+  [
+    "箱",
+    "Capture inbox|수집함|Eingang",
+    "Quick lookup & saved ideas|빠른 검색과 저장 항목|Schnellsuche und Merkliste",
+    T + "hub#hub",
+  ],
+];
+const settings: Tile[] = [
+  [
+    "あ",
+    "Kana & backups|가나와 백업|Kana und Sicherungen",
+    "Unified import, export & preferences|통합 가져오기, 내보내기와 설정|Import, Export und Einstellungen",
+    T + "settings#progress/settings",
+  ],
+  [
+    "語",
+    "Word settings|어휘 설정|Wortschatzeinstellungen",
+    "Review preferences & answer languages|복습 설정과 답변 언어|Wiederholung und Antwortsprachen",
+    K + "settings",
+  ],
+  [
+    "文",
+    "Sentence settings|문장 설정|Satzeinstellungen",
+    "Audio, furigana & comparison language|오디오, 후리가나와 비교 언어|Audio, Furigana und Vergleichssprache",
+    B + "settings",
+  ],
+  [
+    "歩",
+    "Kana progress|가나 진도|Kana-Fortschritt",
+    "Sessions & accuracy|세션과 정확도|Sitzungen und Genauigkeit",
+    T + "progress#progress",
+  ],
+  [
+    "習",
+    "Word progress|어휘 진도|Wortschatzfortschritt",
+    "Study history & goals|학습 이력과 목표|Verlauf und Ziele",
+    K + "progress",
+  ],
+  [
+    "録",
+    "Course progress|코스 진도|Kursfortschritt",
+    "Sentences, grammar & reading|문장, 문법과 읽기|Sätze, Grammatik und Lesen",
+    B + "progress",
+  ],
+];
+function ReviewLinks({ report, lang }: { report: Report; lang: UiLanguage }) {
+  const l = text(lang),
+    plan = daily(report.rows, report.all, report.goal, report.dailyNew);
+  return (
+    <nav
+      className="activities review-links"
+      aria-label={l("Review queue|복습 목록|Wiederholungen")}
+    >
+      <button onClick={() => go("/?view=review")}>
+        {l("All reviews|전체 복습|Alle Wiederholungen")} · {report.rows.length}
+      </button>
+      {plan.counts.map(
+        (count, i) =>
+          count > 0 && (
+            <button key={i} onClick={() => go(reviews[i])}>
+              {l(labels[i])} · {count}
+            </button>
+          ),
+      )}
+    </nav>
+  );
+}
+function SettingsLinks({ lang }: { lang: UiLanguage }) {
+  const l = text(lang);
+  return (
+    <nav className="activities settings-tabs">
+      {[
+        [l("General|일반|Allgemein"), "/?view=settings"],
+        [l(labels[0]), settings[0][3]],
+        [l(labels[1]) + " · " + l(labels[2]), settings[1][3]],
+        [l(labels[3]) + " · " + l(labels[4]), settings[2][3]],
+      ].map(([label, url]) => (
+        <a
+          key={url}
+          href={url}
+          aria-current={
+            location.search === new URL(url, location.href).search
+              ? "page"
+              : undefined
+          }
+          onClick={(e) => {
+            e.preventDefault();
+            go(url);
+          }}
+        >
+          {label}
+        </a>
+      ))}
+    </nav>
+  );
+}
+function ActivityLinks({ lang }: { lang: UiLanguage }) {
+  const l = text(lang),
+    params = new URLSearchParams(location.search);
+  const items = [...learn, library[0], library[1], practice[4]];
+  return (
+    <nav
+      className="activities"
+      aria-label={l("Activities|학습 활동|Lernbereiche")}
+    >
+      {items.map(([symbol, name, , url]) => {
+        const match = location.search === new URL(url, location.href).search;
+        return (
+          <a
+            key={url}
+            href={url}
+            aria-current={match ? "page" : undefined}
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey) return;
+              e.preventDefault();
+              go(url);
+            }}
+          >
+            <span lang="ja">{symbol}</span>
+            {l(name)}
+          </a>
+        );
+      })}
+    </nav>
+  );
+}
+function Tiles({ list }: { list: Tile[] }) {
+  const l = text(useLanguage());
+  return (
+    <div className="jp-grid">
+      {list.map(([glyph, name, sub, path]) => (
+        <button
+          type="button"
+          key={path}
+          onClick={() => go(path)}
+          className="jp-tile"
+        >
+          <span lang="ja">{glyph}</span>
+          <div>
+            <strong>{l(name)}</strong>
+            <small>{l(sub)}</small>
+          </div>
+          <ChevronRight size={16} />
+        </button>
+      ))}
+    </div>
+  );
+}
+export function CompassPage({ page }: { page: string }) {
+  const lang = useLanguage(),
+    l = text(lang),
+    data = useReport();
+  const item = PRIMARY_NAV_REGISTRY.find((x) => x.id === page);
+  const title = item
+    ? getPrimaryNavLabel(item, lang)
+    : l("Settings|설정|Einstellungen");
+
+  const [installed, install] = useState(false);
+  useEffect(() => {
+    let active = true;
+    void navigator.serviceWorker?.ready.then(() => {
+      if (active) install(true);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+  const budget = data?.goal ?? 15;
+  const d =
+    data &&
+    daily(
+      data.rows,
+      data.all,
+      Math.max(0, budget - data.knownMinutes),
+      data.dailyNew,
+    );
+  const resumes: Tile[] = [];
+  if (data?.plans.checkpoint)
+    resumes.push([
+      "あ",
+      labels[0],
+      "Resume lesson|수업 재개|Lektion fortsetzen",
+      T + "resume#hub",
+    ]);
+  if (data?.plans.wordResume)
+    resumes.push([
+      "語",
+      labels[1],
+      "Resume study|학습 재개|Weiterlernen",
+      K + "today",
+    ]);
+  if (data?.bResume)
+    resumes.push([
+      "文",
+      labels[4],
+      "Resume course|코스 재개|Kurs fortsetzen",
+      B + "resume",
+    ]);
+  const dueTiles: Tile[] = labels.map((name, i) => [
+    learn[i][0],
+    name,
+    String(d?.counts[i] ?? 0) + " " + l("due|복습 대기|fällig"),
+    reviews[i],
+  ]);
+  const lead =
+    d && d.first >= 0
+      ? dueTiles[d.first]
+      : (resumes[0] ??
+        (data?.plans.kana.recommendedNextLesson && !data.words
+          ? learn[0]
+          : data?.words && !data.grammar
+            ? learn[3]
+            : learn[1]));
+  const showDay = page === "today" || page === "review";
+  return (
+    <main className="jp-page" id="main-content">
+      <div className="jp-title">
+        <h1>{title}</h1>
+        {page === "today" && (
+          <label>
+            <Clock3 size={15} />
+            <select
+              aria-label={l(
+                "Daily minutes|하루 목표 시간|Tagesziel in Minuten",
+              )}
+              value={budget}
+              onChange={async (e) => {
+                const value = Number(e.target.value),
+                  repo = window.japaneseHost!.T;
+                try {
+                  const current = (await repo.loadState()).settings;
+                  await repo.saveSettings({
+                    ...current,
+                    dailyGoalMinutes: value,
+                    locale: lang,
+                  });
+                } catch (e) {
+                  failure(e);
+                }
+              }}
+            >
+              {Array.from(new Set([5, 10, 15, 20, 30, 45, 60, budget]))
+                .sort((a, b) => a - b)
+                .map((n) => (
+                  <option key={n} value={n}>
+                    {n} {l("min / day|분 / 일|Min. täglich")}
+                  </option>
+                ))}
+            </select>
+          </label>
+        )}
+      </div>
+      {page === "library" && (
+        <button
+          className="jp-search universal"
+          onClick={() => window.dispatchEvent(new Event("find-study"))}
+        >
+          <Search size={18} />
+          {l(
+            "Search all learning material|전체 학습 자료 검색|Alle Lerninhalte durchsuchen",
+          )}
+        </button>
+      )}
+      {showDay &&
+        (!data || !d ? (
+          <p role="status">
+            {l("Checking progress…|진도 확인 중…|Fortschritt wird geladen…")}
+          </p>
+        ) : (
+          <>
+            {page === "today" && (
+              <section className="jp-hero">
+                <div>
+                  <small>
+                    {l("Next up|다음 학습|Als Nächstes")}
+                    {data.focus && data.words > 0
+                      ? " · " +
+                        (lang === "ko"
+                          ? data.focus.labelKo
+                          : data.focus.labelEn)
+                      : ""}
+                  </small>
+                  <h2>
+                    {d.total
+                      ? l("Review|복습|Wiederholen") + " · " + l(lead[1])
+                      : resumes.length
+                        ? l(lead[2])
+                        : lead === learn[0]
+                          ? (data.plans.kana.recommendedNextLesson?.title[
+                              lang
+                            ] ?? l(lead[1]))
+                          : l(lead[1])}
+                  </h2>
+                  <p>
+                    {data.completedToday}{" "}
+                    {l("reviewed today|오늘 복습 완료|heute wiederholt")} ·{" "}
+                    {d.total} {l("due|복습 대기|fällig")} · {d.overdue}{" "}
+                    {l("overdue|기한 초과|überfällig")} · {d.estimate}{" "}
+                    {l("min of review|분 복습|Min. Wiederholung")}
+                  </p>
+                  <p>
+                    {d.allowance
+                      ? l(
+                          "Suggested new items|권장 신규 항목|Empfohlene neue Einträge",
+                        ) +
+                        " ≤ " +
+                        d.allowance
+                      : l(
+                          "Focus on retention today|오늘은 복습에 집중하세요|Heute steht Wiederholen im Fokus",
+                        )}
+                  </p>
+                  <button
+                    className="jp-primary"
+                    onClick={() =>
+                      go(lead === learn[0] ? T + "lesson#academy" : lead[3])
+                    }
+                  >
+                    {lead === learn[0]
+                      ? l("Start lesson|수업 시작|Lektion starten")
+                      : l("Continue|계속하기|Weiter")}
+                    <ArrowRight size={17} />
+                  </button>
+                </div>
+                <img src={art} alt="" />
+              </section>
+            )}
+            {resumes.length > 0 && (
+              <>
+                <h2>{l("Continue studying|이어서 학습|Weiterlernen")}</h2>
+                <Tiles list={resumes} />
+              </>
+            )}
+            {page === "today" && (
+              <h2>
+                {l("Review|복습|Wiederholen")} · {d.total}
+              </h2>
+            )}
+            {page === "review" && (
+              <p>
+                {d.total
+                  ? d.total +
+                    " " +
+                    l("due|복습 대기|fällig") +
+                    " · " +
+                    d.estimate +
+                    " min"
+                  : l(
+                      "No reviews due right now.|현재 복습할 항목이 없습니다.|Im Moment ist nichts fällig.",
+                    )}
+              </p>
+            )}
+            <div className="jp-counts">
+              {dueTiles.map(([glyph, name, , path], i) => (
+                <button
+                  key={path}
+                  disabled={!d.counts[i]}
+                  onClick={() => go(path)}
+                >
+                  <strong>{d.counts[i]}</strong>
+                  {l(name)}
+                </button>
+              ))}
+            </div>
+            {page === "review" ? (
+              <>
+                <h2>{l("Next seven days|향후 7일|Nächste sieben Tage")}</h2>
+                <div className="jp-counts forecast">
+                  {d.forecast.map((x) => (
+                    <div key={x.date.toISOString()}>
+                      <strong>{x.count}</strong>
+                      {x.date.toLocaleDateString(lang, {
+                        weekday: "short",
+                        day: "numeric",
+                      })}
+                    </div>
+                  ))}
+                </div>
+                <Tiles
+                  list={[
+                    [
+                      "復",
+                      "Sentence & grammar review|문장과 문법 복습|Sätze und Grammatik",
+                      "Mistakes and suspended items|오답과 보류 항목|Fehler und pausierte Karten",
+                      B + "review",
+                    ],
+                    settings[4],
+                    settings[3],
+                  ]}
+                />
+              </>
+            ) : (
+              <>
+                <h2>{l("Study history|학습 기록|Lernverlauf")}</h2>
+                <Tiles
+                  list={[
+                    [
+                      "あ",
+                      labels[0],
+                      data.completed + " " + l("sessions|세션|Sitzungen"),
+                      settings[3][3],
+                    ],
+                    [
+                      "語",
+                      labels[1],
+                      data.words +
+                        " " +
+                        l("memory targets|기억 항목|Lernziele"),
+                      K + "progress",
+                    ],
+                    [
+                      "文",
+                      labels[4],
+                      data.sentences +
+                        " · " +
+                        l(labels[3]) +
+                        " " +
+                        data.grammar,
+                      B + "courses",
+                    ],
+                  ]}
+                />
+                {(data.mistakes > 0 ||
+                  data.plans.kana.topConfusionIds.length > 0 ||
+                  data.plans.words.remediationEntityIds.length > 0) && (
+                  <>
+                    <h2>{l("Needs attention|집중 연습|Gezielt üben")}</h2>
+                    <Tiles
+                      list={[
+                        ...(data.plans.words.remediationEntityIds.length
+                          ? [
+                              [
+                                "語",
+                                labels[1],
+                                String(
+                                  data.plans.words.remediationEntityIds.length,
+                                ),
+                                K + "practice&tab=leech",
+                              ] as Tile,
+                            ]
+                          : []),
+                        ...(data.mistakes
+                          ? [
+                              [
+                                "復",
+                                l("Mistakes|오답|Fehler"),
+                                String(data.mistakes),
+                                B + "review",
+                              ] as Tile,
+                            ]
+                          : []),
+                        ...(data.plans.kana.topConfusionIds.length
+                          ? [practice[0]]
+                          : []),
+                      ]}
+                    />
+                  </>
+                )}
+                <h2>{l("Explore|둘러보기|Entdecken")}</h2>
+                <Tiles list={[learn[1], learn[2], learn[5]]} />
+              </>
+            )}
+          </>
+        ))}
+      {page === "learn" && (
+        <>
+          <Tiles list={learn} />
+          <h2>{l("Study paths|학습 경로|Lernwege")}</h2>
+          <Tiles
+            list={[
+              [
+                "道",
+                "Sentence course|문장 코스|Satzkurs",
+                "Units, daily workout & reading|단원, 일일 훈련과 읽기|Lektionen, Tagestraining und Lesen",
+                B + "courses",
+              ],
+              settings[4],
+              library[9],
+            ]}
+          />
+        </>
+      )}
+      {page === "practice" && (
+        <>
+          <Tiles list={practice} />
+          <h2>{l("Guided workout|가이드 훈련|Geführtes Training")}</h2>
+          <Tiles
+            list={[5, 10, 20].map((n) => [
+              "時",
+              n + " " + l("minutes|분|Minuten"),
+              "Sentence training|문장 연습|Satztraining",
+              B + "workout&minutes=" + n,
+            ])}
+          />
+        </>
+      )}
+      {page === "library" && <Tiles list={library} />}
+      {page === "settings" && (
+        <>
+          <Preferences lang={lang} />
+          <Tiles list={settings.slice(0, 3)} />
+          <h2>{l("Progress|진도|Fortschritt")}</h2>
+          <Tiles list={settings.slice(3)} />
+          <p className="jp-status">
+            <CheckCircle2 size={16} />
+            {installed
+              ? l(
+                  "Offline worker active|오프라인 서비스 실행 중|Offline-Dienst aktiv",
+                )
+              : l(
+                  "Offline installation unconfirmed|오프라인 설치 미확인|Offline-Installation unbestätigt",
+                )}
+          </p>
+        </>
+      )}
+    </main>
+  );
+}

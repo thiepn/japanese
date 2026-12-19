@@ -1,0 +1,664 @@
+{
+  "generatedAt": "2026-11-28T20:01:27.316Z",
+  "elapsedMs": 3027.4,
+  "readingQuotaMismatches": [],
+  "sentences": {
+    "total": 5420,
+    "validationValid": true,
+    "validationErrors": [],
+    "normalizedDuplicateCount": 1,
+    "normalizedDuplicatesSample": [
+      {
+        "norm": "日本料理の中で何が一番好きですか",
+        "ids": [
+          "a12-u10-17",
+          "a21-u11-b21-03"
+        ]
+      }
+    ],
+    "nearDupesAt088": 0,
+    "nearDupesAt085": 2,
+    "anomalyCount": 6,
+    "anomaliesByKind": {
+      "suspected_double_particle": 6
+    },
+    "anomaliesSample": [
+      {
+        "id": "a11-u04-13",
+        "level": "A1.1",
+        "kind": "suspected_double_particle",
+        "detail": "銀行は九時から三時までです。"
+      },
+      {
+        "id": "a11-u04-14",
+        "level": "A1.1",
+        "kind": "suspected_double_particle",
+        "detail": "昼休みは十二時から一時までです。"
+      },
+      {
+        "id": "a11-u04-15",
+        "level": "A1.1",
+        "kind": "suspected_double_particle",
+        "detail": "図書館は何時までですか。"
+      },
+      {
+        "id": "a11-u04-31",
+        "level": "A1.1",
+        "kind": "suspected_double_particle",
+        "detail": "映画は午後七時から九時までです。"
+      },
+      {
+        "id": "b22-u08-b21-02",
+        "level": "B2.2",
+        "kind": "suspected_double_particle",
+        "detail": "技術が進歩するにしたがって、従来は困難だった解析が短時間でできるようになった。"
+      },
+      {
+        "id": "c12-u08-b21-01",
+        "level": "C1.2",
+        "kind": "suspected_double_particle",
+        "detail": "同僚には「この件、明日まででいい？」と確認し、顧客には「明日中のご提出で差し支えございませんでしょうか」と伺う。"
+      }
+    ],
+    "particleClozeFailuresCount": 185,
+    "particleClozeFailuresSample": [
+      {
+        "id": "a11-u01-02",
+        "targetParticle": "こんにちは",
+        "options": [
+          "です",
+          "ます",
+          "か",
+          "ね"
+        ],
+        "japanese": "こんにちは。"
+      },
+      {
+        "id": "a11-u01-03",
+        "targetParticle": "こんばんは",
+        "options": [
+          "です",
+          "ます",
+          "か",
+          "ね"
+        ],
+        "japanese": "こんばんは。"
+      },
+      {
+        "id": "a11-u01-04",
+        "targetParticle": "おやすみなさい",
+        "options": [
+          "です",
+          "ます",
+          "か",
+          "ね"
+        ],
+        "japanese": "おやすみなさい。"
+      },
+      {
+        "id": "a11-u01-06",
+        "targetParticle": "すみません",
+        "options": [
+          "です",
+          "ます",
+          "か",
+          "ね"
+        ],
+        "japanese": "すみません。"
+      },
+      {
+        "id": "a11-u01-07",
+        "targetParticle": "はじめまして",
+        "options": [
+          "です",
+          "ます",
+          "か",
+          "ね"
+        ],
+        "japanese": "はじめまして。"
+      },
+      {
+        "id": "a11-u01-08",
+        "targetParticle": "いします",
+        "options": [
+          "です",
+          "ます",
+          "か",
+          "ね"
+        ],
+        "japanese": "どうぞよろしくお願いします。"
+      },
+      {
+        "id": "a11-u01-17",
+        "targetParticle": "ではありません",
+        "options": [
+          "です",
+          "ます",
+          "か",
+          "ね"
+        ],
+        "japanese": "いいえ、学生ではありません。"
+      },
+      {
+        "id": "a11-u01-30",
+        "targetParticle": "ではありません",
+        "options": [
+          "です",
+          "ます",
+          "か",
+          "ね"
+        ],
+        "japanese": "渡辺さんは銀行員ではありません。"
+      },
+      {
+        "id": "a11-u01-31",
+        "targetParticle": "さんです",
+        "options": [
+          "です",
+          "ます",
+          "か",
+          "ね"
+        ],
+        "japanese": "こちらは伊藤さんです。"
+      },
+      {
+        "id": "a11-u03-15",
+        "targetParticle": "エレベーターはあちらです",
+        "options": [
+          "です",
+          "ます",
+          "か",
+          "ね"
+        ],
+        "japanese": "エレベーターはあちらです。"
+      },
+      {
+        "id": "a11-u03-27",
+        "targetParticle": "そのビルはホテルではありません",
+        "options": [
+          "です",
+          "ます",
+          "か",
+          "ね"
+        ],
+        "japanese": "そのビルはホテルではありません。"
+      },
+      {
+        "id": "a11-u04-10",
+        "targetParticle": "ではありません",
+        "options": [
+          "です",
+          "ます",
+          "か",
+          "ね"
+        ],
+        "japanese": "テストは木曜日ではありません。"
+      },
+      {
+        "id": "a11-u06-02",
+        "targetParticle": "べます",
+        "options": [
+          "です",
+          "ます",
+          "か",
+          "ね"
+        ],
+        "japanese": "パンを食べます。"
+      },
+      {
+        "id": "a11-u06-20",
+        "targetParticle": "います",
+        "options": [
+          "です",
+          "ます",
+          "か",
+          "ね"
+        ],
+        "japanese": "新しいかばんを買います。"
+      },
+      {
+        "id": "a11-u06-22",
+        "targetParticle": "めます",
+        "options": [
+          "です",
+          "ます",
+          "か",
+          "ね"
+        ],
+        "japanese": "ドアを閉めます。"
+      }
+    ],
+    "scrambleFailuresCount": 793,
+    "scrambleFailuresSample": [
+      {
+        "id": "a11-u04-01",
+        "reason": "rejoin_mismatch:今何時ですか !== 今、何時ですか",
+        "japanese": "今、何時ですか。"
+      },
+      {
+        "id": "a11-u04-02",
+        "reason": "rejoin_mismatch:今八時です !== 今、八時です",
+        "japanese": "今、八時です。"
+      },
+      {
+        "id": "a11-u04-03",
+        "reason": "rejoin_mismatch:今九時半です !== 今、九時半です",
+        "japanese": "今、九時半です。"
+      },
+      {
+        "id": "a11-u07-20",
+        "reason": "rejoin_mismatch:今日友達が家に来ます !== 今日、友達が家に来ます",
+        "japanese": "今日、友達が家に来ます。"
+      },
+      {
+        "id": "a11-u07-23",
+        "reason": "rejoin_mismatch:来月国へ帰ります !== 来月、国へ帰ります",
+        "japanese": "来月、国へ帰ります。"
+      },
+      {
+        "id": "a11-u07-28",
+        "reason": "rejoin_mismatch:毎朝八時の電車に乗ります !== 毎朝、八時の電車に乗ります",
+        "japanese": "毎朝、八時の電車に乗ります。"
+      },
+      {
+        "id": "a11-u07-30",
+        "reason": "rejoin_mismatch:午後郵便局と銀行に行きます !== 午後、郵便局と銀行に行きます",
+        "japanese": "午後、郵便局と銀行に行きます。"
+      },
+      {
+        "id": "a11-u08-09",
+        "reason": "rejoin_mismatch:毎日七時に起きます !== 毎日、七時に起きます",
+        "japanese": "毎日、七時に起きます。"
+      },
+      {
+        "id": "a11-u08-10",
+        "reason": "rejoin_mismatch:毎晩十一時に寝ます !== 毎晩、十一時に寝ます",
+        "japanese": "毎晩、十一時に寝ます。"
+      },
+      {
+        "id": "a11-u08-22",
+        "reason": "rejoin_mismatch:夕方犬と公園を散歩します !== 夕方、犬と公園を散歩します",
+        "japanese": "夕方、犬と公園を散歩します。"
+      },
+      {
+        "id": "a12-u01-01",
+        "reason": "rejoin_mismatch:昨日友達と映画を見ました !== 昨日、友達と映画を見ました",
+        "japanese": "昨日、友達と映画を見ました。"
+      },
+      {
+        "id": "a12-u01-02",
+        "reason": "rejoin_mismatch:今朝六時に起きました !== 今朝、六時に起きました",
+        "japanese": "今朝、六時に起きました。"
+      },
+      {
+        "id": "a12-u01-03",
+        "reason": "rejoin_mismatch:昨日の夜日本語を勉強しました !== 昨日の夜、日本語を勉強しました",
+        "japanese": "昨日の夜、日本語を勉強しました。"
+      },
+      {
+        "id": "a12-u01-05",
+        "reason": "rejoin_mismatch:先週の日曜日どこへ行きましたか !== 先週の日曜日、どこへ行きましたか",
+        "japanese": "先週の日曜日、どこへ行きましたか。"
+      },
+      {
+        "id": "a12-u01-06",
+        "reason": "rejoin_mismatch:先週家族と京都へ行きました !== 先週、家族と京都へ行きました",
+        "japanese": "先週、家族と京都へ行きました。"
+      }
+    ],
+    "avgJapaneseCharsByLevel": {
+      "A1.1": 11.5,
+      "A1.2": 14.9,
+      "A2.1": 22,
+      "A2.2": 23.4,
+      "B1.1": 26.2,
+      "B1.2": 29.2,
+      "B2.1": 30.4,
+      "B2.2": 30.6,
+      "C1.1": 32.8,
+      "C1.2": 35.1
+    }
+  },
+  "readings": {
+    "total": 260,
+    "validationValid": true,
+    "validationErrors": [],
+    "anomalyCount": 0,
+    "anomaliesSample": [],
+    "avgCharsAndBlocksByLevel": {
+      "A1.1": {
+        "avgChars": 78.8,
+        "avgBlocks": 4,
+        "count": 15
+      },
+      "A1.2": {
+        "avgChars": 86.6,
+        "avgBlocks": 4,
+        "count": 15
+      },
+      "A2.1": {
+        "avgChars": 128.2,
+        "avgBlocks": 4,
+        "count": 20
+      },
+      "A2.2": {
+        "avgChars": 140.4,
+        "avgBlocks": 4,
+        "count": 25
+      },
+      "B1.1": {
+        "avgChars": 160.9,
+        "avgBlocks": 4,
+        "count": 30
+      },
+      "B1.2": {
+        "avgChars": 208.6,
+        "avgBlocks": 4.7,
+        "count": 30
+      },
+      "B2.1": {
+        "avgChars": 231.5,
+        "avgBlocks": 4.6,
+        "count": 30
+      },
+      "B2.2": {
+        "avgChars": 237.8,
+        "avgBlocks": 4.7,
+        "count": 35
+      },
+      "C1.1": {
+        "avgChars": 240.1,
+        "avgBlocks": 4.6,
+        "count": 30
+      },
+      "C1.2": {
+        "avgChars": 259.5,
+        "avgBlocks": 4.6,
+        "count": 30
+      }
+    },
+    "questionAnswerPositionDist": {
+      "0": 212,
+      "1": 399,
+      "2": 10,
+      "3": 0
+    },
+    "longestOptionCorrectPct": 89.2
+  },
+  "grammar": {
+    "targetDetailsValid": true,
+    "targetDetailErrors": [],
+    "targetAnomalyCount": 840,
+    "targetAnomaliesSample": [
+      {
+        "id": "G001",
+        "kind": "missing_ko_explanation",
+        "detail": ""
+      },
+      {
+        "id": "G001",
+        "kind": "indep_app_incomplete",
+        "detail": "G001-app"
+      },
+      {
+        "id": "G002",
+        "kind": "missing_ko_explanation",
+        "detail": ""
+      },
+      {
+        "id": "G002",
+        "kind": "indep_app_incomplete",
+        "detail": "G002-app"
+      },
+      {
+        "id": "G003",
+        "kind": "missing_ko_explanation",
+        "detail": ""
+      },
+      {
+        "id": "G003",
+        "kind": "indep_app_incomplete",
+        "detail": "G003-app"
+      },
+      {
+        "id": "G004",
+        "kind": "missing_ko_explanation",
+        "detail": ""
+      },
+      {
+        "id": "G004",
+        "kind": "indep_app_incomplete",
+        "detail": "G004-app"
+      },
+      {
+        "id": "G005",
+        "kind": "missing_ko_explanation",
+        "detail": ""
+      },
+      {
+        "id": "G005",
+        "kind": "indep_app_incomplete",
+        "detail": "G005-app"
+      },
+      {
+        "id": "G006",
+        "kind": "missing_ko_explanation",
+        "detail": ""
+      },
+      {
+        "id": "G006",
+        "kind": "indep_app_incomplete",
+        "detail": "G006-app"
+      },
+      {
+        "id": "G007",
+        "kind": "missing_ko_explanation",
+        "detail": ""
+      },
+      {
+        "id": "G007",
+        "kind": "indep_app_incomplete",
+        "detail": "G007-app"
+      },
+      {
+        "id": "G008",
+        "kind": "missing_ko_explanation",
+        "detail": ""
+      },
+      {
+        "id": "G008",
+        "kind": "indep_app_incomplete",
+        "detail": "G008-app"
+      },
+      {
+        "id": "G009",
+        "kind": "missing_ko_explanation",
+        "detail": ""
+      },
+      {
+        "id": "G009",
+        "kind": "indep_app_incomplete",
+        "detail": "G009-app"
+      },
+      {
+        "id": "G010",
+        "kind": "missing_ko_explanation",
+        "detail": ""
+      },
+      {
+        "id": "G010",
+        "kind": "indep_app_incomplete",
+        "detail": "G010-app"
+      }
+    ],
+    "duplicateKoreanBridgeGroups": 0,
+    "duplicateKoreanBridgeSample": [],
+    "lessonAnomalyCount": 0,
+    "lessonAnomaliesSample": [],
+    "contrastAnomalyCount": 0,
+    "conjugationVerbsCount": 30,
+    "conjugationAdjectivesCount": 8,
+    "conjugationFailuresCount": 0,
+    "conjugationFailuresSample": []
+  },
+  "assessments": {
+    "totalRawIds": 602,
+    "distinctIds": 602,
+    "duplicateAssessmentIds": [],
+    "anomalyCount": 0,
+    "anomaliesSample": [],
+    "unitCorrectIndexDist": {
+      "0": 242,
+      "1": 160,
+      "2": 20,
+      "3": 0
+    },
+    "constrainedProductionCount": 30,
+    "constrainedGradingFailuresCount": 0,
+    "constrainedGradingFailuresSample": [],
+    "isolationLeaksCount": 0,
+    "isolationLeaksSample": [],
+    "retakeOverlapCount": 0,
+    "retakeOverlapSample": []
+  },
+  "runtimeLogicProbes": {
+    "suspendedForecastMismatch": true,
+    "forecastDay0Due": 2,
+    "actualDueQueue": 0,
+    "futureBackupVersionAccepted": true,
+    "invalidBackupDueDateAccepted": true,
+    "staleIndexHtmlMetadata": true,
+    "staleWebManifestMetadata": true
+  },
+  "performanceBenchmarks": {
+    "search5420SentencesMs": 2.69,
+    "searchHits": 240,
+    "dueQueue500RecordsMs": 1.97,
+    "dueQueueCount": 500,
+    "serialize500RecordStateMs": 2.4,
+    "serialized500RecordStateBytes": 152332
+  },
+  "editorialSamples": {
+    "sentences": [
+      {
+        "id": "a11-u07-16",
+        "level": "A1.1",
+        "japanese": "何で空港に行きますか。",
+        "english": "How will you go to the airport?",
+        "korean": "무엇을 타고 공항에 갑니까?"
+      },
+      {
+        "id": "a21-u05-b23-09",
+        "level": "A2.1",
+        "japanese": "もう十分練習したから、今日はこれ以上やらなくてもいいよ。",
+        "english": "You’ve already practiced plenty, so you don’t need to do any more today.",
+        "korean": "이미 충분히 연습했으니까 오늘은 더 이상 안 해도 돼."
+      },
+      {
+        "id": "b12-u06-b23-15",
+        "level": "B1.2",
+        "japanese": "オンライン会議は移動時間を省ける一方で、微妙なニュアンスが伝わりにくい。",
+        "english": "While online meetings save travel time, subtle nuances are harder to convey.",
+        "korean": "온라인 회의는 이동 시간을 줄일 수 있는 반면, 미묘한 뉘앙스가 전달되기 어렵다."
+      },
+      {
+        "id": "b22-u07-b23-26",
+        "level": "B2.2",
+        "japanese": "平日・休日を問わず、この商店街は買い物客でにぎわっている。",
+        "english": "Whether on weekdays or holidays, this shopping street bustles with shoppers.",
+        "korean": "평일과 휴일을 불문하고 이 상점가는 쇼핑객으로 북적이고 있다."
+      },
+      {
+        "id": "c12-u06-b23-06",
+        "level": "C1.2",
+        "japanese": "地道な対話の積み重ねなくして、長年の対立を雪解けへ導くことはできない。",
+        "english": "Without steadily accumulating dialogue, a long-standing conflict cannot be guided toward a thaw.",
+        "korean": "꾸준한 대화의 축적 없이는 오랜 대립을 해빙으로 이끌 수 없다."
+      }
+    ],
+    "readings": [
+      {
+        "id": "read-a11-ex05",
+        "level": "A1.1",
+        "title": "My Host Family in Nara",
+        "blockCount": 4,
+        "firstBlockJa": "奈良のホストファミリーはみんなとても親切です。",
+        "firstBlockKo": "나라의 호스트 패밀리는 모두 아주 친절합니다.",
+        "qCount": 2
+      },
+      {
+        "id": "read-a22-b24-15",
+        "level": "A2.2",
+        "title": "Should We Keep Paper Tickets or Go Fully Digital?",
+        "blockCount": 4,
+        "firstBlockJa": "最近、コンサートや美術館でも、スマホのデジタルチケットがずいぶん増えました。",
+        "firstBlockKo": "최근 콘서트나 미술관에서도 스마트폰 디지털 티켓이 꽤 많이 늘었습니다.",
+        "qCount": 2
+      },
+      {
+        "id": "read-b12-b24-20",
+        "level": "B1.2",
+        "title": "Reflecting on a Year of Bilingual Exchange",
+        "blockCount": 5,
+        "firstBlockJa": "今日で今年度の言語交流会も最終回を迎えました。毎週欠かさず参加してくださった皆さんに心よりお礼を申し上げます。",
+        "firstBlockKo": "오늘로 올해 언어 교류회도 마지막 회를 맞이했습니다. 매주 빠짐없이 참여해 주신 여러분께 진심으로 감사의 말씀을 드립니다.",
+        "qCount": 3
+      },
+      {
+        "id": "read-b22-b24-26",
+        "level": "B2.2",
+        "title": "The Quiet Work of Night-Shift Track Inspectors",
+        "blockCount": 5,
+        "firstBlockJa": "午前一時を過ぎ、終電の赤い尾灯が闇へ消えると、静まり返った高架の上に作業灯の白い光が灯る。",
+        "firstBlockKo": "새벽 1시가 지나 막차의 붉은 미등이 어둠 속으로 사라지면, 고요해진 고가 철로 위로 작업등의 흰 불빛이 켜진다.",
+        "qCount": 3
+      },
+      {
+        "id": "read-c12-b24-21",
+        "level": "C1.2",
+        "title": "Epilogue: Reading Japanese as an Ongoing Conversation With Place and Time",
+        "blockCount": 5,
+        "firstBlockJa": "駅前の短い挨拶や道案内から始まった日本語の読解は、日々の往復を経て、いつしか社説の論証や随筆の余韻に至るまで手が届くようになる。",
+        "firstBlockKo": "역 앞의 짧은 인사와 길 안내로 시작된 일본어 독해는 날마다의 왕복을 거쳐 어느덧 사설의 논증과 수필의 여운에까지 손이 닿게 된다.",
+        "qCount": 3
+      }
+    ],
+    "grammarTargets": [
+      {
+        "id": "G001",
+        "form": "は (topic)",
+        "bridgeEn": "Closely parallels Korean 은/는 in framing topics and expressing contrast.",
+        "bridgeKo": "한국어의 보조사 \"은/는\"과 화제 제시·대조 기능이 매우 유사합니다.",
+        "linkedSentences": 5
+      },
+      {
+        "id": "G090",
+        "form": "〜間に / 〜間",
+        "bridgeEn": "Korean uses \"동안(에)\" loosely for both, whereas Japanese strictly uses に to mark a point event inside the span (間に) vs. om",
+        "bridgeKo": "한국어는 \"동안 / 동안에\"를 비교적 자유롭게 섞어 쓰지만, 일본어는 순간 사건은 「間に」, 전체 기간 지속은 「間」으로 엄격히 구분합니다.",
+        "linkedSentences": 5
+      },
+      {
+        "id": "G185",
+        "form": "〜切る / 〜切れない (aspectual completion)",
+        "bridgeEn": "Corresponds to Korean \"끝까지 다 -하다 / -해 내다\" (〜切る) and \"다 -할 수 없다 / 이루 헤아릴 수 없다\" (〜切れない).",
+        "bridgeKo": "한국어 \"끝까지 다 -하다 / 완전히 -되다\"(〜切る)와 \"도저히 다 -할 수 없다\"(〜切れない)에 잘 대응합니다.",
+        "linkedSentences": 5
+      },
+      {
+        "id": "G295",
+        "form": "〜において",
+        "bridgeEn": "Directly corresponds to Korean formal \"-에 있어서(において)\" and \"-에 있어서의(における)\".",
+        "bridgeKo": "한국어의 격식 문어 \"-에 있어서(において)\"와 \"-에 있어서의(における)\"에 일대일로 대응합니다.",
+        "linkedSentences": 5
+      },
+      {
+        "id": "G420",
+        "form": "Capstone Discourse Integration — Target 4 (総合談話運用)",
+        "bridgeEn": "Just as strong Korean writers edit drafts to remove translationese, sloppy register shifts, and overstated verbs, C1.2 J",
+        "bridgeKo": "한국어 고급 퇴고에서 번역투·문체 혼용·과잉 단정을 다듬듯, 일본어 C1.2 자기 교정은 접속·조응·양태·우치소토·문체 통일의 5축을 체계적으로 검수합니다.",
+        "linkedSentences": 5
+      }
+    ]
+  }
+}

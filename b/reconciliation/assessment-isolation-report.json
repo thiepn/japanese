@@ -1,0 +1,41 @@
+{
+  "generatedAt": "2026-11-28T20:14:10.105Z",
+  "liveCorpusAudit": {
+    "passed": true,
+    "totalAuditedItems": 602,
+    "closedItemsCount": 577,
+    "openTasksCount": 25,
+    "findings": []
+  },
+  "negativeLeakageDetectionProof": {
+    "injectedContaminatedItems": 3,
+    "detectedFindingsCount": 3,
+    "detectorProvenWorking": true,
+    "injectedFindings": [
+      {
+        "itemId": "neg-test-closed-exact",
+        "itemKind": "unit_quick_check",
+        "field": "prompt",
+        "leakType": "normalized_match",
+        "matchedStudySource": "sentence:a11-u01-01",
+        "similarity": 1
+      },
+      {
+        "itemId": "neg-test-open-model",
+        "itemKind": "course_open_task",
+        "field": "modelAnswerJa",
+        "leakType": "exact_match",
+        "matchedStudySource": "reading:a11-u01:a11-u01-line-1",
+        "similarity": 1
+      },
+      {
+        "itemId": "neg-test-grammar-app-leak",
+        "itemKind": "course_open_task",
+        "field": "modelAnswerJa",
+        "leakType": "exact_match",
+        "matchedStudySource": "grammarTarget:G001:G001-app:modelAnswer",
+        "similarity": 1
+      }
+    ]
+  }
+}

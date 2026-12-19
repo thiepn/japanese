@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1.0.0",
+  "sourceApp": "kotoba",
+  "contentVersion": "2026.12.4",
+  "indexFile": "docs/convergence/lexical-identity-index.jsonl",
+  "format": "JSONL (sorted deterministically by canonical lex:jmdict:* id)",
+  "sha256": "bdd116389b19cd47f1540e354be036cb71bba5b29143fc339440104b4b7aa600",
+  "byteSize": 19625340,
+  "counts": {
+    "curatedLexemeCount": 11000,
+    "referenceLexemeCount": 60000,
+    "overlappingLexemeCount": 10997,
+    "curatedOnlyLexemeCount": 3,
+    "distinctUnionLexemeCount": 60003,
+    "entriesWithFormRestrictions": 257
+  },
+  "curatedOnlyEntries": [
+    {
+      "id": "lex:jmdict:2796330",
+      "primaryForm": "嫌い",
+      "primaryReading": "ぎらい",
+      "level": "A1"
+    },
+    {
+      "id": "lex:jmdict:2849347",
+      "primaryForm": "肉",
+      "primaryReading": "しし",
+      "level": "A1"
+    },
+    {
+      "id": "lex:jmdict:2862467",
+      "primaryForm": "眼鏡",
+      "primaryReading": "がんきょう",
+      "level": "A1"
+    }
+  ],
+  "crosswalkGuarantees": {
+    "distinguishesUniqueFormVsConfirmedSemantic": true,
+    "includesCuratedAndReferenceUnion": true,
+    "fabricatedCompanionMappings": false,
+    "note": "Generated exclusively from Kotoba 2026.12.4 packs. Foundations and Bunsho crosswalks must be built during local Codex consolidation when companion repositories are present."
+  }
+}

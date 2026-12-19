@@ -1,0 +1,22 @@
+{
+  "generatedAt": "2026-12-05T16:34:08.311Z",
+  "confirmedDefectsFixedIn31": [
+    "Replaced 20-item contextual grammar cloze bank with 440 contextual cloze items covering 420/420 canonical grammar targets (0 stem-duplicate distractors, 0 polluted expectedAnswers, 0 held-out leakage).",
+    "Replaced 10-item transformation bank with 439 transformations honestly split into 233 authored contextual + 206 verified morphological items.",
+    "Expanded contextual sentence variations from 10 to 233 across A1.1–C1.2.",
+    "Expanded interactive branching dialogues from 10 to 100 scenarios (100/100 with genuine learner_produce turns across A1.1–C1.2).",
+    "Fixed interactive dialogue learner_produce defect: model answer and model audio are strictly hidden prior to learner attempt/reveal; controlled Japanese input logs actual learner response separately from modelAnswerJa; skipped turns never marked correct.",
+    "Replaced runtime boilerplate reading writing templates with 260/260 persisted passage-specific writing tasks with localStorage draft + rubric + reveal-state persistence and repaired splice artifacts.",
+    "Removed unsafe regex truncation from readingQuizCalibration.ts, fixed inverted B2/C1 quiz keys, balanced B2/C1 options, and expanded all 125/125 B2–C1 readings to >= 2 substantive comprehension questions with optional Japanese prompt toggle (questionJa).",
+    "Fixed all 15 CURATED_SENTENCE_ALTERNATIVES keys to reference verified canonical sentence IDs and implemented 5 objective-specific evaluation policies.",
+    "Upgraded Mixed Retrieval to history-aware sampling with 6/8/10/12 size selector, New Varied Session variation, durable size preference, and exact-order checkpoint resume.",
+    "Completed Interaction Maturity & UX Friction Removal across shortcuts, opt-in swipe grading, idempotent recording, stale-feedback invalidation, audio generation tokens, modals, history/return stacks, Global Search, honest empty filters, mobile reading flow, and paginated Review mistakes."
+  ],
+  "inheritedLocalFirstLimitations": [
+    "No runtime LLM/AI semantic grading: open-ended Japanese writing and free conversation turns cannot be semantically auto-graded for arbitrary valid paraphrases; Bunshō honestly classifies unmatched free-form responses as unrecognized or self_assessed with explicit rubrics rather than pretending to auto-grade.",
+    "Browser Web Speech API Japanese TTS voices depend on host OS/browser installation; offline fallback notice is provided when no local Japanese voice is installed.",
+    "Local microphone rehearsal records and replays audio in-browser only and does not compute automated pitch-accent or pronunciation scores.",
+    "Learner progress persists in browser localStorage (bunsho_app_state_v1, schema version 3) without remote cloud sync; JSON Export/Import backup is provided in Settings.",
+    "Curated semantic/register alternative coverage on the 5,420 canonical sentences is expanded for high-variation items and honestly distinguished from exact orthographic/kana recall rather than fabricating synthetic paraphrases across all 5,420 sentences."
+  ]
+}

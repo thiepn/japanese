@@ -1,0 +1,611 @@
+{
+  "generatedAt": "2026-11-29T10:06:25.535Z",
+  "mode": "final",
+  "primaryDestinations": [
+    {
+      "id": "today",
+      "labelEn": "Today",
+      "labelKo": "오늘"
+    },
+    {
+      "id": "learn",
+      "labelEn": "Learn",
+      "labelKo": "학습"
+    },
+    {
+      "id": "practice",
+      "labelEn": "Practice",
+      "labelKo": "연습"
+    },
+    {
+      "id": "review",
+      "labelEn": "Review",
+      "labelKo": "복습"
+    },
+    {
+      "id": "library",
+      "labelEn": "Library",
+      "labelKo": "서재"
+    }
+  ],
+  "protectedCounts": {
+    "courses": 10,
+    "units": 112,
+    "canonicalSentences": 5420,
+    "canonicalReadings": 260,
+    "canonicalGrammarTargets": 420,
+    "canonicalGrammarDetails": 420,
+    "grammarLessons": 112,
+    "grammarContrasts": 40,
+    "originalA1Dialogues": 20,
+    "heldOutAssessmentItems": 602,
+    "assessmentLocalPassages": 5,
+    "courseConstrainedProductionItems": 20
+  },
+  "protectedHashes": {
+    "sentencesA1First620Sha256": "3b84584d0bc8b436ba0f7f9d61b75d60faa76df64fa0f24536e18d34c19f34e6",
+    "sentencesA1First620Prefix16": "3b84584d0bc8b436",
+    "sentencesAllSha256": "99fe5f51dfade014e245bd7b3c7b7fd8eb8828979624babc77b7f7c9f620c24b",
+    "readingsBodySha256": "85911380cae60e4532b5f2d87b447f6b5577995e830c9ed01473c8e7683d5288",
+    "grammarLessonsSha256": "075413b00f622a2d4f822f4de26a12de89c36bf15d9e893c0e51a6286acaaa09",
+    "grammarLessonsPrefix16": "075413b00f622a2d"
+  },
+  "supplementaryPracticeCounts": {
+    "contextualGrammarCloze": 20,
+    "pragmaticTransformations": 10,
+    "deterministicConjugationTransformations": 30,
+    "sentenceVariations": 10,
+    "interactiveDialogueScenarios": 10,
+    "grammarErrorCorrectionItems": 420,
+    "contrastiveGrammarDrills": 80,
+    "provenanceTag": "bunsho_30_supplementary"
+  },
+  "baselineHashMatch": {
+    "sentencesA1Match": true,
+    "sentencesAllMatch": true,
+    "readingsBodyMatch": true,
+    "grammarLessonsMatch": true
+  },
+  "readingsByCourse": {
+    "A1.1": 15,
+    "A1.2": 15,
+    "A2.1": 20,
+    "A2.2": 25,
+    "B1.1": 30,
+    "B1.2": 30,
+    "B2.1": 30,
+    "B2.2": 35,
+    "C1.1": 30,
+    "C1.2": 30
+  },
+  "assessmentIsolation": {
+    "passed": true,
+    "totalAuditedItems": 602,
+    "findingCount": 0
+  },
+  "optionBiasAudit": {
+    "readingQuizzes": {
+      "total": 621,
+      "positionDist": {
+        "0": 212,
+        "1": 399,
+        "2": 10,
+        "3": 0
+      },
+      "longestIsCorrect": 292,
+      "longestIsCorrectPct": 47,
+      "strictlyLongestIsCorrect": 265,
+      "strictlyLongestIsCorrectPct": 42.7,
+      "byLevel": {
+        "A1.1": {
+          "total": 20,
+          "longestCorrect": 9,
+          "pct": 45
+        },
+        "A1.2": {
+          "total": 20,
+          "longestCorrect": 12,
+          "pct": 60
+        },
+        "A2.1": {
+          "total": 40,
+          "longestCorrect": 19,
+          "pct": 47.5
+        },
+        "A2.2": {
+          "total": 50,
+          "longestCorrect": 17,
+          "pct": 34
+        },
+        "B1.1": {
+          "total": 80,
+          "longestCorrect": 38,
+          "pct": 47.5
+        },
+        "B1.2": {
+          "total": 79,
+          "longestCorrect": 33,
+          "pct": 41.8
+        },
+        "B2.1": {
+          "total": 80,
+          "longestCorrect": 35,
+          "pct": 43.8
+        },
+        "B2.2": {
+          "total": 93,
+          "longestCorrect": 42,
+          "pct": 45.2
+        },
+        "C1.1": {
+          "total": 79,
+          "longestCorrect": 41,
+          "pct": 51.9
+        },
+        "C1.2": {
+          "total": 80,
+          "longestCorrect": 46,
+          "pct": 57.5
+        }
+      }
+    },
+    "unitAssessments": {
+      "total": 422,
+      "positionDist": {
+        "0": 242,
+        "1": 160,
+        "2": 20,
+        "3": 0
+      },
+      "longestIsCorrect": 203,
+      "longestIsCorrectPct": 48.1,
+      "strictlyLongestIsCorrect": 68,
+      "strictlyLongestIsCorrectPct": 16.1,
+      "byLevel": {
+        "A1.1": {
+          "total": 26,
+          "longestCorrect": 19,
+          "pct": 73.1
+        },
+        "A1.2": {
+          "total": 26,
+          "longestCorrect": 16,
+          "pct": 61.5
+        },
+        "A2.1": {
+          "total": 35,
+          "longestCorrect": 17,
+          "pct": 48.6
+        },
+        "A2.2": {
+          "total": 40,
+          "longestCorrect": 16,
+          "pct": 40
+        },
+        "B1.1": {
+          "total": 50,
+          "longestCorrect": 20,
+          "pct": 40
+        },
+        "B1.2": {
+          "total": 50,
+          "longestCorrect": 26,
+          "pct": 52
+        },
+        "B2.1": {
+          "total": 55,
+          "longestCorrect": 20,
+          "pct": 36.4
+        },
+        "B2.2": {
+          "total": 55,
+          "longestCorrect": 20,
+          "pct": 36.4
+        },
+        "C1.1": {
+          "total": 45,
+          "longestCorrect": 27,
+          "pct": 60
+        },
+        "C1.2": {
+          "total": 40,
+          "longestCorrect": 22,
+          "pct": 55
+        }
+      }
+    },
+    "courseAssessments": {
+      "total": 60,
+      "positionDist": {
+        "0": 21,
+        "1": 37,
+        "2": 2,
+        "3": 0
+      },
+      "longestIsCorrect": 31,
+      "longestIsCorrectPct": 51.7,
+      "strictlyLongestIsCorrect": 25,
+      "strictlyLongestIsCorrectPct": 41.7,
+      "byLevel": {
+        "A1.1": {
+          "total": 6,
+          "longestCorrect": 5,
+          "pct": 83.3
+        },
+        "A1.2": {
+          "total": 6,
+          "longestCorrect": 1,
+          "pct": 16.7
+        },
+        "A2.1": {
+          "total": 6,
+          "longestCorrect": 2,
+          "pct": 33.3
+        },
+        "A2.2": {
+          "total": 6,
+          "longestCorrect": 4,
+          "pct": 66.7
+        },
+        "B1.1": {
+          "total": 6,
+          "longestCorrect": 3,
+          "pct": 50
+        },
+        "B1.2": {
+          "total": 6,
+          "longestCorrect": 1,
+          "pct": 16.7
+        },
+        "B2.1": {
+          "total": 6,
+          "longestCorrect": 2,
+          "pct": 33.3
+        },
+        "B2.2": {
+          "total": 6,
+          "longestCorrect": 4,
+          "pct": 66.7
+        },
+        "C1.1": {
+          "total": 6,
+          "longestCorrect": 5,
+          "pct": 83.3
+        },
+        "C1.2": {
+          "total": 6,
+          "longestCorrect": 4,
+          "pct": 66.7
+        }
+      }
+    },
+    "proficiencyAssessments": {
+      "total": 40,
+      "positionDist": {
+        "0": 36,
+        "1": 4,
+        "2": 0,
+        "3": 0
+      },
+      "longestIsCorrect": 18,
+      "longestIsCorrectPct": 45,
+      "strictlyLongestIsCorrect": 14,
+      "strictlyLongestIsCorrectPct": 35,
+      "byLevel": {
+        "A1": {
+          "total": 8,
+          "longestCorrect": 2,
+          "pct": 25
+        },
+        "A2": {
+          "total": 8,
+          "longestCorrect": 4,
+          "pct": 50
+        },
+        "B1": {
+          "total": 8,
+          "longestCorrect": 2,
+          "pct": 25
+        },
+        "B2": {
+          "total": 8,
+          "longestCorrect": 5,
+          "pct": 62.5
+        },
+        "C1": {
+          "total": 8,
+          "longestCorrect": 5,
+          "pct": 62.5
+        }
+      }
+    },
+    "placement": {
+      "total": 25,
+      "positionDist": {
+        "0": 15,
+        "1": 10,
+        "2": 0,
+        "3": 0
+      },
+      "longestIsCorrect": 19,
+      "longestIsCorrectPct": 76,
+      "strictlyLongestIsCorrect": 11,
+      "strictlyLongestIsCorrectPct": 44,
+      "byLevel": {
+        "PLACEMENT": {
+          "total": 25,
+          "longestCorrect": 19,
+          "pct": 76
+        }
+      }
+    },
+    "perAttemptPermutationUniformity": {
+      "samplesEvaluated": 1000,
+      "visualPositionCounts": {
+        "0": 250,
+        "1": 273,
+        "2": 231,
+        "3": 246
+      }
+    }
+  },
+  "grammarExampleAudit": {
+    "totalTargets": 420,
+    "totalSentenceLinks": 2078,
+    "verifiedSentenceLinks": 2036,
+    "contextualSentenceLinks": 42,
+    "targetsWithVerifiedSentence": 417,
+    "totalReadingLinks": 840,
+    "verifiedReadingLinks": 807,
+    "targetsWithGrammarLocalExample": 420
+  },
+  "unitReadingAllocation": {
+    "unitsUnderBudgetCount": 30,
+    "totalUnitBudgetGap": 34,
+    "unitsWithDirectOrSharedReading": 112,
+    "courseReadingQuotasSatisfied": true,
+    "authoritativeCollectionQuotasStatus": "SOURCE_UNAVAILABLE",
+    "gaps": [
+      {
+        "unitId": "a11-u06",
+        "level": "A1.1",
+        "planned": 2,
+        "actualDirect": 1,
+        "sharedRelatedCount": 1,
+        "gap": 1
+      },
+      {
+        "unitId": "a11-u08",
+        "level": "A1.1",
+        "planned": 2,
+        "actualDirect": 1,
+        "sharedRelatedCount": 1,
+        "gap": 1
+      },
+      {
+        "unitId": "a12-u01",
+        "level": "A1.2",
+        "planned": 2,
+        "actualDirect": 1,
+        "sharedRelatedCount": 1,
+        "gap": 1
+      },
+      {
+        "unitId": "a12-u03",
+        "level": "A1.2",
+        "planned": 2,
+        "actualDirect": 1,
+        "sharedRelatedCount": 1,
+        "gap": 1
+      },
+      {
+        "unitId": "a12-u05",
+        "level": "A1.2",
+        "planned": 2,
+        "actualDirect": 1,
+        "sharedRelatedCount": 1,
+        "gap": 1
+      },
+      {
+        "unitId": "a12-u09",
+        "level": "A1.2",
+        "planned": 2,
+        "actualDirect": 1,
+        "sharedRelatedCount": 1,
+        "gap": 1
+      },
+      {
+        "unitId": "a21-u10",
+        "level": "A2.1",
+        "planned": 2,
+        "actualDirect": 1,
+        "sharedRelatedCount": 1,
+        "gap": 1
+      },
+      {
+        "unitId": "a21-u12",
+        "level": "A2.1",
+        "planned": 2,
+        "actualDirect": 1,
+        "sharedRelatedCount": 1,
+        "gap": 1
+      },
+      {
+        "unitId": "a22-u03",
+        "level": "A2.2",
+        "planned": 2,
+        "actualDirect": 1,
+        "sharedRelatedCount": 1,
+        "gap": 1
+      },
+      {
+        "unitId": "a22-u06",
+        "level": "A2.2",
+        "planned": 2,
+        "actualDirect": 1,
+        "sharedRelatedCount": 1,
+        "gap": 1
+      },
+      {
+        "unitId": "a22-u09",
+        "level": "A2.2",
+        "planned": 2,
+        "actualDirect": 1,
+        "sharedRelatedCount": 1,
+        "gap": 1
+      },
+      {
+        "unitId": "b11-u07",
+        "level": "B1.1",
+        "planned": 3,
+        "actualDirect": 2,
+        "sharedRelatedCount": 1,
+        "gap": 1
+      },
+      {
+        "unitId": "b11-u09",
+        "level": "B1.1",
+        "planned": 3,
+        "actualDirect": 2,
+        "sharedRelatedCount": 1,
+        "gap": 1
+      },
+      {
+        "unitId": "b11-u10",
+        "level": "B1.1",
+        "planned": 3,
+        "actualDirect": 2,
+        "sharedRelatedCount": 1,
+        "gap": 1
+      },
+      {
+        "unitId": "b11-u11",
+        "level": "B1.1",
+        "planned": 3,
+        "actualDirect": 2,
+        "sharedRelatedCount": 1,
+        "gap": 1
+      },
+      {
+        "unitId": "b11-u12",
+        "level": "B1.1",
+        "planned": 3,
+        "actualDirect": 2,
+        "sharedRelatedCount": 1,
+        "gap": 1
+      },
+      {
+        "unitId": "b12-u07",
+        "level": "B1.2",
+        "planned": 3,
+        "actualDirect": 2,
+        "sharedRelatedCount": 1,
+        "gap": 1
+      },
+      {
+        "unitId": "b12-u10",
+        "level": "B1.2",
+        "planned": 3,
+        "actualDirect": 1,
+        "sharedRelatedCount": 2,
+        "gap": 2
+      },
+      {
+        "unitId": "b12-u11",
+        "level": "B1.2",
+        "planned": 3,
+        "actualDirect": 2,
+        "sharedRelatedCount": 1,
+        "gap": 1
+      },
+      {
+        "unitId": "b12-u12",
+        "level": "B1.2",
+        "planned": 3,
+        "actualDirect": 1,
+        "sharedRelatedCount": 2,
+        "gap": 2
+      },
+      {
+        "unitId": "b21-u10",
+        "level": "B2.1",
+        "planned": 3,
+        "actualDirect": 1,
+        "sharedRelatedCount": 2,
+        "gap": 2
+      },
+      {
+        "unitId": "b21-u12",
+        "level": "B2.1",
+        "planned": 3,
+        "actualDirect": 1,
+        "sharedRelatedCount": 2,
+        "gap": 2
+      },
+      {
+        "unitId": "b22-u02",
+        "level": "B2.2",
+        "planned": 3,
+        "actualDirect": 2,
+        "sharedRelatedCount": 1,
+        "gap": 1
+      },
+      {
+        "unitId": "b22-u03",
+        "level": "B2.2",
+        "planned": 3,
+        "actualDirect": 2,
+        "sharedRelatedCount": 1,
+        "gap": 1
+      },
+      {
+        "unitId": "b22-u08",
+        "level": "B2.2",
+        "planned": 3,
+        "actualDirect": 2,
+        "sharedRelatedCount": 1,
+        "gap": 1
+      },
+      {
+        "unitId": "b22-u10",
+        "level": "B2.2",
+        "planned": 3,
+        "actualDirect": 2,
+        "sharedRelatedCount": 1,
+        "gap": 1
+      },
+      {
+        "unitId": "c11-u01",
+        "level": "C1.1",
+        "planned": 3,
+        "actualDirect": 2,
+        "sharedRelatedCount": 1,
+        "gap": 1
+      },
+      {
+        "unitId": "c11-u04",
+        "level": "C1.1",
+        "planned": 3,
+        "actualDirect": 2,
+        "sharedRelatedCount": 1,
+        "gap": 1
+      },
+      {
+        "unitId": "c12-u03",
+        "level": "C1.2",
+        "planned": 3,
+        "actualDirect": 2,
+        "sharedRelatedCount": 1,
+        "gap": 1
+      },
+      {
+        "unitId": "c12-u04",
+        "level": "C1.2",
+        "planned": 3,
+        "actualDirect": 2,
+        "sharedRelatedCount": 1,
+        "gap": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "manifestVersion": "1.0.0",
+  "unifiedContractVersion": "2.0.0",
+  "premergeProfileVersion": "1.0.0",
+  "standaloneEcosystemContractVersion": "2.0.0",
+  "sourceApp": "kotoba",
+  "legacyAppIds": [
+    "kotoba"
+  ],
+  "generatedAt": "2026-12-15T00:00:00.000Z",
+  "educationalOwnership": {
+    "owns": [
+      "canonical-lexemes-60003-union",
+      "curated-vocabulary-11000-a1-c1",
+      "curated-senses-18422",
+      "reference-dictionary-60000-jmdict",
+      "joyo-kanji-2136-with-kanjivg-strokes",
+      "lexical-morphology-and-deinflection",
+      "collocations-3307-and-nuance-groups-370",
+      "hanja-bridge-and-sense-level-korean-quality",
+      "immersion-passages-155-and-scenarios-60",
+      "fsrs6-lexical-and-kanji-learning-evidence"
+    ],
+    "doesNotOwn": [
+      "kana-script-foundations-and-kana-handwriting",
+      "grammar-curriculum-and-protected-grammar-assessments",
+      "unified-host-shell-and-global-navigation",
+      "unified-indexeddb-database-and-shared-service-worker"
+    ]
+  },
+  "entryPoints": {
+    "standaloneApp": "src/App.tsx",
+    "portableModule": "src/module/index.ts",
+    "embeddedSurface": "src/module/KotobaEmbeddedSurface.tsx",
+    "canonicalLexicalService": "src/convergence/canonicalLexicalService.ts",
+    "lexicalIdentityIndex": "src/convergence/lexicalIdentityIndex.ts",
+    "sharedContractTypes": "src/contracts/unifiedContract.ts",
+    "standaloneEcosystemContract": "src/contracts/ecosystemContract.ts"
+  },
+  "sourceFiles": {
+    "contracts": [
+      "src/contracts/unifiedContract.ts",
+      "src/contracts/ecosystemContract.ts"
+    ],
+    "convergenceAdapters": [
+      "src/convergence/canonicalLexicalService.ts",
+      "src/convergence/contentServiceAdapter.ts",
+      "src/convergence/lexicalIdentityIndex.ts",
+      "src/convergence/schedulerAdapter.ts",
+      "src/convergence/evidenceAdapter.ts",
+      "src/convergence/migrationExport.ts",
+      "src/convergence/routeRegistry.ts",
+      "src/convergence/localizationAdapter.ts"
+    ],
+    "infrastructureBoundaries": [
+      "src/storage/repository.ts",
+      "src/storage/db.ts",
+      "src/services/contentLoader.ts",
+      "src/services/audioService.ts",
+      "src/services/offlineBoundary.ts"
+    ],
+    "portableViewsAndStudios": [
+      "src/module/KotobaEmbeddedSurface.tsx",
+      "src/views/TodayView.tsx",
+      "src/views/AcademyView.tsx",
+      "src/views/DictionaryView.tsx",
+      "src/views/ImmersionView.tsx",
+      "src/views/PracticeView.tsx",
+      "src/views/StudySessionView.tsx",
+      "src/components/WordDetailModal.tsx",
+      "src/components/KanjiDetailModal.tsx",
+      "src/components/v4/V4FluencyStudio.tsx",
+      "src/components/v4/V4CollocationExplorer.tsx",
+      "src/components/v4/BranchingScenarioPlayer.tsx",
+      "src/components/v4/StorySeriesPanel.tsx",
+      "src/components/v4/SpecializedAcademyPanels.tsx",
+      "src/components/v4/MoraPitchLabPanel.tsx",
+      "src/components/retention/KanjiRetentionLabs.tsx",
+      "src/components/retention/VocabRetentionLabs.tsx"
+    ],
+    "crosswalkArtifacts": [
+      "docs/convergence/lexical-identity-index.jsonl",
+      "docs/convergence/LEXICAL_IDENTITY_INDEX_META.json",
+      "scripts/generate_lexical_identity_index.mjs"
+    ]
+  },
+  "exportedInterfaces": [
+    "createKotobaPortableModule",
+    "createKotobaCanonicalLexicalService",
+    "KotobaCanonicalLexicalService",
+    "LexicalKnowledgeLookupService",
+    "LexicalLookupPort",
+    "KotobaLearnerRepository",
+    "ReviewTargetEnvelope",
+    "LearningEvidenceEvent",
+    "CompleteMigrationExport",
+    "CanonicalLexicalIdentityIndex",
+    "KotobaEmbeddedSurface",
+    "KotobaProvider"
+  ],
+  "implementedCapabilities": [
+    "canonical-lexical-authority-headless-service",
+    "canonical-dictionary-union-60003-with-3-curated-only-preserved",
+    "explicit-curated-vs-reference-aggregate-sense-semantics",
+    "deterministic-60003-lexical-identity-index-jsonl",
+    "unique-form-vs-confirmed-semantic-crosswalk-matching",
+    "hardened-companion-ingestion-with-deduplication-and-ledger",
+    "fsrs6-kotoba-exact-target-envelope-and-due-selection",
+    "five-dimensional-scoped-personal-aliases-with-legacy-preservation",
+    "non-retroactive-alias-evidence-safeguard",
+    "portable-domain-views-and-v4-studios",
+    "replaceable-learner-repository-indexeddb-and-in-memory",
+    "complete-user-controlled-migration-export-15-stores-and-attachments",
+    "selective-on-demand-pack-loading-without-eager-60k-dict",
+    "german-ui-chrome-with-honest-english-gloss-fallback",
+    "ability-specific-readonly-learner-knowledge-summary",
+    "shared-reading-prep-mining-and-reference-promotion"
+  ],
+  "contentProfile": {
+    "contentVersion": "2026.12.4",
+    "packCount": 19,
+    "manifestPath": "public/data/manifest.json",
+    "canonicalUnion": {
+      "curatedLexemes": 11000,
+      "curatedSenses": 18422,
+      "referenceLexemes": 60000,
+      "overlappingLexemes": 10997,
+      "curatedOnlyLexemes": 3,
+      "distinctUnionLexemes": 60003,
+      "curatedOnlyIds": [
+        "lex:jmdict:2796330",
+        "lex:jmdict:2849347",
+        "lex:jmdict:2862467"
+      ]
+    },
+    "inventoryCounts": {
+      "joyoKanji": 2136,
+      "examples": 18052,
+      "collocations": 3307,
+      "nuanceGroups": 370,
+      "immersionPassages": 155,
+      "situationalScenarios": 60
+    },
+    "lexicalIdentityIndex": {
+      "path": "docs/convergence/lexical-identity-index.jsonl",
+      "metaPath": "docs/convergence/LEXICAL_IDENTITY_INDEX_META.json",
+      "sha256": "bdd116389b19cd47f1540e354be036cb71bba5b29143fc339440104b4b7aa600",
+      "distinctRecords": 60003,
+      "entriesWithFormRestrictions": 257
+    }
+  },
+  "schedulerProfile": {
+    "schedulerKind": "fsrs6-kotoba",
+    "enginePackage": "ts-fsrs@6.0.0",
+    "schedulerVersion": "ts-fsrs-6.0.0",
+    "lexemeTargetIdFormat": "mt:<entityId>:s<senseIndex>:<ability>",
+    "kanjiTargetIdFormat": "mt:<kanjiId>:<ability>",
+    "preservesSenseAndAbilityIsolation": true,
+    "refusesForeignSchedulerConversion": true
+  },
+  "storageSchema": {
+    "indexedDbName": "kotoba-academy-db",
+    "indexedDbVersion": 1,
+    "learnerSchemaVersion": 2,
+    "standaloneBackupFormatVersion": 2,
+    "localStoragePrefix": "kotoba-",
+    "cachePrefix": "kotoba-content-packs-",
+    "stores": [
+      "preferences",
+      "memoryTargets",
+      "reviewEvents",
+      "exerciseAttempts",
+      "confusions",
+      "lessonProgress",
+      "studySessions",
+      "assessments",
+      "gameResults",
+      "personalDecks",
+      "personalNotes",
+      "customVocab",
+      "savedTexts",
+      "recordings",
+      "contentFlags"
+    ],
+    "migrationExportAdditionalInventory": [
+      "subtitleDocuments",
+      "tokenOverrides",
+      "scopedPersonalAliases",
+      "legacyUnscopedPersonalAliases",
+      "editorialCorrections",
+      "companionExposures",
+      "companionBookmarkRequests",
+      "recordingAttachmentsOptionalBase64"
+    ]
+  },
+  "localizationProfile": {
+    "supportedUiLanguages": [
+      "en",
+      "ko",
+      "de"
+    ],
+    "uiChromeCoverage": {
+      "en": "full",
+      "ko": "full",
+      "de": "full-ui-chrome"
+    },
+    "educationalGlossCoverage": {
+      "en": "curated-11000+ref-60000",
+      "ko": "curated-7258-gradable+ref-49099",
+      "de": "unavailable-honest-fallback-en"
+    },
+    "fabricatesGermanDictionary": false
+  },
+  "offlineAndAudioIsolation": {
+    "lazyAudioInitialization": true,
+    "swRegisteredByPortableModule": false,
+    "hostControllableBaseUrl": true,
+    "hostControllableCacheManagement": true,
+    "eagerlyLoads60kReferenceDictOnStartup": false
+  },
+  "unresolvedIntegrationDependencies": [
+    "Foundations and Bunsho source repositories are not present in this workspace; crosswalk files linking Foundations kana items and Bunsho grammar/sentence items to docs/convergence/lexical-identity-index.jsonl must be generated during local Codex consolidation.",
+    "Unified THIEPN IndexedDB database provisioning, unified host shell routing, cross-app review queue orchestration, shared AudioPort implementation, and unified Service Worker cache coordination belong to the local Codex three-app merge.",
+    "German (de) lexical dictionary gloss curation and German recall grading remain intentionally unauthored; German UI chrome is active with honest English fallback for dictionary meanings until German linguistic datasets are curated."
+  ]
+}

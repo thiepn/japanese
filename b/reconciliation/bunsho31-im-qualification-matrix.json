@@ -1,0 +1,11 @@
+{
+  "generatedAt": "2026-12-05T16:34:08.310Z",
+  "checks": {
+    "protectedBaselineUnchanged": true,
+    "zeroInvalidCuratedAlternativeKeys": true,
+    "all100DialoguesQualify": true,
+    "zeroPollutedClozeAnswers": true,
+    "zeroReadingProductionSpliceArtifacts": true,
+    "zeroHeldOutLeaksAcrossAllBanks": true
+  }
+}

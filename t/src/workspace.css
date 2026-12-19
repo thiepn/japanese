@@ -1,0 +1,249 @@
+@theme {
+  --font-display: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", "Noto Sans KR", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", "Noto Sans KR", "Noto Sans JP", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  :root {
+    --font-display: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", "Noto Sans KR", Georgia, serif;
+    --font-body: "Plus Jakarta Sans", "Noto Sans KR", "Noto Sans JP", system-ui, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+    --font-jp-sans: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+    --font-jp-serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+    --font-jp-brush: "Klee One", "Hiragino Maru Gothic ProN", "YuKyokasho", cursive, sans-serif;
+
+    /* Bright Modern Language App Palette (Light) */
+    --surface-canvas: #F8FAFC;
+    --surface-card: #FFFFFF;
+    --surface-subtle: #F1F5F9;
+    --border-hairline: #E2E8F0;
+    --ink-primary: #0F172A;
+    --ink-secondary: #475569;
+    --ink-muted: #64748B;
+
+    /* Subtle Japanese Pillar Accents */
+    --accent-indigo: #254E8A;
+    --accent-indigo-hover: #1D3F73;
+    --accent-vermilion: #D14334;
+    --accent-pine: #1F7A54;
+    --genko-guide: rgba(148, 163, 184, 0.34);
+  }
+
+  .dark {
+    /* Crisp Deep Slate (Dark) */
+    --surface-canvas: #0B0F17;
+    --surface-card: #131924;
+    --surface-subtle: #1A2232;
+    --border-hairline: #1E293B;
+    --ink-primary: #F8FAFC;
+    --ink-secondary: #94A3B8;
+    --ink-muted: #64748B;
+
+    --accent-indigo: #6EA3F2;
+    --accent-indigo-hover: #86B4F6;
+    --accent-vermilion: #F27B6D;
+    --accent-pine: #4FD19B;
+    --genko-guide: rgba(148, 163, 184, 0.22);
+  }
+
+  html {
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+    background-color: var(--surface-canvas);
+    color: var(--ink-primary);
+  }
+
+  h1, h2 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  button, a, input, select, textarea {
+    outline-color: var(--accent-indigo);
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--accent-indigo);
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-jp-sans {
+  font-family: var(--font-jp-sans);
+  font-feature-settings: "palt" 0;
+}
+
+.font-jp-serif {
+  font-family: var(--font-jp-serif);
+}
+
+.font-jp-brush {
+  font-family: var(--font-jp-brush);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Primary elevated card surface */
+.app-card {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: 1rem;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02);
+}
+
+.dark .app-card {
+  box-shadow: none;
+}
+
+/* Genkōyōshi (田) manuscript square guide — used only in handwriting & stroke modal */
+.jp-genkoyoshi-cell {
+  position: relative;
+  background-image:
+    linear-gradient(to right, transparent calc(50% - 0.5px), var(--genko-guide) calc(50% - 0.5px), var(--genko-guide) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+    linear-gradient(to bottom, transparent calc(50% - 0.5px), var(--genko-guide) calc(50% - 0.5px), var(--genko-guide) calc(50% + 0.5px), transparent calc(50% + 0.5px));
+}
+
+/* Tactile stamp-press micro-animation (compositor-only, honors reduced motion) */
+@keyframes jp-stamp-pop {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.7;
+  }
+  55% {
+    transform: scale(1.16);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.jp-stamp-pop {
+  animation: jp-stamp-pop 190ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Text size preferences */
+html[data-text-size="large"] {
+  font-size: 17.5px;
+}
+
+html[data-text-size="xlarge"] {
+  font-size: 19px;
+}
+
+/* Reduced motion preference (OS or user setting) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html[data-reduced-motion="true"] *,
+html[data-reduced-motion="true"] *::before,
+html[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Prevent accidental scroll on handwriting canvas */
+.touch-drawing-surface {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* 3D Flashcard Flip (compositor-only, honors reduced motion) */
+.fc-perspective {
+  perspective: 1200px;
+}
+
+.fc-card-inner {
+  position: relative;
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fc-card-inner.fc-flipped {
+  transform: rotateY(180deg);
+}
+
+.fc-card-face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.fc-card-back {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fc-card-inner,
+  .fc-card-inner.fc-flipped {
+    transform: none !important;
+  }
+  .fc-card-inner:not(.fc-flipped) .fc-card-back {
+    display: none;
+  }
+  .fc-card-inner.fc-flipped .fc-card-front {
+    display: none;
+  }
+  .fc-card-back {
+    transform: none !important;
+  }
+}
+
+html[data-reduced-motion="true"] .fc-card-inner,
+html[data-reduced-motion="true"] .fc-card-inner.fc-flipped {
+  transform: none !important;
+}
+
+html[data-reduced-motion="true"] .fc-card-inner:not(.fc-flipped) .fc-card-back {
+  display: none;
+}
+
+html[data-reduced-motion="true"] .fc-card-inner.fc-flipped .fc-card-front {
+  display: none;
+}
+
+html[data-reduced-motion="true"] .fc-card-back {
+  transform: none !important;
+}
+
+/* Hide scrollbars cleanly on horizontal mobile tab strips */
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Host-embeddable scoped wrapper: inherits unified host tokens when set, falls back cleanly */
+.thiepn-foundations-scope {
+  font-family: var(--thiepn-font-body, var(--font-body));
+  color: var(--thiepn-ink-primary, var(--ink-primary));
+  background-color: transparent;
+}

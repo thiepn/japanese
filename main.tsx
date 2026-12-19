@@ -1,0 +1,763 @@
+import { Selection } from "./Selection";
+import { CompassPage, SharedBar } from "./Study";
+import "./b/src/workspace.css";
+import "./study.css";
+import "./product.css";
+import { flushSync } from "react-dom";
+import React from "react";
+import { createRoot } from "react-dom/client";
+import { connect, db, failure } from "./repository";
+import { lookup } from "./lookup";
+import { createFoundationsModule } from "./t/src/convergence/foundationsModule";
+import { AppProvider } from "./t/src/context/AppContext";
+import { ErrorBoundary } from "./t/src/components/ErrorBoundary";
+import { createStandaloneAudioPort as kanaAudio } from "./t/src/convergence/hostPorts";
+import { createStandaloneAudioPort as lexicalAudio } from "./k/src/services/audioService";
+import { createStandaloneAudioPort as sentenceAudio } from "./b/src/convergence/audioPort";
+import type {
+  LocalizationProfile,
+  NavigationPort,
+  UiLanguage,
+} from "./t/src/convergence/sharedContract";
+import type { HostServices } from "./b/src/convergence/contract";
+import "./fonts.css";
+
+declare global {
+  interface Window {
+    japaneseLookup: (q: string) => Promise<unknown>;
+    japaneseNavigate: (url: string) => void;
+    japaneseHost?: Awaited<ReturnType<typeof connect>>;
+  }
+}
+const root = createRoot(document.getElementById("root")!);
+document.documentElement.dataset.unified = "true";
+window.addEventListener("storageError", (e) =>
+  window.alert((e as CustomEvent).detail),
+);
+async function boot() {
+  const store = await connect(),
+    d = await db;
+  // Decorate a facade. Assigning methods on a persistence proxy would
+  // enqueue the same write again from inside its own serialized command.
+  store.T = { ...store.T };
+  store.K = { ...store.K };
+  store.B = { ...store.B };
+  window.japaneseHost = store;
+  const previously = await d.get("state", "profile");
+  const settings = (await store.T.loadState()).settings;
+  const wordSettings = (await store.K.loadFullState()).preferences;
+  let answer = wordSettings.learningLanguage;
+  let budget = settings.dailyGoalMinutes;
+  let lastWordBudget = wordSettings.dailyStudyMinutes;
+  let lang: UiLanguage = previously?.uiLanguage ?? settings.locale;
+  let theme = previously?.theme ?? settings.theme;
+  const setTheme = (value: string) => {
+    if (!["light", "dark", "system"].includes(value) || value === theme) return;
+    theme = value;
+    document.documentElement.classList.toggle(
+      "dark",
+      theme === "dark" ||
+        (theme === "system" &&
+          matchMedia("(prefers-color-scheme: dark)").matches),
+    );
+    void d.put("state", profile(), "profile").catch(failure);
+  };
+  function explanation() {
+    const v = store.B.load().settings.translationLanguage;
+    return v === "ko" || v === "en" || v === "de" ? v : lang;
+  }
+  function comparison() {
+    const v = store.B.load().settings.comparisonLanguage;
+    return v && v !== "none" ? v : null;
+  }
+  const profile = (): LocalizationProfile & { theme: string } => ({
+    ...{ voiceURI, voiceSpeed, reduced },
+    theme,
+    uiLanguage: lang,
+    explanationLanguage: explanation(),
+    answerLanguage: answer === "both" ? (lang === "ko" ? "ko" : "en") : answer,
+    comparisonLanguage: comparison(),
+    translationHidden: store.B.load().settings.translationLanguage === "hidden",
+  });
+  const listeners = new Set<(p: LocalizationProfile) => void>();
+  const localization = {
+    getProfile: profile,
+    subscribe(fn: (p: LocalizationProfile) => void) {
+      listeners.add(fn);
+      return () => {
+        listeners.delete(fn);
+      };
+    },
+  };
+  const updateLanguage = (next: UiLanguage) => {
+    if (next === lang) return;
+    lang = next;
+    document.documentElement.lang = lang;
+    window.dispatchEvent(new Event("profilechange"));
+    listeners.forEach((f) => f(profile()));
+    void d.put("state", profile(), "profile").catch(failure);
+  };
+  let reduced = Boolean(previously?.reduced ?? settings.reducedMotion);
+  document.documentElement.toggleAttribute("data-reduced", reduced);
+  window.studyOptions = {
+    read: () => ({
+      theme,
+      voiceURI,
+      voiceSpeed,
+      lang,
+      reduced,
+      explanation:
+        store.B.load().settings.translationLanguage === "hidden"
+          ? "hidden"
+          : explanation(),
+    }),
+    async save(patch) {
+      if (patch.explanation) {
+        const snap = store.B.load();
+        store.B.save({
+          ...snap,
+          settings: {
+            ...snap.settings,
+            translationLanguage: patch.explanation,
+          },
+        });
+        await store.flush();
+        listeners.forEach((fn) => fn(profile()));
+      }
+      if (patch.reduced !== undefined) {
+        reduced = patch.reduced;
+        document.documentElement.toggleAttribute("data-reduced", reduced);
+      }
+      if (patch.voiceURI !== undefined) voiceURI = patch.voiceURI;
+      if (patch.voiceSpeed !== undefined)
+        voiceSpeed = patch.voiceSpeed || undefined;
+      if (patch.theme) setTheme(patch.theme);
+      if (patch.lang) updateLanguage(patch.lang);
+      await d.put("state", profile(), "profile");
+      window.dispatchEvent(new Event("preferences"));
+    },
+    stop: () => audio.stop(),
+    play: () => ta.speak({ text: "日本語を勉強しています。" }),
+  };
+  const wrap = (repo: any, method: string, field: string) => {
+    const save = repo[method];
+    repo[method] = async (value: any) => {
+      const isWord = method === "savePreferences";
+      const chosen = isWord ? value.dailyStudyMinutes : value.dailyGoalMinutes;
+      const explicit =
+        Number.isFinite(chosen) &&
+        chosen !== (isWord ? lastWordBudget : budget);
+      const next = explicit
+        ? Math.max(5, Math.min(120, Math.round(chosen)))
+        : budget;
+      const result = await save({
+        ...value,
+        [isWord ? "dailyStudyMinutes" : "dailyGoalMinutes"]: next,
+      });
+      if (isWord) {
+        answer = value.learningLanguage;
+        lastWordBudget = next;
+        if (next !== budget) {
+          const current = (await store.T.loadState()).settings;
+          await store.T.saveSettings({
+            ...current,
+            locale: value.uiLanguage,
+            dailyGoalMinutes: next,
+          });
+        }
+      }
+      budget = next;
+      // Specialized preferences never replace the global interface choices.
+      if (isWord && value.learningLanguage)
+        await d.put("state", profile(), "profile");
+      return result;
+    };
+  };
+  wrap(store.T, "saveSettings", "locale");
+  wrap(store.K, "savePreferences", "uiLanguage");
+  const bSave = store.B.save;
+  store.B.save = (state) => {
+    if (
+      active === "b" &&
+      state.settings.theme !== store.B.load().settings.theme
+    )
+      setTheme(state.settings.theme);
+    if (active === "b") updateLanguage(state.settings.uiLanguage ?? lang);
+    return bSave(state);
+  };
+  let voiceURI: string = previously?.voiceURI ?? "",
+    voiceSpeed: number | undefined = previously?.voiceSpeed;
+  const native = lexicalAudio(),
+    speech = kanaAudio(),
+    ta: typeof speech = {
+      ...speech,
+      speak(request) {
+        return speech.speak({
+          ...request,
+          preferredVoiceUri: voiceURI || request.preferredVoiceUri,
+          rate: voiceSpeed ?? request.rate,
+        });
+      },
+    },
+    ba = sentenceAudio();
+  const audio: typeof native = {
+    ...native,
+    stop() {
+      native.stop();
+      ta.stop();
+    },
+    speak(text, o) {
+      if (o?.lang && o.lang !== "ja-JP") return native.speak(text, o);
+      return ta.speak({
+        text: o?.reading || text,
+        rate: o?.rate,
+        volume: o?.volume,
+        onEnd: o?.onEnd,
+        onError: o?.onError,
+      });
+    },
+  };
+  let seq = 0;
+  const navigation: NavigationPort = {
+    dispatch(r) {
+      if (r.type === "return-origin") history.back();
+      else if (r.type === "open-dictionary") {
+        if (
+          r.sourceRef?.domain === "assessment" ||
+          r.sourceRef?.kind === "assessment-item"
+        )
+          return { handled: false, strategy: "unhandled" };
+        navigate(
+          "/?module=kotoba&section=dictionary&q=" + encodeURIComponent(r.query),
+        );
+      } else if (r.type === "open-entity") {
+        const e = r.entity;
+        if (e.domain === "assessment" || e.kind === "assessment-item")
+          return { handled: false, strategy: "unhandled" };
+        if (e.domain === "lexical")
+          navigate(
+            "/?module=kotoba&section=dictionary&entity=" +
+              encodeURIComponent(e.id),
+          );
+        else if (e.domain === "foundations")
+          navigate("/?entity=" + encodeURIComponent(e.id));
+        else
+          navigate(
+            "/?module=bunshou&section=" +
+              (e.kind === "grammar-target"
+                ? "grammar"
+                : e.kind === "reading"
+                  ? "reading"
+                  : "sentences") +
+              "&entity=" +
+              encodeURIComponent(e.id),
+          );
+      } else {
+        const name =
+          r.sourceApp === "kotoba"
+            ? "kotoba"
+            : r.sourceApp === "foundations"
+              ? "foundations"
+              : "bunshou";
+        const view =
+          r.type === "open-review"
+            ? "review"
+            : r.type === "open-lesson"
+              ? r.lessonId
+              : (r.mode ?? "practice");
+        navigate("/?module=" + name + "&section=" + encodeURIComponent(view));
+      }
+      return { handled: true, strategy: "host" };
+    },
+  };
+  let pending: Promise<ReturnType<typeof lookup>> | undefined;
+  const lexical = () =>
+    (pending ??= import("./k/src/module")
+      .then(({ createKotobaPortableModule }) => {
+        const K = createKotobaPortableModule({
+          repository: store.K,
+          disableCacheManagement: true,
+          contentBaseUrl: "/",
+          audio,
+        });
+        return lookup(K.canonicalService);
+      })
+      .catch((e) => {
+        pending = undefined;
+        throw e;
+      }));
+  const lex: ReturnType<typeof lookup> = {
+    async lookupSurface(q) {
+      return (await lexical()).lookupSurface(q);
+    },
+  };
+  window.japaneseLookup = (q) => lex.lookupSurface({ surface: q });
+  const bHost: HostServices = {
+    embedded: true,
+    sharedLocalization: localization,
+    sharedNavigation: navigation,
+    sharedLexicalLookup: lex,
+    onSharedEvidence: (e) => void store.evidence(e).catch(failure),
+    audio: {
+      ...ba,
+      speak(o) {
+        audio.stop();
+        ta.speak({ ...o, preferredVoiceUri: o.preferredVoiceURI });
+        return ++seq;
+      },
+    },
+  };
+
+  const bindings = {
+    repository: store.T,
+    localizationPort: localization,
+    lexicalLookupPort: lex,
+    evidenceSink: { emit: store.evidence },
+    audioPort: ta,
+  };
+  const F = createFoundationsModule(bindings);
+  history.scrollRestoration = "manual";
+  const progress = document.createElement("progress");
+  progress.className = "route-progress";
+  progress.hidden = true;
+  progress.setAttribute("aria-label", "Loading");
+  document.body.append(progress);
+  window.addEventListener("storageError", () => {
+    progress.hidden = true;
+  });
+  window.addEventListener("preferences", () => {
+    if (active === "home") void activate().catch(failure);
+  });
+  document.addEventListener(
+    "keydown",
+    (event) => {
+      if (event.isComposing || event.keyCode === 229) return;
+      if (
+        (event.key.toLowerCase() === "k" && (event.ctrlKey || event.metaKey)) ||
+        (event.key === "/" &&
+          !(event.target as Element)?.closest?.(
+            "input,textarea,select,[contenteditable=true]",
+          ))
+      ) {
+        if (document.querySelector("[data-assessment],dialog[open]")) return;
+        event.stopImmediatePropagation();
+        event.preventDefault();
+        window.dispatchEvent(new Event("find-study"));
+      }
+    },
+    true,
+  );
+
+  type Scene = {
+    node: React.ReactNode;
+
+    top: number;
+    path: string;
+  };
+  const scenes = new Map<string, Scene>();
+  let activeSlot = "",
+    active = "",
+    serial = 0;
+  type Route = {
+    key: string;
+    path: string;
+    section: string;
+    params: URLSearchParams;
+    slot: string;
+    entries: [string, Scene][];
+  };
+  let mounted = false;
+  let showRoute: React.Dispatch<React.SetStateAction<Route>>;
+  function ProductShell({ initial }: { initial: Route }) {
+    const [{ key, path, section, params, entries, slot }, setRoute] =
+      React.useState(initial);
+    React.useLayoutEffect(() => {
+      showRoute = setRoute;
+    }, []);
+    return (
+      <>
+        {
+          <SharedBar
+            key="primary"
+            page={
+              params.get("view") ??
+              (key === "home"
+                ? "today"
+                : section === "settings"
+                  ? "settings"
+                  : section === "review"
+                    ? "review"
+                    : ["practice", "workout", "games"].includes(section)
+                      ? "practice"
+                      : ["dictionary", "immersion"].includes(section)
+                        ? "library"
+                        : "learn")
+            }
+            lang={lang}
+            change={(next) => {
+              updateLanguage(next);
+              void activate().catch(failure);
+            }}
+          />
+        }
+        {key !== "home" && (
+          <Selection key={"selection-" + path} service={lex} />
+        )}
+        {Array.from(entries, ([id, entry]) => (
+          <React.Activity
+            key={id === "k" ? id : id + entry.path}
+            mode={id === slot ? "visible" : "hidden"}
+          >
+            <ErrorBoundary>{entry.node}</ErrorBoundary>
+          </React.Activity>
+        ))}
+      </>
+    );
+  }
+  function navigate(url: string) {
+    const next = new URL(url, location.href);
+    if (next.origin !== location.origin) return;
+    if (next.href === location.href) return;
+    history.replaceState({ ...history.state, studyScroll: scrollY }, "");
+    history.pushState(null, "", next);
+    void activate().catch(failure);
+  }
+  window.japaneseNavigate = navigate;
+  window.addEventListener("unhandledrejection", (event) => {
+    if (event.reason?.name === "QuotaExceededError") failure(event.reason);
+  });
+  document.addEventListener("click", (event) => {
+    if (
+      event.defaultPrevented ||
+      event.button ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    )
+      return;
+    const link =
+      event.target instanceof Element ? event.target.closest("a[href]") : null;
+    if (!(link instanceof HTMLAnchorElement) || link.download) return;
+    const u = new URL(link.href);
+    if (
+      u.origin === location.origin &&
+      u.pathname === "/" &&
+      (["kotoba", "bunshou", "bunsho", "foundations"].includes(
+        u.searchParams.get("module") ?? "",
+      ) ||
+        (active !== "t" && !u.search && !u.hash))
+    ) {
+      event.preventDefault();
+      navigate(u.href);
+    }
+  });
+  window.addEventListener(
+    "popstate",
+    (e) => {
+      if (
+        scenes.get(activeSlot)?.path === location.pathname + location.search &&
+        !(
+          location.pathname + location.search === "/" &&
+          (active === "home") === Boolean(location.hash)
+        )
+      )
+        return;
+      e.stopImmediatePropagation();
+      void activate().catch(failure);
+    },
+    true,
+  );
+  let courseModule:
+    | ReturnType<
+        typeof import("./b/src/convergence/createBunshoModule").createBunshoModule
+      >
+    | undefined;
+  async function activate() {
+    const token = ++serial;
+    progress.hidden = false;
+    const restoreTop = history.state?.studyScroll ?? 0;
+    const restore = () => {
+      if (token === serial) window.scrollTo(0, restoreTop);
+    };
+
+    const params = new URLSearchParams(location.search);
+    const section = params.get("section") ?? "";
+    const domain =
+      params.get("module") || (location.hash ? "foundations" : "study");
+    const path = location.pathname + location.search;
+    const key =
+      domain === "study"
+        ? "home"
+        : domain === "kotoba"
+          ? "k"
+          : domain === "bunshou" || domain === "bunsho"
+            ? "b"
+            : "t";
+    // Keep interactive course pages alive for temporary reference visits.
+    // Review and settings always use the current repository snapshot.
+    const retain =
+      key === "b" &&
+      [
+        "reading",
+        "grammar",
+        "sentences",
+        "practice",
+        "courses",
+        "dialogues",
+        "library",
+      ].includes(section) &&
+      !params.has("assess");
+    const slot = retain ? "course:" + path : key;
+    const old = scenes.get(activeSlot);
+    if (old) old.top = scrollY;
+    audio.stop();
+    const warm =
+      key === "k"
+        ? Promise.all([import("./k/src/module"), import("./k/src/Workspace")])
+        : key === "b"
+          ? Promise.all([
+              import("./b/src/convergence/createBunshoModule"),
+              import("./b/src/Workspace"),
+            ])
+          : key === "t"
+            ? import("./t/src/Workspace")
+            : null;
+    await Promise.all([store.flush(), warm]);
+    if (token !== serial) return;
+    if (key === "k" || key === "b") await store.shareTexts(key);
+    if (token !== serial) return;
+    const visualTheme =
+      theme === "system"
+        ? matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light"
+        : theme;
+    if (key === "t") {
+      const current = (await store.T.loadState()).settings;
+      if (current.theme !== theme || current.locale !== lang)
+        await store.T.saveSettings({ ...current, theme, locale: lang });
+    }
+    if (key === "k") {
+      const current = (await store.K.loadFullState()).preferences;
+      const nextTheme = ["sepia", "high-contrast"].includes(current.theme)
+        ? current.theme
+        : theme;
+      if (
+        current.theme !== nextTheme ||
+        current.uiLanguage !== lang ||
+        current.dailyStudyMinutes !== budget
+      )
+        await store.K.savePreferences({
+          ...current,
+          theme: nextTheme,
+          dailyStudyMinutes: budget,
+          uiLanguage: lang,
+        });
+    }
+    if (key === "b") {
+      const snapshot = store.B.load();
+      if (
+        snapshot.settings.uiLanguage !== lang ||
+        snapshot.settings.theme !== visualTheme
+      ) {
+        store.B.save({
+          ...snapshot,
+          settings: {
+            ...snapshot.settings,
+            theme: visualTheme,
+            uiLanguage: lang,
+            translationLanguage: snapshot.settings.translationLanguage ?? lang,
+          },
+        });
+      }
+    }
+    const previous = scenes.get(slot);
+    if (token !== serial) return;
+    if (!previous || previous.path !== path) {
+      let node: React.ReactNode;
+      if (key === "home") {
+        node = <CompassPage page={params.get("view") ?? "today"} />;
+      } else if (domain === "kotoba") {
+        // Keep the earlier host collection available through Kotoba's original deck and reading views.
+        const items: Array<{ text: string; id?: string; context?: string }> =
+          (await d.get("state", "collection")) ?? [];
+        if (items.length && !(await d.get("state", "native-collection-v1"))) {
+          const now = new Date().toISOString(),
+            state = await store.K.loadFullState();
+          const ids = items.flatMap((item) => (item.id ? [item.id] : []));
+          if (
+            ids.length &&
+            !state.personalDecks.some((deck) => deck.id === "c03-saved")
+          ) {
+            await store.K.savePersonalDeck({
+              id: "c03-saved",
+              name: "THIEPN",
+              itemIds: [...new Set(ids)],
+              tags: [],
+              createdAt: now,
+              updatedAt: now,
+            });
+          }
+          for (const [index, item] of items.entries()) {
+            if (item.id && !item.context) continue;
+            const id = "c03-passage-" + index;
+            if (!state.savedTexts.some((t) => t.id === id))
+              await store.K.savePersonalText({
+                id,
+                title: item.text,
+                text: item.context || item.text,
+                source: "THIEPN",
+                scrollPosition: 0,
+                minedIds: item.id ? [item.id] : [],
+                createdAt: now,
+                updatedAt: now,
+              });
+          }
+          await d.put("state", true, "native-collection-v1");
+        }
+        const { KotobaProvider, p05 } = await import("./k/src/module");
+        const { KotobaWorkspace } = await import("./k/src/Workspace");
+
+        const q =
+          params.get("entity") ?? params.get("q") ?? params.get("query");
+        if (q && params.has("entity")) await lex.lookupSurface({ surface: q });
+        node = (
+          <KotobaProvider
+            host={{
+              embedded: true,
+              originalWorkspace: true,
+              disableDocumentSideEffects: true,
+              repository: store.K,
+              disableCacheManagement: true,
+              contentBaseUrl: "/",
+              audio,
+              navigation: p05.navigation(navigation),
+              localization: {
+                ...p05.localization(localization),
+                getPreferences: () => ({
+                  ...p05.localization(localization).getPreferences?.(),
+                  answerLanguage: answer,
+                }),
+              },
+              evidenceSink: store.evidence,
+              initialTab: [
+                "today",
+                "academy",
+                "practice",
+                "dictionary",
+                "immersion",
+                "settings",
+              ].includes(history.state?.wordTab)
+                ? history.state.wordTab
+                : section === "dictionary"
+                  ? "dictionary"
+                  : section === "settings"
+                    ? "settings"
+                    : ["kanji", "hanja", "vocabulary"].includes(section)
+                      ? "academy"
+                      : section === "immersion"
+                        ? "immersion"
+                        : section === "practice"
+                          ? "practice"
+                          : ["review", "today", "progress", "resume"].includes(
+                                section,
+                              )
+                            ? "today"
+                            : "academy",
+            }}
+          >
+            <KotobaWorkspace path={path} />
+          </KotobaProvider>
+        );
+      } else if (domain === "bunshou" || domain === "bunsho") {
+        const { createBunshoModule } =
+          await import("./b/src/convergence/createBunshoModule");
+        const B = (courseModule ??= createBunshoModule(bHost, {
+          repository: store.B,
+        }));
+        const { BunshoHostProvider } =
+          await import("./b/src/convergence/BunshoHostContext");
+        const { BunshoWorkspace } = await import("./b/src/Workspace");
+        node = (
+          <BunshoHostProvider services={bHost}>
+            <BunshoWorkspace
+              repository={store.B}
+              section={section}
+              createController={B.shared.embedded.createController}
+              emit={bHost.onSharedEvidence!}
+            />
+          </BunshoHostProvider>
+        );
+      } else {
+        const { FoundationsWorkspace } = await import("./t/src/Workspace");
+        node = (
+          <ErrorBoundary>
+            <AppProvider hostBindings={bindings}>
+              <FoundationsWorkspace />
+            </AppProvider>
+          </ErrorBoundary>
+        );
+      }
+      if (token !== serial) return;
+      if (retain) {
+        const inactive = [...scenes.keys()].filter(
+          (k) => k.startsWith("course:") && k !== activeSlot,
+        );
+        if (inactive.length >= 5) scenes.delete(inactive[0]);
+      }
+      scenes.set(slot, { node, top: 0, path });
+    }
+    const scene = scenes.get(slot)!;
+    activeSlot = slot;
+    if (retain) {
+      scenes.delete(slot);
+      scenes.set(slot, scene);
+    }
+    active = key;
+    document.documentElement.dataset.workspace = key;
+    document.body.className = "study-body";
+    document.title = "THIEPN Japanese";
+    document.documentElement.lang = lang;
+    document.documentElement.classList.toggle("dark", visualTheme === "dark");
+    document.documentElement.removeAttribute("data-theme");
+    document.documentElement.removeAttribute("data-season");
+    document.documentElement.style.removeProperty("--jp-scale");
+    progress.hidden = true;
+    const next = {
+      key,
+      slot,
+      path,
+      section,
+      params,
+      entries: Array.from(scenes),
+    };
+    if (!mounted) {
+      flushSync(() => root.render(<ProductShell initial={next} />));
+      mounted = true;
+    } else flushSync(() => showRoute(next));
+    window.scrollTo(0, restoreTop || scene.top);
+    if (restoreTop) requestAnimationFrame(restore);
+    if (
+      old &&
+      old !== scene &&
+      (document.activeElement === document.body ||
+        !document.activeElement?.getClientRects().length)
+    ) {
+      const main = [...document.querySelectorAll("main")].find(
+        (x) => x.getClientRects().length,
+      );
+      if (main) {
+        main.tabIndex = -1;
+        main.focus({ preventScroll: true });
+      }
+    }
+  }
+  await activate();
+  if (import.meta.env.PROD && "serviceWorker" in navigator)
+    navigator.serviceWorker.register("/sw.js").catch(failure);
+}
+boot().catch((error) => {
+  console.error(error);
+  root.render(<pre>{String(error)}</pre>);
+});

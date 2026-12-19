@@ -1,0 +1,303 @@
+{
+  "contentVersion": "2026.12.4",
+  "builtAt": "2026-12-07T16:06:36.947268+00:00",
+  "counts": {
+    "curatedVocabTotal": 11000,
+    "curatedByLevel": {
+      "A1": 800,
+      "A2": 1200,
+      "B1": 2000,
+      "B2": 3000,
+      "C1": 4000
+    },
+    "singleWords": 10835,
+    "multiwordExpressions": 165,
+    "totalSenses": 18422,
+    "totalExamples": 18052,
+    "totalLessons": 1026,
+    "joyoKanji": 2136,
+    "kanjiWithStrokeOrder": 2136,
+    "kanjiWithKoreanHangul": 2134,
+    "kanjiWithKoreanMeaning": 2130,
+    "referenceDictionaryTotal": 60000,
+    "referenceDictionaryWithKorean": 49099,
+    "immersionPassages": 155,
+    "immersionSeries": 10,
+    "comparisonGroups": 370,
+    "practicalExpressions": 127,
+    "situationalScenarios": 60,
+    "branchingScenarios": 15,
+    "curatedPitchContrasts": 100,
+    "moraContrastDrills": 40,
+    "counters": 30,
+    "mimetics": 130,
+    "idioms": 100,
+    "affixes": 18,
+    "semanticDomains": 19,
+    "collocationCatalogItems": 3307,
+    "curatedCollocations": 557,
+    "tatoebaAttestedCollocations": 2750
+  },
+  "qualityStats": {
+    "a1AnchorsMatched": 287,
+    "a1AnchorsTotal": 289,
+    "koreanQualityBreakdown": {
+      "curated-override": 1124,
+      "direct-wiktionary-pos-matched": 4878,
+      "hanja-corroborated": 1256,
+      "english-mediated-unverified": 3742
+    },
+    "koreanGradableEntries": 7258,
+    "koreanGradableByLevel": {
+      "A1": 800,
+      "A2": 1200,
+      "B1": 2000,
+      "B2": 1710,
+      "C1": 1548
+    },
+    "koreanFullSenseGradableEntries": 4492,
+    "koreanFullSenseGradableByLevel": {
+      "A1": 330,
+      "A2": 644,
+      "B1": 1321,
+      "B2": 1142,
+      "C1": 1055
+    },
+    "koreanGradableSensesTotal": 7778,
+    "entriesWithExamples": 10293,
+    "entriesWithMultiExamples": 7316,
+    "clozeEligibleExamples": 17920,
+    "authoredBilingualExamples": 30,
+    "tatoebaDirectExamples": 11553,
+    "tatoebaCorpusExamples": 6469,
+    "syntheticTemplateExamples": 0,
+    "entriesWithCollocations": 2186,
+    "entriesWithTypedRelations": 7489,
+    "totalTypedRelationLinks": 26110,
+    "coherentImmersionPassages": 155
+  },
+  "packs": [
+    {
+      "id": "curriculum",
+      "labelEn": "Curriculum Structure & Units",
+      "labelKo": "커리큘럼 구조 및 유닛",
+      "path": "data/curriculum.json",
+      "sizeBytes": 512562,
+      "sha256": "62833cdba3dd8bbd773d8167a8d8cd3c5f2c5d834633174d2e7d4cc54606b4da",
+      "entryCount": 1026,
+      "tier": "core"
+    },
+    {
+      "id": "vocab-a1",
+      "labelEn": "A1 Foundations Vocabulary",
+      "labelKo": "A1 입문 기초 어휘",
+      "path": "data/vocab-a1.json",
+      "sizeBytes": 1967213,
+      "sha256": "debde64224208aa6cddf45b7c2152ccecd7e75662c17b84d867ad36bffd34f95",
+      "entryCount": 800,
+      "tier": "core"
+    },
+    {
+      "id": "vocab-a2",
+      "labelEn": "A2 Everyday Vocabulary",
+      "labelKo": "A2 일상 자립 어휘",
+      "path": "data/vocab-a2.json",
+      "sizeBytes": 2620302,
+      "sha256": "2e9157134a07bf60c59fbafc358daa40d54711976104c2e9a0220ebc42194c8f",
+      "entryCount": 1200,
+      "tier": "core"
+    },
+    {
+      "id": "vocab-b1",
+      "labelEn": "B1 Intermediate Vocabulary",
+      "labelKo": "B1 중급 어휘",
+      "path": "data/vocab-b1.json",
+      "sizeBytes": 4931901,
+      "sha256": "42b4f765ab777d6e3dc360aa6abf579db913515d6472e829bb58aa4545be2f15",
+      "entryCount": 2000,
+      "tier": "optional"
+    },
+    {
+      "id": "vocab-b2",
+      "labelEn": "B2 Upper-Intermediate Vocabulary",
+      "labelKo": "B2 중상급 어휘",
+      "path": "data/vocab-b2.json",
+      "sizeBytes": 7049895,
+      "sha256": "254ad482ca042c7ed22316f934ca7e219991b51e34feded4f92ab6d2cb56ecde",
+      "entryCount": 3000,
+      "tier": "optional"
+    },
+    {
+      "id": "vocab-c1",
+      "labelEn": "C1 Advanced Vocabulary",
+      "labelKo": "C1 고급 어휘",
+      "path": "data/vocab-c1.json",
+      "sizeBytes": 8221694,
+      "sha256": "3f83e36ab7ce5a7ad1eef95d46309329b0966d0ffcac6bf4b82d84981fef1fbe",
+      "entryCount": 4000,
+      "tier": "optional"
+    },
+    {
+      "id": "kanji-joyo",
+      "labelEn": "Complete 2,136 Jōyō Kanji",
+      "labelKo": "상용한자 2,136자 전체",
+      "path": "data/kanji-joyo.json",
+      "sizeBytes": 1584580,
+      "sha256": "547639635e6594d43e204557ed297492b3aeb2a9a66119ec2104ce409626832b",
+      "entryCount": 2136,
+      "tier": "core"
+    },
+    {
+      "id": "kanjivg-strokes",
+      "labelEn": "KanjiVG Stroke Order Data",
+      "labelKo": "KanjiVG 필순 벡터 데이터",
+      "path": "data/kanjivg-strokes.json",
+      "sizeBytes": 1916603,
+      "sha256": "3a4995da3820acab6f12f23cb26b5cc7e6fab0ac5fef3aa4cdcbcd793ef68c9e",
+      "entryCount": 2136,
+      "tier": "optional"
+    },
+    {
+      "id": "immersion",
+      "labelEn": "Coherent Graded Reading, Dialogues & Story Series",
+      "labelKo": "단계별 통합 독해·대화문·연속 스토리",
+      "path": "data/immersion.json",
+      "sizeBytes": 694045,
+      "sha256": "fd12e3bae90067d1001d977ec7033d8d0ee70ef80f15a42c771a1a118594382b",
+      "entryCount": 155,
+      "tier": "core"
+    },
+    {
+      "id": "relations",
+      "labelEn": "370 Nuance Comparisons & Hanja Bridges",
+      "labelKo": "370종 어휘 뉘앙스 비교 및 한자어 브리지",
+      "path": "data/relations.json",
+      "sizeBytes": 407496,
+      "sha256": "8d9f4cdfd933a37f96bc54bbd6e2d3e2e538925f7fd8e4b7394cf46aef17bae5",
+      "entryCount": 370,
+      "tier": "core"
+    },
+    {
+      "id": "intelligence",
+      "labelEn": "Practical Expressions, 100 Tokyo Pitch Contrasts & Domains",
+      "labelKo": "실용 표현·도쿄 표준 피치 100대조·19개 영역",
+      "path": "data/intelligence.json",
+      "sizeBytes": 344678,
+      "sha256": "f9ed9687feb03932a5eca8b16f76988e2048de47f2afa340d7258acd5fd63f3f",
+      "entryCount": 227,
+      "tier": "core"
+    },
+    {
+      "id": "v4-collocations",
+      "labelEn": "V4 Full Curated & Tatoeba-Attested Collocations",
+      "labelKo": "V4 엄선·코퍼스 검증 연어 대사전",
+      "path": "data/v4-collocations.json",
+      "sizeBytes": 1447870,
+      "sha256": "02e75e7608b8283a867211da67c1fb3490b9a75eb2de2809ee20af0b50d261c4",
+      "entryCount": 3307,
+      "tier": "v4"
+    },
+    {
+      "id": "v4-scenarios",
+      "labelEn": "V4 60 Situational Scenarios & 12 Branching Dialogues",
+      "labelKo": "V4 60개 실전 시나리오 및 12개 분기 회화",
+      "path": "data/v4-scenarios.json",
+      "sizeBytes": 95341,
+      "sha256": "d1cd69739d1bb1cdb24b9c754a91614d9406a12faaf8f39e5c18add87a517dc4",
+      "entryCount": 75,
+      "tier": "v4"
+    },
+    {
+      "id": "v4-specialized",
+      "labelEn": "V4 Counters, Mimetics, Idioms, Affixes & Mora Drills",
+      "labelKo": "V4 조수사·의성어·관용구·접사·모라 훈련",
+      "path": "data/v4-specialized.json",
+      "sizeBytes": 214036,
+      "sha256": "177965f4ac4f4d531f4d69cc3b9044453e0fb9f717924247cfe7a25c10615a5c",
+      "entryCount": 318,
+      "tier": "v4"
+    },
+    {
+      "id": "v4-immersion-series",
+      "labelEn": "V4 10 Connected Multi-Episode Story Series",
+      "labelKo": "V4 10개 연속 에피소드 스토리 시리즈",
+      "path": "data/v4-immersion-series.json",
+      "sizeBytes": 8288,
+      "sha256": "a725372771b0be84c2844d774ba10ca4b6efb6d8ba9b7fb42104e4f500894299",
+      "entryCount": 10,
+      "tier": "v4"
+    },
+    {
+      "id": "dict-ref-0",
+      "labelEn": "Reference Dictionary Pack 1 (Common)",
+      "labelKo": "대사전 팩 1 (상용)",
+      "path": "data/dict-ref-0.json",
+      "sizeBytes": 2854151,
+      "sha256": "5a932d078f1cfc682535531833160378e9edfbc513c59b48011a8b215a06f90d",
+      "entryCount": 15000,
+      "tier": "reference"
+    },
+    {
+      "id": "dict-ref-1",
+      "labelEn": "Reference Dictionary Pack 2",
+      "labelKo": "대사전 팩 2",
+      "path": "data/dict-ref-1.json",
+      "sizeBytes": 2899106,
+      "sha256": "1280a47b444c1123d04ce641d165610c0ad110459ce279aa40c42954de8fd003",
+      "entryCount": 15000,
+      "tier": "reference"
+    },
+    {
+      "id": "dict-ref-2",
+      "labelEn": "Reference Dictionary Pack 3",
+      "labelKo": "대사전 팩 3",
+      "path": "data/dict-ref-2.json",
+      "sizeBytes": 2780294,
+      "sha256": "5bc47fc51e7377011ab25d98b44647de6f51a01ffb1d3093411914e922c32272",
+      "entryCount": 15000,
+      "tier": "reference"
+    },
+    {
+      "id": "dict-ref-3",
+      "labelEn": "Reference Dictionary Pack 4",
+      "labelKo": "대사전 팩 4",
+      "path": "data/dict-ref-3.json",
+      "sizeBytes": 2866044,
+      "sha256": "ac36767b86ed1f5d46facacd0bf8e02135dff20631b8f76ea38cb0116acbfdac",
+      "entryCount": 15000,
+      "tier": "reference"
+    }
+  ],
+  "attributions": [
+    {
+      "name": "EDRDG JMdict / Tanaka-Tatoeba Examples",
+      "version": "3.6.2",
+      "license": "CC-BY-SA 4.0",
+      "url": "https://www.edrdg.org/jmdict/j_jmdict.html"
+    },
+    {
+      "name": "EDRDG KANJIDIC2 & KRADFILE",
+      "version": "3.6.2",
+      "license": "CC-BY-SA 4.0",
+      "url": "https://www.edrdg.org/wiki/index.php/KANJIDIC_Project"
+    },
+    {
+      "name": "KanjiVG Stroke Order Project",
+      "version": "r20260714",
+      "license": "CC-BY-SA 3.0",
+      "url": "https://kanjivg.tagaini.net/"
+    },
+    {
+      "name": "Unicode Unihan Database",
+      "version": "Unicode 16.0",
+      "license": "Unicode License v3",
+      "url": "https://unicode.org/charts/unihan.html"
+    },
+    {
+      "name": "Wiktionary Korean & English Extracts (via Kaikki)",
+      "version": "2026 snapshot",
+      "license": "CC-BY-SA 4.0",
+      "url": "https://kaikki.org/"
+    }
+  ]
+}

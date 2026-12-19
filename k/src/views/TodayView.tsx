@@ -1,0 +1,590 @@
+import React, { useMemo } from 'react';
+import {
+  ArrowRight,
+  BookOpen,
+  Calendar,
+  Compass,
+  ExternalLink,
+  FileText,
+  HeartPulse,
+  Layers,
+  Play,
+  RotateCcw,
+  Sparkles,
+  Target,
+} from 'lucide-react';
+import { useKotoba } from '../context/KotobaContext';
+import { MascotCompanion } from '../components/MascotCompanion';
+import { ECOSYSTEM_LINKS } from '../config/ecosystem';
+import { contentService } from '../services/contentLoader';
+import { LEARNING_GOAL_PRESETS, recommendNextVocabulary } from '../engine/lexicalIntelligence';
+import { buildPathwayBlueprint, recommendNextDepthAction } from '../engine/fluencyPathways';
+import { buildActiveLeechQueue } from '../engine/vocabRetention';
+import { ReviewHeatmap } from '../components/qol/ReviewHeatmap';
+import type { LearningGoalPreset } from '../types/learner';
+import heroStudioImg from '../assets/images/hero_kotoba_studio_1795269971304.jpg';
+
+export const TodayView: React.FC = () => {
+  const {
+    t,
+    preferences,
+    plan,
+    analytics,
+    sessions,
+    curriculum,
+    manifest,
+    memoryTargets,
+    reviewEvents,
+    confusions,
+    savedTexts,
+    loadedLevels,
+    launchStudy,
+    setActiveTab,
+    ensureLevelLoaded,
+    setActiveGoalPreset,
+    setInspectedWordId,
+    openPracticeLab,
+  } = useKotoba();
+
+  const isKo = preferences.uiLanguage === 'ko';
+
+  // Find most recent interrupted (uncompleted) session checkpoint
+  const interruptedSession = useMemo(() => {
+    const open = sessions
+      .filter((s) => !s.completedAt && s.currentIndex < s.queue.length)
+      .sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime());
+    return open[0] || null;
+  }, [sessions]);
+
+  const activeGoalMeta = useMemo(
+    () =>
+      LEARNING_GOAL_PRESETS.find((g) => g.id === preferences.activeGoalPreset) ||
+      LEARNING_GOAL_PRESETS[0],
+    [preferences.activeGoalPreset]
+  );
+
+  // V3 Knowledge-aware, explainable next-vocabulary recommendations
+  const recommendations = useMemo(() => {
+    const loadedVocab = contentService.getAllLoadedVocab();
+    if (loadedVocab.length === 0) return [];
+    return recommendNextVocabulary({
+      vocab: loadedVocab,
+      targets: memoryTargets,
+      confusions,
+      preferences,
+      limit: 6,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [memoryTargets, confusions, preferences, loadedLevels.size]);
+
+  const recentTexts = useMemo(() => {
+    return [...savedTexts]
+      .sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime())
+      .slice(0, 3);
+  }, [savedTexts]);
+
+  const totalDue = plan.unifiedDueTargets.length;
+  const maxForecast = Math.max(1, ...plan.forecast7Days.map((d) => d.totalDue));
+
+  // V4 Actionable Learning Pathway Blueprint & Next Depth Action
+  const activePathway = useMemo(
+    () =>
+      buildPathwayBlueprint({
+        preset: preferences.activeGoalPreset || 'everyday-fluency',
+        preferences,
+        targets: memoryTargets,
+        vocabById: contentService.vocabById,
+      }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [preferences, memoryTargets, loadedLevels.size]
+  );
+
+  const nextDepthAction = useMemo(
+    () =>
+      recommendNextDepthAction({
+        dueCount: totalDue,
+        targets: memoryTargets,
+        pathway: activePathway,
+      }),
+    [totalDue, memoryTargets, activePathway]
+  );
+
+  const activeLeeches = useMemo(() => {
+    void loadedLevels.size;
+    return buildActiveLeechQueue({
+      targets: memoryTargets,
+      confusions,
+      vocabById: contentService.vocabById,
+      kanjiById: contentService.kanjiById,
+      kanjiByLiteral: contentService.kanjiByLiteral,
+    });
+  }, [memoryTargets, confusions, loadedLevels.size]);
+
+  const startSmartDaily = async () => {
+    await ensureLevelLoaded(preferences.selectedLevel);
+    if (plan.unifiedDueTargets.length === 0 && plan.recommendedNextLessonId) {
+      await startRecommendedLesson();
+      return;
+    }
+
+    const dueVocabIds = Array.from(new Set(plan.dueVocabTargets.map((x) => x.entityId)));
+    const dueKanjiIds = Array.from(new Set(plan.dueKanjiTargets.map((x) => x.entityId)));
+
+    launchStudy({
+      mode: 'smart-daily',
+      titleEn: 'Smart Daily Session',
+      titleKo: '스마트 데일리 세션',
+      entityType: dueKanjiIds.length > 0 && dueVocabIds.length > 0 ? 'mixed' : dueKanjiIds.length > 0 ? 'kanji' : 'lexeme',
+      entryIds: dueVocabIds,
+      kanjiIds: dueKanjiIds,
+      targets: plan.unifiedDueTargets,
+    });
+  };
+
+  const startVocabReviews = async () => {
+    await ensureLevelLoaded(preferences.selectedLevel);
+    if (plan.dueVocabTargets.length === 0) return;
+    const ids = Array.from(new Set(plan.dueVocabTargets.map((x) => x.entityId)));
+    launchStudy({
+      mode: 'vocab-review',
+      titleEn: 'Scheduled Vocabulary Reviews',
+      titleKo: '예정된 어휘 복습',
+      entityType: 'lexeme',
+      entryIds: ids,
+      targets: plan.dueVocabTargets,
+    });
+  };
+
+  const startKanjiReviews = () => {
+    if (plan.dueKanjiTargets.length === 0) return;
+    const ids = Array.from(new Set(plan.dueKanjiTargets.map((x) => x.entityId)));
+    launchStudy({
+      mode: 'kanji-review',
+      titleEn: 'Scheduled Kanji Reviews',
+      titleKo: '예정된 한자 복습',
+      entityType: 'kanji',
+      kanjiIds: ids,
+      targets: plan.dueKanjiTargets,
+    });
+  };
+
+  const requestedReview = React.useRef(!history.state?.reviewLaunched && new URLSearchParams(location.search).get('section')==='review');
+  React.useEffect(()=>{
+    if(!requestedReview.current || !plan.unifiedDueTargets.length || interruptedSession)return;
+    requestedReview.current=false;
+    history.replaceState({...history.state,reviewLaunched:true},'');
+    if((new URLSearchParams(location.search).get('kind')??plan.unifiedDueTargets[0].entityType)==='kanji')startKanjiReviews();
+    else void startVocabReviews();
+  },[plan,interruptedSession]);
+
+  const startRecommendedLesson = async () => {
+    if (!curriculum || !plan.recommendedNextLessonId) {
+      setActiveTab('academy');
+      return;
+    }
+    const lvlData =
+      curriculum.levels.find((l) => l.level === preferences.selectedLevel) || curriculum.levels[0];
+    if (!lvlData) return;
+    await ensureLevelLoaded(lvlData.level);
+    for (const unit of lvlData.units) {
+      const lesson = unit.lessons.find((l) => l.id === plan.recommendedNextLessonId);
+      if (lesson) {
+        launchStudy({
+          mode: 'lesson',
+          lessonId: lesson.id,
+          titleEn: `${lesson.level} · ${lesson.titleEn}`,
+          titleKo: `${lesson.level} · ${lesson.titleKo}`,
+          entityType: 'lexeme',
+          entryIds: lesson.entryIds,
+        });
+        return;
+      }
+    }
+    setActiveTab('academy');
+  };
+
+  const startRecommendedSet = () => {
+    if (recommendations.length === 0) return;
+    launchStudy({
+      mode: 'free-practice',
+      titleEn: `Recommended · ${activeGoalMeta.labelEn}`,
+      titleKo: `맞춤 추천 · ${activeGoalMeta.labelKo}`,
+      entityType: 'lexeme',
+      entryIds: recommendations.map((r) => r.entry.id),
+    });
+  };
+
+  const resumeInterrupted = async () => {
+    if (!interruptedSession) return;
+    await ensureLevelLoaded(preferences.selectedLevel);
+    launchStudy({
+      mode: interruptedSession.mode,
+      lessonId: interruptedSession.lessonId,
+      titleEn: 'Resumed Session',
+      titleKo: '이어하는 학습 세션',
+      resumeSessionId: interruptedSession.sessionId,
+      entryIds: interruptedSession.queue.filter((id) => !id.startsWith('kanji:')),
+      kanjiIds: interruptedSession.queue.filter((id) => id.startsWith('kanji:')),
+    });
+  };
+
+  if(new URLSearchParams(location.search).get('section')!=='progress') return <div className="jp-page">
+    {interruptedSession ? <button className="jp-primary" onClick={resumeInterrupted}>{t.today.resumeSession}</button> :
+    <button className="jp-primary" onClick={()=>window.japaneseNavigate('/?view=review')}>{t.nav.today} · {plan.unifiedDueTargets.length}</button>}
+  </div>
+  return (
+    <div className="space-y-8">
+      {/* Quiet Active Leech Rescue Callout (only shown when stubborn unrescued leeches exist) */}
+      {activeLeeches.length > 0 && (
+        <section
+          data-testid="today-leech-callout"
+          className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#C83E2B]/30 bg-white px-4 py-3.5 dark:border-[#E56A57]/35 dark:bg-[#1A1D24]"
+        >
+          <div className="flex items-center gap-3">
+            <HeartPulse className="h-5 w-5 text-[#C83E2B] dark:text-[#E56A57]" aria-hidden="true" />
+            <div>
+              <p className="text-sm font-semibold text-[#1C1B19] dark:text-[#F2F0EC]">
+                {isKo
+                  ? `반복 오답 취약 항목 ${activeLeeches.length}건이 구조 대기 중입니다`
+                  : `${activeLeeches.length} stubborn leech${activeLeeches.length === 1 ? '' : 'es'} ready for guided rescue`}
+              </p>
+              <p className="text-xs text-[#5C5952] dark:text-[#A4A9B4]">
+                {isKo
+                  ? '혼동 대비 + 3단계 미니 드릴로 기억 고착을 풀어보세요.'
+                  : 'Contrast confused twins and complete a 3-stage micro-drill to clear them.'}
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => openPracticeLab('leech')}
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#C83E2B] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#AE3120] whitespace-nowrap"
+          >
+            {isKo ? `취약 ${activeLeeches.length}건 구조하기` : `Rescue ${activeLeeches.length} Leeches`}
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
+        </section>
+      )}
+
+      {/* V3 Active Learning Goal Switcher & Knowledge-Aware Recommendations */}
+      <section
+        className="rounded-xl border border-[#E5E1D9] bg-white p-6 space-y-5 dark:border-[#2C313E] dark:bg-[#1A1D24]"
+        data-testid="today-lexical-intelligence"
+      >
+        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#E5E1D9] pb-4 dark:border-[#2C313E]">
+          <div className="space-y-1">
+            <h2 className="flex items-center gap-2 font-display text-lg font-semibold text-[#1C1B19] dark:text-[#F2F0EC]">
+              <Compass className="h-4 w-4 text-[#C83E2B]" aria-hidden="true" />
+              {isKo ? '학습 목표 및 지식 기반 다음 추천 어휘' : 'Learning Goal & Knowledge-Aware Recommendations'}
+            </h2>
+            <p className="text-xs text-[#5C5952] dark:text-[#A4A9B4]">
+              {isKo ? activeGoalMeta.descriptionKo : activeGoalMeta.descriptionEn}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5">
+            <label htmlFor="goal-preset-select" className="sr-only">
+              {isKo ? '학습 목표 선택' : 'Select Learning Goal'}
+            </label>
+            <select
+              id="goal-preset-select"
+              data-testid="today-goal-preset-select"
+              value={preferences.activeGoalPreset || 'everyday-fluency'}
+              onChange={(e) => setActiveGoalPreset(e.target.value as LearningGoalPreset)}
+              className="rounded-lg border border-[#E5E1D9] bg-[#F9F8F6] px-3 py-2 text-xs font-medium text-[#1C1B19] dark:border-[#2C313E] dark:bg-[#222630] dark:text-[#F2F0EC]"
+            >
+              {LEARNING_GOAL_PRESETS.map((g) => (
+                <option key={g.id} value={g.id}>
+                  {isKo ? g.labelKo : g.labelEn}
+                </option>
+              ))}
+            </select>
+
+            <button
+              type="button"
+              onClick={startRecommendedSet}
+              disabled={recommendations.length === 0}
+              data-testid="start-recommended-set-btn"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#C83E2B] px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-[#AE3120] disabled:opacity-45 whitespace-nowrap"
+            >
+              <Play className="h-3.5 w-3.5" aria-hidden="true" />
+              {isKo ? `추천 ${recommendations.length}어휘 학습` : `Study ${recommendations.length} Recommended`}
+            </button>
+          </div>
+        </div>
+
+        {/* V4 Actionable Learning Pathway Blueprint & Next Depth Action */}
+        <div
+          className="grid gap-4 rounded-xl border border-[#E5E1D9] bg-[#F9F8F6] p-4 dark:border-[#2C313E] dark:bg-[#222630] lg:grid-cols-12"
+          data-testid="v4-pathway-blueprint"
+        >
+          <div className="space-y-3 lg:col-span-7">
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-xs font-semibold text-[#1C1B19] dark:text-[#F2F0EC]">
+                {isKo ? '활성 학습 경로 로드맵' : 'Active Learning Pathway Milestones'}
+              </p>
+              <span className="font-mono-nums text-xs font-semibold text-[#2E7D5B] dark:text-[#4EA87E]">
+                {activePathway.overallProgressPct}%
+              </span>
+            </div>
+            <p className="text-xs text-[#5C5952] dark:text-[#A4A9B4]">
+              {isKo ? activePathway.focusSummaryKo : activePathway.focusSummaryEn}
+            </p>
+            <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#E5E1D9] dark:bg-[#2C313E]">
+              <div
+                className="h-full rounded-full bg-[#2E7D5B] transition-all dark:bg-[#4EA87E]"
+                style={{ width: `${activePathway.overallProgressPct}%` }}
+              />
+            </div>
+            <div className="grid gap-1.5 sm:grid-cols-2">
+              {activePathway.milestones.map((ms) => (
+                <div
+                  key={ms.id}
+                  className="flex items-center justify-between gap-2 text-[11px] text-[#5C5952] dark:text-[#A4A9B4]"
+                >
+                  <span className={ms.completed ? 'font-medium text-[#2E7D5B] dark:text-[#4EA87E]' : ''}>
+                    {ms.completed ? '✓ ' : '· '}
+                    {isKo ? ms.labelKo : ms.labelEn}
+                  </span>
+                  <span className="shrink-0 font-mono-nums">
+                    {Math.min(ms.current, ms.target)}/{ms.target}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex flex-col justify-between rounded-lg border border-[#E5E1D9] bg-white p-4 dark:border-[#2C313E] dark:bg-[#1A1D24] lg:col-span-5">
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#C83E2B] dark:text-[#E86F5B]">
+                {isKo ? '다음 심화 학습 추천' : 'Recommended Next Depth Action'}
+              </p>
+              <p className="mt-1 text-sm font-semibold text-[#1C1B19] dark:text-[#F2F0EC]">
+                {isKo ? nextDepthAction.titleKo : nextDepthAction.titleEn}
+              </p>
+              <p className="mt-1 text-xs leading-relaxed text-[#5C5952] dark:text-[#A4A9B4]">
+                {isKo ? nextDepthAction.detailKo : nextDepthAction.detailEn}
+              </p>
+            </div>
+            <button
+              type="button"
+              data-testid="depth-rec-cta"
+              onClick={() => {
+                if (nextDepthAction.targetTab === 'today') {
+                  startSmartDaily();
+                } else {
+                  setActiveTab(nextDepthAction.targetTab);
+                }
+              }}
+              className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#27496D] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#1E3A57] dark:bg-[#6B9FD4] dark:text-[#111318]"
+            >
+              {isKo ? nextDepthAction.ctaLabelKo : nextDepthAction.ctaLabelEn}
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+
+        {recommendations.length > 0 ? (
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {recommendations.map((rec) => {
+              const primaryMeaning = isKo
+                ? rec.entry.senses[0]?.ko?.[0] || rec.entry.senses[0]?.en?.[0] || '—'
+                : rec.entry.senses[0]?.en?.[0] || '—';
+              const reasons = isKo ? rec.reasonsKo : rec.reasonsEn;
+              return (
+                <button
+                  key={rec.entry.id}
+                  type="button"
+                  onClick={() => setInspectedWordId(rec.entry.id)}
+                  className="group flex flex-col justify-between rounded-lg border border-[#E5E1D9] bg-[#F9F8F6]/70 p-3.5 text-left transition-colors hover:border-[#27496D] hover:bg-white dark:border-[#2C313E] dark:bg-[#222630]/60 dark:hover:border-[#6B9FD4] dark:hover:bg-[#222630]"
+                >
+                  <div>
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="font-jp text-base font-semibold text-[#1C1B19] group-hover:text-[#C83E2B] dark:text-[#F2F0EC] dark:group-hover:text-[#E86F5B]">
+                        {rec.entry.primaryForm}
+                      </span>
+                      <span className="font-mono-nums text-[11px] text-[#5C5952] dark:text-[#A4A9B4]">
+                        {rec.entry.level || 'Ref'}
+                      </span>
+                    </div>
+                    <p className="font-jp text-xs text-[#5C5952] dark:text-[#A4A9B4]">
+                      {rec.entry.primaryReading}
+                    </p>
+                    <p className="mt-1 line-clamp-1 text-xs font-medium text-[#1C1B19] dark:text-[#F2F0EC]">
+                      {primaryMeaning}
+                    </p>
+                  </div>
+                  <p className="mt-2.5 text-[11px] text-[#27496D] dark:text-[#6B9FD4]">
+                    {reasons.join(' · ')}
+                  </p>
+                </button>
+              );
+            })}
+          </div>
+        ) : (
+          <p className="text-xs text-[#5C5952] dark:text-[#A4A9B4]">
+            {isKo
+              ? '현재 단계 어휘를 불러오면 아는 한자·독해 등장 빈도·목표 영역을 바탕으로 다음 학습 어휘를 제안합니다.'
+              : 'Recommendations adapt automatically from your known kanji, personal reading encounters, and active goal preset.'}
+          </p>
+        )}
+
+        {/* Quick Paths: Continuing Personal Reading & Familiarity Triage */}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E5E1D9] pt-4 dark:border-[#2C313E]">
+          <div className="flex flex-wrap items-center gap-3 text-xs text-[#5C5952] dark:text-[#A4A9B4]">
+            <span className="flex items-center gap-1.5 font-medium text-[#1C1B19] dark:text-[#F2F0EC]">
+              <FileText className="h-3.5 w-3.5 text-[#27496D] dark:text-[#6B9FD4]" aria-hidden="true" />
+              {isKo ? '진행 중인 독해 텍스트:' : 'Personal reading projects:'}
+            </span>
+            {recentTexts.length > 0 ? (
+              recentTexts.map((doc) => (
+                <button
+                  key={doc.id}
+                  type="button"
+                  onClick={() => setActiveTab('immersion')}
+                  className="underline decoration-[#E5E1D9] underline-offset-4 hover:text-[#27496D] dark:hover:text-[#6B9FD4]"
+                >
+                  {doc.title}
+                </button>
+              ))
+            ) : (
+              <button
+                type="button"
+                onClick={() => setActiveTab('immersion')}
+                className="text-[#27496D] hover:underline dark:text-[#6B9FD4]"
+              >
+                {isKo ? '텍스트 또는 자막(.srt/.vtt) 가져오기 →' : 'Import text or subtitles (.srt/.vtt) →'}
+              </button>
+            )}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setActiveTab('academy')}
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#27496D] hover:underline dark:text-[#6B9FD4] whitespace-nowrap"
+          >
+            <Target className="h-3.5 w-3.5" aria-hidden="true" />
+            {isKo ? '빠른 어휘 인지도 점검 (Familiarity Check) →' : 'Rapid Familiarity Check →'}
+          </button>
+        </div>
+      </section>
+
+      {/* Mascot Companion */}
+      <MascotCompanion
+        mood={totalDue > 0 ? 'due' : analytics.topConfusions.length > 0 ? 'tip' : 'welcome'}
+      />
+
+      {/* Analytics Snapshot & 7-Day Exact FSRS Forecast */}
+      <section className="grid gap-6 lg:grid-cols-12">
+        {/* Honest Progress Snapshot */}
+        <div className="rounded-xl border border-[#E5E1D9] bg-white p-6 dark:border-[#2C313E] dark:bg-[#1A1D24] lg:col-span-6">
+          <div className="flex items-center justify-between">
+            <h2 className="font-display text-lg font-semibold text-[#1C1B19] dark:text-[#F2F0EC]">
+              {t.today.progressSnapshot}
+            </h2>
+            <button
+              type="button"
+              onClick={() => setActiveTab('practice')}
+              className="text-xs font-medium text-[#27496D] hover:underline dark:text-[#6B9FD4]"
+            >
+              {isKo ? '지식 맵 · 예측 분석 보기 →' : 'Knowledge Map & Forecast →'}
+            </button>
+          </div>
+
+          <div className="mt-5 grid grid-cols-2 gap-4">
+            <div className="rounded-lg bg-[#F9F8F6] p-3.5 dark:bg-[#222630]">
+              <p className="text-xs text-[#5C5952] dark:text-[#A4A9B4]">{t.today.establishedVocab}</p>
+              <p className="mt-1 font-mono-nums text-2xl font-semibold text-[#2E7D5B] dark:text-[#4EA87E]">
+                {analytics.vocabEstablishedCount}
+              </p>
+              <p className="mt-0.5 text-[11px] text-[#5C5952] dark:text-[#A4A9B4]">
+                {t.today.introducedVocab}: {analytics.vocabIntroducedCount}
+              </p>
+            </div>
+            <div className="rounded-lg bg-[#F9F8F6] p-3.5 dark:bg-[#222630]">
+              <p className="text-xs text-[#5C5952] dark:text-[#A4A9B4]">{t.today.establishedKanji}</p>
+              <p className="mt-1 font-mono-nums text-2xl font-semibold text-[#27496D] dark:text-[#6B9FD4]">
+                {analytics.kanjiEstablishedCount}
+              </p>
+              <p className="mt-0.5 text-[11px] text-[#5C5952] dark:text-[#A4A9B4]">
+                {isKo ? '도입됨' : 'Introduced'}: {analytics.kanjiIntroducedCount} / 2,136
+              </p>
+            </div>
+            <div className="rounded-lg bg-[#F9F8F6] p-3.5 dark:bg-[#222630]">
+              <p className="text-xs text-[#5C5952] dark:text-[#A4A9B4]">
+                {isKo ? '최근 30일 실측 정답률' : '30-Day Observed Accuracy'}
+              </p>
+              <p className="mt-1 font-mono-nums text-2xl font-semibold text-[#1C1B19] dark:text-[#F2F0EC]">
+                {analytics.observedAccuracy30d !== null ? `${analytics.observedAccuracy30d}%` : '—'}
+              </p>
+              <p className="mt-0.5 text-[11px] text-[#5C5952] dark:text-[#A4A9B4] font-mono-nums">
+                {analytics.observedReviewCount30d > 0
+                  ? `n = ${analytics.observedReviewCount30d}`
+                  : t.common.unassessed}
+              </p>
+            </div>
+            <div className="rounded-lg bg-[#F9F8F6] p-3.5 dark:bg-[#222630]">
+              <p className="text-xs text-[#5C5952] dark:text-[#A4A9B4]">{t.today.streakLabel}</p>
+              <p className="mt-1 font-mono-nums text-2xl font-semibold text-[#1C1B19] dark:text-[#F2F0EC]">
+                {analytics.activeDays14d} / 14
+              </p>
+              <p className="mt-0.5 text-[11px] text-[#5C5952] dark:text-[#A4A9B4] font-mono-nums">
+                {analytics.activeStudyMinutes14d} {t.common.minutes}
+              </p>
+            </div>
+          </div>
+
+          <p className="mt-4 text-xs leading-relaxed text-[#5C5952] dark:text-[#A4A9B4]">
+            {isKo
+              ? '정착(Established) 판정 기준: 서로 다른 2일 이상 독립 회상 성공 + 7일 이상 지연 간격 + FSRS 안정도(Stability) ≥ 7일.'
+              : 'Established status requires ≥ 2 independent recalls on distinct days, ≥ 7-day delayed retrieval, and FSRS stability ≥ 7 days.'}
+          </p>
+        </div>
+
+        {/* 7-Day Exact Scheduled FSRS Forecast */}
+        <div className="rounded-xl border border-[#E5E1D9] bg-white p-6 dark:border-[#2C313E] dark:bg-[#1A1D24] lg:col-span-6">
+          <div className="flex items-center justify-between">
+            <h2 className="flex items-center gap-2 font-display text-lg font-semibold text-[#1C1B19] dark:text-[#F2F0EC]">
+              <Calendar className="h-4 w-4 text-[#27496D] dark:text-[#6B9FD4]" aria-hidden="true" />
+              {t.today.forecastTitle}
+            </h2>
+            <span className="font-mono-nums text-xs text-[#5C5952] dark:text-[#A4A9B4]">
+              R = {Math.round(preferences.desiredRetention * 100)}%
+            </span>
+          </div>
+          <p className="mt-1 text-xs text-[#5C5952] dark:text-[#A4A9B4]">{t.today.forecastNote}</p>
+
+          <div className="mt-6 grid grid-cols-7 items-end gap-2 h-40">
+            {plan.forecast7Days.map((day, idx) => {
+              const pct = day.totalDue > 0 ? Math.max(12, Math.round((day.totalDue / maxForecast) * 100)) : 4;
+              return (
+                <div key={day.localDate} className="flex h-full flex-col items-center justify-end gap-1.5">
+                  <span className="font-mono-nums text-xs font-medium text-[#1C1B19] dark:text-[#F2F0EC]">
+                    {day.totalDue}
+                  </span>
+                  <div className="flex w-full flex-1 items-end justify-center">
+                    <div
+                      className={`w-full max-w-[34px] rounded-t-md transition-all ${
+                        day.totalDue === 0
+                          ? 'bg-[#E5E1D9] dark:bg-[#2C313E]'
+                          : idx === 0
+                            ? 'bg-[#C83E2B] dark:bg-[#E86F5B]'
+                            : 'bg-[#27496D] dark:bg-[#6B9FD4]'
+                      }`}
+                      style={{ height: `${pct}%` }}
+                      title={`${day.localDate}: ${day.dueVocab} vocab, ${day.dueKanji} kanji`}
+                    />
+                  </div>
+                  <span className="text-[11px] text-[#5C5952] dark:text-[#A4A9B4]">
+                    {idx === 0 ? (isKo ? '오늘' : 'Today') : day.label}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+    </div>
+  );
+};

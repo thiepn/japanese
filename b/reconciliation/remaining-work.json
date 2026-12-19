@@ -1,0 +1,299 @@
+{
+  "generatedAt": "2026-11-28T20:14:10.105Z",
+  "coursesRemaining": [
+    {
+      "level": "A1.1",
+      "sentencesRemaining": 0,
+      "sentencesMissingKorean": 0,
+      "readingsRemaining": 0,
+      "readingsMissingKorean": 0,
+      "grammarTargetsIncomplete": 0
+    },
+    {
+      "level": "A1.2",
+      "sentencesRemaining": 0,
+      "sentencesMissingKorean": 0,
+      "readingsRemaining": 0,
+      "readingsMissingKorean": 0,
+      "grammarTargetsIncomplete": 0
+    },
+    {
+      "level": "A2.1",
+      "sentencesRemaining": 0,
+      "sentencesMissingKorean": 0,
+      "readingsRemaining": 0,
+      "readingsMissingKorean": 0,
+      "grammarTargetsIncomplete": 0
+    },
+    {
+      "level": "A2.2",
+      "sentencesRemaining": 0,
+      "sentencesMissingKorean": 0,
+      "readingsRemaining": 0,
+      "readingsMissingKorean": 0,
+      "grammarTargetsIncomplete": 0
+    },
+    {
+      "level": "B1.1",
+      "sentencesRemaining": 0,
+      "sentencesMissingKorean": 0,
+      "readingsRemaining": 0,
+      "readingsMissingKorean": 0,
+      "grammarTargetsIncomplete": 0
+    },
+    {
+      "level": "B1.2",
+      "sentencesRemaining": 0,
+      "sentencesMissingKorean": 0,
+      "readingsRemaining": 0,
+      "readingsMissingKorean": 0,
+      "grammarTargetsIncomplete": 0
+    },
+    {
+      "level": "B2.1",
+      "sentencesRemaining": 0,
+      "sentencesMissingKorean": 0,
+      "readingsRemaining": 0,
+      "readingsMissingKorean": 0,
+      "grammarTargetsIncomplete": 0
+    },
+    {
+      "level": "B2.2",
+      "sentencesRemaining": 0,
+      "sentencesMissingKorean": 0,
+      "readingsRemaining": 0,
+      "readingsMissingKorean": 0,
+      "grammarTargetsIncomplete": 0
+    },
+    {
+      "level": "C1.1",
+      "sentencesRemaining": 0,
+      "sentencesMissingKorean": 0,
+      "readingsRemaining": 0,
+      "readingsMissingKorean": 0,
+      "grammarTargetsIncomplete": 0
+    },
+    {
+      "level": "C1.2",
+      "sentencesRemaining": 0,
+      "sentencesMissingKorean": 0,
+      "readingsRemaining": 0,
+      "readingsMissingKorean": 0,
+      "grammarTargetsIncomplete": 0
+    }
+  ],
+  "unitsRemaining": [
+    {
+      "unitId": "a11-u06",
+      "level": "A1.1",
+      "sentencesRemaining": 0,
+      "readingsRemaining": 1,
+      "grammarTargetsIncomplete": 0
+    },
+    {
+      "unitId": "a11-u08",
+      "level": "A1.1",
+      "sentencesRemaining": 0,
+      "readingsRemaining": 1,
+      "grammarTargetsIncomplete": 0
+    },
+    {
+      "unitId": "a12-u01",
+      "level": "A1.2",
+      "sentencesRemaining": 0,
+      "readingsRemaining": 1,
+      "grammarTargetsIncomplete": 0
+    },
+    {
+      "unitId": "a12-u03",
+      "level": "A1.2",
+      "sentencesRemaining": 0,
+      "readingsRemaining": 1,
+      "grammarTargetsIncomplete": 0
+    },
+    {
+      "unitId": "a12-u05",
+      "level": "A1.2",
+      "sentencesRemaining": 0,
+      "readingsRemaining": 1,
+      "grammarTargetsIncomplete": 0
+    },
+    {
+      "unitId": "a12-u09",
+      "level": "A1.2",
+      "sentencesRemaining": 0,
+      "readingsRemaining": 1,
+      "grammarTargetsIncomplete": 0
+    },
+    {
+      "unitId": "a21-u10",
+      "level": "A2.1",
+      "sentencesRemaining": 0,
+      "readingsRemaining": 1,
+      "grammarTargetsIncomplete": 0
+    },
+    {
+      "unitId": "a21-u12",
+      "level": "A2.1",
+      "sentencesRemaining": 0,
+      "readingsRemaining": 1,
+      "grammarTargetsIncomplete": 0
+    },
+    {
+      "unitId": "a22-u03",
+      "level": "A2.2",
+      "sentencesRemaining": 0,
+      "readingsRemaining": 1,
+      "grammarTargetsIncomplete": 0
+    },
+    {
+      "unitId": "a22-u06",
+      "level": "A2.2",
+      "sentencesRemaining": 0,
+      "readingsRemaining": 1,
+      "grammarTargetsIncomplete": 0
+    },
+    {
+      "unitId": "a22-u09",
+      "level": "A2.2",
+      "sentencesRemaining": 0,
+      "readingsRemaining": 1,
+      "grammarTargetsIncomplete": 0
+    },
+    {
+      "unitId": "b11-u07",
+      "level": "B1.1",
+      "sentencesRemaining": 0,
+      "readingsRemaining": 1,
+      "grammarTargetsIncomplete": 0
+    },
+    {
+      "unitId": "b11-u09",
+      "level": "B1.1",
+      "sentencesRemaining": 0,
+      "readingsRemaining": 1,
+      "grammarTargetsIncomplete": 0
+    },
+    {
+      "unitId": "b11-u10",
+      "level": "B1.1",
+      "sentencesRemaining": 0,
+      "readingsRemaining": 1,
+      "grammarTargetsIncomplete": 0
+    },
+    {
+      "unitId": "b11-u11",
+      "level": "B1.1",
+      "sentencesRemaining": 0,
+      "readingsRemaining": 1,
+      "grammarTargetsIncomplete": 0
+    },
+    {
+      "unitId": "b11-u12",
+      "level": "B1.1",
+      "sentencesRemaining": 0,
+      "readingsRemaining": 1,
+      "grammarTargetsIncomplete": 0
+    },
+    {
+      "unitId": "b12-u07",
+      "level": "B1.2",
+      "sentencesRemaining": 0,
+      "readingsRemaining": 1,
+      "grammarTargetsIncomplete": 0
+    },
+    {
+      "unitId": "b12-u10",
+      "level": "B1.2",
+      "sentencesRemaining": 0,
+      "readingsRemaining": 2,
+      "grammarTargetsIncomplete": 0
+    },
+    {
+      "unitId": "b12-u11",
+      "level": "B1.2",
+      "sentencesRemaining": 0,
+      "readingsRemaining": 1,
+      "grammarTargetsIncomplete": 0
+    },
+    {
+      "unitId": "b12-u12",
+      "level": "B1.2",
+      "sentencesRemaining": 0,
+      "readingsRemaining": 2,
+      "grammarTargetsIncomplete": 0
+    },
+    {
+      "unitId": "b21-u10",
+      "level": "B2.1",
+      "sentencesRemaining": 0,
+      "readingsRemaining": 2,
+      "grammarTargetsIncomplete": 0
+    },
+    {
+      "unitId": "b21-u12",
+      "level": "B2.1",
+      "sentencesRemaining": 0,
+      "readingsRemaining": 2,
+      "grammarTargetsIncomplete": 0
+    },
+    {
+      "unitId": "b22-u02",
+      "level": "B2.2",
+      "sentencesRemaining": 0,
+      "readingsRemaining": 1,
+      "grammarTargetsIncomplete": 0
+    },
+    {
+      "unitId": "b22-u03",
+      "level": "B2.2",
+      "sentencesRemaining": 0,
+      "readingsRemaining": 1,
+      "grammarTargetsIncomplete": 0
+    },
+    {
+      "unitId": "b22-u08",
+      "level": "B2.2",
+      "sentencesRemaining": 0,
+      "readingsRemaining": 1,
+      "grammarTargetsIncomplete": 0
+    },
+    {
+      "unitId": "b22-u10",
+      "level": "B2.2",
+      "sentencesRemaining": 0,
+      "readingsRemaining": 1,
+      "grammarTargetsIncomplete": 0
+    },
+    {
+      "unitId": "c11-u01",
+      "level": "C1.1",
+      "sentencesRemaining": 0,
+      "readingsRemaining": 1,
+      "grammarTargetsIncomplete": 0
+    },
+    {
+      "unitId": "c11-u04",
+      "level": "C1.1",
+      "sentencesRemaining": 0,
+      "readingsRemaining": 1,
+      "grammarTargetsIncomplete": 0
+    },
+    {
+      "unitId": "c12-u03",
+      "level": "C1.2",
+      "sentencesRemaining": 0,
+      "readingsRemaining": 1,
+      "grammarTargetsIncomplete": 0
+    },
+    {
+      "unitId": "c12-u04",
+      "level": "C1.2",
+      "sentencesRemaining": 0,
+      "readingsRemaining": 1,
+      "grammarTargetsIncomplete": 0
+    }
+  ],
+  "incompleteGrammarTargetIds": [],
+  "unassessedGrammarTargetIds": []
+}

@@ -1,0 +1,6 @@
+{
+  "name": "THIEPN Japanese",
+  "description": "Complete offline-first Kana Academy & central Japanese learning hub for hiragana, katakana, Japanese pronunciation foundations, FSRS spaced repetition, and companion links to Kotoba and Bunshō.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

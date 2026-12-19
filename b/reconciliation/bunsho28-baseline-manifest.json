@@ -1,0 +1,1293 @@
+{
+  "generatedAt": "2026-11-28T20:01:24.284Z",
+  "gitRepositoryPresent": false,
+  "manifestNote": "Workspace is not a Git repository; deterministic SHA-256 file and logical-record hashes serve as authoritative provenance.",
+  "trackedFileCount": 296,
+  "counts": {
+    "courses": 10,
+    "units": 112,
+    "sentencesTotal": 5420,
+    "sentencesDistinctIds": 5420,
+    "sentencesOriginalA1Slice": 620,
+    "sentencesOriginal2232Slice": 2232,
+    "sentencesAddedB23Slice": 3188,
+    "readingsTotal": 260,
+    "readingsDistinctIds": 260,
+    "readingProvenanceCounts": {
+      "bunsho_1x_preserved": 20,
+      "bunsho_21_authored": 62,
+      "bunsho_20_authored": 24,
+      "bunsho_24_authored": 154
+    },
+    "grammarTargetsTotal": 420,
+    "grammarTargetsDistinctIds": 420,
+    "grammarTargetDetailsTotal": 420,
+    "grammarLessonsTotal": 112,
+    "grammarLessonsDistinctIds": 112,
+    "grammarContrastsTotal": 40,
+    "assessmentItemsTotalRaw": 602,
+    "assessmentItemsDistinctIds": 602,
+    "assessmentLocalPassages": 5,
+    "assessmentBreakdown": {
+      "unitQuickChecksBaseline": 224,
+      "unitTargetCompletionB27": 198,
+      "courseObjective": 60,
+      "courseConstrained": 20,
+      "courseOpenTasks": 20,
+      "proficiencyObjective": 30,
+      "proficiencyConstrained": 10,
+      "proficiencyOpenTasks": 5,
+      "proficiencyRetake": 10,
+      "placement": 25
+    },
+    "courseTransferChecks": 10,
+    "proficiencyBenchmarks": 5
+  },
+  "perCourse": {
+    "units": {
+      "A1.1": 10,
+      "A1.2": 10,
+      "A2.1": 12,
+      "A2.2": 12,
+      "B1.1": 12,
+      "B1.2": 12,
+      "B2.1": 12,
+      "B2.2": 12,
+      "C1.1": 10,
+      "C1.2": 10
+    },
+    "sentences": {
+      "A1.1": 310,
+      "A1.2": 310,
+      "A2.1": 450,
+      "A2.2": 450,
+      "B1.1": 600,
+      "B1.2": 600,
+      "B2.1": 750,
+      "B2.2": 750,
+      "C1.1": 600,
+      "C1.2": 600
+    },
+    "readings": {
+      "A1.1": 15,
+      "A1.2": 15,
+      "A2.1": 20,
+      "A2.2": 25,
+      "B1.1": 30,
+      "B1.2": 30,
+      "B2.1": 30,
+      "B2.2": 35,
+      "C1.1": 30,
+      "C1.2": 30
+    },
+    "grammarTargets": {
+      "A1.1": 25,
+      "A1.2": 25,
+      "A2.1": 35,
+      "A2.2": 40,
+      "B1.1": 50,
+      "B1.2": 50,
+      "B2.1": 55,
+      "B2.2": 55,
+      "C1.1": 45,
+      "C1.2": 40
+    }
+  },
+  "logicalFingerprints": {
+    "protectedA1Sentences620Sha256": "3b84584d0bc8b436ba0f7f9d61b75d60faa76df64fa0f24536e18d34c19f34e6",
+    "original2232SentencesSha256": "b13014458b1e6a67758476367e46b99eacc98c961ad75cceadb7a293ef756190",
+    "added3188SentencesSha256": "001cfc65ac699d0a65f093003b14691584ad68f1933c61cd1f9e4ac3eee54059",
+    "allSentences5420FullSha256": "ca64d606b05790ffe43e556683db0c268d445a3a94ecd97e2054a82e49b7493b",
+    "allReadings260Sha256": "85911380cae60e4532b5f2d87b447f6b5577995e830c9ed01473c8e7683d5288",
+    "allGrammarTargets420Sha256": "22ff38b161044c7274a6bbd863519c10f239cefffa940828882498b969e99696",
+    "allGrammarLessons112Sha256": "155727d140adf694228b85d644b0f02ca6a2d740dcb9664a342de675bea3aa5e",
+    "allUnits112Sha256": "85ef006a311c93611dcb3692de5872c0739ff73fb8ca8a432f746313f688edc5",
+    "allAssessments602Sha256": "c1864d5e46a4e31afa453f9f3a7cfa9c6628b4be6740e0ccf48746b5d6cc5241"
+  },
+  "files": {
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/audit-1-home.png": {
+      "sha256": "982901d33431aff15932b073465799f8f46fbb175191b83a4794b5bc64d6477c",
+      "bytes": 219489
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/audit-2-study.png": {
+      "sha256": "3d4f6369a949bcb08a08d9366a7d6c088d87f7883bbfde64fc160a0d6dc9240a",
+      "bytes": 130157
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/audit-3-shodo.png": {
+      "sha256": "ced67b8aceb792a8a28afb28d1453ba9c02cdb16da802f2b417bcd99cd1fc17d",
+      "bytes": 156028
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/audit-4-goshuincho.png": {
+      "sha256": "632f8fabbc29895ddd8f0c7b189962f7c8892c465414ae44d84224b9c46e0dbd",
+      "bytes": 188297
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/b24-r1-home.png": {
+      "sha256": "4a22f3042878c10c73d2993b8913972e9cb64cf3316837531cee687f6c09a2b6",
+      "bytes": 218356
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/b24-r1-reader-c12.png": {
+      "sha256": "8373be8b6124897e8f702695396adba73f131fc01800190d7e705db639c1b467",
+      "bytes": 198110
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/b27-history-reload.png": {
+      "sha256": "b2047aaf797d9dcd23ff02f58a174a7bdc88efe847facf2db55ec1d33fed1e19",
+      "bytes": 113505
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/b27-mobile.png": {
+      "sha256": "351d1a47a63a5e4e6c8798e31ebb319163d783b638f4bb767538325eb6f53ab4",
+      "bytes": 93750
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/grammar-handbook-index.png": {
+      "sha256": "432de631ecd350ee96e2598781213b26522502481e65cfa94961ff77b81f4429",
+      "bytes": 117687
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/grammar-handbook-nav.png": {
+      "sha256": "94f5dd9c52c1484652440f545bb57cad2334cb9feaecdbd4f10de8e4e46ea94d",
+      "bytes": 138279
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/grammar-practice-launch.png": {
+      "sha256": "a203159d95d2234d06eb54ffc04f5cb6b6b787ea2c6f7bad60b71f665f001d8b",
+      "bytes": 60862
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/media_1795644466482_43309bb9.jpg": {
+      "sha256": "250afc49a5518149d785a00e4f5cec111ebbf9d0b81167e9676dae37d2fe6085",
+      "bytes": 211374
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/media_1795644467004_70946b8e.png": {
+      "sha256": "f714a4c25bf1fdeab629b8c14e33e22bcda52b8f96d022b7432a5cb2a8bd10e8",
+      "bytes": 227580
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/media_1795644525575_bbdae6a6.png": {
+      "sha256": "f605dfba1863a1fe0759ff53068e53b5b9332d2a5f39f9d0b76584a36dcbedd5",
+      "bytes": 227368
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/media_1795644526532_f8c906b8.jpg": {
+      "sha256": "b3641d97a836046aace2535a23989f1ef97fd540f1bb8a42057fde39d0a2ba20",
+      "bytes": 167729
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/media_1795644527461_7c1fe368.jpg": {
+      "sha256": "aafd8fecbdddd8c59b70ec95349f554c6ddf4c8143d7fb79bf394ae4dffaf5ef",
+      "bytes": 169766
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/media_1795644529012_391b601f.jpg": {
+      "sha256": "92a81ca3eba5828f8a23056f06975ed89a5f4533972d827461b48cf85d385212",
+      "bytes": 101932
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/media_1795644531769_c48906b5.jpg": {
+      "sha256": "4e36bbe46aa1e74f9160dcfd8b170892c52ab44126d1b467d84bc8fbd7e0a1cd",
+      "bytes": 141174
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/media_1795644534992_6d507e17.jpg": {
+      "sha256": "cdda2453ec2bd6e472f3662ce6be9f8a0571b736d786d56381050d5aabc77cab",
+      "bytes": 164904
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/media_1795644728699_5488d7fa.jpg": {
+      "sha256": "4378fe70bc273b9a14683d2331641aed530f05b656ff065bf02f293448a4c92e",
+      "bytes": 153784
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/media_1795644730216_4cea5971.jpg": {
+      "sha256": "5298e6a6fef6e568a4a17e5d1751b88072c431278f0b5ba8e4b78b264b54b896",
+      "bytes": 162481
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/media_1795644731638_3301c4b7.png": {
+      "sha256": "13451fd9d1153def3b7835cfc5a1d9b33924abb3b0f7d372a511c438a12261f2",
+      "bytes": 228398
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/media_1795644751158_9eec0df6.jpg": {
+      "sha256": "28df4758274368c692e8ae41f7abdb4d94ef5b1d7b446a38c68fadedc29ec853",
+      "bytes": 135510
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/media_1795651084357_4ec68476.jpg": {
+      "sha256": "acc8c199bbab5b0d7c7c6038a674ea7c4b0eff8f3b5f7ed7998543515da3e9fa",
+      "bytes": 171138
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/media_1795651089716_ee9ef179.png": {
+      "sha256": "be05f76cdc2d3300848d7130b7b566a7cf6e0fd99d4da8f90aa1cbc678db5ab0",
+      "bytes": 244376
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/media_1795733291597_81f2faa3.png": {
+      "sha256": "d9a990cb54768d2da2dc8e4927ddd3fcb48e2fd0d6e0d6003f2409bef143c74a",
+      "bytes": 245031
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/media_1795820550131_11cd5f7d.png": {
+      "sha256": "33863102e5c2905985964712ce9d0bf8da384668c591dd212185df6604fccbfc",
+      "bytes": 167312
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/media_1795820560343_c0939fce.jpg": {
+      "sha256": "18b92955a6f6678afb30f2b1e1b486ed0e3c4bba87f918b0abcb3b1f1b455076",
+      "bytes": 142297
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/r1-assess-desktop.png": {
+      "sha256": "a23343f1817997b74190be65c2da736d185dd87bf619e72b1fe8cc11d16fc78e",
+      "bytes": 179469
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/r1-assessments.png": {
+      "sha256": "e33b518695d100302a50376b99dd0bfa2e7b1c37a6946ca6a74c74e7e546d583",
+      "bytes": 178661
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/r1-curriculum.png": {
+      "sha256": "882543dab69b06f805cca7b90246fe07b941034362711cf5aa1e460c9d0b0b2a",
+      "bytes": 117249
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/r1-grammar-c1-desktop.png": {
+      "sha256": "0de52209eabffad19baf43f0cbdd0af708cc561c54d799643a89b35d8c127033",
+      "bytes": 185302
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/r1-grammar-desktop.png": {
+      "sha256": "f019adcba09ead4c3ace4eb210700707dc3923e6226291f2596d6eb0abcfd8fd",
+      "bytes": 174112
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/r1-grammar-ko.png": {
+      "sha256": "bdcc26c1adfbec58c157c93e06bf56dbe49fff6dc7f01114b2cb79055059559f",
+      "bytes": 159529
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/r1-grammar-mobile.png": {
+      "sha256": "ce348072cecbb3547cdc1463f3e2430bb765e354bef13d0ac9f6c5b955fc64af",
+      "bytes": 81721
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/r1-home-desktop.png": {
+      "sha256": "ce8620933d106066aa1d4cc6b503f3a6f39b1660f61451904a888564013d4971",
+      "bytes": 214212
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/r1-home.png": {
+      "sha256": "45f8a39ec69eb324b2055d1dc8a752c1caa8c37b39260204385748d4e0711f10",
+      "bytes": 218374
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/r1-library-search.png": {
+      "sha256": "132423ec240250906abe1ef92ccdc42b9d87ccd532ce959a6f18c8e8f6459d7d",
+      "bytes": 103315
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/r1-mobile-home.png": {
+      "sha256": "0eef9883e26d93b6bc53dc46ffc08b1ad45b2c5b6a738f1f66d95ffed510d4c1",
+      "bytes": 80354
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/r1-mobile-settings.png": {
+      "sha256": "e47cf4f869cb6bb032dd7036dc3716df219526763b688ed6ffe27df4c5a76982",
+      "bytes": 82683
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/r1-progress.png": {
+      "sha256": "0800dc82e940edb140b60d0e1c355217c4d631cf7a83ad38a1738962b24f0b0c",
+      "bytes": 80258
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/r1-reading-desktop.png": {
+      "sha256": "00c19a08b4bec4e1ac98638cfa14bdf49fd450984fd279d369aa956f8c5ca435",
+      "bytes": 180013
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/r1-reading-ko.png": {
+      "sha256": "681298a33fe15b929bb9f91aeaf68b73e31605e808d9a8a34587ae404f286cc0",
+      "bytes": 241522
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/r1-review-hub.png": {
+      "sha256": "97160371500b56fe42b520ccc295fd809aea5d97957e5bf9d445dcd615a3c290",
+      "bytes": 121822
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/r1-settings-dark.png": {
+      "sha256": "57c1faf701460b340c4dbef956aa2e25730dd5d0b37c6b26bc376de64b88f0b3",
+      "bytes": 91100
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/r1-settings-ko.png": {
+      "sha256": "053e94139f8cb1f8e3f0777d473c1669cbe28987fd56d12af57548cd61541be3",
+      "bytes": 168226
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/r1-study-back.png": {
+      "sha256": "4f9cdf477a529dc0179dbc2109f3393a3c1da4b046ddefced46aac6f3b6d70d7",
+      "bytes": 55439
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/r1-study-front.png": {
+      "sha256": "588f6e276fa0f77dfc20972c4cdc626fd4ea0c5229e6450ba64c1dfb8b0a1750",
+      "bytes": 57971
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/r1-study-ko.png": {
+      "sha256": "65ea17d94706a87eab3bfb75906390b359f7b944d5b19287959640a78afe0511",
+      "bytes": 177944
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/r2-assess-ko.png": {
+      "sha256": "9d477da65be440940446a00bf367003cbbd70970d09e20c47262bb6f774963c1",
+      "bytes": 183589
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/r2-curriculum.png": {
+      "sha256": "c7d381809f405c7244ba8d28dc4efda267b0e3f32bde99a0a58ada3086769a13",
+      "bytes": 173849
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/r2-g002-desktop.png": {
+      "sha256": "5c5a5f13e36a86572a3e763aac94ca2b764e4fd3e98b029809fdaafde3655504",
+      "bytes": 128406
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/r2-g389-desktop.png": {
+      "sha256": "eb66469db2a43c4d31697476c5261c715bf86a65d1987435cf20a0bb0198fcd3",
+      "bytes": 187815
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/r2-library-search.png": {
+      "sha256": "cced7ada70b6fc3f910cb13f9027555055d2379f2ac11964c45a8f36730952ca",
+      "bytes": 103184
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/r2-mobile-home.png": {
+      "sha256": "6f62b2f54474de9d2b178c08714d4889381db9d39b8929528b841646d7635dae",
+      "bytes": 83082
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/r2-mobile-review.png": {
+      "sha256": "4980827c1c43f2888e38b7c9991d484f09163b38e17f6d1d43485ea7c83f7688",
+      "bytes": 84473
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/r2-mobile-study-dark.png": {
+      "sha256": "2f647388972f5a530617f7e00aa1fa130f17458c54088b6160acaacbccafcd14",
+      "bytes": 47494
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/r2-reading-ko.png": {
+      "sha256": "91fd4562a62a8b45ecfa746e234113419c7ba6de1ed1808106850027b1d8d57b",
+      "bytes": 162459
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/r2-review-hub.png": {
+      "sha256": "482b497f57f759d3820f1dc9ff42276866efa8d72afd75b4c12fca1c24d63eff",
+      "bytes": 118405
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/r2-settings-dark-verified.png": {
+      "sha256": "3c037f50c5b5c1ef5c3939b4682df41043218624d52b480decbbc97a33739615",
+      "bytes": 90034
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/r2-settings-dark.png": {
+      "sha256": "6eee6e6791332c5ba2e64490ef045cbfcd7360a74255b77c6f18315a8ef8ea27",
+      "bytes": 90222
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/r2-settings-ko.png": {
+      "sha256": "b30dcb6a8fb537b3273227298d0431338dc765b1b4264cc20a743e9309c1daa0",
+      "bytes": 139709
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/r2-study-dark-a12.png": {
+      "sha256": "0b9bf85137690abdee362a441681eaf795493eafcce45193bd87460fcf3a19fe",
+      "bytes": 62216
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/r3-c12.png": {
+      "sha256": "68a752fe0fc05d3c878f6cd3831c63bda8412e7a9088d9010a402db0bbb96593",
+      "bytes": 238667
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/r4-c12u10.png": {
+      "sha256": "d7acf84ab22ef0cb77994cc94db8cea680f336fa2dd558b1f6ed244a369471dc",
+      "bytes": 210685
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/v2-character-popover.png": {
+      "sha256": "8b436ec08b6a3efbd0077850d82cdc487a75d73eda38a5fe3dfc703628a28cc1",
+      "bytes": 108927
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/v2-home.png": {
+      "sha256": "cbfbd351529c7299696dae2f5daa72514195c866af602edffb66051a10906844",
+      "bytes": 145532
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/v2-listening-first.png": {
+      "sha256": "4b3e8da73fb283b4f489f56ec34acdcbad0f6268330ce94ba2ab8e9650edfcc0",
+      "bytes": 64367
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/v2-particle-cloze.png": {
+      "sha256": "32588819012ac24f0f2bdd9fac227211378545bb2dce4109faaa5e250c4567cb",
+      "bytes": 65768
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/v2-progress-forecast.png": {
+      "sha256": "bb1ee3b4880770db5046539966219b8b62df0fd90b181490941e8ea06cf5a732",
+      "bytes": 204003
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/v2-sentence-scramble.png": {
+      "sha256": "a53518aa9d33cb98fcf1d533e7666f023b1aa6c93235da41d34d49e1214bdc3f",
+      "bytes": 66155
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/v2-settings.png": {
+      "sha256": "926fe9cad5d55c958700a36302e412c629b2cd1227bb85245ee1d8f0de701bee",
+      "bytes": 158948
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/v2-study-breakdown.png": {
+      "sha256": "c48841f1d7fb9e497230dc2bcaa66edbefdb1f7878a4dace8fe20d2395054741",
+      "bytes": 68875
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/v3-u06-breakdown.png": {
+      "sha256": "94434269cf865ce8175db9264ef1eb8b38dbbe8c221f82ac709e4d33f4b6931f",
+      "bytes": 75047
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/v3-u06-kanji-popover.png": {
+      "sha256": "6ff925c7a8c2bd58f29c97ef96306efefb4f1ade6fe995b7a239e5eef96047e1",
+      "bytes": 125483
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/v3-u06-particle-cloze.png": {
+      "sha256": "037d95a0410b25483f32db78fa764452c094e411ddf2b8cf2371055a33b48e8b",
+      "bytes": 66551
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/v3-u06-scramble.png": {
+      "sha256": "f23ec8f3760ed276c2d74d1739b27fabc3d2e670ccac45fdcbb0826b605f6323",
+      "bytes": 66719
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/verify-1-home-fixed.png": {
+      "sha256": "f6f39bdbc876b45c51b28c3023a79819ce670cc052952086e0cdea09154d23ab",
+      "bytes": 214286
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/verify-2-progress-fixed.png": {
+      "sha256": "d6d2ea7c78dc7932597a35217d04049e51178272740193b1b83cc8efe631a5fd",
+      "bytes": 158367
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/wave2-dialogue-completed.png": {
+      "sha256": "433b764ffb32a76f5307af3248e6aac815609ad3fe8e33e07267f70e6adec738",
+      "bytes": 93255
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/wave2-dialogues.png": {
+      "sha256": "2670a7d6377ef1ecefd06a9d3df3ce408447cd46eccb76495c2ec2ce8ed8448a",
+      "bytes": 126403
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/wave2-grammar.png": {
+      "sha256": "1c062e4ae03f0e2ce717a83eebcd16ed488292fcffe5a654ee9a821be8e5e14b",
+      "bytes": 135025
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/wave2-home.png": {
+      "sha256": "fb957197f2bea2b5d56374ad55c6584457e36d5f5ea3310150ad397d166ce5d1",
+      "bytes": 113033
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/wave2-kanji-grid.png": {
+      "sha256": "5be92a87e7003a808ce44b36eb4376cf5367425e15f90f10437b52391f3921e3",
+      "bytes": 111040
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/wave2-progress-badges.png": {
+      "sha256": "e994c88ed65b0bee8db88f8dd6170784bf31618c12e954f2437f9af097d289be",
+      "bytes": 96015
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/implementation_plan.md": {
+      "sha256": "ae4acb19e71b4aebb8954a0ea034eed469be9579d8ac18dbd4919985dbff130a",
+      "bytes": 8009
+    },
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/implementation_plan.md.metadata.json": {
+      "sha256": "3d28af3343a79fe5470a094ab833dbaab519441fd0d51ea59ef9808b9f80165b",
+      "bytes": 344
+    },
+    ".env.example": {
+      "sha256": "b6d12c728de0aac8b0bc6239e53aa8088c1431bcb4f9a3d61e5e8a2df1c7c400",
+      "bytes": 445
+    },
+    ".gitignore": {
+      "sha256": "db691f14fcf678985362a42c6aedb581e42cd6bb99962ce1b44aea460fb2a4df",
+      "bytes": 73
+    },
+    "bun.lock": {
+      "sha256": "8dbc57451de0716e5c64dd74d1a27a20e98af72dc5dba78dab8be8425354e472",
+      "bytes": 160668
+    },
+    "dev-dist/registerSW.js": {
+      "sha256": "8529a2aaf8ae6808fcd306e0a4bc5d850add8d55594f147076f8b29f75f08577",
+      "bytes": 119
+    },
+    "dev-dist/sw.js": {
+      "sha256": "bf0e9bc418f4bc07af5fb2446c5e22faa12d85c9d61b1a1b17fd72fccdc4f1ce",
+      "bytes": 3544
+    },
+    "dev-dist/workbox-afac4cd2.js": {
+      "sha256": "eacbe6e43e5f9e235bf460631a1098df7866e61b0fef1ebaf9bb0089cc98aa7d",
+      "bytes": 174524
+    },
+    "index.html": {
+      "sha256": "38e9a02ecb04a645cc3f87084608f8c971468481b79fb595c2e770ddfbe51f10",
+      "bytes": 2067
+    },
+    "metadata.json": {
+      "sha256": "aa2574582ac3a9835726077ef61f4290b54985b759bb772babd031eb3359cf2d",
+      "bytes": 379
+    },
+    "package.json": {
+      "sha256": "05d742f9c66b15f7df788a0649cbde5c55244777898ab94da4c4f75c4b8035f6",
+      "bytes": 920
+    },
+    "public/apple-touch-icon.png": {
+      "sha256": "76d6b4e2824a2ac48e2f26b36fd7ba80b5b643f306ff4e3b547e9657e73976a8",
+      "bytes": 1125
+    },
+    "public/icon.svg": {
+      "sha256": "86cc88eb6a01bc393af15a345ff826739508ee238f4bb6a4b60f810cb639f1bf",
+      "bytes": 623
+    },
+    "public/manifest.webmanifest": {
+      "sha256": "7d7c6d93ff10667509b3a291fe0fc4e3c300237efef907cc3b5d8623be31f0e4",
+      "bytes": 812
+    },
+    "public/pwa-192x192.png": {
+      "sha256": "1c08222951e2636c053a44cf9f92d0338ae637722a19e5fa9ea396bfd336edb9",
+      "bytes": 1293
+    },
+    "public/pwa-512x512.png": {
+      "sha256": "de125201511fb58a1dd858f0e675d6dd92bfbaeeee51f0913612f59e0a212dbf",
+      "bytes": 5515
+    },
+    "public/pwa-maskable-512x512.png": {
+      "sha256": "5e57b72f6c37307af343e8790d2168f546779d2e0aa9e2ae7d937c19130e0bd3",
+      "bytes": 5431
+    },
+    "scripts/qualify-bunsho28.ts": {
+      "sha256": "d9285c1bf07228cf3ac069ffa741134f5e449fdc62be713a7f075827eb8ce337",
+      "bytes": 45608
+    },
+    "scripts/reconcile-curriculum.ts": {
+      "sha256": "802f224d02d54efba2095b3f2ed744e491fec37d383cfa6ea5b498b0be59a40b",
+      "bytes": 36628
+    },
+    "src/App.tsx": {
+      "sha256": "4f2f7d15be7d45b78053736cea45dee7b0c5e02f7c67aa43a84f36741edd4f27",
+      "bytes": 32803
+    },
+    "src/assets/images/goshuincho_temple_scroll_1794960348857.jpg": {
+      "sha256": "3c913439386b26f9255da36b7ad5681c3dd77150f0258916db83d930a5243363",
+      "bytes": 1108980
+    },
+    "src/assets/images/kyoto_study_pavilion_hero_1794960349061.jpg": {
+      "sha256": "dbb8822a748406f4a33541fa18853eb11330bf9f312b81acd1c2df8f294eecc4",
+      "bytes": 1280044
+    },
+    "src/components/AssessmentsView.tsx": {
+      "sha256": "26e18e35d554889ebe6432e461c36190dfd8855173b3c913c82132ebe32ffab8",
+      "bytes": 72108
+    },
+    "src/components/CharacterPopover.tsx": {
+      "sha256": "d569819747cafdf66cb9278e5c5dda41dc128fe3cb9572f72ce1fe8c031f50b3",
+      "bytes": 11516
+    },
+    "src/components/ConjugationDojoPanel.tsx": {
+      "sha256": "25c03b4db3f7cbc8053fda6edb4d062b944d257495c408cab7495a420c51033f",
+      "bytes": 30122
+    },
+    "src/components/CurriculumView.tsx": {
+      "sha256": "7e699896f39c941af296a6d3b5bf570bbb962f2589e817fbfce41b796621a026",
+      "bytes": 77679
+    },
+    "src/components/FuriganaText.tsx": {
+      "sha256": "e7c11664da64be0dc24eefcc7d0740547dd9f67ec7eeed4e64647a64a6caba25",
+      "bytes": 5427
+    },
+    "src/components/GlobalSearchModal.tsx": {
+      "sha256": "100c85aee16d23f25ee22d2071f5d3b50c2cc2ae96fc61b6f6c502bd82c5dc51",
+      "bytes": 12117
+    },
+    "src/components/GrammarHandbookView.tsx": {
+      "sha256": "5df679126ae8a0f37d5177e55c1302e648ba01874ecd93f10147c68de98bfa21",
+      "bytes": 75396
+    },
+    "src/components/GrammarTargetWorkbench.tsx": {
+      "sha256": "a47ae9ddf029624072a3e08ea325e02596a0723b1d46d7907a74d17ed3278ba1",
+      "bytes": 39864
+    },
+    "src/components/HomeView.tsx": {
+      "sha256": "45eaf3a4c4e53a8acc5e9bed1cf2081e3cfb266a545135cd0c75dcca5b4bdc55",
+      "bytes": 59174
+    },
+    "src/components/JapaneseMotifs.tsx": {
+      "sha256": "44e9b767efce06ccc8eb62b74f16c98d239470b24dd72a40389be97e1ab7d461",
+      "bytes": 7778
+    },
+    "src/components/LibraryView.tsx": {
+      "sha256": "c002d40c37fe85aa92f3889df04179451e6294cb6aaffec790a046c8636c24c7",
+      "bytes": 58625
+    },
+    "src/components/PWAInstallPrompt.tsx": {
+      "sha256": "b1b5afe75abea0df7a28ff37c9a65fb76bf3834513d2136afcab631876d76f85",
+      "bytes": 10623
+    },
+    "src/components/ProficiencyAssessmentsTab.tsx": {
+      "sha256": "6332fe28d586462275439a6ad272fde5fea659d301a378959343cf2f71e70470",
+      "bytes": 35890
+    },
+    "src/components/ProgressView.tsx": {
+      "sha256": "6dd607f498fb573335251174fd9ad070993db0278075ab84b6273eb3ffae5bf8",
+      "bytes": 75609
+    },
+    "src/components/ReadingAcademyView.tsx": {
+      "sha256": "deabad44b86e69f6359157103254d4fbcd670ba1fdfc767d9884941ed0ea97a4",
+      "bytes": 53180
+    },
+    "src/components/ReviewHubView.tsx": {
+      "sha256": "e2613ce3a29ca06d0a573c0bd32976b4859bde9b71b8e05edae9d7b91ed6b1b5",
+      "bytes": 33073
+    },
+    "src/components/SentenceLabPanel.tsx": {
+      "sha256": "c1b8afc43fc92b0dfcfb3d860ea05a394e12784c880e513208d214736364cae2",
+      "bytes": 18885
+    },
+    "src/components/SettingsView.tsx": {
+      "sha256": "39506a149d1cde250a62286f637a8df9423fcc6cdc4d86fe40aa9ec4a3ed9d2b",
+      "bytes": 53889
+    },
+    "src/components/ShodoCanvas.tsx": {
+      "sha256": "66e8396e1d4ef7ab77628d135137841c2eb83d5b9fd50028be95b11ee5de276a",
+      "bytes": 20892
+    },
+    "src/components/ShortcutModal.tsx": {
+      "sha256": "47d66a9bd957ee2290fac4403ddeb6bfecc749408384f566f6a218e66f71f962",
+      "bytes": 4650
+    },
+    "src/components/StudyView.tsx": {
+      "sha256": "7096aa360235601b4f574473c3d15ccb5dea394d3fe26f86ca3952ecd2a620d6",
+      "bytes": 102818
+    },
+    "src/components/TopNav.tsx": {
+      "sha256": "ee1b5e6606b50b5793bed183fa60afdb73e6c92b2dab5307946697dd59ddaa29",
+      "bytes": 8281
+    },
+    "src/data/assessments.ts": {
+      "sha256": "38aa07e168761ab8d67809a255ec1786fc5ef505c2aabe39b40300ded6800d74",
+      "bytes": 44773
+    },
+    "src/data/assessmentsExtra.ts": {
+      "sha256": "9974d865e2dfba0c984b1122b4875ad57d3067abac4fa86986cb67d50e101513",
+      "bytes": 46650
+    },
+    "src/data/assessmentsKoreanOverlay.ts": {
+      "sha256": "bc6351e3cad5d194c6173baa07c526f6ecc3a3d8535833ea8f702b0bb72cc47a",
+      "bytes": 43228
+    },
+    "src/data/assessmentsKoreanOverlayUnitChecks.ts": {
+      "sha256": "e33c2d164d52a6192459dc3b49a59a709e09a037f309ccc63b0d4b6812a4715b",
+      "bytes": 28089
+    },
+    "src/data/bilingualGlossary.ts": {
+      "sha256": "6900e8d0899882777f3065e3b9fb01974b42e17d8bc14babc8db0807dc7c79dc",
+      "bytes": 20535
+    },
+    "src/data/constrainedProductionB27.ts": {
+      "sha256": "012e73a09a7b237c9bb3dfd89eaf18672d4e169935ac304b1a08376df4c2f957",
+      "bytes": 46613
+    },
+    "src/data/curriculumKoreanOverlay.ts": {
+      "sha256": "c01980a0c5430d45216e428b56ee09f70a350256c62d9f972bba3d6fb842d0c1",
+      "bytes": 45610
+    },
+    "src/data/curriculumManifest.ts": {
+      "sha256": "2a1288d01bec6ab404ca39fc8a266de2ebb4e69918629c9654e5ef8bc82b7fe3",
+      "bytes": 9320
+    },
+    "src/data/dialogues.ts": {
+      "sha256": "667bdc474fb10e0a9da71d4c23a6d8b427dcd2e616dff41defc7784a9449f8cd",
+      "bytes": 53470
+    },
+    "src/data/grammarCatalog.ts": {
+      "sha256": "d11f9f1d8362e18a6929851d53ffb9720c52e7a3dbfed71f5ef184086555b02a",
+      "bytes": 105489
+    },
+    "src/data/grammarContrastsKoreanOverlay.ts": {
+      "sha256": "ebc3504ea4d02b2212bdb306bc5f9aa261f5bbd581b6f4161cfeff446938eba1",
+      "bytes": 43887
+    },
+    "src/data/grammarDetailHelper.ts": {
+      "sha256": "9adfd481a6d9db7d15ee39849ff757a28a69c243257d6243fb2ff5428db5b0d9",
+      "bytes": 3632
+    },
+    "src/data/grammarDetailsA11Part1.ts": {
+      "sha256": "4537e7e0602e268ed5f7b04d1656fa2b8bd65ea8f36163a4f74bd2280c12a8cb",
+      "bytes": 55074
+    },
+    "src/data/grammarDetailsA11Part2.ts": {
+      "sha256": "e829a337897292b5b71980d2dc09c3d52f7e89cb73e01e64d48d8465f52b2be9",
+      "bytes": 53963
+    },
+    "src/data/grammarDetailsA12Part1.ts": {
+      "sha256": "0b7a854c68c2b5e386114899f0ca8d4640cc8d76ca55598068d0bc1252c298d6",
+      "bytes": 63213
+    },
+    "src/data/grammarDetailsA12Part2.ts": {
+      "sha256": "b299a7674b8a4d487710b48a6415f77dfba2dc66ef811587f66ebca959168722",
+      "bytes": 59662
+    },
+    "src/data/grammarDetailsA21Part1.ts": {
+      "sha256": "7b5fe23518f2ec042a2b54356709c24e4a5af41251b29c583b54f6f6f6b1118e",
+      "bytes": 67341
+    },
+    "src/data/grammarDetailsA21Part2.ts": {
+      "sha256": "c02c045cda894bfd171e9dc29d0a9800780896ef720aba2b5c522b6ca89e5f93",
+      "bytes": 68733
+    },
+    "src/data/grammarDetailsA21Part3.ts": {
+      "sha256": "03907cd45d2ee6d8bd1c0b5527507c305b87a6680dcbb4d529dff1dd9551a8b4",
+      "bytes": 63174
+    },
+    "src/data/grammarDetailsA22Part1.ts": {
+      "sha256": "c6195cd6301ea16e24057e10f8bb5d68e4d1fca8548cf5e9c40d0c489463cff3",
+      "bytes": 77733
+    },
+    "src/data/grammarDetailsA22Part2.ts": {
+      "sha256": "ca3046b2b4cc640f96dd85b7639e73054a2a5e709474034a5154f205fe4885aa",
+      "bytes": 85338
+    },
+    "src/data/grammarDetailsA22Part3.ts": {
+      "sha256": "fb88f7bc8a7aafbf59c9a40f7cece7c0372dd002ff2bc505afe59f9aa3096155",
+      "bytes": 83815
+    },
+    "src/data/grammarDetailsB11Part1.ts": {
+      "sha256": "1f9ae13b71c9fb01ac2f31fa357a615a3f4c06482f6e259989d2434e1ace5e77",
+      "bytes": 85549
+    },
+    "src/data/grammarDetailsB11Part2.ts": {
+      "sha256": "b6807d87bf1928104b94738e72e6ce099931f097bd38bbc150bce8faf3867e80",
+      "bytes": 91592
+    },
+    "src/data/grammarDetailsB11Part3.ts": {
+      "sha256": "23f4f308b38e4aef06cbb09cd9d69f543babe59d1d3fca206c4c2170f32c9320",
+      "bytes": 78044
+    },
+    "src/data/grammarDetailsB11Part4.ts": {
+      "sha256": "7aafb92ed7fa6cceb892d5fa977b64eecfa626f92dbe23f8039ecf98c0c2f9d5",
+      "bytes": 81372
+    },
+    "src/data/grammarDetailsB12Part1.ts": {
+      "sha256": "ca617db3f6badddd2482fb7edcc1a5fefb9ec0a21980ab86ba7358f38d76c09d",
+      "bytes": 89573
+    },
+    "src/data/grammarDetailsB12Part2.ts": {
+      "sha256": "8ca1c82d29dbc30f30acbe8127ddb57392d197cfc22e729950b67e7df1271c0c",
+      "bytes": 87632
+    },
+    "src/data/grammarDetailsB12Part3.ts": {
+      "sha256": "9594382d963f84445abe20151ae5350c38084ac21e4ec219dbd4d7abf6acb31a",
+      "bytes": 81092
+    },
+    "src/data/grammarDetailsB12Part4.ts": {
+      "sha256": "e9f8c9477b0fb32d1b041ae09eeda4315b750ef9e18b8c9e97957c080d31192d",
+      "bytes": 85397
+    },
+    "src/data/grammarDetailsB21Part1.ts": {
+      "sha256": "a4d2443d62c581b1f00c0e5f4f8ecf9470aa6fe37037f39a190d8e085109a6d5",
+      "bytes": 99560
+    },
+    "src/data/grammarDetailsB21Part2.ts": {
+      "sha256": "8cfa2a04aea048bc9a6853090590755780abcf6000826da0138f6a547c6e3a46",
+      "bytes": 96754
+    },
+    "src/data/grammarDetailsB21Part3.ts": {
+      "sha256": "9bd8a6a693385aaa8406817f7210482a68c29962a9354c5aa0188fbbd2cb9bec",
+      "bytes": 102270
+    },
+    "src/data/grammarDetailsB21Part4.ts": {
+      "sha256": "f529eea89ba63114a3429d4e7c6b37300a94a1d2567bf933399f00bc7e473cfe",
+      "bytes": 96046
+    },
+    "src/data/grammarDetailsB22Part1.ts": {
+      "sha256": "dd3644a8f4a3cc30245af7fe1c7ab5750c01ce06bbc99b340046eedd6c16d2a2",
+      "bytes": 87548
+    },
+    "src/data/grammarDetailsB22Part2.ts": {
+      "sha256": "2a970bef13e858d7d8de1e16572798ffa7be9eb924c281428c2b4c2131f7bb18",
+      "bytes": 78025
+    },
+    "src/data/grammarDetailsB22Part3.ts": {
+      "sha256": "034c749bc66862f99d8a61f3e67b4118af62b907331f0fccee77aa3e16479154",
+      "bytes": 83783
+    },
+    "src/data/grammarDetailsB22Part4.ts": {
+      "sha256": "831baadddeeb82edb7e15f6f535729e3a96b9d846ec8c98984b193591ba90c8d",
+      "bytes": 82292
+    },
+    "src/data/grammarDetailsC11Part1.ts": {
+      "sha256": "09279c13acdf0aa4782a15c50fe7b60f138a963e40c5595a5b923b90f1170ff4",
+      "bytes": 98647
+    },
+    "src/data/grammarDetailsC11Part2.ts": {
+      "sha256": "9811f154680d96de43e4aa333baee97485c85e7107fafd367dd66d25fca57912",
+      "bytes": 102044
+    },
+    "src/data/grammarDetailsC11Part3.ts": {
+      "sha256": "3e579e0b6c2aa68b190c522cf6e1564e63b40c93b599d05590e79e78030ea78f",
+      "bytes": 105972
+    },
+    "src/data/grammarDetailsC12Part1.ts": {
+      "sha256": "05d1c0a6c93e1491ec5a9106718719599cbf796ecc584e7a05a0da0073b0a63c",
+      "bytes": 98558
+    },
+    "src/data/grammarDetailsC12Part2.ts": {
+      "sha256": "1bc08ef9cf8a9615c8373bac7af9a3394ed2ea19deffc7bdc84f8ca221f24b3b",
+      "bytes": 94198
+    },
+    "src/data/grammarDetailsC12Part3.ts": {
+      "sha256": "df858d695314618f92608fbc3f1da0f1016b06caf50b9f3d0251374c03dd31ee",
+      "bytes": 116112
+    },
+    "src/data/grammarLessonsKoreanOverlay.ts": {
+      "sha256": "4221a08b6983fbf6e402315a0b219c02b5fdf6e16942bb42075894dfda1bf21a",
+      "bytes": 4100
+    },
+    "src/data/grammarLessonsKoreanOverlayA1A2.ts": {
+      "sha256": "472c9440fce0400b0c2bd72bdadc87e3b684ab80ec7cc85d5497d7bd959fc5c9",
+      "bytes": 52703
+    },
+    "src/data/grammarLessonsKoreanOverlayB1B2.ts": {
+      "sha256": "8276359354102b1b74c3d937583f127ca235ddb12aabeb8005d7d948a2758f96",
+      "bytes": 58209
+    },
+    "src/data/grammarLessonsKoreanOverlayC1.ts": {
+      "sha256": "bcd7504076bb2be1b7f58aa02909e0616da1c4e04330785435aedc7e2466d6c7",
+      "bytes": 25956
+    },
+    "src/data/grammarSupplementalA2B1.ts": {
+      "sha256": "a02702df9823850d9a66065358e98f98d398d2f5ada237a4939528ba5d33b0fb",
+      "bytes": 60588
+    },
+    "src/data/grammarSupplementalB2C1.ts": {
+      "sha256": "ca50fbf03d8b32f28180729dc7a11549d236dd7dac9d46e121182d43b01d71ef",
+      "bytes": 73844
+    },
+    "src/data/grammarTargetDetails.ts": {
+      "sha256": "4ce2c28aa93a4160e4c2e5716e106daa20d218c83d863e5493cb9c2d68950c50",
+      "bytes": 26681
+    },
+    "src/data/grammarTargetMap.ts": {
+      "sha256": "73a38ddb631fcd641d59d0f8e9ace2c7ebb22bd61c090ce16c590da42d22eb58",
+      "bytes": 13346
+    },
+    "src/data/japaneseCulture.ts": {
+      "sha256": "754e23288b26210dcdddad0e2d7499ec856aa626c5a28d14f923ee8118107d3b",
+      "bytes": 18099
+    },
+    "src/data/proficiencyAssessments.ts": {
+      "sha256": "51e018f4fd58485fbe654f7fd7edbef23916d87706966a558b765fc2db8d69fe",
+      "bytes": 98856
+    },
+    "src/data/readingQuizzesKoreanOverlay.ts": {
+      "sha256": "414f4096af941a6983329ebdb18a62ed75e70ff857809c1abfcbb4891914dac7",
+      "bytes": 2819
+    },
+    "src/data/readingQuizzesKoreanOverlayA1A2.ts": {
+      "sha256": "29edea9a2abc1dda397c697fdfb6da858a712475c01a69ef19306e461fe0fe48",
+      "bytes": 61087
+    },
+    "src/data/readingQuizzesKoreanOverlayB1.ts": {
+      "sha256": "78ffe88bc9b48a551c9a151b994174ae2de6e6c362d0de4373f97471c9c91c53",
+      "bytes": 81718
+    },
+    "src/data/readingQuizzesKoreanOverlayB2.ts": {
+      "sha256": "a2f5f23279e2bffa662b46fc6063bf74adf7198d38a7372812ced1007ba2b068",
+      "bytes": 96947
+    },
+    "src/data/readingQuizzesKoreanOverlayC1.ts": {
+      "sha256": "95ef03be4d0db2feeadc60f23bcbfc59838e2337fda95a26c31e617aa227b167",
+      "bytes": 94337
+    },
+    "src/data/readings.ts": {
+      "sha256": "71cc787f3f44ffc356eb3eb02a57c920721eb7ba574dd401be7f95d080b12cca",
+      "bytes": 74127
+    },
+    "src/data/readingsA1Extra.ts": {
+      "sha256": "eaa41002ea62bdb7b6c8e3782abd764d2b3b1eb5c414669f51b553b37fb0f6ad",
+      "bytes": 27682
+    },
+    "src/data/readingsA21B24.ts": {
+      "sha256": "4b9d57974105141fc47b47a251b90ef63774ead94678458d12af71e1215a0243",
+      "bytes": 34278
+    },
+    "src/data/readingsA22B24.ts": {
+      "sha256": "86cb411410ee180ca7d74f3fa90c7fbf79533718dffe5c9a927af02c306a824b",
+      "bytes": 53912
+    },
+    "src/data/readingsA2B1Extra.ts": {
+      "sha256": "574e8667f66bc36740017df2ea9858ccbca921b611b9e4154f68588981455e42",
+      "bytes": 93760
+    },
+    "src/data/readingsB11B24Part1.ts": {
+      "sha256": "3fece5a9ce3613748ce3cb1239da8aa3c57024955b490b49caf62290ec5c183d",
+      "bytes": 45816
+    },
+    "src/data/readingsB11B24Part2.ts": {
+      "sha256": "89284a12a734082f81b19d3f7b584a681aadf98fa32e915c7f101b49710d0b55",
+      "bytes": 44532
+    },
+    "src/data/readingsB12B24Part1.ts": {
+      "sha256": "9c5e195365eb9d50aed5f51fd0500c0bdfc2c904a6dd5b5727cd199e7dd80274",
+      "bytes": 55760
+    },
+    "src/data/readingsB12B24Part2.ts": {
+      "sha256": "8d39115e96b32106a86d79e5ed8d4bfd603228dbecfc491ee224a6cab74fdf42",
+      "bytes": 56308
+    },
+    "src/data/readingsB21B24Part1.ts": {
+      "sha256": "842d05b47e74e8c8ce98a3e5687d530b71bc17ced5d58989c70fa651212aed8e",
+      "bytes": 67161
+    },
+    "src/data/readingsB21B24Part2.ts": {
+      "sha256": "11ad79cd87a7e40401254d448d93301113f32ea091d34abc1dd709121457db6c",
+      "bytes": 61687
+    },
+    "src/data/readingsB22B24Part1.ts": {
+      "sha256": "e1902f25e418c85600c025c23599d927e16a2213417c0399d3177310ce0594f6",
+      "bytes": 52740
+    },
+    "src/data/readingsB22B24Part2.ts": {
+      "sha256": "b6c187f011f7ba1a22897547245d6fb8038a4b29fb9ae204152271c1a2ef60ca",
+      "bytes": 56876
+    },
+    "src/data/readingsB22B24Part3.ts": {
+      "sha256": "6233687ffc46198490e70502df58b6550a9922fee4ff14550ad76ca7da9a951b",
+      "bytes": 51715
+    },
+    "src/data/readingsB2C1Extra.ts": {
+      "sha256": "fbabd326efda37f19bd7260c0574cd2feccdb5d4fd36c4f13f19c25c59671197",
+      "bytes": 93127
+    },
+    "src/data/readingsC11B24Part1.ts": {
+      "sha256": "c4872733f25f640cd4725c0823b54b6f766ad8b8ed8c7d72fc981959a77824bf",
+      "bytes": 70626
+    },
+    "src/data/readingsC11B24Part2.ts": {
+      "sha256": "b2ff7702a5b03605a5256fbf7c54b6cd9ca3044ed34a05911f6f63e1881e6aa4",
+      "bytes": 64380
+    },
+    "src/data/readingsC12B24Part1.ts": {
+      "sha256": "b9d3e30ced1e84512675eb902f8fa991090d9a34fd71eb35715299a062acdf18",
+      "bytes": 76298
+    },
+    "src/data/readingsC12B24Part2.ts": {
+      "sha256": "3da4e6310841b3f33b3ba43b580b719144c8445dbb7607c4ec52039a73be40b2",
+      "bytes": 66343
+    },
+    "src/data/readingsKoreanOverlay.ts": {
+      "sha256": "7b75e7edab781c1f04e8dc4c33eedf3ccddd638dba0c3a523938a189f3f112d4",
+      "bytes": 16475
+    },
+    "src/data/referenceData.ts": {
+      "sha256": "1930d6bba86234b4b359a1c3d3830c3c49c3e011e75867de54390566fae15580",
+      "bytes": 32960
+    },
+    "src/data/sentenceBatchHelper.ts": {
+      "sha256": "09fafb10f43c0a1b5f272e2826b22175e5db09cc58cf5a804d0a9783552895eb",
+      "bytes": 1595
+    },
+    "src/data/sentences.test.ts": {
+      "sha256": "85bbc66421996d7d1e5ad36db861b7dee819d103c949322415fd9646fbb019bf",
+      "bytes": 13707
+    },
+    "src/data/sentences.ts": {
+      "sha256": "2b7a80b1916118978a4ec8f2be7b34029df6833dfd3fe54e4b00d38eb463c896",
+      "bytes": 10735
+    },
+    "src/data/sentencesA11Part1.ts": {
+      "sha256": "975feebf75c72ff3d4f4fa4b6944ae5dbdebf29ce351b98dabd4a9ce452980ab",
+      "bytes": 56919
+    },
+    "src/data/sentencesA11Part2.ts": {
+      "sha256": "4b40a352d237ffd5efb94d4707b48b498e724b58f355a7d2a6f493f68ff1c13b",
+      "bytes": 58147
+    },
+    "src/data/sentencesA12Part1.ts": {
+      "sha256": "a9202c0ee96bfd56a12226420be9ab9ead8cd2f3be9180dd61fb2d948571df59",
+      "bytes": 60291
+    },
+    "src/data/sentencesA12Part2.ts": {
+      "sha256": "937bcf626cfd32876502cf618acb6971139c0e7363f04310326bca5451cd267e",
+      "bytes": 60375
+    },
+    "src/data/sentencesA2.ts": {
+      "sha256": "2e60fb8bb257810c35e0ea0ed512ce6ae277961579144acc0d458e22446eb9c0",
+      "bytes": 76080
+    },
+    "src/data/sentencesA21B23Part1.ts": {
+      "sha256": "eb55fbbd346177789afa1ee1985baf05fa8e96a571b7060a4dd6861c9f292e4c",
+      "bytes": 42831
+    },
+    "src/data/sentencesA21B23Part2.ts": {
+      "sha256": "7c0e81a686dea3037fcfa8b4815187b7e85e442e2ea19ba247bd7dc6ff8c7e42",
+      "bytes": 55765
+    },
+    "src/data/sentencesA21Extra.ts": {
+      "sha256": "3d34f60975f2fe84bdf72ee5a06b962189ad32a54d1c2bbf64e3b6e0b315bc79",
+      "bytes": 64512
+    },
+    "src/data/sentencesA22B23Part1.ts": {
+      "sha256": "a0d486cbb2b39aada30e0617beb67c305537dc5eda6131110e727a4392f42b0d",
+      "bytes": 44479
+    },
+    "src/data/sentencesA22B23Part2.ts": {
+      "sha256": "94208309f17743585a9dde30b25f24371efd11b83a040ed9f2532d48755c20d3",
+      "bytes": 59602
+    },
+    "src/data/sentencesA22Extra.ts": {
+      "sha256": "f978425bc182d4e6ac9416378367c88aa79d60f6c3faa8e2af9db0753f2d0e66",
+      "bytes": 62652
+    },
+    "src/data/sentencesB1.ts": {
+      "sha256": "42c3e2ced29a6cbffa28bca7605bb2a30b7542248f731556a912092b7f25f1e1",
+      "bytes": 79182
+    },
+    "src/data/sentencesB11B23Part1.ts": {
+      "sha256": "c6b7504d12bc252937624079be9af0c2f878b472b8412cb5868a6fd08e617e5c",
+      "bytes": 60750
+    },
+    "src/data/sentencesB11B23Part2.ts": {
+      "sha256": "c8edde38b3cc20ba535e19a26189db2bb8748f4d7f5a43103ecc8886f6194081",
+      "bytes": 63590
+    },
+    "src/data/sentencesB11B23Part3.ts": {
+      "sha256": "fd6e75dd55c23a2f82ab047b4bdd97065063930a5f0e6b77cc7af1dc2373f4c0",
+      "bytes": 63944
+    },
+    "src/data/sentencesB11Extra.ts": {
+      "sha256": "b8c7790e1058bc7e2800993e696490caf7e093345a08c4a8b58320cb24f51552",
+      "bytes": 68404
+    },
+    "src/data/sentencesB12B23Part1.ts": {
+      "sha256": "1db8858007e3337a22c2209b25760b0b29d9c98ece5373b259e5fd37a723153d",
+      "bytes": 66183
+    },
+    "src/data/sentencesB12B23Part2.ts": {
+      "sha256": "6f205fd06e3e1aa635fd47f3d423b567c1363ac4e3b19c3731fe7a98f922fa8d",
+      "bytes": 70297
+    },
+    "src/data/sentencesB12B23Part3.ts": {
+      "sha256": "4a0b331c521447a5d989c3747fdcf6461132789a889dec94cfc91fa0fc4b9df7",
+      "bytes": 68606
+    },
+    "src/data/sentencesB12Extra.ts": {
+      "sha256": "06d44339bda37ae196392cf0b59dc0bf122758d7c6724694d4ffe8aea80e549d",
+      "bytes": 75658
+    },
+    "src/data/sentencesB2.ts": {
+      "sha256": "851937e4ca0d4666b93a0d17778424dcd4cc22369d2512f3aec762909f807082",
+      "bytes": 71157
+    },
+    "src/data/sentencesB21B23Part1.ts": {
+      "sha256": "ecc751989d9fb9a1eb7a85f83d482d4483f18a8ebb80bc093551884bcaff50e0",
+      "bytes": 69450
+    },
+    "src/data/sentencesB21B23Part2.ts": {
+      "sha256": "4557a8efffd670657b8e44f78ed6214667f6df78172cd1d4ec724c8049f23e42",
+      "bytes": 71099
+    },
+    "src/data/sentencesB21B23Part3.ts": {
+      "sha256": "74ce40d6449f6c5a82d0785fd4e0b2803c5ff07db72cd4273ee72ad90dc46a78",
+      "bytes": 80033
+    },
+    "src/data/sentencesB21B23Part4.ts": {
+      "sha256": "047a3b9c91464ffb0fb464669a586bc880a2ebad66ba0a675852f3ca86863737",
+      "bytes": 81182
+    },
+    "src/data/sentencesB21Extra.ts": {
+      "sha256": "9a8d02f3ff0d4e98bc1b0729a26c7443b098f0c86e780eda84ba243f413b2a6e",
+      "bytes": 80545
+    },
+    "src/data/sentencesB22B23Part1.ts": {
+      "sha256": "85e0e865386ad7c36936b7aaa29cc7966cbbcf010668497ae7705fcb64a01c12",
+      "bytes": 69025
+    },
+    "src/data/sentencesB22B23Part2.ts": {
+      "sha256": "518728e4a0374abcb738bfd8c05f0c56feeeed40059c8a653998182b8c941f69",
+      "bytes": 76596
+    },
+    "src/data/sentencesB22B23Part3.ts": {
+      "sha256": "0ec43433d1287307e1258d89eab1ce131bc8be7a94b826736a723e6b18914ac3",
+      "bytes": 85326
+    },
+    "src/data/sentencesB22B23Part4.ts": {
+      "sha256": "5f5430049d25548f7b6e111a532f5adf6ffe895f4221145d56eff63926e06a6c",
+      "bytes": 85816
+    },
+    "src/data/sentencesB22Extra.ts": {
+      "sha256": "c4a82a71cdf3aa8bc0fd5a21c0d6143612870573cd586b727824322e4d69153f",
+      "bytes": 82220
+    },
+    "src/data/sentencesC1.ts": {
+      "sha256": "b4c1d8a4523e2e325fd08bbfddd4c02b1b0c8b39f6561c39ee761eba75482bfa",
+      "bytes": 63716
+    },
+    "src/data/sentencesC11B23Part1.ts": {
+      "sha256": "6c6e7bd353fee95ec9aaf9f92cf594bcb30627a918fa9e95951e56a693398367",
+      "bytes": 79510
+    },
+    "src/data/sentencesC11B23Part2.ts": {
+      "sha256": "6487b8b84a7947cc067a06e809ada74480a5d1014e13c949578f0a0a49480389",
+      "bytes": 80252
+    },
+    "src/data/sentencesC11B23Part3.ts": {
+      "sha256": "8170cdc0c094d2470729998e08b01f55c51deea1bafc9c87c32c5e66dc20f6bd",
+      "bytes": 49864
+    },
+    "src/data/sentencesC11B23Part4.ts": {
+      "sha256": "bfac90695a36f24cfa9023869a638b567842d75233604fd582dd67d85f674cc7",
+      "bytes": 53609
+    },
+    "src/data/sentencesC11Extra.ts": {
+      "sha256": "c2368dad3347c246d5e647beb745b1d1fe62ab01cea0219d40e5cbf5594b1f2b",
+      "bytes": 70671
+    },
+    "src/data/sentencesC12B23Part1.ts": {
+      "sha256": "62db5fb6355413c69818a91542a4dce66bf0a4edfc6a835bb0369be0a995dbb9",
+      "bytes": 82510
+    },
+    "src/data/sentencesC12B23Part2.ts": {
+      "sha256": "6beeb4dd0f2739e13780a9d77544965c653f201e83c65958ea7478ac5a1e19b1",
+      "bytes": 78986
+    },
+    "src/data/sentencesC12B23Part3.ts": {
+      "sha256": "6be798241a9bf7f3f045b37ce3df5f7e9c9db342b4103397f447b22119a4f916",
+      "bytes": 61650
+    },
+    "src/data/sentencesC12B23Part4.ts": {
+      "sha256": "19b2e2cb28e3a161c9a0c8e014ffbe7b508bbe2a3ea741ac40305b03da31b5f5",
+      "bytes": 66700
+    },
+    "src/data/sentencesC12Extra.ts": {
+      "sha256": "992d1a295b3b73099bb16b5cec6ecc05c89f9a70b4bcc6d5a05ad928fbc5c854",
+      "bytes": 77929
+    },
+    "src/data/sentencesKoreanOverlay.ts": {
+      "sha256": "b88ed8ccef5e7a8c1275e7c50dd0effcdf4c824f302272053c86fb930b5d6d5d",
+      "bytes": 1798
+    },
+    "src/data/sentencesKoreanOverlayA11Part1.ts": {
+      "sha256": "3e450fd4675c2f0c6a892016ef66b27b727607a7cbddfdeaf3f40fc2b5b11e3f",
+      "bytes": 8984
+    },
+    "src/data/sentencesKoreanOverlayA11Part2.ts": {
+      "sha256": "b71d2fb34d08f4d79ecb3f9ec3ba6a0c2e3521a57842e536b7c9baafe9feb618",
+      "bytes": 9045
+    },
+    "src/data/sentencesKoreanOverlayA12Part1.ts": {
+      "sha256": "c9a05f632a17c4a0bccd7b837bd1f53fe0aec9d40e504edc1e07583367df4c45",
+      "bytes": 9938
+    },
+    "src/data/sentencesKoreanOverlayA12Part2.ts": {
+      "sha256": "f5646fb97892d12576e0edb99d3105f1ec79e1d3231da5b855c2b48e1692e093",
+      "bytes": 10394
+    },
+    "src/data/sentencesKoreanOverlayA21.ts": {
+      "sha256": "0b4c0a9ca4ba456271da06285d6c32025108daead6a0a6bf703658b3af9db123",
+      "bytes": 5365
+    },
+    "src/data/sentencesKoreanOverlayA22.ts": {
+      "sha256": "5e4e2443e45c11bcf5bc0e37326d27c7723aa794a9c079d4aa852a4f0c03fbb3",
+      "bytes": 5515
+    },
+    "src/data/sentencesKoreanOverlayB11.ts": {
+      "sha256": "268cbff2ad1e122af893209fd68ac26c9f69c02c3eb0fb919e598f1c46f0bf5c",
+      "bytes": 6115
+    },
+    "src/data/sentencesKoreanOverlayB12.ts": {
+      "sha256": "57c574752dd32dcdfbc00a806d841926bc46e27a4f77da93ea089228ada90fae",
+      "bytes": 6066
+    },
+    "src/data/sentencesKoreanOverlayB2.ts": {
+      "sha256": "d25db37bb26ed2fd236ad489740b175f4afac81e6ddbd11e9580e78a8be83b59",
+      "bytes": 11281
+    },
+    "src/data/sentencesKoreanOverlayC1.ts": {
+      "sha256": "7849feed2633817ddf01ecc1e3233c9dc46ddd852a7571e4b942e9940b10cd1b",
+      "bytes": 11039
+    },
+    "src/data/unitAssessments.ts": {
+      "sha256": "0b2876869d0f3683611b602cf496e5d37c82aaa390cecdf321248399876ae507",
+      "bytes": 3104
+    },
+    "src/data/unitAssessmentsA1B1.ts": {
+      "sha256": "f8e0b6e8845f24846f9a79ada909d6c7d530f0e32eafa8534f2188689f68460a",
+      "bytes": 43078
+    },
+    "src/data/unitAssessmentsB27A1A2.ts": {
+      "sha256": "4777d017a27646adccc7ba3b2bb6ce73fb5ba57e0b2ec5e41c63603755e29c42",
+      "bytes": 30837
+    },
+    "src/data/unitAssessmentsB27B1.ts": {
+      "sha256": "bd6f5587ad88120d64250295091245762c3ca7f288d4e219f214dd9263c7f6ac",
+      "bytes": 41934
+    },
+    "src/data/unitAssessmentsB27B2.ts": {
+      "sha256": "2cb5921aa2caba3192ec4693b6cba2c7d1ae8b8fe6e72c4e733f67faf25b1f30",
+      "bytes": 49519
+    },
+    "src/data/unitAssessmentsB27C1.ts": {
+      "sha256": "37631cdfd546cbd97a4cc6f3c19184c3eafe02dc9e117a1f45a77f805d56b15d",
+      "bytes": 40519
+    },
+    "src/data/unitAssessmentsB2C1.ts": {
+      "sha256": "b68cbb6daaba55c805d348c77579ad217559eb4cbf1638dfa7d23923b631ead5",
+      "bytes": 30604
+    },
+    "src/data/units.ts": {
+      "sha256": "c9775f34f571ccaa57306dbfd10a5ea4925e5089006fd49cf4ea39f178e98072",
+      "bytes": 73013
+    },
+    "src/index.css": {
+      "sha256": "544407ff535ca1fc7439c94c825a5cfec5e2f3c5ed57b13ca7f7255b3e168fe3",
+      "bytes": 6783
+    },
+    "src/main.tsx": {
+      "sha256": "e58ff2db7c1407792c2a972c6e1b0196e07a5b75f79d60e0a47c47dcfdb6fc28",
+      "bytes": 2388
+    },
+    "src/types/curriculum.ts": {
+      "sha256": "e886fa0df2b72220a6ee9e98930ae511f762e3943b72884217b8845163ac6d12",
+      "bytes": 9192
+    },
+    "src/types/grammarTargetDetail.ts": {
+      "sha256": "a25896ce284ed0b8530a74aec96ded65644b39d5db947d33cf5e9721686bdfab",
+      "bytes": 3864
+    },
+    "src/utils/audio.ts": {
+      "sha256": "378d61788b2c638367b11a870f938cc5060d0ae97f7159e50b8823581bc38e55",
+      "bytes": 8186
+    },
+    "src/utils/bunsho21.test.ts": {
+      "sha256": "5a890888b50d04723d60c6609bc80c11a8dc5e7b08bee60fc42fa904fcc0b913",
+      "bytes": 14721
+    },
+    "src/utils/bunsho25.test.ts": {
+      "sha256": "74ccb77f7466808ac248f40e47fb118f22698a4ce530308eec4642f8946f2226",
+      "bytes": 9099
+    },
+    "src/utils/bunsho26.test.ts": {
+      "sha256": "998eebdf7dde70895f3c15c101c315f753ae29d6b8de61bb23ef592298680df1",
+      "bytes": 13276
+    },
+    "src/utils/bunsho27.test.ts": {
+      "sha256": "434e7b6ada9ddc58cdc48b15789a2c4ce7be25e9cc6fb567624123e893049a1d",
+      "bytes": 16231
+    },
+    "src/utils/conjugation.test.ts": {
+      "sha256": "e266a965a4f65f39772abfe7f810379b27d5c5a31ac34e4cee3d53bd6e8a6608",
+      "bytes": 3363
+    },
+    "src/utils/conjugation.ts": {
+      "sha256": "83dacb0c12d44c09f85439883a0a808d021e1c07c0a891aa852b35b125ac8039",
+      "bytes": 27085
+    },
+    "src/utils/evaluation.ts": {
+      "sha256": "c9b7aba7a874cb119f7c41f663ace994d0ccbcfe55b3b8799c6229ec481db227",
+      "bytes": 10382
+    },
+    "src/utils/fsrs.ts": {
+      "sha256": "57b0d5b38930cb81c6b6078c8efa4f26d27af77ccab8bda3ea10b5c955255346",
+      "bytes": 8794
+    },
+    "src/utils/furigana.ts": {
+      "sha256": "d938e6c15ec44ccb1174df4849ad7ad2ec11a5ad75614a0b1627ae10b73a6c9e",
+      "bytes": 3251
+    },
+    "src/utils/i18n.ts": {
+      "sha256": "1eca5580720fc131bc3c1d0ad131c3cb0191aeca03c7b4c182d95138d30667a9",
+      "bytes": 69699
+    },
+    "src/utils/linguistics.ts": {
+      "sha256": "49ee28ae6bc4b2a184b6c6cf5bd81b8964b9f4caa6cd4671e52463eb2baf0999",
+      "bytes": 37305
+    },
+    "src/utils/overlayHash.ts": {
+      "sha256": "66d6258eff383b8b3287c3952917fe86e38d34835a8f1e6c4c45bf45d4dc646f",
+      "bytes": 711
+    },
+    "src/utils/recorder.ts": {
+      "sha256": "24f9646358582c474c607a71d0ec37d70de88d5dda8f58d2f1909ea9f9300ad7",
+      "bytes": 2710
+    },
+    "src/utils/spec201.test.ts": {
+      "sha256": "5af6951c5d1c8cfb8ff6f0214e0457fd5ed340d345d98426d9e44f1fa03b899a",
+      "bytes": 11300
+    },
+    "src/utils/srs.ts": {
+      "sha256": "d3b7a5b6ededcdd1f7ea2c06c9f3645481f133aedbd493ca63a7391ecb3e1420",
+      "bytes": 22256
+    },
+    "src/utils/storage.ts": {
+      "sha256": "8265d0b34f7a71eb93baeafd3ac9032355e556d0c7736d6e95b8b9da4b3729e2",
+      "bytes": 30095
+    },
+    "tsconfig.json": {
+      "sha256": "01a54f95b49f1c648548c6981076e6d100a542bf420a5c08cd9244db91adddd6",
+      "bytes": 587
+    },
+    "vite.config.ts": {
+      "sha256": "71601eafb1b4e07ae19a7feadb8391c9779b5c53a5d7b4838f4f20a8463bea16",
+      "bytes": 4228
+    }
+  }
+}

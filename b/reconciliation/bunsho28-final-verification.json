@@ -1,0 +1,142 @@
+{
+  "generatedAt": "2026-11-28T20:19:56.345Z",
+  "changedFiles": [
+    "index.html",
+    "public/manifest.webmanifest",
+    "scripts/qualify-bunsho28.ts",
+    "src/components/CharacterPopover.tsx",
+    "src/components/TopNav.tsx",
+    "src/main.tsx",
+    "src/utils/linguistics.ts",
+    "src/utils/srs.ts",
+    "src/utils/storage.ts"
+  ],
+  "addedFiles": [
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/b28-desktop-assessments.png",
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/b28-mobile-390-en.png",
+    ".aistudio/artifacts/brain/3a515dff-9214-4417-a8f1-f555b04fd4f4/.tempmediaStorage/b28-mobile-390-ko.png",
+    "src/utils/bunsho28.test.ts"
+  ],
+  "deletedFiles": [],
+  "protectedContentPreserved": true,
+  "fingerprintComparison": {
+    "protectedA1Sentences620Sha256": {
+      "baseline": "3b84584d0bc8b436ba0f7f9d61b75d60faa76df64fa0f24536e18d34c19f34e6",
+      "final": "3b84584d0bc8b436ba0f7f9d61b75d60faa76df64fa0f24536e18d34c19f34e6",
+      "unchanged": true
+    },
+    "original2232SentencesSha256": {
+      "baseline": "b13014458b1e6a67758476367e46b99eacc98c961ad75cceadb7a293ef756190",
+      "final": "b13014458b1e6a67758476367e46b99eacc98c961ad75cceadb7a293ef756190",
+      "unchanged": true
+    },
+    "added3188SentencesSha256": {
+      "baseline": "001cfc65ac699d0a65f093003b14691584ad68f1933c61cd1f9e4ac3eee54059",
+      "final": "001cfc65ac699d0a65f093003b14691584ad68f1933c61cd1f9e4ac3eee54059",
+      "unchanged": true
+    },
+    "allSentences5420FullSha256": {
+      "baseline": "ca64d606b05790ffe43e556683db0c268d445a3a94ecd97e2054a82e49b7493b",
+      "final": "ca64d606b05790ffe43e556683db0c268d445a3a94ecd97e2054a82e49b7493b",
+      "unchanged": true
+    },
+    "allReadings260Sha256": {
+      "baseline": "85911380cae60e4532b5f2d87b447f6b5577995e830c9ed01473c8e7683d5288",
+      "final": "85911380cae60e4532b5f2d87b447f6b5577995e830c9ed01473c8e7683d5288",
+      "unchanged": true
+    },
+    "allGrammarTargets420Sha256": {
+      "baseline": "22ff38b161044c7274a6bbd863519c10f239cefffa940828882498b969e99696",
+      "final": "22ff38b161044c7274a6bbd863519c10f239cefffa940828882498b969e99696",
+      "unchanged": true
+    },
+    "allGrammarLessons112Sha256": {
+      "baseline": "155727d140adf694228b85d644b0f02ca6a2d740dcb9664a342de675bea3aa5e",
+      "final": "155727d140adf694228b85d644b0f02ca6a2d740dcb9664a342de675bea3aa5e",
+      "unchanged": true
+    },
+    "allUnits112Sha256": {
+      "baseline": "85ef006a311c93611dcb3692de5872c0739ff73fb8ca8a432f746313f688edc5",
+      "final": "85ef006a311c93611dcb3692de5872c0739ff73fb8ca8a432f746313f688edc5",
+      "unchanged": true
+    },
+    "allAssessments602Sha256": {
+      "baseline": "c1864d5e46a4e31afa453f9f3a7cfa9c6628b4be6740e0ccf48746b5d6cc5241",
+      "final": "c1864d5e46a4e31afa453f9f3a7cfa9c6628b4be6740e0ccf48746b5d6cc5241",
+      "unchanged": true
+    }
+  },
+  "finalCounts": {
+    "courses": 10,
+    "units": 112,
+    "sentencesTotal": 5420,
+    "sentencesDistinctIds": 5420,
+    "sentencesOriginalA1Slice": 620,
+    "sentencesOriginal2232Slice": 2232,
+    "sentencesAddedB23Slice": 3188,
+    "readingsTotal": 260,
+    "readingsDistinctIds": 260,
+    "readingProvenanceCounts": {
+      "bunsho_1x_preserved": 20,
+      "bunsho_21_authored": 62,
+      "bunsho_20_authored": 24,
+      "bunsho_24_authored": 154
+    },
+    "grammarTargetsTotal": 420,
+    "grammarTargetsDistinctIds": 420,
+    "grammarTargetDetailsTotal": 420,
+    "grammarLessonsTotal": 112,
+    "grammarLessonsDistinctIds": 112,
+    "grammarContrastsTotal": 40,
+    "assessmentItemsTotalRaw": 602,
+    "assessmentItemsDistinctIds": 602,
+    "assessmentLocalPassages": 5,
+    "assessmentBreakdown": {
+      "unitQuickChecksBaseline": 224,
+      "unitTargetCompletionB27": 198,
+      "courseObjective": 60,
+      "courseConstrained": 20,
+      "courseOpenTasks": 20,
+      "proficiencyObjective": 30,
+      "proficiencyConstrained": 10,
+      "proficiencyOpenTasks": 5,
+      "proficiencyRetake": 10,
+      "placement": 25
+    },
+    "courseTransferChecks": 10,
+    "proficiencyBenchmarks": 5
+  },
+  "finalAuditSummary": {
+    "readingQuotaMismatches": 0,
+    "sentenceValidationValid": true,
+    "sentenceAnomalies": 6,
+    "particleClozeFailures": 0,
+    "scrambleFailures": 0,
+    "readingValidationValid": true,
+    "readingAnomalies": 0,
+    "grammarDetailsValid": true,
+    "grammarAnomalies": 0,
+    "conjugationFailures": 0,
+    "assessmentAnomalies": 0,
+    "constrainedGradingFailures": 0,
+    "isolationLeaks": 0,
+    "retakeOverlaps": 0,
+    "runtimeLogicProbes": {
+      "suspendedForecastMismatch": false,
+      "forecastDay0Due": 1,
+      "actualDueQueue": 1,
+      "futureBackupVersionAccepted": false,
+      "invalidBackupDueDateAccepted": false,
+      "staleIndexHtmlMetadata": false,
+      "staleWebManifestMetadata": false
+    },
+    "performanceBenchmarks": {
+      "search5420SentencesMs": 2.26,
+      "searchHits": 240,
+      "dueQueue500RecordsMs": 1.65,
+      "dueQueueCount": 500,
+      "serialize500RecordStateMs": 1.63,
+      "serialized500RecordStateBytes": 152332
+    }
+  }
+}

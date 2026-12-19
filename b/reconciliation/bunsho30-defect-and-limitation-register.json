@@ -1,0 +1,63 @@
+{
+  "generatedAt": "2026-11-29T10:06:25.535Z",
+  "resolvedInBunsho30": [
+    {
+      "id": "B30-NAV-01",
+      "area": "Navigation & IA",
+      "summary": "Consolidated fragmented 8-item desktop / 10-item horizontally-scrolling mobile navigation into exact 5 primary destinations (Today, Learn, Practice, Review, Library) driven by one shared PRIMARY_NAV_REGISTRY with fixed 5-column mobile bottom bar.",
+      "status": "FIXED_AND_VERIFIED"
+    },
+    {
+      "id": "B30-BIAS-01",
+      "area": "Assessment & Quiz Option Position Bias",
+      "summary": "Implemented deterministic per-attempt Fisher-Yates option permutation (optionPermutation.ts) across Unit, Course, Proficiency, Placement, Reading, and Practice MCQs, preserving logical index grading across rerenders and EN/KO switches.",
+      "status": "FIXED_AND_VERIFIED"
+    },
+    {
+      "id": "B30-BIAS-02",
+      "area": "Reading Quiz Longest-Option Bias",
+      "summary": "Calibrated reading quiz options (readingQuizCalibration.ts) in both EN and KO to reduce strictly-longest-option bias without mutating passage bodies or introducing fluff padding.",
+      "status": "FIXED_AND_VERIFIED"
+    },
+    {
+      "id": "B30-GRAM-01",
+      "area": "Grammar-to-Example Occurrence Verification",
+      "summary": "Classified all linked sentence and reading references explicitly as verified_occurrence vs contextual_related with matchedForm and dedicated grammarLocalExamples where needed.",
+      "status": "FIXED_AND_VERIFIED"
+    },
+    {
+      "id": "B30-READ-01",
+      "area": "Reading Pass Threshold & Evidence Metadata",
+      "summary": "Aligned reading pass threshold copy (>= 60% Passed vs 100% Perfect), recorded translationRevealed/assistanceUsed/lastBlockIndex, added Intensive/Extensive mode toggle, Reading Fluency Timer, and rubric-based Reading Production.",
+      "status": "FIXED_AND_VERIFIED"
+    },
+    {
+      "id": "B30-READ-02",
+      "area": "Unit Reading Allocation Reconciliation",
+      "summary": "Built explicit unitReadingMap.ts separating directReadings vs sharedRelatedReadings across all 112 units while preserving 260 canonical readings and immutable plannedReadingBudget metadata.",
+      "status": "FIXED_AND_VERIFIED"
+    }
+  ],
+  "inheritedExternalLimitations": [
+    {
+      "id": "LIM-SPEC-01",
+      "category": "SOURCE_UNAVAILABLE",
+      "description": "Original Bunshō v2.0.1 master specification document and authoritative reading collection quotas remain unavailable outside the repository."
+    },
+    {
+      "id": "LIM-EDIT-01",
+      "category": "EDITORIAL_AND_PSYCHOMETRIC",
+      "description": "No independent human native-speaker linguistic editorial audit or empirical psychometric IRT calibration has been performed."
+    },
+    {
+      "id": "LIM-DEVICE-01",
+      "category": "RUNTIME_ENVIRONMENT",
+      "description": "Browser verification runs in headless Chromium inside a Linux container rather than physical iOS/Android hardware; Web Speech TTS voices and MediaRecorder codec support depend on the learner browser/OS."
+    },
+    {
+      "id": "LIM-SEC-01",
+      "category": "CLIENT_ONLY_ARCHITECTURE",
+      "description": "Held-out assessment items are structurally isolated in code and state, but as a purely client-side offline PWA without a server, source inspection cannot be cryptographically prevented."
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "generatedAt": "2026-12-05T16:34:08.135Z",
+  "totals": {
+    "contextualGrammarCloze": {
+      "preserved30": 20,
+      "added31": 420,
+      "total": 440,
+      "uniqueTargetsCovered": 420,
+      "byCourse": {
+        "A1.1": 27,
+        "A1.2": 27,
+        "A2.1": 37,
+        "A2.2": 42,
+        "B1.1": 52,
+        "B1.2": 52,
+        "B2.1": 57,
+        "B2.2": 57,
+        "C1.1": 47,
+        "C1.2": 42
+      }
+    },
+    "sentenceTransformations": {
+      "authoredContextual": {
+        "preserved30": 10,
+        "added31": 223,
+        "total": 233,
+        "byCourse": {
+          "A1.1": 20,
+          "A1.2": 21,
+          "A2.1": 25,
+          "A2.2": 25,
+          "B1.1": 25,
+          "B1.2": 25,
+          "B2.1": 25,
+          "B2.2": 25,
+          "C1.1": 21,
+          "C1.2": 21
+        }
+      },
+      "verifiedMorphological": {
+        "total": 206,
+        "byCourse": {
+          "A1.1": 71,
+          "A1.2": 19,
+          "A2.1": 32,
+          "A2.2": 22,
+          "B1.1": 20,
+          "B1.2": 37,
+          "B2.2": 5
+        }
+      },
+      "combinedTotal": 439
+    },
+    "sentenceVariations": {
+      "preserved30": 10,
+      "added31": 223,
+      "total": 233,
+      "byCourse": {
+        "A1.1": 20,
+        "A1.2": 21,
+        "A2.1": 25,
+        "A2.2": 25,
+        "B1.1": 25,
+        "B1.2": 25,
+        "B2.1": 25,
+        "B2.2": 25,
+        "C1.1": 21,
+        "C1.2": 21
+      }
+    },
+    "interactiveDialogues": {
+      "preserved30": 10,
+      "added31": 90,
+      "total": 100,
+      "byCourse": {
+        "A1.1": 10,
+        "A1.2": 10,
+        "A2.1": 10,
+        "A2.2": 10,
+        "B1.1": 10,
+        "B1.2": 10,
+        "B2.1": 10,
+        "B2.2": 10,
+        "C1.1": 10,
+        "C1.2": 10
+      }
+    },
+    "persistedReadingWritingPrompts": {
+      "total": 260,
+      "canonicalReadings": 260,
+      "coveragePct": 100
+    },
+    "curatedSentenceProductionAlternatives": {
+      "sentencesWithCuratedAlternatives": 15,
+      "totalCuratedAlternativeForms": 37
+    }
+  }
+}

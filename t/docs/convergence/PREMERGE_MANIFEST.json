@@ -1,0 +1,573 @@
+{
+  "manifestKind": "thiepn-japanese-premerge-manifest",
+  "unifiedContractVersion": "2.0.0",
+  "premergeProfileVersion": "1.0.1",
+  "sourceApp": "foundations",
+  "displayName": "THIEPN Japanese Foundations",
+  "sharedContract": {
+    "path": "src/convergence/sharedContract.ts",
+    "sha256": "c51b91c8cfc1aa4a07161fabcfb32185c1cae73d5ab55e10088e7434f919bcb0",
+    "frameworkIndependent": true,
+    "frozenVerbatim": true
+  },
+  "legacyIdentity": {
+    "legacyAppId": "thiepn-japanese",
+    "legacyCompanionKeys": ["kana", "foundations", "thiepn-japanese"],
+    "legacyDatabaseNames": ["thiepn_japanese_db_v1"],
+    "legacyStorageKeys": ["thiepn_study_timer_v1", "thiepn_flashcard_prefs_v1"],
+    "legacyBroadcastChannels": ["thiepn-japanese-tab-sync-v1"]
+  },
+  "upstreamStandaloneVersions": {
+    "contentVersion": "2026.1.0",
+    "learnerSchemaVersion": 1,
+    "indexedDbVersion": 3,
+    "backupFormatVersion": "1.0.0",
+    "progressSummarySchemaVersion": "1.0.0",
+    "schedulerVersion": "ts-fsrs@6.0.0/FSRS-6",
+    "evidencePolicyVersion": "1.0.0"
+  },
+  "preservedDomainCounts": {
+    "coreKanaUnits": 208,
+    "extendedKatakanaCombinations": 28,
+    "practiceCorpusItems": 710,
+    "strokeOrderRecords": 161,
+    "curriculumPathways": 3,
+    "diagnosticAssessments": 13,
+    "uiLocales": ["en", "ko", "de"]
+  },
+  "externalAdapters": {
+    "lexicalLookupPortDefault": {
+      "path": "src/convergence/hostPorts.ts",
+      "exportName": "createUnavailableLexicalLookupPort",
+      "contractInterface": "LexicalLookupPort"
+    },
+    "lexicalResultInspector": {
+      "path": "src/convergence/lexicalInterop.ts",
+      "exportName": "inspectLexicalLookupResult",
+      "contractInterface": "LookupResult<LexicalCandidate[]>"
+    },
+    "schedulerAdapter": {
+      "path": "src/convergence/schedulerAdapter.ts",
+      "exportName": "createFoundationsSchedulerAdapter",
+      "contractInterface": "ReviewTargetEnvelope"
+    },
+    "evidenceAdapter": {
+      "path": "src/convergence/evidenceAdapter.ts",
+      "exportName": "toQualifiedEvidenceEventFromReview",
+      "contractInterface": "LearningEvidenceEvent"
+    },
+    "stableEvidenceIdBuilder": {
+      "path": "src/convergence/evidenceAdapter.ts",
+      "exportName": "buildStableEvidenceEventId",
+      "contractInterface": "LearningEvidenceEvent"
+    },
+    "navigationPortStandalone": {
+      "path": "src/convergence/navigation.ts",
+      "exportName": "createStandaloneNavigationPort",
+      "contractInterface": "NavigationPort"
+    },
+    "navigationPortCoordinated": {
+      "path": "src/convergence/navigation.ts",
+      "exportName": "createCoordinatedNavigationPort",
+      "contractInterface": "NavigationPort"
+    },
+    "navigationRequestAdapter": {
+      "path": "src/convergence/navigation.ts",
+      "exportName": "toSharedNavigationRequest",
+      "contractInterface": "NavigationRequest"
+    },
+    "localizationPort": {
+      "path": "src/convergence/hostPorts.ts",
+      "exportName": "createFoundationsLocalizationPort",
+      "contractInterface": "LocalizationPort"
+    },
+    "migrationEnvelopeWrapper": {
+      "path": "src/convergence/migrationExport.ts",
+      "exportName": "wrapMigrationBundleToSharedEnvelope",
+      "contractInterface": "MigrationPackageEnvelope"
+    },
+    "migrationEnvelopeExporter": {
+      "path": "src/convergence/migrationExport.ts",
+      "exportName": "exportSharedMigrationPackageEnvelope",
+      "contractInterface": "MigrationPackageEnvelope"
+    }
+  },
+  "internalAdapterPaths": {
+    "sharedContract": "src/convergence/sharedContract.ts",
+    "contractsAndExtensions": "src/convergence/contracts.ts",
+    "phonetics": "src/convergence/phonetics.ts",
+    "contentService": "src/convergence/contentService.ts",
+    "lexicalInterop": "src/convergence/lexicalInterop.ts",
+    "schedulerAdapter": "src/convergence/schedulerAdapter.ts",
+    "evidenceAdapter": "src/convergence/evidenceAdapter.ts",
+    "planningAdapter": "src/convergence/planningAdapter.ts",
+    "repository": "src/convergence/repository.ts",
+    "migrationExport": "src/convergence/migrationExport.ts",
+    "navigation": "src/convergence/navigation.ts",
+    "hostPorts": "src/convergence/hostPorts.ts",
+    "hostBindings": "src/convergence/hostBindings.ts",
+    "foundationsModule": "src/convergence/foundationsModule.ts",
+    "embeddedRoot": "src/convergence/embeddedRoot.tsx",
+    "barrelIndex": "src/convergence/index.ts"
+  },
+  "entryPoints": {
+    "headlessDomainModule": {
+      "path": "src/convergence/index.ts",
+      "factory": "createFoundationsModule",
+      "frameworkIndependent": true,
+      "serviceWorkerFree": true,
+      "domFree": true,
+      "description": "Portable domain module exposing canonical kana content, readings, mora categories, phonetics/kana conversion, lexical occurrence interop, FSRS-6 scheduler adapter, evidence adapter, evaluator, host-coordinated daily planning, assessments, repository/migration envelope export, route registry, and replaceable audio/recorder/navigation/localization/lexical ports."
+    },
+    "embeddedReactRoot": {
+      "path": "src/convergence/embeddedRoot.tsx",
+      "components": [
+        "FoundationsEmbeddedRoot",
+        "KanaAcademyPortal",
+        "FoundationsProvider",
+        "useFoundationsApp",
+        "AcademyView",
+        "ChartsView",
+        "FlashcardsView",
+        "GamesView",
+        "ProgressView",
+        "ExerciseRunner",
+        "SessionSummaryCard",
+        "HandwritingCanvas",
+        "StrokeOrderViewer",
+        "CharacterModal",
+        "CustomPracticeStudio",
+        "CustomPracticePicker",
+        "CustomPracticeStage",
+        "KanaRainGame",
+        "ShiritoriGame",
+        "KanaWordleGame"
+      ],
+      "serviceWorkerFree": true,
+      "mountsStandaloneShell": false,
+      "isolatesEmbeddedStorage": true,
+      "supportedViews": [
+        "curriculum",
+        "charts",
+        "flashcards",
+        "practice",
+        "reading",
+        "pronunciation",
+        "handwriting",
+        "progress:analytics",
+        "progress:assessments",
+        "progress:history"
+      ],
+      "description": "Portable React entry point for Kana Academy & Foundations progress views decoupled from App.tsx, HubView, TopBar, MobileNav, CommandPalette, and PWAControls."
+    },
+    "standaloneAppShell": {
+      "path": "src/App.tsx",
+      "serviceWorkerRegistrationPath": "src/services/pwaRegistration.ts",
+      "description": "Standalone shell retained for independent execution; replaced by unified host shell after merge."
+    }
+  },
+  "convergenceModules": {
+    "sharedContract": "src/convergence/sharedContract.ts",
+    "contracts": "src/convergence/contracts.ts",
+    "phonetics": "src/convergence/phonetics.ts",
+    "contentService": "src/convergence/contentService.ts",
+    "lexicalInterop": "src/convergence/lexicalInterop.ts",
+    "schedulerAdapter": "src/convergence/schedulerAdapter.ts",
+    "evidenceAdapter": "src/convergence/evidenceAdapter.ts",
+    "planningAdapter": "src/convergence/planningAdapter.ts",
+    "repository": "src/convergence/repository.ts",
+    "migrationExport": "src/convergence/migrationExport.ts",
+    "navigation": "src/convergence/navigation.ts",
+    "hostPorts": "src/convergence/hostPorts.ts",
+    "hostBindings": "src/convergence/hostBindings.ts",
+    "foundationsModule": "src/convergence/foundationsModule.ts",
+    "embeddedRoot": "src/convergence/embeddedRoot.tsx",
+    "barrelIndex": "src/convergence/index.ts",
+    "compatibilityTests": "src/convergence/convergence.test.ts"
+  },
+  "convergenceArtifacts": {
+    "premergeManifest": "docs/convergence/PREMERGE_MANIFEST.json",
+    "lexicalOccurrenceInventory": "docs/convergence/LEXICAL_OCCURRENCE_INVENTORY.json"
+  },
+  "sourceInventory": {
+    "data": [
+      "src/data/kanaInventory.ts",
+      "src/data/kanaInventoryDe.ts",
+      "src/data/curriculum.ts",
+      "src/data/kanjivgStrokes.ts",
+      "src/data/corpus.ts",
+      "src/data/corpusWords.ts",
+      "src/data/corpusReading.ts",
+      "src/data/corpusDe.ts",
+      "src/data/ecosystem.ts"
+    ],
+    "engine": [
+      "src/engine/fsrsEngine.ts",
+      "src/engine/evaluator.ts",
+      "src/engine/exerciseEngine.ts",
+      "src/engine/planner.ts",
+      "src/engine/assessments.ts",
+      "src/engine/flashcards.ts",
+      "src/engine/arcadeGames.ts",
+      "src/engine/customPractice.ts",
+      "src/engine/mora.ts",
+      "src/engine/router.ts",
+      "src/engine/validator.ts",
+      "src/engine/hubWorkspace.ts",
+      "src/engine/core.test.ts",
+      "src/engine/customPractice.test.ts"
+    ],
+    "services": [
+      "src/services/storage.ts",
+      "src/services/backup.ts",
+      "src/services/audio.ts",
+      "src/services/gameSfx.ts",
+      "src/services/recorder.ts",
+      "src/services/pwaRegistration.ts"
+    ],
+    "contextAndViews": [
+      "src/context/AppContext.tsx",
+      "src/views/HubView.tsx",
+      "src/views/AcademyView.tsx",
+      "src/views/ChartsView.tsx",
+      "src/views/FlashcardsView.tsx",
+      "src/views/GamesView.tsx",
+      "src/views/ProgressView.tsx",
+      "src/components/ExerciseRunner.tsx",
+      "src/components/HandwritingCanvas.tsx",
+      "src/components/StrokeOrderViewer.tsx",
+      "src/components/CharacterModal.tsx",
+      "src/components/CompanionBridge.tsx",
+      "src/components/PWAInstallButton.tsx",
+      "src/components/PWAControls.tsx",
+      "src/components/games/KanaRainGame.tsx",
+      "src/components/games/ShiritoriGame.tsx",
+      "src/components/games/KanaWordleGame.tsx"
+    ]
+  },
+  "educationalOwnership": [
+    {
+      "artifactKey": "kanaInventory",
+      "ownerApp": "foundations",
+      "currentRoleInFoundations": "authoritative",
+      "domain": "foundations",
+      "entityKind": "kana",
+      "idPatterns": ["hira:*", "kata:*"],
+      "sourceFiles": ["src/data/kanaInventory.ts", "src/data/kanaInventoryDe.ts"]
+    },
+    {
+      "artifactKey": "curriculumLessons",
+      "ownerApp": "foundations",
+      "currentRoleInFoundations": "authoritative",
+      "domain": "foundations",
+      "entityKind": "kana",
+      "pathways": ["hiragana-first", "katakana-first", "parallel"],
+      "sourceFiles": ["src/data/curriculum.ts"]
+    },
+    {
+      "artifactKey": "pronunciationLessons",
+      "ownerApp": "foundations",
+      "currentRoleInFoundations": "authoritative",
+      "domain": "foundations",
+      "entityKind": "reading",
+      "sourceFiles": ["src/data/curriculum.ts", "src/engine/mora.ts", "src/convergence/phonetics.ts"]
+    },
+    {
+      "artifactKey": "kanjivgStrokes",
+      "ownerApp": "foundations",
+      "currentRoleInFoundations": "authoritative",
+      "domain": "foundations",
+      "entityKind": "kana",
+      "sourceFiles": ["src/data/kanjivgStrokes.ts"]
+    },
+    {
+      "artifactKey": "pedagogicalReadingCorpus",
+      "ownerApp": "kotoba",
+      "currentRoleInFoundations": "pedagogical-projection",
+      "domain": "foundations",
+      "entityKind": "reading",
+      "sourceFiles": ["src/data/corpus.ts", "src/data/corpusWords.ts", "src/data/corpusReading.ts", "src/data/corpusDe.ts"],
+      "notes": "Retained for kana decoding and katakana reading transfer. Canonical lexeme/kanji authority belongs to Kotoba; resolvedLexemeId remains null until Kotoba lexical lookup is bound."
+    },
+    {
+      "artifactKey": "shortExpressions",
+      "ownerApp": "bunsho",
+      "currentRoleInFoundations": "pedagogical-projection",
+      "domain": "foundations",
+      "entityKind": "expression",
+      "sourceFiles": ["src/data/corpusReading.ts"],
+      "notes": "Retained for introductory script-transfer greeting cards. Canonical grammar and sentence curriculum belong to Bunshō."
+    }
+  ],
+  "lexicalInteroperability": {
+    "adapterPath": "src/convergence/lexicalInterop.ts",
+    "inventoryPath": "docs/convergence/LEXICAL_OCCURRENCE_INVENTORY.json",
+    "canonicalLexicalAuthority": "kotoba",
+    "resultShape": "LookupResult<LexicalCandidate[]>",
+    "handlesNestedAmbiguousGroups": true,
+    "certaintyTaxonomy": [
+      "unique-form-candidate",
+      "confirmed-lexical-identity",
+      "confirmed-contextual-sense",
+      "ambiguous-candidate",
+      "unavailable-content",
+      "unresolved-occurrence"
+    ],
+    "multiOccurrencePassageCategories": ["mixed_reading", "practical_sign"],
+    "multiOccurrencePassageCount": 94,
+    "crosswalkCompleted": false,
+    "totalCorpusItems": 710,
+    "eligibleRecordCount": 710,
+    "uniqueSurfaceReadingPairs": 687,
+    "categoryCounts": {
+      "hiragana_word": 205,
+      "katakana_word": 205,
+      "pronunciation_example": 104,
+      "expression": 102,
+      "mixed_reading": 62,
+      "practical_sign": 32
+    },
+    "localizedMeaningCoverage": {
+      "en": 710,
+      "ko": 710,
+      "de": 710
+    }
+  },
+  "schedulerProfile": {
+    "schedulerKind": "fsrs6-foundations",
+    "schedulerEngine": "ts-fsrs@6.0.0/FSRS-6",
+    "desiredRetentionDefault": 0.9,
+    "minDesiredRetention": 0.75,
+    "maxDesiredRetention": 0.97,
+    "enableFuzz": false,
+    "enableShortTerm": true,
+    "learningSteps": ["1m", "10m"],
+    "relearningSteps": ["10m"],
+    "maximumIntervalDays": 36500,
+    "cardFieldNaming": "camelCase",
+    "targetIdPattern": "<kanaId>::<skill>",
+    "configIdPattern": "fsrs6-foundations:r={desiredRetention}:steps=1m,10m:relearn=10m:fuzz=false:max=36500",
+    "duePrecision": "instant",
+    "supportsEvaluatingExternalLocalDateDue": true,
+    "validatesEntityAndTargetIdentity": true,
+    "ownsPersistentEventDeduplication": false,
+    "eventLedgerOwner": "unified-host",
+    "abilities": [
+      "recognition",
+      "character_to_sound",
+      "sound_to_script",
+      "audio_discrimination",
+      "handwriting"
+    ],
+    "speculativeConversionSupported": false,
+    "rejectsIncompatibleSchedulers": [
+      "fsrs6-kotoba",
+      "fsrs6-unified",
+      "fsrs45-bunsho",
+      "sm2-bunsho"
+    ],
+    "adapterPath": "src/convergence/schedulerAdapter.ts"
+  },
+  "evidenceProfile": {
+    "policyVersion": "1.0.0",
+    "adapterPath": "src/convergence/evidenceAdapter.ts",
+    "transportEnvelopeOnly": true,
+    "schedulingEligibilityFieldsDescriptiveOnly": true,
+    "stableOccurrenceEventIdBuilder": "buildStableEvidenceEventId",
+    "historicalMetadataFabricationProhibited": true,
+    "abilityMapping": [
+      { "ability": "recognition", "entity": "foundations/kana", "defaultEvidenceClass": "recognition" },
+      { "ability": "character_to_sound", "entity": "foundations/kana", "defaultEvidenceClass": "independent-recall" },
+      { "ability": "sound_to_script", "entity": "foundations/kana", "defaultEvidenceClass": "independent-production" },
+      { "ability": "audio_discrimination", "entity": "foundations/kana", "defaultEvidenceClass": "listening" },
+      { "ability": "handwriting", "entity": "foundations/kana", "defaultEvidenceClass": "handwriting" }
+    ],
+    "supportedEvidenceClasses": [
+      "exposure",
+      "assisted-practice",
+      "recognition",
+      "independent-recall",
+      "independent-production",
+      "listening",
+      "handwriting",
+      "contextual-transfer",
+      "self-assessment",
+      "assessment",
+      "non-learning"
+    ],
+    "supportedFoundationsFacets": [
+      "visual_recognition",
+      "character_to_sound_recall",
+      "sound_to_script_retrieval",
+      "audio_discrimination",
+      "handwriting_freehand",
+      "handwriting_guided_trace",
+      "guided_practice",
+      "font_recognition",
+      "reading_practice",
+      "exposure",
+      "assessment",
+      "non_learning"
+    ],
+    "invariants": [
+      "LearningEvidenceEvent is a transport envelope and never grants automatic scheduler write authorization.",
+      "Discovery/exposure never modifies FSRS scheduling state.",
+      "Guided or assisted handwriting tracing never grants unassisted handwriting mastery (emits assisted-practice, caps rating at hard).",
+      "Answer-revealing activities never grant independent recall (always grade as again).",
+      "Recognition (multiple-choice) is distinguished from independent recall and production.",
+      "Hints or reference/lexical lookups compromise active-question independence and cap scheduling rating at hard.",
+      "Historical records missing genuine exerciseId, sessionId, or valid timestamps are retained verbatim in originalBundle and reported in exclusions."
+    ]
+  },
+  "dailyPlanningProfile": {
+    "adapterPath": "src/convergence/planningAdapter.ts",
+    "reusesStandalonePlanner": "src/engine/planner.ts",
+    "budgetOwnership": "host-coordinated",
+    "exposes": [
+      "dueSummary",
+      "estimatedWorkload",
+      "topConfusionRefs",
+      "unfinishedLessons",
+      "recommendedCandidates",
+      "standaloneRecommendation"
+    ]
+  },
+  "storageAndMigration": {
+    "repositoryInterfacePath": "src/convergence/repository.ts",
+    "migrationExportPath": "src/convergence/migrationExport.ts",
+    "migrationEnvelopeExportFunction": "exportSharedMigrationPackageEnvelope",
+    "migrationBundleWrapperFunction": "wrapMigrationBundleToSharedEnvelope",
+    "standaloneBackupPath": "src/services/backup.ts",
+    "indexedDb": {
+      "name": "thiepn_japanese_db_v1",
+      "version": 3,
+      "learnerSchemaVersion": 1,
+      "objectStores": [
+        "meta",
+        "settings",
+        "lessons",
+        "targets",
+        "reviewEvents",
+        "attempts",
+        "confusions",
+        "sessions",
+        "checkpoints",
+        "assessments",
+        "games",
+        "bookmarks",
+        "notes",
+        "recordings",
+        "routineLogs",
+        "hubWorkspace"
+      ]
+    },
+    "sessionStorageKeys": [
+      "thiepn_study_timer_v1",
+      "thiepn_flashcard_prefs_v1",
+      "thiepn_custom_practice_prefs_v1"
+    ],
+    "broadcastChannel": "thiepn-japanese-tab-sync-v1",
+    "migrationExportCapabilities": {
+      "exportsSharedMigrationPackageEnvelope": true,
+      "retainsCompleteOriginalBundleVerbatim": true,
+      "exportsAll16IndexedDbStores": true,
+      "loadsSeparateRecordingsStoreExplicitly": true,
+      "exportsRawRecords": true,
+      "exportsReviewTargetEnvelopes": true,
+      "exportsQualifiedLearningEvidenceEventsOnly": true,
+      "reportsUnscheduledTargetsAndUnqualifiedHistoryInExclusions": true,
+      "reportsOmittedRecordingsAsIncomplete": true,
+      "exportsProgressSummaryContract": true,
+      "exportsSessionStorageSnapshot": true,
+      "exportsAttachmentInventory": true,
+      "supportsOptionalBase64RecordingExport": true,
+      "preservesCustomFlashcardDecksAndWorkspace": true,
+      "declaresExplicitExclusions": true,
+      "uiTriggerLocation": "#progress/settings -> Data & Backup -> Unified Migration Package (Contract v2.0)"
+    }
+  },
+  "hostServicePorts": {
+    "repository": "FoundationsRepository (default: IndexedDB thiepn_japanese_db_v1 v3 in standalone; host-supplied, ephemeral in-memory, or fail-honest HostRepositoryUnavailableError in embeddedMode)",
+    "audio": "AudioPort (default: lazy Web Speech API + WebAudio woodblock SFX)",
+    "recorder": "RecorderPort (default: lazy local MediaRecorder in src/services/recorder.ts)",
+    "navigation": "NavigationPort (frozen shared contract; default: standalone hash + OriginContextRegistry + external companion links)",
+    "localization": "LocalizationPort (frozen shared contract; getProfile + subscribe with translationHidden)",
+    "lexicalLookup": "LexicalLookupPort (default: honest unavailable port returning requiredPack='kotoba-lexical-core')",
+    "evidenceSink": "EvidenceSinkPort (optional host subscriber accepting foreign events without optional transport fields)"
+  },
+  "routeRegistry": [
+    { "id": "foundations.today", "standaloneHash": "#hub", "logicalDestination": "today", "supportsEmbeddedMount": false },
+    { "id": "foundations.learn.curriculum", "standaloneHash": "#kana/curriculum", "logicalDestination": "learn", "supportsEmbeddedMount": true },
+    { "id": "foundations.learn.pronunciation", "standaloneHash": "#kana/pronunciation", "logicalDestination": "learn", "supportsEmbeddedMount": true },
+    { "id": "foundations.learn.handwriting", "standaloneHash": "#kana/handwriting", "logicalDestination": "learn", "supportsEmbeddedMount": true },
+    { "id": "foundations.practice.hub", "standaloneHash": "#kana/practice", "logicalDestination": "practice", "supportsEmbeddedMount": true },
+    { "id": "foundations.practice.reading", "standaloneHash": "#kana/reading", "logicalDestination": "practice", "supportsEmbeddedMount": true },
+    { "id": "foundations.review.flashcards", "standaloneHash": "#kana/flashcards", "logicalDestination": "review", "supportsEmbeddedMount": true },
+    { "id": "foundations.library.charts", "standaloneHash": "#kana/charts", "logicalDestination": "library", "supportsEmbeddedMount": true },
+    { "id": "foundations.review.analytics", "standaloneHash": "#progress/analytics", "logicalDestination": "review", "supportsEmbeddedMount": true },
+    { "id": "foundations.review.assessments", "standaloneHash": "#progress/assessments", "logicalDestination": "review", "supportsEmbeddedMount": true },
+    { "id": "foundations.review.history", "standaloneHash": "#progress/history", "logicalDestination": "review", "supportsEmbeddedMount": true },
+    { "id": "foundations.settings", "standaloneHash": "#progress/settings", "logicalDestination": "library", "supportsEmbeddedMount": false }
+  ],
+  "localizationProfile": {
+    "supportedUiLanguages": ["en", "ko", "de"],
+    "answerLanguages": ["ja", "romaji", "en", "ko", "de"],
+    "optionalComparisonLanguage": "ko",
+    "translationVisibilityField": "translationHidden",
+    "fallbackPolicy": "German fields fall back explicitly to English via resolveLocalizedText with isFallback=true whenever a German translation is absent."
+  },
+  "offlineBoundary": {
+    "serviceWorkerIsolatedFromPortableExports": true,
+    "standaloneSwModule": "src/services/pwaRegistration.ts",
+    "bundledOfflinePacks": [
+      "foundations-kana-curriculum",
+      "foundations-kanjivg-strokes",
+      "foundations-reading-corpus"
+    ],
+    "optionalExternalPacks": [
+      "foundations-typography",
+      "foundations-device-tts",
+      "foundations-pwa-icons"
+    ]
+  },
+  "compatibilityChecksPerformed": [
+    "1. Found lexical candidate array & 6-way certainty taxonomy (unique-form-candidate, confirmed-lexical-identity, confirmed-contextual-sense, ambiguous-candidate, unavailable-content, unresolved-occurrence)",
+    "2. Ambiguous nested candidate arrays (LookupResult<LexicalCandidate[]> status='ambiguous')",
+    "3. Unavailable lexical content (requiredPack='kotoba-lexical-core')",
+    "4. Restricted lexical content (status='restricted')",
+    "5. Curated versus reference-aggregate LexicalSenseRef distinction, missing senseRef non-fabrication, surfaceMatchOnly guard, and multi-occurrence passage flagging (94 mixed_reading/practical_sign items)",
+    "6. Foreign scheduler rejection (fsrs6-kotoba, fsrs6-unified, fsrs45-bunsho, sm2-bunsho, foreign sourceApp, entity_mismatch)",
+    "7. Instant and date-only DueDescriptor evaluation plus unscheduled target partitioning without due fabrication",
+    "8. Exposure without scheduler mutation",
+    "9. Assisted practice (guided tracing, reference lookup, answer reveal) without independent mastery + domain policy decision metadata",
+    "10. Stable occurrence-bound event identity across remounts & foreign evidence producer acceptance without optional transport fields",
+    "11. Shared NavigationRequest conversion, OriginContextRegistry contextual return navigation, and host-handled no-external-fallback guarantee",
+    "12. Shared LocalizationPort (getProfile + subscribe) and translationHidden <-> translationDisplay conversion without resetting progress",
+    "13. Shared MigrationPackageEnvelope (v2.0.0 / profile v1.0.1) preserving complete originalBundle verbatim with explicit exclusions and omitted-recording completeness honesty",
+    "14. Embedded learner-data ownership (host-supplied repository routing, fail-honest HostRepositoryUnavailableError when required host repository is unavailable, zero standalone storage access)",
+    "15. Frozen sharedContract.ts SHA-256 verification and service-worker isolation check"
+  ],
+  "unresolvedCrossAppDependencies": [
+    {
+      "dependency": "kotoba-lexical-authority",
+      "ownerApp": "kotoba",
+      "status": "unavailable-in-standalone",
+      "currentBehavior": "LexicalLookupPort defaults to createUnavailableLexicalLookupPort() returning { status: 'unavailable', requiredPack: 'kotoba-lexical-core' }; LEXICAL_OCCURRENCE_INVENTORY.json exports all 710 corpus items with crosswalkCompleted=false and zero fabricated Kotoba IDs.",
+      "requiredForUnifiedMerge": "Bind Kotoba's in-process LexicalLookupPort into FoundationsHostBindings.lexicalLookupPort and run sense-level crosswalk curation against LEXICAL_OCCURRENCE_INVENTORY.json."
+    },
+    {
+      "dependency": "bunsho-grammar-and-sentence-authority",
+      "ownerApp": "bunsho",
+      "status": "unavailable-in-standalone",
+      "currentBehavior": "Cross-app grammar/sentence bridges dispatch frozen shared NavigationRequest ('open-practice' / 'open-dictionary') with standalone external companion URL fallback only when no host NavigationPort handles the request.",
+      "requiredForUnifiedMerge": "Bind unified host NavigationPort to route Bunshō destinations in-process without opening separate browser tabs."
+    },
+    {
+      "dependency": "unified-host-infrastructure",
+      "ownerApp": "unified-host",
+      "status": "deferred-until-merge",
+      "currentBehavior": "Standalone shell (src/App.tsx), HubView, IndexedDB repository, Web Speech audio port, MediaRecorder port, and VitePWA service worker operate independently. Embedded mode defaults to in-memory repository and disables standalone storage/DOM side effects.",
+      "requiredForUnifiedMerge": "Mount FoundationsEmbeddedRoot / KanaAcademyPortal or createFoundationsModule with host-provided repository, audioPort, recorderPort, navigationPort, localizationPort, lexicalLookupPort, authoritative transactional event ledger, and unified daily budget coordinator."
+    }
+  ]
+}

@@ -1,0 +1,432 @@
+{
+  "unifiedContractVersion": "2.0.0",
+  "premergeProfileVersion": "1.0.1",
+  "sourceApp": "bunsho",
+  "standaloneVersion": "3.1.1",
+  "contentVersion": "bunsho-content-3.1.1",
+  "policyVersion": "bunsho-eval-policy-3.1.1",
+  "sharedContract": {
+    "filePath": "src/convergence/sharedContract.ts",
+    "sha256": "c51b91c8cfc1aa4a07161fabcfb32185c1cae73d5ab55e10088e7434f919bcb0",
+    "unifiedContractVersion": "2.0.0",
+    "premergeProfileVersion": "1.0.1"
+  },
+  "externalAdapters": {
+    "sharedEntryPoint": "src/convergence/shared.ts",
+    "sharedAdaptersModule": "src/convergence/sharedAdapters.ts",
+    "entityAndAbilityMapping": "src/convergence/sharedAdapters.ts#toSharedEntityRef,fromSharedEntityRef,BUNSHO_ABILITY_MAPPINGS",
+    "lexicalLookupAdapter": "src/convergence/sharedAdapters.ts#normalizeSharedLexicalResult,adaptSharedLexicalLookupPortToInternal,adaptInternalLexicalLookupPortToShared,createUnavailableSharedLexicalLookupPort",
+    "schedulerAdapter": "src/convergence/sharedAdapters.ts#createSharedSchedulerAdapter,readSharedReviewTargets",
+    "evidenceAdapter": "src/convergence/sharedAdapters.ts#buildStableEvidenceEventId,createSharedLearningEvidenceEvent,toSharedLearningEvidenceEvent,evaluateSharedEvidencePolicy,auditHistoricalEvidenceEligibility",
+    "navigationAdapter": "src/convergence/sharedAdapters.ts#createSharedNavigationPort,toSharedNavigationRequest,fromSharedNavigationRequest,createOriginContextRegistry",
+    "localizationAdapter": "src/convergence/sharedAdapters.ts#createSharedLocalizationPort,toSharedLocalizationProfile,fromSharedLocalizationProfile",
+    "migrationEnvelopeExporter": "src/convergence/sharedAdapters.ts#buildSharedMigrationPackageEnvelope,buildSharedMigrationPackageEnvelopeFromRepository"
+  },
+  "legacyAppIdentity": {
+    "legacyAppId": "bunsho-3.1.1",
+    "packageName": "bunsho",
+    "storageKeys": [
+      "bunsho_app_state_v1",
+      "bunsho_app_state_rollback_v1"
+    ],
+    "optionalIsolatedIndexedDb": {
+      "dbName": "bunsho_compat_isolated_v1",
+      "storeName": "learner_records",
+      "optInOnly": true,
+      "replacesStandaloneLocalStorageByDefault": false
+    },
+    "schemaVersion": 3
+  },
+  "exportedEntryPoints": {
+    "frozenSharedContract": "src/convergence/sharedContract.ts",
+    "externalSharedBoundary": "src/convergence/shared.ts",
+    "frameworkIndependentCore": "src/convergence/index.ts",
+    "moduleFactory": "src/convergence/createBunshoModule.ts",
+    "internalContractTypes": "src/convergence/contract.ts",
+    "reactHostBindings": "src/convergence/react.ts",
+    "embeddedView": "src/convergence/BunshoEmbeddedView.tsx",
+    "hostContextProvider": "src/convergence/BunshoHostContext.tsx",
+    "contextualLexicalLookup": "src/convergence/ContextualLexicalLookup.tsx",
+    "standaloneAppEntry": "src/main.tsx"
+  },
+  "sourceModules": {
+    "sharedContract": "src/convergence/sharedContract.ts",
+    "sharedAdapters": "src/convergence/sharedAdapters.ts",
+    "sharedEntry": "src/convergence/shared.ts",
+    "contentService": "src/convergence/contentService.ts",
+    "protectedAssessmentService": "src/convergence/protectedAssessmentService.ts",
+    "lexicalOccurrences": "src/convergence/lexicalOccurrences.ts",
+    "contextualLexicalLookup": "src/convergence/ContextualLexicalLookup.tsx",
+    "schedulerAdapter": "src/convergence/schedulerAdapter.ts",
+    "evidenceAdapter": "src/convergence/evidenceAdapter.ts",
+    "exerciseAdapter": "src/convergence/exerciseAdapter.ts",
+    "repository": "src/convergence/repository.ts",
+    "migrationExport": "src/convergence/migrationExport.ts",
+    "routeRegistry": "src/convergence/routeRegistry.ts",
+    "audioPort": "src/convergence/audioPort.ts",
+    "offlineManifest": "src/convergence/offlineManifest.ts",
+    "embeddedController": "src/convergence/embeddedController.ts",
+    "lexicalOccurrenceExportScript": "scripts/export-lexical-occurrences.ts",
+    "lexicalOccurrenceHandoverArtifact": "docs/convergence/bunsho-lexical-occurrences.json",
+    "compatibilityTests": "src/utils/preConvergence.test.ts",
+    "p05ContractAlignmentTests": "src/utils/p05ContractAlignment.test.ts",
+    "p05GrammarCoreAlignmentTests": "src/utils/p05GrammarCoreAlignment.test.ts"
+  },
+  "lexicalOccurrenceHandover": {
+    "filePath": "docs/convergence/bunsho-lexical-occurrences.json",
+    "generatorScript": "scripts/export-lexical-occurrences.ts",
+    "contentVersion": "bunsho-content-3.1.1",
+    "protectedAssessmentsExcluded": true,
+    "protectedAssessmentItemCountExcluded": 602,
+    "totalOccurrences": 46479,
+    "uniqueSourceTexts": 6929,
+    "uniqueSurfaces": 8382,
+    "confirmedMappings": 0,
+    "corpusBreakdown": {
+      "sentences": 32844,
+      "readings": 11582,
+      "unitDialogues": 250,
+      "interactiveDialogues": 1803
+    },
+    "notes": "Materialized ordinary-learning lexical occurrence handover with validated UTF-16 offsets against verbatim sourceTexts. Zero Kotoba mappings fabricated."
+  },
+  "protectedAssessmentIsolation": {
+    "protectedItemCount": 602,
+    "servicePath": "src/convergence/protectedAssessmentService.ts",
+    "excludedFromOrdinarySearch": true,
+    "excludedFromLexicalInventory": true,
+    "excludedFromRecommendations": true,
+    "excludedFromSharedContentLookup": true,
+    "securityBoundaryDisclaimer": "Client-side module and service isolation enforces architectural and educational separation against accidental leakage, NOT cryptographic security against a local user inspecting browser assets."
+  },
+  "portableInstructionalModules": [
+    { "surface": "learn", "component": "LearnView", "path": "src/components/LearnView.tsx" },
+    { "surface": "unit", "component": "UnitWorkspaceView", "path": "src/components/UnitWorkspaceView.tsx" },
+    { "surface": "curriculum", "component": "CurriculumView", "path": "src/components/CurriculumView.tsx" },
+    { "surface": "grammar", "component": "GrammarHandbookView", "path": "src/components/GrammarHandbookView.tsx" },
+    { "surface": "grammar-target", "component": "GrammarTargetWorkbench", "path": "src/components/GrammarTargetWorkbench.tsx" },
+    { "surface": "study", "component": "StudyView", "path": "src/components/StudyView.tsx" },
+    { "surface": "reading", "component": "ReadingAcademyView", "path": "src/components/ReadingAcademyView.tsx" },
+    { "surface": "workout", "component": "GuidedWorkoutView", "path": "src/components/GuidedWorkoutView.tsx" },
+    { "surface": "conjugation", "component": "ConjugationDojoPanel", "path": "src/components/ConjugationDojoPanel.tsx" },
+    { "surface": "sentence-lab", "component": "SentenceLabPanel", "path": "src/components/SentenceLabPanel.tsx" },
+    { "surface": "weakness-clinic", "component": "WeaknessClinicPanel", "path": "src/components/WeaknessClinicPanel.tsx" },
+    { "surface": "assessments", "component": "AssessmentsView", "path": "src/components/AssessmentsView.tsx" },
+    { "surface": "library", "component": "LibraryView", "path": "src/components/LibraryView.tsx" }
+  ],
+  "educationalOwnership": {
+    "authoritative": [
+      {
+        "domain": "grammar",
+        "kind": "grammar-target",
+        "coverage": "420 grammar targets (G001–G420), 112 grammar lessons, 40 grammar contrasts, prerequisite graph, grammar-to-sentence relationships",
+        "sourcePaths": [
+          "src/data/grammarTargetDetails.ts",
+          "src/data/grammarCatalog.ts",
+          "src/data/grammarTargetMap.ts"
+        ]
+      },
+      {
+        "domain": "sentence",
+        "kind": "sentence",
+        "coverage": "5,420 canonical sentences across 10 courses (A1.1–C1.2) and 112 units",
+        "sourcePaths": [
+          "src/data/sentences.ts",
+          "src/data/units.ts"
+        ]
+      },
+      {
+        "domain": "immersion",
+        "kind": "reading",
+        "coverage": "260 graded reading passages, 1,140 reading blocks, comprehension checks, 260 reading-writing prompts",
+        "sourcePaths": [
+          "src/data/readings.ts",
+          "src/data/readingProductionBank.ts"
+        ]
+      },
+      {
+        "domain": "sentence",
+        "kind": "expression",
+        "coverage": "20 unit dialogues, 100 interactive dialogue scenarios, 439 transformations, 440 contextual cloze items, 233 variations",
+        "sourcePaths": [
+          "src/data/dialogues.ts",
+          "src/data/supplementaryPractice.ts"
+        ]
+      },
+      {
+        "domain": "assessment",
+        "kind": "assessment-item",
+        "coverage": "602 protected held-out assessment items (placement, unit, course, proficiency) strictly isolated in protectedAssessmentService.ts",
+        "sourcePaths": [
+          "src/convergence/protectedAssessmentService.ts",
+          "src/data/assessments.ts",
+          "src/data/unitAssessments.ts",
+          "src/data/constrainedProductionB27.ts",
+          "src/data/proficiencyAssessments.ts"
+        ]
+      },
+      {
+        "domain": "sentence",
+        "kind": "personal-item",
+        "coverage": "Learner-mined sentences, personal imported texts, and personal study notes",
+        "sourcePaths": [
+          "src/utils/minedSrs.ts",
+          "src/utils/storage.ts"
+        ]
+      }
+    ],
+    "nonAuthoritativeOverlap": [
+      {
+        "domain": "foundations",
+        "kind": "kana",
+        "authoritativeOwner": "foundations",
+        "sourcePaths": [
+          "src/data/referenceData.ts"
+        ],
+        "behavior": "Retained only as read-only standalone reference; external lookupSharedEntity returns { status: 'unavailable', requiredPack: 'foundations-kana' }."
+      },
+      {
+        "domain": "lexical",
+        "kind": "kanji",
+        "authoritativeOwner": "kotoba",
+        "sourcePaths": [
+          "src/data/referenceData.ts",
+          "src/data/bilingualGlossary.ts"
+        ],
+        "behavior": "Retained only as read-only standalone helper; never mints canonical Kotoba kanji IDs."
+      },
+      {
+        "domain": "lexical",
+        "kind": "lexeme",
+        "authoritativeOwner": "kotoba",
+        "sourcePaths": [
+          "src/convergence/sharedAdapters.ts",
+          "src/convergence/lexicalOccurrences.ts",
+          "src/convergence/ContextualLexicalLookup.tsx"
+        ],
+        "behavior": "Consumed via frozen SharedLexicalLookupPort returning LookupResult<LexicalCandidate[]> (including nested ambiguous arrays); standalone default degrades cleanly to { status: 'unavailable', requiredPack: 'kotoba-lexical' } without inventing Kotoba IDs or glosses."
+      }
+    ]
+  },
+  "implementedCapabilities": {
+    "frozenSharedContractV101": true,
+    "sharedLexicalLookupArrayAndNestedAmbiguousHandling": true,
+    "sharedEntityAndAbilityIdentityAdapters": true,
+    "strictTargetIdentitySchedulerValidation": true,
+    "unscheduledLegacyTargetReportingWithoutFabricatedDueDates": true,
+    "sharedEvidenceTransportAndIndependentDomainPolicyGate": true,
+    "stableRemountSafeEvidenceEventIds": true,
+    "sharedNavigationPortWithOriginContextRegistry": true,
+    "sharedLocalizationPortWithLosslessNullHiddenTranslation": true,
+    "sharedMigrationPackageEnvelopeWrappingOriginalBundle": true,
+    "ordinaryContentSearchExcludingAssessments": true,
+    "strictProtectedAssessmentIsolation": true,
+    "lexicalOccurrenceInventoryAndUnresolvedExport": true,
+    "specializedLinguisticsAndEvaluationServices": true,
+    "schedulerAdapters": [
+      "sm2-bunsho",
+      "fsrs45-bunsho"
+    ],
+    "replaceableSyncAndAsyncRepository": true,
+    "optionalIsolatedIndexedDbAdapter": true,
+    "replaceableAudioAndRecordingPortsWithRuntimeDelegate": true,
+    "zeroSideEffectModuleImports": true,
+    "offlineContentManifest": true,
+    "portableEmbeddedReactViewsCount": 13,
+    "embeddedNoOpEliminatedWithControllerAndHonestFallback": true,
+    "exactTargetReviewLaunchAndCheckpointContinuity": true,
+    "sevenStateLexicalResolutionSemantics": true,
+    "sharedDailyWorkloadPlannerWithHostBudget": true,
+    "trilingualLocalization": [
+      "en",
+      "ko",
+      "de"
+    ]
+  },
+  "storageSchemas": {
+    "primaryKey": "bunsho_app_state_v1",
+    "rollbackKey": "bunsho_app_state_rollback_v1",
+    "schemaVersion": 3,
+    "defaultStandaloneBackend": "localStorage",
+    "optionalIsolatedBackend": "indexeddb (bunsho_compat_isolated_v1, opt-in only)",
+    "collections": [
+      "settings",
+      "records (SM-2 canonical + active mined sentences)",
+      "grammarRecords (FSRS-4.5 grammar targets)",
+      "favorites",
+      "dailyLogs",
+      "completedDialogues",
+      "completedInteractiveDialogues",
+      "savedGrammarIds",
+      "completedGrammarIds",
+      "readingAssessments",
+      "readingFluencyLogs",
+      "readingWritingDrafts",
+      "savedReadingIds",
+      "minedSentences",
+      "personalTexts",
+      "personalNotes",
+      "mistakes",
+      "assessmentAttempts",
+      "exposedAssessmentItemIds",
+      "committedReviewEventIds",
+      "practiceHistory",
+      "dialogueHistory",
+      "sessionCheckpoints",
+      "conjugationStats"
+    ],
+    "ephemeralExclusions": [
+      "Browser MediaRecorder voice rehearsal blobs (object URLs in memory only; never persisted)",
+      "Runtime undo stack and lazy locale-pack caches",
+      "PWA Workbox Cache Storage assets"
+    ]
+  },
+  "schedulerProfiles": [
+    {
+      "schedulerKind": "sm2-bunsho",
+      "schedulerConfigId": "bunsho-sm2-v1",
+      "entityDomains": [
+        "sentence"
+      ],
+      "entityKinds": [
+        "sentence",
+        "personal-item"
+      ],
+      "ability": "sentence-recall",
+      "duePrecision": "local-date",
+      "sourcePath": "src/utils/srs.ts",
+      "parameters": {
+        "defaultEaseFactor": 2.5,
+        "minEaseFactor": 1.3,
+        "hardEaseDelta": -0.15,
+        "againEaseDelta": -0.2,
+        "easyEaseDelta": 0.15,
+        "leechLapseThreshold": 4
+      }
+    },
+    {
+      "schedulerKind": "fsrs45-bunsho",
+      "schedulerConfigId": "bunsho-fsrs45-default17-r90",
+      "entityDomains": [
+        "grammar"
+      ],
+      "entityKinds": [
+        "grammar-target"
+      ],
+      "ability": "grammar-recall",
+      "duePrecision": "local-date",
+      "sourcePath": "src/utils/fsrs.ts",
+      "parameters": {
+        "algorithm": "fsrs-4.5",
+        "requestRetention": 0.9,
+        "maxIntervalDays": 3650,
+        "weightsCount": 17
+      }
+    }
+  ],
+  "compatibilityChecksPerformed": [
+    "1. Found lexical candidate array (LookupResult<LexicalCandidate[]>)",
+    "2. Ambiguous nested candidate arrays (LexicalCandidate[][])",
+    "3. Unavailable lexical content (kotoba-lexical requiredPack)",
+    "4. Restricted content (protected held-out assessments)",
+    "5. Curated vs reference-aggregate sense references & optional senseRef without fabricated index 0",
+    "6. Foreign scheduler rejection (fsrs6-kotoba, fsrs6-foundations, foreign sourceApp, target identity mismatch)",
+    "7. Instant vs date-only due descriptors & unscheduled legacy target separation",
+    "8. Exposure without scheduler mutation (ignoring untrusted eligibleForScheduling flag)",
+    "9. Assisted practice & self-assessment without independent mastery",
+    "10. Stable remount-safe event identity vs separate encounters with same lexeme",
+    "11. Shared NavigationPort conversion, opaque origin context preservation, host-handled suppression",
+    "12. Shared LocalizationPort conversion (EN/KO/DE, null/none, translationHidden)",
+    "13. MigrationPackageEnvelope preserving verbatim originalBundle, rollbackSnapshot, and explicit exclusions",
+    "14. Frozen sharedContract.ts SHA-256 verification and manifest source path validation"
+  ],
+  "localizationProfile": {
+    "supportedUiLanguages": [
+      "en",
+      "ko",
+      "de"
+    ],
+    "independentDimensions": [
+      "uiLanguage",
+      "explanationLanguage",
+      "answerLanguage",
+      "comparisonLanguage"
+    ],
+    "lazyLocalePackDomains": [
+      "sentences",
+      "grammar",
+      "readings",
+      "practice",
+      "assessments"
+    ],
+    "honestMissingTranslationFallback": true,
+    "embeddedDocumentLangGuard": true
+  },
+  "offlineRequirements": {
+    "standaloneServiceWorkerEntry": "src/main.tsx",
+    "autoRegistersServiceWorkerOnModuleImport": false,
+    "lazyPackCount": 10,
+    "totalPackCount": 15,
+    "staticAssetPrefixes": [
+      "/assets/",
+      "/icons/",
+      "/manifest.webmanifest"
+    ]
+  },
+  "routeRegistrySummary": {
+    "unifiedDestinations": [
+      "today",
+      "learn",
+      "practice",
+      "review",
+      "library"
+    ],
+    "mappedScreens": 13,
+    "supportedSharedNavigationRequests": [
+      "open-entity",
+      "open-lesson",
+      "open-practice",
+      "open-review",
+      "open-dictionary",
+      "return-origin"
+    ]
+  },
+  "remainingHostOwnedDependencies": [
+    {
+      "dependency": "kotoba-lexical-lookup-port",
+      "owner": "kotoba",
+      "status": "awaiting-unified-host-wiring",
+      "impact": "Lexical surface lookup, contextual lookup panels, and batch lexical occurrence resolution degrade gracefully to unavailable/unresolved in standalone Bunshō until Kotoba's frozen LexicalLookupPort is injected by the unified host."
+    },
+    {
+      "dependency": "kotoba-occurrence-link-resolution",
+      "owner": "local-codex-merge",
+      "status": "export-ready",
+      "impact": "Bunshō exposes buildLexicalOccurrenceInventory, resolveLexicalOccurrences, and exportUnresolvedLexicalOccurrences with validated UTF-16 offsets (excluding protected assessments); final canonical Kotoba lexeme/sense linking runs during local Codex consolidation."
+    },
+    {
+      "dependency": "foundations-kana-mastery-and-reference",
+      "owner": "foundations",
+      "status": "awaiting-unified-host-wiring",
+      "impact": "External foundations/kana lookups return unavailable (requiredPack: 'foundations-kana'); Bunshō retains a non-authoritative read-only kana chart for standalone operation only."
+    },
+    {
+      "dependency": "unified-transactional-event-ledger",
+      "owner": "unified-host",
+      "status": "awaiting-local-codex-consolidation",
+      "impact": "Bunshō's pure shared scheduler adapter validates target identity and exposes pure calculation only; persistent cross-session event deduplication belongs in the unified host's transactional ledger."
+    },
+    {
+      "dependency": "unified-indexeddb-migration-runner",
+      "owner": "unified-host",
+      "status": "awaiting-local-codex-consolidation",
+      "impact": "Bunshō produces frozen MigrationPackageEnvelope v1.0.1 wrapping the complete verbatim originalBundle; final unified IndexedDB ingestion and cross-app deduplication belong in the Codex host."
+    },
+    {
+      "dependency": "unified-shell-audio-localization-and-routing-host",
+      "owner": "unified-host",
+      "status": "awaiting-local-codex-consolidation",
+      "impact": "Bunshō binds injectable sharedNavigation, sharedLocalization, sharedLexicalLookup, AudioServicePort, RecordingServicePort, and all 13 portable views via BunshoEmbeddedView/react.ts; final shell mounting occurs during three-app convergence."
+    }
+  ]
+}

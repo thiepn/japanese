@@ -1,0 +1,6 @@
+{
+  "name": "Kotoba — 言葉",
+  "description": "Comprehensive Japanese Vocabulary & Kanji Academy featuring a structured A1–C1 curriculum, all 2,136 Jōyō kanji, Hanja Bridge for Korean speakers, genuine FSRS spaced repetition, broad Japanese dictionary, and lexical immersion.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

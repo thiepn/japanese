@@ -1,0 +1,57 @@
+{
+  "generatedAt": "2026-12-05T16:34:08.275Z",
+  "unsafeRegexTruncationRemoved": true,
+  "totalPassages": 260,
+  "totalQuestions": 628,
+  "koOverlayQuestionsCount": 628,
+  "parentheticalJapaneseLeaks": 0,
+  "honestStrictlyLongestIsCorrectCount": 521,
+  "honestStrictlyLongestIsCorrectPct": 83,
+  "b2c1Review": {
+    "totalB2C1Passages": 125,
+    "passagesWithAtLeastTwoQuestions": 125,
+    "passagesWithJapanesePromptToggle": 11
+  },
+  "byLevel": {
+    "A1.1": {
+      "passages": 15,
+      "questions": 20
+    },
+    "A1.2": {
+      "passages": 15,
+      "questions": 20
+    },
+    "A2.1": {
+      "passages": 20,
+      "questions": 40
+    },
+    "A2.2": {
+      "passages": 25,
+      "questions": 50
+    },
+    "B1.1": {
+      "passages": 30,
+      "questions": 80
+    },
+    "B1.2": {
+      "passages": 30,
+      "questions": 79
+    },
+    "B2.1": {
+      "passages": 30,
+      "questions": 81
+    },
+    "B2.2": {
+      "passages": 35,
+      "questions": 96
+    },
+    "C1.1": {
+      "passages": 30,
+      "questions": 81
+    },
+    "C1.2": {
+      "passages": 30,
+      "questions": 81
+    }
+  }
+}

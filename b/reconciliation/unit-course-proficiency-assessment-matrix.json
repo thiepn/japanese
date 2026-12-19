@@ -1,0 +1,1370 @@
+{
+  "generatedAt": "2026-11-28T20:14:10.105Z",
+  "evidenceContract": {
+    "outcomes": [
+      "correct",
+      "incorrect",
+      "partial",
+      "unrecognized",
+      "self_assessed",
+      "skipped"
+    ],
+    "objectiveAndSelfAssessedSeparated": true,
+    "assessmentIsolatedFromSpacedRepetitionSchedulers": true,
+    "proficiencyBandBenchmarksAreInternalOnly": true
+  },
+  "summary": {
+    "totalUnits": 112,
+    "unitsWithFullTargetAssessmentCoverage": 112,
+    "totalCourses": 10,
+    "coursesWithObjectiveConstrainedAndOpenAssessments": 10,
+    "totalProficiencyBands": 5,
+    "totalGrammarTargetsAssessedHeldOut": 420,
+    "totalHeldOutItemsAudited": 602,
+    "isolationPassed": true
+  },
+  "proficiencyBands": [
+    {
+      "id": "prof-a1",
+      "band": "A1",
+      "scopeCourses": [
+        "A1.1",
+        "A1.2"
+      ],
+      "estimatedMinutes": 18,
+      "revision": "2.7.0",
+      "assessmentLocalPassageId": "prof-a1-passage",
+      "objectiveItemsCount": 6,
+      "constrainedProductionCount": 2,
+      "openTasksCount": 1,
+      "retakeObjectiveItemsCount": 2,
+      "uniqueTargetIdsCovered": [
+        "G006",
+        "G009",
+        "G014",
+        "G015",
+        "G020",
+        "G026",
+        "G030",
+        "G031",
+        "G033",
+        "G036",
+        "G037",
+        "G038",
+        "G039",
+        "G040",
+        "G044",
+        "G045",
+        "G046",
+        "G048"
+      ],
+      "notOfficialCertification": true
+    },
+    {
+      "id": "prof-a2",
+      "band": "A2",
+      "scopeCourses": [
+        "A2.1",
+        "A2.2"
+      ],
+      "estimatedMinutes": 20,
+      "revision": "2.7.0",
+      "assessmentLocalPassageId": "prof-a2-passage",
+      "objectiveItemsCount": 6,
+      "constrainedProductionCount": 2,
+      "openTasksCount": 1,
+      "retakeObjectiveItemsCount": 2,
+      "uniqueTargetIdsCovered": [
+        "G061",
+        "G065",
+        "G088",
+        "G091",
+        "G092",
+        "G093",
+        "G095",
+        "G096",
+        "G099",
+        "G104",
+        "G105",
+        "G108",
+        "G109",
+        "G110",
+        "G112",
+        "G115",
+        "G118",
+        "G119",
+        "G121",
+        "G122",
+        "G124"
+      ],
+      "notOfficialCertification": true
+    },
+    {
+      "id": "prof-b1",
+      "band": "B1",
+      "scopeCourses": [
+        "B1.1",
+        "B1.2"
+      ],
+      "estimatedMinutes": 22,
+      "revision": "2.7.0",
+      "assessmentLocalPassageId": "prof-b1-passage",
+      "objectiveItemsCount": 6,
+      "constrainedProductionCount": 2,
+      "openTasksCount": 1,
+      "retakeObjectiveItemsCount": 2,
+      "uniqueTargetIdsCovered": [
+        "G133",
+        "G148",
+        "G149",
+        "G154",
+        "G155",
+        "G158",
+        "G161",
+        "G165",
+        "G167",
+        "G174",
+        "G175",
+        "G177",
+        "G183",
+        "G189",
+        "G196",
+        "G206",
+        "G207",
+        "G217",
+        "G219",
+        "G222"
+      ],
+      "notOfficialCertification": true
+    },
+    {
+      "id": "prof-b2",
+      "band": "B2",
+      "scopeCourses": [
+        "B2.1",
+        "B2.2"
+      ],
+      "estimatedMinutes": 25,
+      "revision": "2.7.0",
+      "assessmentLocalPassageId": "prof-b2-passage",
+      "objectiveItemsCount": 6,
+      "constrainedProductionCount": 2,
+      "openTasksCount": 1,
+      "retakeObjectiveItemsCount": 2,
+      "uniqueTargetIdsCovered": [
+        "G226",
+        "G227",
+        "G237",
+        "G245",
+        "G247",
+        "G260",
+        "G263",
+        "G279",
+        "G282",
+        "G286",
+        "G290",
+        "G292",
+        "G300",
+        "G304",
+        "G310",
+        "G319",
+        "G320",
+        "G327",
+        "G329",
+        "G333",
+        "G334"
+      ],
+      "notOfficialCertification": true
+    },
+    {
+      "id": "prof-c1",
+      "band": "C1",
+      "scopeCourses": [
+        "C1.1",
+        "C1.2"
+      ],
+      "estimatedMinutes": 28,
+      "revision": "2.7.0",
+      "assessmentLocalPassageId": "prof-c1-passage",
+      "objectiveItemsCount": 6,
+      "constrainedProductionCount": 2,
+      "openTasksCount": 1,
+      "retakeObjectiveItemsCount": 2,
+      "uniqueTargetIdsCovered": [
+        "G341",
+        "G343",
+        "G347",
+        "G355",
+        "G357",
+        "G364",
+        "G365",
+        "G367",
+        "G380",
+        "G384",
+        "G387",
+        "G388",
+        "G391",
+        "G392",
+        "G395",
+        "G396",
+        "G399",
+        "G404",
+        "G415",
+        "G419"
+      ],
+      "notOfficialCertification": true
+    }
+  ],
+  "courses": [
+    {
+      "level": "A1.1",
+      "title": "Foundations of Polite Japanese",
+      "grammarTargetsTotal": 25,
+      "grammarTargetsAssessedHeldOut": 25,
+      "assessments": {
+        "unitQuickChecksBaseline": 20,
+        "unitAssessmentItems": 26,
+        "courseObjectiveItems": 6,
+        "courseConstrainedProductionItems": 2,
+        "courseOpenTasks": 2
+      },
+      "courseComplete": false
+    },
+    {
+      "level": "A1.2",
+      "title": "Everyday Actions & Impressions",
+      "grammarTargetsTotal": 25,
+      "grammarTargetsAssessedHeldOut": 25,
+      "assessments": {
+        "unitQuickChecksBaseline": 20,
+        "unitAssessmentItems": 26,
+        "courseObjectiveItems": 6,
+        "courseConstrainedProductionItems": 2,
+        "courseOpenTasks": 2
+      },
+      "courseComplete": false
+    },
+    {
+      "level": "A2.1",
+      "title": "Connected Everyday Japanese",
+      "grammarTargetsTotal": 35,
+      "grammarTargetsAssessedHeldOut": 35,
+      "assessments": {
+        "unitQuickChecksBaseline": 24,
+        "unitAssessmentItems": 35,
+        "courseObjectiveItems": 6,
+        "courseConstrainedProductionItems": 2,
+        "courseOpenTasks": 2
+      },
+      "courseComplete": false
+    },
+    {
+      "level": "A2.2",
+      "title": "Extended Everyday Communication",
+      "grammarTargetsTotal": 40,
+      "grammarTargetsAssessedHeldOut": 40,
+      "assessments": {
+        "unitQuickChecksBaseline": 24,
+        "unitAssessmentItems": 40,
+        "courseObjectiveItems": 6,
+        "courseConstrainedProductionItems": 2,
+        "courseOpenTasks": 2
+      },
+      "courseComplete": false
+    },
+    {
+      "level": "B1.1",
+      "title": "Independent Communication",
+      "grammarTargetsTotal": 50,
+      "grammarTargetsAssessedHeldOut": 50,
+      "assessments": {
+        "unitQuickChecksBaseline": 24,
+        "unitAssessmentItems": 50,
+        "courseObjectiveItems": 6,
+        "courseConstrainedProductionItems": 2,
+        "courseOpenTasks": 2
+      },
+      "courseComplete": false
+    },
+    {
+      "level": "B1.2",
+      "title": "Complex Relationships & Perspectives",
+      "grammarTargetsTotal": 50,
+      "grammarTargetsAssessedHeldOut": 50,
+      "assessments": {
+        "unitQuickChecksBaseline": 24,
+        "unitAssessmentItems": 50,
+        "courseObjectiveItems": 6,
+        "courseConstrainedProductionItems": 2,
+        "courseOpenTasks": 2
+      },
+      "courseComplete": false
+    },
+    {
+      "level": "B2.1",
+      "title": "Nuance, Precision & Argumentation",
+      "grammarTargetsTotal": 55,
+      "grammarTargetsAssessedHeldOut": 55,
+      "assessments": {
+        "unitQuickChecksBaseline": 24,
+        "unitAssessmentItems": 55,
+        "courseObjectiveItems": 6,
+        "courseConstrainedProductionItems": 2,
+        "courseOpenTasks": 2
+      },
+      "courseComplete": false
+    },
+    {
+      "level": "B2.2",
+      "title": "Formal & Professional Japanese",
+      "grammarTargetsTotal": 55,
+      "grammarTargetsAssessedHeldOut": 55,
+      "assessments": {
+        "unitQuickChecksBaseline": 24,
+        "unitAssessmentItems": 55,
+        "courseObjectiveItems": 6,
+        "courseConstrainedProductionItems": 2,
+        "courseOpenTasks": 2
+      },
+      "courseComplete": false
+    },
+    {
+      "level": "C1.1",
+      "title": "Advanced Comprehension & Interpretation",
+      "grammarTargetsTotal": 45,
+      "grammarTargetsAssessedHeldOut": 45,
+      "assessments": {
+        "unitQuickChecksBaseline": 20,
+        "unitAssessmentItems": 45,
+        "courseObjectiveItems": 6,
+        "courseConstrainedProductionItems": 2,
+        "courseOpenTasks": 2
+      },
+      "courseComplete": false
+    },
+    {
+      "level": "C1.2",
+      "title": "Flexible Expression & Advanced Discourse",
+      "grammarTargetsTotal": 40,
+      "grammarTargetsAssessedHeldOut": 40,
+      "assessments": {
+        "unitQuickChecksBaseline": 20,
+        "unitAssessmentItems": 40,
+        "courseObjectiveItems": 6,
+        "courseConstrainedProductionItems": 2,
+        "courseOpenTasks": 2
+      },
+      "courseComplete": false
+    }
+  ],
+  "units": [
+    {
+      "unitId": "a11-u01",
+      "level": "A1.1",
+      "grammarTargetsTotal": 3,
+      "grammarTargetsAssessedHeldOut": 3,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 3,
+      "unitComplete": true
+    },
+    {
+      "unitId": "a11-u02",
+      "level": "A1.1",
+      "grammarTargetsTotal": 3,
+      "grammarTargetsAssessedHeldOut": 3,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 3,
+      "unitComplete": true
+    },
+    {
+      "unitId": "a11-u03",
+      "level": "A1.1",
+      "grammarTargetsTotal": 2,
+      "grammarTargetsAssessedHeldOut": 2,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 2,
+      "unitComplete": true
+    },
+    {
+      "unitId": "a11-u04",
+      "level": "A1.1",
+      "grammarTargetsTotal": 3,
+      "grammarTargetsAssessedHeldOut": 3,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 3,
+      "unitComplete": true
+    },
+    {
+      "unitId": "a11-u05",
+      "level": "A1.1",
+      "grammarTargetsTotal": 3,
+      "grammarTargetsAssessedHeldOut": 3,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 3,
+      "unitComplete": true
+    },
+    {
+      "unitId": "a11-u06",
+      "level": "A1.1",
+      "grammarTargetsTotal": 3,
+      "grammarTargetsAssessedHeldOut": 3,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 3,
+      "unitComplete": false
+    },
+    {
+      "unitId": "a11-u07",
+      "level": "A1.1",
+      "grammarTargetsTotal": 3,
+      "grammarTargetsAssessedHeldOut": 3,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 3,
+      "unitComplete": true
+    },
+    {
+      "unitId": "a11-u08",
+      "level": "A1.1",
+      "grammarTargetsTotal": 2,
+      "grammarTargetsAssessedHeldOut": 2,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "a11-u09",
+      "level": "A1.1",
+      "grammarTargetsTotal": 2,
+      "grammarTargetsAssessedHeldOut": 2,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 2,
+      "unitComplete": true
+    },
+    {
+      "unitId": "a11-u10",
+      "level": "A1.1",
+      "grammarTargetsTotal": 1,
+      "grammarTargetsAssessedHeldOut": 1,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 2,
+      "unitComplete": true
+    },
+    {
+      "unitId": "a12-u01",
+      "level": "A1.2",
+      "grammarTargetsTotal": 3,
+      "grammarTargetsAssessedHeldOut": 3,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 3,
+      "unitComplete": false
+    },
+    {
+      "unitId": "a12-u02",
+      "level": "A1.2",
+      "grammarTargetsTotal": 3,
+      "grammarTargetsAssessedHeldOut": 3,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 3,
+      "unitComplete": true
+    },
+    {
+      "unitId": "a12-u03",
+      "level": "A1.2",
+      "grammarTargetsTotal": 3,
+      "grammarTargetsAssessedHeldOut": 3,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 3,
+      "unitComplete": false
+    },
+    {
+      "unitId": "a12-u04",
+      "level": "A1.2",
+      "grammarTargetsTotal": 2,
+      "grammarTargetsAssessedHeldOut": 2,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 2,
+      "unitComplete": true
+    },
+    {
+      "unitId": "a12-u05",
+      "level": "A1.2",
+      "grammarTargetsTotal": 2,
+      "grammarTargetsAssessedHeldOut": 2,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "a12-u06",
+      "level": "A1.2",
+      "grammarTargetsTotal": 3,
+      "grammarTargetsAssessedHeldOut": 3,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 4,
+      "unitComplete": true
+    },
+    {
+      "unitId": "a12-u07",
+      "level": "A1.2",
+      "grammarTargetsTotal": 3,
+      "grammarTargetsAssessedHeldOut": 3,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 3,
+      "unitComplete": true
+    },
+    {
+      "unitId": "a12-u08",
+      "level": "A1.2",
+      "grammarTargetsTotal": 2,
+      "grammarTargetsAssessedHeldOut": 2,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 2,
+      "unitComplete": true
+    },
+    {
+      "unitId": "a12-u09",
+      "level": "A1.2",
+      "grammarTargetsTotal": 2,
+      "grammarTargetsAssessedHeldOut": 2,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "a12-u10",
+      "level": "A1.2",
+      "grammarTargetsTotal": 2,
+      "grammarTargetsAssessedHeldOut": 2,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 2,
+      "unitComplete": true
+    },
+    {
+      "unitId": "a21-u01",
+      "level": "A2.1",
+      "grammarTargetsTotal": 3,
+      "grammarTargetsAssessedHeldOut": 3,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 3,
+      "unitComplete": true
+    },
+    {
+      "unitId": "a21-u02",
+      "level": "A2.1",
+      "grammarTargetsTotal": 3,
+      "grammarTargetsAssessedHeldOut": 3,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 3,
+      "unitComplete": true
+    },
+    {
+      "unitId": "a21-u03",
+      "level": "A2.1",
+      "grammarTargetsTotal": 3,
+      "grammarTargetsAssessedHeldOut": 3,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 3,
+      "unitComplete": true
+    },
+    {
+      "unitId": "a21-u04",
+      "level": "A2.1",
+      "grammarTargetsTotal": 3,
+      "grammarTargetsAssessedHeldOut": 3,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 3,
+      "unitComplete": true
+    },
+    {
+      "unitId": "a21-u05",
+      "level": "A2.1",
+      "grammarTargetsTotal": 3,
+      "grammarTargetsAssessedHeldOut": 3,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 3,
+      "unitComplete": true
+    },
+    {
+      "unitId": "a21-u06",
+      "level": "A2.1",
+      "grammarTargetsTotal": 3,
+      "grammarTargetsAssessedHeldOut": 3,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 3,
+      "unitComplete": true
+    },
+    {
+      "unitId": "a21-u07",
+      "level": "A2.1",
+      "grammarTargetsTotal": 3,
+      "grammarTargetsAssessedHeldOut": 3,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 3,
+      "unitComplete": true
+    },
+    {
+      "unitId": "a21-u08",
+      "level": "A2.1",
+      "grammarTargetsTotal": 3,
+      "grammarTargetsAssessedHeldOut": 3,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 3,
+      "unitComplete": true
+    },
+    {
+      "unitId": "a21-u09",
+      "level": "A2.1",
+      "grammarTargetsTotal": 3,
+      "grammarTargetsAssessedHeldOut": 3,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 3,
+      "unitComplete": true
+    },
+    {
+      "unitId": "a21-u10",
+      "level": "A2.1",
+      "grammarTargetsTotal": 3,
+      "grammarTargetsAssessedHeldOut": 3,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 3,
+      "unitComplete": false
+    },
+    {
+      "unitId": "a21-u11",
+      "level": "A2.1",
+      "grammarTargetsTotal": 3,
+      "grammarTargetsAssessedHeldOut": 3,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 3,
+      "unitComplete": true
+    },
+    {
+      "unitId": "a21-u12",
+      "level": "A2.1",
+      "grammarTargetsTotal": 2,
+      "grammarTargetsAssessedHeldOut": 2,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 2,
+      "unitComplete": false
+    },
+    {
+      "unitId": "a22-u01",
+      "level": "A2.2",
+      "grammarTargetsTotal": 3,
+      "grammarTargetsAssessedHeldOut": 3,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 3,
+      "unitComplete": true
+    },
+    {
+      "unitId": "a22-u02",
+      "level": "A2.2",
+      "grammarTargetsTotal": 3,
+      "grammarTargetsAssessedHeldOut": 3,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 3,
+      "unitComplete": true
+    },
+    {
+      "unitId": "a22-u03",
+      "level": "A2.2",
+      "grammarTargetsTotal": 3,
+      "grammarTargetsAssessedHeldOut": 3,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 3,
+      "unitComplete": false
+    },
+    {
+      "unitId": "a22-u04",
+      "level": "A2.2",
+      "grammarTargetsTotal": 3,
+      "grammarTargetsAssessedHeldOut": 3,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 3,
+      "unitComplete": true
+    },
+    {
+      "unitId": "a22-u05",
+      "level": "A2.2",
+      "grammarTargetsTotal": 3,
+      "grammarTargetsAssessedHeldOut": 3,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 3,
+      "unitComplete": true
+    },
+    {
+      "unitId": "a22-u06",
+      "level": "A2.2",
+      "grammarTargetsTotal": 3,
+      "grammarTargetsAssessedHeldOut": 3,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 3,
+      "unitComplete": false
+    },
+    {
+      "unitId": "a22-u07",
+      "level": "A2.2",
+      "grammarTargetsTotal": 3,
+      "grammarTargetsAssessedHeldOut": 3,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 3,
+      "unitComplete": true
+    },
+    {
+      "unitId": "a22-u08",
+      "level": "A2.2",
+      "grammarTargetsTotal": 3,
+      "grammarTargetsAssessedHeldOut": 3,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 3,
+      "unitComplete": true
+    },
+    {
+      "unitId": "a22-u09",
+      "level": "A2.2",
+      "grammarTargetsTotal": 4,
+      "grammarTargetsAssessedHeldOut": 4,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 4,
+      "unitComplete": false
+    },
+    {
+      "unitId": "a22-u10",
+      "level": "A2.2",
+      "grammarTargetsTotal": 4,
+      "grammarTargetsAssessedHeldOut": 4,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 4,
+      "unitComplete": true
+    },
+    {
+      "unitId": "a22-u11",
+      "level": "A2.2",
+      "grammarTargetsTotal": 4,
+      "grammarTargetsAssessedHeldOut": 4,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 4,
+      "unitComplete": true
+    },
+    {
+      "unitId": "a22-u12",
+      "level": "A2.2",
+      "grammarTargetsTotal": 4,
+      "grammarTargetsAssessedHeldOut": 4,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 4,
+      "unitComplete": true
+    },
+    {
+      "unitId": "b11-u01",
+      "level": "B1.1",
+      "grammarTargetsTotal": 4,
+      "grammarTargetsAssessedHeldOut": 4,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 4,
+      "unitComplete": true
+    },
+    {
+      "unitId": "b11-u02",
+      "level": "B1.1",
+      "grammarTargetsTotal": 4,
+      "grammarTargetsAssessedHeldOut": 4,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 4,
+      "unitComplete": true
+    },
+    {
+      "unitId": "b11-u03",
+      "level": "B1.1",
+      "grammarTargetsTotal": 4,
+      "grammarTargetsAssessedHeldOut": 4,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 4,
+      "unitComplete": true
+    },
+    {
+      "unitId": "b11-u04",
+      "level": "B1.1",
+      "grammarTargetsTotal": 4,
+      "grammarTargetsAssessedHeldOut": 4,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 4,
+      "unitComplete": true
+    },
+    {
+      "unitId": "b11-u05",
+      "level": "B1.1",
+      "grammarTargetsTotal": 4,
+      "grammarTargetsAssessedHeldOut": 4,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 4,
+      "unitComplete": true
+    },
+    {
+      "unitId": "b11-u06",
+      "level": "B1.1",
+      "grammarTargetsTotal": 4,
+      "grammarTargetsAssessedHeldOut": 4,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 4,
+      "unitComplete": true
+    },
+    {
+      "unitId": "b11-u07",
+      "level": "B1.1",
+      "grammarTargetsTotal": 4,
+      "grammarTargetsAssessedHeldOut": 4,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 4,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b11-u08",
+      "level": "B1.1",
+      "grammarTargetsTotal": 4,
+      "grammarTargetsAssessedHeldOut": 4,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 4,
+      "unitComplete": true
+    },
+    {
+      "unitId": "b11-u09",
+      "level": "B1.1",
+      "grammarTargetsTotal": 4,
+      "grammarTargetsAssessedHeldOut": 4,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 4,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b11-u10",
+      "level": "B1.1",
+      "grammarTargetsTotal": 4,
+      "grammarTargetsAssessedHeldOut": 4,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 4,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b11-u11",
+      "level": "B1.1",
+      "grammarTargetsTotal": 5,
+      "grammarTargetsAssessedHeldOut": 5,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 5,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b11-u12",
+      "level": "B1.1",
+      "grammarTargetsTotal": 5,
+      "grammarTargetsAssessedHeldOut": 5,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 5,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b12-u01",
+      "level": "B1.2",
+      "grammarTargetsTotal": 4,
+      "grammarTargetsAssessedHeldOut": 4,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 4,
+      "unitComplete": true
+    },
+    {
+      "unitId": "b12-u02",
+      "level": "B1.2",
+      "grammarTargetsTotal": 4,
+      "grammarTargetsAssessedHeldOut": 4,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 4,
+      "unitComplete": true
+    },
+    {
+      "unitId": "b12-u03",
+      "level": "B1.2",
+      "grammarTargetsTotal": 4,
+      "grammarTargetsAssessedHeldOut": 4,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 4,
+      "unitComplete": true
+    },
+    {
+      "unitId": "b12-u04",
+      "level": "B1.2",
+      "grammarTargetsTotal": 4,
+      "grammarTargetsAssessedHeldOut": 4,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 4,
+      "unitComplete": true
+    },
+    {
+      "unitId": "b12-u05",
+      "level": "B1.2",
+      "grammarTargetsTotal": 4,
+      "grammarTargetsAssessedHeldOut": 4,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 4,
+      "unitComplete": true
+    },
+    {
+      "unitId": "b12-u06",
+      "level": "B1.2",
+      "grammarTargetsTotal": 4,
+      "grammarTargetsAssessedHeldOut": 4,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 4,
+      "unitComplete": true
+    },
+    {
+      "unitId": "b12-u07",
+      "level": "B1.2",
+      "grammarTargetsTotal": 4,
+      "grammarTargetsAssessedHeldOut": 4,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 4,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b12-u08",
+      "level": "B1.2",
+      "grammarTargetsTotal": 4,
+      "grammarTargetsAssessedHeldOut": 4,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 4,
+      "unitComplete": true
+    },
+    {
+      "unitId": "b12-u09",
+      "level": "B1.2",
+      "grammarTargetsTotal": 4,
+      "grammarTargetsAssessedHeldOut": 4,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 4,
+      "unitComplete": true
+    },
+    {
+      "unitId": "b12-u10",
+      "level": "B1.2",
+      "grammarTargetsTotal": 4,
+      "grammarTargetsAssessedHeldOut": 4,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 4,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b12-u11",
+      "level": "B1.2",
+      "grammarTargetsTotal": 5,
+      "grammarTargetsAssessedHeldOut": 5,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 5,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b12-u12",
+      "level": "B1.2",
+      "grammarTargetsTotal": 5,
+      "grammarTargetsAssessedHeldOut": 5,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 5,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b21-u01",
+      "level": "B2.1",
+      "grammarTargetsTotal": 4,
+      "grammarTargetsAssessedHeldOut": 4,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 4,
+      "unitComplete": true
+    },
+    {
+      "unitId": "b21-u02",
+      "level": "B2.1",
+      "grammarTargetsTotal": 4,
+      "grammarTargetsAssessedHeldOut": 4,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 4,
+      "unitComplete": true
+    },
+    {
+      "unitId": "b21-u03",
+      "level": "B2.1",
+      "grammarTargetsTotal": 4,
+      "grammarTargetsAssessedHeldOut": 4,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 4,
+      "unitComplete": true
+    },
+    {
+      "unitId": "b21-u04",
+      "level": "B2.1",
+      "grammarTargetsTotal": 4,
+      "grammarTargetsAssessedHeldOut": 4,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 4,
+      "unitComplete": true
+    },
+    {
+      "unitId": "b21-u05",
+      "level": "B2.1",
+      "grammarTargetsTotal": 4,
+      "grammarTargetsAssessedHeldOut": 4,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 4,
+      "unitComplete": true
+    },
+    {
+      "unitId": "b21-u06",
+      "level": "B2.1",
+      "grammarTargetsTotal": 5,
+      "grammarTargetsAssessedHeldOut": 5,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 5,
+      "unitComplete": true
+    },
+    {
+      "unitId": "b21-u07",
+      "level": "B2.1",
+      "grammarTargetsTotal": 5,
+      "grammarTargetsAssessedHeldOut": 5,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 5,
+      "unitComplete": true
+    },
+    {
+      "unitId": "b21-u08",
+      "level": "B2.1",
+      "grammarTargetsTotal": 5,
+      "grammarTargetsAssessedHeldOut": 5,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 5,
+      "unitComplete": true
+    },
+    {
+      "unitId": "b21-u09",
+      "level": "B2.1",
+      "grammarTargetsTotal": 5,
+      "grammarTargetsAssessedHeldOut": 5,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 5,
+      "unitComplete": true
+    },
+    {
+      "unitId": "b21-u10",
+      "level": "B2.1",
+      "grammarTargetsTotal": 5,
+      "grammarTargetsAssessedHeldOut": 5,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 5,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b21-u11",
+      "level": "B2.1",
+      "grammarTargetsTotal": 5,
+      "grammarTargetsAssessedHeldOut": 5,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 5,
+      "unitComplete": true
+    },
+    {
+      "unitId": "b21-u12",
+      "level": "B2.1",
+      "grammarTargetsTotal": 5,
+      "grammarTargetsAssessedHeldOut": 5,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 5,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b22-u01",
+      "level": "B2.2",
+      "grammarTargetsTotal": 4,
+      "grammarTargetsAssessedHeldOut": 4,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 4,
+      "unitComplete": true
+    },
+    {
+      "unitId": "b22-u02",
+      "level": "B2.2",
+      "grammarTargetsTotal": 4,
+      "grammarTargetsAssessedHeldOut": 4,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 4,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b22-u03",
+      "level": "B2.2",
+      "grammarTargetsTotal": 4,
+      "grammarTargetsAssessedHeldOut": 4,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 4,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b22-u04",
+      "level": "B2.2",
+      "grammarTargetsTotal": 4,
+      "grammarTargetsAssessedHeldOut": 4,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 4,
+      "unitComplete": true
+    },
+    {
+      "unitId": "b22-u05",
+      "level": "B2.2",
+      "grammarTargetsTotal": 4,
+      "grammarTargetsAssessedHeldOut": 4,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 4,
+      "unitComplete": true
+    },
+    {
+      "unitId": "b22-u06",
+      "level": "B2.2",
+      "grammarTargetsTotal": 5,
+      "grammarTargetsAssessedHeldOut": 5,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 5,
+      "unitComplete": true
+    },
+    {
+      "unitId": "b22-u07",
+      "level": "B2.2",
+      "grammarTargetsTotal": 5,
+      "grammarTargetsAssessedHeldOut": 5,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 5,
+      "unitComplete": true
+    },
+    {
+      "unitId": "b22-u08",
+      "level": "B2.2",
+      "grammarTargetsTotal": 5,
+      "grammarTargetsAssessedHeldOut": 5,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 5,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b22-u09",
+      "level": "B2.2",
+      "grammarTargetsTotal": 5,
+      "grammarTargetsAssessedHeldOut": 5,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 5,
+      "unitComplete": true
+    },
+    {
+      "unitId": "b22-u10",
+      "level": "B2.2",
+      "grammarTargetsTotal": 5,
+      "grammarTargetsAssessedHeldOut": 5,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 5,
+      "unitComplete": false
+    },
+    {
+      "unitId": "b22-u11",
+      "level": "B2.2",
+      "grammarTargetsTotal": 5,
+      "grammarTargetsAssessedHeldOut": 5,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 5,
+      "unitComplete": true
+    },
+    {
+      "unitId": "b22-u12",
+      "level": "B2.2",
+      "grammarTargetsTotal": 5,
+      "grammarTargetsAssessedHeldOut": 5,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 5,
+      "unitComplete": true
+    },
+    {
+      "unitId": "c11-u01",
+      "level": "C1.1",
+      "grammarTargetsTotal": 4,
+      "grammarTargetsAssessedHeldOut": 4,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 4,
+      "unitComplete": false
+    },
+    {
+      "unitId": "c11-u02",
+      "level": "C1.1",
+      "grammarTargetsTotal": 4,
+      "grammarTargetsAssessedHeldOut": 4,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 4,
+      "unitComplete": true
+    },
+    {
+      "unitId": "c11-u03",
+      "level": "C1.1",
+      "grammarTargetsTotal": 4,
+      "grammarTargetsAssessedHeldOut": 4,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 4,
+      "unitComplete": true
+    },
+    {
+      "unitId": "c11-u04",
+      "level": "C1.1",
+      "grammarTargetsTotal": 4,
+      "grammarTargetsAssessedHeldOut": 4,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 4,
+      "unitComplete": false
+    },
+    {
+      "unitId": "c11-u05",
+      "level": "C1.1",
+      "grammarTargetsTotal": 4,
+      "grammarTargetsAssessedHeldOut": 4,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 4,
+      "unitComplete": true
+    },
+    {
+      "unitId": "c11-u06",
+      "level": "C1.1",
+      "grammarTargetsTotal": 5,
+      "grammarTargetsAssessedHeldOut": 5,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 5,
+      "unitComplete": true
+    },
+    {
+      "unitId": "c11-u07",
+      "level": "C1.1",
+      "grammarTargetsTotal": 5,
+      "grammarTargetsAssessedHeldOut": 5,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 5,
+      "unitComplete": true
+    },
+    {
+      "unitId": "c11-u08",
+      "level": "C1.1",
+      "grammarTargetsTotal": 5,
+      "grammarTargetsAssessedHeldOut": 5,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 5,
+      "unitComplete": true
+    },
+    {
+      "unitId": "c11-u09",
+      "level": "C1.1",
+      "grammarTargetsTotal": 5,
+      "grammarTargetsAssessedHeldOut": 5,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 5,
+      "unitComplete": true
+    },
+    {
+      "unitId": "c11-u10",
+      "level": "C1.1",
+      "grammarTargetsTotal": 5,
+      "grammarTargetsAssessedHeldOut": 5,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 5,
+      "unitComplete": true
+    },
+    {
+      "unitId": "c12-u01",
+      "level": "C1.2",
+      "grammarTargetsTotal": 4,
+      "grammarTargetsAssessedHeldOut": 4,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 4,
+      "unitComplete": true
+    },
+    {
+      "unitId": "c12-u02",
+      "level": "C1.2",
+      "grammarTargetsTotal": 4,
+      "grammarTargetsAssessedHeldOut": 4,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 4,
+      "unitComplete": true
+    },
+    {
+      "unitId": "c12-u03",
+      "level": "C1.2",
+      "grammarTargetsTotal": 4,
+      "grammarTargetsAssessedHeldOut": 4,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 4,
+      "unitComplete": false
+    },
+    {
+      "unitId": "c12-u04",
+      "level": "C1.2",
+      "grammarTargetsTotal": 4,
+      "grammarTargetsAssessedHeldOut": 4,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 4,
+      "unitComplete": false
+    },
+    {
+      "unitId": "c12-u05",
+      "level": "C1.2",
+      "grammarTargetsTotal": 4,
+      "grammarTargetsAssessedHeldOut": 4,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 4,
+      "unitComplete": true
+    },
+    {
+      "unitId": "c12-u06",
+      "level": "C1.2",
+      "grammarTargetsTotal": 4,
+      "grammarTargetsAssessedHeldOut": 4,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 4,
+      "unitComplete": true
+    },
+    {
+      "unitId": "c12-u07",
+      "level": "C1.2",
+      "grammarTargetsTotal": 4,
+      "grammarTargetsAssessedHeldOut": 4,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 4,
+      "unitComplete": true
+    },
+    {
+      "unitId": "c12-u08",
+      "level": "C1.2",
+      "grammarTargetsTotal": 4,
+      "grammarTargetsAssessedHeldOut": 4,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 4,
+      "unitComplete": true
+    },
+    {
+      "unitId": "c12-u09",
+      "level": "C1.2",
+      "grammarTargetsTotal": 4,
+      "grammarTargetsAssessedHeldOut": 4,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 4,
+      "unitComplete": true
+    },
+    {
+      "unitId": "c12-u10",
+      "level": "C1.2",
+      "grammarTargetsTotal": 4,
+      "grammarTargetsAssessedHeldOut": 4,
+      "unitQuickChecksBaseline": 2,
+      "unitAssessmentItems": 4,
+      "unitComplete": true
+    }
+  ]
+}

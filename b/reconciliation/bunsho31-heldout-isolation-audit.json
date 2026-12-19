@@ -1,0 +1,14 @@
+{
+  "generatedAt": "2026-12-05T16:34:08.303Z",
+  "heldOutReferenceStringsExact": 693,
+  "heldOutReferenceStringsNormalized": 693,
+  "leaks": {
+    "contextualGrammarCloze": 0,
+    "sentenceTransformations": 0,
+    "sentenceVariations": 0,
+    "interactiveDialogues": 0,
+    "readingProduction": 0,
+    "curatedAlternatives": 0,
+    "totalLeaks": 0
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "generatedAt": "2026-12-05T16:34:08.310Z",
+  "curatedSentenceAlternativesValidKeys": 15,
+  "curatedSentenceAlternativesInvalidKeys": 0,
+  "qualifyingInteractiveDialogues": 100,
+  "totalInteractiveDialogues": 100,
+  "pollutedContextualGrammarClozeExpectedAnswers": 0,
+  "readingProductionArtificialSpliceArtifacts": 0,
+  "totalHeldOutLeaks": 0
+}

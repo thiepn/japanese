@@ -1,0 +1,1855 @@
+import {LessonMeter} from "../../../Learning"
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  Archive,
+  ArrowLeft,
+  Check,
+  Flag,
+  HelpCircle,
+  Maximize2,
+  Mic,
+  Minimize2,
+  Play,
+  RotateCcw,
+  SkipForward,
+  Square,
+  Trash2,
+  Undo2,
+  Volume2,
+} from 'lucide-react';
+import { useKotoba } from '../context/KotobaContext';
+import { contentService } from '../services/contentLoader';
+import {
+  generateKanjiExercise,
+  generateVocabExercise,
+  selectExerciseFamilyForKanjiTarget,
+  selectExerciseFamilyForVocabTarget,
+} from '../engine/exerciseGenerator';
+import { evaluateAnswer, resolveScopedPersonalAliases } from '../engine/evaluator';
+import { classifyExerciseEvidence, buildMemoryTargetId } from '../engine/evidence';
+import { createNewMemoryTarget, previewFSRSRatings, toLocalDateString } from '../engine/fsrsEngine';
+import { convertRomajiImeLive, finalizeAutoImeSubmission } from '../engine/qolHelpers';
+import { audioService, LocalSpokenRecorder } from '../services/audioService';
+import { AudioButton } from '../components/AudioButton';
+import { MascotCompanion } from '../components/MascotCompanion';
+import type { EvaluationResult, ExerciseItem } from '../types/study';
+import type { AssistanceFlags, FSRSRatingName, FuriganaMode, StudySessionCheckpoint } from '../types/learner';
+
+export const StudySessionView: React.FC = () => {
+  const {
+    activeStudy,
+    closeStudy,
+    preferences,
+    updatePreferences,
+    memoryTargets,
+    sessions,
+    kanjiList,
+    t,
+    getLexemeById,
+    commitScheduledReview,
+    recordNonScheduledAttempt,
+    undoLastReview,
+    markLessonProgress,
+    saveSessionCheckpoint,
+    setInspectedWordId,
+    setInspectedKanjiLiteral,
+    audioAvailable,
+    addPersonalCorrection,
+    buryTargetForToday,
+    zenMode,
+    toggleZenMode,
+  } = useKotoba();
+
+  const isKo = preferences.uiLanguage === 'ko';
+  const [sessionId] = useState(
+    () => activeStudy?.resumeSessionId || `sess-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`
+  );
+  const [startedAt, setStartedAt] = useState(() => new Date().toISOString());
+  const [items, setItems] = useState<ExerciseItem[]>([]);
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [practiceOnly, setPracticeOnly] = useState(Boolean(activeStudy?.practiceOnly));
+
+  // QoL study ergonomics state
+  const [wrapUpOpen, setWrapUpOpen] = useState(false);
+  const [wrapUpApplied, setWrapUpApplied] = useState<number | null>(null);
+  const [aliasSavedNotice, setAliasSavedNotice] = useState(false);
+  const [contextCursor, setContextCursor] = useState(0);
+  const typedInputRef = useRef<HTMLInputElement | null>(null);
+
+  // Per-card interactive & assistance-leakage state
+  const [typedInput, setTypedInput] = useState('');
+  const [kanaAssist, setKanaAssist] = useState(() => preferences.autoImeEnabled !== false);
+  const [isComposing, setIsComposing] = useState(false);
+  const [revealedHints, setRevealedHints] = useState<string[]>([]);
+  const [hintDisclosed, setHintDisclosed] = useState(false);
+  const [openedDictionaryOnCard, setOpenedDictionaryOnCard] = useState(false);
+  const [playedReadingAudioOnCard, setPlayedReadingAudioOnCard] = useState(false);
+  const [revealedWithoutAnswerOnCard, setRevealedWithoutAnswerOnCard] = useState(false);
+  const [evalResult, setEvalResult] = useState<EvaluationResult | null>(null);
+  const [revealedAnswer, setRevealedAnswer] = useState(false);
+  const [committedEventId, setCommittedEventId] = useState<string | null>(null);
+  const [lastUndoableEventId, setLastUndoableEventId] = useState<string | null>(null);
+  const [undoBanner, setUndoBanner] = useState<string | null>(null);
+  const [exposedEntitiesInSession, setExposedEntitiesInSession] = useState<Set<string>>(new Set());
+  const [discoveredEntitiesInSession, setDiscoveredEntitiesInSession] = useState<Set<string>>(new Set());
+
+  // Sync Auto-IME preference updates (e.g. if changed via Command Palette or Quick Display)
+  useEffect(() => {
+    setKanaAssist(preferences.autoImeEnabled !== false);
+  }, [preferences.autoImeEnabled]);
+
+  // Local spoken recall recorder
+  const recorderRef = useRef<LocalSpokenRecorder | null>(null);
+  const [recording, setRecording] = useState(false);
+  const [recordedAudioUrl, setRecordedAudioUrl] = useState<string | null>(null);
+  const [micError, setMicError] = useState<string | null>(null);
+
+  // Session counters
+  const cardStartRef = useRef<number>(Date.now());
+  const [stats, setStats] = useState({
+    completedActivities: 0,
+    newEntriesIntroduced: 0,
+    independentSuccesses: 0,
+    assistedResponses: 0,
+    errors: 0,
+    scheduledReviews: 0,
+  });
+  const [difficultIds, setDifficultIds] = useState<string[]>([]);
+  const completedEventIds = React.useRef<string[]>([]);
+  const [finished, setFinished] = useState(false);
+
+  // Activity reactivation re-runs effects. Keep the queue, assistance and draft.
+  const initializedLaunch = useRef<typeof activeStudy>(null);
+  const lastQuestion = useRef<string>('');
+  // Build or restore session exercise queue once on launch
+  useEffect(() => {
+    if (!activeStudy) return;
+
+    if(initializedLaunch.current===activeStudy)return ()=>{audioService.stop();recorderRef.current?.release()};
+    initializedLaunch.current=activeStudy;
+    // 1. Faithful checkpoint restoration if resuming an interrupted session (Defect #28)
+    if (activeStudy.resumeSessionId) {
+      const saved = sessions.find((s) => s.sessionId === activeStudy.resumeSessionId);
+      if (saved && Array.isArray(saved.persistedItems) && saved.persistedItems.length > 0) {
+        setItems(saved.persistedItems);
+        setCurrentIndex(Math.min(saved.currentIndex, saved.persistedItems.length - 1));
+        setStartedAt(saved.startedAt);
+        setStats(saved.stats);
+        completedEventIds.current = saved.completedEventIds || [];
+        setExposedEntitiesInSession(new Set(saved.exposedEntityIds || []));
+        setDiscoveredEntitiesInSession(new Set(saved.discoveredEntityIds || []));
+        cardStartRef.current = Date.now();
+        return () => {
+          audioService.stop();
+          recorderRef.current?.release();
+        };
+      }
+    }
+
+    const pool = contentService.getAllLoadedVocab();
+    const queue: ExerciseItem[] = [];
+    const seedBase = Date.now();
+
+    // 2. Exact-target queue generation for scheduled due reviews (Defect #22)
+    if (activeStudy.targets && activeStudy.targets.length > 0) {
+      activeStudy.targets.forEach((target, idx) => {
+        if (target.entityType === 'lexeme') {
+          const entry = getLexemeById(target.entityId);
+          if (!entry) return;
+          const family = selectExerciseFamilyForVocabTarget({
+            target,
+            entry,
+            profile: preferences.learningProfile,
+            audioAvailable,
+            seed: seedBase + idx * 17,
+          });
+          const item = generateVocabExercise({
+            entry,
+            pool,
+            family,
+            langMode: preferences.learningLanguage,
+            uiLang: preferences.uiLanguage,
+            hanjaEnabled: preferences.hanjaBridgeEnabled,
+            senseIndex: target.senseIndex ?? 0,
+            revision: target.revision,
+            seed: seedBase + idx * 17,
+          });
+          item.targetId = target.id;
+          queue.push(item);
+        } else {
+          const k = contentService.kanjiById.get(target.entityId) || contentService.kanjiByLiteral.get(target.entityId);
+          if (!k) return;
+          const family = selectExerciseFamilyForKanjiTarget({
+            target,
+            kanji: k,
+            profile: preferences.learningProfile,
+            hanjaEnabled: preferences.hanjaBridgeEnabled,
+            seed: seedBase + idx * 29,
+          });
+          const item = generateKanjiExercise({
+            kanji: k,
+            pool: kanjiList,
+            family,
+            uiLang: preferences.uiLanguage,
+            seed: seedBase + idx * 29,
+          });
+          item.targetId = target.id;
+          queue.push(item);
+        }
+      });
+    } else if (activeStudy.mode === 'lesson' && activeStudy.entryIds?.length) {
+      // 3. Adaptive Lesson Lifecycle: Discover -> First Retrieval (enrolls into FSRS!) -> Independent Recall
+      const entries = activeStudy.entryIds
+        .map((id) => getLexemeById(id))
+        .filter((x): x is NonNullable<typeof x> => Boolean(x));
+
+      entries.forEach((entry, idx) => {
+        queue.push(
+          generateVocabExercise({
+            entry,
+            pool,
+            family: 'vocab-discover',
+            langMode: preferences.learningLanguage,
+            uiLang: preferences.uiLanguage,
+            hanjaEnabled: preferences.hanjaBridgeEnabled,
+            seed: seedBase + idx * 11,
+          })
+        );
+      });
+      entries.forEach((entry, idx) => {
+        queue.push(
+          generateVocabExercise({
+            entry,
+            pool,
+            family: idx % 2 === 0 ? 'meaning-mc' : 'sentence-cloze',
+            langMode: preferences.learningLanguage,
+            uiLang: preferences.uiLanguage,
+            hanjaEnabled: preferences.hanjaBridgeEnabled,
+            seed: seedBase + idx * 17 + 100,
+          })
+        );
+      });
+      entries.forEach((entry, idx) => {
+        const useReading = entry.constituentKanji.length > 0 && idx % 2 === 1;
+        queue.push(
+          generateVocabExercise({
+            entry,
+            pool,
+            family: useReading ? 'reading-typed' : 'production-typed',
+            langMode: preferences.learningLanguage,
+            uiLang: preferences.uiLanguage,
+            hanjaEnabled: preferences.hanjaBridgeEnabled,
+            seed: seedBase + idx * 23 + 200,
+          })
+        );
+      });
+    } else if (activeStudy.entityType === 'kanji' && activeStudy.kanjiIds?.length) {
+      const kObjs = activeStudy.kanjiIds
+        .map((id) => contentService.kanjiById.get(id) || contentService.kanjiByLiteral.get(id))
+        .filter((x): x is NonNullable<typeof x> => Boolean(x));
+      kObjs.forEach((k, idx) => {
+        queue.push(
+          generateKanjiExercise({
+            kanji: k,
+            pool: kanjiList,
+            family: idx % 3 === 0 ? 'kanji-meaning-mc' : idx % 3 === 1 ? 'kanji-visual-mc' : 'kanji-recall-typed',
+            uiLang: preferences.uiLanguage,
+            seed: seedBase + idx * 19,
+          })
+        );
+        if (preferences.hanjaBridgeEnabled && k.koreanHangul.length > 0 && idx < 4) {
+          queue.push(
+            generateKanjiExercise({
+              kanji: k,
+              pool: kanjiList,
+              family: 'hanja-bridge-mc',
+              uiLang: preferences.uiLanguage,
+              seed: seedBase + idx * 31 + 50,
+            })
+          );
+        }
+      });
+    } else {
+      // 4. Free Practice / Listening / Personal Deck / Weakness Lab
+      const vIds = activeStudy.entryIds || [];
+      const kIds = activeStudy.kanjiIds || [];
+      vIds.forEach((id, idx) => {
+        const entry = getLexemeById(id);
+        if (!entry) return;
+        const family =
+          activeStudy.mode === 'listening' && audioAvailable
+            ? idx % 2 === 0
+              ? 'listening-mc'
+              : 'listening-dictation'
+            : idx % 4 === 0
+              ? 'meaning-typed'
+              : idx % 4 === 1
+                ? 'production-typed'
+                : idx % 4 === 2 && entry.constituentKanji.length > 0
+                  ? 'reading-typed'
+                  : 'sentence-cloze';
+        queue.push(
+          generateVocabExercise({
+            entry,
+            pool,
+            family,
+            langMode: preferences.learningLanguage,
+            uiLang: preferences.uiLanguage,
+            hanjaEnabled: preferences.hanjaBridgeEnabled,
+            seed: seedBase + idx * 13,
+          })
+        );
+      });
+      kIds.forEach((id, idx) => {
+        const k = contentService.kanjiById.get(id) || contentService.kanjiByLiteral.get(id);
+        if (!k) return;
+        queue.push(
+          generateKanjiExercise({
+            kanji: k,
+            pool: kanjiList,
+            family: idx % 2 === 0 ? 'kanji-meaning-mc' : 'kanji-visual-mc',
+            uiLang: preferences.uiLanguage,
+            seed: seedBase + idx * 29 + 500,
+          })
+        );
+      });
+    }
+
+    setItems(queue);
+    setCurrentIndex(0);
+    cardStartRef.current = Date.now();
+
+    if (activeStudy.lessonId) {
+      markLessonProgress({
+        lessonId: activeStudy.lessonId,
+        level: preferences.selectedLevel,
+        status: 'in-progress',
+        introducedIds: activeStudy.entryIds || [],
+        recalledIds: [],
+        lastStepIndex: 0,
+        startedAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      }).catch(() => {});
+    }
+
+    return () => {
+      audioService.stop();
+      recorderRef.current?.release();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeStudy]);
+
+  const current = items[currentIndex];
+
+  // Reset per-card state & autoplay audio ONLY when safe (never auto-play on reading cards!)
+  useEffect(() => {
+    const key = JSON.stringify([sessionId,currentIndex,current?.id])
+    if(lastQuestion.current===key)return
+    lastQuestion.current=key
+    audioService.stop();
+    setTypedInput('');
+    setRevealedHints([]);
+    setHintDisclosed(false);
+    setOpenedDictionaryOnCard(false);
+    setPlayedReadingAudioOnCard(false);
+    setRevealedWithoutAnswerOnCard(false);
+    setEvalResult(null);
+    setRevealedAnswer(false);
+    setCommittedEventId(null);
+    setAliasSavedNotice(false);
+    setMicError(null);
+    if (recordedAudioUrl) {
+      URL.revokeObjectURL(recordedAudioUrl);
+      setRecordedAudioUrl(null);
+    }
+    cardStartRef.current = Date.now();
+
+    const isReadingCard =
+      current?.testedAbility === 'vocab-reading' || current?.testedAbility === 'kanji-context-reading';
+    if (
+      current &&
+      audioAvailable &&
+      current.promptAudioText &&
+      !isReadingCard &&
+      (preferences.audioAutoplay || current.family.startsWith('listening'))
+    ) {
+      audioService.speak(current.promptAudioText, {
+        reading: current.promptAudioReading,
+        rate: preferences.audioSpeed,
+        volume: preferences.audioVolume,
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentIndex, items.length]);
+
+  const previewTarget = useMemo(() => {
+    if (!current) return null;
+    const tid =
+      current.targetId ||
+      buildMemoryTargetId(current.entityType, current.entityId, current.testedAbility, current.senseIndex ?? 0);
+    const found = memoryTargets.find((m) => m.id === tid);
+    return (
+      found ||
+      createNewMemoryTarget({
+        entityType: current.entityType,
+        entityId: current.entityId,
+        ability: current.testedAbility,
+        senseIndex: current.senseIndex ?? 0,
+      })
+    );
+  }, [current, memoryTargets]);
+
+  const intervalPreviews = useMemo(() => {
+    if (!previewTarget) return null;
+    return previewFSRSRatings(previewTarget, preferences.desiredRetention);
+  }, [previewTarget, preferences.desiredRetention]);
+
+  if (!activeStudy) return null;
+
+  const isReadingTarget =
+    current?.testedAbility === 'vocab-reading' || current?.testedAbility === 'kanji-context-reading';
+  const existingTargetForCurrent = current
+    ? memoryTargets.find(
+        (m) =>
+          m.id ===
+          (current.targetId ||
+            buildMemoryTargetId(current.entityType, current.entityId, current.testedAbility, current.senseIndex ?? 0))
+      )
+    : undefined;
+  const isNewTargetEnrollment = Boolean(
+    current &&
+      current.family !== 'vocab-discover' &&
+      (!existingTargetForCurrent || existingTargetForCurrent.revision === 0)
+  );
+  const isRecentLeakage = Boolean(
+    current &&
+      current.family !== 'vocab-discover' &&
+      exposedEntitiesInSession.has(current.entityId) &&
+      !isNewTargetEnrollment
+  );
+  const answerWasLeakedOnCard = Boolean(
+    hintDisclosed ||
+      openedDictionaryOnCard ||
+      revealedWithoutAnswerOnCard ||
+      (playedReadingAudioOnCard && isReadingTarget)
+  );
+
+  const buildCheckpoint = (
+    nextIdx: number,
+    nextStats: typeof stats,
+    isDone = false,
+    nextExposed?: Set<string>,
+    nextDiscovered?: Set<string>
+  ): StudySessionCheckpoint => ({
+    sessionId,
+    mode: activeStudy.mode,
+    title: isKo ? activeStudy.titleKo : activeStudy.titleEn,
+    lessonId: activeStudy.lessonId,
+    startedAt,
+    updatedAt: new Date().toISOString(),
+    completedAt: isDone ? new Date().toISOString() : undefined,
+    activeTimeMs: Math.max(1000, Date.now() - new Date(startedAt).getTime()),
+    queue: items.map((x) => x.entityId),
+    persistedItems: items,
+    exposedEntityIds: Array.from(nextExposed || exposedEntitiesInSession),
+    discoveredEntityIds: Array.from(nextDiscovered || discoveredEntitiesInSession),
+    completedEventIds: completedEventIds.current,
+    currentIndex: nextIdx,
+    stats: nextStats,
+  });
+
+  const advanceCard = async (overrideStats?: typeof stats, isDiscoverCard = false) => {
+    const useStats = overrideStats || stats;
+    const nextExposed = new Set(exposedEntitiesInSession);
+    const nextDiscovered = new Set(discoveredEntitiesInSession);
+    if (current) {
+      if (isDiscoverCard) {
+        nextDiscovered.add(current.entityId);
+      } else {
+        nextExposed.add(current.entityId);
+      }
+      setExposedEntitiesInSession(nextExposed);
+      setDiscoveredEntitiesInSession(nextDiscovered);
+    }
+
+    const nextIdx = currentIndex + 1;
+    if (nextIdx >= items.length) {
+      setFinished(true);
+      await saveSessionCheckpoint(buildCheckpoint(nextIdx, useStats, true, nextExposed, nextDiscovered));
+      // Release a finished scheduled batch before the next subject uses this provider.
+      // An interrupted session must remain mounted and resumable.
+      if (new URLSearchParams(location.search).has('round') && activeStudy.targets?.length) {
+        closeStudy();
+        return;
+      }
+      if (activeStudy.lessonId) {
+        await markLessonProgress({
+          lessonId: activeStudy.lessonId,
+          level: preferences.selectedLevel,
+          status: 'completed',
+          introducedIds: activeStudy.entryIds || [],
+          recalledIds: (activeStudy.entryIds || []).filter((id) => !difficultIds.includes(id)),
+          lastStepIndex: nextIdx,
+          startedAt,
+          completedAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString(),
+        });
+      }
+    } else {
+      setCurrentIndex(nextIdx);
+      await saveSessionCheckpoint(buildCheckpoint(nextIdx, useStats, false, nextExposed, nextDiscovered));
+    }
+  };
+
+  const isJapaneseTypedMode = Boolean(
+    current &&
+      (current.evaluationMode === 'japanese-reading' ||
+        current.evaluationMode === 'japanese-word' ||
+        current.evaluationMode === 'japanese-dictionary-form')
+  );
+
+  const expectedUsesKatakana = Boolean(
+    current?.expectedAnswers?.[0] && /^[\u30A0-\u30FFー・]+$/.test(current.expectedAnswers[0].trim())
+  );
+
+  const handleCheckTyped = (e?: React.FormEvent) => {
+    e?.preventDefault();
+    if (!current || isComposing) return;
+    const finalizedInput =
+      kanaAssist && isJapaneseTypedMode
+        ? finalizeAutoImeSubmission(typedInput, expectedUsesKatakana ? 'katakana' : 'hiragana')
+        : typedInput;
+    if (finalizedInput !== typedInput) {
+      setTypedInput(finalizedInput);
+    }
+    const allowedAnswerLanguages: ('en' | 'ko')[] =
+      preferences.learningLanguage === 'ko'
+        ? ['ko']
+        : preferences.learningLanguage === 'en'
+          ? ['en']
+          : ['en', 'ko'];
+    const currentLexeme = current.entityType === 'lexeme' ? getLexemeById(current.entityId) : undefined;
+    const currentSenseKind: 'curated' | 'reference-aggregate' = currentLexeme?.isReferencePromoted
+      ? 'reference-aggregate'
+      : 'curated';
+    const { eligibleAliases } = resolveScopedPersonalAliases(
+      preferences.personalCorrections ?? [],
+      current,
+      {
+        allowedAnswerLanguages,
+        koreanGradingAllowed: !current.koGradableWarning,
+        currentSenseKind,
+      }
+    );
+    const res = evaluateAnswer(current, finalizedInput, answerWasLeakedOnCard, eligibleAliases);
+    setEvalResult(res);
+    setRevealedAnswer(true);
+  };
+
+  const handleTypoRetry = () => {
+    if (!current || committedEventId) return;
+    setEvalResult(null);
+    setRevealedAnswer(false);
+    setTypedInput('');
+    setAliasSavedNotice(false);
+    window.setTimeout(() => typedInputRef.current?.focus(), 20);
+  };
+
+  const handleSavePersonalAliasForFuture = async () => {
+    if (!current || committedEventId || !typedInput.trim()) return;
+    const trimmed = typedInput.trim();
+    const aliasLang: 'ko' | 'en' = /[\uac00-\ud7a3]/.test(trimmed)
+      ? 'ko'
+      : isKo && preferences.learningLanguage === 'ko'
+        ? 'ko'
+        : 'en';
+    const currentLexeme = current.entityType === 'lexeme' ? getLexemeById(current.entityId) : undefined;
+    const currentSenseKind: 'curated' | 'reference-aggregate' = currentLexeme?.isReferencePromoted
+      ? 'reference-aggregate'
+      : 'curated';
+
+    await addPersonalCorrection({
+      lexemeId: current.entityId,
+      primaryForm: current.promptMain,
+      senseIndex: current.senseIndex ?? 0,
+      senseKind: currentSenseKind,
+      kind: 'accepted-answer',
+      language: aliasLang,
+      ability: current.testedAbility,
+      evaluationMode: current.evaluationMode,
+      scopeStatus: 'scoped',
+      createdDuringIncorrectOrAssistedAttempt: true,
+      acceptedAliases: [trimmed],
+      note: isKo
+        ? '학습 세션 중 개인 허용 답안으로 추가 (향후 독립 회상부터 적용)'
+        : 'Added as scoped personal alias during study (applies to future unassisted recalls only)',
+    });
+    // §9 Invariant: Creating an alias during an incorrect or assisted attempt MUST NOT
+    // retroactively flip the current attempt into independent recall evidence!
+    setAliasSavedNotice(true);
+  };
+
+  const handleApplyWrapUp = async (remainingLimit: number) => {
+    const capEnd = Math.min(items.length, currentIndex + remainingLimit);
+    const trimmedItems = items.slice(0, capEnd);
+    setItems(trimmedItems);
+    setWrapUpApplied(remainingLimit);
+    setWrapUpOpen(false);
+    setUndoBanner(
+      isKo
+        ? `마무리 모드 설정: 앞으로 ${capEnd - currentIndex}장 후 세션을 깔끔하게 종료합니다.`
+        : `Wrap-up active: session will finish cleanly after ${capEnd - currentIndex} card(s).`
+    );
+    await saveSessionCheckpoint({
+      ...buildCheckpoint(currentIndex, stats, false),
+      queue: trimmedItems.map((x) => x.entityId),
+      persistedItems: trimmedItems,
+    });
+  };
+
+  const handleBuryCard = async () => {
+    if (!current || committedEventId) return;
+    const tid =
+      current.targetId ||
+      buildMemoryTargetId(current.entityType, current.entityId, current.testedAbility, current.senseIndex ?? 0);
+    await buryTargetForToday(tid);
+    setUndoBanner(
+      isKo
+        ? '이 카드를 내일까지 미뤘습니다. (FSRS 간격·실패 횟수 불이익 없음)'
+        : 'Card buried until tomorrow (FSRS interval and lapse count untouched).'
+    );
+    await advanceCard(undefined, false);
+  };
+
+  const cycleFuriganaMode = () => {
+    const order: FuriganaMode[] = ['always', 'unfamiliar', 'on-demand', 'never'];
+    const idx = order.indexOf(preferences.furiganaMode);
+    const next = order[(idx + 1) % order.length];
+    void updatePreferences({ furiganaMode: next });
+  };
+
+  const cycleAudioSpeed = () => {
+    const speeds = [0.75, 1.0, 1.15];
+    const currentIdx = speeds.findIndex((s) => Math.abs((preferences.audioSpeed || 1) - s) < 0.05);
+    const next = speeds[(currentIdx + 1) % speeds.length];
+    void updatePreferences({ audioSpeed: next });
+  };
+
+  const handleSelectOption = (optionId: string) => {
+    if (!current || evalResult) return;
+    const res = evaluateAnswer(current, optionId, answerWasLeakedOnCard);
+    setEvalResult(res);
+    setRevealedAnswer(true);
+  };
+
+  const handleRevealWithoutAnswer = () => {
+    if (!current) return;
+    setRevealedWithoutAnswerOnCard(true);
+    setRevealedAnswer(true);
+    setEvalResult({
+      status: 'incorrect',
+      feedbackEn: `Answer revealed: ${current.expectedAnswers[0]}`,
+      feedbackKo: `정답 공개: ${current.expectedAnswers[0]}`,
+      suggestedRating: 'Again',
+      requiresSelfAssess: false,
+    });
+  };
+
+  const handleSelfAssessReveal = () => {
+    if (!current) return;
+    setRevealedAnswer(true);
+    setEvalResult({
+      status: 'uncertain',
+      feedbackEn: `Target form: ${current.expectedAnswers[0]}`,
+      feedbackKo: `목표 표현: ${current.expectedAnswers[0]}`,
+      suggestedRating: 'Good',
+      requiresSelfAssess: true,
+    });
+  };
+
+  const handleCommitOutcome = async (rating: FSRSRatingName) => {
+    if (!current || committedEventId) return;
+    const durationMs = Math.max(300, Date.now() - cardStartRef.current);
+    const outcome: 'correct' | 'assisted' | 'incorrect' | 'revealed' =
+      revealedWithoutAnswerOnCard
+        ? 'revealed'
+        : evalResult?.status === 'correct'
+          ? revealedHints.length > 0 && !answerWasLeakedOnCard
+            ? 'assisted'
+            : 'correct'
+          : evalResult?.status === 'wrong-form-right-lexeme'
+            ? 'assisted'
+            : 'incorrect';
+
+    const assistanceFlags: AssistanceFlags = {
+      openedDictionary: openedDictionaryOnCard || undefined,
+      playedReadingAudio: playedReadingAudioOnCard || undefined,
+      usedHint: revealedHints.length > 0 || undefined,
+      disclosedAnswer: hintDisclosed || undefined,
+      revealedAnswer: revealedWithoutAnswerOnCard || undefined,
+    };
+
+    const policy = classifyExerciseEvidence({
+      family: current.family,
+      testedAbility: current.testedAbility,
+      outcome,
+      hintDisclosedAnswer: hintDisclosed,
+      recentRelatedExposure: isRecentLeakage,
+      practiceOnly,
+      requestedRating: rating,
+      assistance: assistanceFlags,
+      isNewTargetEnrollment,
+    });
+
+    const nextStats = {
+      ...stats,
+      completedActivities: stats.completedActivities + 1,
+      independentSuccesses: stats.independentSuccesses + (policy.countsAsIndependent ? 1 : 0),
+      assistedResponses:
+        stats.assistedResponses +
+        (!policy.countsAsIndependent && (outcome === 'assisted' || answerWasLeakedOnCard) ? 1 : 0),
+      errors: stats.errors + (outcome === 'incorrect' || outcome === 'revealed' ? 1 : 0),
+      scheduledReviews: stats.scheduledReviews + (policy.scheduledEligible ? 1 : 0),
+    };
+    setStats(nextStats);
+    if ((outcome === 'incorrect' || outcome === 'revealed') && !difficultIds.includes(current.entityId)) {
+      setDifficultIds((prev) => [...prev, current.entityId]);
+    }
+
+    const nextExposed = new Set(exposedEntitiesInSession).add(current.entityId);
+
+    if (policy.scheduledEligible && policy.eligibleRating) {
+      const res = await commitScheduledReview({
+        entityType: current.entityType,
+        entityId: current.entityId,
+        ability: current.testedAbility,
+        senseIndex: current.senseIndex,
+        rating: policy.eligibleRating,
+        countsAsIndependent: policy.countsAsIndependent,
+        evidenceClass: policy.evidenceClass,
+        assistanceFlags,
+        sessionId,
+        exerciseFamily: current.family,
+        evaluationMethod:
+          current.evaluationMode === 'multiple-choice'
+            ? 'multiple-choice'
+            : current.evaluationMode === 'self-assessment'
+              ? 'self-assessed'
+              : 'deterministic-typed',
+        outcome,
+        hintUsed: revealedHints.join(',') || undefined,
+        hintDisclosedAnswer: answerWasLeakedOnCard,
+        recentRelatedExposure: isRecentLeakage,
+        submittedAnswer: typedInput || undefined,
+        expectedAnswer: current.expectedAnswers[0],
+        confusedWithEntityId: evalResult?.confusedWithEntityId,
+        durationMs,
+        sessionCheckpoint: buildCheckpoint(currentIndex + 1, nextStats, false, nextExposed),
+      });
+      if (!res.committed) return;
+      if (res.eventId) {
+        setCommittedEventId(res.eventId);
+        setLastUndoableEventId(res.eventId);
+        completedEventIds.current = [...completedEventIds.current, res.eventId];
+      }
+    } else {
+      await recordNonScheduledAttempt(
+        {
+          id: `att-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          timestamp: new Date().toISOString(),
+          localDate: toLocalDateString(),
+          sessionId,
+          entityType: current.entityType,
+          entityId: current.entityId,
+          exerciseFamily: current.family,
+          testedAbility: current.testedAbility,
+          evidenceKind: policy.evidenceKind,
+          evidenceClass: policy.evidenceClass,
+          scheduledEligible: false,
+          outcome,
+          submittedAnswer: typedInput || undefined,
+          expectedAnswer: current.expectedAnswers[0],
+          hintUsed: revealedHints.join(',') || undefined,
+          assistanceFlags,
+          durationMs,
+        },
+        evalResult?.confusedWithEntityId
+      );
+    }
+
+    await advanceCard(nextStats, false);
+  };
+
+  const handleDiscoverNext = async () => {
+    if (!current) return;
+    const nextStats = {
+      ...stats,
+      completedActivities: stats.completedActivities + 1,
+      newEntriesIntroduced: stats.newEntriesIntroduced + 1,
+    };
+    setStats(nextStats);
+    await recordNonScheduledAttempt({
+      id: `att-exp-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      timestamp: new Date().toISOString(),
+      localDate: toLocalDateString(),
+      sessionId,
+      entityType: current.entityType,
+      entityId: current.entityId,
+      exerciseFamily: 'vocab-discover',
+      testedAbility: current.testedAbility,
+      evidenceKind: 'exposure',
+      evidenceClass: 'exposure',
+      scheduledEligible: false,
+      outcome: 'correct',
+      durationMs: Math.max(200, Date.now() - cardStartRef.current),
+    });
+    await advanceCard(nextStats, true);
+  };
+
+  const handleSkip = async () => {
+    if (!current) return;
+    await recordNonScheduledAttempt({
+      id: `att-skip-${Date.now()}`,
+      timestamp: new Date().toISOString(),
+      localDate: toLocalDateString(),
+      sessionId,
+      entityType: current.entityType,
+      entityId: current.entityId,
+      exerciseFamily: current.family,
+      testedAbility: current.testedAbility,
+      evidenceKind: 'exposure',
+      evidenceClass: current.evidenceClass,
+      scheduledEligible: false,
+      outcome: 'skipped',
+      durationMs: Math.max(200, Date.now() - cardStartRef.current),
+    });
+    await advanceCard(undefined, false);
+  };
+
+  const handleUndo = async () => {
+    if (!lastUndoableEventId) return;
+    const res = await undoLastReview(lastUndoableEventId);
+    if (res.undone) {
+      setUndoBanner(isKo ? '직전 FSRS 복습 기록을 안전하게 되돌렸습니다.' : 'Previous FSRS review safely undone.');
+      setLastUndoableEventId(null);
+      if (currentIndex > 0) setCurrentIndex((i) => i - 1);
+    } else {
+      setUndoBanner(res.reason || 'Unable to undo.');
+    }
+  };
+
+  const toggleRecording = async () => {
+    setMicError(null);
+    if (!recorderRef.current) recorderRef.current = new LocalSpokenRecorder();
+    if (recording) {
+      try {
+        const res = await recorderRef.current.stop();
+        setRecording(false);
+        const url = URL.createObjectURL(res.blob);
+        setRecordedAudioUrl(url);
+      } catch (err) {
+        setRecording(false);
+        setMicError(err instanceof Error ? err.message : 'Recording stopped.');
+      }
+    } else {
+      try {
+        await recorderRef.current.start();
+        setRecording(true);
+      } catch (err) {
+        setRecording(false);
+        setMicError(
+          err instanceof Error
+            ? err.message
+            : isKo
+              ? '마이크 권한이 거부되었거나 지원되지 않습니다.'
+              : 'Microphone permission denied or unavailable.'
+        );
+      }
+    }
+  };
+
+  // Full Study-Session Keyboard Shortcuts
+  const keyboardHandlersRef = useRef({
+    current,
+    finished,
+    revealedAnswer,
+    evalResult,
+    answerWasLeakedOnCard,
+    isReadingTarget,
+    revealedHints,
+    lastUndoableEventId,
+    isComposing,
+    preferences,
+    handleDiscoverNext,
+    handleSelfAssessReveal,
+    handleSelectOption,
+    handleCommitOutcome,
+    handleBuryCard,
+    handleUndo,
+    cycleFuriganaMode,
+    toggleZenMode,
+  });
+
+  keyboardHandlersRef.current = {
+    current,
+    finished,
+    revealedAnswer,
+    evalResult,
+    answerWasLeakedOnCard,
+    isReadingTarget,
+    revealedHints,
+    lastUndoableEventId,
+    isComposing,
+    preferences,
+    handleDiscoverNext,
+    handleSelfAssessReveal,
+    handleSelectOption,
+    handleCommitOutcome,
+    handleBuryCard,
+    handleUndo,
+    cycleFuriganaMode,
+    toggleZenMode,
+  };
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      const h = keyboardHandlersRef.current;
+      if (!h.current || h.finished || h.isComposing) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (document.querySelector('[role="dialog"]')) return;
+
+      const target = e.target as HTMLElement | null;
+      const inEditable = Boolean(
+        target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable)
+      );
+
+      if (inEditable) {
+        if (e.key === 'Escape') {
+          target?.blur();
+        }
+        return;
+      }
+
+      const key = e.key;
+      const lower = key.toLowerCase();
+
+      if (e.shiftKey && lower === 'z') {
+        e.preventDefault();
+        h.toggleZenMode();
+        return;
+      }
+
+      if (key === ' ' || key === 'Enter') {
+        if (h.current.family === 'vocab-discover') {
+          e.preventDefault();
+          void h.handleDiscoverNext();
+          return;
+        }
+        if (!h.revealedAnswer && h.current.evaluationMode === 'self-assessment') {
+          e.preventDefault();
+          h.handleSelfAssessReveal();
+          return;
+        }
+        if (h.revealedAnswer && h.evalResult && !h.evalResult.requiresSelfAssess) {
+          e.preventDefault();
+          if (h.evalResult.status === 'incorrect' || h.answerWasLeakedOnCard) {
+            void h.handleCommitOutcome('Again');
+          } else {
+            void h.handleCommitOutcome('Good');
+          }
+          return;
+        }
+      }
+
+      if (['1', '2', '3', '4'].includes(key)) {
+        const idx = Number(key) - 1;
+        if (!h.revealedAnswer && h.current.evaluationMode === 'multiple-choice' && h.current.options?.[idx]) {
+          e.preventDefault();
+          h.handleSelectOption(h.current.options[idx].id);
+          return;
+        }
+        if (h.revealedAnswer && h.evalResult && !h.evalResult.requiresSelfAssess) {
+          e.preventDefault();
+          if (h.evalResult.status === 'incorrect' || h.answerWasLeakedOnCard) {
+            if (idx === 0) void h.handleCommitOutcome('Again');
+          } else {
+            const ratings: FSRSRatingName[] = ['Again', 'Hard', 'Good', 'Easy'];
+            void h.handleCommitOutcome(ratings[idx]);
+          }
+          return;
+        }
+      }
+
+      if (lower === 'r' && h.current.promptAudioText) {
+        e.preventDefault();
+        if (!h.revealedAnswer && h.isReadingTarget) {
+          setPlayedReadingAudioOnCard(true);
+        }
+        audioService.speak(h.current.promptAudioText, {
+          reading: h.current.promptAudioReading,
+          rate: h.preferences.audioSpeed,
+          volume: h.preferences.audioVolume,
+        });
+        return;
+      }
+
+      if (lower === 'h' && !h.revealedAnswer && h.current.family !== 'vocab-discover') {
+        const nextHint = h.current.hints.find((hint) => !h.revealedHints.includes(hint.id));
+        if (nextHint) {
+          e.preventDefault();
+          setRevealedHints((prev) => [...prev, nextHint.id]);
+          if (nextHint.disclosesAnswer) setHintDisclosed(true);
+        }
+        return;
+      }
+
+      if (lower === 'b' && h.current.family !== 'vocab-discover') {
+        e.preventDefault();
+        void h.handleBuryCard();
+        return;
+      }
+
+      if (lower === 'z' && !e.shiftKey && h.lastUndoableEventId) {
+        e.preventDefault();
+        void h.handleUndo();
+        return;
+      }
+
+      if (lower === 'f') {
+        e.preventDefault();
+        h.cycleFuriganaMode();
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  useEffect(() => {
+    setContextCursor(0);
+  }, [currentIndex]);
+
+  if (finished || items.length === 0) {
+    const minutesSpent = Math.max(1, Math.round((Date.now() - new Date(startedAt).getTime()) / 60000));
+    return (
+      <div className="mx-auto max-w-2xl px-4 py-10">
+        <div className="rounded-xl border border-[#E5E1D9] bg-white p-6 dark:border-[#2C313E] dark:bg-[#1A1D24] sm:p-8">
+          <p className="text-xs font-semibold text-[#2E7D5B] dark:text-[#4FB286]">
+            {isKo ? activeStudy.titleKo : activeStudy.titleEn}
+          </p>
+          <h2 className="font-display mt-1 text-2xl font-semibold text-[#1C1B19] dark:text-[#F2F0EC]">
+            {t.study.sessionSummaryTitle}
+          </h2>
+
+          <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3">
+            {[
+              [t.study.completedActivities, stats.completedActivities],
+              [t.study.newIntroduced, stats.newEntriesIntroduced],
+              [t.study.independentSuccess, stats.independentSuccesses],
+              [t.study.assistedCount, stats.assistedResponses],
+              [t.study.scheduledCount, stats.scheduledReviews],
+              [t.study.timeSpent, `${minutesSpent} ${t.common.minutes}`],
+            ].map(([label, val]) => (
+              <div key={String(label)} className="rounded-lg bg-[#F9F8F6] p-3.5 dark:bg-[#222630]">
+                <div className="text-xs text-[#5C5952] dark:text-[#A4A9B4]">{label}</div>
+                <div className="font-mono-nums mt-1 text-xl font-semibold text-[#1C1B19] dark:text-[#F2F0EC]">
+                  {val}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <p className="mt-4 text-xs text-[#5C5952] dark:text-[#A4A9B4]">
+            {isKo
+              ? '참고: 완료한 연습 활동 수는 장기 기억으로 정착된 단어 수와 다릅니다. 정착 판정은 여러 날에 걸친 지연 독립 회상을 기준으로 합니다.'
+              : 'Note: Completed activities measure practice volume, not permanent mastery. Established status requires verified delayed recall across multiple days.'}
+          </p>
+
+          <div className="mt-5">
+            <MascotCompanion mood={stats.errors === 0 ? 'happy' : 'encourage'} compact />
+          </div>
+
+          <div className="mt-6 flex flex-wrap gap-3">
+            <button
+              type="button"
+              onClick={closeStudy}
+              className="rounded-lg bg-[#C83E2B] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#AE3120]"
+            >
+              {t.study.returnToAcademy}
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  const progressPct = Math.round(((currentIndex + 1) / items.length) * 100);
+
+  const furiganaShortLabel: Record<FuriganaMode, string> = {
+    always: isKo ? '루비:항상' : 'Ruby: All',
+    unfamiliar: isKo ? '루비:자동' : 'Ruby: Smart',
+    'on-demand': isKo ? '루비:클릭' : 'Ruby: Click',
+    never: isKo ? '루비:숨김' : 'Ruby: Off',
+  };
+
+  const remainingCards = Math.max(0, items.length - currentIndex);
+
+  return (
+    <div className={`study-task mx-auto px-4 py-6 ${zenMode ? 'max-w-2xl py-10' : 'max-w-3xl'}`}>
+      {/* Study Header Bar */}
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2.5">
+        <button
+          type="button"
+          onClick={async () => {
+            await saveSessionCheckpoint(buildCheckpoint(currentIndex, stats, false));
+            closeStudy();
+          }}
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#5C5952] hover:text-[#1C1B19] dark:text-[#A4A9B4] dark:hover:text-[#F2F0EC]"
+        >
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          {t.study.pauseExit}
+        </button>
+
+        <div className="flex items-center gap-2.5 text-xs text-[#5C5952] dark:text-[#A4A9B4]">
+          {!zenMode && <span className="hidden sm:inline">{isKo ? activeStudy.titleKo : activeStudy.titleEn}</span>}
+          {!zenMode && <span className="hidden sm:inline" aria-hidden="true">·</span>}
+          <span className="font-mono-nums font-semibold text-[#1C1B19] dark:text-[#F2F0EC]">
+            {currentIndex + 1} / {items.length}
+          </span>
+          {wrapUpApplied !== null && (
+            <span className="font-mono-nums text-[11px] font-medium text-[#C83E2B] dark:text-[#E86F5B]">
+              · {isKo ? `마무리 ${remainingCards}장 남음` : `Wrap-up: ${remainingCards} left`}
+            </span>
+          )}
+        </div>
+
+        {/* In-Session Quick Toggles */}
+        <div className="flex flex-wrap items-center gap-1.5">
+          {lastUndoableEventId && (
+            <button
+              type="button"
+              onClick={handleUndo}
+              title={isKo ? '직전 FSRS 복습 되돌리기 (Z)' : 'Undo previous FSRS review (Z)'}
+              className="inline-flex items-center gap-1 rounded-lg border border-[#E5E1D9] px-2 py-1 text-xs font-medium text-[#1C1B19] hover:bg-[#F2EFEA] dark:border-[#2C313E] dark:text-[#F2F0EC]"
+            >
+              <Undo2 className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="hidden sm:inline">{t.study.undoLast}</span>
+            </button>
+          )}
+
+          {/* Audio Speed Quick Toggle */}
+          <button
+            type="button"
+            onClick={cycleAudioSpeed}
+            data-testid="study-speed-toggle"
+            title={isKo ? '재생 속도 전환' : 'Cycle audio speed'}
+            className="inline-flex items-center gap-1 rounded-lg border border-[#E5E1D9] bg-white px-2 py-1 font-mono-nums text-xs text-[#5C5952] hover:text-[#1C1B19] dark:border-[#2C313E] dark:bg-[#1A1D24] dark:text-[#A4A9B4] dark:hover:text-[#F2F0EC]"
+          >
+            <Volume2 className="h-3 w-3" aria-hidden="true" />
+            {(preferences.audioSpeed || 1).toFixed(2).replace(/\.00$/, '')}×
+          </button>
+
+          {/* Furigana Quick Toggle */}
+          <button
+            type="button"
+            onClick={cycleFuriganaMode}
+            data-testid="study-furigana-toggle"
+            title={isKo ? '후리가나 표시 순환 (F)' : 'Cycle furigana mode (F)'}
+            className="rounded-lg border border-[#E5E1D9] bg-white px-2 py-1 text-xs text-[#5C5952] hover:text-[#1C1B19] dark:border-[#2C313E] dark:bg-[#1A1D24] dark:text-[#A4A9B4] dark:hover:text-[#F2F0EC]"
+          >
+            {furiganaShortLabel[preferences.furiganaMode]}
+          </button>
+
+          {/* Wrap-Up Queue Cap */}
+          {remainingCards > 1 && (
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setWrapUpOpen((o) => !o)}
+                data-testid="study-wrapup-btn"
+                className={`inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-xs font-medium ${
+                  wrapUpApplied !== null
+                    ? 'border-[#C83E2B]/40 bg-[#C83E2B]/10 text-[#C83E2B] dark:text-[#E86F5B]'
+                    : 'border-[#E5E1D9] bg-white text-[#5C5952] hover:text-[#1C1B19] dark:border-[#2C313E] dark:bg-[#1A1D24] dark:text-[#A4A9B4]'
+                }`}
+              >
+                <Flag className="h-3 w-3" aria-hidden="true" />
+                {isKo ? '마무리' : 'Wrap Up'}
+              </button>
+              {wrapUpOpen && (
+                <div className="absolute right-0 top-9 z-30 w-44 rounded-xl border border-[#E5E1D9] bg-white p-1.5 shadow-lg dark:border-[#2C313E] dark:bg-[#1A1D24]">
+                  <p className="px-2 py-1 text-[11px] font-medium text-[#5C5952] dark:text-[#A4A9B4]">
+                    {isKo ? '남은 카드 제한' : 'Cap remaining queue'}
+                  </p>
+                  {[3, 5].map((n) => (
+                    <button
+                      key={n}
+                      type="button"
+                      data-testid={`study-wrapup-${n}`}
+                      onClick={() => void handleApplyWrapUp(n)}
+                      className="flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-xs text-[#1C1B19] hover:bg-[#F2EFEA] dark:text-[#F2F0EC] dark:hover:bg-[#222630]"
+                    >
+                      <span>{isKo ? `${n}장 후 종료` : `Finish in ${n} cards`}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Zen Focus Mode Toggle */}
+          <button
+            type="button"
+            onClick={toggleZenMode}
+            data-testid="study-zen-toggle"
+            title={isKo ? '젠 집중 모드 (Shift+Z)' : 'Toggle Zen Focus Mode (Shift+Z)'}
+            className={`inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-xs font-medium ${
+              zenMode
+                ? 'border-[#27496D] bg-[#27496D] text-white dark:bg-[#6B9FD4] dark:text-[#111318]'
+                : 'border-[#E5E1D9] bg-white text-[#5C5952] hover:text-[#1C1B19] dark:border-[#2C313E] dark:bg-[#1A1D24] dark:text-[#A4A9B4]'
+            }`}
+          >
+            {zenMode ? <Minimize2 className="h-3.5 w-3.5" aria-hidden="true" /> : <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />}
+            <span className="hidden sm:inline">{isKo ? '집중' : 'Zen'}</span>
+          </button>
+
+          {!zenMode && (
+            <label className="hidden cursor-pointer items-center gap-1.5 pl-1 text-xs text-[#5C5952] dark:text-[#A4A9B4] md:inline-flex">
+              <input
+                type="checkbox"
+                checked={practiceOnly}
+                onChange={(e) => setPracticeOnly(e.target.checked)}
+                className="accent-[#27496D]"
+              />
+              {isKo ? '일정 미반영' : 'No-schedule'}
+            </label>
+          )}
+        </div>
+      </div>
+
+      <LessonMeter index={currentIndex} total={items.length} />
+      {undoBanner && (
+        <div className="mb-4 rounded-lg border border-[#E5E1D9] bg-[#F2EFEA] px-3.5 py-2 text-xs font-medium text-[#1C1B19] dark:border-[#2C313E] dark:bg-[#222630] dark:text-[#F2F0EC]">
+          {undoBanner}
+        </div>
+      )}
+
+      {/* Main Study Card */}
+      <div className="rounded-xl border border-[#E5E1D9] bg-white p-6 dark:border-[#2C313E] dark:bg-[#1A1D24] sm:p-8">
+        <div className="flex items-center justify-between gap-2 text-xs text-[#5C5952] dark:text-[#A4A9B4]">
+          <span>
+            {current.family === 'vocab-discover'
+              ? t.study.discoverStage
+              : current.family.includes('cloze')
+                ? t.study.contextStage
+                : t.study.recallStage}{' '}
+            · {current.testedAbility}
+            {current.evidenceClass ? ` · ${current.evidenceClass}` : ''}
+          </span>
+          <div className="flex items-center gap-2">
+            {current.promptAudioText && (
+              <AudioButton
+                text={current.promptAudioText}
+                reading={current.promptAudioReading}
+                size="sm"
+                onPlay={() => {
+                  if (!revealedAnswer && isReadingTarget) {
+                    setPlayedReadingAudioOnCard(true);
+                  }
+                }}
+              />
+            )}
+            <button
+              type="button"
+              onClick={() => {
+                if (!revealedAnswer && current.family !== 'vocab-discover') {
+                  setOpenedDictionaryOnCard(true);
+                }
+                if (current.entityType === 'lexeme') {
+                  setInspectedWordId(current.entityId);
+                } else {
+                  setInspectedKanjiLiteral(contentService.kanjiById.get(current.entityId)?.literal || null);
+                }
+              }}
+              className="text-xs font-medium text-[#27496D] hover:underline dark:text-[#6B9FD4]"
+            >
+              {isKo ? '상세 보기' : 'Inspect'}
+            </button>
+          </div>
+        </div>
+
+        {/* Assistance leakage live warning banner if triggered pre-answer */}
+        {!revealedAnswer && (openedDictionaryOnCard || (playedReadingAudioOnCard && isReadingTarget)) && (
+          <div className="mt-3 rounded-lg border border-[#B57A1A]/35 bg-[#B57A1A]/10 px-3 py-2 text-xs text-[#1C1B19] dark:text-[#F2F0EC]">
+            {openedDictionaryOnCard
+              ? isKo
+                ? '활성 카드 중 사전 상세를 확인하여 정답이 노출되었습니다. 이번 카드는 정직한 재복습(Again)으로 기록됩니다.'
+                : 'Dictionary inspection disclosed this card while active; it will be recorded as Again for honest re-scheduling.'
+              : isKo
+                ? '독음 평가 중 발음을 재생하여 독음이 노출되었습니다. 이번 카드는 Again으로 기록됩니다.'
+                : 'Playing pronunciation audio during a reading prompt disclosed the reading; it will be recorded as Again.'}
+          </div>
+        )}
+
+        {/* Prompt Display */}
+        <div className="mt-6 text-center">
+          <div
+            lang={current.family.startsWith('production') || current.family === 'spoken-self-assess' ? preferences.uiLanguage : 'ja'}
+            className={`font-jp jp-scaled font-bold text-[#1C1B19] dark:text-[#F2F0EC] ${
+              current.promptMain.length > 14 ? 'text-2xl leading-relaxed' : 'text-4xl sm:text-5xl'
+            }`}
+          >
+            {current.promptMain}
+          </div>
+          {current.promptSub && current.promptSub !== current.promptMain && (
+            <p className="mt-2 text-base text-[#5C5952] dark:text-[#A4A9B4]">{current.promptSub}</p>
+          )}
+          {current.promptContextJa && (
+            <p
+              lang="ja"
+              className="font-jp mt-4 rounded-lg bg-[#F9F8F6] px-4 py-2.5 text-base text-[#1C1B19] dark:bg-[#222630] dark:text-[#F2F0EC]"
+            >
+              {current.promptContextJa}
+            </p>
+          )}
+          {current.koGradableWarning && current.evaluationMode === 'bilingual-meaning' && (
+            <p className="mt-2 text-[11px] text-[#5C5952] dark:text-[#A4A9B4]">
+              {isKo
+                ? '참고: 이 항목의 한국어 뜻은 미검증 참고용이므로 영어 뜻 또는 자가 판정으로 평가됩니다.'
+                : 'Note: Korean gloss for this entry is reference-only (unverified); automatic grading uses English glosses.'}
+            </p>
+          )}
+        </div>
+
+        {/* STAGE A: Discover (Exposure Only) */}
+        {current.family === 'vocab-discover' ? (
+          <div className="mt-6 space-y-4">
+            <div className="rounded-lg bg-[#F9F8F6] p-4 text-center dark:bg-[#222630]">
+              <p className="text-lg font-semibold text-[#1C1B19] dark:text-[#F2F0EC]">
+                {current.expectedAnswers[0]}
+              </p>
+              {current.promptContextTranslation && (
+                <p className="mt-1.5 text-xs text-[#5C5952] dark:text-[#A4A9B4]">
+                  {current.promptContextTranslation}
+                </p>
+              )}
+              {current.hanjaHint && preferences.hanjaBridgeEnabled && (
+                <p className="mt-2 text-xs font-medium text-[#27496D] dark:text-[#6B9FD4]">
+                  {t.dictionary.hanjaBridgeTitle}: {current.hanjaHint}
+                </p>
+              )}
+            </div>
+
+            {current.relatedKanji && current.relatedKanji.length > 0 && (
+              <div className="flex flex-wrap items-center justify-center gap-2">
+                {current.relatedKanji.map((k) => (
+                  <button
+                    key={k}
+                    type="button"
+                    onClick={() => setInspectedKanjiLiteral(k)}
+                    className="rounded-lg border border-[#E5E1D9] px-2.5 py-1 text-sm font-medium hover:border-[#27496D] dark:border-[#2C313E]"
+                  >
+                    <span lang="ja" className="font-jp">{k}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+
+            <p className="text-center text-xs text-[#5C5952] dark:text-[#A4A9B4]">{t.study.exposureNotice}</p>
+
+            <div className="flex justify-center">
+              <button
+                type="button"
+                onClick={handleDiscoverNext}
+                className="rounded-lg bg-[#C83E2B] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#AE3120]"
+              >
+                {t.study.nextCard}
+              </button>
+            </div>
+          </div>
+        ) : (
+          /* STAGE B/C: Active Recall / Recognition / Cloze / Dictation / Spoken Self-Assess */
+          <div className="mt-6 space-y-4">
+            {/* Multiple Choice Options */}
+            {current.evaluationMode === 'multiple-choice' && current.options && (
+              <div className="grid gap-2.5 sm:grid-cols-2">
+                {current.options.map((opt, idx) => {
+                  const isCorrect = opt.id === current.correctOptionId;
+                  const chosenWrong = evalResult && !isCorrect && evalResult.confusedWithEntityId === opt.entityId;
+                  let cls =
+                    'border-[#E5E1D9] bg-white text-[#1C1B19] hover:border-[#27496D] dark:border-[#2C313E] dark:bg-[#222630] dark:text-[#F2F0EC]';
+                  if (revealedAnswer) {
+                    if (isCorrect) {
+                      cls = 'border-[#2E7D5B] bg-[#2E7D5B]/12 text-[#2E7D5B] dark:text-[#4FB286]';
+                    } else if (chosenWrong) {
+                      cls = 'border-[#C83E2B] bg-[#C83E2B]/12 text-[#C83E2B] dark:text-[#E45A45]';
+                    }
+                  }
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      disabled={revealedAnswer}
+                      onClick={() => handleSelectOption(opt.id)}
+                      className={`rounded-lg border p-3.5 text-left transition-colors ${cls}`}
+                    >
+                      <div className="flex items-baseline gap-2">
+                        <span className="font-mono-nums text-xs text-[#5C5952] dark:text-[#A4A9B4]">{idx + 1}.</span>
+                        <span className="text-base font-medium">{opt.label}</span>
+                      </div>
+                      {opt.subLabel && revealedAnswer && (
+                        <div lang="ja" className="font-jp mt-0.5 pl-5 text-xs text-[#5C5952] dark:text-[#A4A9B4]">
+                          {opt.subLabel}
+                        </div>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            {/* Spoken Self-Assessment Pre-Reveal Gate */}
+            {current.evaluationMode === 'self-assessment' && !revealedAnswer && (
+              <div className="flex flex-col items-center gap-3 rounded-lg bg-[#F9F8F6] p-5 text-center dark:bg-[#222630]">
+                <p className="text-xs text-[#5C5952] dark:text-[#A4A9B4]">
+                  {isKo
+                    ? '일본어로 소리 내어 말한 뒤 정답을 확인하고 정직하게 자가 판정하세요.'
+                    : 'Say the Japanese word aloud first, then reveal the target form and self-assess honestly.'}
+                </p>
+                <button
+                  type="button"
+                  onClick={handleSelfAssessReveal}
+                  className="rounded-lg bg-[#C83E2B] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#AE3120]"
+                >
+                  {isKo ? '정답 확인 및 자가 판정' : 'Reveal Target & Self-Assess'}
+                </button>
+              </div>
+            )}
+
+            {/* Typed Answer Form (IME Composition Safe) */}
+            {current.evaluationMode !== 'multiple-choice' && current.evaluationMode !== 'self-assessment' && (
+              <form onSubmit={handleCheckTyped} className="space-y-3">
+                <div className="flex flex-col gap-2 sm:flex-row">
+                  <input
+                    ref={typedInputRef}
+                    type="text"
+                    value={typedInput}
+                    disabled={revealedAnswer}
+                    data-testid="study-typed-input"
+                    onCompositionStart={() => setIsComposing(true)}
+                    onCompositionEnd={(e) => {
+                      setIsComposing(false);
+                      setTypedInput(e.currentTarget.value);
+                    }}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      if (kanaAssist && isJapaneseTypedMode) {
+                        setTypedInput(
+                          convertRomajiImeLive(
+                            val,
+                            expectedUsesKatakana ? 'katakana' : 'hiragana',
+                            isComposing
+                          )
+                        );
+                      } else {
+                        setTypedInput(val);
+                      }
+                    }}
+                    placeholder={
+                      current.evaluationMode === 'bilingual-meaning'
+                        ? t.study.typeMeaning
+                        : kanaAssist
+                          ? isKo
+                            ? '로마자를 입력하면 가나로 자동 변환됩니다 (예: taberu → たべる)'
+                            : 'Type Romaji for live Kana (e.g. taberu → たべる)'
+                          : t.study.typeJapanese
+                    }
+                    className="font-jp flex-1 rounded-lg border border-[#E5E1D9] bg-[#F9F8F6] px-4 py-3 text-base text-[#1C1B19] focus:border-[#C83E2B] focus:outline-none dark:border-[#2C313E] dark:bg-[#222630] dark:text-[#F2F0EC]"
+                  />
+                  {!revealedAnswer && (
+                    <button
+                      type="submit"
+                      data-testid="study-check-btn"
+                      className="rounded-lg bg-[#C83E2B] px-5 py-3 text-sm font-semibold text-white hover:bg-[#AE3120] whitespace-nowrap shrink-0"
+                    >
+                      {t.study.checkAnswer}
+                    </button>
+                  )}
+                </div>
+
+                {isJapaneseTypedMode && !revealedAnswer && (
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#5C5952] dark:text-[#A4A9B4]">
+                    <span>
+                      {kanaAssist
+                        ? isKo
+                          ? '내장 자동 IME 켜짐 · OS 일본어 키보드도 그대로 지원됩니다.'
+                          : 'Built-in Romaji → Kana IME active · OS Japanese IME also supported.'
+                        : t.study.imeHint}
+                    </span>
+                    <label className="inline-flex cursor-pointer items-center gap-1.5 font-medium text-[#1C1B19] dark:text-[#F2F0EC]">
+                      <input
+                        type="checkbox"
+                        checked={kanaAssist}
+                        data-testid="study-auto-ime-toggle"
+                        onChange={(e) => {
+                          const enabled = e.target.checked;
+                          setKanaAssist(enabled);
+                          void updatePreferences({ autoImeEnabled: enabled });
+                        }}
+                        className="accent-[#27496D]"
+                      />
+                      {isKo ? 'あ 자동 가나 IME' : 'あ Auto-IME'}
+                    </label>
+                  </div>
+                )}
+              </form>
+            )}
+
+            {/* Hints & Pre-Reveal Controls */}
+            {!revealedAnswer && (
+              <div className="space-y-2.5 pt-2">
+                {revealedHints.length > 0 && (
+                  <div className="space-y-1.5 rounded-lg bg-[#F9F8F6] p-3 text-xs dark:bg-[#222630]">
+                    {current.hints
+                      .filter((h) => revealedHints.includes(h.id))
+                      .map((h) => (
+                        <div key={h.id}>
+                          <span className="font-semibold text-[#27496D] dark:text-[#6B9FD4]">
+                            {isKo ? h.labelKo : h.labelEn}:{' '}
+                          </span>
+                          <span className="text-[#1C1B19] dark:text-[#F2F0EC]">{h.content}</span>
+                        </div>
+                      ))}
+                  </div>
+                )}
+
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap gap-2">
+                    {current.hints
+                      .filter((h) => !revealedHints.includes(h.id))
+                      .slice(0, 2)
+                      .map((h) => (
+                        <button
+                          key={h.id}
+                          type="button"
+                          onClick={() => {
+                            setRevealedHints((prev) => [...prev, h.id]);
+                            if (h.disclosesAnswer) setHintDisclosed(true);
+                          }}
+                          className="inline-flex items-center gap-1 rounded-lg border border-[#E5E1D9] px-3 py-1.5 text-xs font-medium text-[#5C5952] hover:text-[#1C1B19] dark:border-[#2C313E] dark:text-[#A4A9B4]"
+                        >
+                          <HelpCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                          {isKo ? h.labelKo : h.labelEn}
+                        </button>
+                      ))}
+                  </div>
+                  <div className="flex items-center gap-2">
+                    {current.evaluationMode !== 'self-assessment' && (
+                      <button
+                        type="button"
+                        onClick={handleRevealWithoutAnswer}
+                        className="rounded-lg border border-[#E5E1D9] px-3 py-1.5 text-xs font-medium text-[#1C1B19] hover:bg-[#F2EFEA] dark:border-[#2C313E] dark:text-[#F2F0EC]"
+                      >
+                        {t.study.revealAnswer}
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => void handleBuryCard()}
+                      data-testid="study-bury-btn"
+                      title={isKo ? 'FSRS 간격 변경 없이 내일까지 미루기 (B)' : 'Bury until tomorrow without FSRS penalty (B)'}
+                      className="inline-flex items-center gap-1 rounded-lg border border-[#E5E1D9] px-2.5 py-1.5 text-xs font-medium text-[#5C5952] hover:bg-[#F2EFEA] hover:text-[#1C1B19] dark:border-[#2C313E] dark:text-[#A4A9B4] dark:hover:bg-[#222630]"
+                    >
+                      <Archive className="h-3.5 w-3.5" aria-hidden="true" />
+                      {isKo ? '내일로 미루기' : 'Bury'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleSkip}
+                      className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs text-[#5C5952] hover:text-[#1C1B19] dark:text-[#A4A9B4]"
+                    >
+                      <SkipForward className="h-3.5 w-3.5" aria-hidden="true" />
+                      {t.common.skip}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Post-Evaluation Feedback & FSRS Rating Bar */}
+            {revealedAnswer && evalResult && (
+              <div className="space-y-4 border-t border-[#E5E1D9] pt-4 dark:border-[#2C313E]">
+                <div
+                  className={`rounded-lg p-4 ${
+                    evalResult.status === 'correct' && !answerWasLeakedOnCard
+                      ? 'bg-[#2E7D5B]/10 text-[#1C1B19] dark:text-[#F2F0EC]'
+                      : evalResult.status === 'uncertain' || evalResult.status === 'wrong-form-right-lexeme'
+                        ? 'bg-[#B57A1A]/12 text-[#1C1B19] dark:text-[#F2F0EC]'
+                        : 'bg-[#C83E2B]/10 text-[#1C1B19] dark:text-[#F2F0EC]'
+                  }`}
+                >
+                  <div className="text-sm font-semibold">
+                    {evalResult.status === 'correct' && !answerWasLeakedOnCard
+                      ? '✓ '
+                      : evalResult.status === 'incorrect' || answerWasLeakedOnCard
+                        ? '✕ '
+                        : '△ '}
+                    {isKo
+                      ? evalResult.feedbackKo
+                      : preferences.uiLanguage === 'de'
+                        ? evalResult.feedbackDe || evalResult.feedbackEn
+                        : evalResult.feedbackEn}
+                  </div>
+                  <p className="mt-1.5 text-xs text-[#5C5952] dark:text-[#A4A9B4]">
+                    {isKo ? current.explanationKo : current.explanationEn}
+                  </p>
+                  {isRecentLeakage && (
+                    <p className="mt-1.5 text-xs font-medium text-[#27496D] dark:text-[#6B9FD4]">
+                      {t.study.leakageNotice}
+                    </p>
+                  )}
+                  {isNewTargetEnrollment && !answerWasLeakedOnCard && evalResult.status === 'correct' && (
+                    <p className="mt-1.5 text-xs font-medium text-[#2E7D5B] dark:text-[#4FB286]">
+                      {isKo
+                        ? '첫 독립 회상에 성공하여 FSRS 복습 일정에 정식 등록됩니다.'
+                        : preferences.uiLanguage === 'de'
+                          ? 'Erster unabhängiger Abruf nimmt dieses Ziel in deinen FSRS-Plan auf.'
+                          : 'First independent recall will enroll this target into your FSRS schedule.'}
+                    </p>
+                  )}
+                  {aliasSavedNotice && (
+                    <p className="mt-1.5 text-xs font-medium text-[#27496D] dark:text-[#6B9FD4]" data-testid="alias-saved-future-only-notice">
+                      {isKo
+                        ? '범위가 지정된 개인 허용 답안으로 저장되었습니다. 향후 독립 복습부터 적용되며, 이번 시도의 정직한 오답·보조 기록은 유지됩니다.'
+                        : preferences.uiLanguage === 'de'
+                          ? 'Als zielgebundener persönlicher Alias für zukünftige unabhängige Abrufe gespeichert. Dieser Versuch bleibt unverändert.'
+                          : 'Saved as a scoped personal alias for future unassisted reviews. This attempt stays honestly recorded without retroactive independent-recall credit.'}
+                    </p>
+                  )}
+
+                  {/* Typo Rescue & One-Click Scoped Personal Alias (pre-commit; never retroactively upgrades evidence) */}
+                  {!committedEventId &&
+                    evalResult.status === 'incorrect' &&
+                    !answerWasLeakedOnCard &&
+                    current.evaluationMode !== 'multiple-choice' &&
+                    current.evaluationMode !== 'self-assessment' && (
+                      <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-[#C83E2B]/20 pt-2.5">
+                        <button
+                          type="button"
+                          onClick={handleTypoRetry}
+                          data-testid="study-typo-retry-btn"
+                          className="inline-flex items-center gap-1 rounded-lg border border-[#E5E1D9] bg-white px-2.5 py-1 text-xs font-medium text-[#1C1B19] hover:bg-[#F2EFEA] dark:border-[#2C313E] dark:bg-[#1A1D24] dark:text-[#F2F0EC]"
+                        >
+                          <RotateCcw className="h-3 w-3" aria-hidden="true" />
+                          {isKo ? '오타 — 다시 입력' : preferences.uiLanguage === 'de' ? 'Tippfehler — Neu eingeben' : 'Typo — Re-type'}
+                        </button>
+                        {current.evaluationMode === 'bilingual-meaning' &&
+                          current.entityType === 'lexeme' &&
+                          typedInput.trim().length > 0 &&
+                          !aliasSavedNotice && (
+                            <button
+                              type="button"
+                              onClick={() => void handleSavePersonalAliasForFuture()}
+                              data-testid="study-save-alias-btn"
+                              className="inline-flex items-center gap-1 rounded-lg border border-[#27496D]/40 bg-white px-2.5 py-1 text-xs font-medium text-[#27496D] hover:bg-[#27496D]/10 dark:bg-[#1A1D24] dark:text-[#6B9FD4]"
+                            >
+                              <Check className="h-3 w-3" aria-hidden="true" />
+                              {isKo
+                                ? `「${typedInput.trim()}」 향후 개인 허용 답안으로 저장`
+                                : preferences.uiLanguage === 'de'
+                                  ? `„${typedInput.trim()}“ für künftige Reviews speichern`
+                                  : `Save "${typedInput.trim()}" for Future Reviews`}
+                            </button>
+                          )}
+                      </div>
+                    )}
+                </div>
+
+                {/* Post-Reveal Rotating Example Context Switcher */}
+                {current.entityType === 'lexeme' && (() => {
+                  const lex = getLexemeById(current.entityId);
+                  if (!lex || lex.examples.length === 0) return null;
+                  const activeIdx = contextCursor % lex.examples.length;
+                  const activeEx = lex.examples[activeIdx];
+                  return (
+                    <div className="rounded-lg border border-[#E5E1D9] bg-[#F9F8F6] px-3.5 py-2.5 dark:border-[#2C313E] dark:bg-[#222630]">
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0 flex-1">
+                          <p lang="ja" className="font-jp text-sm text-[#1C1B19] dark:text-[#F2F0EC]">
+                            {activeEx.ja}
+                          </p>
+                          <p className="mt-0.5 text-xs text-[#5C5952] dark:text-[#A4A9B4]">
+                            {isKo ? activeEx.ko || activeEx.en : activeEx.en}
+                          </p>
+                        </div>
+                        <div className="flex shrink-0 items-center gap-1.5">
+                          <AudioButton text={activeEx.ja} compact />
+                          {lex.examples.length > 1 && (
+                            <button
+                              type="button"
+                              data-testid="study-rotate-context-btn"
+                              onClick={() => setContextCursor((c) => (c + 1) % lex.examples.length)}
+                              className="rounded border border-[#E5E1D9] bg-white px-2 py-1 font-mono-nums text-[11px] font-medium text-[#27496D] hover:border-[#27496D] dark:border-[#2C313E] dark:bg-[#1A1D24] dark:text-[#6B9FD4] whitespace-nowrap"
+                            >
+                              {isKo
+                                ? `예문 ${activeIdx + 1}/${lex.examples.length} · 다음`
+                                : `Context ${activeIdx + 1}/${lex.examples.length} · Next`}
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })()}
+
+                {/* Optional Local Spoken Recall Comparison */}
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#E5E1D9] bg-[#F9F8F6] px-3.5 py-2.5 text-xs dark:border-[#2C313E] dark:bg-[#222630]">
+                  <span className="text-[#5C5952] dark:text-[#A4A9B4]">{t.study.spokenRecordTitle}</span>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={toggleRecording}
+                      className={`inline-flex items-center gap-1 rounded px-2.5 py-1 font-medium ${
+                        recording
+                          ? 'bg-[#C83E2B] text-white'
+                          : 'border border-[#E5E1D9] bg-white dark:border-[#2C313E] dark:bg-[#1A1D24]'
+                      }`}
+                    >
+                      {recording ? <Square className="h-3 w-3" /> : <Mic className="h-3 w-3" />}
+                      {recording ? t.study.stopRecording : t.study.startRecording}
+                    </button>
+                    {recordedAudioUrl && (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => new Audio(recordedAudioUrl).play().catch(() => {})}
+                          className="inline-flex items-center gap-1 rounded border border-[#E5E1D9] bg-white px-2.5 py-1 dark:border-[#2C313E] dark:bg-[#1A1D24]"
+                        >
+                          <Play className="h-3 w-3" />
+                          {t.study.playRecording}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            URL.revokeObjectURL(recordedAudioUrl);
+                            setRecordedAudioUrl(null);
+                          }}
+                          aria-label={t.study.deleteRecording}
+                          className="rounded p-1 text-[#C83E2B]"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                        </button>
+                      </>
+                    )}
+                  </div>
+                  {micError && <span className="w-full text-[#C83E2B]">{micError}</span>}
+                </div>
+
+                {/* Uncertain Meaning Self-Assessment Gate */}
+                {evalResult.requiresSelfAssess && (
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#E5E1D9] p-3 dark:border-[#2C313E]">
+                    <span className="text-xs font-medium">{t.study.selfAssessPrompt}</span>
+                    <div className="flex gap-2">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setEvalResult({
+                            ...evalResult,
+                            status: 'correct',
+                            suggestedRating: 'Good',
+                            requiresSelfAssess: false,
+                          })
+                        }
+                        className="inline-flex items-center gap-1 rounded bg-[#2E7D5B] px-3 py-1.5 text-xs font-semibold text-white"
+                      >
+                        <Check className="h-3.5 w-3.5" />
+                        {t.study.markCorrect}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setEvalResult({
+                            ...evalResult,
+                            status: 'incorrect',
+                            suggestedRating: 'Again',
+                            requiresSelfAssess: false,
+                          })
+                        }
+                        className="inline-flex items-center gap-1 rounded bg-[#C83E2B] px-3 py-1.5 text-xs font-semibold text-white"
+                      >
+                        <RotateCcw className="h-3.5 w-3.5" />
+                        {t.study.markIncorrect}
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {/* Genuine FSRS Rating Buttons with live ts-fsrs intervals */}
+                {!evalResult.requiresSelfAssess && (
+                  <div>
+                    <p className="mb-2 text-xs font-medium text-[#5C5952] dark:text-[#A4A9B4]">
+                      {practiceOnly ? t.study.practiceNoSchedule : t.study.rateMemory}
+                    </p>
+                    {evalResult.status === 'incorrect' || answerWasLeakedOnCard ? (
+                      <button
+                        type="button"
+                        onClick={() => handleCommitOutcome('Again')}
+                        className="flex w-full items-center justify-between rounded-lg bg-[#C83E2B] px-4 py-3 text-sm font-semibold text-white hover:bg-[#AE3120]"
+                      >
+                        <span>
+                          {t.study.again} — {t.study.againDesc}
+                        </span>
+                        {intervalPreviews && !practiceOnly && (
+                          <span className="font-mono-nums text-xs opacity-90">
+                            {intervalPreviews.Again.intervalLabel}
+                          </span>
+                        )}
+                      </button>
+                    ) : (
+                      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                        {(
+                          [
+                            [
+                              'Again',
+                              t.study.again,
+                              'border-[#C83E2B]/50 hover:bg-[#C83E2B]/10 text-[#C83E2B] dark:text-[#E45A45]',
+                            ],
+                            [
+                              'Hard',
+                              t.study.hard,
+                              'border-[#B57A1A]/50 hover:bg-[#B57A1A]/10 text-[#B57A1A] dark:text-[#E2A946]',
+                            ],
+                            ['Good', t.study.good, 'border-[#2E7D5B] bg-[#2E7D5B] text-white hover:bg-[#246649]'],
+                            [
+                              'Easy',
+                              t.study.easy,
+                              'border-[#27496D]/50 hover:bg-[#27496D]/10 text-[#27496D] dark:text-[#6B9FD4]',
+                            ],
+                          ] as [FSRSRatingName, string, string][]
+                        ).map(([ratingKey, label, tone]) => (
+                          <button
+                            key={ratingKey}
+                            type="button"
+                            onClick={() => handleCommitOutcome(ratingKey)}
+                            className={`flex flex-col items-center rounded-lg border px-3 py-2.5 text-center transition-colors ${tone}`}
+                          >
+                            <span className="text-sm font-semibold">{label}</span>
+                            {intervalPreviews && !practiceOnly && (
+                              <span className="font-mono-nums mt-0.5 text-xs opacity-80">
+                                {intervalPreviews[ratingKey].intervalLabel}
+                              </span>
+                            )}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};

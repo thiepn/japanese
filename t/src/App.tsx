@@ -1,0 +1,93 @@
+import React from 'react';
+import { VolumeX, X } from 'lucide-react';
+import { AppProvider, useApp } from './context/AppContext';
+import { CharacterModal } from './components/CharacterModal';
+import { CommandPalette } from './components/CommandPalette';
+import { ErrorBoundary } from './components/ErrorBoundary';
+import { ExerciseRunner, SessionSummaryCard } from './components/ExerciseRunner';
+import { MobileNav } from './components/MobileNav';
+import { OfflineAndUpdateBanners } from './components/PWAControls';
+import { TopBar } from './components/TopBar';
+import { AcademyView } from './views/AcademyView';
+import { ChartsView } from './views/ChartsView';
+import { GamesView } from './views/GamesView';
+import { HubView } from './views/HubView';
+import { ProgressView } from './views/ProgressView';
+import { tr } from './i18n';
+
+const WorkspaceShell: React.FC = () => {
+  const { state, loading, route, activeSession, lastSummary, audioNotice, clearAudioNotice } = useApp();
+  const locale = state.settings.locale;
+
+  return (
+    <div className="flex min-h-screen flex-col bg-[#F8FAFC] text-slate-900 dark:bg-[#0B0F17] dark:text-slate-50">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-[#254E8A] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+      >
+        {tr(locale, 'Skip to content', '본문으로 건너뛰기', 'Zum Inhalt springen')}
+      </a>
+
+      <OfflineAndUpdateBanners />
+      <TopBar />
+
+      {audioNotice && !activeSession && (
+        <div
+          role="status"
+          className="border-b border-amber-200 bg-amber-50/95 px-4 py-2 text-xs text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/50 dark:text-amber-200"
+        >
+          <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
+            <span className="flex items-center gap-2">
+              <VolumeX className="h-3.5 w-3.5 shrink-0" />
+              <span>{audioNotice}</span>
+            </span>
+            <button
+              type="button"
+              onClick={clearAudioNotice}
+              aria-label={tr(locale, 'Dismiss audio notice', '오디오 알림 닫기', 'Audiohinweis schließen')}
+              className="rounded-lg p-1 text-amber-700 transition hover:bg-amber-200/60 dark:text-amber-300 dark:hover:bg-amber-900/50"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        </div>
+      )}
+
+      <main id="main-content" className="flex-1 pb-20 md:pb-10">
+        {loading ? (
+          <div className="mx-auto flex max-w-6xl items-center justify-center px-4 py-24 text-sm text-slate-500 dark:text-slate-400">
+            {tr(locale, 'Loading…', '불러오는 중…', 'Wird geladen…')}
+          </div>
+        ) : activeSession ? (
+          <ExerciseRunner />
+        ) : lastSummary ? (
+          <SessionSummaryCard />
+        ) : route === 'hub' ? (
+          <HubView />
+        ) : route === 'academy' ? (
+          <AcademyView />
+        ) : route === 'charts' ? (
+          <ChartsView />
+        ) : route === 'games' ? (
+          <GamesView />
+        ) : (
+          <ProgressView />
+        )}
+      </main>
+
+      <MobileNav />
+      <CharacterModal />
+      <CommandPalette />
+    </div>
+  );
+};
+
+export default function App() {
+  return (
+    <ErrorBoundary>
+      <AppProvider>
+        <WorkspaceShell />
+      </AppProvider>
+    </ErrorBoundary>
+  );
+}

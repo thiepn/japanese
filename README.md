@@ -1,39 +1,51 @@
-# Japanese
+# THIEPN Japanese · C04-R2
 
-A unified, local-first Japanese learning system in the THIEPN ecosystem.
+## Run locally
 
-## Product contract
+In this directory run `npm start`, then open http://127.0.0.1:42837/ in the same browser profile each time. The built application is in `dist`. The workspace already has the dependencies. For a fresh source checkout use Node 24, `npm ci`, then `npm run build`. Use `npm run dev` for editing. The dev server has a different storage origin and does not install the production worker.
 
-Course, reviews, reading, listening, writing, speaking, authentic-input mining and AI coaching all emit evidence into the same learner state rather than maintaining independent progress systems.
+The app keeps its data on this device. Give the production worker time to install before disconnecting. A browser can evict cached content or storage. Export a backup before clearing site data. Speech and microphone features depend on device voices, permissions and browser support.
 
-Primary product surfaces: **Today · Learn · Immerse · Library · Progress**.
+## Daily study
 
-## Current phase
+Use Today, Learn, Practice, Review and Library or go directly to an activity in the scrollable subject row. Use Ctrl+K, Cmd+K or the search button for mixed results. The settings utility opens the shared profile. The settings tabs contain the specialized options. Use the complete backup action in General for the whole learner profile.
 
-**P22 — Stable Release Activation, Production Monitoring & Maintenance is implemented.**
+The production build runs prepare.mjs to generate grammar occurrence links and an ordinary search index. After source content edits run npm run build before testing. Recent course and vocabulary views stay in bounded memory caches. Use Inspect beside a search result to explore without replacing the question. Use the result title for a full page. In Review choose Subjects if desired and Start daily review. The daily session follows native grading and undo policies and moves between subject batches automatically. Pause returns to Review. The session summary counts scheduled targets reviewed, including unsuccessful attempts. It does not award mastery.
 
-P22 keeps the P20 learner-capability architecture frozen and adds the operational release layer required after P21:
+## Shared workflows
 
-- an explicit inactive/candidate/active/maintenance production record instead of inferring deployment from CI;
-- deploy-time `/release-meta.json` containing the exact stable commit and build timestamp;
-- a manual fail-closed stable activation workflow that reruns the complete regression suite and then requires strict P11 + strict P21 qualification for the same commit;
-- immutable semantic release tags and refusal to overwrite an existing stable tag;
-- a packaged static release artifact containing the exact embedded release identity;
-- a Progress deployment-identity panel that shows which build is actually running without treating missing metadata as stable;
-- production smoke checks for the app root, manifest, service worker, release metadata, homepage latency and exact commit equality;
-- a scheduled six-hour production monitor that stays dormant rather than fabricating evidence while production is inactive;
-- a P22 release-state machine separating P21 readiness, source activation, production deployment, runtime health and maintenance state;
-- a defect-only maintenance ledger with an explicit P20 capability freeze and narrowly allowed security/privacy/accessibility/dependency/content/reliability/operations change classes;
-- normal CI validation of the production manifest, maintenance ledger and P22 status artifacts.
+Entering Kotoba or Bunshō makes one local copy of eligible saved texts from the other library and open Foundations captures addressed to it. General captures go to both. Bunshō mined sentences also become Kotoba reading material. Kotoba documents over 20,000 characters stay in Kotoba to prevent truncation. Source changes and deletions do not overwrite local edits in the other library. Backup includes the transfer history. Shared reading material creates no scheduled targets.
 
-The operational boundary remains strict: green CI does not mean production is active, a GitHub release does not prove deployment, synthetic monitoring is not physical-device evidence, and P22 cannot waive unresolved P11/P21 gates.
+## Screens and evidence
 
-Japanese uses the **canonical THIEPN Account identity system**. Sign-in enters through `account.thiepn.dev/japanese/entry`, resolves to the same Account UUID used by the rest of THIEPN, and does not create a Japanese-owned identity database. Full Japanese workspace sync/cloud saves are not yet production-enabled; current Account integration is identity, connection state, and privacy-minimal language-dashboard publication. Local study data remains on the device until a real cross-device transport is certified.
+See verification/R2 and C04-R2-REPORT.md for this revision. Earlier verification folders and reports describe previous builds.
 
-A public **candidate** is now continuously deployed from `main` at `https://thiepn.dev/japanese/`. Each candidate build embeds its exact Git commit in `/release-meta.json`, and the scheduled P22 monitor validates that candidate identity without promoting it to stable production. The real P21 physical-device pass and independent P11 external productive-language validation are still missing, so stable activation remains blocked until those real-world gates are genuinely satisfied.
+## Backups
 
-See `docs/P22_ACCEPTANCE.md`, `docs/P22_MAINTENANCE.md`, `docs/P21_ACCEPTANCE.md`, `docs/P21_DEVICE_ACCEPTANCE.md` and `docs/ROADMAP.md`.
+The Foundations export backup action under Progress → Settings produces a JSON file with three P05 migration envelopes, the shared collection, profile, events and archived inputs. The corresponding import action accepts this file, complete source exports and recognized earlier JSON backups. Import before studying when possible. The original file is archived by SHA-256. A repeated file is skipped. Existing module snapshots take precedence. An incoming snapshot for a populated module remains in the archive and is not merged into active progress. The archive is included in future exports, which can increase backup size.
 
-No new language-learning phase should follow P22 by default. After activation, work should stay in the P22 maintenance loop unless real production evidence demonstrates a specific architectural need.
+This does not read or modify learner stores on other origins. Missing or excluded recording bytes and other absent data cannot be recovered. The source exporters preserve native histories and raw scheduler fields. Some legacy auxiliary storage is archival only. Cross-tab writes use revision checks. Use one active study tab. The synchronous Bunshō controller queues writes to IndexedDB, so allow a save to finish before closing. A conflict requires reload.
 
-See `docs/P1_ACCEPTANCE.md`, `docs/P2_ACCEPTANCE.md`, `docs/P2_5_ACCEPTANCE.md`, `docs/P3_ACCEPTANCE.md`, `docs/P4_ACCEPTANCE.md`, `docs/P5_ACCEPTANCE.md`, `docs/P6_ACCEPTANCE.md`, `docs/P7_ACCEPTANCE.md`, `docs/P8_ACCEPTANCE.md`, `docs/P9_ACCEPTANCE.md`, `docs/P9_RELEASE_QUALIFICATION.md`, `docs/P10_ACCEPTANCE.md`, `docs/P11_ACCEPTANCE.md`, `docs/P11_1_ACCEPTANCE.md`, `docs/P11_2_ACCEPTANCE.md`, `docs/P11_3_ACCEPTANCE.md`, `docs/P12_ACCEPTANCE.md`, `docs/P13_ACCEPTANCE.md`, `docs/P14_ACCEPTANCE.md`, `docs/P15_ACCEPTANCE.md`, `docs/P16_ACCEPTANCE.md`, `docs/P17_ACCEPTANCE.md`, `docs/P18_ACCEPTANCE.md`, `docs/P19_ACCEPTANCE.md`, `docs/P20_ACCEPTANCE.md`, `docs/P21_ACCEPTANCE.md`, `docs/P21_DEVICE_ACCEPTANCE.md`, `docs/P22_ACCEPTANCE.md`, `docs/P22_MAINTENANCE.md`, `docs/SOURCE_PACK_FORMAT.md`, `docs/P1_5_MOBILE_CERTIFICATION.md`, `docs/ROADMAP.md`, `docs/ARCHITECTURE.md` and `docs/THIRD_PARTY_NOTICES.md`.
+## Source and build
+
+- `main.tsx` connects the original workspaces to the shared repository, localization, audio and dictionary adapters. `repository.ts` owns the host IndexedDB database, review workload, commit tracking and migration. `lookup.ts` searches a compact identity locator and loads matching packs.
+- `t` is Foundations, `k` is Kotoba and `b` is Bunshō. The only authoritative contract is `t/src/convergence/sharedContract.ts` with SHA-256 `c51b91c8cfc1aa4a07161fabcfb32185c1cae73d5ab55e10088e7434f919bcb0`. Bunshō re-exports it. Kotoba exposes it at the module boundary and keeps internal adapters in `k/src/convergence/p05.ts`.
+- Both FSRS-6 engines use ts-fsrs 6.0.0 with their own policies. Bunshō keeps FSRS-4.5 grammar and SM-2-style sentence records. No schedule conversion is performed.
+- `node crosswalk.mjs` verifies all 19 Kotoba SHA-256 digests, 60,003 identity rows and the Bunshō occurrence offsets. It emits `k/public/crosswalk.json`, `locator.json`, `examples.json` and `context.json`. Matching uses normalized written forms and readings. A single ID is a candidate only. No contextual sense is inferred. The ordinary Bunshō artifact excludes 602 assessment items.
+- The production worker caches the application, imagery and educational packs. The production precache includes local WOFF2 fonts. Source credit information is in the manifest, k/public/credits.json, k/public/font-licenses and t/THIRD_PARTY_NOTICES.md.
+
+| Source | Occurrences | Single candidate | Ambiguous | Unresolved |
+|---|---:|---:|---:|---:|
+| Foundations | 710 | 522 | 12 | 176 |
+| Bunshō, 6,929 texts | 46,479 | 31,530 | 253 | 14,696 |
+
+## Verification
+
+Run `npm run check`, `npm test`, `npm run build` and `npm run smoke`. The last command needs a Chromium browser. Set CHROME_PATH to a compatible executable if needed. The smoke tests use temporary profiles and local preview ports 4233, 4234 and 4235.
+
+Also run `npm run test:isolation` and `npm run smoke:r2` for the protected inventory and integrated journeys. See verification/R2 and C04-R2-REPORT.md. Use port 42837 consistently for learner storage.
+
+## Provenance
+
+Foundations and Bunshō were extracted from the two named P05 archives. The available 195-file Kotoba source was kotoba-—-言葉(2).zip. The requested (2)(1) copy was unavailable, so the supplied equivalence finding was used. Integration Specification V2 was not located. The implementation follows the C03 instructions and the exported interfaces. All source archives are unchanged. The separate Kotoba-V4-upstream.zip is a hash-verified copy of the earlier 2026.12.4 production archive.
+

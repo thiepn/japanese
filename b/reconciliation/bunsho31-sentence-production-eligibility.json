@@ -1,0 +1,53 @@
+{
+  "generatedAt": "2026-12-05T16:34:08.273Z",
+  "policyNote": "Orthographic readingKana forms and safe single-comma omissions are strictly separated from curated semantic/word-order/lexical/register alternatives.",
+  "totalSentences": 5420,
+  "exactRecallEligible": 5420,
+  "dictationEligible": 5420,
+  "flexibleScrambleCurated": 251,
+  "curatedSemanticAlternatives": 337,
+  "safeCommaOmissionAllowed": 4163,
+  "commaOmissionBlocked": 1257,
+  "byLevel": {
+    "A1.1": {
+      "total": 310,
+      "curatedAlternatives": 43
+    },
+    "A1.2": {
+      "total": 310,
+      "curatedAlternatives": 17
+    },
+    "A2.1": {
+      "total": 450,
+      "curatedAlternatives": 38
+    },
+    "A2.2": {
+      "total": 450,
+      "curatedAlternatives": 19
+    },
+    "B1.1": {
+      "total": 600,
+      "curatedAlternatives": 36
+    },
+    "B1.2": {
+      "total": 600,
+      "curatedAlternatives": 35
+    },
+    "B2.1": {
+      "total": 750,
+      "curatedAlternatives": 50
+    },
+    "B2.2": {
+      "total": 750,
+      "curatedAlternatives": 28
+    },
+    "C1.1": {
+      "total": 600,
+      "curatedAlternatives": 39
+    },
+    "C1.2": {
+      "total": 600,
+      "curatedAlternatives": 32
+    }
+  }
+}

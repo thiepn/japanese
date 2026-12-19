@@ -1,0 +1,232 @@
+import type { DifficultyTier, LevelId, SentenceRegister } from '../types/curriculum';
+import type { RawSentenceSeed } from './units';
+
+export type CompactSentenceTuple = [
+  unitId: string,
+  level: LevelId,
+  annotatedJapanese: string,
+  english: string,
+  korean: string,
+  difficulty: DifficultyTier,
+  register: SentenceRegister,
+  topic: string,
+  situation: string,
+  grammarTags: string[],
+  grammarTargetIds: string[],
+  vocabTags: string[],
+  koreanNote?: string,
+];
+
+export function expandCompactSentences(rows: CompactSentenceTuple[]): RawSentenceSeed[] {
+  const unitCounter: Record<string, number> = {};
+  return rows.map(
+    ([
+      unitId,
+      level,
+      annotatedJapanese,
+      english,
+      korean,
+      difficulty,
+      register,
+      topic,
+      situation,
+      grammarTags,
+      grammarTargetIds,
+      vocabTags,
+      koreanNote,
+    ]) => {
+      const n = (unitCounter[unitId] = (unitCounter[unitId] || 0) + 1);
+      return {
+        id: `${unitId}-b21-${String(n).padStart(2, '0')}`,
+        unitId,
+        level,
+        annotatedJapanese,
+        english,
+        korean,
+        difficulty,
+        register,
+        topic,
+        situation,
+        grammarTags,
+        grammarTargetIds,
+        vocabTags,
+        koreanNote,
+        isAnchor: n <= 4,
+        editorialStatus: 'ai_assisted_linguistic_check',
+        provenance: 'bunsho_21_authored',
+      };
+    }
+  );
+}
+
+const RAW_A21_EXTRA: CompactSentenceTuple[] = [
+  // A2.1-U01: Plain and Polite Japanese (12)
+  ['a21-u01', 'A2.1', '{昨日|きのう}の{映画|えいが}、すごく{面白|おもしろ}かったよ。', 'Yesterday’s movie was super interesting!', '어제 영화 정말 재미있었어!', 'foundational', 'plain', 'Register & Speech Style', 'Chatting with a classmate', ['い形容詞過去普通形'], ['G051', 'G052'], ['昨日 (yesterday)', '映画 (movie)'], '面白かった ↔ 재미있었어'],
+  ['a21-u01', 'A2.1', '{今日|きょう}は{雨|あめ}だから、バスで{帰|かえ}ろう。', 'Since it is raining today, let’s head home by bus.', '오늘 비 오니까 버스로 돌아가자.', 'foundational', 'plain', 'Register & Speech Style', 'Leaving university with a friend', ['だから', '意向形'], ['G051', 'G053'], ['雨 (rain)', '帰る (return)']],
+  ['a21-u01', 'A2.1', 'この{辺|あた}りは{夜|よる}になるととても{静|しず}かだ。', 'This neighborhood gets very quiet at night.', '이 근처는 밤이 되면 아주 조용해.', 'foundational', 'plain', 'Register & Speech Style', 'Neighborhood journal note', ['な形容詞 + だ'], ['G051', 'G052'], ['辺り (area)', '静か (quiet)']],
+  ['a21-u01', 'A2.1', '{明後日|あさって}の{約束|やくそく}、{忘|わす}れないでね。', 'Don’t forget our plan the day after tomorrow, okay?', '모레 약속 잊지 마.', 'foundational', 'plain', 'Register & Speech Style', 'Casual chat message', ['〜ないでね', '普通体'], ['G051', 'G053'], ['明後日 (day after tomorrow)', '約束 (plan)']],
+  ['a21-u01', 'A2.1', 'あの{店|みせ}のラーメンは{安|やす}いけど、あまり{好|す}きじゃない。', 'That shop’s ramen is cheap, but I don’t really like it.', '저 가게 라멘은 싸지만 그다지 좋아하지 않아.', 'developing', 'plain', 'Register & Speech Style', 'Comparing lunch spots', ['けど', 'じゃない'], ['G052', 'G053'], ['安い (cheap)', '好き (liked)']],
+  ['a21-u01', 'A2.1', '{初対面|しょたいめん}の{人|ひと}には、まず{丁寧|ていねい}な{言葉|ことば}で{話|はな}します。', 'With people I meet for the first time, I speak in polite language first.', '처음 만나는 사람에게는 먼저 정중한 말로 이야기합니다.', 'developing', 'polite', 'Register & Speech Style', 'Explaining etiquette', ['丁寧体 (です・ます)'], ['G051'], ['初対面 (first meeting)', '丁寧 (polite)']],
+  ['a21-u01', 'A2.1', '{先輩|せんぱい}はもう{帰|かえ}った？まだ{研究室|けんきゅうしつ}にいる？', 'Did our senior already go home, or are they still in the lab?', '선배 벌써 갔어? 아직 연구실에 있어?', 'developing', 'plain', 'Register & Speech Style', 'Asking a lab mate', ['普通形疑問'], ['G051', 'G052'], ['先輩 (senior)', '研究室 (lab)']],
+  ['a21-u01', 'A2.1', '{土曜|どよう}の{午前中|ごぜんちゅう}はバイトがあるんだ。', 'I have a part-time shift on Saturday morning, you see.', '토요일 오전에는 아르바이트가 있거든.', 'developing', 'plain', 'Register & Speech Style', 'Weekend scheduling', ['んだ (casual explanation)'], ['G051', 'G053'], ['午前中 (morning)', 'バイト (part-time job)']],
+  ['a21-u01', 'A2.1', '{先週|せんしゅう}は{忙|いそが}しかったから、{部屋|へや}を{片付|かたづ}ける{暇|ひま}がなかった。', 'Last week was busy, so I had no time to tidy my room.', '지난주는 바빴어서 방을 치울 틈이 없었어.', 'developing', 'plain', 'Register & Speech Style', 'Catching up over coffee', ['なかった (plain past neg)'], ['G052', 'G053'], ['片付ける (tidy)', '暇 (free time)']],
+  ['a21-u01', 'A2.1', 'この{本|ほん}、{難|むずか}しそうに{見|み}えるけど{意外|いがい}と{読|よ}みやすいよ。', 'This book looks difficult, but it’s surprisingly easy to read.', '이 책 어려워 보이지만 의외로 읽기 쉬워.', 'confident', 'plain', 'Register & Speech Style', 'Recommending a book', ['普通体', '意外'], ['G051', 'G053'], ['意外 (unexpected)', '読みやすい (readable)']],
+  ['a21-u01', 'A2.1', 'ごめん、{今日|きょう}はちょっと{体調|たいちょう}がよくないんだ。', 'Sorry, I’m not feeling very well today.', '미안, 오늘은 컨디션이 좀 안 좋아.', 'confident', 'plain', 'Register & Speech Style', 'Canceling casual plans', ['よくない (いい neg)'], ['G052'], ['体調 (physical condition)']],
+  ['a21-u01', 'A2.1', '{目上|めうえ}の{方|かた}に{送|おく}るメールは、{最後|さいご}まで{丁寧体|ていねいたい}で{統一|とういつ}しましょう。', 'Let’s keep emails to superiors consistently in polite style from start to finish.', '윗분께 보내는 이메일은 끝까지 정중체로 통일합시다.', 'confident', 'polite', 'Register & Speech Style', 'Business writing workshop', ['丁寧体', '〜ましょう'], ['G051'], ['目上 (superior)', '統一する (unify)']],
+
+  // A2.1-U02: Conjugation Foundations (12)
+  ['a21-u02', 'A2.1', '{砂糖|さとう}を{入|い}れないでブラックコーヒーを{飲|の}みます。', 'I drink black coffee without putting in sugar.', '설탕을 넣지 않고 블랙커피를 마십니다.', 'foundational', 'polite', 'Verb & Predicate Inflection', 'Ordering coffee', ['一段ない形'], ['G054'], ['砂糖 (sugar)', '入れる (put in)']],
+  ['a21-u02', 'A2.1', '{夜|よる}{遅|おそ}くまでスマホを{見|み}ないほうがいい。', 'It is better not to look at your phone late at night.', '밤늦게까지 스마트폰을 보지 않는 편이 좋아.', 'foundational', 'plain', 'Verb & Predicate Inflection', 'Sleep reminder', ['一段ない形 (見ない)'], ['G054'], ['遅くまで (until late)']],
+  ['a21-u02', 'A2.1', '{彼|かれ}はまだ{返事|へんじ}を{書|か}かないつもりなのかな。', 'I wonder if he still doesn’t intend to write a reply.', '그는 아직 답장을 안 쓸 생각인 걸까?', 'foundational', 'plain', 'Verb & Predicate Inflection', 'Wondering about a message', ['五段ない形 (書かない)'], ['G054', 'G056'], ['返事 (reply)', '書く (write)']],
+  ['a21-u02', 'A2.1', '{駅前|えきまえ}で{焼|や}きたてのパンを{買|か}った。', 'I bought freshly baked bread in front of the station.', '역 앞에서 갓 구운 빵을 샀어.', 'foundational', 'plain', 'Verb & Predicate Inflection', 'Telling family about errands', ['五段た形 (買った)'], ['G055'], ['焼きたて (freshly baked)', '買う (buy)'], 'う・つ・る 동사 た형 = った'],
+  ['a21-u02', 'A2.1', '{友達|ともだち}と{公園|こうえん}で{二時間|にじかん}も{話|はな}した。', 'I talked with my friend in the park for a full two hours.', '친구와 공원에서 두 시간이나 이야기했어.', 'foundational', 'plain', 'Verb & Predicate Inflection', 'Recapping an afternoon', ['五段た形 (話した)'], ['G055'], ['話す (speak)', '公園 (park)']],
+  ['a21-u02', 'A2.1', '{週末|しゅうまつ}に{久|ひさ}しぶりに{海|うみ}で{泳|およ}いだ。', 'On the weekend I swam in the ocean for the first time in a while.', '주말에 오랜만에 바다에서 수영했어.', 'developing', 'plain', 'Verb & Predicate Inflection', 'Weekend recap', ['五段た形 (泳いだ)'], ['G055'], ['久しぶり (after a while)', '泳ぐ (swim)']],
+  ['a21-u02', 'A2.1', '{寒|さむ}い{日|ひ}は{外|そと}へ{出|で}たくない。', 'On cold days I don’t want to go outside.', '추운 날에는 밖에 나가기 싫어.', 'developing', 'plain', 'Verb & Predicate Inflection', 'Winter chat', ['〜たくない', '形容詞普通形'], ['G056'], ['寒い (cold)', '外 (outside)']],
+  ['a21-u02', 'A2.1', '{昨日|きのう}は{雪|ゆき}が{降|ふ}らなかったから、{道|みち}はすいていた。', 'Since it didn’t snow yesterday, the roads were clear.', '어제는 눈이 안 와서 길이 한산했어.', 'developing', 'plain', 'Verb & Predicate Inflection', 'Morning traffic', ['ない形過去 (降らなかった)'], ['G054', 'G055'], ['降る (fall)', 'すく (be clear)']],
+  ['a21-u02', 'A2.1', '{辞書|じしょ}を{使|つか}わずに、まず{自分|じぶん}で{読|よ}んでみた。', 'Without using a dictionary, I first tried reading it myself.', '사전을 쓰지 않고 먼저 혼자 읽어 보았어.', 'developing', 'plain', 'Verb & Predicate Inflection', 'Reading study diary', ['五段ない形 + ずに'], ['G054', 'G055'], ['辞書 (dictionary)', '使う (use)']],
+  ['a21-u02', 'A2.1', '{急|いそ}いで{駅|えき}まで{走|はし}ったのに、{電車|でんしゃ}に{乗|の}り{遅|おく}れた。', 'Even though I ran hurriedly to the station, I missed the train.', '서둘러 역까지 뛰었는데 전철을 놓쳤어.', 'confident', 'plain', 'Verb & Predicate Inflection', 'Commute mishap', ['五段た形 (走った)'], ['G055'], ['走る (run)', '乗り遅れる (miss train)']],
+  ['a21-u02', 'A2.1', '{今日|きょう}は{部長|ぶちょう}が{会社|かいしゃ}に{来|こ}ないそうだ。', 'I heard the department manager is not coming to the office today.', '오늘 부장님이 회사에 안 오신대.', 'confident', 'plain', 'Verb & Predicate Inflection', 'Office update', ['不規則動詞ない形 (来ない)'], ['G054'], ['部長 (manager)', '来る (come)']],
+  ['a21-u02', 'A2.1', '{質問|しつもん}がなかったら、{次|つぎ}のページへ{進|すす}みますね。', 'If there are no questions, I’ll move on to the next page.', '질문이 없으면 다음 페이지로 넘어갈게요.', 'confident', 'polite', 'Verb & Predicate Inflection', 'Leading a study group', ['ある→ない→なかったら'], ['G054', 'G056'], ['質問 (question)', '進む (proceed)']],
+
+  // A2.1-U03: Connecting Actions (12)
+  ['a21-u03', 'A2.1', '{靴|くつ}を{脱|ぬ}いでから、{和室|わしつ}に{上|あ}がってください。', 'Please take off your shoes before stepping into the tatami room.', '신발을 벗고 나서 다다미방에 올라오세요.', 'foundational', 'polite', 'Sequences & Routines', 'Traditional inn check-in', ['〜てから'], ['G057'], ['脱ぐ (take off)', '和室 (tatami room)']],
+  ['a21-u03', 'A2.1', '{宿題|しゅくだい}を{終|お}わらせてから、ゲームをします。', 'I play video games after finishing my homework.', '숙제를 끝내고 나서 게임을 합니다.', 'foundational', 'polite', 'Sequences & Routines', 'Evening routine', ['〜てから'], ['G057'], ['宿題 (homework)', '終わらせる (finish)']],
+  ['a21-u03', 'A2.1', '{日曜日|にちようび}は{洗濯|せんたく}をしたり、スーパーへ{買|か}い{物|もの}に{行|い}ったりします。', 'On Sundays I do things like laundry and grocery shopping.', '일요일에는 빨래를 하기도 하고 마트에 장을 보러 가기도 합니다.', 'foundational', 'polite', 'Sequences & Routines', 'Weekend chores', ['〜たり〜たりする'], ['G058'], ['洗濯 (laundry)', '買い物 (shopping)']],
+  ['a21-u03', 'A2.1', '{天気|てんき}が{良|よ}い{日|ひ}は、{川|かわ}のそばを{走|はし}ったり、{写真|しゃしん}を{撮|と}ったりします。', 'On sunny days I jog by the river and take photos.', '날씨가 좋은 날에는 강가를 달리기도 하고 사진을 찍기도 합니다.', 'foundational', 'polite', 'Sequences & Routines', 'Talking about hobbies', ['〜たり〜たりする'], ['G058'], ['川 (river)', '撮る (take photos)']],
+  ['a21-u03', 'A2.1', 'この{町|まち}は{交通|こうつう}も{便利|べんり}だし、{公園|こうえん}も{多|おお}いし、とても{住|す}みやすいです。', 'This town has convenient transit and plenty of parks, so it’s very livable.', '이 동네는 교통도 편리하고 공원도 많아서 아주 살기 좋습니다.', 'developing', 'polite', 'Sequences & Routines', 'Describing one’s city', ['〜し、〜し'], ['G059'], ['交通 (transit)', '住みやすい (livable)']],
+  ['a21-u03', 'A2.1', '{傘|かさ}を{持|も}たないで{出|で}かけたので、{駅|えき}で{雨宿|あまやど}りしました。', 'Since I went out without an umbrella, I sheltered from the rain at the station.', '우산을 안 챙기고 나갔기 때문에 역에서 비를 피했습니다.', 'developing', 'polite', 'Sequences & Routines', 'Explaining delay', ['〜ないで (without doing)'], ['G057'], ['傘 (umbrella)', '雨宿り (rain shelter)']],
+  ['a21-u03', 'A2.1', '{鍵|かぎ}が{見|み}つからなくて、{家|いえ}に{入|はい}れませんでした。', 'I couldn’t find my key, so I couldn’t enter the house.', '열쇠를 찾지 못해서 집에 들어갈 수 없었습니다.', 'developing', 'polite', 'Sequences & Routines', 'Locked-out mishap', ['〜なくて (negative cause)'], ['G057', 'G059'], ['鍵 (key)', '見つかる (be found)'], '원인은 ないで가 아니라 なくて!'],
+  ['a21-u03', 'A2.1', '{風邪|かぜ}が{治|なお}ってから、また{一緒|いっしょ}にテニスをしましょう。', 'Once your cold heals, let’s play tennis together again.', '감기가 낫고 나서 다시 같이 테니스 쳐요.', 'developing', 'polite', 'Sequences & Routines', 'Wishing recovery', ['〜てから'], ['G057'], ['治る (recover)', '一緒 (together)']],
+  ['a21-u03', 'A2.1', '{春|はる}は{暖|あたた}かくなったり、{急|きゅう}に{寒|さむ}くなったりしますね。', 'In spring it turns warm and then suddenly gets cold again, doesn’t it?', '봄에는 따뜻해졌다가 갑자기 추워지기도 하네요.', 'developing', 'polite', 'Sequences & Routines', 'Weather small talk', ['〜たり〜たりする'], ['G058'], ['暖かい (warm)', '急に (suddenly)']],
+  ['a21-u03', 'A2.1', '{荷物|にもつ}をホテルに{預|あず}けてから、{市内|しない}{観光|かんこう}に{出|で}かけました。', 'After leaving our luggage at the hotel, we went out sightseeing in the city.', '짐을 호텔에 맡기고 나서 시내 관광을 나갔습니다.', 'confident', 'polite', 'Sequences & Routines', 'Travel diary', ['〜てから'], ['G057'], ['預ける (check luggage)', '観光 (sightseeing)']],
+  ['a21-u03', 'A2.1', '{給料|きゅうりょう}も{悪|わる}くないし、{同僚|どうりょう}も{親切|しんせつ}だし、{今|いま}の{職場|しょくば}に{満足|まんぞく}しています。', 'The pay isn’t bad and my coworkers are kind, so I’m satisfied with my current workplace.', '급여도 나쁘지 않고 동료도 친절해서 지금 직장에 만족하고 있습니다.', 'confident', 'polite', 'Sequences & Routines', 'Catching up', ['〜し、〜し'], ['G059'], ['給料 (salary)', '職場 (workplace)']],
+  ['a21-u03', 'A2.1', 'メモを{取|と}らずに{聞|き}いていたので、{細|こま}かい{時間|じかん}を{忘|わす}れてしまいました。', 'Because I listened without taking notes, I forgot the exact time.', '메모하지 않고 들어서 세부 시간을 잊어버렸습니다.', 'confident', 'polite', 'Sequences & Routines', 'Post-briefing reflection', ['〜ずに (without doing)'], ['G057'], ['メモを取る (take notes)', '細かい (detailed)']],
+
+  // A2.1-U04: Requests & Instructions (12)
+  ['a21-u04', 'A2.1', '{図書館|としょかん}の{中|なか}では{携帯|けいたい}で{話|はな}さないでください。', 'Please do not talk on your cell phone inside the library.', '도서관 안에서는 휴대폰으로 통화하지 말아 주세요.', 'foundational', 'polite', 'Requests & Assistance', 'Library rule', ['〜ないでください'], ['G060'], ['図書館 (library)', '携帯 (phone)']],
+  ['a21-u04', 'A2.1', 'すみません、{少|すこ}し{窓|まど}を{開|あ}けてくれませんか。', 'Excuse me, could you open the window a little?', '실례지만 창문을 조금 열어 주시겠어요?', 'foundational', 'polite', 'Requests & Assistance', 'Warm meeting room', ['〜てくれませんか'], ['G061'], ['窓 (window)', '開ける (open)']],
+  ['a21-u04', 'A2.1', '{重|おも}そうですね。そのかばんを{持|も}ちましょうか。', 'That looks heavy. Shall I carry that bag for you?', '무거워 보이네요. 그 가방 제가 들어 드릴까요?', 'foundational', 'polite', 'Requests & Assistance', 'Helping on stairs', ['〜ましょうか (offer)'], ['G062'], ['重い (heavy)', '持つ (carry)']],
+  ['a21-u04', 'A2.1', 'お{釣|つ}りを{忘|わす}れないでくださいね。', 'Please don’t forget your change!', '거스름돈 잊지 말고 챙기세요.', 'foundational', 'polite', 'Requests & Assistance', 'Shop counter', ['〜ないでください'], ['G060'], ['お釣り (change)', '忘れる (forget)']],
+  ['a21-u04', 'A2.1', '{駅|えき}までの{近道|ちかみち}を{地図|ちず}に{書|か}いてくれませんか。', 'Could you draw the shortcut to the station on the map for me?', '역까지 가는 지름길을 지도에 그려 주실 수 있나요?', 'foundational', 'polite', 'Requests & Assistance', 'Reading a menu', ['〜てくれませんか'], ['G061'], ['読み方 (reading)', '教える (tell)']],
+  ['a21-u04', 'A2.1', '{道|みち}が{分|わ}かりにくいので、{駅|えき}まで{迎|むか}えに{行|い}きましょうか。', 'Since the route is hard to find, shall I come meet you at the station?', '길이 찾기 어려우니 역까지 마중 나갈까요?', 'developing', 'polite', 'Requests & Assistance', 'Hosting a guest', ['〜ましょうか (offer)'], ['G062'], ['迎えに行く (go meet)']],
+  ['a21-u04', 'A2.1', '{急|いそ}ぎませんので、お{時間|じかん}のあるときに{確認|かくにん}していただけますか。', 'There is no rush, so could you check it when you have time?', '급하지 않으니 시간 되실 때 확인해 주실 수 있을까요?', 'developing', 'polite', 'Requests & Assistance', 'Polite email request', ['〜ていただけますか'], ['G061'], ['確認する (confirm)', '急ぐ (hurry)']],
+  ['a21-u04', 'A2.1', '{危|あぶ}ないですから、{白|しろ}い{線|せん}の{外側|そとがわ}に{出|で}ないでください。', 'Because it is dangerous, please do not step outside the white line.', '위험하므로 흰 선 바깥으로 나가지 말아 주세요.', 'developing', 'polite', 'Requests & Assistance', 'Platform announcement', ['〜ないでください'], ['G060'], ['危ない (dangerous)', '外側 (outside)']],
+  ['a21-u04', 'A2.1', '{冷|つめ}たいお{茶|ちゃ}でもいれましょうか。', 'Shall I brew some cold green tea or something?', '시원한 차라도 내올까요?', 'developing', 'polite', 'Requests & Assistance', 'Summer hospitality', ['〜ましょうか'], ['G062'], ['いれる (brew tea)']],
+  ['a21-u04', 'A2.1', 'すみません、{記念|きねん}{写真|しゃしん}を{一枚|いちまい}{撮|と}っていただけませんか。', 'Excuse me, could you possibly take a souvenir photo for us?', '실례지만 기념사진 한 장만 찍어 주실 수 있을까요?', 'confident', 'polite', 'Requests & Assistance', 'Asking at a shrine', ['〜ていただけませんか'], ['G061'], ['記念写真 (souvenir photo)']],
+  ['a21-u04', 'A2.1', '{無理|むり}をしないで、{疲|つか}れたらすぐ{休|やす}んでくださいね。', 'Please don’t overdo it, and rest right away if you get tired.', '무리하지 말고 피곤하면 바로 쉬세요.', 'confident', 'polite', 'Requests & Assistance', 'Encouraging a colleague', ['〜ないで', '〜たら'], ['G060'], ['無理をする (overdo it)']],
+  ['a21-u04', 'A2.1', 'コピーが{必要|ひつよう}でしたら、{私|わたし}のほうで{用意|ようい}しておきましょうか。', 'If you need copies, shall I prepare them on my end in advance?', '복사본이 필요하시면 제 쪽에서 미리 준비해 둘까요?', 'confident', 'polite', 'Requests & Assistance', 'Before a seminar', ['〜ましょうか', '〜ておく'], ['G062'], ['用意する (prepare)']],
+
+  // A2.1-U05: Permission & Prohibition (12)
+  ['a21-u05', 'A2.1', 'この{美術館|びじゅつかん}では、フラッシュなしで{写真|しゃしん}を{撮|と}ってもいいですか。', 'May I take photos without flash in this museum?', '이 미술관에서는 플래시 없이 사진을 찍어도 됩니까?', 'foundational', 'polite', 'Rules & Etiquette', 'Museum inquiry', ['〜てもいいですか'], ['G063'], ['美術館 (museum)']],
+  ['a21-u05', 'A2.1', 'テストの{間|あいだ}は、{辞書|じしょ}を{見|み}てはいけません。', 'During the exam, you must not look at a dictionary.', '시험 중에는 사전을 보아서는 안 됩니다.', 'foundational', 'polite', 'Rules & Etiquette', 'Exam instructions', ['〜てはいけません'], ['G064'], ['辞書 (dictionary)']],
+  ['a21-u05', 'A2.1', '{明日|あした}は{祝日|しゅくじつ}なので、{早|はや}く{起|お}きなくてもいいです。', 'Since tomorrow is a national holiday, I don’t have to wake up early.', '내일은 공휴일이라 일찍 일어나지 않아도 됩니다.', 'foundational', 'polite', 'Rules & Etiquette', 'Holiday eve', ['〜なくてもいいです'], ['G065'], ['祝日 (holiday)']],
+  ['a21-u05', 'A2.1', '{申請書|しんせいしょ}は{今週|こんしゅう}の{金曜日|きんようび}までに{提出|ていしゅつ}してください。', 'Please submit the application form by this Friday.', '신청서는 이번 주 금요일까지 제출해 주세요.', 'foundational', 'polite', 'Rules & Etiquette', 'Deadline notice (§23)', ['までに (deadline)'], ['G065'], ['申請書 (form)', '提出する (submit)'], 'までに = 마감 기한, まで = 계속.'],
+  ['a21-u05', 'A2.1', '{会議|かいぎ}は{五時|ごじ}まで{続|つづ}きます。', 'The meeting continues until five o’clock.', '회의는 5시까지 계속됩니다.', 'foundational', 'polite', 'Rules & Etiquette', 'Duration notice (§23)', ['まで (duration)'], ['G065'], ['続く (continue)']],
+  ['a21-u05', 'A2.1', 'すみません、この{傘|かさ}を{少|すこ}し{借|か}りてもかまいませんか。', 'Excuse me, would it be alright if I borrowed this umbrella for a moment?', '실례지만 이 우산을 잠깐 빌려도 괜찮을까요?', 'developing', 'polite', 'Rules & Etiquette', 'Office reception', ['〜てもかまいませんか'], ['G063'], ['借りる (borrow)']],
+  ['a21-u05', 'A2.1', '{図書館|としょかん}の{本|ほん}に{鉛筆|えんぴつ}でメモを{書|か}いてはいけません。', 'You must not write notes in pencil in library books.', '도서관 책에 연필로 메모를 적어서는 안 됩니다.', 'developing', 'polite', 'Rules & Etiquette', 'Library orientation', ['〜てはいけません'], ['G064'], ['鉛筆 (pencil)']],
+  ['a21-u05', 'A2.1', '{参加費|さんかひ}は{当日|とうじつ}でいいので、{事前|じぜん}に{払|はら}わなくても{大丈夫|だいじょうぶ}です。', 'Paying the fee on the day is fine, so you don’t need to pay in advance.', '참가비는 당일 결제하시면 되니 미리 내지 않으셔도 괜찮습니다.', 'developing', 'polite', 'Rules & Etiquette', 'Event registration', ['〜なくても大丈夫'], ['G065'], ['参加費 (fee)', '事前 (in advance)']],
+  ['a21-u05', 'A2.1', '{公園|こうえん}の{芝生|しばふ}に{座|すわ}ってもいいですが、ごみは{必|かなら}ず{持|も}ち{帰|かえ}ってください。', 'You may sit on the park lawn, but please be sure to take your trash home.', '공원 잔디에 앉아도 되지만 쓰레기는 반드시 되가져가 주세요.', 'developing', 'polite', 'Rules & Etiquette', 'Park guidance sign', ['〜てもいいですが'], ['G063'], ['芝生 (lawn)', '持ち帰る (take home)']],
+  ['a21-u05', 'A2.1', '{薬|くすり}を{飲|の}んだあとは、{車|くるま}を{運転|うんてん}してはいけません。', 'After taking this medicine, you must not drive a car.', '약을 복용한 뒤에는 자동차를 운전해서는 안 됩니다.', 'confident', 'polite', 'Rules & Etiquette', 'Pharmacy advice', ['〜てはいけません'], ['G064'], ['薬 (medicine)', '運転する (drive)']],
+  ['a21-u05', 'A2.1', '{急|きゅう}な{変更|へんこう}でなければ、{明日|あした}の{昼|ひる}までにご{連絡|れんらく}いただければ{十分|じゅうぶん}です。', 'Unless it is an urgent change, contacting us by noon tomorrow is plenty.', '급한 변경이 아니라면 내일 점심까지 연락 주시면 충분합니다.', 'confident', 'polite', 'Rules & Etiquette', 'Vendor coordination', ['までに'], ['G065'], ['変更 (change)', '十分 (sufficient)']],
+  ['a21-u05', 'A2.1', 'ここは{立|た}ち{入|い}り{禁止|きんし}なので、{関係者|かんけいしゃ}{以外|いがい}は{入|はい}ってはいけません。', 'Since this area is off-limits, unauthorized personnel must not enter.', '이곳은 출입 금지 구역이므로 관계자 외에는 들어가서는 안 됩니다.', 'confident', 'polite', 'Rules & Etiquette', 'Safety briefing', ['〜てはいけません'], ['G064'], ['立ち入り禁止 (no entry)']],
+
+  // A2.1-U06: Actions & Routines (12)
+  ['a21-u06', 'A2.1', '{毎朝|まいあさ}{六時|ろくじ}に{起|お}きて、{近所|きんじょ}を{三十分|さんじゅっぷん}{歩|ある}いています。', 'I wake up at six every morning and walk around the neighborhood for thirty minutes.', '매일 아침 6시에 일어나 동네를 30분 걷고 있습니다.', 'foundational', 'polite', 'Daily Habits', 'Fitness routine', ['〜ている (habitual)'], ['G066'], ['近所 (neighborhood)']],
+  ['a21-u06', 'A2.1', '{姉|あね}は{大阪|おおさか}の{病院|びょういん}で{看護師|かんごし}として{働|はたら}いています。', 'My older sister works as a nurse at a hospital in Osaka.', '언니(누나)는 오사카 병원에서 간호사로 일하고 있습니다.', 'foundational', 'polite', 'Daily Habits', 'Family occupations', ['〜ている (occupation)'], ['G066'], ['看護師 (nurse)']],
+  ['a21-u06', 'A2.1', '{田中|たなか}さんはもう{結婚|けっこん}していて、{子供|こども}が{二人|ふたり}います。', 'Tanaka-san is already married and has two children.', '다나카 씨는 이미 결혼해서 아이가 둘 있습니다.', 'foundational', 'polite', 'Daily Habits', 'Talking about a colleague', ['〜ている (resultant state)'], ['G067'], ['結婚する (marry)'], '結婚している = 결혼해 있다(상태).'],
+  ['a21-u06', 'A2.1', '{健康|けんこう}のために、{毎日|まいにち}{野菜|やさい}をたくさん{食|た}べることにしています。', 'For my health, I make it a habit to eat plenty of vegetables every day.', '건강을 위해 매일 채소를 많이 먹기로 하고 있습니다.', 'foundational', 'polite', 'Daily Habits', 'Health habit', ['〜ことにしている'], ['G068'], ['健康 (health)', '野菜 (vegetables)']],
+  ['a21-u06', 'A2.1', '{私|わたし}はそのレストランの{場所|ばしょ}を{知|し}っていますが、まだ{行|い}ったことはありません。', 'I know where that restaurant is, though I haven’t been there yet.', '저는 그 식당 위치는 알고 있지만 아직 가 본 적은 없습니다.', 'developing', 'polite', 'Daily Habits', 'Local dining', ['知っている'], ['G067'], ['場所 (location)', '知る (know)']],
+  ['a21-u06', 'A2.1', '{入口|いりぐち}のドアが{開|あ}いていますよ。{閉|し}めましょうか。', 'The entrance door is open. Shall I close it?', '입구 문이 열려 있네요. 닫을까요?', 'developing', 'polite', 'Daily Habits', 'Noticing room condition', ['自動詞 + ている'], ['G067'], ['開く (be open)']],
+  ['a21-u06', 'A2.1', '{寝|ね}る{前|まえ}に{十分|じゅっぷん}だけ{日本語|にほんご}の{日記|にっき}を{書|か}くことにしています。', 'I make a rule of writing a Japanese diary for just ten minutes before bed.', '자기 전에 10분만 일본어 일기를 쓰기로 하고 있습니다.', 'developing', 'polite', 'Daily Habits', 'Study routine', ['〜ことにしている'], ['G068'], ['日記 (diary)']],
+  ['a21-u06', 'A2.1', '{今|いま}、{窓|まど}の{外|そと}で{鳥|とり}がきれいな{声|こえ}で{鳴|な}いています。', 'Right now a bird is singing in a pretty voice outside the window.', '지금 창밖에서 새가 고운 소리로 울고 있습니다.', 'developing', 'polite', 'Daily Habits', 'Quiet morning', ['〜ている (ongoing)'], ['G066'], ['鳥 (bird)', '鳴く (sing/chirp)']],
+  ['a21-u06', 'A2.1', '{眼鏡|めがね}をかけている{方|かた}が、{今年|ことし}の{新|あたら}しい{店長|てんちょう}です。', 'The person wearing glasses is this year’s new store manager.', '안경을 쓰고 계신 분이 올해 새로 오신 점장님입니다.', 'developing', 'polite', 'Daily Habits', 'Identifying someone', ['かけている (wearing)'], ['G067'], ['眼鏡 (glasses)', '店長 (manager)']],
+  ['a21-u06', 'A2.1', '{無駄遣|むだづか}いを{減|へ}らすために、{毎週|まいしゅう}{家計簿|かけいぼ}をつけることにしています。', 'To reduce wasteful spending, I make it a rule to keep a household budget every week.', '낭비를 줄이기 위해 매주 가계부를 쓰기로 하고 있습니다.', 'confident', 'polite', 'Daily Habits', 'Personal finance', ['〜ことにしている'], ['G068'], ['家計簿 (budget book)']],
+  ['a21-u06', 'A2.1', 'このパソコンは{電池|でんち}が{切|き}れているので、{充電|じゅうでん}しないと{動|うご}きません。', 'This laptop’s battery is dead, so it won’t run unless we charge it.', '이 노트북은 배터리가 다 닳아서 충전하지 않으면 작동하지 않습니다.', 'confident', 'polite', 'Daily Habits', 'Office tech check', ['切れている'], ['G067'], ['電池 (battery)', '充電する (charge)']],
+  ['a21-u06', 'A2.1', '{休|やす}みの{日|ひ}でも、なるべく{同|おな}じ{時間|じかん}に{起|お}きることにしています。', 'Even on days off, I make it a habit to wake up around the same time.', '쉬는 날에도 가급적 같은 시간에 일어나기로 하고 있습니다.', 'confident', 'polite', 'Daily Habits', 'Sleep routine', ['〜ことにしている'], ['G068'], ['なるべく (as much as possible)']],
+
+  // A2.1-U07: Experiences (12)
+  ['a21-u07', 'A2.1', '{北海道|ほっかいどう}で{流氷|りゅうひょう}を{見|み}たことがありますか。', 'Have you ever seen drift ice in Hokkaido?', '홋카이도에서 유빙을 본 적이 있습니까?', 'foundational', 'polite', 'Life Experiences', 'Winter travel chat', ['〜たことがある'], ['G069'], ['流氷 (drift ice)']],
+  ['a21-u07', 'A2.1', '{納豆|なっとう}は{一度|いちど}も{食|た}べたことがありません。', 'I have never eaten natto even once.', '낫토는 한 번도 먹어 본 적이 없습니다.', 'foundational', 'polite', 'Life Experiences', 'Japanese food chat', ['〜たことがない', '一度も'], ['G070', 'G071'], ['納豆 (natto)']],
+  ['a21-u07', 'A2.1', '{京都|きょうと}には{仕事|しごと}で{何度|なんど}も{行|い}ったことがあります。', 'I have been to Kyoto many times for work.', '교토에는 일 때문에 몇 번이나 가 본 적이 있습니다.', 'foundational', 'polite', 'Life Experiences', 'Business small talk', ['〜たことがある', '何度も'], ['G069', 'G071'], ['何度も (many times)']],
+  ['a21-u07', 'A2.1', '{富士山|ふじさん}の{頂上|ちょうじょう}まで{登|のぼ}ったことがある{友達|ともだち}がいます。', 'I have a friend who has climbed all the way to the summit of Mt. Fuji.', '후지산 정상까지 올라가 본 적이 있는 친구가 있습니다.', 'foundational', 'polite', 'Life Experiences', 'Sharing stories', ['〜たことがある + 名詞'], ['G069'], ['頂上 (summit)', '登る (climb)']],
+  ['a21-u07', 'A2.1', 'まだ{生|なま}の{歌舞伎|かぶき}を{観|み}たことがないので、いつか{行|い}ってみたいです。', 'I have never seen live Kabuki yet, so I want to try going someday.', '아직 실제 가부키를 본 적이 없어서 언젠가 가 보고 싶습니다.', 'developing', 'polite', 'Life Experiences', 'Cultural interests', ['〜たことがない'], ['G070'], ['歌舞伎 (Kabuki)']],
+  ['a21-u07', 'A2.1', '{日本語|にほんご}でスピーチをしたことはありますか。', 'Have you ever given a speech in Japanese?', '일본어로 스피치를 해 본 적이 있습니까?', 'developing', 'polite', 'Life Experiences', 'Class icebreaker', ['〜たことがある'], ['G069'], ['スピーチ (speech)']],
+  ['a21-u07', 'A2.1', '{子供|こども}のころ、{雪|ゆき}だるまを{作|つく}ったことがあります。', 'When I was a child, I made a snowman before.', '어렸을 때 눈사람을 만들어 본 적이 있습니다.', 'developing', 'polite', 'Life Experiences', 'Winter conversation', ['〜たことがある'], ['G069'], ['雪だるま (snowman)']],
+  ['a21-u07', 'A2.1', '{電車|でんしゃ}の{中|なか}に{傘|かさ}を{忘|わす}れたことは{数|かぞ}えきれないほどあります。', 'I have forgotten umbrellas on the train more times than I can count.', '전철 안에 우산을 두고 내린 적은 셀 수 없을 정도로 많습니다.', 'developing', 'polite', 'Life Experiences', 'Common mishaps', ['〜たことがある'], ['G069', 'G071'], ['数えきれない (countless)']],
+  ['a21-u07', 'A2.1', 'この{町|まち}には{十年|じゅうねん}{住|す}んでいますが、あの{塔|とう}に{登|のぼ}ったことは{一度|いちど}もありません。', 'I have lived in this city for ten years, yet I have never climbed that tower even once.', '이 도시에 10년째 살고 있지만 저 탑에 올라가 본 적은 한 번도 없습니다.', 'developing', 'polite', 'Life Experiences', 'Local irony', ['〜たことがない', '一度も'], ['G070', 'G071'], ['塔 (tower)']],
+  ['a21-u07', 'A2.1', '{海外|かいがい}で{一人|ひとり}{旅|たび}をしたことがある{人|ひと}に、アドバイスを{聞|き}きました。', 'I asked advice from someone who has traveled solo abroad.', '해외에서 혼자 여행해 본 적이 있는 사람에게 조언을 구했습니다.', 'confident', 'polite', 'Life Experiences', 'Trip planning', ['〜たことがある'], ['G069'], ['一人旅 (solo travel)']],
+  ['a21-u07', 'A2.1', '{昔|むかし}、ピアノを{少|すこ}しだけ{習|なら}ったことがありますが、もうほとんど{弾|ひ}けません。', 'Long ago I took piano lessons briefly, though I can barely play anymore.', '예전에 피아노를 잠깐 배운 적이 있지만 이제는 거의 못 칩니다.', 'confident', 'polite', 'Life Experiences', 'Past hobbies', ['〜たことがある'], ['G069'], ['習う (take lessons)']],
+  ['a21-u07', 'A2.1', 'そんなに{辛|から}い{料理|りょうり}は{今|いま}まで{食|た}べたことがなかったです。', 'Until now, I had never eaten food that spicy.', '그렇게 매운 요리는 지금까지 먹어 본 적이 없었습니다.', 'confident', 'polite', 'Life Experiences', 'Restaurant review', ['〜たことがなかった'], ['G070'], ['辛い (spicy)']],
+
+  // A2.1-U08: Desires & Preferences (12)
+  ['a21-u08', 'A2.1', '{弟|おとうと}は{高校|こうこう}を{卒業|そつぎょう}したら、{料理|りょうり}の{専門学校|せんもんがっこう}に{行|い}きたがっています。', 'My younger brother wants to attend culinary school after graduating high school.', '남동생은 고등학교를 졸업하면 요리 전문학교에 가고 싶어 합니다.', 'foundational', 'polite', 'Wants & Preferences', 'Family plans', ['〜たがっている'], ['G072'], ['専門学校 (vocational school)'], '제3자의 희망은 〜たがっている!'],
+  ['a21-u08', 'A2.1', '{静|しず}かなカフェで{読書|どくしょ}をするのが{好|す}きです。', 'I like reading books in a quiet café.', '조용한 카페에서 독서하는 것을 좋아합니다.', 'foundational', 'polite', 'Wants & Preferences', 'Weekend leisure', ['Vる + のが好きだ'], ['G074'], ['読書 (reading)']],
+  ['a21-u08', 'A2.1', '{友達|ともだち}にもこの{映画|えいが}をぜひ{見|み}てほしいです。', 'I really want my friends to watch this movie too.', '친구들도 이 영화를 꼭 보았으면 좋겠습니다.', 'foundational', 'polite', 'Wants & Preferences', 'Movie recommendation', ['〜てほしい'], ['G073'], ['ぜひ (by all means)']],
+  ['a21-u08', 'A2.1', 'うちの{犬|いぬ}は{雨|あめ}の{日|ひ}でも{散歩|さんぽ}に{行|い}きたがります。', 'Our dog wants to go for a walk even on rainy days.', '우리 집 강아지는 비 오는 날에도 산책하러 가고 싶어 합니다.', 'foundational', 'polite', 'Wants & Preferences', 'Pet chat', ['〜たがる'], ['G072'], ['犬 (dog)', '散歩 (walk)']],
+  ['a21-u08', 'A2.1', '{人前|ひとまえ}で{大|おお}きな{声|こえ}を{出|だ}すのはあまり{得意|とくい}ではありません。', 'I’m not very good at speaking loudly in front of people.', '사람들 앞에서 큰 소리를 내는 것은 그다지 잘하지 못합니다.', 'developing', 'polite', 'Wants & Preferences', 'Personal traits', ['Vる + のは得意ではない'], ['G074'], ['人前 (in public)', '得意 (good at)']],
+  ['a21-u08', 'A2.1', '{秘密|ひみつ}だから、ほかの{人|ひと}には{言|い}わないでほしいんだ。', 'Because it’s a secret, I’d like you not to tell anyone else.', '비밀이니까 다른 사람한테는 말하지 말아 줬으면 해.', 'developing', 'plain', 'Wants & Preferences', 'Confiding in a friend', ['〜ないでほしい'], ['G073'], ['秘密 (secret)']],
+  ['a21-u08', 'A2.1', '{母|はは}は{古|ふる}い{写真|しゃしん}を{整理|せいり}するのを{手伝|てつだ}ってほしがっています。', 'My mother wants help organizing the old photographs.', '어머니는 오래된 사진 정리하는 것을 도와주길 원하십니다.', 'developing', 'polite', 'Wants & Preferences', 'Family chores', ['〜てほしがっている'], ['G072', 'G073'], ['整理する (organize)']],
+  ['a21-u08', 'A2.1', '{朝|あさ}、{焼|や}きたてのパンの{匂|にお}いをかぐのが{大好|だいす}きです。', 'I love smelling freshly baked bread in the morning.', '아침에 갓 구운 빵 냄새를 맡는 것을 정말 좋아합니다.', 'developing', 'polite', 'Wants & Preferences', 'Everyday joys', ['Vる + のが大好き'], ['G074'], ['匂い (scent)']],
+  ['a21-u08', 'A2.1', '{来年|らいねん}はもっと{自然|しぜん}な{日本語|にほんご}が{話|はな}せるようになりたいです。', 'Next year I want to become able to speak more natural Japanese.', '내년에는 더 자연스러운 일본어를 말할 수 있게 되고 싶습니다.', 'developing', 'polite', 'Wants & Preferences', 'Study resolution', ['〜ようになりたい'], ['G072'], ['自然 (natural)']],
+  ['a21-u08', 'A2.1', '{海外|かいがい}の{友達|ともだち}が{日本|にほん}の{四季|しき}を{体験|たいけん}したがっているので、{京都|きょうと}を{案内|あんない}するつもりです。', 'My friend from abroad wants to experience Japan’s four seasons, so I plan to guide them in Kyoto.', '해외 친구가 일본의 사계절을 체험하고 싶어 해서 교토를 안내할 생각입니다.', 'confident', 'polite', 'Wants & Preferences', 'Tour planning', ['〜たがっている'], ['G072'], ['四季 (four seasons)']],
+  ['a21-u08', 'A2.1', '{子供|こども}たちには{失敗|しっぱい}を{恐|おそ}れず、いろいろなことに{挑戦|ちょうせん}してほしいです。', 'I want children not to fear failure and to try many things.', '아이들이 실패를 두려워하지 않고 여러 가지에 도전했으면 좋겠습니다.', 'confident', 'polite', 'Wants & Preferences', 'Teacher’s message', ['〜てほしい'], ['G073'], ['挑戦する (challenge)']],
+  ['a21-u08', 'A2.1', '{自分|じぶん}で{料理|りょうり}を{作|つく}るのも{好|す}きですが、{後片付|あとかたづ}けはあまり{好|す}きじゃありません。', 'I like cooking myself too, though I’m not very fond of cleaning up afterward.', '직접 요리하는 것도 좋아하지만 뒷정리는 별로 좋아하지 않습니다.', 'confident', 'polite', 'Wants & Preferences', 'Kitchen chat', ['Vる + のも好き'], ['G074'], ['後片付け (cleaning up)']],
+
+  // A2.1-U09: Ability (12)
+  ['a21-u09', 'A2.1', '{晴|は}れた{日|ひ}には、この{窓|まど}から{富士山|ふじさん}がはっきり{見|み}えます。', 'On clear days, Mt. Fuji is clearly visible from this window.', '맑은 날에는 이 창문에서 후지산이 또렷하게 보입니다.', 'foundational', 'polite', 'Skills & Ability', 'Apartment view (§23)', ['見える (spontaneous sight)'], ['G075'], ['はっきり (clearly)'], '見える = 눈에 저절로 보이다 (cf. 見られる).'],
+  ['a21-u09', 'A2.1', '{隣|となり}の{教室|きょうしつ}からバイオリンの{音|おと}が{聞|き}こえます。', 'The sound of a violin can be heard from the next classroom.', '옆 교실에서 바이올린 소리가 들립니다.', 'foundational', 'polite', 'Skills & Ability', 'Music school (§23)', ['聞こえる (spontaneous hearing)'], ['G075'], ['教室 (classroom)', '音 (sound)']],
+  ['a21-u09', 'A2.1', 'このアプリを{使|つか}えば、オフラインでも{辞書|じしょ}を{引|ひ}くことができます。', 'If you use this app, you can look up words in the dictionary even offline.', '이 앱을 쓰면 오프라인에서도 사전을 찾아볼 수 있습니다.', 'foundational', 'polite', 'Skills & Ability', 'Recommending an app', ['〜ことができる'], ['G076'], ['辞書を引く (look up word)']],
+  ['a21-u09', 'A2.1', '{兄|あに}は{英語|えいご}も{中国語|ちゅうごくご}も{流暢|りゅうちょう}に{話|はな}せます。', 'My older brother can speak both English and Chinese fluently.', '형(오빠)은 영어도 중국어도 유창하게 말할 수 있습니다.', 'foundational', 'polite', 'Skills & Ability', 'Sibling’s skills', ['五段可能形 (話せる)'], ['G075'], ['流暢 (fluent)']],
+  ['a21-u09', 'A2.1', '{駅前|えきまえ}のコインロッカーは{深夜|しんや}でも{利用|りよう}できますか。', 'Can the coin lockers in front of the station be used even late at night?', '역 앞 코인 라커는 심야에도 이용할 수 있습니까?', 'developing', 'polite', 'Skills & Ability', 'Station inquiry', ['名詞 + できる'], ['G077'], ['深夜 (late night)']],
+  ['a21-u09', 'A2.1', '{予約|よやく}をすれば、{特別|とくべつ}{展示|てんじ}も{見|み}られます。', 'If you make a reservation, you can view the special exhibition too.', '예약을 하면 특별 전시도 볼 수 있습니다.', 'developing', 'polite', 'Skills & Ability', 'Museum access (§23)', ['一段可能形 (見られる)'], ['G075'], ['特別展示 (special exhibition)']],
+  ['a21-u09', 'A2.1', '{声|こえ}が{小|ちい}さくて{後|うし}ろの{席|せき}まではよく{聞|き}こえません。', 'The voice is soft and cannot be heard well from the back seats.', '목소리가 작아서 뒷자리까지는 잘 들리지 않습니다.', 'developing', 'polite', 'Skills & Ability', 'Lecture hall', ['聞こえない'], ['G075'], ['後ろ (back)', '席 (seat)']],
+  ['a21-u09', 'A2.1', '{辛|から}い{物|もの}が{苦手|にがて}なので、キムチチゲはあまり{食|た}べられません。', 'Since I’m bad with spicy food, I can’t eat much kimchi jjigae.', '매운 음식을 잘 못 먹어서 김치찌개는 많이 못 먹습니다.', 'developing', 'polite', 'Skills & Ability', 'Ordering dinner', ['食べられない'], ['G075'], ['苦手 (weak at)']],
+  ['a21-u09', 'A2.1', '{半年|はんとし}{練習|れんしゅう}して、ようやく{自転車|じてんしゃ}に{乗|の}れるようになりました。', 'After practicing for half a year, I finally became able to ride a bicycle.', '반년 연습해서 드디어 자전거를 탈 수 있게 되었습니다.', 'developing', 'polite', 'Skills & Ability', 'Skill milestone', ['可能形 + ようになる'], ['G075', 'G076'], ['ようやく (finally)']],
+  ['a21-u09', 'A2.1', 'この{図書館|としょかん}のカードがあれば、{一度|いちど}に{十冊|じゅっさつ}まで{借|か}りることができます。', 'With this library card, you can borrow up to ten books at once.', '이 도서관 카드가 있으면 한 번에 열 권까지 빌릴 수 있습니다.', 'confident', 'polite', 'Skills & Ability', 'Library onboarding', ['〜ことができる'], ['G076'], ['十冊 (ten books)']],
+  ['a21-u09', 'A2.1', '{忙|いそが}しくて{今日|きょう}の{懇親会|こんしんかい}には{参加|さんか}できそうにありません。', 'Because I am busy, it doesn’t look like I can attend today’s social gathering.', '바빠서 오늘 친목회에는 참가하기 어려울 것 같습니다.', 'confident', 'polite', 'Skills & Ability', 'Sending regrets', ['〜できそうにない'], ['G077'], ['懇親会 (social gathering)']],
+  ['a21-u09', 'A2.1', 'このチケットで{美術館|びじゅつかん}と{庭園|ていえん}の{両方|りょうほう}に{入|はい}れます。', 'With this ticket you can enter both the art museum and the garden.', '이 표로 미술관과 정원 둘 다 들어갈 수 있습니다.', 'confident', 'polite', 'Skills & Ability', 'Ticket booth', ['五段可能形 (入れる)'], ['G075'], ['庭園 (garden)', '両方 (both)']],
+
+  // A2.1-U10: Plans & Intentions (12)
+  ['a21-u10', 'A2.1', '{大学|だいがく}を{卒業|そつぎょう}したら、{日本|にほん}の{建築|けんちく}{事務所|じむしょ}で{働|はたら}くつもりです。', 'After graduating university, I intend to work at an architecture firm in Japan.', '대학을 졸업하면 일본 건축 사무소에서 일할 생각입니다.', 'foundational', 'polite', 'Travel & Future Plans', 'Career counseling', ['〜つもりだ'], ['G078'], ['建築 (architecture)']],
+  ['a21-u10', 'A2.1', '{飛行機|ひこうき}は{午後|ごご}{三時|さんじ}に{関西|かんさい}{空港|くうこう}へ{到着|とうちゃく}する{予定|よてい}です。', 'The flight is scheduled to arrive at Kansai Airport at 3:00 PM.', '비행기는 오후 3시에 간사이 공항에 도착할 예정입니다.', 'foundational', 'polite', 'Travel & Future Plans', 'Flight itinerary', ['〜予定だ'], ['G079'], ['到着する (arrive)']],
+  ['a21-u10', 'A2.1', '{来月|らいげつ}から{週|しゅう}に{二回|にかい}、ジムに{通|かよ}おうと{思|おも}っています。', 'Starting next month, I’m thinking of going to the gym twice a week.', '다음 달부터 일주일에 두 번 헬스장에 다니려고 합니다.', 'foundational', 'polite', 'Travel & Future Plans', 'Health goals', ['〜ようと思っている'], ['G080'], ['通う (attend regularly)']],
+  ['a21-u10', 'A2.1', '{雨|あめ}が{強|つよ}ければ、{無理|むり}をして{出|で}かけないつもりです。', 'If the rain is heavy, I don’t intend to force myself to go out.', '비가 거세면 무리해서 외출하지 않을 생각입니다.', 'foundational', 'polite', 'Travel & Future Plans', 'Weather contingency', ['Vない + つもりだ'], ['G078'], ['出かける (go out)']],
+  ['a21-u10', 'A2.1', '{新|あたら}しい{支店|してん}は{来年|らいねん}の{四月|しがつ}にオープンする{予定|よてい}になっています。', 'The new branch is scheduled to open in April next year.', '새 지점은 내년 4월에 오픈할 예정으로 되어 있습니다.', 'developing', 'polite', 'Travel & Future Plans', 'Company news', ['〜予定になっている'], ['G079'], ['支店 (branch)']],
+  ['a21-u10', 'A2.1', '{夏休|なつやす}みは{祖母|そぼ}の{家|いえ}に{一週間|いっしゅうかん}ほど{泊|と}まろうと{思|おも}います。', 'Over summer vacation, I think I’ll stay at my grandmother’s house for about a week.', '여름방학에는 할머니 댁에서 일주일 정도 머무르려고 합니다.', 'developing', 'polite', 'Travel & Future Plans', 'Vacation plans', ['〜ようと思う'], ['G080'], ['祖母 (grandmother)', '泊まる (stay)']],
+  ['a21-u10', 'A2.1', 'その{件|けん}については、{明日|あした}の{会議|かいぎ}で{提案|ていあん}するつもりです。', 'Regarding that matter, I intend to propose it at tomorrow’s meeting.', '그 건에 대해서는 내일 회의에서 제안할 생각입니다.', 'developing', 'polite', 'Travel & Future Plans', 'Meeting prep', ['〜つもりだ'], ['G078'], ['提案する (propose)']],
+  ['a21-u10', 'A2.1', '{今度|こんど}の{土曜日|どようび}は{午前中|ごぜんちゅう}に{歯医者|はいしゃ}へ{行|い}く{予定|よてい}があります。', 'This Saturday morning I have an appointment to go to the dentist.', '이번 토요일 오전에는 치과에 갈 예정이 있습니다.', 'developing', 'polite', 'Travel & Future Plans', 'Checking schedule', ['〜予定がある'], ['G079'], ['歯医者 (dentist)']],
+  ['a21-u10', 'A2.1', '{帰国|きこく}する{前|まえ}に、お{世話|せわ}になった{先生|せんせい}へお{礼|れい}の{手紙|てがみ}を{書|か}こうと{思|おも}っています。', 'Before returning home, I’m planning to write a thank-you letter to the teacher who helped me.', '귀국하기 전에 신세를 진 선생님께 감사 편지를 쓰려고 생각하고 있습니다.', 'developing', 'polite', 'Travel & Future Plans', 'End of exchange', ['〜ようと思っている'], ['G080'], ['帰国する (return home)']],
+  ['a21-u10', 'A2.1', '{最初|さいしょ}は{買|か}うつもりはなかったのに、{試着|しちゃく}したら{欲|ほ}しくなりました。', 'At first I had no intention of buying it, yet once I tried it on I wanted it.', '처음에는 살 생각이 없었는데 입어 보니 갖고 싶어졌습니다.', 'confident', 'polite', 'Travel & Future Plans', 'Shopping anecdote', ['〜つもりはなかった'], ['G078'], ['試着する (try on)']],
+  ['a21-u10', 'A2.1', '{工事|こうじ}は{今月末|こんげつまつ}までに{完了|かんりょう}する{予定|よてい}ですが、{天候|てんこう}によって{延|の}びることがあります。', 'Construction is scheduled to finish by month’s end, though it may extend depending on weather.', '공사는 이달 말까지 완료될 예정이지만 날씨에 따라 연장될 수 있습니다.', 'confident', 'polite', 'Travel & Future Plans', 'Apartment bulletin', ['〜予定だ'], ['G079'], ['工事 (construction)', '天候 (weather)']],
+  ['a21-u10', 'A2.1', '{今|いま}の{仕事|しごと}を{続|つづ}けながら、{夜間|やかん}{大学院|だいがくいん}で{学|まな}ぼうと{考|かんが}えています。', 'While continuing my current job, I am considering studying at an evening graduate school.', '지금 일을 계속하면서 야간 대학원에서 공부하려고 생각하고 있습니다.', 'confident', 'polite', 'Travel & Future Plans', 'Career growth', ['〜ようと考える'], ['G080'], ['大学院 (grad school)']],
+
+  // A2.1-U11: Comparisons & Choices (12)
+  ['a21-u11', 'A2.1', '{今年|ことし}の{冬|ふゆ}は{去年|きょねん}ほど{雪|ゆき}が{降|ふ}りませんでした。', 'This winter it did not snow as much as last year.', '올해 겨울은 작년만큼 눈이 내리지 않았습니다.', 'foundational', 'polite', 'Evaluation & Decisions', 'Winter weather', ['〜ほど〜ない'], ['G082'], ['去年 (last year)']],
+  ['a21-u11', 'A2.1', '{新幹線|しんかんせん}より{飛行機|ひこうき}のほうが{早|はや}いですが、{空港|くうこう}までの{移動|いどう}がかかります。', 'Airplanes are faster than the Shinkansen, but getting to the airport takes time.', '신칸센보다 비행기가 더 빠르지만 공항까지 이동 시간이 걸립니다.', 'foundational', 'polite', 'Evaluation & Decisions', 'Comparing transit', ['AよりBのほうが'], ['G081'], ['移動 (transfer)']],
+  ['a21-u11', 'A2.1', '{日本|にほん}{料理|りょうり}の{中|なか}で、{何|なに}が{一番|いちばん}{好|す}きですか。', 'Among Japanese dishes, which do you like the best?', '일본 요리 중에서 무엇을 가장 좋아합니까?', 'foundational', 'polite', 'Evaluation & Decisions', 'Dinner table chat', ['〜の中で一番'], ['G083'], ['一番 (best)']],
+  ['a21-u11', 'A2.1', '{思|おも}っていたほど{難|むずか}しくなくて、{楽|たの}しく{解|と}けました。', 'It wasn’t as hard as I had expected, and I solved it enjoyably.', '생각했던 것만큼 어렵지 않아서 재미있게 풀 수 있었습니다.', 'foundational', 'polite', 'Evaluation & Decisions', 'Post-quiz chat', ['〜ほど〜ない'], ['G082'], ['解く (solve)']],
+  ['a21-u11', 'A2.1', '{一人|ひとり}で{悩|なや}むより、{経験者|けいけんしゃ}に{相談|そうだん}したほうが{早|はや}いですよ。', 'Rather than worrying alone, consulting someone experienced is faster.', '혼자 고민하기보다 경험자에게 상담하는 편이 빨라요.', 'developing', 'polite', 'Evaluation & Decisions', 'Practical advice', ['VるよりVたほうが'], ['G081'], ['悩む (worry)', '相談する (consult)']],
+  ['a21-u11', 'A2.1', 'この{三|みっ}つの{案|あん}の{中|なか}で、コストが{一番|いちばん}{低|ひく}いのはB{案|あん}です。', 'Among these three proposals, the one with the lowest cost is Plan B.', '이 세 가지 안 중에서 비용이 가장 낮은 것은 B안입니다.', 'developing', 'polite', 'Evaluation & Decisions', 'Team review', ['〜の中で一番'], ['G083'], ['案 (proposal)', '低い (low)']],
+  ['a21-u11', 'A2.1', '{都会|とかい}は{便利|べんり}ですが、{田舎|いなか}ほど{星|ほし}がきれいに{見|み}えません。', 'The city is convenient, but stars cannot be seen as clearly as in the countryside.', '도시는 편리하지만 시골만큼 별이 예쁘게 보이지 않습니다.', 'developing', 'polite', 'Evaluation & Decisions', 'City vs countryside', ['〜ほど〜ない'], ['G082'], ['都会 (city)', '田舎 (countryside)']],
+  ['a21-u11', 'A2.1', '{外食|がいしょく}するより{自炊|じすい}したほうが、{栄養|えいよう}バランスも{良|よ}いし{節約|せつやく}にもなります。', 'Cooking at home rather than eating out gives better nutrition and saves money too.', '외식하기보다 직접 요리하는 편이 영양 균형도 좋고 절약도 됩니다.', 'developing', 'polite', 'Evaluation & Decisions', 'Student living tips', ['VるよりVたほうが'], ['G081'], ['自炊 (cook at home)', '節約 (save money)']],
+  ['a21-u11', 'A2.1', '{家族|かぞく}の{中|なか}で、{誰|だれ}が{一番|いちばん}{朝|あさ}{早|はや}く{起|お}きますか。', 'In your family, who wakes up earliest in the morning?', '가족 중에서 누가 아침에 가장 일찍 일어납니까?', 'developing', 'polite', 'Evaluation & Decisions', 'Speaking practice', ['〜の中で一番'], ['G083'], ['早く (early)']],
+  ['a21-u11', 'A2.1', 'このパソコンは{前|まえ}のモデルよりずっと{軽|かる}くて{持|も}ち{運|はこ}びやすいです。', 'This laptop is much lighter than the previous model and easy to carry around.', '이 노트북은 이전 모델보다 훨씬 가벼워서 휴대하기 편합니다.', 'confident', 'polite', 'Evaluation & Decisions', 'Electronics review', ['〜よりずっと'], ['G081'], ['持ち運ぶ (carry)']],
+  ['a21-u11', 'A2.1', '{地図|ちず}で{見|み}たほど{遠|とお}くなかったので、{歩|ある}いて{十分|じゅっぷん}で{着|つ}きました。', 'It wasn’t as far as it looked on the map, so we arrived in ten minutes on foot.', '지도에서 본 것만큼 멀지 않아서 걸어서 10분 만에 도착했습니다.', 'confident', 'polite', 'Evaluation & Decisions', 'Walking directions', ['〜ほど〜ない'], ['G082'], ['地図 (map)']],
+  ['a21-u11', 'A2.1', '{今|いま}まで{訪|おとず}れた{場所|ばしょ}の{中|なか}で、{金沢|かなざわ}の{庭園|ていえん}が{一番|いちばん}{印象|いんしょう}に{残|のこ}っています。', 'Among all the places I have visited so far, the garden in Kanazawa left the strongest impression.', '지금까지 방문한 곳 중에서 가나자와의 정원이 가장 인상에 남아 있습니다.', 'confident', 'polite', 'Evaluation & Decisions', 'Travel reflection', ['〜の中で一番'], ['G083'], ['訪れる (visit)', '印象 (impression)']],
+
+  // A2.1-U12: Invitations & Arrangements (12)
+  ['a21-u12', 'A2.1', '{授業|じゅぎょう}が{終|お}わったら、{駅前|えきまえ}のカフェで{少|すこ}し{休|やす}もうよ。', 'Once class finishes, let’s take a short break at the café in front of the station!', '수업 끝나면 역 앞 카페에서 잠깐 쉬자!', 'foundational', 'plain', 'Social Arrangements', 'Casual friend invite', ['意向形 (休もう)'], ['G084'], ['授業 (class)']],
+  ['a21-u12', 'A2.1', '{来週|らいしゅう}の{水曜日|すいようび}の{夕方|ゆうがた}はどうですか。', 'How does next Wednesday evening work for you?', '다음 주 수요일 저녁은 어떠신가요?', 'foundational', 'polite', 'Social Arrangements', 'Proposing a time', ['〜はどうですか'], ['G084'], ['水曜日 (Wednesday)']],
+  ['a21-u12', 'A2.1', 'すみません、{木曜日|もくようび}はちょっと{用事|ようじ}がありまして…。', 'I’m sorry, I actually have an errand on Thursday...', '죄송하지만 목요일은 좀 볼일이 있어서요…', 'foundational', 'polite', 'Social Arrangements', 'Softly declining', ['ちょっと… (soft decline)'], ['G085'], ['用事 (errand)'], 'ちょっと + 이유 + 여운 = 정중한 거절.'],
+  ['a21-u12', 'A2.1', 'せっかくお{誘|さそ}いいただいたのに、{先約|せんやく}があって{行|い}けないんです。', 'Even though you kindly invited me, I have a prior engagement and can’t go.', '모처럼 초대해 주셨는데 선약이 있어서 못 갈 것 같아요.', 'developing', 'polite', 'Social Arrangements', 'Declining dinner politely', ['せっかく〜のに'], ['G085'], ['先約 (prior plan)']],
+  ['a21-u12', 'A2.1', '{日曜日|にちようび}、{天気|てんき}がよかったら{海|うみ}までドライブに{行|い}こうか。', 'On Sunday, if the weather is nice, shall we go for a drive to the coast?', '일요일에 날씨 좋으면 바다로 드라이브 갈까?', 'developing', 'plain', 'Social Arrangements', 'Weekend plans', ['意向形 + か'], ['G084'], ['海 (sea)']],
+  ['a21-u12', 'A2.1', '{五人|ごにん}なので、{前日|ぜんじつ}までに{席|せき}を{予約|よやく}しておいたほうがよさそうですね。', 'Since there are five of us, it looks best to reserve seats by the day before.', '다섯 명이니 전날까지 자리를 미리 예약해 두는 편이 좋겠네요.', 'developing', 'polite', 'Social Arrangements', 'Group dinner', ['〜ておく', 'よさそうだ'], ['G084'], ['席 (seat)']],
+  ['a21-u12', 'A2.1', '{今週|こんしゅう}はちょっと{厳|きび}しいですが、{来週|らいしゅう}ならいつでも{大丈夫|だいじょうぶ}です。', 'This week is a bit tight, but anytime next week works for me.', '이번 주는 좀 어렵지만 다음 주라면 언제든 괜찮습니다.', 'developing', 'polite', 'Social Arrangements', 'Rescheduling', ['ちょっと厳しい'], ['G085'], ['厳しい (tight)']],
+  ['a21-u12', 'A2.1', '{集合|しゅうごう}{場所|ばしょ}は{南口|みなみぐち}の{時計|とけい}の{前|まえ}にしましょう。', 'Let’s make our meeting spot in front of the clock at the South Exit.', '만나는 장소는 남쪽 출구 시계 앞으로 합시다.', 'developing', 'polite', 'Social Arrangements', 'Meetup logistics', ['〜にしましょう'], ['G084'], ['集合場所 (meeting spot)']],
+  ['a21-u12', 'A2.1', 'ごめん、{急|きゅう}に{残業|ざんぎょう}が{入|はい}ってしまって、{三十分|さんじゅっぷん}ほど{遅|おく}れそうなんだ。', 'Sorry, sudden overtime came up and it looks like I’ll be about thirty minutes late.', '미안, 갑자기 야근이 잡혀서 30분쯤 늦을 것 같아.', 'confident', 'plain', 'Social Arrangements', 'Running late text', ['〜てしまう', '〜そうだ'], ['G085'], ['残業 (overtime)']],
+  ['a21-u12', 'A2.1', 'よかったら、{今度|こんど}の{送別会|そうべつかい}にもぜひご{参加|さんか}ください。', 'If you like, please by all means join the upcoming farewell party too.', '괜찮으시다면 이번 송별회에도 꼭 참석해 주세요.', 'confident', 'polite', 'Social Arrangements', 'Office invitation', ['よかったら'], ['G084'], ['送別会 (farewell party)']],
+  ['a21-u12', 'A2.1', '{今回|こんかい}は{残念|ざんねん}ながら{見送|みおく}りますが、また{次|つぎ}の{機会|きかい}にぜひお{願|ねが}いします。', 'Unfortunately I’ll have to pass this time, so please count me in next time!', '이번에는 아쉽지만 다음으로 미루고, 다음 기회에 꼭 함께하겠습니다.', 'confident', 'polite', 'Social Arrangements', 'Graceful refusal', ['見送る (pass on)'], ['G085'], ['機会 (opportunity)']],
+  ['a21-u12', 'A2.1', 'みんなの{都合|つごう}を{聞|き}いてから、{最終的|さいしゅうてき}な{日程|にってい}を{決|き}めよう。', 'Let’s decide the final date after asking everyone’s availability.', '모두의 일정을 물어본 뒤에 최종 날짜를 정하자.', 'confident', 'plain', 'Social Arrangements', 'Study group planning', ['意向形'], ['G084'], ['都合 (availability)']],
+];
+
+export const SENTENCES_A21_EXTRA: RawSentenceSeed[] = expandCompactSentences(RAW_A21_EXTRA);

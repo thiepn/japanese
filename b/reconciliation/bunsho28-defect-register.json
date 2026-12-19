@@ -1,0 +1,177 @@
+{
+  "product": "Bunshō — 文章",
+  "qualificationVersion": "2.8",
+  "generatedAt": "2026-11-28T20:14:00Z",
+  "workspaceProvenance": {
+    "gitRepositoryPresent": false,
+    "baselineManifestFile": "reconciliation/bunsho28-baseline-manifest.json",
+    "finalVerificationFile": "reconciliation/bunsho28-final-verification.json",
+    "auditFindingsFile": "reconciliation/bunsho28-audit-findings.json",
+    "masterSpecFileStatus": "SOURCE_UNAVAILABLE"
+  },
+  "protectedContentPreservation": {
+    "allProtectedFingerprintsUnchanged": true,
+    "protectedA1Sentences620Sha256Prefix": "3b84584d0bc8b436",
+    "courses": 10,
+    "units": 112,
+    "sentences": 5420,
+    "readings": 260,
+    "readingQuotasExact": {
+      "A1.1": 15,
+      "A1.2": 15,
+      "A2.1": 20,
+      "A2.2": 25,
+      "B1.1": 30,
+      "B1.2": 30,
+      "B2.1": 30,
+      "B2.2": 35,
+      "C1.1": 30,
+      "C1.2": 30
+    },
+    "grammarTargets": 420,
+    "grammarLessons": 112,
+    "grammarContrasts": 40,
+    "heldOutAssessmentItemsDistinct": 602,
+    "assessmentLocalPassages": 5
+  },
+  "reviewScopeDistinction": {
+    "exhaustiveAutomatedStructuralAndRuntimeVerification": {
+      "sentences": "5,420 / 5,420 (schema, furigana, Hangul, duplicate/near-duplicate, Particle Cloze solvability, Scramble tile lossless reconstruction)",
+      "readings": "260 / 260 (quotas, unit/target links, furigana, EN/KO block alignment, quiz key/option uniqueness)",
+      "grammarTargets": "420 / 420 (G001-G420 details, EN/KO parity, Korean Bridge uniqueness, linked sentence/reading existence, guided practice & independent application)",
+      "grammarLessonsAndContrasts": "112 lessons + 40 contrasts + 30 verbs + 8 adjectives in Conjugation Dojo",
+      "assessments": "602 / 602 distinct IDs + 5 assessment-local passages (isolation against full study corpus, retake freshness, 30/30 constrained grading self-consistency)"
+    },
+    "boundedEditorialSpotReview": {
+      "method": "model_assisted_structural_and_scoped_editorial_spot_review",
+      "humanNativeSpeakerSignOff": false,
+      "psychometricFieldCalibration": false,
+      "physicalMobileDeviceTesting": false,
+      "note": "Substantive linguistic spot-checks were conducted across deterministic A1.1-C1.2 samples; full 5,420-sentence native-speaker human editorial review has NOT been performed."
+    }
+  },
+  "confirmedDefects": [
+    {
+      "id": "DEF-001",
+      "severity": "medium",
+      "status": "FIXED_AND_VERIFIED",
+      "title": "Stale curriculum counts and CEFR range in index.html and public/manifest.webmanifest",
+      "filesChanged": ["index.html", "public/manifest.webmanifest"],
+      "evidenceBefore": "index.html reported 1,128 authored sentences / 68 grammar lessons / 44 readings; manifest.webmanifest reported CEFR A1.1 to A1.2.",
+      "evidenceAfter": "Both updated to verified 5,420 sentences, 112 grammar lessons (420 targets), 260 readings, 602 held-out assessment items, A1.1 through C1.2; metadata.json name preserved unchanged.",
+      "regressionTest": "src/utils/bunsho28.test.ts"
+    },
+    {
+      "id": "DEF-002",
+      "severity": "medium",
+      "status": "FIXED_AND_VERIFIED",
+      "title": "Mobile header horizontal overflow at 390x844 viewport clipping Study Now button",
+      "filesChanged": ["src/components/TopNav.tsx"],
+      "evidenceBefore": "scrollWidth exceeded 390px innerWidth in 390x844 headless Chromium.",
+      "evidenceAfter": "Compact mobile header spacing and sm+ placement of header PWAInstallButton eliminates horizontal overflow at 390x844 in both EN and KO (visually verified via b28-mobile-390-en.png and b28-mobile-390-ko.png).",
+      "regressionTest": "Playwright 390x844 EN/KO verification"
+    },
+    {
+      "id": "DEF-003",
+      "severity": "medium",
+      "status": "FIXED_AND_VERIFIED",
+      "title": "Suspended sentence cards counted in 30-day review forecast and missing direct SM-2 eventId idempotency",
+      "filesChanged": ["src/utils/srs.ts"],
+      "evidenceBefore": "getThirtyDayForecast() included suspended cards (forecastDay0Due=2 vs actualDueQueue=1); direct scheduleSentenceReview() lacked eventId idempotency and suspended preservation.",
+      "evidenceAfter": "getThirtyDayForecast() skips suspended records; scheduleSentenceReview() supports optional eventId idempotency and preserves suspended flag.",
+      "regressionTest": "src/utils/bunsho28.test.ts"
+    },
+    {
+      "id": "DEF-004",
+      "severity": "high",
+      "status": "FIXED_AND_VERIFIED",
+      "title": "185 sentences generated unsolvable Particle Cloze items and 793 sentences dropped commas in Scramble tiles",
+      "filesChanged": ["src/utils/linguistics.ts"],
+      "evidenceBefore": "generateParticleCloze() missed katakana/kana-noun particles (e.g. パンを, かばんを) and returned hardcoded options ['です','ます','か','ね'] omitting targetParticle on 185 sentences; generateScrambleTiles() dropped standalone Japanese commas (、) on 793 sentences.",
+      "evidenceAfter": "0 / 5,420 Particle Cloze failures (100% solvable with 4 unique options) and 0 / 5,420 Scramble tile reconstruction mismatches.",
+      "regressionTest": "src/utils/bunsho28.test.ts"
+    },
+    {
+      "id": "DEF-005",
+      "severity": "medium",
+      "status": "FIXED_AND_VERIFIED",
+      "title": "Backup validation accepted unsupported future schema versions (up to 99) and invalid non-ISO dates",
+      "filesChanged": ["src/utils/storage.ts"],
+      "evidenceBefore": "validateAndParseBackupJson() accepted version: 99 and dueDate: 'NOT-A-DATE' / '2026-02-30' and silently ignored corrupted grammar records.",
+      "evidenceAfter": "Restricts schema versions to integers 1-3, validates ISO calendar dates and finite numeric fields across sentence and grammar review records while preserving v1/v2/v3 compatibility.",
+      "regressionTest": "src/utils/bunsho28.test.ts"
+    },
+    {
+      "id": "DEF-006",
+      "severity": "low",
+      "status": "FIXED_AND_VERIFIED",
+      "title": "Character Inspector fabricated 8-stroke count and A1 label for all non-A1 kanji",
+      "filesChanged": ["src/utils/linguistics.ts", "src/components/CharacterPopover.tsx"],
+      "evidenceBefore": "Kanji outside the 68-kanji A1 dictionary displayed 'Strokes: 8画' and 'Common A1 Kanji character' (even on C1 kanji).",
+      "evidenceAfter": "Non-dictionary kanji return strokes: 0 (stroke row omitted in popover) and honest label 'Kanji in context' / '문맥 속 한자'.",
+      "regressionTest": "src/utils/bunsho28.test.ts"
+    },
+    {
+      "id": "DEF-007",
+      "severity": "high",
+      "status": "FIXED_AND_VERIFIED",
+      "title": "Production Service Worker failed to register when document.readyState was already 'complete' at module execution",
+      "filesChanged": ["src/main.tsx"],
+      "evidenceBefore": "Production preview (vite preview) reported navigator.serviceWorker registrations = 0 and swControlled = false because window.addEventListener('load', ...) was registered after document.readyState had already reached 'complete', breaking offline PWA boot.",
+      "evidenceAfter": "src/main.tsx invokes manageServiceWorker() immediately when document.readyState === 'complete' and falls back to a once load listener otherwise. Verified on production preview: swCheck.active = 'activated', swControlled = true, offline reload boot succeeds (onLine = false, bodyLen = 3770, has5420 = true), offline Grammar C1.2 navigation succeeds, offline KO preference persists across offline reload, and online reconnection succeeds cleanly.",
+      "regressionTest": "Playwright production preview offline PWA verification (vite preview + setOffline(true))"
+    }
+  ],
+  "documentedNonBlockingObservations": [
+    {
+      "id": "OBS-001",
+      "severity": "low",
+      "description": "One cross-level normalized duplicate sentence pair exists between protected A1.2 (a12-u10-17) and preserved A2.1 (a21-u11-b21-03): '日本料理の中で何が一番好きですか'. Preserved untouched to maintain protected A1 & 2,232 baseline hashes."
+    },
+    {
+      "id": "OBS-002",
+      "severity": "low",
+      "description": "Pre-existing multiple-choice answer-key position and option-length skew detected in reading quizzes (longest option correct 89.2%; correctIndex concentrated in indices 0-1) and unit checks (correctIndex 0:242, 1:160, 2:20, 3:0). Documented for future psychometric balancing without mutating protected records."
+    },
+    {
+      "id": "OBS-003",
+      "severity": "low",
+      "description": "package.json retains unused template packages (@google/genai, express, dotenv); verified zero imports in src/ and zero presence in dist/ production assets."
+    },
+    {
+      "id": "OBS-004",
+      "severity": "low",
+      "description": "src/utils/fsrs.ts implements exponential initialDifficulty w4 - exp(w5*(G-1)) + 1 with w5=1.2298 (clamping initial Good difficulty to floor 1.0). Preserved for existing learner snapshot stability and passing spec201.test.ts contract."
+    },
+    {
+      "id": "OBS-005",
+      "severity": "low",
+      "description": "scripts/reconcile-curriculum.ts reports unitsComplete = 82/112 solely because 30 units list a per-unit plannedReadingBudget larger than unit-pinned readings while every course's official course-level reading quota is 100% satisfied (260/260 total; readingsRemaining = 0 across all 10 courses A1.1-C1.2)."
+    }
+  ],
+  "liveBrowserAndOfflineVerification": {
+    "desktop1440x900": "Passed (Home, Study Cloze/Scramble, Grammar Academy C1.2, Reading Academy 260, Assessments Unit/Course/Proficiency tabs, Global Search Ctrl+K held-out isolation, EN/KO toggle, Settings KO; 0 console/page errors).",
+    "mobile390x844": {
+      "en": { "scrollWidth": 390, "innerWidth": 390, "overflows": false },
+      "ko": { "scrollWidth": 390, "innerWidth": 390, "overflows": false }
+    },
+    "productionOfflinePwa": {
+      "serviceWorkerActive": true,
+      "serviceWorkerControlled": true,
+      "offlineReloadBootOk": true,
+      "offlineGrammarC12NavigationOk": true,
+      "offlineLocalStoragePersistenceLang": "ko",
+      "onlineReconnectionOk": true,
+      "pageErrors": 0,
+      "a11yButtonsWithoutName": 0,
+      "offlineFontNote": "Uncached external Google Fonts unicode-range .woff2 subsets log expected net::ERR_FAILED while offline and fall back cleanly to system JP/KR fonts with zero app errors."
+    }
+  },
+  "reproductionCommands": [
+    "npm run build",
+    "npm run lint",
+    "npx tsx --test src/utils/bunsho21.test.ts src/utils/spec201.test.ts src/utils/conjugation.test.ts src/utils/bunsho25.test.ts src/utils/sentences.test.ts src/utils/bunsho26.test.ts src/utils/bunsho27.test.ts src/utils/bunsho28.test.ts",
+    "npx tsx scripts/qualify-bunsho28.ts --final"
+  ],
+  "disposition": "RELEASE_READY_WITH_DOCUMENTED_LIMITATIONS"
+}

@@ -1,0 +1,193 @@
+@layer base {
+  :root {
+    --kotoba-canvas: var(--thiepn-canvas, #F9F8F6);
+    --kotoba-surface: var(--thiepn-surface, #FFFFFF);
+    --kotoba-surface-muted: var(--thiepn-surface-muted, #F2EFEA);
+    --kotoba-border: var(--thiepn-border, #E5E1D9);
+    --kotoba-ink: var(--thiepn-ink, #1C1B19);
+    --kotoba-ink-muted: var(--thiepn-ink-muted, #5C5952);
+    --kotoba-vermilion: var(--thiepn-accent-primary, #C83E2B);
+    --kotoba-vermilion-hover: var(--thiepn-accent-primary-hover, #AE3120);
+    --kotoba-indigo: var(--thiepn-accent-secondary, #27496D);
+    --kotoba-matcha: var(--thiepn-accent-success, #2E7D5B);
+    --kotoba-ochre: var(--thiepn-accent-warning, #B57A1A);
+    --jp-scale: 1;
+  }
+
+  .dark,
+  .kotoba-module-root.dark {
+    --kotoba-canvas: var(--thiepn-canvas, #111318);
+    --kotoba-surface: var(--thiepn-surface, #1A1D24);
+    --kotoba-surface-muted: var(--thiepn-surface-muted, #222630);
+    --kotoba-border: var(--thiepn-border, #2C313E);
+    --kotoba-ink: var(--thiepn-ink, #F2F0EC);
+    --kotoba-ink-muted: var(--thiepn-ink-muted, #A4A9B4);
+    --kotoba-vermilion: var(--thiepn-accent-primary, #E45A45);
+    --kotoba-vermilion-hover: var(--thiepn-accent-primary-hover, #F06D58);
+    --kotoba-indigo: var(--thiepn-accent-secondary, #6B9FD4);
+    --kotoba-matcha: var(--thiepn-accent-success, #4FB286);
+    --kotoba-ochre: var(--thiepn-accent-warning, #E2A946);
+  }
+
+  /* Warm Sepia Book-Reading Theme (WCAG AA >= 4.5:1) */
+  [data-theme="sepia"],
+  .kotoba-module-root[data-theme="sepia"] {
+    --kotoba-canvas: #F4ECD8;
+    --kotoba-surface: #FAF5E8;
+    --kotoba-surface-muted: #EBE0C6;
+    --kotoba-border: #D6C7A9;
+    --kotoba-ink: #2B2118;
+    --kotoba-ink-muted: #5F4E3C;
+    --kotoba-vermilion: #B53624;
+    --kotoba-vermilion-hover: #992B1B;
+    --kotoba-indigo: #244566;
+    --kotoba-matcha: #276B4E;
+    --kotoba-ochre: #9A6412;
+  }
+
+  /* High-Contrast Accessibility Theme (WCAG AAA >= 7:1 on black canvas) */
+  [data-theme="high-contrast"],
+  .kotoba-module-root[data-theme="high-contrast"] {
+    --kotoba-canvas: #000000;
+    --kotoba-surface: #0D0D10;
+    --kotoba-surface-muted: #18181D;
+    --kotoba-border: #FFFFFF;
+    --kotoba-ink: #FFFFFF;
+    --kotoba-ink-muted: #E5E7EB;
+    --kotoba-vermilion: #FF6B57;
+    --kotoba-vermilion-hover: #FF8574;
+    --kotoba-indigo: #7CC4FF;
+    --kotoba-matcha: #5CE0A0;
+    --kotoba-ochre: #FFD166;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', 'Noto Sans KR', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--kotoba-canvas);
+    color: var(--kotoba-ink);
+  }
+
+  .dark body {
+    letter-spacing: 0.01em;
+  }
+}
+
+/* Harmonized surface tokens for Warm Sepia & High-Contrast across standalone & embedded hosts */
+:is(html[data-theme="sepia"], .kotoba-module-root[data-theme="sepia"]) .bg-\[\#F9F8F6\],
+:is(html[data-theme="sepia"], .kotoba-module-root[data-theme="sepia"]) .bg-\[\#F9F8F6\]\/95,
+:is(html[data-theme="sepia"], .kotoba-module-root[data-theme="sepia"]) .bg-\[\#F9F8F6\]\/70 {
+  background-color: var(--kotoba-canvas);
+}
+
+:is(html[data-theme="sepia"], .kotoba-module-root[data-theme="sepia"]) .bg-white {
+  background-color: var(--kotoba-surface);
+}
+
+:is(html[data-theme="sepia"], .kotoba-module-root[data-theme="sepia"]) .bg-\[\#F2EFEA\] {
+  background-color: var(--kotoba-surface-muted);
+}
+
+:is(html[data-theme="sepia"], .kotoba-module-root[data-theme="sepia"]) .border-\[\#E5E1D9\] {
+  border-color: var(--kotoba-border);
+}
+
+:is(html[data-theme="sepia"], .kotoba-module-root[data-theme="sepia"]) .text-\[\#1C1B19\] {
+  color: var(--kotoba-ink);
+}
+
+:is(html[data-theme="sepia"], .kotoba-module-root[data-theme="sepia"]) .text-\[\#5C5952\] {
+  color: var(--kotoba-ink-muted);
+}
+
+:is(html[data-theme="high-contrast"], .kotoba-module-root[data-theme="high-contrast"]) .dark\:bg-\[\#111318\],
+:is(html[data-theme="high-contrast"], .kotoba-module-root[data-theme="high-contrast"]) .dark\:bg-\[\#111318\]\/95 {
+  background-color: #000000;
+}
+
+:is(html[data-theme="high-contrast"], .kotoba-module-root[data-theme="high-contrast"]) .dark\:bg-\[\#1A1D24\] {
+  background-color: #0B0B0E;
+}
+
+:is(html[data-theme="high-contrast"], .kotoba-module-root[data-theme="high-contrast"]) .dark\:bg-\[\#222630\] {
+  background-color: #16161C;
+}
+
+:is(html[data-theme="high-contrast"], .kotoba-module-root[data-theme="high-contrast"]) .dark\:border-\[\#2C313E\] {
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+:is(html[data-theme="high-contrast"], .kotoba-module-root[data-theme="high-contrast"]) .dark\:text-\[\#F2F0EC\] {
+  color: #FFFFFF;
+}
+
+:is(html[data-theme="high-contrast"], .kotoba-module-root[data-theme="high-contrast"]) .dark\:text-\[\#A4A9B4\] {
+  color: #E2E6EC;
+}
+
+:is(html[data-theme="high-contrast"], .kotoba-module-root[data-theme="high-contrast"]) :focus-visible {
+  outline: 2px solid #FFD166;
+  outline-offset: 2px;
+}
+
+/* Keyboard keycap styling (clean hairline, never pill badges) */
+.kbd-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.4rem;
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.25rem;
+  border: 1px solid var(--kotoba-border);
+  background-color: var(--kotoba-surface-muted);
+  color: var(--kotoba-ink);
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.6875rem;
+  line-height: 1.2;
+}
+
+.font-display {
+  font-family: 'Fraunces', 'Noto Sans JP', 'Noto Sans KR', Georgia, serif;
+}
+
+.font-jp {
+  font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+  font-feature-settings: "palt" 0;
+}
+
+.font-ko {
+  font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+}
+
+.font-mono-nums {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.jp-scaled {
+  font-size: calc(1em * var(--jp-scale, 1));
+}
+
+ruby {
+  ruby-align: center;
+}
+
+rt {
+  font-size: 0.52em;
+  line-height: 1.1;
+  color: var(--kotoba-ink-muted);
+  user-select: none;
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid var(--kotoba-vermilion);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

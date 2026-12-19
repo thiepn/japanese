@@ -1,0 +1,18 @@
+{
+  "generatedAt": "2026-12-05T16:34:08.310Z",
+  "resolvedDefects": [
+    "P0: Removed Space/Enter auto-grading on revealed flashcards; Space/Enter now reveal-only, explicit 1–4 grades, guarded by IME/modifier/repeat/overlay/interactive target checks.",
+    "P0: Replaced unguarded flashcard touch swipe grading with opt-in swipeGradingEnabled (default false) and vertical-scroll/selection/multi-touch/interactive-child guards.",
+    "P0: Added idempotent stable attempt IDs (buildStableAttemptId) and deduplication in App handlers + StudyView/PracticeView/ReviewHubView/ReadingAcademyView.",
+    "P0: Added immediate stale-feedback invalidation when learner edits answers in StudyView and PracticeView.",
+    "P0: Added monotonic audio generation tokens, onError vs onEnd separation, and route/unmount speech cleanup across StudyView, ReadingAcademyView, PracticeView, CharacterPopover, and App.",
+    "P1: Consolidated duplicate StudyView format switcher into a single grouped select and persisted durable practice/reading/mixed preferences.",
+    "P1: Added accessible Escape/focus-trap/focus-restoration semantics to ShortcutModal, CharacterPopover, and GlobalSearchModal.",
+    "P1: Added browser Back/Forward history synchronization, Learn workspace memory, and Settings temporary utility navigation preserving returnStack.",
+    "P1: Upgraded GlobalSearchModal with preserved query + Clear, Japanese reading body search, Personal Texts rendering & opening, exact sentence ID highlight/scroll in Library, visible-vs-total counts + Show More, and arrow-key navigation.",
+    "P1: Removed silent empty-filter fallbacks in PracticeView and ReadingAcademyView and added mobile shelf-to-detail flow with Back to Reading Shelf.",
+    "P1: Completed resumable session checkpoints across Study, Mixed Retrieval, Interactive Dialogues, Reading, Standalone Grammar, and Course Assessments.",
+    "P1: Closed all educational acceptance defects: 0 invalid CURATED_SENTENCE_ALTERNATIVES keys, 100/100 qualifying dialogues, 0 polluted cloze expectedAnswers, 0 artificial さらに、それでも reading production splices, 2 inverted B2-C1 reading quiz correctIndex bugs fixed + 15 balanced B2-C1 overrides, expanded held-out isolation audit.",
+    "P2: Replaced ReviewHubView 20-item mistake cap with paginated full history, search/academy filters, and contextual skill retry routing; updated package.json, README.md, and metadata.json."
+  ]
+}

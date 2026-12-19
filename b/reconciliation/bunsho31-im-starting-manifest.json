@@ -1,0 +1,23 @@
+{
+  "generatedAt": "2026-12-01T17:23:29.869Z",
+  "phase": "bunsho_31_interaction_maturity_starting_baseline",
+  "counts": {
+    "sentences": 5420,
+    "readings": 260,
+    "grammarLessons": 112,
+    "contextualGrammarCloze": 440,
+    "transformations": 439,
+    "variations": 233,
+    "interactiveDialogues": 100,
+    "qualifyingInteractiveDialogues": 94,
+    "readingProduction": 260,
+    "curatedTranslationKeys": 15,
+    "validCuratedTranslationKeys": 0
+  },
+  "fingerprints": {
+    "sentencesA1First620Prefix16": "3b84584d0bc8b436",
+    "sentencesAllSha256": "99fe5f51dfade014e245bd7b3c7b7fd8eb8828979624babc77b7f7c9f620c24b",
+    "readingBodySha256": "b6f78cebe57c27f2f39599270b11b71929e42d83d85743563d83c4a4a26795d5",
+    "grammarLessonsPrefix16": "155727d140adf694"
+  }
+}

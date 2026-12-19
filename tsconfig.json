@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "types": ["node", "vite/client", "vite-plugin-pwa/client"],
+    "skipLibCheck": true,
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": false,
+    "strictNullChecks": true,
+    "allowImportingTsExtensions": true,
+    "noEmit": true
+  },
+  "include": [
+    "*.tsx",
+    "*.ts",
+    "k/src/module/index.ts",
+    "b/src/convergence/BunshoEmbeddedView.tsx",
+    "t/src/convergence/embeddedRoot.tsx"
+  ]
+}

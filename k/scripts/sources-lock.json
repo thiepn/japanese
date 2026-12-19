@@ -1,0 +1,74 @@
+{
+  "lockVersion": "2.0.0",
+  "contentVersion": "2026.12.2",
+  "verifiedAt": "2026-12-06T18:05:00Z",
+  "sources": [
+    {
+      "id": "jmdict-examples-eng",
+      "name": "EDRDG JMdict (with Tatoeba/Tanaka examples)",
+      "filename": "jmdict-examples-eng.json.tgz",
+      "pinnedVersion": "3.6.2+20261116213322",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://github.com/scriptin/jmdict-simplified/releases/download/3.6.2%2B20261116213322/jmdict-examples-eng-3.6.2+20261116213322.json.tgz",
+      "sha256": "a51fa6851cd96ca538d1324626e4bba8adcfddd18e510da00420721eac811731",
+      "extract": "tar -xzf"
+    },
+    {
+      "id": "kanjidic2-en",
+      "name": "EDRDG KANJIDIC2",
+      "filename": "kanjidic2-en.json.tgz",
+      "pinnedVersion": "3.6.2+20261116213322",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://github.com/scriptin/jmdict-simplified/releases/download/3.6.2%2B20261116213322/kanjidic2-en-3.6.2+20261116213322.json.tgz",
+      "sha256": "c1d6b71be1d823886caece72e7ba0ba717b9bb53ea8660f509a83f364c5ff1cb",
+      "extract": "tar -xzf"
+    },
+    {
+      "id": "kradfile",
+      "name": "EDRDG KRADFILE",
+      "filename": "kradfile.json.tgz",
+      "pinnedVersion": "3.6.2+20261116213322",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://github.com/scriptin/jmdict-simplified/releases/download/3.6.2%2B20261116213322/kradfile-3.6.2+20261116213322.json.tgz",
+      "sha256": "ec11a6911798729d18ae7157f89ce65c00f305a9fe99450885f9431feba8a2ba",
+      "extract": "tar -xzf"
+    },
+    {
+      "id": "kanjivg",
+      "name": "KanjiVG Stroke Order SVG XML",
+      "filename": "kanjivg.xml.gz",
+      "pinnedVersion": "r20260714",
+      "license": "CC-BY-SA-3.0",
+      "url": "https://github.com/KanjiVG/kanjivg/releases/download/r20260714/kanjivg-20260714.xml.gz",
+      "sha256": "d4a8e5e11533fe6a5d81a158b2c153964322641d2982c90a919461f3c06dca6b"
+    },
+    {
+      "id": "unicode-unihan",
+      "name": "Unicode Unihan Database (Variants & Readings)",
+      "filename": "Unihan.zip",
+      "pinnedVersion": "UCD-17.0.0-snapshot-2026-12-06",
+      "license": "Unicode-3.0",
+      "url": "https://www.unicode.org/Public/17.0.0/ucd/Unihan.zip",
+      "sha256": "4c93ea9c1f636451729a840978f1667a53886af37ba854fdcce109721c63d43e",
+      "extract": "unzip -o -q Unihan.zip Unihan_Variants.txt Unihan_Readings.txt -d unihan"
+    },
+    {
+      "id": "ko-wiktionary-extract",
+      "name": "Korean Wiktionary Extract (Kaikki.org)",
+      "filename": "ko-extract.jsonl.gz",
+      "pinnedVersion": "kaikki-ko-2026-12-06",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://kaikki.org/dictionary/downloads/ko/ko-extract.jsonl.gz",
+      "sha256": "7ce75eec9ac9d198a510eb9db57e1831810bba941099d3580ae59a7b026aaec1"
+    },
+    {
+      "id": "en-wiktionary-korean",
+      "name": "English Wiktionary Korean Extract (Kaikki.org)",
+      "filename": "enwikt-ko.jsonl.gz",
+      "pinnedVersion": "kaikki-en-ko-2026-12-06",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://kaikki.org/dictionary/Korean/kaikki.org-dictionary-Korean.jsonl.gz",
+      "sha256": "2bf0aeac466458f2621e0ecfdd72b7b5b00a90c0e775443d55d369d6dab5ea83"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "generatedAt": "2026-12-05T16:34:08.310Z",
+  "version": "3.1.1",
+  "canonicalBaselineUnchanged": true,
+  "counts": {
+    "courses": 10,
+    "units": 112,
+    "sentences": 5420,
+    "readings": 260,
+    "grammarTargets": 420,
+    "grammarLessons": 112,
+    "grammarContrasts": 40,
+    "preservedA1Dialogues": 20,
+    "heldOutAssessmentItems": 547
+  }
+}

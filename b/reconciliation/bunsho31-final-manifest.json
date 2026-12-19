@@ -1,0 +1,141 @@
+{
+  "generatedAt": "2026-12-05T16:34:08.133Z",
+  "version": "3.1.0",
+  "primaryDestinations": [
+    {
+      "id": "today",
+      "en": "Today",
+      "ko": "오늘"
+    },
+    {
+      "id": "learn",
+      "en": "Learn",
+      "ko": "학습"
+    },
+    {
+      "id": "practice",
+      "en": "Practice",
+      "ko": "연습"
+    },
+    {
+      "id": "review",
+      "en": "Review",
+      "ko": "복습"
+    },
+    {
+      "id": "library",
+      "en": "Library",
+      "ko": "서재"
+    }
+  ],
+  "canonicalProtectedBaseline": {
+    "courses": 10,
+    "units": 112,
+    "sentences": 5420,
+    "sentencesA1First620Prefix16": "3b84584d0bc8b436",
+    "sentencesAllSha256": "99fe5f51dfade014e245bd7b3c7b7fd8eb8828979624babc77b7f7c9f620c24b",
+    "readings": 260,
+    "readingBodySha256": "85911380cae60e4532b5f2d87b447f6b5577995e830c9ed01473c8e7683d5288",
+    "grammarTargets": 420,
+    "grammarLessons": 112,
+    "grammarLessonsPrefix16": "075413b00f622a2d",
+    "grammarContrasts": 40,
+    "preservedA1Dialogues": 20,
+    "heldOutUnitItems": 422,
+    "heldOutCourseItems": 60,
+    "heldOutPlacementItems": 25,
+    "baselineHashesVerifiedUnchanged": true
+  },
+  "activityEligibilityMatrix": {
+    "canonicalTotals": {
+      "sentences": 5420,
+      "grammarTargets": 420,
+      "readings": 260,
+      "units": 112,
+      "courses": 10
+    },
+    "sentenceFormatEligibility": {
+      "flashcard": {
+        "eligible": 5420,
+        "total": 5420,
+        "pct": 100
+      },
+      "listening_first": {
+        "eligible": 5420,
+        "total": 5420,
+        "pct": 100
+      },
+      "particle_cloze": {
+        "eligible": 5420,
+        "total": 5420,
+        "pct": 100
+      },
+      "sentence_scramble": {
+        "eligible": 5420,
+        "total": 5420,
+        "pct": 100
+      },
+      "scramble_with_curated_flexible_alt": {
+        "eligible": 251,
+        "total": 5420,
+        "pct": 4.6
+      },
+      "typed_recall": {
+        "eligible": 5420,
+        "total": 5420,
+        "pct": 100
+      },
+      "dictation": {
+        "eligible": 5420,
+        "total": 5420,
+        "pct": 100
+      },
+      "bidirectional_translation": {
+        "eligible": 4292,
+        "total": 5420,
+        "pct": 79.2
+      },
+      "listening_comprehension": {
+        "eligible": 4292,
+        "total": 5420,
+        "pct": 79.2
+      }
+    },
+    "sentenceProductionEligibility": {
+      "totalSentences": 5420,
+      "safeCommaOmissionEligible": 4163,
+      "commaOmissionBlockedCount": 1257,
+      "curatedNonOrthographicAlternativeCount": 337
+    },
+    "grammarActivityCoverage": {
+      "guidedPracticeTargets": 420,
+      "errorCorrectionTargets": 420,
+      "contrastiveDrillsCount": 80,
+      "contextualGrammarClozeItems": 440,
+      "grammarClozeDistinctTargets": 420,
+      "coursesCoveredByGrammarCloze": 10,
+      "pragmaticTransformations": 233,
+      "authoredContextualTransformations": 233,
+      "verifiedMorphologicalTransformations": 206,
+      "totalTransformations": 439,
+      "sentenceVariations": 233,
+      "interactiveDialogueScenarios": 100,
+      "coursesCoveredByInteractiveDialogues": 10
+    },
+    "readingActivityCoverage": {
+      "intensiveAndExtensivePassages": 260,
+      "comprehensionQuizPassages": 260,
+      "productionTaskPassages": 260,
+      "persistedPassageSpecificProductionPassages": 260,
+      "advancedB2C1Passages": 125,
+      "advancedB2C1WithAtLeast2Questions": 125
+    },
+    "unitWorkspaceCoverage": {
+      "totalUnits": 112,
+      "unitsWithCanonicalSentences": 112,
+      "unitsWithGrammarTargets": 112,
+      "unitsWithDirectReadings": 112,
+      "unitsWithDirectOrSharedReadings": 112
+    }
+  }
+}

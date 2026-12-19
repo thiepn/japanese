@@ -1,0 +1,6 @@
+{
+  "name": "Bunshō — Japanese Sentence Immersion (A1.1–A1.2)",
+  "description": "Local-first Japanese sentence, grammar, reading, and active production academy covering CEFR A1.1 through C1.2 in English and Korean with 5,420 authored sentences, 112 curriculum units, 420 grammar targets, 260 graded readings, SM-2 and FSRS-4.5 spaced repetition, and 602 held-out assessment items.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
