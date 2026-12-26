@@ -386,3 +386,26 @@ html[data-unified] [data-testid="top-nav-header"] {
     object-position: 70% 50%;
   }
 }
+
+/* R72: unified path uses the existing typography and surface palette. */
+.jp-path { margin: 1.3rem 0 1.8rem; }
+.jp-path-head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.8rem; }
+.jp-path-head h2 { margin:0; }
+.jp-focus-control { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem; font-size:.875rem; }
+.jp-focus-control select,.jp-focus-control button { border:1px solid var(--border,#ddd4c6); border-radius:.5rem; padding:.4rem .65rem; background:transparent; color:inherit; }
+.jp-focus-control button:disabled { opacity:.55; cursor:default; }
+.jp-path-summary { margin:.55rem 0 .85rem; font-size:.875rem; }
+.jp-path-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr)); gap:.7rem; }
+.jp-path-card { text-align:left; border:1px solid #dfd6c7; border-radius:1rem; padding:.85rem; background:#fcfbf7; color:#292621; display:flex; flex-direction:column; gap:.5rem; min-width:0; }
+.dark .jp-path-card { background:#171d28; color:#f2f0ea; border-color:#384253; }
+.jp-path-card:hover { border-color:#c83e2b; }
+.jp-path-card:focus-visible,.jp-focus-control button:focus-visible { outline:2px solid #c83e2b; outline-offset:3px; }
+.jp-path-card-title,.jp-path-card-bottom {display:flex; align-items:center; justify-content:space-between; gap:.5rem;}
+.jp-path-card-title strong {font-size:1rem;}
+.jp-path-card-title span,.jp-path-value small,.jp-path-card-bottom,.jp-path-next,.jp-path-card>span:last-child {font-size:.875rem;}
+.jp-path-value {font-size:1rem;font-weight:600; display:flex; align-items:baseline; gap:.35rem; flex-wrap:wrap;}
+.jp-path-value small {font-weight:400;}
+.jp-path-card progress {width:100%;height:.45rem;accent-color:#477869;}
+.jp-path-next {overflow-wrap:anywhere;}
+.jp-path-card-bottom {margin-top:auto;}
+.jp-path-card-bottom>span{display:flex;align-items:center;gap:.3rem;}

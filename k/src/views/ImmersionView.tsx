@@ -71,7 +71,8 @@ export const ImmersionView: React.FC = () => {
   } = useKotoba();
 
   const isKo = preferences.uiLanguage === 'ko';
-  const [subTab, setSubTab] = useState<ImmersionSubTab>('series');
+  const tabs=useRef<HTMLDivElement>(null)
+  const [subTab, setSubTab] = useState<ImmersionSubTab>(()=>new URLSearchParams(location.search).get('tab')==='personal'?'personal':'series');
   const [passages, setPassages] = useState<ReadingPassage[]>([]);
   const [loadingPassages, setLoadingPassages] = useState(true);
   const [selectedLevel, setSelectedLevel] = useState<CEFRLevel>(preferences.selectedLevel);
@@ -87,6 +88,20 @@ export const ImmersionView: React.FC = () => {
   const [revealedFuriganaIdx, setRevealedFuriganaIdx] = useState<Set<string>>(new Set());
   const [quizAnswer, setQuizAnswer] = useState<number | null>(null);
 
+  React.useLayoutEffect(()=>{
+    const row=tabs.current
+    if(!row)return
+    function reveal(){
+      const item=row?.querySelector<HTMLElement>('[aria-pressed=true]')
+      if(!row||!item)return
+      const r=row.getBoundingClientRect(), i=item.getBoundingClientRect()
+      if(i.left<r.left||i.right>r.right)row.scrollLeft+=i.left-r.left-(r.width-i.width)/2
+    }
+    const observer=new ResizeObserver(reveal)
+    observer.observe(row)
+    reveal()
+    return ()=>observer.disconnect()
+  },[subTab])
   // V3 Personal Immersion & Subtitle Studio state
   const [activeDocId, setActiveDocId] = useState<string | null>(null);
   const [personalTitle, setPersonalTitle] = useState(isKo ? '교토 도서관 메모' : 'Kyoto Library Note');
@@ -215,9 +230,13 @@ export const ImmersionView: React.FC = () => {
     [activeDocId, savedTexts]
   );
 
+  const analysisRun=useRef(0)
+  const [fileError,fileFailed]=useState(false)
   const handleAnalyzePersonalText = async (overrideText?: string) => {
+    const run=++analysisRun.current
     await Promise.all(LEVELS.map((l) => ensureLevelLoaded(l)));
-    const targetText = overrideText ?? personalText;
+    if(run!==analysisRun.current)return
+    const targetText = overrideText ?? personalText.slice(0,60000);
     const lookup = contentService.buildTokenizerLookup();
     const spans = tokenizeJapaneseText(targetText, lookup, 8, activeDoc?.tokenOverrides);
     setAnalyzedSpans(spans);
@@ -237,7 +256,7 @@ export const ImmersionView: React.FC = () => {
   useEffect(() => {
     if (subTab === 'personal' && tokenizerReady && analyzedSpans.length === 0 && personalText.trim()) {
       const lookup = contentService.buildTokenizerLookup();
-      setAnalyzedSpans(tokenizeJapaneseText(personalText, lookup, 8, activeDoc?.tokenOverrides));
+      setAnalyzedSpans(tokenizeJapaneseText(personalText.slice(0,60000), lookup, 8, activeDoc?.tokenOverrides));
     }
   }, [subTab, tokenizerReady, analyzedSpans.length, personalText, activeDoc?.tokenOverrides]);
 
@@ -333,7 +352,7 @@ export const ImmersionView: React.FC = () => {
       subtitleCues: subtitleCues.length > 0 ? subtitleCues : undefined,
       tokenOverrides: activeDoc?.tokenOverrides,
       readingProgressPct: activeDoc?.readingProgressPct ?? 0,
-      scrollPosition: 0,
+      scrollPosition: activeDoc?.scrollPosition ?? 0,
       minedIds: activeDoc?.minedIds ?? [],
       createdAt: activeDoc?.createdAt || now,
       updatedAt: now,
@@ -346,17 +365,26 @@ export const ImmersionView: React.FC = () => {
   const handleImportTextOrSubtitle = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    e.target.value=''
+    const run=++analysisRun.current
+    fileFailed(false)
+    if(file.size>8*1024*1024){fileFailed(true);return}
     const lower = file.name.toLowerCase();
     const reader = new FileReader();
+    reader.onerror=()=>{if(run===analysisRun.current)fileFailed(true)}
     reader.onload = () => {
-      if (typeof reader.result !== 'string') return;
+      if(run!==analysisRun.current||typeof reader.result!=='string')return
+      const subtitle=lower.endsWith('.srt')||lower.endsWith('.vtt')
+      const parsedFile=subtitle?parseSubtitleFile(reader.result):null
+      if(!reader.result.trim()||reader.result.includes('\0')||(parsedFile&&!parsedFile.cues.length)){fileFailed(true);return}
       setActiveDocId(null);
+      setSelectedSpan(null);setCueSearch('');
       if (lower.endsWith('.srt') || lower.endsWith('.vtt')) {
-        const parsed = parseSubtitleFile(reader.result);
+        const parsed = parsedFile!;
         setPersonalTitle(file.name.replace(/\.(srt|vtt)$/i, ''));
         setDocKind(parsed.kind);
         setSubtitleCues(parsed.cues);
-        setPersonalText(parsed.plainText.slice(0, 60000));
+        setPersonalText(parsed.plainText);
         setActiveCueIdx(parsed.cues.length > 0 ? 0 : null);
         setAnalyzedSpans([]);
         setMinedNotice(
@@ -369,7 +397,7 @@ export const ImmersionView: React.FC = () => {
         setDocKind('text');
         setSubtitleCues([]);
         setActiveCueIdx(null);
-        setPersonalText(reader.result.slice(0, 60000));
+        setPersonalText(reader.result);
         setAnalyzedSpans([]);
       }
     };
@@ -404,7 +432,7 @@ export const ImmersionView: React.FC = () => {
     <div className={zenMode ? 'mx-auto max-w-3xl space-y-6' : 'space-y-6'}>
       {/* Sub-tabs */}
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E1D9] pb-4 dark:border-[#2C313E]">
-        <div className="skill-switcher" role="group" aria-label={isKo?"읽기":"Reading"}>
+        <div ref={tabs} className="skill-switcher" role="group" aria-label={isKo?"읽기":"Reading"}>
           <button
             type="button"
             aria-pressed={subTab==='series'} onClick={() => setSubTab('series')}
@@ -892,10 +920,12 @@ export const ImmersionView: React.FC = () => {
                 </div>
               </div>
 
+              {fileError&&<p role="alert">{isKo?'파일을 읽을 수 없습니다. 8 MiB 이하의 TXT, SRT, VTT 파일을 선택하세요.':document.documentElement.lang==='de'?'Datei nicht lesbar. TXT, SRT oder VTT bis 8 MiB wählen.':'Cannot read file. Choose TXT, SRT or VTT up to 8 MiB.'}</p>}
+              {personalText.length>60000&&<p role="status">{isKo?'전체 문서를 저장할 수 있습니다. 분석은 처음 60,000자로 제한됩니다.':document.documentElement.lang==='de'?'Speichern umfasst den ganzen Text. Analyse bis 60.000 Zeichen.':'Save keeps the whole document. Analysis covers the first 60,000 characters.'}</p>}
               <textarea
                 rows={4}
                 value={personalText}
-                onChange={(e) => setPersonalText(e.target.value)}
+                onChange={(e) => {analysisRun.current++;setPersonalText(e.target.value);setAnalyzedSpans([]);setSelectedSpan(null)}}
                 data-testid="personal-reader-textarea"
                 placeholder={t.immersion.pastePlaceholder}
                 className="mt-3 w-full rounded-lg border border-[#E5E1D9] bg-[#F9F8F6] p-3 font-jp text-sm text-[#1C1B19] focus:border-[#27496D] focus:outline-none dark:border-[#2C313E] dark:bg-[#222630] dark:text-[#F2F0EC]"
@@ -1081,8 +1111,8 @@ export const ImmersionView: React.FC = () => {
                               </div>
                               {lex && (
                                 <p className="mt-0.5 text-xs text-[#5C5952] dark:text-[#A4A9B4]">
-                                  {lex.senses[0]?.en?.slice(0, 3).join('; ')}
-                                  {lex.senses[0]?.ko?.length ? ` · ${lex.senses[0].ko.slice(0, 2).join(', ')}` : ''}
+                                  {lex.senses[lex.instructionSense??0]?.en?.slice(0, 3).join('; ')}
+                                  {lex.senses[lex.instructionSense??0]?.ko?.length ? ` · ${lex.senses[0].ko.slice(0, 2).join(', ')}` : ''}
                                 </p>
                               )}
                             </div>
@@ -1484,7 +1514,7 @@ export const ImmersionView: React.FC = () => {
                         type="button"
                         disabled={alreadyEnrolled}
                         onClick={async () => {
-                          await activateEntityForStudy('lexeme', target.id, 0);
+                          await activateEntityForStudy('lexeme', target.id);
                           setEnrolledIds((prev) => new Set(prev).add(target.id));
                         }}
                         className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap ${

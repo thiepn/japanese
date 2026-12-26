@@ -1,18 +1,19 @@
 {
   "name": "thiepn-japanese",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.5.1-rc.73",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "node fonts.mjs && node crosswalk.mjs && node --import tsx prepare.mjs && vite build",
     "check": "tsc --noEmit",
     "preview": "vite preview",
-    "test": "node --import tsx --test t/src/convergence/convergence.test.ts b/src/utils/p05ContractAlignment.test.ts b/src/utils/p05GrammarCoreAlignment.test.ts k/src/convergence/convergence.test.ts k/src/engine/engine.test.ts daily.test.ts round.test.ts",
+    "test": "node --import tsx --test t/src/convergence/convergence.test.ts b/src/utils/p05ContractAlignment.test.ts b/src/utils/p05GrammarCoreAlignment.test.ts k/src/convergence/convergence.test.ts k/src/engine/engine.test.ts daily.test.ts round.test.ts backupSafety.test.ts reading.test.mjs lexical51.test.mjs a2-r1.test.mjs a2-r2.test.mjs a2-r3.test.mjs a2-r4.test.mjs b1-r5.test.mjs b1-r6.test.mjs b1-r7.test.mjs",
     "smoke": "node restored-smoke.mjs && node shared-smoke.mjs && node entity-smoke.mjs",
     "start": "vite preview --host 127.0.0.1 --port 42837 --strictPort",
     "smoke:r2": "npm run smoke && npm run smoke:c04 && node mixed-flow.mjs && node knowledge-flow.mjs && node advanced-flow.mjs",
     "smoke:c04": "node journeys.mjs && node review-flow.mjs && node reader-flow.mjs && node c04-smoke.mjs && node unified-flow.mjs",
+    "test:c05": "node --import tsx k/c05-lexical.mjs && node --import tsx disclosure-flow.mjs && node grammar-disclosure.mjs && node backup-browser.mjs && node viewport-flow.mjs && node subtitle-flow.mjs && node --import tsx reading-flow.mjs",
     "test:five": "node --import tsx five-flow.mjs",
     "test:isolation": "cd b && node --import tsx --test --test-name-pattern \"held-out assessment isolation\" src/utils/bunsho27.test.ts"
   },

@@ -1,3 +1,4 @@
+import contextualWords from '../engine/kanjiR69Words.json';
 import React, { useEffect, useMemo, useState } from 'react';
 import { CheckCircle2, AlertTriangle, Plus, Sparkles, X, Columns2 } from 'lucide-react';
 import { useKotoba } from '../context/KotobaContext';
@@ -23,6 +24,8 @@ export const KanjiDetailModal: React.FC = () => {
 
   const [strokes, setStrokes] = useState<string[]>([]);
   const [strokesLoading, setStrokesLoading] = useState(false);
+  const [loadingWords, setLoadingWords] = useState(false);
+  const [wordRevision, setWordRevision] = useState(0);
   const [addedNotice, setAddedNotice] = useState<string | null>(null);
 
   const kanji = inspectedKanjiLiteral ? contentService.kanjiByLiteral.get(inspectedKanjiLiteral) : undefined;
@@ -66,7 +69,7 @@ export const KanjiDetailModal: React.FC = () => {
       memoryTargets,
       knownK
     ).slice(0, 8);
-  }, [kanji, memoryTargets]);
+  }, [kanji, memoryTargets, wordRevision]);
 
   const keisei = useMemo(
     () => (kanji ? getKeiseiBreakdown(kanji, contentService.kanjiByLiteral) : null),
@@ -81,6 +84,7 @@ export const KanjiDetailModal: React.FC = () => {
   if (!inspectedKanjiLiteral || !kanji) return null;
 
   const isKo = preferences.uiLanguage === 'ko';
+  const wordExamples = (contextualWords as Record<string, {word:string;reading:string;en:string;ko:string;de:string}[]>)[kanji.literal] || [];
   const relatedVocab = recommendVocabForKanji(kanji, contentService.vocabById, preferences.selectedLevel);
   const kanjiTargets = memoryTargets.filter((m) => m.entityId === kanji.id);
 
@@ -92,7 +96,7 @@ export const KanjiDetailModal: React.FC = () => {
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
-      role="dialog"
+      role="dialog" data-reference-detail="" data-reference-id={kanji.id}
       aria-modal="true"
       aria-label={`Kanji ${kanji.literal}`}
       onClick={() => setInspectedKanjiLiteral(null)}
@@ -499,6 +503,15 @@ export const KanjiDetailModal: React.FC = () => {
           </div>
         </div>
 
+        {wordExamples.length > 0 && <section className="mt-5 space-y-2">
+          <h3 className="text-sm font-semibold">{isKo ? '단어 속 실제 읽기' : preferences.uiLanguage === 'de' ? 'Lesungen im Wortkontext' : 'Readings in real words'}</h3>
+          <p className="text-xs text-stone-600 dark:text-slate-400">{isKo ? '단어 전체의 읽기입니다. 한 글자의 음독·훈독을 모든 단어에 그대로 적용할 수는 없습니다.' : preferences.uiLanguage === 'de' ? 'Dies sind Ganzwortlesungen, keine Regeln für jede Verwendung des Kanji.' : 'These are whole-word readings, not rules that predict every use of the character.'}</p>
+          <div className="grid gap-2 sm:grid-cols-2">{wordExamples.map(w => <div key={w.word} className="rounded-lg border border-[#E5E1D9] dark:border-[#2C313E] p-2.5">
+            <div lang="ja" className="font-jp font-semibold">{w.word} <span className="text-xs font-normal text-stone-500">{w.reading}</span></div>
+            <div className="text-xs text-stone-600 dark:text-slate-300">{w[preferences.uiLanguage]}</div>
+          </div>)}</div>
+          <p className="text-[11px] text-stone-500">{isKo ? '참고 예시 · 자동 채점 어휘 아님' : preferences.uiLanguage === 'de' ? 'Referenzbeispiele · keine zusätzlichen bewerteten Wörter' : 'Reference examples · not additional graded vocabulary'}</p>
+        </section>}
         {/* Connected Vocabulary */}
         <div className="mt-5">
           <h3 className="text-sm font-semibold text-[#1C1B19] dark:text-[#F2F0EC]">
@@ -524,7 +537,7 @@ export const KanjiDetailModal: React.FC = () => {
                       {v.primaryReading}
                     </span>
                     <div className="mt-0.5 truncate text-xs text-[#5C5952] dark:text-[#A4A9B4]">
-                      {isKo ? v.senses[0]?.ko[0] || v.senses[0]?.en[0] : v.senses[0]?.en[0]}
+                      {isKo ? (v.senses.find(s => s.index === (v.instructionSense ?? 0)) || v.senses[0])?.ko[0] || (v.senses.find(s => s.index === (v.instructionSense ?? 0)) || v.senses[0])?.en[0] : preferences.uiLanguage === "de" ? (v.senses.find(s => s.index === (v.instructionSense ?? 0)) || v.senses[0])?.de || (v.senses.find(s => s.index === (v.instructionSense ?? 0)) || v.senses[0])?.en[0] : (v.senses.find(s => s.index === (v.instructionSense ?? 0)) || v.senses[0])?.en[0]}
                     </div>
                   </div>
                   <span className="text-xs font-medium text-[#27496D] dark:text-[#6B9FD4]">{v.level}</span>
@@ -533,11 +546,14 @@ export const KanjiDetailModal: React.FC = () => {
             ) : (
               <p className="text-xs text-[#5C5952] dark:text-[#A4A9B4]">
                 {isKo
-                  ? '상위 레벨 어휘 팩을 불러오면 이 한자의 용례가 표시됩니다.'
-                  : 'Load higher-level vocabulary packs to view additional compounds for this character.'}
+                  ? '현재 불러온 어휘에서 연결된 단어가 없습니다.'
+                  : 'No matching word in the loaded courses.'}
               </p>
             )}
           </div>
+          {kanji.exampleVocabIds.some(id => !contentService.vocabById.has(id)) && <button type="button" disabled={loadingWords} onClick={async () => {
+            setLoadingWords(true); try { await contentService.loadAllCuratedVocab(); setWordRevision(v => v+1); } catch { setAddedNotice(isKo ? '어휘를 불러올 수 없습니다.' : preferences.uiLanguage === 'de' ? 'Wortschatz konnte nicht geladen werden.' : 'Unable to load vocabulary.'); } finally { setLoadingWords(false); }
+          }} className="mt-2 text-xs px-3 py-2 rounded-lg border border-[#E5E1D9] dark:border-[#2C313E] disabled:opacity-50">{loadingWords ? (isKo ? '불러오는 중…' : preferences.uiLanguage === 'de' ? 'Laden…' : 'Loading…') : (isKo ? '모든 과정의 연결 어휘 보기' : preferences.uiLanguage === 'de' ? 'Verknüpfte Wörter aller Kurse laden' : 'Load linked words from all courses')}</button>}
           {attestedCompounds.length > 0 && (
             <div className="mt-4">
               <div className="flex items-center justify-between gap-2">

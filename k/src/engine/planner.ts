@@ -1,3 +1,4 @@
+import {currentProgress} from '../engine/lessonRevision';
 import type { CEFRLevel, CurriculumData, KanjiEntry, LexicalEntry } from '../types/content';
 import type {
   ConfusionRecord,
@@ -178,7 +179,7 @@ export function buildAdaptiveDailyPlan(params: {
       let found: { id: string; en: string; ko: string } | null = null;
       for (const u of lvlData.units) {
         for (const l of u.lessons) {
-          const lp = progressMap.get(l.id);
+          const lp = currentProgress(l, progressMap.get(l.id));
           if (lp && lp.status === 'in-progress') {
             found = { id: l.id, en: `${lvlData.level} · ${l.titleEn}`, ko: `${lvlData.level} · ${l.titleKo}` };
             break;
@@ -189,7 +190,7 @@ export function buildAdaptiveDailyPlan(params: {
       if (!found) {
         for (const u of lvlData.units) {
           for (const l of u.lessons) {
-            const lp = progressMap.get(l.id);
+            const lp = currentProgress(l, progressMap.get(l.id));
             if (!lp || lp.status !== 'completed') {
               found = { id: l.id, en: `${lvlData.level} · ${l.titleEn}`, ko: `${lvlData.level} · ${l.titleKo}` };
               break;
@@ -301,11 +302,11 @@ export function recommendVocabForKanji(
 
   for (const id of kanji.exampleVocabIds) {
     const e = allLoadedVocab.get(id);
-    if (e) matches.push(e);
+    if (e && e.primaryForm.includes(kanji.literal)) matches.push(e);
   }
   if (matches.length < 6) {
     for (const e of allLoadedVocab.values()) {
-      if (e.constituentKanji.includes(kanji.literal) && !matches.some((m) => m.id === e.id)) {
+      if (e.primaryForm.includes(kanji.literal) && !matches.some((m) => m.id === e.id)) {
         matches.push(e);
         if (matches.length >= 12) break;
       }

@@ -98,7 +98,7 @@ for (const id of allIds) {
       }
       return {
         senseIndex: s.index,
-        senseKind: 'curated',
+        senseKind: s.senseKind ?? 'curated',
         pos: dedupeStrings(s.pos || []),
         koGradable: Boolean(s.koGradable),
       };

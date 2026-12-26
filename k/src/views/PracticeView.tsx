@@ -436,10 +436,10 @@ export const PracticeView: React.FC = () => {
       promptLang: 'ja-JP' as const,
       answerText:
         handsFreeAnswerLang === 'ko-KR'
-          ? v.senses[0]?.ko?.[0] || v.senses[0]?.en?.[0] || ''
-          : v.senses[0]?.en?.[0] || '',
+          ? v.senses[v.instructionSense??0]?.ko?.[0] || v.senses[v.instructionSense??0]?.en?.[0] || ''
+          : v.senses[v.instructionSense??0]?.en?.[0] || '',
       answerLang: handsFreeAnswerLang,
-      exampleJa: v.examples[0]?.ja,
+      exampleJa: v.examples.find(x=>!x.referenceOnly && x.senseIndex===(v.instructionSense??0))?.ja,
     }));
 
     await audioService.playHandsFreeSequence(playbackItems, {
@@ -474,7 +474,7 @@ export const PracticeView: React.FC = () => {
     const pickedVocab = shuffle(pool).slice(0, 8);
 
     const pickMeaning = (v: LexicalEntry) =>
-      isKo ? v.senses[0]?.ko?.[0] || v.senses[0]?.en?.[0] || '—' : v.senses[0]?.en?.[0] || '—';
+      isKo ? v.senses[v.instructionSense??0]?.ko?.[0] || v.senses[v.instructionSense??0]?.en?.[0] || '—' : v.senses[v.instructionSense??0]?.en?.[0] || '—';
 
     if (spec.id === 'collocation-challenge' && intelligence && intelligence.collocationCatalog.length >= 8) {
       const sampled = shuffle(intelligence.collocationCatalog).slice(0, 6);
@@ -702,7 +702,7 @@ export const PracticeView: React.FC = () => {
       for (const v of sampled) {
         const distractors = shuffle(list.filter((x) => x.id !== v.id)).slice(0, 3);
         const labelOf = (e: LexicalEntry) =>
-          isKo ? e.senses[0]?.ko?.[0] || e.senses[0]?.en?.[0] || '—' : e.senses[0]?.en?.[0] || '—';
+          isKo ? e.senses[e.instructionSense??0]?.ko?.[0] || e.senses[e.instructionSense??0]?.en?.[0] || '—' : e.senses[e.instructionSense??0]?.en?.[0] || '—';
         const opts = shuffle([
           { label: labelOf(v), ok: true },
           ...distractors.map((d) => ({ label: labelOf(d), ok: false })),
@@ -1207,9 +1207,9 @@ export const PracticeView: React.FC = () => {
                 {handsFreePhase !== 'prompt' && (
                   <p className="mt-2 text-sm font-medium text-[#2E7D5B] dark:text-[#4EA87E]">
                     {handsFreeAnswerLang === 'ko-KR'
-                      ? handsFreePool[handsFreeActiveIdx].senses[0]?.ko?.[0] ||
-                        handsFreePool[handsFreeActiveIdx].senses[0]?.en?.[0]
-                      : handsFreePool[handsFreeActiveIdx].senses[0]?.en?.[0]}
+                      ? handsFreePool[handsFreeActiveIdx].senses[handsFreePool[handsFreeActiveIdx].instructionSense??0]?.ko?.[0] ||
+                        handsFreePool[handsFreeActiveIdx].senses[handsFreePool[handsFreeActiveIdx].instructionSense??0]?.en?.[0]
+                      : handsFreePool[handsFreeActiveIdx].senses[handsFreePool[handsFreeActiveIdx].instructionSense??0]?.en?.[0]}
                   </p>
                 )}
               </div>
@@ -1352,7 +1352,7 @@ export const PracticeView: React.FC = () => {
                         </div>
                         <p className="font-jp text-xs text-[#5C5952] dark:text-[#A4A9B4]">{v.primaryReading}</p>
                         <p className="mt-1 text-xs text-[#1C1B19] dark:text-[#F2F0EC]">
-                          {isKo ? v.senses[0]?.ko?.[0] || v.senses[0]?.en?.[0] : v.senses[0]?.en?.[0]}
+                          {isKo ? v.senses[v.instructionSense??0]?.ko?.[0] || v.senses[v.instructionSense??0]?.en?.[0] : v.senses[v.instructionSense??0]?.en?.[0]}
                         </p>
                         {v.hanjaLink && (
                           <p className="mt-1 text-[11px] text-[#27496D] dark:text-[#6B9FD4]">
@@ -1418,7 +1418,7 @@ export const PracticeView: React.FC = () => {
                       </span>
                     </p>
                     <p className="mt-1 text-xs text-[#1C1B19] dark:text-[#F2F0EC]">
-                      JP: {isKo ? v.senses[0]?.ko?.[0] || v.senses[0]?.en?.[0] : v.senses[0]?.en?.[0]}
+                      JP: {isKo ? v.senses[v.instructionSense??0]?.ko?.[0] || v.senses[v.instructionSense??0]?.en?.[0] : v.senses[v.instructionSense??0]?.en?.[0]}
                     </p>
                     {v.hanjaLink && (
                       <p className="mt-1 text-[11px] text-[#C83E2B] dark:text-[#E86F5B]">

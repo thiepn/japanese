@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   AlertTriangle,
   ArrowRight,
@@ -22,7 +22,7 @@ import { READINGS_BY_ID } from '../data/readings';
 import { SENTENCES_BY_ID, getSentenceTranslation } from '../data/sentences';
 import { CONTEXTUAL_GRAMMAR_CLOZE_BANK } from '../data/supplementaryPractice';
 import { GrammarTargetDetail } from '../types/grammarTargetDetail';
-import { TranslationLanguage, UiLanguage } from '../types/curriculum';
+import { GrammarTargetProgressRecord, PracticeActivityRecord, TranslationLanguage, UiLanguage } from '../types/curriculum';
 import { useLocale, useLocalePack } from '../contexts/LocaleContext';
 import { getLanguageBridgeName, t3 } from '../utils/i18n';
 import {
@@ -42,6 +42,8 @@ import { ContextualLexicalPanel } from '../convergence/ContextualLexicalLookup';
 
 interface GrammarTargetWorkbenchProps {
   detail: GrammarTargetDetail;
+  targetProgress?: GrammarTargetProgressRecord;
+  onRecordPracticeActivity?: (record: PracticeActivityRecord) => void;
   showKoreanBridge: boolean;
   showFurigana: boolean;
   translationLanguage: TranslationLanguage;
@@ -54,6 +56,8 @@ interface GrammarTargetWorkbenchProps {
 
 export const GrammarTargetWorkbench: React.FC<GrammarTargetWorkbenchProps> = ({
   detail,
+  targetProgress,
+  onRecordPracticeActivity,
   showKoreanBridge,
   showFurigana,
   uiLanguage = 'en',
@@ -75,6 +79,18 @@ export const GrammarTargetWorkbench: React.FC<GrammarTargetWorkbenchProps> = ({
   const [checkedRubric, setCheckedRubric] = useState<Record<number, boolean>>({});
   const [showModelAnswer, setShowModelAnswer] = useState<boolean>(false);
 
+  const answered = useRef(new Set<string>());
+  const hintsUsed = useRef(new Set<string>());
+  const revealed = useRef(false);
+  const submitted = useRef(false);
+  const [attemptedBeforeReveal, setAttemptedBeforeReveal] = useState(false);
+  const recordActivity = (itemId: string, format: PracticeActivityRecord['format'], outcome: 'correct' | 'incorrect' | 'self_assessed', assisted: boolean) => {
+    onRecordPracticeActivity?.({
+      id: globalThis.crypto?.randomUUID?.() || `grammar-${Date.now()}-${Math.random()}`,
+      format, completedAt: new Date().toISOString(), level: detail.level, unitId: detail.unitId,
+      targetIds: [detail.id], itemId, outcomes: { [outcome]: 1 }, assistedCount: assisted ? 1 : 0, totalItems: 1,
+    });
+  };
   // Reset per-target ephemeral practice state when switching targets
   useEffect(() => {
     setShowHintByExercise({});
@@ -82,6 +98,8 @@ export const GrammarTargetWorkbench: React.FC<GrammarTargetWorkbenchProps> = ({
     setDraftResponse('');
     setCheckedRubric({});
     setShowModelAnswer(false);
+    answered.current.clear(); hintsUsed.current.clear(); revealed.current = false; submitted.current = false;
+    setAttemptedBeforeReveal(false);
   }, [detail.id]);
 
   const deOverlay = getGrammarTargetDeOverlay(detail.id);
@@ -133,9 +151,11 @@ export const GrammarTargetWorkbench: React.FC<GrammarTargetWorkbenchProps> = ({
   };
 
   const invRecord = GRAMMAR_TARGETS_BY_ID[detail.id];
+  const norm = (value: string) => value.normalize('NFKC').replace(/[\s。！？、,.!?]/g, '');
+  const applicationAnswers = new Set([detail.independentApplication.modelAnswerJa, ...detail.independentApplication.acceptableVariations].map(norm));
   const linkedSentences = detail.linkedSentenceIds
     .map((sid) => SENTENCES_BY_ID[sid])
-    .filter(Boolean);
+    .filter(s => s && !applicationAnswers.has(norm(s.japanese)));
   const targetClozeItems = CONTEXTUAL_GRAMMAR_CLOZE_BANK.filter(
     (c) => c.targetId === detail.id
   ).slice(0, 2);
@@ -632,9 +652,9 @@ export const GrammarTargetWorkbench: React.FC<GrammarTargetWorkbenchProps> = ({
                       >
                         {isVerified
                           ? t3(lang, {
-                              en: 'Verified Occurrence',
-                              ko: '검증된 출현',
-                              de: 'Bestätigtes Vorkommen',
+                              en: 'Pattern match',
+                              ko: '형태 일치',
+                              de: 'Musterübereinstimmung',
                             })
                           : t3(lang, {
                               en: 'Related Context',
@@ -701,7 +721,7 @@ export const GrammarTargetWorkbench: React.FC<GrammarTargetWorkbenchProps> = ({
                 })}
               </div>
               {detail.grammarLocalExamples.map((ex, idx) => {
-                const exDe = deOverlay?.localExamplesDe?.[idx];
+                const exDe = ex.german;
                 const exPrimary = pickLang(lang, ex.english, ex.korean, exDe, 'grammar');
                 const exCompare = comparisonLang
                   ? pickLang(comparisonLang, ex.english, ex.korean, exDe, 'grammar', true) || null
@@ -726,6 +746,7 @@ export const GrammarTargetWorkbench: React.FC<GrammarTargetWorkbenchProps> = ({
                       >
                         {ex.japanese}
                       </div>
+                      {showFurigana && <div lang="ja" className="font-jp text-[11px] text-stone-500 dark:text-slate-400">{ex.readingKana}</div>}
                       <div
                         lang={lang}
                         className="text-[11px] text-stone-600 dark:text-slate-400 mt-0.5"
@@ -795,9 +816,9 @@ export const GrammarTargetWorkbench: React.FC<GrammarTargetWorkbenchProps> = ({
                       >
                         {isVerifiedReading
                           ? t3(lang, {
-                              en: 'Verified Occurrence',
-                              ko: '검증된 출현',
-                              de: 'Bestätigtes Vorkommen',
+                              en: 'Pattern match',
+                              ko: '형태 일치',
+                              de: 'Musterübereinstimmung',
                             })
                           : t3(lang, {
                               en: 'Related Context',
@@ -865,6 +886,7 @@ export const GrammarTargetWorkbench: React.FC<GrammarTargetWorkbenchProps> = ({
           </span>
         </div>
 
+        {targetProgress && <p className="text-xs text-stone-500 dark:text-slate-400">{detail.guidedPractice.filter(gp => targetProgress.guided[gp.id]).length}/{detail.guidedPractice.length} {t3(lang, {en:'guided items answered correctly (with or without hints)', ko:'유도 연습 정답 (힌트 사용 포함)', de:'Übungsaufgaben richtig beantwortet (auch mit Hinweisen)'})}</p>}
         {detail.guidedPractice.map((gp) => {
           const picked = selectedOptionByExercise[gp.id];
           const isAnswered = picked !== undefined;
@@ -873,7 +895,7 @@ export const GrammarTargetWorkbench: React.FC<GrammarTargetWorkbenchProps> = ({
           const koGuidedOptions =
             lang === 'ko' ? getGrammarTargetGuidedOptionsKo(gp.id) : undefined;
           const gpOptions =
-            lang === 'de' && deOverlay?.guidedPracticeDe?.optionsDe?.length === gp.options.length
+            lang === 'de' && gp.id.endsWith('-gp-1') && deOverlay?.guidedPracticeDe?.optionsDe?.length === gp.options.length
               ? deOverlay.guidedPracticeDe.optionsDe
               : lang === 'ko' && koGuidedOptions?.length === gp.options.length
               ? koGuidedOptions
@@ -885,7 +907,7 @@ export const GrammarTargetWorkbench: React.FC<GrammarTargetWorkbenchProps> = ({
                 {renderDualText(
                   gp.promptEn,
                   gp.promptKo,
-                  deOverlay?.guidedPracticeDe?.promptDe,
+                  gp.promptDe || (gp.id.endsWith('-gp-1') ? deOverlay?.guidedPracticeDe?.promptDe : undefined),
                   'text-sm font-medium text-stone-900 dark:text-white',
                   'text-xs sm:text-sm text-indigo-950 dark:text-indigo-200'
                 )}
@@ -894,9 +916,10 @@ export const GrammarTargetWorkbench: React.FC<GrammarTargetWorkbenchProps> = ({
               <div className="flex items-center gap-2">
                 <button
                   type="button"
-                  onClick={() =>
-                    setShowHintByExercise((prev) => ({ ...prev, [gp.id]: !prev[gp.id] }))
-                  }
+                  onClick={() => {
+                    hintsUsed.current.add(gp.id);
+                    setShowHintByExercise((prev) => ({ ...prev, [gp.id]: !prev[gp.id] }));
+                  }}
                   className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#F6F1E6] dark:bg-slate-800 border border-[#DFD6C7] dark:border-slate-700 text-xs font-semibold text-stone-700 dark:text-slate-300 hover:border-[#C83E2B] cursor-pointer"
                 >
                   <Lightbulb className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
@@ -921,7 +944,7 @@ export const GrammarTargetWorkbench: React.FC<GrammarTargetWorkbenchProps> = ({
                   {renderDualText(
                     gp.hintEn,
                     gp.hintKo,
-                    deOverlay?.guidedPracticeDe?.hintDe,
+                    gp.hintDe || (gp.id.endsWith('-gp-1') ? deOverlay?.guidedPracticeDe?.hintDe : undefined),
                     'text-stone-800 dark:text-slate-200',
                     'text-indigo-900 dark:text-indigo-200'
                   )}
@@ -951,12 +974,13 @@ export const GrammarTargetWorkbench: React.FC<GrammarTargetWorkbenchProps> = ({
                       key={opt.logicalIndex}
                       type="button"
                       data-testid={`gp-option-${opt.logicalIndex}`}
-                      onClick={() =>
-                        setSelectedOptionByExercise((prev) => ({
-                          ...prev,
-                          [gp.id]: opt.logicalIndex,
-                        }))
-                      }
+                      disabled={isAnswered}
+                      onClick={() => {
+                        if (answered.current.has(gp.id)) return;
+                        answered.current.add(gp.id);
+                        setSelectedOptionByExercise((prev) => ({ ...prev, [gp.id]: opt.logicalIndex }));
+                        recordActivity(gp.id, 'grammar_target_guided', opt.logicalIndex === gp.correctIndex ? 'correct' : 'incorrect', hintsUsed.current.has(gp.id) || targetProgress?.guided[gp.id] !== undefined);
+                      }}
                       className={`text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-jp font-medium transition-colors cursor-pointer ${btnStyle}`}
                     >
                       {opt.label}
@@ -990,7 +1014,7 @@ export const GrammarTargetWorkbench: React.FC<GrammarTargetWorkbenchProps> = ({
                   {renderDualText(
                     gp.explanationEn,
                     gp.explanationKo,
-                    deOverlay?.guidedPracticeDe?.explanationDe,
+                    gp.explanationDe || (gp.id.endsWith('-gp-1') ? deOverlay?.guidedPracticeDe?.explanationDe : undefined),
                     'leading-relaxed',
                     'leading-relaxed opacity-90'
                   )}
@@ -1237,7 +1261,13 @@ export const GrammarTargetWorkbench: React.FC<GrammarTargetWorkbenchProps> = ({
         <button
           type="button"
           data-testid="toggle-model-answer"
-          onClick={() => setShowModelAnswer((v) => !v)}
+          onClick={() => {
+            if (!revealed.current) {
+              revealed.current = true;
+              setAttemptedBeforeReveal(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(draftResponse));
+            }
+            setShowModelAnswer(v => !v);
+          }}
           className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#EFE9DC] dark:bg-slate-800 hover:bg-[#C83E2B] hover:text-white text-stone-800 dark:text-slate-200 text-xs font-semibold transition-colors cursor-pointer"
         >
           {showModelAnswer ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
@@ -1256,6 +1286,19 @@ export const GrammarTargetWorkbench: React.FC<GrammarTargetWorkbenchProps> = ({
           </span>
         </button>
 
+        {onRecordPracticeActivity && (
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            <button type="button" disabled={Boolean(targetProgress?.applicationReviewed) || !attemptedBeforeReveal || !showModelAnswer || (lang === 'de' && !deOverlay?.independentApplicationDe?.rubricCriteriaDe?.length) || !rubricItems.length || !rubricItems.every((_, i) => checkedRubric[i])}
+              onClick={() => {
+                if (submitted.current) return;
+                submitted.current = true;
+                recordActivity(detail.independentApplication.id, 'grammar_target_application', 'self_assessed', true);
+              }} className="px-3 py-2 rounded-lg border border-[#DFD6C7] bg-[#EFE9DC] text-stone-900 disabled:opacity-50">
+              {t3(lang, {en: targetProgress?.applicationReviewed ? 'Self-review saved' : 'Save self-review', ko: targetProgress?.applicationReviewed ? '자가 점검 저장됨' : '자가 점검 저장', de: targetProgress?.applicationReviewed ? 'Selbstprüfung gespeichert' : 'Selbstprüfung speichern'})}
+            </button>
+            <span className="text-stone-500 dark:text-slate-400">{t3(lang, {en: 'Write before revealing, then compare and check the rubric. Not an automatic grade.', ko: '답안 공개 전에 작성한 뒤 비교하고 기준을 점검하세요. 자동 채점은 아닙니다.', de: 'Vor dem Aufdecken schreiben, dann vergleichen und Kriterien abhaken. Keine automatische Bewertung.'})}</span>
+          </div>
+        )}
         {showModelAnswer && (
           <div
             data-testid="model-answer-panel"

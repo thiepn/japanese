@@ -64,7 +64,7 @@ export interface KotobaContentReadPort {
 
 export function createDefaultContentReadPort(): KotobaContentReadPort {
   return {
-    getContentVersion: () => contentService.manifest?.contentVersion || '2026.12.4',
+    getContentVersion: () => contentService.manifest?.contentVersion || '2026.12.4-c05',
     getLexemeById: (id) => contentService.getAnyLexemeById(id),
     getKanjiByLiteral: (literal) => contentService.kanjiByLiteral.get(literal),
     getKanjiById: (id) => contentService.kanjiById.get(id),
@@ -90,7 +90,7 @@ export function buildKanjiEntityRef(kanjiId: string): EntityRef {
 export function buildLexicalSenseRef(
   entry: Pick<LexicalEntry, 'id' | 'isReferencePromoted'>,
   senseIndex:number,
-  contentVersion = '2026.12.4'
+  contentVersion = '2026.12.4-c05'
 ): LexicalSenseRef {
   return {
     lexemeId: entry.id,
@@ -111,7 +111,7 @@ export function lookupCanonicalLexeme(
   const loadedCount = port.getAllLoadedVocab().length;
   const found = port.getLexemeById(lexemeId);
   if (found) return { status: 'found', value: found };
-  if (loadedCount < 11000 || port.getLoadedReferenceChunkCount() < 4) {
+  if (loadedCount < 11001 || port.getLoadedReferenceChunkCount() < 4) {
     return { status: 'unavailable', requiredPack: 'vocab-a1' };
   }
   return { status: 'not-found' };
@@ -267,5 +267,5 @@ export function getKotobaOfflineRequirements(
 }
 
 export function coverage(port=createDefaultContentReadPort()){
- return port.getLoadedReferenceChunkCount()===4 && port.getAllLoadedVocab().length>=11000?'complete':'partial'
+ return port.getLoadedReferenceChunkCount()===4 && port.getAllLoadedVocab().length>=11001?'complete':'partial'
 }

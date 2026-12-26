@@ -1,3 +1,4 @@
+import {useDisclosure,AssistanceNotice} from '../../../disclosure';
 import {LessonMeter} from "../../../Learning"
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -156,6 +157,7 @@ export const ExerciseRunner: React.FC = () => {
     return arr;
   }, [hintsShown, revealed]);
 
+  const aid=useDisclosure(currentItem?.kanaId??'',currentItem?.skill??'',activeSession?.sessionId??'',currentItem?.expectedAnswers??[])
   if (!activeSession || !currentItem) return null;
 
   const progressPct = Math.round(((activeSession.currentIndex + 1) / activeSession.items.length) * 100);
@@ -170,6 +172,7 @@ export const ExerciseRunner: React.FC = () => {
     isSubmittingRef.current = true;
     setSubmitting(true);
     try {
+      if(aid.check()){params.outcome='assisted';params.ratingOverride=1}
       const nextIndex = activeSession.currentIndex + 1;
       const isFinished = nextIndex >= activeSession.items.length;
 
@@ -194,7 +197,7 @@ export const ExerciseRunner: React.FC = () => {
         exercise: currentItem,
         outcome: params.outcome,
         userAnswer: params.userAnswer,
-        hintsUsed: hintsUsedLabels,
+        hintsUsed: aid.check()?[...hintsUsedLabels,'reference']:hintsUsedLabels,
         isFirstAttempt: !hasAttemptedCurrent,
         ratingOverride: params.ratingOverride,
         confusedWithKanaId: params.confusedWithKanaId,
@@ -202,6 +205,7 @@ export const ExerciseRunner: React.FC = () => {
         nextCheckpoint,
       });
 
+      aid.finish();
       if (reviewEvent) {
         setLastCommittedEventId(reviewEvent.eventId);
       }
@@ -401,7 +405,7 @@ export const ExerciseRunner: React.FC = () => {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-6 sm:px-6">
-      {/* Top Session Bar */}
+      {aid.seen && <AssistanceNotice/>}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4 dark:border-slate-800">
         <div className="min-w-0">
           <p className="text-xs font-medium text-slate-500 dark:text-slate-400">

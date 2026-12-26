@@ -70,7 +70,7 @@ export const WordDetailModal: React.FC = () => {
 
   const moraInfo = useMemo(() => (entry ? segmentMorae(entry.primaryReading) : null), [entry]);
   const paradigm = useMemo(
-    () => (entry ? conjugateLexeme(entry.primaryForm, entry.primaryReading, entry.senses[0]?.pos || []) : null),
+    () => (entry ? conjugateLexeme(entry.primaryForm, entry.primaryReading, entry.senses[entry.instructionSense??0]?.pos || []) : null),
     [entry]
   );
   const matchedPitchGroup = useMemo(() => {
@@ -107,6 +107,7 @@ export const WordDetailModal: React.FC = () => {
   const primaryForm = entry.primaryForm;
   const primaryReading = entry.primaryReading;
   const targetsForWord = memoryTargets.filter((m) => m.entityId === inspectedWordId);
+  const explanation=window.studyOptions?.read().explanation??preferences.uiLanguage;
   const isKo = preferences.uiLanguage === 'ko';
   const isIgnored = (preferences.ignoredLexemeIds || []).includes(inspectedWordId);
 
@@ -140,7 +141,7 @@ export const WordDetailModal: React.FC = () => {
   };
 
   const handleAddToStudy = async () => {
-    await activateEntityForStudy('lexeme', inspectedWordId, 0);
+    await activateEntityForStudy('lexeme', inspectedWordId);
     await addItemToDeck(selectedDeckId, inspectedWordId);
     setFeedbackBanner(isKo ? 'FSRS 학습 및 선택한 단어장에 추가했습니다.' : 'Added to FSRS study & selected deck.');
   };
@@ -161,7 +162,7 @@ export const WordDetailModal: React.FC = () => {
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
-      role="dialog"
+      role="dialog" data-reference-detail="" data-reference-id={entry?.id ?? inspectedWordId}
       aria-modal="true"
       aria-label={primaryForm}
       onClick={() => setInspectedWordId(null)}
@@ -177,7 +178,7 @@ export const WordDetailModal: React.FC = () => {
                 {primaryForm}
               </h2>
               <span lang="ja" className="font-jp text-lg text-[#5C5952] dark:text-[#A4A9B4]">
-                {primaryReading}
+                {[primaryReading,...(entry.readingAlternatives??[])].join(' / ')}
               </span>
               {preferences.showRomaji && (
                 <span className="font-mono-nums text-xs text-[#5C5952] dark:text-[#A4A9B4]">
@@ -259,19 +260,24 @@ export const WordDetailModal: React.FC = () => {
           </div>
         )}
 
+        {entry.grammarLinks?.map(id=><button type="button" className="mt-3 mr-2 rounded-lg border px-3 py-2 text-sm" key={id}
+          onClick={()=>{setInspectedWordId(null);window.japaneseNavigate('/?module=bunshou&section=grammar&entity='+id)}}>
+          {isKo?'관련 문법':preferences.uiLanguage==='de'?'Grammatik':'Related grammar'} · {id}
+        </button>)}
         {/* Senses with honest Korean quality indicator */}
         <div className="mt-5 space-y-3">
           <h3 className="text-sm font-semibold text-[#1C1B19] dark:text-[#F2F0EC]">{t.dictionary.sensesTitle}</h3>
           <ol className="space-y-2.5">
-            {entry.senses.map((s) => (
+            {[...entry.senses].sort((a,b)=>Number(b.index===(entry.instructionSense??0))-Number(a.index===(entry.instructionSense??0))).map((s) => (
               <li key={s.index} className="rounded-lg bg-[#F9F8F6] p-3 dark:bg-[#222630]">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <span className="text-sm font-medium text-[#1C1B19] dark:text-[#F2F0EC]">
-                    {s.index + 1}. {s.en.join('; ')}
+                    {s.index===(entry.instructionSense??0)?(isKo?'학습 의미 · ':preferences.uiLanguage==='de'?'Lernbedeutung · ':'Course sense · '):''}{s.index+1}. {s.teachingForm && s.teachingForm+' · '}{explanation==='de' ? s.de || 'EN · '+s.en.join('; '):s.en.join('; ')}
                   </span>
                   <span className="text-xs text-[#5C5952] dark:text-[#A4A9B4]">{s.pos.join(', ')}</span>
                 </div>
-                {s.ko.length > 0 && (
+                {explanation==='ko' && s.usageNoteKo && <p className="text-sm" lang="ko">{s.usageNoteKo}</p>}
+                {explanation==='ko' && s.ko.length > 0 && (
                   <div className="mt-1 flex flex-wrap items-baseline justify-between gap-2">
                     <p lang="ko" className="font-ko text-sm text-[#27496D] dark:text-[#6B9FD4]">
                       {s.ko.join(', ')}
@@ -292,8 +298,8 @@ export const WordDetailModal: React.FC = () => {
                             ? '큐레이션 검증'
                             : 'Curated'
                           : isKo
-                            ? '검증됨'
-                            : 'Verified'}
+                            ? '학습용 번역'
+                            : 'Course translation'}
                     </span>
                   </div>
                 )}
@@ -310,7 +316,7 @@ export const WordDetailModal: React.FC = () => {
         </div>
 
         {/* Hanja Bridge */}
-        {preferences.hanjaBridgeEnabled && entry.hanjaLink && (
+        {preferences.hanjaBridgeEnabled && explanation==='ko' && entry.hanjaLink && (
           <div className="mt-5 rounded-lg border border-[#E5E1D9] bg-[#F9F8F6] p-4 dark:border-[#2C313E] dark:bg-[#222630]">
             <div className="flex items-center justify-between gap-2">
               <h3 className="text-sm font-semibold text-[#27496D] dark:text-[#6B9FD4]">
@@ -624,7 +630,7 @@ export const WordDetailModal: React.FC = () => {
                       <div className="font-medium text-[#1C1B19] dark:text-[#F2F0EC]">
                         {kObj ? (isKo && kObj.meaningsKo[0] ? kObj.meaningsKo[0] : kObj.meaningsEn[0]) : ''}
                       </div>
-                      {kObj?.koreanHangul[0] && (
+                      {preferences.hanjaBridgeEnabled && explanation==='ko' && kObj?.koreanHangul[0] && (
                         <div className="text-[#5C5952] dark:text-[#A4A9B4]">
                           {isKo ? `한자음: ${kObj.koreanHangul[0]}` : `KR: ${kObj.koreanHangul[0]}`}
                         </div>
@@ -650,18 +656,18 @@ export const WordDetailModal: React.FC = () => {
                 </span>
               )}
             </div>
-            {entry.examples.map((ex) => {
+            {entry.examples.filter(e=>!e.referenceOnly).map((ex) => {
               const iScore = iPlusOneBySentence.get(ex.ja.trim());
               return (
                 <div key={ex.id} className="rounded-lg border border-[#E5E1D9] p-3 dark:border-[#2C313E]">
                   <div className="flex items-start justify-between gap-2">
                     <p lang="ja" className="font-jp text-base text-[#1C1B19] dark:text-[#F2F0EC]">
-                      {ex.ja}
+                      <small>{(ex.senseIndex??0)+1} · </small>{ex.ja}
                     </p>
                     <AudioButton text={ex.ja} size="sm" />
                   </div>
-                  <p className="mt-1 text-xs text-[#5C5952] dark:text-[#A4A9B4]">{ex.en}</p>
-                  {ex.ko && (
+                  <p className="mt-1 text-xs text-[#5C5952] dark:text-[#A4A9B4]">{explanation==='de'? ex.de || 'EN · '+ex.en:ex.en}</p>
+                  {explanation==='ko' && ex.ko && (
                     <p lang="ko" className="font-ko mt-0.5 text-xs text-[#27496D] dark:text-[#6B9FD4]">
                       {ex.ko}
                     </p>
@@ -860,7 +866,7 @@ export const WordDetailModal: React.FC = () => {
                     await addPersonalCorrection({
                       lexemeId: inspectedWordId,
                       primaryForm,
-                      senseIndex: 0,
+                      senseIndex: entry.instructionSense??0,
                       kind: 'editorial-flag',
                       language: isKo ? 'ko' : 'en',
                       acceptedAliases: [],
@@ -900,14 +906,14 @@ export const WordDetailModal: React.FC = () => {
                 onClick={async () => {
                   const val = aliasInput.trim();
                   if (!val) return;
-                  const targetLang: 'ko' | 'en' = isKo ? 'ko' : 'en';
-                  const sense0 = entry?.senses?.[0];
-                  const koBlocked = targetLang === 'ko' && sense0?.koGradable === false;
+                  const targetLang: 'ko' | 'en' = /[가-힣ㄱ-ㅎㅏ-ㅣᄀ-ᇿ]/.test(val) ? 'ko' : 'en';
+                  const selected = entry.senses[entry.instructionSense??0];
+                  const koBlocked = targetLang === 'ko' && (!selected?.koGradable || selected.senseKind==='reference-aggregate');
                   await addPersonalCorrection({
                     lexemeId: inspectedWordId,
                     primaryForm,
-                    senseIndex: 0,
-                    senseKind: entry?.isReferencePromoted ? 'reference-aggregate' : 'curated',
+                    senseIndex: entry.instructionSense??0,
+                    senseKind: selected?.senseKind ?? (entry.isReferencePromoted ? 'reference-aggregate' : 'curated'),
                     kind: 'accepted-answer',
                     language: targetLang,
                     ability: 'vocab-meaning',
@@ -951,7 +957,7 @@ export const WordDetailModal: React.FC = () => {
                             ? isKo
                               ? '(이전 기록·범위 미지정)'
                               : '(legacy · unscoped)'
-                            : `s${c.senseIndex}·${c.language}`}
+                            : `${(c.senseIndex??0)+1} · ${c.language}`}
                         </span>
                         <button
                           type="button"

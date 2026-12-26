@@ -889,6 +889,7 @@ export const BunshoEmbeddedView: React.FC<BunshoEmbeddedViewProps> = ({
             {surface === 'grammar' && (
               <GrammarHandbookView
                 appState={effectiveState}
+                onRecordPracticeActivity={wiredRecordPracticeActivity}
                 initialUnitId={initialUnitId}
                 onStartStudy={defaultStartStudy}
                 onInspectUnitInLibrary={(unitId, level) => {
@@ -906,7 +907,10 @@ export const BunshoEmbeddedView: React.FC<BunshoEmbeddedViewProps> = ({
 
             {surface === 'grammar-target' && targetDetail && (
               <GrammarTargetWorkbench
+                key={targetDetail.id}
                 detail={targetDetail}
+                targetProgress={effectiveState.grammarTargetProgress?.[targetDetail.id]}
+                onRecordPracticeActivity={wiredRecordPracticeActivity}
                 showKoreanBridge={Boolean(effectiveState.settings.showKoreanBridge)}
                 showFurigana={showFurigana}
                 translationLanguage={effectiveState.settings.translationLanguage || 'en'}

@@ -1,3 +1,5 @@
+import { normalizeListeningProgress } from './listeningProgress';
+import { normalizeGrammarTargetProgress } from './grammarTargetProgress';
 import { SENTENCES_BY_ID } from '../data/sentences';
 import {
   ALL_LEVELS,
@@ -112,6 +114,8 @@ export function createInitialAppState(): PersistedAppState {
     conjugationStats: { attempts: 0, correct: 0 },
     readingFluencyLogs: [],
     practiceHistory: [],
+    grammarTargetProgress: {},
+    listeningProgress: {},
     completedInteractiveDialogues: [],
     personalNotes: [],
     sessionCheckpoints: {},
@@ -1173,6 +1177,8 @@ export function validateAndNormalizeStateObject(
       conjugationStats: normalizedConjugationStats,
       readingFluencyLogs: normalizedReadingFluencyLogs.slice(0, 300),
       practiceHistory: normalizedPracticeHistory.slice(0, 300),
+      grammarTargetProgress: normalizeGrammarTargetProgress(obj.grammarTargetProgress),
+      listeningProgress: normalizeListeningProgress(obj.listeningProgress, normalizedPracticeHistory),
       completedInteractiveDialogues: normalizedCompletedInteractiveDialogues,
       personalNotes: normalizedPersonalNotes,
       sessionCheckpoints: normalizedSessionCheckpoints,

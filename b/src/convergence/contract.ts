@@ -361,6 +361,8 @@ export interface CompleteMigrationExportBundle<TRawState = unknown> {
     };
     evidenceAndAttempts: {
       practiceHistory: unknown[];
+      grammarTargetProgress?: Record<string, unknown>;
+      listeningProgress?: Record<string, unknown>;
       dialogueHistory: unknown[];
       readingFluencyLogs: unknown[];
     };

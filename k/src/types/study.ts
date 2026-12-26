@@ -73,6 +73,8 @@ export interface ExerciseItem {
   relatedKanji?: string[];
   hanjaHint?: string;
   koGradableWarning?: boolean;
+  /** Frozen answer-language scope for this generated meaning card; preserved in session checkpoints. */
+  allowedMeaningAnswerLanguages?: ('en' | 'ko')[];
 }
 
 export interface EvaluationResult {

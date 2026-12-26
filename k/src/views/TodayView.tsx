@@ -41,6 +41,7 @@ export const TodayView: React.FC = () => {
     launchStudy,
     setActiveTab,
     ensureLevelLoaded,
+    getLexemeById,
     setActiveGoalPreset,
     setInspectedWordId,
     openPracticeLab,
@@ -141,10 +142,27 @@ export const TodayView: React.FC = () => {
     });
   };
 
+  const [unavailable, setUnavailable] = React.useState(false)
+  const [loadingReview, setLoadingReview] = React.useState(false)
   const startVocabReviews = async () => {
-    await ensureLevelLoaded(preferences.selectedLevel);
     if (plan.dueVocabTargets.length === 0) return;
     const ids = Array.from(new Set(plan.dueVocabTargets.map((x) => x.entityId)));
+    const origin=location.href
+    setLoadingReview(true)
+    setUnavailable(false)
+    try{
+      // The selected academy level may differ from every due word's level.
+      for(const id of ids){
+        if(!getLexemeById(id))await window.japaneseLookup(id)
+        if(!getLexemeById(id))throw Error('Missing scheduled entry')
+      }
+    }catch{
+      setUnavailable(true)
+      return
+    }finally{
+      setLoadingReview(false)
+    }
+    if(location.href!==origin)return
     launchStudy({
       mode: 'vocab-review',
       titleEn: 'Scheduled Vocabulary Reviews',
@@ -168,7 +186,7 @@ export const TodayView: React.FC = () => {
     });
   };
 
-  const requestedReview = React.useRef(!history.state?.reviewLaunched && new URLSearchParams(location.search).get('section')==='review');
+  const requestedReview = React.useRef((!history.state?.reviewLaunched || new URLSearchParams(location.search).has("round")) && new URLSearchParams(location.search).get('section')==='review');
   React.useEffect(()=>{
     if(!requestedReview.current || !plan.unifiedDueTargets.length || interruptedSession)return;
     requestedReview.current=false;
@@ -229,8 +247,10 @@ export const TodayView: React.FC = () => {
   };
 
   if(new URLSearchParams(location.search).get('section')!=='progress') return <div className="jp-page">
-    {interruptedSession ? <button className="jp-primary" onClick={resumeInterrupted}>{t.today.resumeSession}</button> :
+    {loadingReview?<progress aria-label={t.today.resumeSession}/>:unavailable?<button className="jp-primary" onClick={()=>void startVocabReviews()}>{isKo?'복습 자료를 불러올 수 없습니다. 다시 시도':preferences.uiLanguage==='de'?'Lernmaterial fehlt. Erneut versuchen':'Review content unavailable. Retry'}</button>:interruptedSession ? <button className="jp-primary" onClick={resumeInterrupted}>{t.today.resumeSession}</button> :
     <button className="jp-primary" onClick={()=>window.japaneseNavigate('/?view=review')}>{t.nav.today} · {plan.unifiedDueTargets.length}</button>}
+    {!interruptedSession && plan.recommendedNextLessonId && <button className="jp-primary" type="button" onClick={()=>void startRecommendedLesson().catch(()=>setUnavailable(true))}>{isKo?'다음 어휘 레슨':preferences.uiLanguage==='de'?'Nächste Wortschatzlektion':'Start next vocabulary lesson'} · {preferences.selectedLevel}</button>}
+    {!interruptedSession && !plan.recommendedNextLessonId && <button className="jp-primary" type="button" onClick={()=>setActiveTab('academy')}>{isKo?'어휘 아카데미':preferences.uiLanguage==='de'?'Wortschatzakademie':'Vocabulary academy'}</button>}
   </div>
   return (
     <div className="space-y-8">

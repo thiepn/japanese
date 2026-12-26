@@ -19,14 +19,16 @@ export function selectRotatingExample(params: {
   seed?: number;
   preferCloze?: boolean;
 }): { example: ExampleSentence | undefined; index: number; total: number } {
-  const { entry, senseIndex = 0, revision = 0, seed = 0, preferCloze = false } = params;
+  const { entry, senseIndex = params.entry.instructionSense??0, revision = 0, seed = 0, preferCloze = false } = params;
   const allExamples = entry.examples || [];
   if (allExamples.length === 0) {
     return { example: undefined, index: 0, total: 0 };
   }
 
-  let pool = allExamples.filter((ex) => ex.senseIndex === senseIndex);
-  if (pool.length === 0) pool = allExamples;
+  let pool = allExamples.filter((ex) => !ex.referenceOnly && ex.senseIndex === senseIndex);
+  if (!pool.length) return { example:undefined,index:0,total:0 }
+  const edited=pool.filter(x=>x.editorialVersion)
+  if(edited.length && !preferCloze)pool=edited
 
   if (preferCloze) {
     const clozePool = pool.filter((ex) => ex.clozeEligible && ex.targetSpans && ex.targetSpans.length > 0);
@@ -110,6 +112,7 @@ export function findIPlusOneSentences(params: {
 
   for (const entry of candidateEntries) {
     for (const ex of entry.examples) {
+      if(ex.referenceOnly)continue;
       const text = ex.ja?.trim();
       if (!text || text.length < 5 || text.length > 52 || seenSentences.has(text)) continue;
 
@@ -305,6 +308,7 @@ export function buildSentenceScramblePuzzles(params: {
   for (const entry of sourceEntries) {
     if (puzzles.length >= limit) break;
     for (const ex of entry.examples) {
+      if(ex.referenceOnly)continue;
       if (puzzles.length >= limit) break;
       const ja = ex.ja?.trim();
       if (!ja || ja.length < 9 || ja.length > 34 || seen.has(ja)) continue;
@@ -418,11 +422,12 @@ export function buildActiveLeechQueue(params: {
       const entry = vocabById.get(target.entityId);
       if (!entry) continue;
       const partnerEntry = partnerId ? vocabById.get(partnerId) : undefined;
-      const sense = entry.senses[target.senseIndex ?? 0] || entry.senses[0];
+      const sense = entry.senses[target.senseIndex ?? 0];
+      if (!sense) continue;
       const meaningEn = sense?.en.slice(0, 2).join('; ') || '';
-      const meaningKo = sense?.ko?.slice(0, 2).join(', ') || meaningEn;
+      const meaningKo = sense.koGradable ? sense.ko.slice(0,2).join(', ') : meaningEn;
 
-      const rot = selectRotatingExample({ entry, revision: target.revision + 1, preferCloze: true });
+      const rot = selectRotatingExample({ entry, senseIndex:target.senseIndex??0, revision: target.revision + 1, preferCloze: true });
       const freshCloze = rot.example
         ? {
             blankedJa: rot.example.ja.includes(entry.primaryForm)
@@ -458,8 +463,8 @@ export function buildActiveLeechQueue(params: {
               entityId: partnerEntry.id,
               form: partnerEntry.primaryForm,
               reading: partnerEntry.primaryReading,
-              meaningEn: partnerEntry.senses[0]?.en.slice(0, 2).join('; ') || '',
-              meaningKo: partnerEntry.senses[0]?.ko?.slice(0, 2).join(', ') || partnerEntry.senses[0]?.en[0] || '',
+              meaningEn: partnerEntry.senses[partnerEntry.instructionSense??0]?.en.slice(0, 2).join('; ') || '',
+              meaningKo: partnerEntry.senses[partnerEntry.instructionSense??0]?.koGradable ? partnerEntry.senses[partnerEntry.instructionSense??0].ko.slice(0, 2).join(', ') : partnerEntry.senses[partnerEntry.instructionSense??0]?.en[0] || '',
               confusionCount: conf?.occurrences || 1,
             }
           : undefined,

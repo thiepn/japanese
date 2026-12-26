@@ -1,3 +1,4 @@
+import {currentProgress} from '../engine/lessonRevision';
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   BookOpen,
@@ -104,6 +105,9 @@ export const AcademyView: React.FC = () => {
   const [strokeFilter, setStrokeFilter] = useState<'all' | '1-6' | '7-11' | '12-16' | '17+'>('all');
   const [kanjiPage, setKanjiPage] = useState(0);
   const KANJI_PAGE_SIZE = 72;
+  useEffect(()=>setSelectedLevel(preferences.selectedLevel),[preferences.selectedLevel]);
+  useEffect(()=>setSelectedKanjiBand(preferences.selectedKanjiBand),[preferences.selectedKanjiBand]);
+
 
   // Jump straight to Word Families when triggered from WordDetailModal
   useEffect(() => {
@@ -474,7 +478,7 @@ export const AcademyView: React.FC = () => {
                   {currentLevelData.units.map((unit) => {
                     const isOpen = expandedUnitId === unit.id;
                     const completedInUnit = unit.lessons.filter(
-                      (l) => progressByLesson.get(l.id)?.status === 'completed'
+                      (l) => currentProgress(l, progressByLesson.get(l.id))?.status === 'completed'
                     ).length;
                     return (
                       <div
@@ -515,7 +519,7 @@ export const AcademyView: React.FC = () => {
                           <div className="border-t border-[#E5E1D9] bg-[#F9F8F6]/60 p-4 dark:border-[#2C313E] dark:bg-[#111318]/40">
                             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                               {unit.lessons.map((lesson) => {
-                                const lp = progressByLesson.get(lesson.id);
+                                const lp = currentProgress(lesson, progressByLesson.get(lesson.id));
                                 const status = lp?.status || 'new';
                                 const sampleEntries = lesson.entryIds
                                   .slice(0, 4)
@@ -743,8 +747,8 @@ export const AcademyView: React.FC = () => {
                       </p>
                       <p className="mt-1 truncate text-xs text-[#5C5952] dark:text-[#A4A9B4]">
                         {isKo
-                          ? entry.senses[0]?.ko?.slice(0, 2).join(', ') || entry.senses[0]?.en?.slice(0, 2).join(', ')
-                          : entry.senses[0]?.en?.slice(0, 2).join(', ')}
+                          ? entry.senses[entry.instructionSense??0]?.ko?.slice(0, 2).join(', ') || entry.senses[entry.instructionSense??0]?.en?.slice(0, 2).join(', ')
+                          : entry.senses[entry.instructionSense??0]?.en?.slice(0, 2).join(', ')}
                       </p>
                     </div>
                     <span className="shrink-0 font-mono-nums text-[11px] text-[#5C5952] dark:text-[#A4A9B4]">
@@ -1182,8 +1186,8 @@ export const AcademyView: React.FC = () => {
                             </div>
                             <p className="mt-1 truncate text-xs text-[#5C5952] dark:text-[#A4A9B4]">
                               {isKo
-                                ? m.entry.senses[0]?.ko[0] || m.entry.senses[0]?.en[0]
-                                : m.entry.senses[0]?.en[0]}
+                                ? m.entry.senses[m.entry.instructionSense??0]?.ko[0] || m.entry.senses[m.entry.instructionSense??0]?.en[0]
+                                : m.entry.senses[m.entry.instructionSense??0]?.en[0]}
                             </p>
                           </div>
                           <div className="mt-2 flex items-center justify-between text-[11px] text-[#27496D] dark:text-[#6B9FD4]">
@@ -1301,7 +1305,7 @@ export const AcademyView: React.FC = () => {
                       </span>
                     </p>
                     <p className="mt-0.5 truncate text-xs text-[#5C5952] dark:text-[#A4A9B4]">
-                      {isKo ? c.entry.senses[0]?.ko[0] || c.entry.senses[0]?.en[0] : c.entry.senses[0]?.en[0]}
+                      {isKo ? c.entry.senses[c.entry.instructionSense??0]?.ko[0] || c.entry.senses[c.entry.instructionSense??0]?.en[0] : c.entry.senses[c.entry.instructionSense??0]?.en[0]}
                     </p>
                   </div>
                   <span className="shrink-0 text-[11px] text-[#5C5952] dark:text-[#A4A9B4]">
@@ -1480,7 +1484,7 @@ export const AcademyView: React.FC = () => {
                         {entry.primaryReading}
                       </span>
                       <div className="text-xs text-[#5C5952] dark:text-[#A4A9B4]">
-                        {isKo ? entry.senses[0]?.ko[0] || entry.senses[0]?.en[0] : entry.senses[0]?.en[0]}
+                        {isKo ? entry.senses[entry.instructionSense??0]?.ko[0] || entry.senses[entry.instructionSense??0]?.en[0] : entry.senses[entry.instructionSense??0]?.en[0]}
                       </div>
                     </button>
                     <div className="flex flex-wrap gap-1.5">

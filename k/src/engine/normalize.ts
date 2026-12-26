@@ -7,6 +7,7 @@ import * as wanakana from 'wanakana';
  */
 export function normalizeUnicode(input: string): string {
   return input
+    .replace(/[｡-ﾟ]+/g, part => part.normalize('NFKC'))
     .normalize('NFC')
     .replace(/\u3000/g, ' ') // ideographic space -> regular space
     .replace(/[\uFF01-\uFF5E]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0xfee0))

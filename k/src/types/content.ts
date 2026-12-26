@@ -14,6 +14,7 @@ export type ContentStatus =
   | 'incomplete';
 
 export type KoQualityStatus =
+  | 'course-authored'
   | 'curated-override'
   | 'direct-wiktionary-pos-matched'
   | 'hanja-corroborated'
@@ -41,6 +42,9 @@ export interface ExampleTargetSpan {
 }
 
 export interface ExampleSentence {
+  editorialVersion?: string;
+  referenceOnly?: boolean;
+  de?: string;
   id: string;
   ja: string;
   reading?: string;
@@ -54,7 +58,11 @@ export interface ExampleSentence {
 }
 
 export interface VocabSense {
+  de?: string;
   index: number;
+  koAnswers?: string[];
+  teachingForm?: string;
+  teachingReading?: string;
   senseKind?: 'curated' | 'reference-aggregate';
   en: string[];
   ko: string[];
@@ -146,6 +154,9 @@ export interface CollocationItem {
 }
 
 export interface LexicalEntry {
+  instructionSense?: number;
+  grammarLinks?: string[];
+  readingAlternatives?: string[];
   id: string; // Stable canonical ID e.g. lex:jmdict:1358280
   jmdictId?: string;
   isExpression?: boolean;
@@ -228,6 +239,7 @@ export interface KanjiEntry {
 }
 
 export interface CurriculumLesson {
+  priorEntryIds?: string[];
   id: string;
   level: CEFRLevel;
   unitId: string;

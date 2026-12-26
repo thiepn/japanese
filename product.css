@@ -102,7 +102,7 @@ html .study-body,
 }
 #root main :is(button, a)[class*="bg-[#254E8A]"],
 #root main :is(button, a)[class*="bg-[#27496D]"],
-#root main :is(button, a)[class*="bg-[#C83E2B]"],
+#root main :is(button, a)[class~="bg-[#C83E2B]"],
 .jp-primary {
   background-color: #12665b;
   color: white;

@@ -1,3 +1,4 @@
+import {useDisclosure,AssistanceNotice} from '../../../disclosure';
 import {LessonMeter} from "../../../Learning"
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -237,6 +238,9 @@ export const StudyView: React.FC<StudyViewProps> = ({
     appState.settings.autoExpandBreakdown
   );
   const [listeningScriptRevealed, setListeningScriptRevealed] = useState<boolean>(false);
+  const [listeningAudioDone, setListeningAudioDone] = useState(false);
+  const startedListeningAudio = useRef(false);
+  const listeningInputReady = listeningAudioDone || listeningScriptRevealed;
 
   // Drill states (Particle Cloze, Scramble & Bunshō 3.0 Active Formats)
   const [selectedClozeOption, setSelectedClozeOption] = useState<string | null>(null);
@@ -353,6 +357,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
     setDemandFuriganaRevealed(false);
     setShowBreakdownDrawer(appState.settings.autoExpandBreakdown);
     setListeningScriptRevealed(false);
+    setListeningAudioDone(false); startedListeningAudio.current = false;
     setSelectedClozeOption(null);
     setSelectedScrambleTiles([]);
     setTypedInput('');
@@ -586,6 +591,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
     [currentSentence, lang, packRevision]
   );
 
+  const aid=useDisclosure(currentSentence?.id??'','sentence',currentSentence?appState.records[currentSentence.id]?.totalReviews??0:0,currentSentence?[currentSentence.japanese,getSentenceTranslation(currentSentence,lang)]:[])
   const currentRecord = currentSentence ? appState.records[currentSentence.id] : undefined;
   const intervalPreviews = useMemo(
     () => getGradeIntervalPreview(currentRecord, todayStr, lang),
@@ -624,11 +630,12 @@ export const StudyView: React.FC<StudyViewProps> = ({
         return;
       }
       setAudioNotice(null);
+      startedListeningAudio.current = false;
       speakJapaneseSentence(
         currentSentence.japanese,
         speedOverride ?? appState.settings.audioSpeed,
-        () => setIsSpeaking(true),
-        () => setIsSpeaking(false),
+        () => {startedListeningAudio.current = true;setIsSpeaking(true);},
+        () => {if(startedListeningAudio.current)setListeningAudioDone(true);setIsSpeaking(false);},
         (err) => {
           setIsSpeaking(false);
           setAudioNotice(err);
@@ -665,8 +672,8 @@ export const StudyView: React.FC<StudyViewProps> = ({
       speakJapaneseSentence(
         currentSentence.japanese,
         appState.settings.audioSpeed,
-        () => setIsSpeaking(true),
-        () => setIsSpeaking(false),
+        () => {startedListeningAudio.current = true;setIsSpeaking(true);},
+        () => {if(startedListeningAudio.current)setListeningAudioDone(true);setIsSpeaking(false);},
         (err) => {
           setIsSpeaking(false);
           setAudioNotice(err);
@@ -694,6 +701,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
   const handleGrade = useCallback(
     (grade: ReviewGrade) => {
       if (!currentSentence) return;
+      if(aid.check())grade="again";
       const slotKey = `${sessionIdRef.current}:${currentIndex}:${currentSentence.id}`;
       if (gradedSlotRef.current === slotKey) return;
       gradedSlotRef.current = slotKey;
@@ -718,6 +726,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
       );
       const effectiveAssistance = [
         ...activeAssistanceReasons,
+        ...(aid.check()?['reference']:[]),
         ...(activeHintUsed && !activeAssistanceReasons.includes('hint-used') ? ['hint-used'] : []),
       ];
       onGradeCard(
@@ -728,6 +737,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
         effectiveAssistance.length > 0 ? effectiveAssistance : undefined
       );
 
+      aid.finish();
       sessionHistoryRef.current.push({
         queueIds: sessionQueueIds,
         index: currentIndex,
@@ -754,7 +764,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
       attemptNumber,
       activeAssistanceReasons,
       activeHintUsed,
-      onGradeCard,
+      aid.seen, aid.check, onGradeCard,
       resetCardInteractiveStates,
     ]
   );
@@ -1138,6 +1148,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
 
         {/* Center: Single Cohesive Practice Format Selector (no duplicate tab+dropdown clutter) */}
         <div className="flex items-center gap-2 max-w-full">
+          {aid.seen && <AssistanceNotice/>}
           <label
             htmlFor="study-format-select"
             className="text-xs font-semibold text-stone-500 dark:text-slate-400 whitespace-nowrap"
@@ -2120,7 +2131,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
                   ) : (
                     <button
                       type="button"
-                      onClick={() => setListeningScriptRevealed(true)}
+                      onClick={() => {setListeningScriptRevealed(true);setActiveAssistanceReasons(prev=>prev.includes('transcript-revealed')?prev:[...prev,'transcript-revealed']);}}
                       className="mt-5 px-4 py-2 text-xs font-semibold bg-[#EFE9DC] dark:bg-stone-800 hover:bg-[#E5DEC9] dark:hover:bg-stone-700 text-stone-800 dark:text-stone-200 rounded-lg transition-colors cursor-pointer"
                     >
                       {t3(lang, 'Reveal Japanese Script', '일본어 원문 보기', 'Japanischen Text zeigen')}
@@ -2505,28 +2516,30 @@ export const StudyView: React.FC<StudyViewProps> = ({
                         onChange={(e) => {
                           setDictationStrictKanji(e.target.checked);
                           onUpdateSettings?.({ preferredDictationStrictKanji: e.target.checked });
-                          if (dictationResult) setDictationResult(null);
+                          if (dictationResult) {setDictationResult(null);setAttemptNumber(n=>n+1);}
                         }}
                         className="rounded border-stone-300 text-[#C83E2B]"
                       />
                       <span>{t3(lang, 'Strict Kanji', '한자 엄격 채점', 'Kanji streng prüfen')}</span>
                     </label>
                   </div>
+                  {!listeningInputReady && <p className="text-xs text-stone-500">{t3(lang,'Listen to the full audio first, or reveal the script for assisted practice.','음성을 끝까지 듣거나 원문을 공개해 보조 연습을 하세요.','Höre zuerst vollständig zu oder zeige den Text für unterstütztes Üben.')}</p>}
                   <JapaneseInput
                     type="text"
                     lang="ja"
                     data-testid="dictation-input"
+                    disabled={!listeningInputReady || Boolean(dictationResult)}
                     value={typedInput}
                     onValueChange={(nextVal) => {
                       setTypedInput(nextVal);
                       if (dictationResult) setDictationResult(null);
                     }}
                     onKeyDown={(e) => {
-                      if (e.key === 'Enter' && isSafeToSubmitOnEnter(e)) {
+                      if (e.key === 'Enter' && isSafeToSubmitOnEnter(e) && listeningInputReady && !dictationResult && e.currentTarget.value.trim()) {
                         const res = evaluateJapaneseDictation(e.currentTarget.value, currentSentence, {
                           uiLanguage: lang,
                           strictKanji: dictationStrictKanji,
-                          transcriptRevealed: listeningScriptRevealed,
+                          transcriptRevealed: listeningScriptRevealed || attemptNumber > 1,
                         });
                         setDictationResult(res);
                         playJapaneseChime(res.outcome === 'correct' ? 'good' : 'again', appState.settings.soundEffectsEnabled);
@@ -2538,7 +2551,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
                           unitId: currentSentence.unitId,
                           itemId: currentSentence.id,
                           outcomes: { [res.outcome]: 1 },
-                          assistedCount: listeningScriptRevealed ? 1 : 0,
+                          assistedCount: listeningScriptRevealed || attemptNumber > 1 ? 1 : 0,
                           totalItems: 1,
                         });
                       }
@@ -2555,11 +2568,13 @@ export const StudyView: React.FC<StudyViewProps> = ({
                     <button
                       type="button"
                       data-testid="dictation-check"
+                      disabled={!listeningInputReady || Boolean(dictationResult) || !typedInput.trim()}
                       onClick={() => {
+                        if (!listeningInputReady || dictationResult || !typedInput.trim()) return;
                         const res = evaluateJapaneseDictation(typedInput, currentSentence, {
                           uiLanguage: lang,
                           strictKanji: dictationStrictKanji,
-                          transcriptRevealed: listeningScriptRevealed,
+                          transcriptRevealed: listeningScriptRevealed || attemptNumber > 1,
                         });
                         setDictationResult(res);
                         playJapaneseChime(res.outcome === 'correct' ? 'good' : 'again', appState.settings.soundEffectsEnabled);
@@ -2571,7 +2586,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
                           unitId: currentSentence.unitId,
                           itemId: currentSentence.id,
                           outcomes: { [res.outcome]: 1 },
-                          assistedCount: listeningScriptRevealed ? 1 : 0,
+                          assistedCount: listeningScriptRevealed || attemptNumber > 1 ? 1 : 0,
                           totalItems: 1,
                         });
                       }}
@@ -2582,7 +2597,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
                     {!listeningScriptRevealed && (
                       <button
                         type="button"
-                        onClick={() => setListeningScriptRevealed(true)}
+                        onClick={() => {setListeningScriptRevealed(true);setActiveAssistanceReasons(prev=>prev.includes('transcript-revealed')?prev:[...prev,'transcript-revealed']);}}
                         className="px-3.5 py-2 rounded-xl bg-[#EFE9DC] dark:bg-slate-800 text-stone-700 dark:text-slate-300 text-xs font-semibold cursor-pointer"
                       >
                         {t3(lang, 'Reveal Script (Assisted)', '원문 미리 보기 (보조)', 'Text zeigen (mit Hilfe)')}
@@ -2655,6 +2670,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
                     <Volume2 className="w-4 h-4" />
                     <span>{t3(lang, 'Play Japanese Audio', '일본어 문장 듣기', 'Japanisches Audio abspielen')}</span>
                   </button>
+                  {!listeningInputReady && <p className="text-xs text-stone-500">{t3(lang,'Listen to the full audio first, or reveal the script for assisted practice.','음성을 끝까지 듣거나 원문을 공개해 보조 연습을 하세요.','Höre zuerst vollständig zu oder zeige den Text für unterstütztes Üben.')}</p>}
                   <div className="w-full grid grid-cols-1 gap-2 text-left">
                     {meaningMcq.permutedOptions.map((opt) => {
                       const picked = selectedMcqIndex === opt.logicalIndex;
@@ -2663,9 +2679,9 @@ export const StudyView: React.FC<StudyViewProps> = ({
                         <button
                           key={opt.logicalIndex}
                           type="button"
-                          disabled={selectedMcqIndex !== null}
+                          disabled={selectedMcqIndex !== null || !listeningInputReady}
                           onClick={() => {
-                            if (selectedMcqIndex !== null) return;
+                            if (selectedMcqIndex !== null || !listeningInputReady) return;
                             setSelectedMcqIndex(opt.logicalIndex);
                             playJapaneseChime(isCorrect ? 'good' : 'again', appState.settings.soundEffectsEnabled);
                             onRecordPracticeActivity?.({
@@ -2676,7 +2692,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
                               unitId: currentSentence.unitId,
                               itemId: currentSentence.id,
                               outcomes: { [isCorrect ? 'correct' : 'incorrect']: 1 },
-                              assistedCount: listeningScriptRevealed ? 1 : 0,
+                              assistedCount: listeningScriptRevealed || attemptNumber > 1 ? 1 : 0,
                               totalItems: 1,
                             });
                           }}
@@ -2698,7 +2714,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
                   {!listeningScriptRevealed ? (
                     <button
                       type="button"
-                      onClick={() => setListeningScriptRevealed(true)}
+                      onClick={() => {setListeningScriptRevealed(true);setActiveAssistanceReasons(prev=>prev.includes('transcript-revealed')?prev:[...prev,'transcript-revealed']);}}
                       className="text-xs font-semibold text-stone-500 hover:text-[#C83E2B] cursor-pointer"
                     >
                       {t3(lang, 'Reveal Script (Assisted)', '원문 보기 (보조)', 'Text zeigen (mit Hilfe)')}

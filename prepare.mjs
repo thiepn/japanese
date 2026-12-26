@@ -3,10 +3,17 @@ import { GRAMMAR_TARGET_DETAILS_LIST as grammar } from "./b/src/data/grammarTarg
 import { READING_ACADEMY_PASSAGES as readings } from "./b/src/data/readings.ts";
 import { ALL_SENTENCES as sentences } from "./b/src/data/sentences.ts";
 import assert from "node:assert/strict";
+import { GRAMMAR_TARGETS_BY_ID } from "./b/src/data/grammarTargetMap.ts";
+import { SENTENCE_GERMAN_OVERLAY as de } from "./b/src/data/sentencesGermanOverlay.ts";
+import { SENTENCE_KOREAN_OVERLAY as ko } from "./b/src/data/sentencesKoreanOverlay.ts";
 assert.deepEqual(
   [grammar.length, readings.length, sentences.length],
   [420, 260, 5420],
 );
+const byLesson = {};
+for(const target of grammar)(byLesson[target.lessonId]??=[]).push(target.id);
+assert.equal(Object.keys(byLesson).length,112);
+writeFileSync("b/src/data/lesson-targets.json",JSON.stringify(byLesson));
 // Node executes the original matcher. The browser only reads its deterministic results.
 writeFileSync(
   "b/src/data/links.generated.json",
@@ -35,7 +42,7 @@ writeFileSync(
         w.primaryForm,
         [
           w.primaryReading,
-          ...w.senses.flatMap((s) => [...s.en, ...(s.ko || [])]),
+          ...w.senses.slice().sort((a,b)=>Number(b.index===(w.instructionSense??0))-Number(a.index===(w.instructionSense??0))).flatMap((s) => [...(s.teachingForm?[s.teachingForm]:[]), ...s.en, ...(s.koGradable?s.ko:[]), ...(s.de?[s.de]:[])]),
         ].join(" "),
       ]),
     ),
@@ -63,7 +70,7 @@ writeFileSync(
       "sentences",
       s.id,
       s.japanese,
-      [s.readingKana, s.english, s.korean, s.german].join(" "),
+      [s.readingKana, s.english, ko[s.id] ?? s.korean, de[s.id] ?? s.german].join(" "),
     ]),
   ]),
 );
@@ -94,3 +101,15 @@ writeFileSync(
     ),
   }),
 );
+
+// Small learner-path index: no answer keys, protected assessments or full lesson bodies.
+const curriculumPath = JSON.parse(readFileSync("k/public/data/curriculum.json","utf8"));
+const kanjiPath = JSON.parse(readFileSync("k/public/data/kanji-joyo.json","utf8"));
+const listeningPath = JSON.parse(readFileSync("b/src/data/listeningR71.json","utf8"));
+writeFileSync("path-index.generated.json",JSON.stringify({
+  grammar: grammar.map(g=>({id:g.id,level:g.level,form:g.canonicalForm,expectation:GRAMMAR_TARGETS_BY_ID[g.id].expectation,prerequisiteTargetIds:g.prerequisiteTargetIds,guidedPractice:g.guidedPractice.map(p=>({id:p.id}))})),
+  reading: readings.map(r=>({id:r.id,level:r.level,title:r.japaneseTitle,questionCount:r.questions.length})),
+  vocabulary: curriculumPath.levels.flatMap(level=>level.units.flatMap(unit=>unit.lessons.map(l=>({id:l.id,level:level.level,...(l.priorEntryIds?{entryIds:l.entryIds}:{} )})))),
+  kanji: kanjiPath.map(k=>({id:k.id,level:k.band})),
+  listening:listeningPath.map(l=>({id:l.id,level:l.level}))
+}));

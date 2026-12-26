@@ -1,0 +1,9 @@
+# C05 reading and reference changes
+
+Run `node --import tsx --test reading.test.mjs` from the repository root.
+
+The polite-stem check scans all 520 immersion sentences across 155 passages. It compares the annotated lexeme with the reconstructed surface, including okurigana in adjacent segments. Of 35 corrected occurrences, 28 now point to curriculum verbs and seven lose unsupported noun links in compounds or where the verb was unavailable. The fixed shop greeting いらっしゃいませ is excluded. See reading-corrections.json for passage, original form, original ID, replacement form and replacement ID. Null denotes an unresolved assignment. Preparation lists retain their original scope, replace affected IDs and keep a noun where separately attested. No historical learner record is reassigned. Tokyo episode one now prepares 始まる and 乗る and links 休みました to 休む. 入りました-type forms require context, as 入り can represent different readings.
+
+All 1,140 blocks across the 260 ordinary readings and all 520 immersion sentences reconstruct exactly. The ordinary passage containing 乗りました uses the correct の ruby. This checks structural preservation, not general pronunciation accuracy. The G323 summarizing sentence b22-u10-b23-45 now reads 要するに、継続が信頼を生むということだ。 Its English, Korean and German source translations and vocabulary cues were aligned. The beginner café contrast was kept for its explicit hot/cold adjective practice.
+
+Global search ranks exact forms, readings, romaji and deinflection candidates, with Latin word boundaries in glosses. The inspector uses the existing conjugator for a subset of regular verb classes. These are possible matches, not sense confirmations. The validation does not establish complete grammatical analysis, naturalness of the remaining corpus, all inflection classes, subtitle handling, or human editorial review. The historical occurrence exports and crosswalks are snapshots of the earlier content.

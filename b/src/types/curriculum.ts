@@ -261,7 +261,10 @@ export interface PracticeActivityRecord {
     | 'interactive_dialogue'
     | 'speaking_rehearsal'
     | 'mixed_retrieval'
-    | 'reading_production';
+    | 'reading_production'
+    | 'grammar_target_guided'
+    | 'grammar_target_application'
+    | 'passage_listening';
   completedAt: string;
   level?: LevelId;
   unitId?: string;
@@ -270,6 +273,18 @@ export interface PracticeActivityRecord {
   outcomes: Partial<Record<EvaluationOutcome, number>>;
   assistedCount: number;
   totalItems: number;
+}
+
+export interface ListeningProgressRecord {
+  attempts: number;
+  independentCorrect: boolean;
+  lastCompletedAt: string;
+}
+
+export interface GrammarTargetProgressRecord {
+  guided: Record<string, boolean>;
+  applicationReviewed: boolean;
+  updatedAt: string;
 }
 
 export interface PersonalStudyNote {
@@ -449,6 +464,8 @@ export interface PersistedAppState {
   // Bunsho 3.0 & 3.1 additive optional extensions (schema version remains 3)
   readingFluencyLogs?: ReadingFluencyRecord[];
   practiceHistory?: PracticeActivityRecord[];
+  grammarTargetProgress?: Record<string, GrammarTargetProgressRecord>;
+  listeningProgress?: Record<string, ListeningProgressRecord>;
   completedInteractiveDialogues?: string[];
   personalNotes?: PersonalStudyNote[];
   sessionCheckpoints?: Record<string, unknown>;

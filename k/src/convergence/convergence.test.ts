@@ -521,9 +521,9 @@ test('Canonical Core: Headless KotobaCanonicalLexicalService works without React
 });
 
 test('Canonical Core: 60,003 dictionary union stats and curated vs reference-aggregate sense semantics prevent silent multi-sense migration', () => {
-  assert.equal(CANONICAL_LEXICAL_UNION_STATS.curatedLexemeCount, 11000);
+  assert.equal(CANONICAL_LEXICAL_UNION_STATS.curatedLexemeCount, 11001);
   assert.equal(CANONICAL_LEXICAL_UNION_STATS.referenceLexemeCount, 60000);
-  assert.equal(CANONICAL_LEXICAL_UNION_STATS.overlappingLexemeCount, 10997);
+  assert.equal(CANONICAL_LEXICAL_UNION_STATS.overlappingLexemeCount, 10998);
   assert.equal(CANONICAL_LEXICAL_UNION_STATS.curatedOnlyLexemeCount, 3);
   assert.equal(CANONICAL_LEXICAL_UNION_STATS.distinctUnionLexemeCount, 60003);
   assert.equal(CURATED_ONLY_LEXEME_IDS.length, 3);

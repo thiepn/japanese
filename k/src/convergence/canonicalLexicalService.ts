@@ -76,21 +76,21 @@ import {
 } from './contentServiceAdapter';
 
 /**
- * Verified Kotoba V4 (2026.12.4) canonical lexical union inventory.
+ * Verified Kotoba V4 (2026.12.4-c05) canonical lexical union inventory.
  * Searching only dict-ref-0..3 misses the 3 curated-only entries below!
  */
 export const CURATED_ONLY_LEXEME_IDS = [
-  'lex:jmdict:2849347', // 肉 (しし, A1)
-  'lex:jmdict:2862467', // 眼鏡 (がんきょう, A1)
-  'lex:jmdict:2796330', // 嫌い (ぎらい, A1)
+  'lex:jmdict:2849347', // 肉 (しし, B2)
+  'lex:jmdict:2862467', // 眼鏡 (がんきょう, A2)
+  'lex:jmdict:2796330', // 嫌い (ぎらい, C1)
 ] as const;
 
 export const CANONICAL_LEXICAL_UNION_STATS = {
-  contentVersion: '2026.12.4',
-  curatedLexemeCount: 11000,
-  curatedSenseCount: 18422,
+  contentVersion: '2026.12.4-c05',
+  curatedLexemeCount: 11001,
+  curatedSenseCount: 18423,
   referenceLexemeCount: 60000,
-  overlappingLexemeCount: 10997,
+  overlappingLexemeCount: 10998,
   curatedOnlyLexemeCount: 3,
   distinctUnionLexemeCount: 60003,
   joyoKanjiCount: 2136,
@@ -121,7 +121,7 @@ export interface SenseCompatibilityResult {
 export function resolveSenseCompatibility(
   existingRef: LexicalSenseRef,
   currentEntry: LexicalEntry | undefined,
-  currentContentVersion = '2026.12.4'
+  currentContentVersion = '2026.12.4-c05'
 ): SenseCompatibilityResult {
   if (!currentEntry || currentEntry.id !== existingRef.lexemeId) {
     return {
@@ -263,7 +263,7 @@ export function buildAbilityKnowledgeSummary(
   targets: MemoryTarget[],
   reviewEvents: ReviewEvent[] = [],
   now: Date = new Date(),
-  contentVersion = '2026.12.4'
+  contentVersion = '2026.12.4-c05'
 ): SharedLearnerAbilityKnowledgeSummary {
   const allAbilities: TargetAbility[] = [
     'vocab-meaning',
@@ -901,7 +901,7 @@ export function createKotobaCanonicalLexicalService(
       const checkLoaded = options.isPackLoaded ?? ((id: string) => contentService.isPackLoadedInMemory(id));
       return {
         contentVersion: port.getContentVersion(),
-        searchCoverage:port.getLoadedReferenceChunkCount()===4&&port.getAllLoadedVocab().length>=11000?'complete':'partial',
+        searchCoverage:port.getLoadedReferenceChunkCount()===4&&port.getAllLoadedVocab().length>=11001?'complete':'partial',
         loadedVocabCount: port.getAllLoadedVocab().length,
         loadedVocabLevels: contentService.getLoadedVocabLevels(),
         loadedReferenceChunks: port.getLoadedReferenceChunkCount(),

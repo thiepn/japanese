@@ -89,7 +89,8 @@ export function cancelSpeech(): number {
   if (hostAudioDelegate && !isDelegatingAudio) {
     isDelegatingAudio = true;
     try {
-      return hostAudioDelegate.cancel();
+      hostAudioDelegate.cancel();
+      return token;
     } catch {
       // ignore host cancel errors
     } finally {
@@ -347,11 +348,17 @@ export function speakJapaneseSentence(
 ): number {
   const token = advanceAudioGeneration();
   const lang = uiLanguage ?? activeAudioUiLanguage;
+  // Host ports may synchronously report errors or use unrelated generation IDs.
+  // Wrap all callbacks in our own token and defer delivery until the caller has received it.
+  const start = onStart, end = onEnd, error = onError;
+  onStart = () => queueMicrotask(() => {if(isAudioGenerationCurrent(token))start?.();});
+  onEnd = () => queueMicrotask(() => {if(isAudioGenerationCurrent(token))end?.();});
+  onError = (reason: string) => queueMicrotask(() => {if(isAudioGenerationCurrent(token))error?.(reason);});
 
   if (hostAudioDelegate && !isDelegatingAudio) {
     isDelegatingAudio = true;
     try {
-      return hostAudioDelegate.speak({
+      hostAudioDelegate.speak({
         text,
         rate,
         preferredVoiceURI,
@@ -360,6 +367,7 @@ export function speakJapaneseSentence(
         onEnd,
         onError,
       });
+      return token;
     } catch {
       // fall through to standalone playback
     } finally {
@@ -385,9 +393,11 @@ export function speakJapaneseSentence(
     utterance.rate = Math.max(0.6, Math.min(1.4, rate));
 
     const voice = findBestJapaneseVoice(preferredVoiceURI);
-    if (voice) {
-      utterance.voice = voice;
+    if (!voice) {
+      onError?.(t3(lang, {en:'No Japanese device voice is available.',ko:'일본어 기기 음성을 사용할 수 없습니다.',de:'Keine japanische Gerätestimme verfügbar.'}));
+      return token;
     }
+    utterance.voice = voice;
 
     utterance.onstart = () => {
       if (!isAudioGenerationCurrent(token)) return;

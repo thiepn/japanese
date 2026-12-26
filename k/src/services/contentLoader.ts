@@ -629,7 +629,7 @@ class KotobaContentService {
             r: readings,
             e: ens,
             ko: kos,
-            p: curated ? curated.senses[0]?.pos || [] : [],
+            p: curated ? curated.senses[curated.instructionSense??0]?.pos || [] : [],
             c: isCommon,
             curatedLevel: curated?.level,
           },
@@ -641,8 +641,9 @@ class KotobaContentService {
 
     // 1. Search all loaded curated vocabulary first
     for (const c of this.vocabById.values()) {
-      const allEn = c.senses.flatMap((s) => s.en);
-      const allKo = c.senses.flatMap((s) => s.ko);
+      const ordered=[...c.senses].sort((a,b)=>Number(b.index===(c.instructionSense??0))-Number(a.index===(c.instructionSense??0)));
+      const allEn = ordered.flatMap((s) => s.en);
+      const allKo = ordered.flatMap((s) => s.koGradable?s.ko:[]);
       scoreCandidate(c.id, [c.primaryForm, ...c.kanji], [c.primaryReading, ...c.kana], allEn, allKo, c.common, c);
     }
 

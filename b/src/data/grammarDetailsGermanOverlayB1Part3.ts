@@ -857,7 +857,7 @@ export const GRAMMAR_DETAILS_GERMAN_OVERLAY_B1_PART3: GrammarTargetGermanOverlay
 
   gdt([
     'G219',
-    '〜に決まっている / 〜に違いない (subjektive felsenfeste Überzeugung vs. abwägender Vorschlag)',
+    '〜に決まっている / 〜に違いない (nachdrückliche Gewissheit vs. begründete Überzeugung)',
     'Stellt nachdrückliche, stark subjektive Gewissheit (〜に決まっている: „das ist doch klar / garantiert!“) der indizienbasierten Überzeugung (〜に違いない) und der diplomatischen Abschwächung (〜のではないか) gegenüber.',
     'Grundform (ohne だ bei Na-Adj. & Nomen) + に決まっている / に決まっています. (Gleiche Anbindung wie に違いない: 失敗するに決まっている, 彼に決まっている.)',
     ['Verb/I-Adj. Grundform + に決まっている', 'Na-Adj.-Stamm / Nomen + に決まっている (ohne だ/な/の)', 'Umgangssprachlich und subjektiv; in sachlichen Berichten meiden'],

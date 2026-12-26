@@ -1,0 +1,869 @@
+{
+  "a11-u01": {
+    "original": {
+      "id": "a11-u01-q1",
+      "questionJa": "ミラーさんの仕事は何ですか。",
+      "evidenceBlockIndices": [
+        3
+      ]
+    },
+    "supplement": {
+      "id": "a11-u01-r70-q2",
+      "questionJa": "佐藤さんとミラーさんはいつあいさつしていますか。",
+      "question": "When are Sato and Miller greeting each other?",
+      "questionKo": "사토 씨와 밀러 씨는 언제 인사하고 있나요?",
+      "questionDe": "Wann begrüßen sich Sato und Miller?",
+      "options": [
+        "In the morning",
+        "At noon",
+        "In the evening",
+        "Late at night"
+      ],
+      "optionsKo": [
+        "아침",
+        "정오",
+        "저녁",
+        "늦은 밤"
+      ],
+      "optionsDe": [
+        "Am Morgen",
+        "Mittags",
+        "Am Abend",
+        "Spät in der Nacht"
+      ],
+      "correctIndex": 0,
+      "evidenceBlockIndices": [
+        0,
+        1
+      ],
+      "explanation": "Both say おはようございます, a morning greeting.",
+      "explanationKo": "두 사람 모두 아침 인사인 おはようございます라고 합니다.",
+      "explanationDe": "Beide sagen おはようございます, einen Morgengruß."
+    }
+  },
+  "a11-u02": {
+    "original": {
+      "id": "a11-u02-q1",
+      "questionJa": "日本語のノートはだれのですか。",
+      "evidenceBlockIndices": [
+        3
+      ]
+    },
+    "supplement": {
+      "id": "a11-u02-r70-q2",
+      "questionJa": "辞書はだれのですか。",
+      "question": "Who owns the dictionary?",
+      "questionKo": "사전은 누구의 것인가요?",
+      "questionDe": "Wem gehört das Wörterbuch?",
+      "options": [
+        "The teacher",
+        "Anna",
+        "The other student",
+        "Nobody"
+      ],
+      "optionsKo": [
+        "선생님",
+        "안나",
+        "다른 학생",
+        "아무도 아님"
+      ],
+      "optionsDe": [
+        "Der Lehrkraft",
+        "Anna",
+        "Dem anderen Schüler",
+        "Niemandem"
+      ],
+      "correctIndex": 0,
+      "evidenceBlockIndices": [
+        1
+      ],
+      "explanation": "先生のです means it belongs to the teacher.",
+      "explanationKo": "先生のです는 선생님의 것이라는 뜻입니다.",
+      "explanationDe": "先生のです bedeutet, dass es der Lehrkraft gehört."
+    }
+  },
+  "a11-u03": {
+    "original": {
+      "id": "a11-u03-q1",
+      "questionJa": "本屋は何階ですか。",
+      "evidenceBlockIndices": [
+        3
+      ]
+    },
+    "supplement": {
+      "id": "a11-u03-r70-q2",
+      "questionJa": "お手洗いはどこですか。",
+      "question": "Where is the restroom?",
+      "questionKo": "화장실은 어디에 있나요?",
+      "questionDe": "Wo ist die Toilette?",
+      "options": [
+        "Next to the elevator",
+        "On the third floor",
+        "Inside the bookstore",
+        "Outside the building"
+      ],
+      "optionsKo": [
+        "엘리베이터 옆",
+        "3층",
+        "서점 안",
+        "건물 밖"
+      ],
+      "optionsDe": [
+        "Neben dem Aufzug",
+        "Im dritten Stock",
+        "In der Buchhandlung",
+        "Außerhalb des Gebäudes"
+      ],
+      "correctIndex": 0,
+      "evidenceBlockIndices": [
+        1
+      ],
+      "explanation": "The restroom is エレベーターの隣, next to the elevator.",
+      "explanationKo": "화장실은 エレベーターの隣, 엘리베이터 옆에 있습니다.",
+      "explanationDe": "Die Toilette ist エレベーターの隣, neben dem Aufzug."
+    }
+  },
+  "a11-u04": {
+    "original": {
+      "id": "a11-u04-q1",
+      "questionJa": "図書館は何時からですか。",
+      "evidenceBlockIndices": [
+        3
+      ]
+    },
+    "supplement": {
+      "id": "a11-u04-r70-q2",
+      "questionJa": "図書館は何曜日が休みですか。",
+      "question": "On which day is the library closed?",
+      "questionKo": "도서관은 무슨 요일에 쉬나요?",
+      "questionDe": "An welchem Wochentag ist die Bibliothek geschlossen?",
+      "options": [
+        "Monday",
+        "Tuesday",
+        "Saturday",
+        "Sunday"
+      ],
+      "optionsKo": [
+        "월요일",
+        "화요일",
+        "토요일",
+        "일요일"
+      ],
+      "optionsDe": [
+        "Montag",
+        "Dienstag",
+        "Samstag",
+        "Sonntag"
+      ],
+      "correctIndex": 0,
+      "evidenceBlockIndices": [
+        3
+      ],
+      "explanation": "月曜日は休みです explicitly gives the closed day.",
+      "explanationKo": "月曜日は休みです에서 월요일 휴관이라고 합니다.",
+      "explanationDe": "月曜日は休みです nennt Montag als Ruhetag."
+    }
+  },
+  "a11-u05": {
+    "original": {
+      "id": "a11-u05-q1",
+      "questionJa": "木の下に何がいますか。",
+      "evidenceBlockIndices": [
+        3
+      ]
+    },
+    "supplement": {
+      "id": "a11-u05-r70-q2",
+      "questionJa": "公園の中に何がありますか。",
+      "question": "What is in the park?",
+      "questionKo": "공원 안에는 무엇이 있나요?",
+      "questionDe": "Was befindet sich im Park?",
+      "options": [
+        "A pretty pond",
+        "A train station",
+        "A library",
+        "A white dog"
+      ],
+      "optionsKo": [
+        "아름다운 연못",
+        "기차역",
+        "도서관",
+        "흰 개"
+      ],
+      "optionsDe": [
+        "Ein schöner Teich",
+        "Ein Bahnhof",
+        "Eine Bibliothek",
+        "Ein weißer Hund"
+      ],
+      "correctIndex": 0,
+      "evidenceBlockIndices": [
+        1,
+        3
+      ],
+      "explanation": "The text mentions a pretty pond and explicitly denies the dog.",
+      "explanationKo": "지문은 아름다운 연못을 말하며 개는 없다고 합니다.",
+      "explanationDe": "Der Text nennt einen schönen Teich und verneint den Hund ausdrücklich."
+    }
+  },
+  "a11-u06": {
+    "original": {
+      "id": "a11-u06-q1",
+      "questionJa": "エマさんは朝、新聞の代わりに何をしますか。",
+      "evidenceBlockIndices": [
+        3
+      ]
+    },
+    "supplement": {
+      "id": "a11-u06-r70-q2",
+      "questionJa": "朝は何を飲みますか。",
+      "question": "What does Emma drink in the morning?",
+      "questionKo": "엠마는 아침에 무엇을 마시나요?",
+      "questionDe": "Was trinkt Emma morgens?",
+      "options": [
+        "Coffee",
+        "Tea",
+        "Milk",
+        "Water"
+      ],
+      "optionsKo": [
+        "커피",
+        "차",
+        "우유",
+        "물"
+      ],
+      "optionsDe": [
+        "Kaffee",
+        "Tee",
+        "Milch",
+        "Wasser"
+      ],
+      "correctIndex": 0,
+      "evidenceBlockIndices": [
+        1
+      ],
+      "explanation": "コーヒーを飲みます identifies the drink.",
+      "explanationKo": "コーヒーを飲みます에서 마시는 음료를 확인할 수 있습니다.",
+      "explanationDe": "コーヒーを飲みます nennt das Getränk."
+    }
+  },
+  "a11-u07": {
+    "original": {
+      "id": "a11-u07-q1",
+      "questionJa": "ダニエルさんは何で京都へ行きますか。",
+      "evidenceBlockIndices": [
+        1,
+        3
+      ]
+    },
+    "supplement": {
+      "id": "a11-u07-r70-q2",
+      "questionJa": "家に帰るのは何時ですか。",
+      "question": "What time will Daniel return home?",
+      "questionKo": "다니엘은 몇 시에 집에 돌아오나요?",
+      "questionDe": "Um wie viel Uhr kommt Daniel nach Hause?",
+      "options": [
+        "9 p.m.",
+        "9 a.m.",
+        "6 p.m.",
+        "12 noon"
+      ],
+      "optionsKo": [
+        "오후 9시",
+        "오전 9시",
+        "오후 6시",
+        "정오"
+      ],
+      "optionsDe": [
+        "21 Uhr",
+        "9 Uhr",
+        "18 Uhr",
+        "12 Uhr"
+      ],
+      "correctIndex": 0,
+      "evidenceBlockIndices": [
+        3
+      ],
+      "explanation": "夜九時 means nine in the evening.",
+      "explanationKo": "夜九時는 밤 아홉 시라는 뜻입니다.",
+      "explanationDe": "夜九時 bedeutet neun Uhr abends."
+    }
+  },
+  "a11-u08": {
+    "original": {
+      "id": "a11-u08-q1",
+      "questionJa": "ソフィアさんはいつもどこで昼ご飯を食べますか。",
+      "evidenceBlockIndices": [
+        1
+      ]
+    },
+    "supplement": {
+      "id": "a11-u08-r70-q2",
+      "questionJa": "毎晩、どのくらい日本語を勉強しますか。",
+      "question": "How long does Sofia study Japanese every evening?",
+      "questionKo": "소피아는 매일 저녁 일본어를 얼마나 공부하나요?",
+      "questionDe": "Wie lange lernt Sofia jeden Abend Japanisch?",
+      "options": [
+        "One hour",
+        "Half an hour",
+        "Two hours",
+        "Ten minutes"
+      ],
+      "optionsKo": [
+        "한 시간",
+        "30분",
+        "두 시간",
+        "10분"
+      ],
+      "optionsDe": [
+        "Eine Stunde",
+        "Eine halbe Stunde",
+        "Zwei Stunden",
+        "Zehn Minuten"
+      ],
+      "correctIndex": 0,
+      "evidenceBlockIndices": [
+        3
+      ],
+      "explanation": "毎晩一時間 means one hour every evening.",
+      "explanationKo": "毎晩一時間은 매일 저녁 한 시간이라는 뜻입니다.",
+      "explanationDe": "毎晩一時間 bedeutet jeden Abend eine Stunde."
+    }
+  },
+  "a11-u09": {
+    "original": {
+      "id": "a11-u09-q1",
+      "questionJa": "新しい店のラーメンはどうですか。",
+      "evidenceBlockIndices": [
+        2
+      ]
+    },
+    "supplement": {
+      "id": "a11-u09-r70-q2",
+      "questionJa": "今日はどんな天気ですか。",
+      "question": "How is the weather today?",
+      "questionKo": "오늘 날씨는 어떤가요?",
+      "questionDe": "Wie ist das Wetter heute?",
+      "options": [
+        "Very cold",
+        "Very hot",
+        "Warm",
+        "Windy"
+      ],
+      "optionsKo": [
+        "매우 추움",
+        "매우 더움",
+        "따뜻함",
+        "바람이 많이 붊"
+      ],
+      "optionsDe": [
+        "Sehr kalt",
+        "Sehr heiß",
+        "Warm",
+        "Windig"
+      ],
+      "correctIndex": 0,
+      "evidenceBlockIndices": [
+        0
+      ],
+      "explanation": "今日はとても寒い gives the weather directly.",
+      "explanationKo": "今日はとても寒い에서 날씨를 직접 설명합니다.",
+      "explanationDe": "今日はとても寒い beschreibt das Wetter direkt."
+    }
+  },
+  "a11-u10": {
+    "original": {
+      "id": "a11-u10-q1",
+      "questionJa": "マリアさんはテニスについて何と言っていますか。",
+      "evidenceBlockIndices": [
+        3
+      ]
+    },
+    "supplement": {
+      "id": "a11-u10-r70-q2",
+      "questionJa": "マリアさんはどんな音楽が好きですか。",
+      "question": "What kind of music does Maria like?",
+      "questionKo": "마리아는 어떤 음악을 좋아하나요?",
+      "questionDe": "Welche Musik mag Maria?",
+      "options": [
+        "Quiet music",
+        "Loud rock",
+        "Dance music",
+        "She dislikes music"
+      ],
+      "optionsKo": [
+        "조용한 음악",
+        "시끄러운 록",
+        "댄스 음악",
+        "음악을 싫어함"
+      ],
+      "optionsDe": [
+        "Ruhige Musik",
+        "Lauten Rock",
+        "Tanzmusik",
+        "Sie mag keine Musik"
+      ],
+      "correctIndex": 0,
+      "evidenceBlockIndices": [
+        1
+      ],
+      "explanation": "静かな音楽 means quiet music.",
+      "explanationKo": "静かな音楽은 조용한 음악입니다.",
+      "explanationDe": "静かな音楽 bedeutet ruhige Musik."
+    }
+  },
+  "a12-u01": {
+    "original": {
+      "id": "a12-u01-q1",
+      "questionJa": "ベンさんは昨日の夜、何をしましたか。",
+      "evidenceBlockIndices": [
+        3
+      ]
+    },
+    "supplement": {
+      "id": "a12-u01-r70-q2",
+      "questionJa": "昨日、友達とどこへ行きましたか。",
+      "question": "Where did Ben go with a friend yesterday?",
+      "questionKo": "벤은 어제 친구와 어디에 갔나요?",
+      "questionDe": "Wohin ging Ben gestern mit einem Freund?",
+      "options": [
+        "Art museum",
+        "Restaurant",
+        "Cinema",
+        "Library"
+      ],
+      "optionsKo": [
+        "미술관",
+        "식당",
+        "영화관",
+        "도서관"
+      ],
+      "optionsDe": [
+        "Kunstmuseum",
+        "Restaurant",
+        "Kino",
+        "Bibliothek"
+      ],
+      "correctIndex": 0,
+      "evidenceBlockIndices": [
+        1
+      ],
+      "explanation": "美術館へ行きました means went to an art museum.",
+      "explanationKo": "美術館へ行きました는 미술관에 갔다는 뜻입니다.",
+      "explanationDe": "美術館へ行きました bedeutet, dass er ins Kunstmuseum ging."
+    }
+  },
+  "a12-u02": {
+    "original": {
+      "id": "a12-u02-q1",
+      "questionJa": "お祭りの夜はどんな天気でしたか。",
+      "evidenceBlockIndices": [
+        3
+      ]
+    },
+    "supplement": {
+      "id": "a12-u02-r70-q2",
+      "questionJa": "お祭りはどうでしたか。",
+      "question": "How was the festival itself?",
+      "questionKo": "축제 자체는 어땠나요?",
+      "questionDe": "Wie war das Fest selbst?",
+      "options": [
+        "Lively and fun",
+        "Quiet and boring",
+        "Cancelled",
+        "Very short"
+      ],
+      "optionsKo": [
+        "활기차고 즐거움",
+        "조용하고 지루함",
+        "취소됨",
+        "매우 짧음"
+      ],
+      "optionsDe": [
+        "Lebhaft und schön",
+        "Ruhig und langweilig",
+        "Abgesagt",
+        "Sehr kurz"
+      ],
+      "correctIndex": 0,
+      "evidenceBlockIndices": [
+        1
+      ],
+      "explanation": "にぎやか and 楽しかった describe a lively, enjoyable event.",
+      "explanationKo": "にぎやか와 楽しかった는 활기차고 즐거웠음을 나타냅니다.",
+      "explanationDe": "にぎやか und 楽しかった beschreiben ein lebhaftes, schönes Fest."
+    }
+  },
+  "a12-u03": {
+    "original": {
+      "id": "a12-u03-q1",
+      "questionJa": "オリビアさんは六時に起きて、何をしますか。",
+      "evidenceBlockIndices": [
+        1
+      ]
+    },
+    "supplement": {
+      "id": "a12-u03-r70-q2",
+      "questionJa": "何時に家を出ますか。",
+      "question": "What time does Olivia leave home?",
+      "questionKo": "올리비아는 몇 시에 집을 나서나요?",
+      "questionDe": "Um wie viel Uhr verlässt Olivia das Haus?",
+      "options": [
+        "8 a.m.",
+        "6 a.m.",
+        "7 a.m.",
+        "9 a.m."
+      ],
+      "optionsKo": [
+        "오전 8시",
+        "오전 6시",
+        "오전 7시",
+        "오전 9시"
+      ],
+      "optionsDe": [
+        "8 Uhr",
+        "6 Uhr",
+        "7 Uhr",
+        "9 Uhr"
+      ],
+      "correctIndex": 0,
+      "evidenceBlockIndices": [
+        3
+      ],
+      "explanation": "八時に家を出ます is the final activity.",
+      "explanationKo": "八時に家を出ます가 마지막 일정입니다.",
+      "explanationDe": "八時に家を出ます ist die letzte Tätigkeit."
+    }
+  },
+  "a12-u04": {
+    "original": {
+      "id": "a12-u04-q1",
+      "questionJa": "学生は先生に何を頼みましたか。",
+      "evidenceBlockIndices": [
+        2
+      ]
+    },
+    "supplement": {
+      "id": "a12-u04-r70-q2",
+      "questionJa": "先生はもう一度どうしますか。",
+      "question": "What will the teacher do once more?",
+      "questionKo": "선생님은 한 번 더 무엇을 해 주나요?",
+      "questionDe": "Was macht die Lehrkraft noch einmal?",
+      "options": [
+        "Read slowly",
+        "Write a new page",
+        "Leave the room",
+        "Ask a question"
+      ],
+      "optionsKo": [
+        "천천히 읽기",
+        "새 페이지 쓰기",
+        "교실 나가기",
+        "질문하기"
+      ],
+      "optionsDe": [
+        "Langsam vorlesen",
+        "Eine neue Seite schreiben",
+        "Den Raum verlassen",
+        "Eine Frage stellen"
+      ],
+      "correctIndex": 0,
+      "evidenceBlockIndices": [
+        3
+      ],
+      "explanation": "もう一度ゆっくり読みます means I will read it once more slowly.",
+      "explanationKo": "もう一度ゆっくり読みます는 한 번 더 천천히 읽겠다는 뜻입니다.",
+      "explanationDe": "もう一度ゆっくり読みます bedeutet, noch einmal langsam vorzulesen."
+    }
+  },
+  "a12-u05": {
+    "original": {
+      "id": "a12-u05-q1",
+      "questionJa": "何時にどこで会いますか。",
+      "evidenceBlockIndices": [
+        3
+      ]
+    },
+    "supplement": {
+      "id": "a12-u05-r70-q2",
+      "questionJa": "土曜日に何をする予定ですか。",
+      "question": "What do they plan to do on Saturday?",
+      "questionKo": "두 사람은 토요일에 무엇을 할 계획인가요?",
+      "questionDe": "Was planen sie für Samstag?",
+      "options": [
+        "Watch a movie",
+        "Study at home",
+        "Go shopping",
+        "Play tennis"
+      ],
+      "optionsKo": [
+        "영화 보기",
+        "집에서 공부하기",
+        "쇼핑하기",
+        "테니스 치기"
+      ],
+      "optionsDe": [
+        "Einen Film sehen",
+        "Zu Hause lernen",
+        "Einkaufen",
+        "Tennis spielen"
+      ],
+      "correctIndex": 0,
+      "evidenceBlockIndices": [
+        0,
+        1
+      ],
+      "explanation": "映画を見ませんか is an invitation accepted in the next line.",
+      "explanationKo": "映画を見ませんか는 다음 문장에서 수락된 영화 관람 제안입니다.",
+      "explanationDe": "映画を見ませんか ist eine Einladung, die in der nächsten Zeile angenommen wird."
+    }
+  },
+  "a12-u06": {
+    "original": {
+      "id": "a12-u06-q1",
+      "questionJa": "お客さんは何を注文しましたか。",
+      "evidenceBlockIndices": [
+        1
+      ]
+    },
+    "supplement": {
+      "id": "a12-u06-r70-q2",
+      "questionJa": "支払いはどうしますか。",
+      "question": "How will the customer pay?",
+      "questionKo": "손님은 어떻게 결제하나요?",
+      "questionDe": "Wie bezahlt der Gast?",
+      "options": [
+        "By card",
+        "In cash",
+        "With a coupon",
+        "Later by transfer"
+      ],
+      "optionsKo": [
+        "카드",
+        "현금",
+        "쿠폰",
+        "나중에 송금"
+      ],
+      "optionsDe": [
+        "Mit Karte",
+        "Bar",
+        "Mit einem Gutschein",
+        "Später per Überweisung"
+      ],
+      "correctIndex": 0,
+      "evidenceBlockIndices": [
+        3
+      ],
+      "explanation": "カードでお願いします is a request to pay by card.",
+      "explanationKo": "カードでお願いします는 카드로 결제하겠다는 요청입니다.",
+      "explanationDe": "カードでお願いします ist die Bitte, mit Karte zu bezahlen."
+    }
+  },
+  "a12-u07": {
+    "original": {
+      "id": "a12-u07-q1",
+      "questionJa": "サラさんは今、何をしていますか。",
+      "evidenceBlockIndices": [
+        1
+      ]
+    },
+    "supplement": {
+      "id": "a12-u07-r70-q2",
+      "questionJa": "雨が降っていても、なぜ大丈夫ですか。",
+      "question": "Why is Sara okay despite the rain?",
+      "questionKo": "비가 와도 사라는 왜 괜찮은가요?",
+      "questionDe": "Warum ist der Regen für Sara kein Problem?",
+      "options": [
+        "She has an umbrella",
+        "She is at home",
+        "The rain has stopped",
+        "She has a car"
+      ],
+      "optionsKo": [
+        "우산이 있어서",
+        "집에 있어서",
+        "비가 그쳐서",
+        "차가 있어서"
+      ],
+      "optionsDe": [
+        "Sie hat einen Schirm",
+        "Sie ist zu Hause",
+        "Der Regen hat aufgehört",
+        "Sie hat ein Auto"
+      ],
+      "correctIndex": 0,
+      "evidenceBlockIndices": [
+        3
+      ],
+      "explanation": "傘を持っていますから gives the reason.",
+      "explanationKo": "傘を持っていますから가 이유를 설명합니다.",
+      "explanationDe": "傘を持っていますから nennt den Grund."
+    }
+  },
+  "a12-u08": {
+    "original": {
+      "id": "a12-u08-q1",
+      "questionJa": "林さんは何が欲しいですか。",
+      "evidenceBlockIndices": [
+        2
+      ]
+    },
+    "supplement": {
+      "id": "a12-u08-r70-q2",
+      "questionJa": "休みに北海道で何をしたいですか。",
+      "question": "What does the person who wants to visit Hokkaido want to do there?",
+      "questionKo": "홋카이도에 가고 싶어 하는 사람은 그곳에서 무엇을 하고 싶어 하나요?",
+      "questionDe": "Was möchte die Person, die nach Hokkaidō reisen will, dort machen?",
+      "options": [
+        "Eat delicious sushi",
+        "Buy a camera",
+        "Go skiing",
+        "Visit a museum"
+      ],
+      "optionsKo": [
+        "맛있는 초밥 먹기",
+        "카메라 사기",
+        "스키 타기",
+        "미술관 가기"
+      ],
+      "optionsDe": [
+        "Leckeres Sushi essen",
+        "Eine Kamera kaufen",
+        "Ski fahren",
+        "Ein Museum besuchen"
+      ],
+      "correctIndex": 0,
+      "evidenceBlockIndices": [
+        1
+      ],
+      "explanation": "おいしいお寿司を食べたい is the vacation wish.",
+      "explanationKo": "おいしいお寿司を食べたい는 여행에서 하고 싶은 일입니다.",
+      "explanationDe": "おいしいお寿司を食べたい bezeichnet den Urlaubswunsch."
+    }
+  },
+  "a12-u09": {
+    "original": {
+      "id": "a12-u09-q1",
+      "questionJa": "クララさんは今晩どうして復習しますか。",
+      "evidenceBlockIndices": [
+        1,
+        3
+      ]
+    },
+    "supplement": {
+      "id": "a12-u09-r70-q2",
+      "questionJa": "今晩どこで復習しますか。",
+      "question": "Where will Clara review tonight?",
+      "questionKo": "클라라는 오늘 밤 어디에서 복습하나요?",
+      "questionDe": "Wo wiederholt Clara heute Abend den Stoff?",
+      "options": [
+        "At home",
+        "At school",
+        "At the library",
+        "At a cafe"
+      ],
+      "optionsKo": [
+        "집",
+        "학교",
+        "도서관",
+        "카페"
+      ],
+      "optionsDe": [
+        "Zu Hause",
+        "In der Schule",
+        "In der Bibliothek",
+        "In einem Café"
+      ],
+      "correctIndex": 0,
+      "evidenceBlockIndices": [
+        3
+      ],
+      "explanation": "家で復習します says she will review at home.",
+      "explanationKo": "家で復習します는 집에서 복습한다는 뜻입니다.",
+      "explanationDe": "家で復習します bedeutet, dass sie zu Hause wiederholt."
+    }
+  },
+  "a12-u10": {
+    "original": {
+      "id": "a12-u10-q1",
+      "questionJa": "アレックスさんはどの季節と、どの日本料理が好きですか。",
+      "evidenceBlockIndices": [
+        1,
+        3
+      ]
+    },
+    "supplement": {
+      "id": "a12-u10-r70-q2",
+      "questionJa": "なぜ秋のほうが好きですか。",
+      "question": "Why does Alex prefer autumn?",
+      "questionKo": "알렉스는 왜 가을을 더 좋아하나요?",
+      "questionDe": "Warum bevorzugt Alex den Herbst?",
+      "options": [
+        "The autumn leaves are beautiful",
+        "It is warm",
+        "There is snow",
+        "School is closed"
+      ],
+      "optionsKo": [
+        "단풍이 아름다워서",
+        "따뜻해서",
+        "눈이 와서",
+        "학교가 쉬어서"
+      ],
+      "optionsDe": [
+        "Das Herbstlaub ist schön",
+        "Es ist warm",
+        "Es liegt Schnee",
+        "Die Schule ist geschlossen"
+      ],
+      "correctIndex": 0,
+      "evidenceBlockIndices": [
+        1
+      ],
+      "explanation": "紅葉がとてもきれいですから explains the preference.",
+      "explanationKo": "紅葉がとてもきれいですから가 선호 이유를 설명합니다.",
+      "explanationDe": "紅葉がとてもきれいですから begründet die Vorliebe."
+    }
+  },
+  "read-b12-03": {
+    "original": {
+      "id": "read-b12-03-q1",
+      "questionJa": "森さんは公開前の見直しをどう評価していますか。",
+      "evidenceBlockIndices": [
+        2
+      ]
+    },
+    "supplement": {
+      "id": "read-b12-03-r70-q2",
+      "questionJa": "謝罪した人は今後どうしたいと言っていますか。",
+      "question": "What does the apologizing speaker intend to do next?",
+      "questionKo": "사과한 사람은 앞으로 어떻게 하겠다고 말하나요?",
+      "questionDe": "Was möchte die Person, die sich entschuldigt hat, künftig tun?",
+      "options": [
+        "Learn from this experience and grow",
+        "Stop working on projects",
+        "Conceal the mistake",
+        "Change the release date again"
+      ],
+      "optionsKo": [
+        "경험을 살려 성장하기",
+        "프로젝트 업무 그만두기",
+        "실수 숨기기",
+        "출시일 다시 변경하기"
+      ],
+      "optionsDe": [
+        "Aus der Erfahrung lernen und wachsen",
+        "Keine Projekte mehr bearbeiten",
+        "Den Fehler verbergen",
+        "Den Veröffentlichungstermin erneut ändern"
+      ],
+      "correctIndex": 0,
+      "evidenceBlockIndices": [
+        3
+      ],
+      "explanation": "この経験を活かして、これからも成長していきます expresses learning from the experience.",
+      "explanationKo": "この経験を活かして、これからも成長していきます는 경험을 살려 성장하겠다는 뜻입니다.",
+      "explanationDe": "この経験を活かして、これからも成長していきます drückt den Wunsch aus, aus der Erfahrung zu lernen."
+    }
+  }
+}

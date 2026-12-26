@@ -1,3 +1,5 @@
+import { normalizeListeningProgress } from '../utils/listeningProgress';
+import { ListeningLab } from './ListeningLab';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
@@ -206,6 +208,8 @@ export const ReadingAcademyView: React.FC<ReadingAcademyViewProps> = ({
       ? false
       : translationPref !== 'hidden'
   );
+  const [furiganaUsedDuringAttempt, setFuriganaUsedDuringAttempt] = useState(showFurigana);
+  const quizSubmitLock = useRef(false);
   const [showKoreanNote, setShowKoreanNote] = useState<boolean>(
     isLanguageBridgeEnabled(appState.settings)
   );
@@ -369,8 +373,11 @@ export const ReadingAcademyView: React.FC<ReadingAcademyViewProps> = ({
         : {};
     setSelectedAnswers(restoredSelections);
     setQuizSubmitted(false);
+    quizSubmitLock.current = false;
     setQuizSeed(createAttemptSeed(`reading-${activePassage.id}`));
-    setTranslationRevealedDuringAttempt(showTranslations);
+    const resumed = savedCp?.readingId === activePassage.id;
+    setTranslationRevealedDuringAttempt(showTranslations || (resumed && savedCp?.readingTranslationAssisted === true));
+    setFuriganaUsedDuringAttempt(showFurigana || (resumed && savedCp?.readingFuriganaAssisted === true));
     setFluencyStartMs(null);
     setFluencyElapsedSec(0);
     setProductionSavedNotice(false);
@@ -413,6 +420,8 @@ export const ReadingAcademyView: React.FC<ReadingAcademyViewProps> = ({
         readingId: activePassage.id,
         readingBlockIndex: lastInteractedBlockIdx,
         readingMode,
+        readingTranslationAssisted: translationRevealedDuringAttempt || showTranslations,
+        readingFuriganaAssisted: furiganaUsedDuringAttempt || showFurigana,
         readingQuizSelections: Object.keys(selectedAnswers).length > 0 ? selectedAnswers : undefined,
       });
     }
@@ -422,6 +431,7 @@ export const ReadingAcademyView: React.FC<ReadingAcademyViewProps> = ({
     readingMode,
     selectedAnswers,
     productionDraft,
+    translationRevealedDuringAttempt, showTranslations, furiganaUsedDuringAttempt, showFurigana,
     onSaveCheckpoint,
   ]);
 
@@ -430,6 +440,7 @@ export const ReadingAcademyView: React.FC<ReadingAcademyViewProps> = ({
       setTranslationRevealedDuringAttempt(true);
     }
   }, [showTranslations]);
+  useEffect(() => { if (showFurigana) setFuriganaUsedDuringAttempt(true); }, [showFurigana]);
 
   useEffect(() => {
     if (fluencyStartMs === null) return;
@@ -611,7 +622,8 @@ export const ReadingAcademyView: React.FC<ReadingAcademyViewProps> = ({
   };
 
   const handleSubmitQuiz = () => {
-    if (quizSubmitted || !activePassage) return;
+    if (quizSubmitted || quizSubmitLock.current || !activePassage || !activePassage.questions.every(q => typeof selectedAnswers[q.id] === 'number')) return;
+    quizSubmitLock.current = true;
     let correctCount = 0;
     for (const q of activePassage.questions) {
       const chosen = selectedAnswers[q.id];
@@ -643,7 +655,7 @@ export const ReadingAcademyView: React.FC<ReadingAcademyViewProps> = ({
     );
     onCompleteReadingAssessment(activePassage, correctCount, activePassage.questions.length, {
       translationRevealed: translationRevealedDuringAttempt || showTranslations,
-      assistanceUsed: translationRevealedDuringAttempt || showTranslations || showFurigana,
+      assistanceUsed: translationRevealedDuringAttempt || showTranslations || showFurigana || furiganaUsedDuringAttempt,
       mode: readingMode,
       lastBlockIndex: lastInteractedBlockIdx,
     });
@@ -749,6 +761,7 @@ export const ReadingAcademyView: React.FC<ReadingAcademyViewProps> = ({
         </div>
       </header>
 
+      <ListeningLab lang={lang} level={activeReadingCourse} rate={appState.settings.audioSpeed} voice={appState.settings.preferredVoiceURI} progress={normalizeListeningProgress(appState.listeningProgress,appState.practiceHistory)} onRecord={onRecordPracticeActivity} />
       {/* Personal Text Import Drawer (Spec §53) */}
       {showPersonalImport && onAddPersonalText && (
         <section className="bg-[#FCFBF7] dark:bg-[#141923] border border-[#DFD6C7] dark:border-slate-800 rounded-2xl p-5 space-y-4">
@@ -1785,6 +1798,10 @@ export const ReadingAcademyView: React.FC<ReadingAcademyViewProps> = ({
                     {quizSubmitted && (
                       <div className="text-xs text-stone-600 dark:text-slate-300 pt-1">
                         <strong>{t3(lang, 'Explanation:', '해설:', 'Erklärung:')}</strong> {locQ.explanation}
+                        {Boolean(q.evidenceBlockIndices?.length) && <div className="mt-2 space-y-1 border-l-2 border-[#C83E2B] pl-2">
+                          <strong>{t3(lang, 'Evidence in text', '지문 근거', 'Textbeleg')}</strong>
+                          {q.evidenceBlockIndices?.map(idx => activePassage.blocks[idx] && <p key={idx} lang="ja" className="font-jp text-xs">{idx+1}. {activePassage.blocks[idx].japanese}</p>)}
+                        </div>}
                       </div>
                     )}
                   </div>
@@ -1808,6 +1825,8 @@ export const ReadingAcademyView: React.FC<ReadingAcademyViewProps> = ({
                   onClick={() => {
                     setSelectedAnswers({});
                     setQuizSubmitted(false);
+                    quizSubmitLock.current = false;
+                    setFuriganaUsedDuringAttempt(showFurigana);
                     setQuizSeed(createAttemptSeed(`reading-${activePassage.id}`));
                     setTranslationRevealedDuringAttempt(showTranslations);
                   }}

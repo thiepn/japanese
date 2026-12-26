@@ -1,3 +1,5 @@
+import { updateListeningProgress, normalizeListeningProgress } from '../utils/listeningProgress';
+import { updateGrammarTargetProgress } from '../utils/grammarTargetProgress';
 /**
  * Bunshō Embedded State-Mutation Controller & Session Continuity Helpers (P05 §6, §7)
  *
@@ -743,9 +745,12 @@ export function createBunshoEmbeddedController(options: CreateBunshoEmbeddedCont
     },
 
     recordPracticeActivity(record: PracticeActivityRecord): MutationCommandResult {
+      if (currentState.practiceHistory?.some(p => p.id === record.id)) return { ok: true, persisted: true };
       return commit({
         ...currentState,
         practiceHistory: [record, ...(currentState.practiceHistory || [])].slice(0, 500),
+        grammarTargetProgress: updateGrammarTargetProgress(currentState.grammarTargetProgress, record),
+        listeningProgress: updateListeningProgress(normalizeListeningProgress(currentState.listeningProgress,currentState.practiceHistory), record),
       });
     },
 

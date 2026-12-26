@@ -384,7 +384,7 @@ export const RAW_GRAMMAR_DETAILS_B12_PART4: RawGrammarTargetSeed[] = [
 
   g({
     id: 'G219',
-    focus: '〜に決まっている / 〜に違いない (subjective absolute certainty vs. soft proposal)',
+    focus: '〜に決まっている / 〜に違いない (emphatic certainty vs. evidence-based conviction)',
     en: 'Contrasts emphatic, strongly subjective certainty (〜に決まっている: "it’s bound to be / obviously!") against clue-based conviction (〜に違いない) and collaborative hedging (〜のではないか).',
     ko: '화자의 직관·상식·감정에 기반한 강한 단정(〜に決まっている: "틀림없이 ~할 게 뻔하다")을 근거 추론(〜に違いない) 및 완곡 제안(〜のではないか)과 대조해 문맥에 맞게 구사합니다.',
     formEn: 'Plain form (without だ for Na-adj & Noun) + に決まっている / に決まっています. (Same attachment as に違いない: 失敗するに決まっている, 彼に決まっている.)',

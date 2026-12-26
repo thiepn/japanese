@@ -1,3 +1,5 @@
+import { learningPath } from './learningPath';
+import { parseBackup, sealBackup, recordings as blobs } from "./backupSafety";
 import { LEARNING_GOAL_PRESETS } from "./k/src/engine/lexicalIntelligence";
 import { SENTENCES_BY_ID } from "./b/src/data/sentences";
 import { buildDailyRecommendation } from "./t/src/engine/planner";
@@ -321,6 +323,7 @@ export async function connect() {
       rows,
       all,
       plans,
+      path: learningPath(t,k,b,audio),
       goal: t.settings.dailyGoalMinutes,
       focus: LEARNING_GOAL_PRESETS.find(
         (p) => p.id === k.preferences.activeGoalPreset,
@@ -392,52 +395,53 @@ export async function connect() {
     await flush();
     const { buildSharedMigrationPackageEnvelopeFromRepository: exportB } =
       await import("./b/src/convergence/sharedAdapters");
-    return {
-      format: "thiepn-1",
-      bundles: await Promise.all([
-        exportT(T, {
-          includeRecordingBlobs: true,
-          sessionStorageSnapshot: t?.state?.sessionState ?? {
-            studyTimer: null,
-            flashcardPrefs: null,
-            customPracticePrefs: null,
-          },
-        }),
-        p05.exportMigration(K, k?.localStorage),
-        exportB(toAsyncRepository(B)),
-      ]),
-      profile: await d.get("state", "profile"),
-      "shared-texts/b": await d.get("state", "shared-texts/b"),
-      "shared-texts/k": await d.get("state", "shared-texts/k"),
-      collection: await d.get("state", "collection"),
-      events: (await d.getAll("events")).filter((x) => x?.eventId),
-      originals: (await d.getAll("imports")).filter(
+    const before = { ...rev };
+    const bundles = await Promise.all([
+      exportT(T, {
+        includeRecordingBlobs: true,
+        sessionStorageSnapshot: t?.state?.sessionState ?? {
+          studyTimer: null,
+          flashcardPrefs: null,
+          customPracticePrefs: null,
+        },
+      }),
+      p05.exportMigration(K, k?.localStorage),
+      exportB(toAsyncRepository(B)),
+    ]);
+    const tx = d.transaction(["state", "events", "imports"], "readonly");
+    const states = tx.objectStore("state"),
+      events = tx.objectStore("events");
+    for (const key of ["t", "k", "b"]) {
+      if (
+        ((await states.get(key))?.rev ?? 0) !== before[key] ||
+        rev[key] !== before[key]
+      )
+        throw Error("Progress changed during backup. Reload and retry.");
+    }
+    const snapshot = {
+      bundles,
+      profile: await states.get("profile"),
+      "shared-texts/b": await states.get("shared-texts/b"),
+      "shared-texts/k": await states.get("shared-texts/k"),
+      "review-round-1": await states.get("review-round-1"),
+      "native-collection-v1": await states.get("native-collection-v1"),
+      collection: await states.get("collection"),
+      events: (await events.getAll()).filter((x) => x?.eventId),
+      commitKeys: (await events.getAllKeys()).filter((k) =>
+        String(k).startsWith("commit/"),
+      ),
+      originals: (await tx.objectStore("imports").getAll()).filter(
         (x) => typeof x === "string",
       ),
     };
+    await tx.done;
+    return sealBackup(snapshot);
   }
-  async function ingest(text: string) {
+  async function ingest(text: string, preview = false) {
     await flush();
-    const raw = JSON.parse(text),
-      items = raw.format === "thiepn-1" ? raw.bundles : [raw];
-    const hash = Array.from(
-      new Uint8Array(
-        await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)),
-      ),
-    ).join("-");
-    if (!Array.isArray(items) || !items.length) throw Error("Empty backup");
+    const { raw, hash, unified } = await parseBackup(text);
+    const items = unified ? raw.bundles : [raw];
     const entries = new Map<string, any>();
-    const blobs = (a: any[]) =>
-      a
-        .filter((x) => x.dataBase64)
-        .map((x) => ({
-          ...x,
-          recordingId: x.attachmentId ?? x.id,
-          blob: new Blob(
-            [Uint8Array.from(atob(x.dataBase64), (c) => c.charCodeAt(0))],
-            { type: x.mimeType },
-          ),
-        }));
     for (const item of items) {
       const x = item.originalBundle ?? item;
       if (!x || typeof x !== "object") throw Error("Invalid bundle");
@@ -448,6 +452,7 @@ export async function connect() {
           : x.rawState
             ? "b"
             : null;
+      if (unified && !domain) throw Error("Invalid domain bundle");
       if (domain && entries.has(domain))
         throw Error("Duplicate module in backup");
       if (
@@ -470,6 +475,7 @@ export async function connect() {
       else if (x.rawState && validateMigrationExportBundle(x).valid)
         entries.set("b", { state: x.rawState, rollback: x.rollbackSnapshot });
       else {
+        if (domain) throw Error("Invalid domain data");
         const f = parseAndValidateBackup(text),
           l = validateBackupJson(text),
           s = br.parseBackupJson(text);
@@ -483,7 +489,26 @@ export async function connect() {
         else throw Error("Unsupported or invalid backup");
       }
     }
-    await tail;
+    await flush();
+    if (preview) {
+      if (await d.getKey("imports", hash)) return "Already imported";
+      const names: Record<string, string> = {
+        b: "Grammar and sentences",
+        k: "Vocabulary and kanji",
+        t: "Kana",
+      };
+      return (
+        await Promise.all(
+          [...entries.keys()].map(
+            async (key) =>
+              names[key] +
+              ((await d.getKey("state", key))
+                ? " — keep current, archive incoming"
+                : " — restore"),
+          ),
+        )
+      ).join("\n");
+    }
     const tx = d.transaction(["imports", "state", "events"], "readwrite"),
       archive = tx.objectStore("imports"),
       states = tx.objectStore("state");
@@ -497,14 +522,24 @@ export async function connect() {
       }
       await states.add({ data, rev: 1 }, key);
     }
-    if (raw.format === "thiepn-1") {
+    if (unified) {
+      for (const id of raw.commitKeys ?? []) {
+        const owner = id.split("/")[1];
+        if (!skipped.includes(owner))
+          await tx.objectStore("events").put(true, id);
+      }
+      if (!skipped.length)
+        for (const key of ["review-round-1", "native-collection-v1"]) {
+          if (raw[key] && !(await states.getKey(key)))
+            await states.add(raw[key], key);
+        }
       for (const key of [
         "profile",
         "collection",
         "shared-texts/b",
         "shared-texts/k",
       ])
-        if (raw[key] && !(await states.getKey(key)))
+        if (!skipped.length && raw[key] && !(await states.getKey(key)))
           await states.add(raw[key], key);
       for (const e of raw.events ?? [])
         if (e?.eventId) {

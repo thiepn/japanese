@@ -1,3 +1,4 @@
+import {useDisclosure,AssistanceNotice} from '../../../disclosure';
 import React, { useMemo, useState } from 'react';
 import {
   AlertTriangle,
@@ -206,6 +207,7 @@ export const ReviewHubView: React.FC<ReviewHubViewProps> = ({
     () => (currentGrammarRaw ? localizeGrammarLesson(currentGrammarRaw, lang) : undefined),
     [currentGrammarRaw, lang, grammarPackRev]
   );
+  const aid=useDisclosure(grammarSessionActive?currentGrammarId??'':'','grammar',appState.grammarRecords?.[currentGrammarId]?.totalReviews??0,[currentGrammar?.patternFormula??''],currentGrammar?.grammarTargetIds)
   const currentGrammarRec = currentGrammarId
     ? appState.grammarRecords?.[currentGrammarId]
     : undefined;
@@ -237,7 +239,8 @@ export const ReviewHubView: React.FC<ReviewHubViewProps> = ({
       currentGrammarId,
       (currentGrammarRec?.totalReviews ?? 0) + 1
     );
-    onGradeGrammar(currentGrammarId, grade, eventId);
+    onGradeGrammar(currentGrammarId, aid.check()?'again':grade, eventId);
+    aid.finish();
     setRevealed(false);
   };
 
@@ -580,7 +583,7 @@ export const ReviewHubView: React.FC<ReviewHubViewProps> = ({
               })}
             </div>
             <h2 className="font-display text-2xl font-bold text-stone-900 dark:text-white">
-              {currentGrammar.title}
+              {currentGrammar.title}{aid.seen && <AssistanceNotice/>}
             </h2>
             <p className="text-sm text-stone-600 dark:text-slate-300">
               {t3(lang, {

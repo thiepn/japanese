@@ -1,3 +1,4 @@
+import { advanceAudioGeneration } from './b/src/utils/audio';
 import { Selection } from "./Selection";
 import { CompassPage, SharedBar } from "./Study";
 import "./b/src/workspace.css";
@@ -300,6 +301,10 @@ async function boot() {
     onSharedEvidence: (e) => void store.evidence(e).catch(failure),
     audio: {
       ...ba,
+      cancel() {
+        audio.stop();
+        return ++seq;
+      },
       speak(o) {
         audio.stop();
         ta.speak({ ...o, preferredVoiceUri: o.preferredVoiceURI });
@@ -511,6 +516,7 @@ async function boot() {
     const slot = retain ? "course:" + path : key;
     const old = scenes.get(activeSlot);
     if (old) old.top = scrollY;
+    advanceAudioGeneration();
     audio.stop();
     const warm =
       key === "k"

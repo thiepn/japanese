@@ -1,3 +1,5 @@
+import r67Content from './grammarR67Content.json';
+import type { GrammarGuidedExercise, GrammarLocalExample } from '../types/grammarTargetDetail';
 import {
   GrammarInstructionalStatus,
   GrammarReadingLink,
@@ -322,37 +324,13 @@ function compileGrammarTargetDetails(): {
       seed.discourseNoteKo
     );
 
-    const verifiedCount = linkedSentenceMeta.filter(
-      (m) => m.verificationStatus === 'verified_occurrence'
-    ).length;
-
-    const grammarLocalExamples: import('../types/grammarTargetDetail').GrammarLocalExample[] = [
-      {
-        id: `${inv.id}-local-1`,
-        japanese: seed.independentApplication.modelAnswerJa,
-        readingKana: seed.independentApplication.modelAnswerReading,
-        english: seed.independentApplication.modelAnswerEn,
-        korean: seed.independentApplication.modelAnswerKo,
-        matchedForm: inspectPatternMatches(seed.independentApplication.modelAnswerJa, matchers)
-          .firstMatch?.matched,
-        verificationStatus: 'grammar_local_example',
-        source: 'grammar_detail_local',
-      },
-    ];
-
-    if (verifiedCount < 2 && seed.commonMistake.correctedJa !== seed.independentApplication.modelAnswerJa) {
-      grammarLocalExamples.push({
-        id: `${inv.id}-local-2`,
-        japanese: seed.commonMistake.correctedJa,
-        readingKana: seed.commonMistake.correctedJa,
-        english: seed.commonMistake.explanationEn,
-        korean: seed.commonMistake.explanationKo,
-        matchedForm: inspectPatternMatches(seed.commonMistake.correctedJa, matchers).firstMatch
-          ?.matched,
-        verificationStatus: 'grammar_local_example',
-        source: 'grammar_detail_local',
-      });
-    }
+    const authored = r67Content.examples as Record<string, Omit<GrammarLocalExample, 'id' | 'verificationStatus' | 'source' | 'matchedForm'>[]>;
+    const grammarLocalExamples: GrammarLocalExample[] = (authored[inv.id] || []).map((ex, idx) => ({
+      ...ex, id: `${inv.id}-r67-ex-${idx+1}`,
+      matchedForm: inspectPatternMatches(ex.japanese, matchers).firstMatch?.matched,
+      verificationStatus: 'grammar_local_example', source: 'grammar_detail_local',
+    }));
+    const supplements = r67Content.questions as Record<string, Omit<GrammarGuidedExercise, 'id'>[]>;
 
     const detail: GrammarTargetDetail = {
       id: inv.id,
@@ -389,7 +367,7 @@ function compileGrammarTargetDetails(): {
       linkedSentenceMeta,
       grammarLocalExamples,
       linkedReadingRefs,
-      guidedPractice: seed.guidedPractice.map((gp, idx) => ({
+      guidedPractice: [...seed.guidedPractice, ...(supplements[inv.id] || [])].map((gp, idx) => ({
         id: `${inv.id}-gp-${idx + 1}`,
         ...gp,
       })),

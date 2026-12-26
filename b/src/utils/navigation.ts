@@ -199,6 +199,8 @@ export interface ResumableSessionCheckpoint {
   readingBlockIndex?: number;
   readingMode?: ReadingMode;
   readingQuizSelections?: Record<string, number>;
+  readingTranslationAssisted?: boolean;
+  readingFuriganaAssisted?: boolean;
   dialogueId?: string;
   dialogueStepIndex?: number;
   dialogueModelRevealed?: boolean;

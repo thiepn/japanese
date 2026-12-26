@@ -357,11 +357,11 @@ const ROWS: Bunsho23SentenceTuple[] = [
   ],
   [
     'b22-u10', 'B2.2',
-    '{長|なが}い{説明|せつめい}を{要|よう}するに{一言|ひとこと}でまとめるなら、「{継続|けいぞく}が{信頼|しんらい}を{作|つく}る」ということだ。',
-    'If we sum up the long explanation in a word, it is that consistency builds trust.',
-    '긴 설명을 요컨대 한마디로 요약하자면 지속이 신뢰를 만든다는 것이다.',
+    '{要|よう}するに、{継続|けいぞく}が{信頼|しんらい}を{生|う}むということだ。',
+    'In short, consistency builds trust.',
+    '요컨대 꾸준함이 신뢰를 낳는다는 것이다.',
     'developing', 'plain', 'Reports & Briefings', 'Closing takeaway',
-    ['要するに'], ['G323'], ['一言', '継続'],
+    ['要するに'], ['G323'], ['信頼', '継続'],
   ],
   [
     'b22-u10', 'B2.2',

@@ -1,3 +1,4 @@
+import readingR70 from './readingR70Content.json';
 /**
  * Bunshō 2.6 — Barrel & Helpers for Additive Reading Metadata & Comprehension Quiz Korean Overlays
  *
@@ -58,6 +59,7 @@ export const READING_QUIZ_KOREAN_OVERLAY: Record<string, ReadingQuestionKoreanOv
   ...READING_QUIZ_KO_B2,
   ...READING_QUIZ_KO_C1,
   ...ADVANCED_DISCOURSE_KO_OVERLAY,
+  ...Object.fromEntries(Object.values(readingR70).map(({supplement:q}) => [q.id,{questionKo:q.questionKo,optionsKo:q.optionsKo,explanationKo:q.explanationKo}])),
 };
 
 /** Return localized title and setting for a canonical reading passage while preserving all base fields. */
@@ -97,6 +99,9 @@ export function localizeReadingQuestion(
   question: ReadingQuestion,
   lang: UiLanguage
 ): { question: string; options: string[]; explanation: string } {
+  const supplement = Object.values(readingR70).find(row => row.supplement.id === question.id)?.supplement;
+  if (supplement && lang === 'ko') return {question: supplement.questionKo, options: supplement.optionsKo, explanation: supplement.explanationKo};
+  if (supplement && lang === 'de') return {question: supplement.questionDe, options: supplement.optionsDe, explanation: supplement.explanationDe};
   if (lang === 'en') {
     return {
       question: question.question,

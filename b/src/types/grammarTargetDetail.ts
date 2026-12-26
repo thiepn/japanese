@@ -14,12 +14,15 @@ export interface GrammarGuidedExercise {
   id: string;
   kind: 'formation' | 'selection' | 'contrast' | 'error_correction' | 'interpretation';
   promptEn: string;
+  promptDe?: string;
   promptKo: string;
   options: string[];
   correctIndex: number;
   hintEn: string;
+  hintDe?: string;
   hintKo: string;
   explanationEn: string;
+  explanationDe?: string;
   explanationKo: string;
 }
 
@@ -73,6 +76,7 @@ export interface GrammarLocalExample {
   readingKana: string;
   english: string;
   korean: string;
+  german?: string;
   matchedForm?: string;
   verificationStatus: 'grammar_local_example';
   source: 'grammar_detail_local';

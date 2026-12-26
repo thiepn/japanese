@@ -505,7 +505,7 @@ export function exploreAttestedCompounds(
 
   for (const entry of vocab) {
     if (entry.constituentKanji.length < 2) continue;
-    if (!clean.every((k) => entry.constituentKanji.includes(k))) continue;
+    if (!clean.every((k) => entry.primaryForm.includes(k))) continue;
     const allConstituentsKnown = entry.constituentKanji.every((k) => knownKanjiLiterals.has(k));
     matches.push({
       entry,
@@ -545,7 +545,7 @@ export function buildCompoundInferenceChallenge(
   const candidates = vocab.filter(
     (v) =>
       v.constituentKanji.length === 2 &&
-      v.senses[0]?.en?.[0] &&
+      v.senses[v.instructionSense??0]?.en?.[0] &&
       v.constituentKanji.every((k) => kanjiByLiteral.has(k)) &&
       (v.level === preferredLevel || v.level === 'A2' || v.level === 'B1')
   );
@@ -562,14 +562,14 @@ export function buildCompoundInferenceChallenge(
     const distractors: LexicalEntry[] = [];
     for (let j = 1; distractors.length < 3 && j < candidates.length; j++) {
       const d = candidates[(idx * 17 + j * 13) % candidates.length];
-      if (d.id !== entry.id && d.senses[0].en[0] !== entry.senses[0].en[0] && !distractors.some((x) => x.id === d.id)) {
+      if (d.id !== entry.id && d.senses[d.instructionSense??0].en[0] !== entry.senses[entry.instructionSense??0].en[0] && !distractors.some((x) => x.id === d.id)) {
         distractors.push(d);
       }
     }
     const rawOpts = [entry, ...distractors].map((item) => ({
       lexemeId: item.id,
-      meaningEn: item.senses[0].en.slice(0, 2).join('; '),
-      meaningKo: item.senses[0].ko.slice(0, 2).join(', ') || item.senses[0].en[0],
+      meaningEn: item.senses[item.instructionSense??0].en.slice(0, 2).join('; '),
+      meaningKo: item.senses[item.instructionSense??0].koGradable ? item.senses[item.instructionSense??0].ko.slice(0, 2).join(', ') : item.senses[item.instructionSense??0].en[0],
     }));
     // Deterministic rotation so correct option is not always index 0
     const shift = idx % rawOpts.length;
@@ -1087,7 +1087,7 @@ export function computeKnowledgeMap(params: {
       domainMap.set(d, cur);
     }
 
-    const posStr = (entry.senses[0]?.pos || []).join(' ').toLowerCase();
+    const posStr = (entry.senses[entry.instructionSense??0]?.pos || []).join(' ').toLowerCase();
     let bucket = 'expr';
     if (posStr.includes('v5') || posStr.includes('v1') || posStr.includes('vs') || posStr.includes('verb')) bucket = 'verb';
     else if (posStr.includes('adj')) bucket = 'adj';

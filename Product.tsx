@@ -1,3 +1,4 @@
+import { searchRank } from "./searchRank";
 import { Reference } from "./Reference";
 import React, { useEffect, useRef, useState } from "react";
 import { contentService } from "./k/src/services/contentLoader";
@@ -50,7 +51,7 @@ const kinds: Record<string, string> = {
   text: "Personal reader|개인 리더|Eigene Texte",
 };
 async function find(q: string, extra = false) {
-  const key = q.normalize("NFKC").toLowerCase();
+  const rank = searchRank(q);
   const [index, lex, state] = await Promise.all([
     ordinary(),
     extra
@@ -84,7 +85,7 @@ async function find(q: string, extra = false) {
       (kind === "vocabulary" && seen.has(id))
     )
       return;
-    if (!(title + " " + body).normalize("NFKC").toLowerCase().includes(key))
+    if (!rank(r))
       return;
     counts[kind] = (counts[kind] ?? 0) + 1;
     seen.add(kind + id);
@@ -112,8 +113,15 @@ async function find(q: string, extra = false) {
       k.literal,
       [...k.onYomi, ...k.kunYomi, ...k.meaningsEn].join(" "),
     ]);
-  for (const r of index) if (r[2] === q) add(r);
-  for (const r of index) add(r);
+  const buckets: Row[][] = Array.from({length:7},()=>[]);
+  for (const r of index) {
+    const score=rank(r);
+    if(score) buckets[score].push(r);
+  }
+  for(const rows of buckets) for(const row of rows) add(row);
+  // Source iteration order must not put a kanji reading ahead of the everyday word.
+  const priority=(r:Row)=>(rank(r)||7)*2+(r[0]==='vocabulary'?0:1);
+  items.sort((a,b)=>priority(a)-priority(b))
   return { items, partial: lex?.status === "unavailable" };
 }
 export function Finder({ lang }: { lang: UiLanguage }) {
@@ -190,6 +198,7 @@ export function Finder({ lang }: { lang: UiLanguage }) {
         <input
           ref={input}
           type="search"
+          onKeyDown={e=>{if(e.key==="Escape"&&!e.nativeEvent.isComposing){e.preventDefault();ref.current?.close()}}}
           value={q}
           onChange={(e) => {
             inspect([]);
@@ -229,7 +238,7 @@ export function Finder({ lang }: { lang: UiLanguage }) {
                   : l("Possible matches|검색 후보|Mögliche Treffer")}
             </p>
             {res?.items.map(([kind, id, title, body]) => (
-              <div className="match-line" key={kind + id}>
+              <div className="match-line" data-reference-id={id} key={kind + id}>
                 <button
                   key={kind + id}
                   onClick={() =>
@@ -246,7 +255,7 @@ export function Finder({ lang }: { lang: UiLanguage }) {
                   <small>{l(kinds[kind])}</small>
                   <span>
                     <strong>{title}</strong>
-                    <em>{body}</em>
+                    <em>{kind==='vocabulary' && lang!=='ko' && !/[가-힣]/.test(q) ? body.replace(/[가-힣ㄱ-ㅎㅏ-ㅣ]+/g,'').replace(/\s+/g,' ').trim() : body}</em>
                   </span>
                   <ArrowUpRight size={16} />
                 </button>
@@ -477,7 +486,12 @@ export function Preferences({ lang }: { lang: UiLanguage }) {
             const f = e.target.files?.[0];
             if (!f) return;
             try {
-              notify(await host.ingest(await f.text()));
+              if(f.size>256*1024*1024)throw Error(l("File exceeds 256 MiB|파일 크기가 256 MiB를 초과합니다|Datei über 256 MiB"));
+              const raw=await f.text();
+              const preview=await host.ingest(raw,true);
+              if(!window.confirm(preview+"\n"+l("Import this backup?|이 백업을 가져올까요?|Diese Sicherung importieren?")))return;
+              const result=await host.ingest(raw);
+              notify(result==="Import complete"?l("Imported. Reload to continue.|가져왔습니다. 새로고침하세요.|Importiert. Bitte neu laden."):result);
             } catch (err) {
               notify(String(err));
             }

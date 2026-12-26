@@ -9,7 +9,7 @@ import type {
 import type { LearningProfile, MemoryTarget } from '../types/learner';
 import type { ExerciseFamily, ExerciseHint, ExerciseItem } from '../types/study';
 import { buildMemoryTargetId, getExerciseEvidenceDescriptor } from './evidence';
-import { hasKanji, toRomajiSafe } from './normalize';
+import { hasKanji, normalizeMeaning, normalizeUnicode, normalizeForSearch, toRomajiSafe } from './normalize';
 import { selectRotatingExample } from './vocabRetention';
 
 /**
@@ -41,8 +41,8 @@ export function shuffleSeeded<T>(arr: T[], rng: () => number): T[] {
  */
 export function getGradableKoreanGlosses(sense: VocabSense | undefined): string[] {
   if (!sense) return [];
-  if (sense.koGradable === false) return [];
-  return sense.ko || [];
+  if (sense.koGradable !== true || sense.senseKind==='reference-aggregate' || (sense.koQualityStatus && !['course-authored','curated-override'].includes(sense.koQualityStatus))) return [];
+  return [...new Set([...(sense.ko || []), ...(sense.koAnswers??[])].map(value => value.trim()).filter(Boolean))];
 }
 
 export function formatSenseMeaning(
@@ -51,10 +51,13 @@ export function formatSenseMeaning(
   langMode: LearningLanguageMode,
   uiLang: UILanguage
 ): string {
-  const sense = entry.senses[senseIndex] || entry.senses[0];
+  const sense = entry.senses[senseIndex];
   if (!sense) return '';
   const en = sense.en.slice(0, 2).join('; ');
-  const ko = (sense.ko || []).slice(0, 2).join(', ');
+  const verifiedKo = getGradableKoreanGlosses(sense);
+  const ko = (verifiedKo.length ? (sense.ko.length ? sense.ko : verifiedKo) : []).slice(0, 2).join(', ');
+  // UI language and answer language are independent. A German interface must
+  // not silently replace the selected English/Korean learning mode.
   if (langMode === 'ko') return ko || en;
   if (langMode === 'en') return en || ko;
   if (langMode === 'ja' && sense.jaDef) return sense.jaDef;
@@ -109,7 +112,7 @@ export function selectExerciseFamilyForVocabTarget(params: {
   seed?: number;
 }): ExerciseFamily {
   const { target, entry, profile, audioAvailable, seed = 0 } = params;
-  const clozeEx = entry.examples.find((ex) => ex.clozeEligible && ex.targetSpans && ex.targetSpans.length > 0);
+  // Context cloze is recognition-only and cannot settle a due meaning target.
 
   switch (target.ability) {
     case 'vocab-production':
@@ -124,7 +127,6 @@ export function selectExerciseFamilyForVocabTarget(params: {
         : 'listening-mc';
     case 'vocab-meaning':
     default:
-      if (clozeEx && seed % 3 === 1) return 'sentence-cloze';
       if (profile === 'production' || target.directSuccessCount >= 2) return 'meaning-typed';
       return 'meaning-mc';
   }
@@ -156,7 +158,7 @@ export function selectExerciseFamilyForKanjiTarget(params: {
   }
 }
 
-function buildVocabHints(entry: LexicalEntry, family: ExerciseFamily, hanjaEnabled: boolean): ExerciseHint[] {
+function buildVocabHints(entry: LexicalEntry, senseIndex: number, family: ExerciseFamily, hanjaEnabled: boolean): ExerciseHint[] {
   const hints: ExerciseHint[] = [];
   const firstMora = entry.primaryReading.slice(0, 1);
   if (family === 'production-typed' || family === 'reading-typed' || family === 'listening-dictation') {
@@ -168,16 +170,16 @@ function buildVocabHints(entry: LexicalEntry, family: ExerciseFamily, hanjaEnabl
       disclosesAnswer: false,
     });
   }
-  if (entry.senses[0]?.pos?.length) {
+  if (entry.senses[senseIndex]?.pos?.length) {
     hints.push({
       id: 'pos',
       labelEn: 'Word class',
       labelKo: '품사 힌트',
-      content: entry.senses[0].pos.slice(0, 2).join(', '),
+      content: entry.senses[senseIndex].pos.slice(0, 2).join(', '),
       disclosesAnswer: false,
     });
   }
-  const ex0 = entry.examples[0];
+  const ex0 = entry.examples.find(e=>e.senseIndex===senseIndex && !e.referenceOnly);
   if (ex0) {
     const { blankedJa, didBlank } = blankExampleWithTargetSpans(ex0, entry, '＿＿');
     if (didBlank) {
@@ -209,29 +211,81 @@ function buildVocabHints(entry: LexicalEntry, family: ExerciseFamily, hanjaEnabl
   return hints;
 }
 
+// Sense-specific readings/forms must control both visible prompts and accepted answers.
+function sensePresentation(source: LexicalEntry, senseIndex: number) {
+  const sense = source.senses[senseIndex];
+  if (!sense || sense.index !== senseIndex) throw new RangeError('Unknown lexical sense for '+source.id);
+  const unique = (values: string[]) => [...new Set(values.filter(Boolean))];
+  const allowedReadings = sense.appliesToKana?.length
+    ? unique(sense.appliesToKana)
+    : unique([source.primaryReading, ...(source.readingAlternatives ?? [])]);
+  const readings = sense.teachingReading
+    ? [sense.teachingReading]
+    : unique([allowedReadings.includes(source.primaryReading) ? source.primaryReading : allowedReadings[0], ...allowedReadings]);
+  const primaryReading = readings[0] ?? source.primaryReading;
+  const isKana = /^[ぁ-ゖァ-ヺー・]+$/.test(source.primaryForm);
+  const restrictedForms = sense.appliesToKanji ?? [];
+  const primaryForm = sense.teachingForm ??
+    (isKana && sense.appliesToKana?.length && !sense.appliesToKana.includes(source.primaryForm)
+      ? primaryReading
+      : !isKana && restrictedForms.length && !restrictedForms.includes(source.primaryForm)
+        ? restrictedForms[0]
+        : source.primaryForm);
+  const forms = sense.teachingForm
+    ? [sense.teachingForm]
+    : restrictedForms.length
+      ? unique([primaryForm, ...restrictedForms])
+      : unique([primaryForm, ...source.kanji.filter(k => k === primaryForm || source.kanji.length === 1)]);
+  return {
+    entry: { ...source, instructionSense: senseIndex, primaryForm, primaryReading, readingAlternatives: readings.slice(1) },
+    readings: unique([primaryReading, ...readings]),
+    forms,
+  };
+}
+
+type DistractorMode = 'meaning' | 'reading' | 'form';
 function pickDistractors(
   target: LexicalEntry,
   pool: LexicalEntry[],
   count: number,
   rng: () => number,
-  excludeForms = new Set<string>()
+  mode: DistractorMode,
+  label: (entry: LexicalEntry) => string,
+  targetAnswers: string[],
+  eligible: (entry: LexicalEntry) => boolean = () => true,
 ): LexicalEntry[] {
-  const targetEn = new Set(target.senses[0]?.en.map((s) => s.toLowerCase()) || []);
-  const targetKo = new Set(target.senses[0]?.ko || []);
-  const filtered = pool.filter((p) => {
-    if (p.id === target.id) return false;
-    if (p.primaryForm === target.primaryForm || p.primaryReading === target.primaryReading) return false;
-    if (excludeForms.has(p.primaryForm)) return false;
-    const pEn = p.senses[0]?.en || [];
-    const pKo = p.senses[0]?.ko || [];
-    if (pEn.some((e) => targetEn.has(e.toLowerCase()))) return false;
-    if (pKo.some((k) => targetKo.has(k))) return false;
-    return true;
+  const key = mode === 'meaning' ? normalizeMeaning : normalizeForSearch;
+  const targetSense = target.senses[target.instructionSense ?? 0];
+  // Conservatively exclude synonyms even when formatting or capitalization differs.
+  const targetEn = new Set(targetSense.en.map(normalizeMeaning));
+  const targetKo = new Set(getGradableKoreanGlosses(targetSense).map(normalizeMeaning));
+  const usedLabels = new Set([label(target), ...targetAnswers].map(key));
+  const usedIds = new Set([target.id]);
+  const actualTargetReading = normalizeForSearch(target.primaryReading);
+  const candidates = pool.flatMap(raw => {
+    if (raw.id === target.id) return [];
+    const sense = raw.senses[raw.instructionSense ?? 0];
+    if (!sense || sense.index !== (raw.instructionSense ?? 0) || !eligible(raw)) return [];
+    const p = sensePresentation(raw, raw.instructionSense ?? 0).entry;
+    if (normalizeUnicode(p.primaryForm) === normalizeUnicode(target.primaryForm) ||
+        normalizeForSearch(p.primaryReading) === actualTargetReading) return [];
+    if (sense.en.some(e => targetEn.has(normalizeMeaning(e)))) return [];
+    if (getGradableKoreanGlosses(sense).some(k => targetKo.has(normalizeMeaning(k)))) return [];
+    return [p];
   });
-
-  const sameLevel = filtered.filter((p) => p.level === target.level);
-  const source = sameLevel.length >= count ? sameLevel : filtered;
-  return shuffleSeeded(source, rng).slice(0, count);
+  const chosen: LexicalEntry[] = [];
+  // Prefer same-level distractors but supplement from other levels if collisions reduce the pool.
+  const ordered = [...shuffleSeeded(candidates.filter(p => p.level === target.level), rng),
+                   ...shuffleSeeded(candidates.filter(p => p.level !== target.level), rng)];
+  for (const p of ordered) {
+    const labelKey = key(label(p));
+    if (!labelKey || usedIds.has(p.id) || usedLabels.has(labelKey)) continue;
+    usedIds.add(p.id);
+    usedLabels.add(labelKey);
+    chosen.push(p);
+    if (chosen.length === count) break;
+  }
+  return chosen;
 }
 
 /**
@@ -248,12 +302,19 @@ export function generateVocabExercise(params: {
   revision?: number;
   seed?: number;
 }): ExerciseItem {
-  const { entry, pool, langMode, uiLang, hanjaEnabled, senseIndex = 0, revision = 0, seed = Date.now() } = params;
+  const { entry: source, pool, langMode, uiLang, hanjaEnabled, senseIndex = params.entry.instructionSense ?? 0, revision = 0, seed = Date.now() } = params;
   const rng = createSeededRng(seed);
-  const sense = entry.senses[senseIndex] || entry.senses[0];
-  const meaningDisplay = formatSenseMeaning(entry, senseIndex, langMode, uiLang);
+  const sense = source.senses[senseIndex];
+  if (!sense || sense.index!==senseIndex) throw new RangeError('Unknown lexical sense for '+source.id)
+  const {entry, readings, forms} = sensePresentation(source, senseIndex);
+  const instructionalKo = getGradableKoreanGlosses(sense);
+  const effectiveMode = langMode === 'ko' && !instructionalKo.length ? 'en' : langMode;
+  const allowedMeaningAnswerLanguages: ('en' | 'ko')[] =
+    effectiveMode === 'ko' ? ['ko'] : effectiveMode === 'en' || !instructionalKo.length ? ['en'] : ['en', 'ko'];
+  const answers = [...new Set(allowedMeaningAnswerLanguages.flatMap(language => language === 'ko' ? instructionalKo : sense.en))];
+  const meaningDisplay = formatSenseMeaning(entry, senseIndex, effectiveMode, uiLang);
   const gradableKo = getGradableKoreanGlosses(sense);
-  const koGradableWarning = sense?.koGradable === false && (sense.ko?.length || 0) > 0;
+  const koGradableWarning = !gradableKo.length;
 
   // Deterministically rotate verified Tatoeba examples across FSRS revisions
   const rotatingCloze = selectRotatingExample({
@@ -264,7 +325,7 @@ export function generateVocabExercise(params: {
     preferCloze: true,
   });
   const clozeEx =
-    rotatingCloze.example && rotatingCloze.example.clozeEligible ? rotatingCloze.example : undefined;
+    rotatingCloze.example?.senseIndex === senseIndex && rotatingCloze.example.clozeEligible ? rotatingCloze.example : undefined;
   const rotatingGeneral = selectRotatingExample({
     entry,
     senseIndex,
@@ -272,17 +333,32 @@ export function generateVocabExercise(params: {
     seed: Math.floor(seed % 997),
     preferCloze: false,
   });
-  const ex0 = rotatingGeneral.example;
+  const ex0 = rotatingGeneral.example?.senseIndex === senseIndex ? rotatingGeneral.example : undefined;
 
   // If sentence-cloze was requested but no clean clozeEligible example exists, fall back cleanly to meaning-mc!
-  const family: ExerciseFamily =
+  let family: ExerciseFamily =
     params.family === 'sentence-cloze' && !clozeEx ? 'meaning-mc' : params.family;
+  let distractors: LexicalEntry[] = [];
+  if (family === 'meaning-mc' || family === 'listening-mc') {
+    distractors = pickDistractors(entry, pool, 3, rng, 'meaning',
+      d => formatSenseMeaning(d, d.instructionSense ?? 0, effectiveMode, uiLang),
+      answers,
+      d => effectiveMode !== 'ko' || getGradableKoreanGlosses(d.senses[d.instructionSense ?? 0]).length > 0);
+    // A single correct choice is not a meaningful graded multiple-choice question.
+    if (!distractors.length) family = family === 'listening-mc' ? 'listening-dictation' : 'meaning-typed';
+  } else if (family === 'reading-mc') {
+    distractors = pickDistractors(entry, pool, 3, rng, 'reading', d => d.primaryReading, readings);
+    if (!distractors.length) family = 'reading-typed';
+  } else if (family === 'sentence-cloze') {
+    distractors = pickDistractors(entry, pool, 3, rng, 'form', d => d.primaryForm, [...forms, ...readings, ...(clozeEx?.targetSpans ?? []).map(span => span.surface)]);
+    if (!distractors.length || !blankExampleWithTargetSpans(clozeEx, entry).didBlank) family = 'meaning-typed';
+  }
 
   const descriptor = getExerciseEvidenceDescriptor(family);
-  const hints = buildVocabHints(entry, family, hanjaEnabled);
+  const hints = buildVocabHints(entry, senseIndex, family, hanjaEnabled);
 
   const baseExplanationEn = `${entry.primaryForm} (${entry.primaryReading} · ${toRomajiSafe(entry.primaryReading)}) — ${sense.en.slice(0, 3).join('; ')}`;
-  const koPart = (sense.ko || []).length > 0 ? sense.ko.slice(0, 3).join(', ') : sense.en.slice(0, 2).join('; ');
+  const koPart = instructionalKo.length ? sense.ko.slice(0,3).join(', ') : 'EN · '+sense.en.slice(0,2).join('; ');
   const baseExplanationKo = `${entry.primaryForm} (${entry.primaryReading}) — ${koPart}`;
 
   if (family === 'vocab-discover') {
@@ -297,9 +373,9 @@ export function generateVocabExercise(params: {
       evaluationMode: 'exposure',
       scheduledEligible: false,
       promptMain: entry.primaryForm,
-      promptSub: entry.primaryReading,
+      promptSub: [entry.primaryReading,...(entry.readingAlternatives??[])].join(' / '),
       promptContextJa: ex0?.ja,
-      promptContextTranslation: uiLang === 'ko' ? ex0?.ko || ex0?.en : ex0?.en,
+      promptContextTranslation: uiLang === 'ko' ? ex0?.ko || ex0?.en : uiLang==='de' ? ex0?.de || ex0?.en : ex0?.en,
       promptAudioText: entry.primaryForm,
       promptAudioReading: entry.primaryReading,
       expectedAnswers: [meaningDisplay],
@@ -313,13 +389,12 @@ export function generateVocabExercise(params: {
   }
 
   if (family === 'meaning-mc' || family === 'listening-mc') {
-    const distractors = pickDistractors(entry, pool, 3, rng);
     const options = shuffleSeeded(
       [
         { id: entry.id, label: meaningDisplay, entityId: entry.id },
         ...distractors.map((d) => ({
           id: d.id,
-          label: formatSenseMeaning(d, 0, langMode, uiLang),
+          label: formatSenseMeaning(d, d.instructionSense??0, effectiveMode, uiLang),
           entityId: d.id,
         })),
       ],
@@ -340,9 +415,10 @@ export function generateVocabExercise(params: {
       targetId: buildMemoryTargetId('lexeme', entry.id, ability, senseIndex),
       promptMain: isListening ? '🔊' : entry.primaryForm,
       promptSub: isListening ? undefined : entry.primaryForm !== entry.primaryReading ? entry.primaryReading : undefined,
+      promptContextJa: isListening ? undefined : ex0?.ja,
       promptAudioText: entry.primaryForm,
       promptAudioReading: entry.primaryReading,
-      expectedAnswers: [meaningDisplay, ...sense.en, ...gradableKo],
+      expectedAnswers: answers,
       options,
       correctOptionId: entry.id,
       hints,
@@ -367,11 +443,12 @@ export function generateVocabExercise(params: {
       scheduledEligible: true,
       targetId: buildMemoryTargetId('lexeme', entry.id, 'vocab-meaning', senseIndex),
       promptMain: entry.primaryForm,
-      promptSub: entry.primaryForm !== entry.primaryReading ? entry.primaryReading : undefined,
+      promptSub: [entry.primaryForm !== entry.primaryReading ? entry.primaryReading : '',langMode==='ko' && koGradableWarning ? (uiLang==='ko' ? '영어로 답하세요 · 한국어는 참고용' : uiLang==='de' ? 'Antworte auf Englisch · Koreanisch nur zur Orientierung' : 'Answer in English · Korean is reference only') : ''].filter(Boolean).join(' · ') || undefined,
       promptContextJa: ex0?.ja,
       promptAudioText: entry.primaryForm,
       promptAudioReading: entry.primaryReading,
-      expectedAnswers: [...sense.en, ...gradableKo],
+      expectedAnswers: answers,
+      allowedMeaningAnswerLanguages,
       hints,
       explanationEn: baseExplanationEn,
       explanationKo: baseExplanationKo,
@@ -382,7 +459,6 @@ export function generateVocabExercise(params: {
 
   if (family === 'reading-typed' || family === 'reading-mc') {
     if (family === 'reading-mc') {
-      const distractors = pickDistractors(entry, pool, 3, rng);
       const options = shuffleSeeded(
         [
           { id: entry.id, label: entry.primaryReading, entityId: entry.id },
@@ -405,8 +481,8 @@ export function generateVocabExercise(params: {
         promptSub: meaningDisplay,
         promptAudioText: entry.primaryForm,
         promptAudioReading: entry.primaryReading,
-        expectedAnswers: entry.kana,
-        acceptedReadingAnswers: entry.kana,
+        expectedAnswers: readings,
+        acceptedReadingAnswers: readings,
         options,
         correctOptionId: entry.id,
         hints,
@@ -432,8 +508,8 @@ export function generateVocabExercise(params: {
       promptContextJa: ex0?.ja,
       promptAudioText: entry.primaryForm,
       promptAudioReading: entry.primaryReading,
-      expectedAnswers: entry.kana.length ? entry.kana : [entry.primaryReading],
-      acceptedReadingAnswers: entry.kana.length ? entry.kana : [entry.primaryReading],
+      expectedAnswers: readings,
+      acceptedReadingAnswers: readings,
       hints,
       explanationEn: baseExplanationEn,
       explanationKo: baseExplanationKo,
@@ -442,11 +518,10 @@ export function generateVocabExercise(params: {
   }
 
   if (family === 'sentence-cloze' && clozeEx) {
-    const distractors = pickDistractors(entry, pool, 3, rng);
     const { blankedJa } = blankExampleWithTargetSpans(clozeEx, entry, '（　　　）');
     const options = shuffleSeeded(
       [
-        { id: entry.id, label: entry.primaryForm, subLabel: entry.primaryReading, entityId: entry.id },
+        { id: entry.id, label: (clozeEx.targetSpans ?? []).map(span => span.surface).join(' / ') || entry.primaryForm, subLabel: entry.primaryReading, entityId: entry.id },
         ...distractors.map((d) => ({ id: d.id, label: d.primaryForm, subLabel: d.primaryReading, entityId: d.id })),
       ],
       rng
@@ -463,10 +538,10 @@ export function generateVocabExercise(params: {
       scheduledEligible: true,
       targetId: buildMemoryTargetId('lexeme', entry.id, 'vocab-meaning', senseIndex),
       promptMain: blankedJa,
-      promptSub: uiLang === 'ko' ? clozeEx.ko || clozeEx.en || meaningDisplay : clozeEx.en || meaningDisplay,
+      promptSub: uiLang === 'ko' ? clozeEx.ko || clozeEx.en || meaningDisplay : uiLang === 'de' ? clozeEx.de || clozeEx.en || meaningDisplay : clozeEx.en || meaningDisplay,
       promptAudioText: clozeEx.ja,
       promptAudioReading: entry.primaryReading,
-      expectedAnswers: [entry.primaryForm, entry.primaryReading],
+      expectedAnswers: [(clozeEx.targetSpans ?? []).map(span => span.surface).join(' / ') || entry.primaryForm],
       options,
       correctOptionId: entry.id,
       hints,
@@ -492,9 +567,9 @@ export function generateVocabExercise(params: {
       promptSub: meaningDisplay,
       promptAudioText: entry.primaryForm,
       promptAudioReading: entry.primaryReading,
-      expectedAnswers: [entry.primaryForm, ...entry.kanji, ...entry.kana],
-      acceptedKanjiAnswers: entry.kanji,
-      acceptedReadingAnswers: entry.kana,
+      expectedAnswers: [...forms, ...readings],
+      acceptedKanjiAnswers: forms,
+      acceptedReadingAnswers: readings,
       hints,
       explanationEn: baseExplanationEn,
       explanationKo: baseExplanationKo,
@@ -527,7 +602,7 @@ export function generateVocabExercise(params: {
   }
 
   // Default: Active Japanese Production (Typed, dictionary form)
-  const isVerb = Boolean(entry.verbClass);
+  const isVerb = Boolean(sense.teachingForm?.endsWith('する') || sense.pos.some(p => /^v(?:1|2|4|5|k|s-i|s-s|z)/.test(p)));
   const disambig = [
     entry.transitivity ? `${entry.transitivity}` : null,
     entry.register && entry.register !== 'neutral' ? entry.register : null,
@@ -554,9 +629,9 @@ export function generateVocabExercise(params: {
     promptContextJa: blanked.didBlank ? blanked.blankedJa : undefined,
     promptAudioText: entry.primaryForm,
     promptAudioReading: entry.primaryReading,
-    expectedAnswers: [entry.primaryForm, ...entry.kanji, ...entry.kana],
-    acceptedKanjiAnswers: entry.kanji,
-    acceptedReadingAnswers: entry.kana,
+    expectedAnswers: [...forms, ...readings],
+    acceptedKanjiAnswers: forms,
+    acceptedReadingAnswers: readings,
     dictionaryFormRequired: isVerb,
     hints,
     explanationEn: baseExplanationEn,
@@ -581,6 +656,14 @@ export function generateKanjiExercise(params: {
   const meaningEn = kanji.meaningsEn.slice(0, 2).join(', ');
   const meaningKo = kanji.meaningsKo.slice(0, 2).join(', ');
   const meaningDisp = uiLang === 'ko' && meaningKo ? `${meaningKo} (${meaningEn})` : meaningEn;
+  const normKanjiAnswer = (v:string) => v.normalize('NFKC').toLowerCase().replace(/[\s、,;·・]+/g,' ').trim();
+  const meaningKeys = (p:KanjiEntry) => new Set([...p.meaningsEn,...p.meaningsKo].flatMap(x=>[x,...x.split(/[,;、]/)]).map(normKanjiAnswer).filter(Boolean));
+  const ownMeaningKeys = meaningKeys(kanji);
+  const overlapsMeaning = (p:KanjiEntry) => [...meaningKeys(p)].some(x=>ownMeaningKeys.has(x));
+  const uniqueBy = (entries:KanjiEntry[], label:(p:KanjiEntry)=>string, excluded:string[]) => {
+    const seen=new Set(excluded.map(normKanjiAnswer));
+    return entries.filter(p=>{const key=normKanjiAnswer(label(p));if(!key||seen.has(key))return false;seen.add(key);return true;});
+  };
 
   const baseExpEn = `${kanji.literal} — ${meaningEn} | On: ${kanji.onYomi.slice(0, 3).join('・') || '—'} | Kun: ${kanji.kunYomi.slice(0, 3).join('・') || '—'}`;
   const baseExpKo = `${kanji.literal} — ${meaningKo || meaningEn} | 음독: ${kanji.onYomi.slice(0, 3).join('・') || '—'} | 훈독: ${kanji.kunYomi.slice(0, 3).join('・') || '—'}${kanji.koreanHangul.length ? ` | 한국 한자음: ${kanji.koreanHangul.join(', ')}` : ''}`;
@@ -593,7 +676,7 @@ export function generateKanjiExercise(params: {
       pool.filter((p) => p.literal !== kanji.literal && !similarObjs.some((s) => s.literal === p.literal)),
       rng
     );
-    const distractors = [...similarObjs, ...others].slice(0, 3);
+    const distractors = uniqueBy([...similarObjs, ...others].filter(p => !overlapsMeaning(p)), p=>p.literal,[kanji.literal]).slice(0, 3);
     const options = shuffleSeeded(
       [
         { id: kanji.id, label: kanji.literal, entityId: kanji.id },
@@ -631,15 +714,11 @@ export function generateKanjiExercise(params: {
   }
 
   if (family === 'hanja-bridge-mc' && kanji.koreanHangul.length > 0) {
-    const distractors = shuffleSeeded(
-      pool.filter(
-        (p) =>
-          p.literal !== kanji.literal &&
-          p.koreanHangul.length > 0 &&
-          p.koreanHangul[0] !== kanji.koreanHangul[0]
-      ),
+    const distractors = uniqueBy(shuffleSeeded(
+      pool.filter(p => p.literal !== kanji.literal && p.koreanHangul.length > 0 &&
+        !p.koreanHangul.some(h=>kanji.koreanHangul.includes(h))),
       rng
-    ).slice(0, 3);
+    ), p=>p.koreanHangul[0],kanji.koreanHangul).slice(0, 3);
     const options = shuffleSeeded(
       [
         { id: kanji.id, label: `${kanji.koreanHangul[0]}${kanji.koreanHanjaTraditional ? ` (${kanji.koreanHanjaTraditional})` : ''}`, entityId: kanji.id },
@@ -709,20 +788,16 @@ export function generateKanjiExercise(params: {
   }
 
   // Default: kanji-meaning-mc
-  const distractors = shuffleSeeded(
-    pool.filter(
-      (p) =>
-        p.literal !== kanji.literal &&
-        p.meaningsEn[0]?.toLowerCase() !== kanji.meaningsEn[0]?.toLowerCase()
-    ),
-    rng
-  ).slice(0, 3);
+  const kanjiLabel = (p:KanjiEntry) => uiLang === 'ko' && p.meaningsKo[0] ? `${p.meaningsKo[0]} (${p.meaningsEn[0]})` : p.meaningsEn.slice(0, 2).join(', ');
+  const distractors = uniqueBy(shuffleSeeded(
+    pool.filter(p=>p.literal!==kanji.literal && !overlapsMeaning(p)),rng
+  ),kanjiLabel,[meaningDisp]).slice(0,3);
   const options = shuffleSeeded(
     [
       { id: kanji.id, label: meaningDisp, entityId: kanji.id },
       ...distractors.map((d) => ({
         id: d.id,
-        label: uiLang === 'ko' && d.meaningsKo[0] ? `${d.meaningsKo[0]} (${d.meaningsEn[0]})` : d.meaningsEn.slice(0, 2).join(', '),
+        label: kanjiLabel(d),
         entityId: d.id,
       })),
     ],

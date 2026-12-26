@@ -1,0 +1,903 @@
+{
+  "examples": {
+    "G001": [
+      {
+        "japanese": "妹は大学生です。",
+        "readingKana": "いもうとはだいがくせいです。",
+        "english": "My younger sister is a university student.",
+        "korean": "여동생은 대학생입니다.",
+        "german": "Meine jüngere Schwester studiert."
+      }
+    ],
+    "G003": [
+      {
+        "japanese": "明日は休みですか。",
+        "readingKana": "あしたはやすみですか。",
+        "english": "Is tomorrow a day off?",
+        "korean": "내일은 쉬는 날인가요?",
+        "german": "Ist morgen frei?"
+      }
+    ],
+    "G005": [
+      {
+        "japanese": "その傘を貸してください。",
+        "readingKana": "そのかさをかしてください。",
+        "english": "Please lend me that umbrella.",
+        "korean": "그 우산을 빌려 주세요.",
+        "german": "Leih mir bitte diesen Regenschirm."
+      }
+    ],
+    "G012": [
+      {
+        "japanese": "机の上に鍵があります。",
+        "readingKana": "つくえのうえにかぎがあります。",
+        "english": "There is a key on the desk.",
+        "korean": "책상 위에 열쇠가 있습니다.",
+        "german": "Auf dem Schreibtisch liegt ein Schlüssel."
+      }
+    ],
+    "G013": [
+      {
+        "japanese": "公園に犬がいます。",
+        "readingKana": "こうえんにいぬがいます。",
+        "english": "There is a dog in the park.",
+        "korean": "공원에 개가 있습니다.",
+        "german": "Im Park ist ein Hund."
+      }
+    ],
+    "G014": [
+      {
+        "japanese": "財布はかばんの中にあります。",
+        "readingKana": "さいふはかばんのなかにあります。",
+        "english": "My wallet is in the bag.",
+        "korean": "지갑은 가방 안에 있습니다.",
+        "german": "Die Geldbörse ist in der Tasche."
+      }
+    ],
+    "G021": [
+      {
+        "japanese": "図書館で宿題をします。",
+        "readingKana": "としょかんでしゅくだいをします。",
+        "english": "I do homework at the library.",
+        "korean": "도서관에서 숙제를 합니다.",
+        "german": "Ich mache Hausaufgaben in der Bibliothek."
+      }
+    ],
+    "G035": [
+      {
+        "japanese": "ここに住所を書いてください。",
+        "readingKana": "ここにじゅうしょをかいてください。",
+        "english": "Please write your address here.",
+        "korean": "여기에 주소를 써 주세요.",
+        "german": "Schreib bitte hier deine Adresse hin."
+      }
+    ],
+    "G042": [
+      {
+        "japanese": "今、駅で友達を待っています。",
+        "readingKana": "いま、えきでともだちをまっています。",
+        "english": "I'm waiting for a friend at the station now.",
+        "korean": "지금 역에서 친구를 기다리고 있습니다.",
+        "german": "Ich warte gerade am Bahnhof auf einen Freund."
+      }
+    ],
+    "G047": [
+      {
+        "japanese": "明日は試験がありますから、今夜は勉強します。",
+        "readingKana": "あしたはしけんがありますから、こんやはべんきょうします。",
+        "english": "I have an exam tomorrow, so I'll study tonight.",
+        "korean": "내일 시험이 있어서 오늘 밤 공부합니다.",
+        "german": "Morgen habe ich eine Prüfung, deshalb lerne ich heute Abend."
+      }
+    ],
+    "G063": [
+      {
+        "japanese": "窓を開けてもいいですか。",
+        "readingKana": "まどをあけてもいいですか。",
+        "english": "May I open the window?",
+        "korean": "창문을 열어도 될까요?",
+        "german": "Darf ich das Fenster öffnen?"
+      }
+    ],
+    "G067": [
+      {
+        "japanese": "電気が消えています。",
+        "readingKana": "でんきがきえています。",
+        "english": "The light is off.",
+        "korean": "불이 꺼져 있습니다.",
+        "german": "Das Licht ist aus."
+      }
+    ],
+    "G069": [
+      {
+        "japanese": "北海道でスキーをしたことがあります。",
+        "readingKana": "ほっかいどうですきーをしたことがあります。",
+        "english": "I've been skiing in Hokkaido before.",
+        "korean": "홋카이도에서 스키를 타 본 적이 있습니다.",
+        "german": "Ich bin schon einmal auf Hokkaidō Ski gefahren."
+      }
+    ],
+    "G075": [
+      {
+        "japanese": "弟は漢字が読めます。",
+        "readingKana": "おとうとはかんじがよめます。",
+        "english": "My younger brother can read kanji.",
+        "korean": "남동생은 한자를 읽을 수 있습니다.",
+        "german": "Mein jüngerer Bruder kann Kanji lesen."
+      }
+    ],
+    "G080": [
+      {
+        "japanese": "そろそろ寝ようと思います。",
+        "readingKana": "そろそろねようとおもいます。",
+        "english": "I think I'll go to bed soon.",
+        "korean": "슬슬 자려고 합니다.",
+        "german": "Ich denke, ich gehe bald schlafen."
+      }
+    ],
+    "G084": [
+      {
+        "japanese": "もう遅いから、帰ろう。",
+        "readingKana": "もうおそいから、かえろう。",
+        "english": "It's late, so let's go home.",
+        "korean": "이제 늦었으니 돌아가자.",
+        "german": "Es ist schon spät, lass uns nach Hause gehen."
+      }
+    ],
+    "G086": [
+      {
+        "japanese": "道が混んでいるので、少し遅れます。",
+        "readingKana": "みちがこんでいるので、すこしおくれます。",
+        "english": "The roads are busy, so I'll be a little late.",
+        "korean": "길이 막혀서 조금 늦겠습니다.",
+        "german": "Weil die Straßen voll sind, komme ich etwas später."
+      }
+    ],
+    "G087": [
+      {
+        "japanese": "どうしたんですか。",
+        "readingKana": "どうしたんですか。",
+        "english": "What's the matter?",
+        "korean": "무슨 일이 있나요?",
+        "german": "Was ist denn los?"
+      }
+    ],
+    "G109": [
+      {
+        "japanese": "電車が動いているかどうか確認します。",
+        "readingKana": "でんしゃがうごいているかどうかかくにんします。",
+        "english": "I'll check whether the trains are running.",
+        "korean": "전철이 운행 중인지 확인하겠습니다.",
+        "german": "Ich prüfe, ob die Züge fahren."
+      }
+    ],
+    "G111": [
+      {
+        "japanese": "毎日練習して、泳げるようになりました。",
+        "readingKana": "まいにちれんしゅうして、およげるようになりました。",
+        "english": "After practicing every day, I learned to swim.",
+        "korean": "매일 연습해서 수영할 수 있게 되었습니다.",
+        "german": "Durch tägliches Üben habe ich schwimmen gelernt."
+      }
+    ],
+    "G114": [
+      {
+        "japanese": "このボタンを押すと、画面が明るくなります。",
+        "readingKana": "このぼたんをおすと、がめんがあかるくなります。",
+        "english": "When you press this button, the screen gets brighter.",
+        "korean": "이 버튼을 누르면 화면이 밝아집니다.",
+        "german": "Wenn man diese Taste drückt, wird der Bildschirm heller."
+      }
+    ],
+    "G115": [
+      {
+        "japanese": "雨がやんだら、散歩に行きましょう。",
+        "readingKana": "あめがやんだら、さんぽにいきましょう。",
+        "english": "When the rain stops, let's go for a walk.",
+        "korean": "비가 그치면 산책하러 갑시다.",
+        "german": "Wenn der Regen aufhört, lass uns spazieren gehen."
+      }
+    ],
+    "G118": [
+      {
+        "japanese": "この靴を履いてみてもいいですか。",
+        "readingKana": "このくつをはいてみてもいいですか。",
+        "english": "May I try these shoes on?",
+        "korean": "이 신발을 신어 봐도 될까요?",
+        "german": "Darf ich diese Schuhe anprobieren?"
+      }
+    ],
+    "G119": [
+      {
+        "japanese": "明日の朝までに資料を印刷しておきます。",
+        "readingKana": "あしたのあさまでにしりょうをいんさつしておきます。",
+        "english": "I'll print the materials in advance by tomorrow morning.",
+        "korean": "내일 아침까지 자료를 미리 인쇄해 두겠습니다.",
+        "german": "Ich drucke die Unterlagen bis morgen früh schon einmal aus."
+      }
+    ],
+    "G120": [
+      {
+        "japanese": "大切な写真を消してしまいました。",
+        "readingKana": "たいせつなしゃしんをけしてしまいました。",
+        "english": "I accidentally deleted an important photo.",
+        "korean": "소중한 사진을 지워 버렸습니다.",
+        "german": "Ich habe versehentlich ein wichtiges Foto gelöscht."
+      }
+    ],
+    "G145": [
+      {
+        "japanese": "母は子供に野菜を食べさせました。",
+        "readingKana": "はははこどもにやさいをたべさせました。",
+        "english": "The mother had her child eat vegetables.",
+        "korean": "어머니는 아이에게 채소를 먹게 했습니다.",
+        "german": "Die Mutter ließ ihr Kind Gemüse essen."
+      },
+      {
+        "japanese": "お客様を長く待たせてしまいました。",
+        "readingKana": "おきゃくさまをながくまたせてしまいました。",
+        "english": "Unfortunately, we kept the customer waiting a long time.",
+        "korean": "고객님을 오래 기다리게 하고 말았습니다.",
+        "german": "Leider haben wir den Kunden lange warten lassen."
+      }
+    ],
+    "G156": [
+      {
+        "japanese": "このはさみは布を切るのに便利です。",
+        "readingKana": "このはさみはぬのをきるのにべんりです。",
+        "english": "These scissors are useful for cutting cloth.",
+        "korean": "이 가위는 천을 자르는 데 편리합니다.",
+        "german": "Diese Schere eignet sich gut zum Schneiden von Stoff."
+      },
+      {
+        "japanese": "駅まで歩くのに二十分かかります。",
+        "readingKana": "えきまであるくのににじゅっぷんかかります。",
+        "english": "It takes twenty minutes to walk to the station.",
+        "korean": "역까지 걸어가는 데 20분이 걸립니다.",
+        "german": "Zu Fuß zum Bahnhof braucht man zwanzig Minuten."
+      }
+    ],
+    "G161": [
+      {
+        "japanese": "昨日届くはずだった荷物が、まだ来ていません。",
+        "readingKana": "きのうとどくはずだったにもつが、まだきていません。",
+        "english": "The package that was supposed to arrive yesterday still hasn't come.",
+        "korean": "어제 도착했어야 할 소포가 아직 오지 않았습니다.",
+        "german": "Das Paket, das gestern ankommen sollte, ist noch nicht da."
+      },
+      {
+        "japanese": "会議は十時に始まるはずでしたが、延期になりました。",
+        "readingKana": "かいぎはじゅうじにはじまるはずでしたが、えんきになりました。",
+        "english": "The meeting was supposed to start at ten, but was postponed.",
+        "korean": "회의는 열 시에 시작할 예정이었으나 연기되었습니다.",
+        "german": "Die Sitzung sollte um zehn beginnen, wurde aber verschoben."
+      }
+    ],
+    "G207": [
+      {
+        "japanese": "最近、少し風邪気味です。",
+        "readingKana": "さいきん、すこしかぜぎみです。",
+        "english": "I've been feeling as if I'm coming down with a cold lately.",
+        "korean": "요즘 감기 기운이 조금 있습니다.",
+        "german": "In letzter Zeit bin ich leicht erkältet."
+      },
+      {
+        "japanese": "今月は出費が増え気味です。",
+        "readingKana": "こんげつはしゅっぴがふえぎみです。",
+        "english": "My expenses have been tending to rise this month.",
+        "korean": "이번 달은 지출이 조금 늘어나는 추세입니다.",
+        "german": "Diesen Monat steigen meine Ausgaben tendenziell etwas."
+      }
+    ],
+    "G219": [
+      {
+        "japanese": "こんなに混んでいたら、遅れるに決まっているよ。",
+        "readingKana": "こんなにこんでいたら、おくれるにきまっているよ。",
+        "english": "With traffic this bad, we're obviously going to be late.",
+        "korean": "이렇게 막히면 당연히 늦을 거야.",
+        "german": "Bei so viel Verkehr kommen wir doch bestimmt zu spät."
+      },
+      {
+        "japanese": "足跡が新しいから、誰かが通ったに違いない。",
+        "readingKana": "あしあとがあたらしいから、だれかがとおったにちがいない。",
+        "english": "The tracks are fresh, so someone must have passed by.",
+        "korean": "발자국이 새것이니 누군가 지나갔음이 틀림없습니다.",
+        "german": "Die Spuren sind frisch, also muss jemand vorbeigekommen sein."
+      }
+    ],
+    "G416": [
+      {
+        "japanese": "研究チームは、この方法で費用を減らせると主張している。",
+        "readingKana": "けんきゅうちーむは、このほうほうでひようをへらせるとしゅちょうしている。",
+        "english": "The research team claims that this method could reduce costs.",
+        "korean": "연구팀은 이 방법으로 비용을 줄일 수 있다고 주장합니다.",
+        "german": "Das Forschungsteam vertritt die Auffassung, dass sich mit dieser Methode die Kosten senken lassen."
+      },
+      {
+        "japanese": "報告書では、詳しい原因はまだ不明だと述べている。",
+        "readingKana": "ほうこくしょでは、くわしいげんいんはまだふめいだとのべている。",
+        "english": "The report states that the precise cause is still unknown.",
+        "korean": "보고서는 구체적인 원인이 아직 밝혀지지 않았다고 설명합니다.",
+        "german": "In dem Bericht heißt es, dass die genaue Ursache noch unbekannt ist."
+      }
+    ],
+    "G104": [
+      {
+        "japanese": "昨日買った本を読み始めました。",
+        "readingKana": "きのうかったほんをよみはじめました。",
+        "english": "I started reading the book I bought yesterday.",
+        "korean": "어제 산 책을 읽기 시작했습니다.",
+        "german": "Ich habe angefangen, das Buch zu lesen, das ich gestern gekauft habe."
+      }
+    ]
+  },
+  "questions": {
+    "G001": [
+      {
+        "kind": "selection",
+        "promptEn": "Choose the particle that introduces the topic: 妹（　）高校生です。",
+        "promptKo": "여동생을 화제로 제시하는 조사를 고르세요.",
+        "promptDe": "Wähle die Themenpartikel: 妹（　）高校生です。",
+        "options": [
+          "は",
+          "を",
+          "で",
+          "へ"
+        ],
+        "correctIndex": 0,
+        "hintEn": "Identify what the statement is about.",
+        "hintKo": "무엇에 대한 문장인지 생각하세요.",
+        "hintDe": "Worüber wird etwas ausgesagt?",
+        "explanationEn": "は introduces the topic; the rest describes her.",
+        "explanationKo": "は는 화제를 나타내고 뒤에서 그에 대해 설명합니다.",
+        "explanationDe": "は markiert das Thema; der Rest beschreibt die Schwester."
+      }
+    ],
+    "G003": [
+      {
+        "kind": "selection",
+        "promptEn": "Ask politely whether the shop is open today.",
+        "promptKo": "가게가 오늘 문을 여는지 정중하게 물어보세요.",
+        "promptDe": "Frage höflich, ob das Geschäft heute geöffnet ist.",
+        "options": [
+          "今日は営業していますか。",
+          "今日は営業していますを。",
+          "今日は営業していますね。",
+          "今日は営業していますから。"
+        ],
+        "correctIndex": 0,
+        "hintEn": "Use the sentence-final question particle.",
+        "hintKo": "문장 끝의 의문 조사를 쓰세요.",
+        "hintDe": "Nutze die Fragepartikel am Satzende.",
+        "explanationEn": "か marks a polite question; ね seeks agreement.",
+        "explanationKo": "か는 정중한 질문을 만들고 ね는 동의를 구합니다.",
+        "explanationDe": "か kennzeichnet die höfliche Frage; ね sucht Zustimmung."
+      }
+    ],
+    "G005": [
+      {
+        "kind": "selection",
+        "promptEn": "Select “this notebook” (near the speaker).",
+        "promptKo": "화자 가까이에 있는 '이 공책'을 고르세요.",
+        "promptDe": "Wähle „dieses Heft“ in der Nähe des Sprechers.",
+        "options": [
+          "このノート",
+          "これノート",
+          "あれノート",
+          "どれノート"
+        ],
+        "correctIndex": 0,
+        "hintEn": "Use the demonstrative that must precede a noun.",
+        "hintKo": "명사 앞에 붙는 지시어를 쓰세요.",
+        "hintDe": "Nutze das Demonstrativwort, das vor einem Nomen steht.",
+        "explanationEn": "この directly modifies ノート; これ stands alone.",
+        "explanationKo": "この는 ノート를 직접 꾸미며 これ는 단독으로 씁니다.",
+        "explanationDe": "この bestimmt ノート direkt; これ steht allein."
+      }
+    ],
+    "G014": [
+      {
+        "kind": "selection",
+        "promptEn": "Choose the location particle: 鍵は机の上（　）あります。",
+        "promptKo": "열쇠가 있는 장소를 나타내는 조사를 고르세요.",
+        "promptDe": "Wähle die Ortsangabe der Existenz: 鍵は机の上（　）あります。",
+        "options": [
+          "に",
+          "で",
+          "を",
+          "から"
+        ],
+        "correctIndex": 0,
+        "hintEn": "This is the location where something exists.",
+        "hintKo": "존재하는 장소입니다.",
+        "hintDe": "Es geht darum, wo etwas existiert.",
+        "explanationEn": "に marks the place of existence with ある.",
+        "explanationKo": "ある와 함께 に는 존재 장소를 표시합니다.",
+        "explanationDe": "に markiert bei ある den Ort der Existenz."
+      }
+    ],
+    "G021": [
+      {
+        "kind": "selection",
+        "promptEn": "Choose the action-location particle: 家（　）料理します。",
+        "promptKo": "요리하는 장소를 나타내는 조사를 고르세요.",
+        "promptDe": "Wähle die Partikel für den Handlungsort: 家（　）料理します。",
+        "options": [
+          "で",
+          "に",
+          "を",
+          "へ"
+        ],
+        "correctIndex": 0,
+        "hintEn": "Where does an action take place?",
+        "hintKo": "행동이 이루어지는 장소입니다.",
+        "hintDe": "Wo findet eine Handlung statt?",
+        "explanationEn": "で identifies the setting of an action.",
+        "explanationKo": "で는 행동이 이루어지는 장소를 표시합니다.",
+        "explanationDe": "で kennzeichnet den Ort einer Handlung."
+      }
+    ],
+    "G035": [
+      {
+        "kind": "selection",
+        "promptEn": "Choose the polite request “Please wait here.”",
+        "promptKo": "정중한 요청 '여기서 기다려 주세요'를 고르세요.",
+        "promptDe": "Wähle die höfliche Bitte „Bitte warte hier.“",
+        "options": [
+          "ここで待ってください。",
+          "ここで待つください。",
+          "ここで待ちてください。",
+          "ここで待ったください。"
+        ],
+        "correctIndex": 0,
+        "hintEn": "待つ takes the て-form 待って.",
+        "hintKo": "待つ의 て형은 待って입니다.",
+        "hintDe": "Die て-Form von 待つ lautet 待って.",
+        "explanationEn": "待って＋ください forms the polite request.",
+        "explanationKo": "待って＋ください는 정중한 요청을 만듭니다.",
+        "explanationDe": "待って＋ください bildet eine höfliche Bitte."
+      }
+    ],
+    "G042": [
+      {
+        "kind": "selection",
+        "promptEn": "It is happening right now: 電話で話（　）。",
+        "promptKo": "지금 전화로 이야기하고 있는 상황에 알맞은 형태를 고르세요.",
+        "promptDe": "Es geschieht gerade: 電話で話（　）。",
+        "options": [
+          "しています",
+          "しました",
+          "しませんでした",
+          "しましょう"
+        ],
+        "correctIndex": 0,
+        "hintEn": "Use the て-form followed by いる.",
+        "hintKo": "て형 뒤에 いる를 붙입니다.",
+        "hintDe": "Nutze die て-Form mit いる.",
+        "explanationEn": "話しています describes an ongoing action.",
+        "explanationKo": "話しています는 진행 중인 행동을 나타냅니다.",
+        "explanationDe": "話しています beschreibt eine laufende Handlung."
+      }
+    ],
+    "G063": [
+      {
+        "kind": "selection",
+        "promptEn": "Ask permission to take a photo here.",
+        "promptKo": "여기서 사진을 찍어도 되는지 허락을 구하세요.",
+        "promptDe": "Bitte um Erlaubnis, hier ein Foto zu machen.",
+        "options": [
+          "ここで写真を撮ってもいいですか。",
+          "ここで写真を撮ってはいけません。",
+          "ここで写真を撮らないでください。",
+          "ここで写真を撮ったことがありますか。"
+        ],
+        "correctIndex": 0,
+        "hintEn": "Use てもいい for permission.",
+        "hintKo": "허락을 구할 때 てもいい를 씁니다.",
+        "hintDe": "Nutze てもいい für Erlaubnis.",
+        "explanationEn": "撮ってもいいですか asks whether an action is allowed.",
+        "explanationKo": "撮ってもいいですか는 행동이 허용되는지 묻습니다.",
+        "explanationDe": "撮ってもいいですか fragt, ob die Handlung erlaubt ist."
+      }
+    ],
+    "G067": [
+      {
+        "kind": "selection",
+        "promptEn": "The door is currently open (someone opened it and left it open).",
+        "promptKo": "문이 열린 상태를 나타내는 문장을 고르세요.",
+        "promptDe": "Die Tür steht offen (sie wurde geöffnet und blieb offen).",
+        "options": [
+          "ドアが開いています。",
+          "ドアが開きます。",
+          "ドアを開けましょう。",
+          "ドアを開けてください。"
+        ],
+        "correctIndex": 0,
+        "hintEn": "Use the intransitive 開く and its resultant state.",
+        "hintKo": "자동사 開く와 결과 상태를 사용하세요.",
+        "hintDe": "Nutze das intransitive 開く im Resultatszustand.",
+        "explanationEn": "開いている describes the state resulting from opening.",
+        "explanationKo": "開いている는 열린 결과 상태를 나타냅니다.",
+        "explanationDe": "開いている beschreibt den durch das Öffnen entstandenen Zustand."
+      }
+    ],
+    "G069": [
+      {
+        "kind": "selection",
+        "promptEn": "Choose a statement about past experience.",
+        "promptKo": "과거 경험을 나타내는 문장을 고르세요.",
+        "promptDe": "Wähle eine Aussage über eine frühere Erfahrung.",
+        "options": [
+          "富士山に登ったことがあります。",
+          "富士山に登るところです。",
+          "富士山に登ってください。",
+          "富士山に登らないことにします。"
+        ],
+        "correctIndex": 0,
+        "hintEn": "Past plain form plus ことがある.",
+        "hintKo": "동사의 과거 보통형에 ことがある를 붙입니다.",
+        "hintDe": "Präteritale Kurzform plus ことがある.",
+        "explanationEn": "登ったことがある means having climbed before.",
+        "explanationKo": "登ったことがある는 올라 본 적이 있다는 뜻입니다.",
+        "explanationDe": "登ったことがある bedeutet, schon einmal hinaufgestiegen zu sein."
+      }
+    ],
+    "G075": [
+      {
+        "kind": "selection",
+        "promptEn": "Choose the potential form of 書く.",
+        "promptKo": "書く의 가능형을 고르세요.",
+        "promptDe": "Wähle die Potentialform von 書く.",
+        "options": [
+          "書ける",
+          "書かれる",
+          "書かせる",
+          "書こう"
+        ],
+        "correctIndex": 0,
+        "hintEn": "Godan verbs change the final u-row sound to the e-row before る.",
+        "hintKo": "오단동사는 끝의 우단을 에단으로 바꾸고 る를 붙입니다.",
+        "hintDe": "Bei Godan-Verben wechselt die Endsilbe von der u- zur e-Reihe vor る.",
+        "explanationEn": "書く becomes 書ける, meaning can write.",
+        "explanationKo": "書く는 書ける가 되어 쓸 수 있다는 뜻입니다.",
+        "explanationDe": "書く wird zu 書ける und bedeutet schreiben können."
+      }
+    ],
+    "G080": [
+      {
+        "kind": "selection",
+        "promptEn": "Choose “I think I'll buy it.”",
+        "promptKo": "‘사려고 해요’에 알맞은 형태를 고르세요.",
+        "promptDe": "Wähle „Ich denke, ich werde es kaufen.“",
+        "options": [
+          "買おうと思います。",
+          "買うように思います。",
+          "買ってと思います。",
+          "買ったと思います。"
+        ],
+        "correctIndex": 0,
+        "hintEn": "Use the volitional before と思う.",
+        "hintKo": "と思う 앞에 의향형을 씁니다.",
+        "hintDe": "Nutze die Volitionalform vor と思う.",
+        "explanationEn": "買おう is the volitional of 買う; 買ったと思う is a belief about the past.",
+        "explanationKo": "買おう는 買う의 의향형이며 買ったと思う는 과거에 대한 판단입니다.",
+        "explanationDe": "買おう ist die Volitionalform von 買う; 買ったと思う ist eine Vermutung über die Vergangenheit."
+      }
+    ],
+    "G084": [
+      {
+        "kind": "selection",
+        "promptEn": "Choose the informal suggestion “Let's drink tea.”",
+        "promptKo": "친근한 제안 '차 마시자'를 고르세요.",
+        "promptDe": "Wähle den informellen Vorschlag „Lass uns Tee trinken.“",
+        "options": [
+          "お茶を飲もう。",
+          "お茶を飲める。",
+          "お茶を飲まれる。",
+          "お茶を飲んだ。"
+        ],
+        "correctIndex": 0,
+        "hintEn": "For 飲む the volitional ends in もう.",
+        "hintKo": "飲む의 의향형은 もう로 끝납니다.",
+        "hintDe": "Bei 飲む endet die Volitionalform auf もう.",
+        "explanationEn": "飲もう makes an informal suggestion or expresses intention.",
+        "explanationKo": "飲もう는 친근한 제안이나 의지를 나타냅니다.",
+        "explanationDe": "飲もう drückt einen informellen Vorschlag oder eine Absicht aus."
+      }
+    ],
+    "G086": [
+      {
+        "kind": "selection",
+        "promptEn": "Choose the natural reason connector: 熱がある（　）、今日は休みます。",
+        "promptKo": "이유를 연결하는 표현을 고르세요.",
+        "promptDe": "Wähle die Begründung: 熱がある（　）、今日は休みます。",
+        "options": [
+          "ので",
+          "のに",
+          "まで",
+          "ながら"
+        ],
+        "correctIndex": 0,
+        "hintEn": "The fever explains today's absence.",
+        "hintKo": "열이 나는 것이 쉬는 이유입니다.",
+        "hintDe": "Das Fieber begründet das Fernbleiben.",
+        "explanationEn": "ので introduces the cause or reason; のに would express contrast.",
+        "explanationKo": "ので는 원인이나 이유를, のに는 역접을 나타냅니다.",
+        "explanationDe": "ので leitet einen Grund ein; のに würde einen Gegensatz ausdrücken."
+      }
+    ],
+    "G109": [
+      {
+        "kind": "selection",
+        "promptEn": "Choose “Check whether the door is locked.”",
+        "promptKo": "‘문이 잠겼는지 확인하다’를 고르세요.",
+        "promptDe": "Wähle „prüfen, ob die Tür abgeschlossen ist“.",
+        "options": [
+          "ドアに鍵がかかっているかどうか確認する。",
+          "ドアに鍵がかかっているから確認する。",
+          "ドアに鍵がかかっているのに確認する。",
+          "ドアに鍵がかかっているまで確認する。"
+        ],
+        "correctIndex": 0,
+        "hintEn": "Embed a yes/no question in the larger sentence.",
+        "hintKo": "문장 안에 예·아니요 의문을 넣습니다.",
+        "hintDe": "Bette eine Ja-Nein-Frage in den Satz ein.",
+        "explanationEn": "かどうか introduces an embedded whether-question.",
+        "explanationKo": "かどうか는 문장 안에서 ‘~인지 아닌지’를 나타냅니다.",
+        "explanationDe": "かどうか leitet eine eingebettete Ob-Frage ein."
+      }
+    ],
+    "G111": [
+      {
+        "kind": "selection",
+        "promptEn": "Choose “I became able to speak Japanese.”",
+        "promptKo": "‘일본어를 말할 수 있게 되었다’를 고르세요.",
+        "promptDe": "Wähle „Ich habe gelernt, Japanisch zu sprechen.“",
+        "options": [
+          "日本語が話せるようになった。",
+          "日本語が話せるようにした。",
+          "日本語が話せるつもりだ。",
+          "日本語が話せるところだ。"
+        ],
+        "correctIndex": 0,
+        "hintEn": "A change in ability has occurred.",
+        "hintKo": "능력의 변화가 일어났습니다.",
+        "hintDe": "Die Fähigkeit hat sich verändert.",
+        "explanationEn": "可能形＋ようになる describes a newly acquired ability.",
+        "explanationKo": "가능형＋ようになる는 새롭게 얻은 능력을 나타냅니다.",
+        "explanationDe": "Potentialform＋ようになる beschreibt eine neu erworbene Fähigkeit."
+      }
+    ],
+    "G114": [
+      {
+        "kind": "selection",
+        "promptEn": "Choose a reliable automatic result: 冬になる（　）、この湖は凍ります。",
+        "promptKo": "자동적·반복적으로 생기는 결과를 연결하세요.",
+        "promptDe": "Wähle die regelmäßige Folge: 冬になる（　）、この湖は凍ります。",
+        "options": [
+          "と",
+          "のに",
+          "ながら",
+          "しか"
+        ],
+        "correctIndex": 0,
+        "hintEn": "Use the conditional for a predictable result.",
+        "hintKo": "예측 가능한 결과를 나타내는 조건형을 씁니다.",
+        "hintDe": "Nutze den Konditional für eine vorhersehbare Folge.",
+        "explanationEn": "と expresses the regular consequence of winter arriving.",
+        "explanationKo": "と는 겨울이 되면 반복적으로 일어나는 결과를 나타냅니다.",
+        "explanationDe": "と bezeichnet die regelmäßige Folge des Wintereinbruchs."
+      }
+    ],
+    "G115": [
+      {
+        "kind": "selection",
+        "promptEn": "Choose “When you get home, call me.”",
+        "promptKo": "‘집에 도착하면 전화해 줘’를 고르세요.",
+        "promptDe": "Wähle „Ruf mich an, wenn du zu Hause angekommen bist.“",
+        "options": [
+          "家に着いたら、電話して。",
+          "家に着くまで、電話して。",
+          "家に着きながら、電話して。",
+          "家に着いたのに、電話して。"
+        ],
+        "correctIndex": 0,
+        "hintEn": "The arrival precedes the request.",
+        "hintKo": "도착한 다음의 행동을 요청합니다.",
+        "hintDe": "Die Ankunft geht der Bitte voraus.",
+        "explanationEn": "たら permits a request after the condition is met.",
+        "explanationKo": "たら는 조건이 충족된 뒤 하는 요청에 쓰일 수 있습니다.",
+        "explanationDe": "たら erlaubt eine Bitte nach Erfüllung der Bedingung."
+      }
+    ],
+    "G119": [
+      {
+        "kind": "selection",
+        "promptEn": "Choose “Reserve a seat in advance.”",
+        "promptKo": "‘미리 자리를 예약해 두다’를 고르세요.",
+        "promptDe": "Wähle „im Voraus einen Platz reservieren“.",
+        "options": [
+          "席を予約しておく。",
+          "席を予約してみる。",
+          "席を予約しながら。",
+          "席を予約させられる。"
+        ],
+        "correctIndex": 0,
+        "hintEn": "Prepare something for later use.",
+        "hintKo": "나중을 위한 준비입니다.",
+        "hintDe": "Bereite etwas für später vor.",
+        "explanationEn": "ておく indicates preparatory action.",
+        "explanationKo": "ておく는 사전 준비를 나타냅니다.",
+        "explanationDe": "ておく drückt eine vorbereitende Handlung aus."
+      }
+    ],
+    "G120": [
+      {
+        "kind": "selection",
+        "promptEn": "Choose the regretful statement “I lost my ticket.”",
+        "promptKo": "‘표를 잃어버리고 말았다’라는 아쉬움을 나타내세요.",
+        "promptDe": "Wähle die bedauernde Aussage „Ich habe meine Fahrkarte verloren.“",
+        "options": [
+          "切符をなくしてしまった。",
+          "切符をなくしておいた。",
+          "切符をなくしてみた。",
+          "切符をなくしそうだ。"
+        ],
+        "correctIndex": 0,
+        "hintEn": "The unfortunate event is already complete.",
+        "hintKo": "이미 일어난 안타까운 일입니다.",
+        "hintDe": "Das unerwünschte Ereignis ist bereits eingetreten.",
+        "explanationEn": "てしまった can express a completed event that the speaker regrets.",
+        "explanationKo": "てしまった는 완료된 행동에 대한 후회를 나타낼 수 있습니다.",
+        "explanationDe": "てしまった kann Bedauern über ein abgeschlossenes Ereignis ausdrücken."
+      }
+    ],
+    "G145": [
+      {
+        "kind": "selection",
+        "promptEn": "Choose the causee particle: 先生は生徒（　）作文を書かせた。",
+        "promptKo": "선생님이 학생에게 작문을 쓰게 한 문장의 조사를 고르세요.",
+        "promptDe": "Wähle die Partikel der veranlassten Person: 先生は生徒（　）作文を書かせた。",
+        "options": [
+          "に",
+          "を",
+          "で",
+          "へ"
+        ],
+        "correctIndex": 0,
+        "hintEn": "作文 already has the direct-object marker を.",
+        "hintKo": "作文에 이미 목적격 조사 を가 붙어 있습니다.",
+        "hintDe": "作文 trägt bereits die Objektpartikel を.",
+        "explanationEn": "With transitive 書く, use に for the causee while 作文 takes を.",
+        "explanationKo": "타동사 書く의 사역문에서 作文은 を, 사역 대상 生徒는 に로 표시합니다.",
+        "explanationDe": "Bei transitivem 書く markiert に die veranlasste Person und を das Objekt."
+      }
+    ],
+    "G156": [
+      {
+        "kind": "selection",
+        "promptEn": "Choose “This map is useful for finding the station.”",
+        "promptKo": "‘이 지도는 역을 찾는 데 도움이 된다’를 고르세요.",
+        "promptDe": "Wähle „Diese Karte ist hilfreich, um den Bahnhof zu finden.“",
+        "options": [
+          "この地図は駅を探すのに役立つ。",
+          "この地図は駅を探したのに役立つ。",
+          "この地図は駅を探せばの役立つ。",
+          "この地図は駅を探しの役立つ。"
+        ],
+        "correctIndex": 0,
+        "hintEn": "Plain nonpast verb plus のに with usefulness.",
+        "hintKo": "동사의 비과거 보통형에 のに를 붙여 용도를 나타냅니다.",
+        "hintDe": "Nichtvergangene Kurzform plus のに bei Nützlichkeit.",
+        "explanationEn": "探すのに identifies the activity for which the map is useful.",
+        "explanationKo": "探すのに는 지도가 도움이 되는 행동을 나타냅니다.",
+        "explanationDe": "探すのに benennt die Tätigkeit, für die die Karte nützlich ist."
+      }
+    ],
+    "G161": [
+      {
+        "kind": "selection",
+        "promptEn": "Choose “He was supposed to come, but he did not.”",
+        "promptKo": "‘그는 올 예정이었지만 오지 않았다’를 고르세요.",
+        "promptDe": "Wähle „Er sollte kommen, kam aber nicht.“",
+        "options": [
+          "彼は来るはずだったが、来なかった。",
+          "彼は来るはずがなかったが、来なかった。",
+          "彼は来るかもしれないが、来なかった。",
+          "彼は来たばかりだが、来なかった。"
+        ],
+        "correctIndex": 0,
+        "hintEn": "The past expectation was not fulfilled.",
+        "hintKo": "과거의 예상이 실현되지 않았습니다.",
+        "hintDe": "Die frühere Erwartung wurde nicht erfüllt.",
+        "explanationEn": "来るはずだった expresses the earlier expectation.",
+        "explanationKo": "来るはずだった는 이전에 예상했던 일을 나타냅니다.",
+        "explanationDe": "来るはずだった bezeichnet die frühere Erwartung."
+      }
+    ],
+    "G207": [
+      {
+        "kind": "selection",
+        "promptEn": "Choose “I have been feeling a little tired lately.”",
+        "promptKo": "‘요즘 약간 피곤한 기색이다’를 고르세요.",
+        "promptDe": "Wähle „Ich fühle mich in letzter Zeit etwas müde.“",
+        "options": [
+          "最近、疲れ気味です。",
+          "最近、疲れ切っています。",
+          "最近、疲れ知らずです。",
+          "最近、疲れずにいます。"
+        ],
+        "correctIndex": 0,
+        "hintEn": "The tendency is mild, not extreme.",
+        "hintKo": "아주 심한 상태가 아닌 가벼운 경향입니다.",
+        "hintDe": "Es geht um eine leichte, nicht extreme Tendenz.",
+        "explanationEn": "疲れ気味 means somewhat tired or showing signs of tiredness.",
+        "explanationKo": "疲れ気味는 조금 피곤하거나 피곤한 기색이 있음을 뜻합니다.",
+        "explanationDe": "疲れ気味 bedeutet etwas müde oder mit ersten Ermüdungszeichen."
+      }
+    ],
+    "G219": [
+      {
+        "kind": "selection",
+        "promptEn": "Choose a strong inference based on evidence: The lights are off, so they must have left.",
+        "promptKo": "불이 꺼져 있다는 근거를 바탕으로 강하게 추론하세요.",
+        "promptDe": "Wähle die starke Schlussfolgerung: Das Licht ist aus, also müssen sie gegangen sein.",
+        "options": [
+          "電気が消えているから、もう帰ったに違いない。",
+          "電気が消えているから、もう帰ろうか。",
+          "電気が消えているから、もう帰ったらどうですか。",
+          "電気が消えているから、もう帰ってください。"
+        ],
+        "correctIndex": 0,
+        "hintEn": "Distinguish evidence-based conviction from a suggestion.",
+        "hintKo": "근거에 따른 확신과 제안을 구별하세요.",
+        "hintDe": "Unterscheide begründete Überzeugung von einem Vorschlag.",
+        "explanationEn": "に違いない expresses strong conviction based on evidence, not a suggestion.",
+        "explanationKo": "に違いない는 제안이 아닌 근거에 따른 강한 확신을 나타냅니다.",
+        "explanationDe": "に違いない drückt eine starke, begründete Überzeugung aus, keinen Vorschlag."
+      }
+    ],
+    "G416": [
+      {
+        "kind": "selection",
+        "promptEn": "A company claims its plan will create jobs; this has not been verified. Choose neutral reporting.",
+        "promptKo": "기업이 일자리가 늘어난다고 주장하지만 검증되지 않았습니다. 중립적인 보도를 고르세요.",
+        "promptDe": "Ein Unternehmen behauptet, sein Plan schaffe Arbeitsplätze; dies ist nicht bestätigt. Wähle die neutrale Wiedergabe.",
+        "options": [
+          "企業は、計画が雇用を生むと主張している。",
+          "計画は必ず雇用を生む。",
+          "計画が雇用を生むことは証明された。",
+          "計画はすでに雇用を生んだ。"
+        ],
+        "correctIndex": 0,
+        "hintEn": "Attribute the statement rather than assert it as fact.",
+        "hintKo": "사실로 단정하지 말고 주장 주체를 밝히세요.",
+        "hintDe": "Schreibe die Aussage dem Urheber zu, statt sie als Tatsache darzustellen.",
+        "explanationEn": "と主張している keeps the company's claim separate from verified facts.",
+        "explanationKo": "と主張している는 기업의 주장과 확인된 사실을 구분합니다.",
+        "explanationDe": "と主張している trennt die Behauptung des Unternehmens von bestätigten Tatsachen."
+      }
+    ],
+    "G104": [
+      {
+        "kind": "selection",
+        "promptEn": "Choose “the movie I watched yesterday”.",
+        "promptKo": "‘어제 본 영화’를 고르세요.",
+        "promptDe": "Wähle „der Film, den ich gestern gesehen habe“.",
+        "options": [
+          "昨日見た映画",
+          "昨日見ました映画",
+          "昨日見たの映画",
+          "昨日見るの映画"
+        ],
+        "correctIndex": 0,
+        "hintEn": "The plain past verb directly modifies the noun.",
+        "hintKo": "동사의 과거 보통형이 명사를 직접 꾸밉니다.",
+        "hintDe": "Die Kurzform der Vergangenheit bestimmt das Nomen direkt.",
+        "explanationEn": "見た directly modifies 映画; neither ます nor の is required.",
+        "explanationKo": "見た가 映画를 직접 수식하므로 ます나 の가 필요하지 않습니다.",
+        "explanationDe": "見た bestimmt 映画 direkt; weder ます noch の sind nötig."
+      }
+    ]
+  }
+}

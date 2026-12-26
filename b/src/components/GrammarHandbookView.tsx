@@ -1,3 +1,4 @@
+import { isGrammarTargetPracticed, nextGrammarTarget } from '../utils/grammarTargetProgress';
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   Bookmark,
@@ -32,6 +33,7 @@ import {
 import {
   GRAMMAR_TARGET_INVENTORY,
   GRAMMAR_TARGETS_BY_UNIT,
+  GRAMMAR_TARGETS_BY_ID,
 } from '../data/grammarTargetMap';
 import { ALL_SENTENCES, SENTENCES_BY_UNIT, getSentenceTranslation } from '../data/sentences';
 import {
@@ -39,6 +41,7 @@ import {
   LevelId,
   MistakeEntry,
   PersistedAppState,
+  PracticeActivityRecord,
   ReviewGrade,
   SentenceItem,
   UiLanguage,
@@ -63,6 +66,7 @@ import { GrammarTargetWorkbench } from './GrammarTargetWorkbench';
 import { StudyLaunchConfig } from './StudyView';
 
 interface GrammarHandbookViewProps {
+  onRecordPracticeActivity?: (record: PracticeActivityRecord) => void;
   appState: PersistedAppState;
   initialUnitId?: string;
   onStartStudy: (config: StudyLaunchConfig) => void;
@@ -94,6 +98,7 @@ const QUICK_CONCEPT_FILTERS: Array<{
 
 export const GrammarHandbookView: React.FC<GrammarHandbookViewProps> = ({
   appState,
+  onRecordPracticeActivity,
   initialUnitId,
   onStartStudy,
   onInspectUnitInLibrary,
@@ -364,6 +369,12 @@ export const GrammarHandbookView: React.FC<GrammarHandbookViewProps> = ({
     }
     return activeUnitTargetDetails[0] || null;
   }, [activeUnitTargetDetails, selectedTargetId]);
+
+  const expectation = (id: string) => GRAMMAR_TARGETS_BY_ID[id]?.expectation || 'P';
+  const courseTargets = GRAMMAR_TARGET_DETAILS_LIST.filter(t => t.level === activeGrammarCourse);
+  const practiced = (t: typeof GRAMMAR_TARGET_DETAILS_LIST[number]) => isGrammarTargetPracticed(t, expectation(t.id), appState.grammarTargetProgress);
+  const practicedCount = courseTargets.filter(practiced).length;
+  const recommended = nextGrammarTarget(courseTargets, GRAMMAR_TARGET_DETAILS, expectation, appState.grammarTargetProgress);
 
   const handleJumpToTarget = (targetId: string) => {
     const target = GRAMMAR_TARGET_DETAILS[targetId];
@@ -726,6 +737,12 @@ export const GrammarHandbookView: React.FC<GrammarHandbookViewProps> = ({
       {/* TAB 1: GRAMMAR EXPLORER */}
       {activeTab === 'explorer' && (
         <section className="mt-6">
+          <div className="mb-4 p-3 rounded-xl border border-[#DFD6C7] dark:border-slate-800 bg-[#FCFBF7] dark:bg-[#141923] flex flex-wrap items-center justify-between gap-3">
+            <span className="text-xs font-medium">{activeGrammarCourse} · {practicedCount}/{courseTargets.length} {t3(lang, {en: 'targets practiced', ko: '항목 연습 완료', de: 'Ziele geübt'})}</span>
+            {recommended && <button type="button" onClick={() => handleJumpToTarget(recommended.id)} className="px-3 py-2 rounded-lg bg-[#C83E2B] text-white text-xs font-semibold">
+              {t3(lang, {en: 'Continue', ko: '이어서 학습', de: 'Weiterlernen'})}: {recommended.id} · {recommended.canonicalForm}
+            </button>}
+          </div>
           {filteredLessons.length === 0 ? (
             <div className="bg-[#FCFBF7] dark:bg-[#141923] border border-[#DFD6C7] dark:border-slate-800 rounded-2xl p-8 text-center text-sm text-stone-500 dark:text-slate-400">
               {t3(lang, {
@@ -990,6 +1007,7 @@ export const GrammarHandbookView: React.FC<GrammarHandbookViewProps> = ({
                                   {t.id}
                                 </strong>
                                 <span className="font-sans">{t.canonicalForm}</span>
+                                {GRAMMAR_TARGET_DETAILS[t.id] && practiced(GRAMMAR_TARGET_DETAILS[t.id]) && <CheckCircle2 className="w-3 h-3" aria-label={t3(lang, {en:'Practiced', ko:'연습 완료', de:'Geübt'})} />}
                                 <span className="text-[10px] opacity-75">
                                   [
                                   {t.expectation === 'P'
@@ -1008,7 +1026,10 @@ export const GrammarHandbookView: React.FC<GrammarHandbookViewProps> = ({
                   {/* Per-Target Instructional Workbench (G001-G420) */}
                   {activeTargetDetail && (
                     <GrammarTargetWorkbench
+                      key={activeTargetDetail.id}
                       detail={activeTargetDetail}
+                      targetProgress={appState.grammarTargetProgress?.[activeTargetDetail.id]}
+                      onRecordPracticeActivity={onRecordPracticeActivity}
                       showKoreanBridge={showLanguageBridge}
                       showFurigana={showFurigana}
                       translationLanguage={appState.settings.translationLanguage || 'en'}

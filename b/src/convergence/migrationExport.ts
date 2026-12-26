@@ -51,6 +51,8 @@ const KNOWN_PERSISTED_TOP_LEVEL_KEYS = new Set<string>([
   'conjugationStats',
   'readingFluencyLogs',
   'practiceHistory',
+  'grammarTargetProgress',
+  'listeningProgress',
   'completedInteractiveDialogues',
   'personalNotes',
   'sessionCheckpoints',
@@ -289,6 +291,8 @@ export function buildCompleteMigrationExport(
       },
       evidenceAndAttempts: {
         practiceHistory,
+        grammarTargetProgress: state.grammarTargetProgress || {},
+        listeningProgress: state.listeningProgress || {},
         dialogueHistory,
         readingFluencyLogs,
       },

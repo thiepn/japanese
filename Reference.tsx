@@ -1,3 +1,4 @@
+import { conjugateLexeme } from "./k/src/engine/deinflect";
 import React, { useEffect, useState } from "react";
 import { contentService } from "./k/src/services/contentLoader";
 type Row = [string, string, string, string];
@@ -106,6 +107,22 @@ export function Reference({
   const word = data ? contentService.getAnyLexemeById(id) : null;
   const kanji = contentService.kanjiById.get(id);
   const grammar = data?.grammar[id];
+  const pos = word?.senses.flatMap((s) => s.pos ?? []) ?? [];
+  // A single regular class only. Honorifics and irregular paradigms need dedicated forms.
+  const classes = new Set(pos.filter((p) => /^v[15]/.test(p)));
+  const paradigm =
+    word &&
+    classes.size === 1 &&
+    /^(v1|v5[ugkstnrbm])$/.test([...classes][0]) &&
+    !["ある", "有る", "在る", "行く", "いく", "ゆく", "問う", "請う"].includes(
+      word.primaryForm,
+    )
+      ? conjugateLexeme(word.primaryForm, word.primaryReading, pos)
+      : null;
+  const inflections =
+    paradigm?.forms.filter((x) =>
+      ["polite", "te", "past", "neg"].includes(x.key),
+    ) ?? [];
   const sample =
     grammar?.examples
       .map((x) => data?.sentences[x]?.ja)
@@ -117,6 +134,7 @@ export function Reference({
     )
     .slice(0, 4);
   const patterns = new Set([
+    ...(word?.grammarLinks ?? []),
     ...(data?.sentences[id]?.grammar ?? []),
     ...(data?.readings[id] ?? []),
     ...related.flatMap((r) => data?.sentences[r[1]]?.grammar ?? []),
@@ -162,7 +180,11 @@ export function Reference({
     ],
   ];
   return (
-    <article className="reference" data-testid="reference">
+    <article
+      className="reference"
+      data-testid="reference"
+      data-reference-id={id}
+    >
       <button onClick={back}>← {l("Back", "뒤로", "Zurück")}</button>
       <h2 lang="ja">{title}</h2>
       {error && (
@@ -177,7 +199,7 @@ export function Reference({
       {!data && !error && <progress />}
       {word ? (
         <>
-          <p lang="ja">{word.primaryReading}</p>
+          <p lang="ja">{[word.primaryReading,...(word.readingAlternatives??[])].join(' / ')}</p>
           <button onClick={save} disabled={saved || saving}>
             {saved
               ? l("Saved", "저장됨", "Gespeichert")
@@ -185,16 +207,43 @@ export function Reference({
           </button>
           {language !== "hidden" && (
             <ol>
-              {word.senses.map((s) => (
+              {word.senses.slice().sort((a,b)=>Number(b.index===(word.instructionSense??0))-Number(a.index===(word.instructionSense??0))).map((s) => (
                 <li key={s.index}>
-                  {language === "ko" && s.ko?.length
+                   {s.teachingForm && s.teachingForm+' · '}
+                  {language === "ko" && s.koGradable && s.ko?.length
                     ? "KO · " + s.ko.join(", ")
-                    : "EN · " + s.en.join(", ")}
+                    : language==="de" && s.de ? "DE · "+s.de : "EN · " + s.en.join(", ")}
+                  {language==="ko" && s.usageNoteKo && <p lang="ko">{s.usageNoteKo}</p>}
                 </li>
               ))}
             </ol>
           )}
-          {[...(word.examples ?? []), ...(word.collocations ?? [])]
+          {inflections.length > 0 && (
+            <details>
+              <summary>{l("Verb forms", "동사 활용", "Verbformen")}</summary>
+              {inflections.map((f) => (
+                <p key={f.key}>
+                  {l(
+                    f.labelEn,
+                    f.labelKo,
+                    (
+                      {
+                        polite: "Höflich",
+                        te: "Te-Form",
+                        past: "Vergangenheit",
+                        neg: "Verneinung",
+                      } as Record<string, string>
+                    )[f.key],
+                  )}
+                  {" · "}
+                  <span lang="ja">
+                    {f.form}（{f.reading}）
+                  </span>
+                </p>
+              ))}
+            </details>
+          )}
+          {[...(word.examples ?? []).filter(e=>!e.referenceOnly && e.senseIndex===(word.instructionSense??0)), ...(word.collocations ?? [])]
             .slice(0, 6)
             .map((x, i) => (
               <p key={i}>
@@ -203,7 +252,7 @@ export function Reference({
                   ? ""
                   : language === "ko" && x.ko
                     ? x.ko
-                    : x.en}
+                    : language==='de' ? ('de' in x && typeof x.de==='string'?x.de:'EN · '+x.en) : x.en}
               </p>
             ))}
         </>

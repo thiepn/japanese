@@ -1,3 +1,4 @@
+import readingR70 from '../data/readingR70Content.json';
 /**
  * On-Demand PWA-Cached Locale Pack Registry, Dynamic Loader & Honest Readiness Validator
  *
@@ -139,7 +140,7 @@ let testFaultInjector: PackFaultInjector | null = null;
 const grammarTargetDeStore: Record<string, GrammarTargetGermanOverlay> = {};
 const readingMetaDeStore: Record<string, ReadingMetaGermanOverlay> = {};
 const readingBlockDeStore: Record<string, string> = {};
-const readingQuizDeStore: Record<string, ReadingQuestionGermanOverlay> = {};
+const readingQuizDeStore: Record<string, ReadingQuestionGermanOverlay> = Object.fromEntries(Object.values(readingR70).map(({supplement:q}) => [q.id, {questionDe:q.questionDe,optionsDe:q.optionsDe,explanationDe:q.explanationDe}]));
 const readingProductionDeStore: Record<string, ReadingProductionGermanOverlay> = {};
 const unitDialogueDeStore: Record<string, UnitDialogueGermanOverlay> = {};
 const interactiveDialogueDeStore: Record<string, InteractiveDialogueGermanOverlay> = {};
@@ -773,6 +774,7 @@ async function loadDomainPackInternal(
       b2p3.registerReadingsGermanOverlayB2Part3();
       c1p1.registerReadingsGermanOverlayC1Part1();
       c1p2.registerReadingsGermanOverlayC1Part2();
+      registerReadingQuizDeOverlays(Object.fromEntries(Object.values(readingR70).map(({supplement:q}) => [q.id, {questionDe:q.questionDe,optionsDe:q.optionsDe,explanationDe:q.explanationDe}])));
     }
     return;
   }

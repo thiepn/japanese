@@ -80,7 +80,7 @@ export const GRAMMAR_DETAILS_GERMAN_A1: GrammarTargetGermanOverlay[] = [
     formDe: 'Höfliches Prädikat (です / ます / ました / ませんでした) + か (mit steigender Intonation; im formellen Japanisch oft mit 。 statt ？).',
     attDe: ['Nomen + ですか', 'Verb-ます + か', 'Adjektiv + ですか'],
     semDe: 'Gilt sowohl für Ja/Nein-Fragen („Ist es …?“) als auch für Ergänzungsfragen mit Fragewörtern (何, だれ, どこ, いつ).',
-    pragDe: 'In der höflichen Sprache klingt か stets respektvoll; direkt an schlichtes だ oder Verben gehängt kann es barsch oder rhetorisch wirken.',
+    pragDe: 'In höflicher Sprache markiert か normalerweise eine höfliche Frage; Ton und Kontext bleiben wichtig. Direkt an Verben oder schlichtes だ gehängt kann か barsch oder rhetorisch wirken.',
     regDe: 'Standard-Höflichkeitssprache in Wort und Schrift.',
     conDe: 'Anders als die deutsche Verb-Erst-Stellung bei Entscheidungsfragen bleibt die japanische SOV-Wortstellung vollständig unverändert.',
     errDe: 'Im Japanischen wird die Kopula nie nach vorn gezogen; Nomen + ですか bleibt immer am Satzende.',
@@ -100,7 +100,7 @@ export const GRAMMAR_DETAILS_GERMAN_A1: GrammarTargetGermanOverlay[] = [
     deBridge: [
       'Entscheidungsfrage ohne Verb-Erst-Stellung',
       'Im Deutschen erkennt man Ja/Nein-Fragen an der Voranstellung des Verbs („Ist Sato Lehrer?“). Im Japanischen bleibt die Wortfolge identisch zum Aussagesatz – die Partikel か am Ende fungiert wie ein gesprochenes Fragezeichen.',
-      'Stelle im Japanischen niemals です oder das Verb an den Satzanfang und lasse vor か bei Nomen niemals です weg (学生か klingt schroff).',
+      'Stelle im Japanischen niemals です oder das Verb an den Satzanfang und nutze bei höflichen Nomenfragen ですか (学生か kann im informellen Kontext schroff klingen).',
     ],
     enBridge: [
       'Spoken question marker (no inversion)',

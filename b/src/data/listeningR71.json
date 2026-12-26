@@ -1,0 +1,722 @@
+[
+  {
+    "id": "listen-r71-01",
+    "level": "A1.1",
+    "script": "駅の前にパン屋があります。パン屋は朝七時から夜八時までです。日曜日は休みです。",
+    "question": {
+      "en": "When is the bakery closed?",
+      "ko": "빵집은 언제 쉬나요?",
+      "de": "Wann ist die Bäckerei geschlossen?"
+    },
+    "options": {
+      "en": [
+        "Sunday",
+        "Monday",
+        "Saturday",
+        "Friday"
+      ],
+      "ko": [
+        "일요일",
+        "월요일",
+        "토요일",
+        "금요일"
+      ],
+      "de": [
+        "Sonntag",
+        "Montag",
+        "Samstag",
+        "Freitag"
+      ]
+    },
+    "correctIndex": 0,
+    "explanation": {
+      "en": "日曜日は休みです tells you the closed day.",
+      "ko": "日曜日は休みです가 휴무일을 알려 줍니다.",
+      "de": "日曜日は休みです nennt den Ruhetag."
+    }
+  },
+  {
+    "id": "listen-r71-02",
+    "level": "A1.1",
+    "script": "私は毎朝六時半に起きます。朝ご飯は家で食べます。七時半に電車で学校へ行きます。",
+    "question": {
+      "en": "How does the speaker go to school?",
+      "ko": "화자는 학교에 어떻게 가나요?",
+      "de": "Wie fährt die Person zur Schule?"
+    },
+    "options": {
+      "en": [
+        "By train",
+        "By bus",
+        "On foot",
+        "By bicycle"
+      ],
+      "ko": [
+        "전철",
+        "버스",
+        "도보",
+        "자전거"
+      ],
+      "de": [
+        "Mit dem Zug",
+        "Mit dem Bus",
+        "Zu Fuß",
+        "Mit dem Fahrrad"
+      ]
+    },
+    "correctIndex": 0,
+    "explanation": {
+      "en": "電車で indicates the means of transport.",
+      "ko": "電車で는 이동 수단을 나타냅니다.",
+      "de": "電車で bezeichnet das Verkehrsmittel."
+    }
+  },
+  {
+    "id": "listen-r71-03",
+    "level": "A1.2",
+    "script": "昨日は友達と映画を見ました。映画の後で駅の近くの店で晩ご飯を食べました。十時に家に帰りました。",
+    "question": {
+      "en": "What did the speaker do after the movie?",
+      "ko": "화자는 영화가 끝난 뒤 무엇을 했나요?",
+      "de": "Was machte die Person nach dem Film?"
+    },
+    "options": {
+      "en": [
+        "Ate dinner near the station",
+        "Went home immediately",
+        "Met a teacher",
+        "Bought train tickets"
+      ],
+      "ko": [
+        "역 근처에서 저녁식사",
+        "바로 귀가",
+        "선생님을 만남",
+        "기차표를 삼"
+      ],
+      "de": [
+        "In Bahnhofsnähe zu Abend gegessen",
+        "Sofort nach Hause gegangen",
+        "Eine Lehrkraft getroffen",
+        "Fahrkarten gekauft"
+      ]
+    },
+    "correctIndex": 0,
+    "explanation": {
+      "en": "映画の後で marks what happened next.",
+      "ko": "映画の後で는 영화 다음에 한 일을 나타냅니다.",
+      "de": "映画の後で leitet die nächste Handlung ein."
+    }
+  },
+  {
+    "id": "listen-r71-04",
+    "level": "A1.2",
+    "script": "すみません。今日は雨が降っていますから、公園へ行きません。駅の近くの喫茶店で会いましょう。三時はどうですか。",
+    "question": {
+      "en": "Where are they proposing to meet?",
+      "ko": "어디에서 만나자고 제안했나요?",
+      "de": "Wo sollen sie sich treffen?"
+    },
+    "options": {
+      "en": [
+        "At a cafe near the station",
+        "In the park",
+        "At home",
+        "At the library"
+      ],
+      "ko": [
+        "역 근처 카페",
+        "공원",
+        "집",
+        "도서관"
+      ],
+      "de": [
+        "In einem Café beim Bahnhof",
+        "Im Park",
+        "Zu Hause",
+        "In der Bibliothek"
+      ]
+    },
+    "correctIndex": 0,
+    "explanation": {
+      "en": "喫茶店で会いましょう proposes the place.",
+      "ko": "喫茶店で会いましょう가 약속 장소를 제안합니다.",
+      "de": "喫茶店で会いましょう schlägt den Treffpunkt vor."
+    }
+  },
+  {
+    "id": "listen-r71-05",
+    "level": "A2.1",
+    "script": "明日の会議は九時の予定でしたが、部長が出張から戻るのが遅くなるので、十時半に変更しました。資料は今日中に送ってください。",
+    "question": {
+      "en": "What changed about the meeting?",
+      "ko": "회의 일정에서 무엇이 바뀌었나요?",
+      "de": "Was hat sich an der Besprechung geändert?"
+    },
+    "options": {
+      "en": [
+        "It will start at 10:30",
+        "It was canceled",
+        "It moved to today",
+        "It starts at nine as planned"
+      ],
+      "ko": [
+        "10시 반에 시작",
+        "취소됨",
+        "오늘로 변경",
+        "예정대로 9시 시작"
+      ],
+      "de": [
+        "Beginn um 10:30 Uhr",
+        "Abgesagt",
+        "Auf heute vorverlegt",
+        "Beginn wie geplant um neun"
+      ]
+    },
+    "correctIndex": 0,
+    "explanation": {
+      "en": "十時半に変更しました is the revised time.",
+      "ko": "十時半に変更しました에서 변경된 시간을 확인할 수 있습니다.",
+      "de": "十時半に変更しました nennt die neue Uhrzeit."
+    }
+  },
+  {
+    "id": "listen-r71-06",
+    "level": "A2.1",
+    "script": "財布を忘れてしまいました。でもスマートフォンで払うことができます。この店では現金もカードも使えます。",
+    "question": {
+      "en": "Why is forgetting the wallet not a serious problem?",
+      "ko": "지갑을 잊었어도 큰 문제가 아닌 이유는?",
+      "de": "Warum ist die vergessene Geldbörse kein großes Problem?"
+    },
+    "options": {
+      "en": [
+        "The speaker can pay by phone",
+        "The shop is free",
+        "A friend will pay",
+        "The speaker has cash in the wallet"
+      ],
+      "ko": [
+        "휴대전화로 결제 가능",
+        "가게가 무료",
+        "친구가 대신 결제",
+        "지갑에 현금이 있음"
+      ],
+      "de": [
+        "Die Person kann per Smartphone zahlen",
+        "Der Laden ist kostenlos",
+        "Ein Freund bezahlt",
+        "Bargeld liegt in der Geldbörse"
+      ]
+    },
+    "correctIndex": 0,
+    "explanation": {
+      "en": "スマートフォンで払うことができます explains the alternative.",
+      "ko": "スマートフォンで払うことができます가 대안을 설명합니다.",
+      "de": "スマートフォンで払うことができます nennt die Alternative."
+    }
+  },
+  {
+    "id": "listen-r71-07",
+    "level": "A2.2",
+    "script": "この道をまっすぐ行くと、郵便局が見えます。郵便局の角を右に曲がってください。薬局はその先の左側にあります。",
+    "question": {
+      "en": "Where is the pharmacy after turning right?",
+      "ko": "우체국 모퉁이에서 우회전한 뒤 약국은 어디에 있나요?",
+      "de": "Wo liegt die Apotheke nach dem Rechtsabbiegen?"
+    },
+    "options": {
+      "en": [
+        "On the left farther ahead",
+        "Immediately behind the station",
+        "Inside the post office",
+        "On the right before the corner"
+      ],
+      "ko": [
+        "앞쪽 왼편",
+        "역 바로 뒤",
+        "우체국 안",
+        "모퉁이 이전 오른편"
+      ],
+      "de": [
+        "Weiter vorne links",
+        "Direkt hinter dem Bahnhof",
+        "In der Post",
+        "Rechts vor der Ecke"
+      ]
+    },
+    "correctIndex": 0,
+    "explanation": {
+      "en": "その先の左側 means farther ahead on the left.",
+      "ko": "その先の左側는 그 앞쪽 왼편이라는 뜻입니다.",
+      "de": "その先の左側 bedeutet weiter vorne links."
+    }
+  },
+  {
+    "id": "listen-r71-08",
+    "level": "A2.2",
+    "script": "風邪をひいたかもしれません。熱はありませんが、のどが痛いです。今日は早めに寝て、明日も具合が悪かったら病院に行きます。",
+    "question": {
+      "en": "When will the speaker go to the doctor?",
+      "ko": "화자는 언제 병원에 갈 예정인가요?",
+      "de": "Wann geht die Person zum Arzt?"
+    },
+    "options": {
+      "en": [
+        "If still unwell tomorrow",
+        "Immediately tonight",
+        "Only next week",
+        "As soon as the fever goes down"
+      ],
+      "ko": [
+        "내일도 아프면",
+        "오늘 밤 바로",
+        "다음 주에만",
+        "열이 내리면 바로"
+      ],
+      "de": [
+        "Falls es ihr morgen noch schlecht geht",
+        "Sofort heute Abend",
+        "Erst nächste Woche",
+        "Sobald das Fieber sinkt"
+      ]
+    },
+    "correctIndex": 0,
+    "explanation": {
+      "en": "明日も具合が悪かったら is the condition.",
+      "ko": "明日も具合が悪かったら가 조건을 나타냅니다.",
+      "de": "明日も具合が悪かったら nennt die Bedingung."
+    }
+  },
+  {
+    "id": "listen-r71-09",
+    "level": "B1.1",
+    "script": "友人から借りた本を今日返すつもりでしたが、家に置いてきてしまいました。明日は大学に行くので、そのときに渡してもいいか聞いておきます。",
+    "question": {
+      "en": "What will the speaker ask their friend?",
+      "ko": "화자는 친구에게 무엇을 물어볼 예정인가요?",
+      "de": "Was wird die Person ihren Freund fragen?"
+    },
+    "options": {
+      "en": [
+        "Whether returning the book tomorrow is okay",
+        "Whether they can buy the book",
+        "Where the friend lives",
+        "Whether the book is lost forever"
+      ],
+      "ko": [
+        "내일 책을 돌려줘도 되는지",
+        "책을 사도 되는지",
+        "친구가 어디 사는지",
+        "책을 영영 잃어버렸는지"
+      ],
+      "de": [
+        "Ob die Rückgabe morgen in Ordnung ist",
+        "Ob sie das Buch kaufen darf",
+        "Wo der Freund wohnt",
+        "Ob das Buch endgültig verloren ist"
+      ]
+    },
+    "correctIndex": 0,
+    "explanation": {
+      "en": "そのときに渡してもいいか refers to tomorrow at university.",
+      "ko": "そのときに渡してもいいか는 내일 대학에서 건네줘도 되는지 묻는 뜻입니다.",
+      "de": "そのときに渡してもいいか bezieht sich auf die Übergabe morgen an der Uni."
+    }
+  },
+  {
+    "id": "listen-r71-10",
+    "level": "B1.1",
+    "script": "新しい炊飯器を買ったのに、ご飯がうまく炊けません。説明書を読み直したら、水の量を間違えていたことに気づきました。次は目盛りを確認してから炊こうと思います。",
+    "question": {
+      "en": "What was the cause of the rice problem?",
+      "ko": "밥이 잘 되지 않은 원인은 무엇이었나요?",
+      "de": "Was war die Ursache für das Problem mit dem Reis?"
+    },
+    "options": {
+      "en": [
+        "The amount of water was wrong",
+        "The cooker was broken",
+        "There was no rice",
+        "The electricity was off"
+      ],
+      "ko": [
+        "물의 양이 잘못됨",
+        "밥솥 고장",
+        "쌀이 없음",
+        "전기가 꺼짐"
+      ],
+      "de": [
+        "Falsche Wassermenge",
+        "Defekter Reiskocher",
+        "Kein Reis",
+        "Kein Strom"
+      ]
+    },
+    "correctIndex": 0,
+    "explanation": {
+      "en": "水の量を間違えていた identifies the mistake.",
+      "ko": "水の量を間違えていた에서 실수를 확인할 수 있습니다.",
+      "de": "水の量を間違えていた benennt den Fehler."
+    }
+  },
+  {
+    "id": "listen-r71-11",
+    "level": "B1.2",
+    "script": "イベントの受付は予約した人だけかと思っていたのですが、当日でも空きがあれば参加できるそうです。ただし、定員になり次第、受付を終了するとのことです。",
+    "question": {
+      "en": "Who can participate without booking?",
+      "ko": "예약하지 않은 사람은 언제 참여할 수 있나요?",
+      "de": "Wer kann ohne Reservierung teilnehmen?"
+    },
+    "options": {
+      "en": [
+        "People arriving while places remain",
+        "Anyone at any time",
+        "Only staff",
+        "Nobody"
+      ],
+      "ko": [
+        "빈자리가 남아 있을 때 도착한 사람",
+        "언제든 누구나",
+        "직원만",
+        "아무도 안 됨"
+      ],
+      "de": [
+        "Wer kommt, solange Plätze frei sind",
+        "Jeder jederzeit",
+        "Nur Mitarbeitende",
+        "Niemand"
+      ]
+    },
+    "correctIndex": 0,
+    "explanation": {
+      "en": "空きがあれば and 定員になり次第 give the condition and limit.",
+      "ko": "空きがあれば와 定員になり次第가 조건과 제한을 나타냅니다.",
+      "de": "空きがあれば und 定員になり次第 nennen Bedingung und Grenze."
+    }
+  },
+  {
+    "id": "listen-r71-12",
+    "level": "B1.2",
+    "script": "最近、通勤時間が長くなって疲れ気味です。引っ越すことも考えましたが、まずは週に二日だけ在宅勤務ができないか、上司に相談することにしました。",
+    "question": {
+      "en": "What will the speaker try first?",
+      "ko": "화자는 먼저 무엇을 시도할 예정인가요?",
+      "de": "Was will die Person zuerst versuchen?"
+    },
+    "options": {
+      "en": [
+        "Ask about working from home twice a week",
+        "Move immediately",
+        "Quit the job",
+        "Work longer hours"
+      ],
+      "ko": [
+        "주 2일 재택근무 상담",
+        "즉시 이사",
+        "퇴사",
+        "근무시간 연장"
+      ],
+      "de": [
+        "Zwei Homeoffice-Tage pro Woche anfragen",
+        "Sofort umziehen",
+        "Kündigen",
+        "Länger arbeiten"
+      ]
+    },
+    "correctIndex": 0,
+    "explanation": {
+      "en": "まずは introduces the first planned action.",
+      "ko": "まずは가 우선 할 행동을 나타냅니다.",
+      "de": "まずは leitet die erste geplante Handlung ein."
+    }
+  },
+  {
+    "id": "listen-r71-13",
+    "level": "B2.1",
+    "script": "今回のアンケートでは利用者の満足度は上がったものの、問い合わせへの対応時間については依然として不満が残っています。次の改善では、回答内容を充実させるだけでなく、返答までの時間を短縮する必要があります。",
+    "question": {
+      "en": "Which issue remains despite improved satisfaction?",
+      "ko": "만족도가 높아졌는데도 어떤 문제가 남아 있나요?",
+      "de": "Welches Problem bleibt trotz gestiegener Zufriedenheit?"
+    },
+    "options": {
+      "en": [
+        "Response time to inquiries",
+        "The product's price",
+        "The number of users",
+        "The survey method"
+      ],
+      "ko": [
+        "문의 응답 시간",
+        "제품 가격",
+        "이용자 수",
+        "설문 방법"
+      ],
+      "de": [
+        "Antwortzeit bei Anfragen",
+        "Produktpreis",
+        "Nutzerzahl",
+        "Umfragemethode"
+      ]
+    },
+    "correctIndex": 0,
+    "explanation": {
+      "en": "依然として不満 identifies the unresolved response-time issue.",
+      "ko": "依然として不満은 아직 해결되지 않은 응답 시간 문제를 나타냅니다.",
+      "de": "依然として不満 bezeichnet das weiterhin ungelöste Problem der Antwortzeit."
+    }
+  },
+  {
+    "id": "listen-r71-14",
+    "level": "B2.1",
+    "script": "予算が限られているため、全面的な改装は見送らざるを得ません。ただ、利用者の安全に関わる設備については、優先的に修理する方針に変わりはありません。",
+    "question": {
+      "en": "What work will still be prioritized?",
+      "ko": "어떤 작업은 여전히 우선시되나요?",
+      "de": "Welche Arbeiten haben weiterhin Vorrang?"
+    },
+    "options": {
+      "en": [
+        "Repairs to safety-related facilities",
+        "Complete renovation",
+        "Interior decoration",
+        "Advertising"
+      ],
+      "ko": [
+        "안전 관련 설비 수리",
+        "전면 개조",
+        "실내 장식",
+        "광고"
+      ],
+      "de": [
+        "Reparatur sicherheitsrelevanter Anlagen",
+        "Komplette Renovierung",
+        "Innendekoration",
+        "Werbung"
+      ]
+    },
+    "correctIndex": 0,
+    "explanation": {
+      "en": "ただ introduces the exception to postponement.",
+      "ko": "ただ가 보류 방침의 예외를 나타냅니다.",
+      "de": "ただ leitet die Ausnahme vom Aufschub ein."
+    }
+  },
+  {
+    "id": "listen-r71-15",
+    "level": "B2.2",
+    "script": "新しいシステムを導入すれば作業時間が減ると見込まれています。しかし、操作に慣れるまでは問い合わせが増えかねません。したがって、最初の一か月間はサポート担当を増やすべきだと考えています。",
+    "question": {
+      "en": "Why is extra support recommended initially?",
+      "ko": "초기에 지원 인력을 늘리자는 이유는 무엇인가요?",
+      "de": "Warum wird anfangs zusätzliches Supportpersonal empfohlen?"
+    },
+    "options": {
+      "en": [
+        "Questions may increase during adjustment",
+        "The system will be shut down",
+        "The budget must be spent immediately",
+        "Staff already know all operations"
+      ],
+      "ko": [
+        "적응 기간에 문의가 증가할 수 있어서",
+        "시스템을 중단할 예정이라서",
+        "예산을 즉시 써야 해서",
+        "직원이 조작을 모두 알아서"
+      ],
+      "de": [
+        "Anfragen könnten während der Eingewöhnung zunehmen",
+        "Das System wird abgeschaltet",
+        "Das Budget muss sofort ausgegeben werden",
+        "Alle kennen die Bedienung bereits"
+      ]
+    },
+    "correctIndex": 0,
+    "explanation": {
+      "en": "増えかねません flags an undesirable possibility.",
+      "ko": "増えかねません는 바람직하지 않은 가능성을 나타냅니다.",
+      "de": "増えかねません bezeichnet eine unerwünschte Möglichkeit."
+    }
+  },
+  {
+    "id": "listen-r71-16",
+    "level": "B2.2",
+    "script": "先方には納期の延長をお願いしましたが、これまでの経緯を踏まえ、今回は延長を認めてもらえませんでした。今後は問題が発生した段階で共有するよう、社内の連絡手順を見直すつもりです。",
+    "question": {
+      "en": "What change is intended for the future?",
+      "ko": "앞으로 어떤 변경을 할 예정인가요?",
+      "de": "Welche Änderung ist für die Zukunft geplant?"
+    },
+    "options": {
+      "en": [
+        "Share problems as soon as they arise",
+        "Ask for every deadline to be extended",
+        "Stop communicating with the client",
+        "Cancel all projects"
+      ],
+      "ko": [
+        "문제 발생 시 즉시 공유",
+        "모든 기한 연장 요청",
+        "고객과 연락 중단",
+        "모든 프로젝트 취소"
+      ],
+      "de": [
+        "Probleme sofort bei ihrem Auftreten teilen",
+        "Jede Frist verlängern lassen",
+        "Den Kundenkontakt einstellen",
+        "Alle Projekte abbrechen"
+      ]
+    },
+    "correctIndex": 0,
+    "explanation": {
+      "en": "発生した段階で共有 expresses earlier communication.",
+      "ko": "発生した段階で共有는 문제가 생긴 단계에서 공유한다는 뜻입니다.",
+      "de": "発生した段階で共有 bezeichnet die frühzeitige Kommunikation."
+    }
+  },
+  {
+    "id": "listen-r71-17",
+    "level": "C1.1",
+    "script": "制度の利用件数が増加したこと自体は評価できるものの、その数値のみをもって制度が十分に機能していると結論づけるのは早計です。利用を断念した人々の事情も把握した上で、実効性を検証すべきでしょう。",
+    "question": {
+      "en": "What does the speaker caution against?",
+      "ko": "화자는 무엇을 경계하고 있나요?",
+      "de": "Wovor warnt die Person?"
+    },
+    "options": {
+      "en": [
+        "Concluding effectiveness from usage figures alone",
+        "Collecting any statistics",
+        "Interviewing people who gave up",
+        "Expanding access to the program"
+      ],
+      "ko": [
+        "이용 건수만으로 효과를 단정",
+        "통계 수집 자체",
+        "이용을 포기한 사람 인터뷰",
+        "제도 접근 확대"
+      ],
+      "de": [
+        "Wirksamkeit allein aus Nutzungszahlen ableiten",
+        "Überhaupt Statistiken erheben",
+        "Menschen befragen, die aufgegeben haben",
+        "Zugang erweitern"
+      ]
+    },
+    "correctIndex": 0,
+    "explanation": {
+      "en": "数値のみをもって and 早計 critique a premature inference.",
+      "ko": "数値のみをもって와 早計는 성급한 추론을 비판합니다.",
+      "de": "数値のみをもって und 早計 kritisieren einen voreiligen Schluss."
+    }
+  },
+  {
+    "id": "listen-r71-18",
+    "level": "C1.1",
+    "script": "今回の調査結果は、従来の見解を直ちに覆すものではありません。とはいえ、これまで例外とされてきた事例が複数確認された以上、理論の適用範囲について再検討する余地はあると考えます。",
+    "question": {
+      "en": "What is the speaker's position on the existing theory?",
+      "ko": "기존 이론에 대한 화자의 입장은 무엇인가요?",
+      "de": "Welche Position vertritt die Person zur bestehenden Theorie?"
+    },
+    "options": {
+      "en": [
+        "Reconsider its scope without immediately rejecting it",
+        "Reject the theory completely",
+        "Ignore all exceptions",
+        "Treat the theory as fully proven"
+      ],
+      "ko": [
+        "즉각 폐기하지 않되 적용 범위를 재검토",
+        "이론을 완전히 폐기",
+        "모든 예외 무시",
+        "이론이 완전히 입증되었다고 봄"
+      ],
+      "de": [
+        "Geltungsbereich prüfen, ohne die Theorie sofort zu verwerfen",
+        "Theorie vollständig verwerfen",
+        "Alle Ausnahmen ignorieren",
+        "Theorie als vollständig bewiesen ansehen"
+      ]
+    },
+    "correctIndex": 0,
+    "explanation": {
+      "en": "直ちに覆すものではない is qualified by 再検討する余地.",
+      "ko": "直ちに覆すものではない에 이어 再検討する余地를 인정합니다.",
+      "de": "直ちに覆すものではない wird durch 再検討する余地 eingeschränkt."
+    }
+  },
+  {
+    "id": "listen-r71-19",
+    "level": "C1.2",
+    "script": "新規事業の採算性については、経営側が強気の見通しを示す一方、現場からは人員不足を懸念する声も上がっています。現時点では、収益予測の根拠と実施体制の双方を精査する必要があると言えます。",
+    "question": {
+      "en": "What is the recommended next step?",
+      "ko": "권장되는 다음 단계는 무엇인가요?",
+      "de": "Welcher nächste Schritt wird empfohlen?"
+    },
+    "options": {
+      "en": [
+        "Examine both revenue assumptions and implementation capacity",
+        "Accept management's optimism as fact",
+        "Cancel only because staff are worried",
+        "Ignore staffing and assess sales alone"
+      ],
+      "ko": [
+        "수익 예측 근거와 실행 체제를 모두 검토",
+        "경영진 낙관론을 사실로 수용",
+        "직원 우려만으로 취소",
+        "인력을 무시하고 매출만 평가"
+      ],
+      "de": [
+        "Umsatzannahmen und Umsetzungskapazität prüfen",
+        "Optimismus der Leitung als Tatsache übernehmen",
+        "Allein wegen der Sorgen absagen",
+        "Personal ignorieren und nur Umsatz prüfen"
+      ]
+    },
+    "correctIndex": 0,
+    "explanation": {
+      "en": "双方を精査 identifies the two-sided examination without endorsing either claim.",
+      "ko": "双方を精査는 어느 주장도 단정하지 않고 양쪽을 검토한다는 뜻입니다.",
+      "de": "双方を精査 benennt die beidseitige Prüfung, ohne eine Behauptung zu übernehmen."
+    }
+  },
+  {
+    "id": "listen-r71-20",
+    "level": "C1.2",
+    "script": "地域の伝統を守るという理念には異論がないとしても、その担い手に過度な負担を強いる形では、長期的な継承は望めません。参加のあり方そのものを見直し、無理なく関われる仕組みを整えることが肝要です。",
+    "question": {
+      "en": "What does the speaker see as essential for preservation?",
+      "ko": "화자는 전통을 계승하기 위해 무엇이 필수라고 생각하나요?",
+      "de": "Was hält die Person für die Erhaltung der Tradition für wesentlich?"
+    },
+    "options": {
+      "en": [
+        "Create ways to participate without excessive burden",
+        "Make participation compulsory",
+        "Abandon the tradition",
+        "Rely on the same volunteers indefinitely"
+      ],
+      "ko": [
+        "과도한 부담 없는 참여 방식 마련",
+        "참여 강제",
+        "전통 폐기",
+        "같은 자원봉사자에게 계속 의존"
+      ],
+      "de": [
+        "Teilnahme ohne übermäßige Belastung ermöglichen",
+        "Teilnahme verpflichtend machen",
+        "Tradition aufgeben",
+        "Dauerhaft dieselben Freiwilligen belasten"
+      ]
+    },
+    "correctIndex": 0,
+    "explanation": {
+      "en": "無理なく関われる仕組み is the proposed sustainable approach.",
+      "ko": "無理なく関われる仕組み가 제안된 지속 가능한 방식입니다.",
+      "de": "無理なく関われる仕組み beschreibt den nachhaltigen Ansatz."
+    }
+  }
+]

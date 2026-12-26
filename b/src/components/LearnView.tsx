@@ -121,6 +121,8 @@ export const LearnView: React.FC<LearnViewProps> = ({
   const [selectedLevel, setSelectedLevel] = useState<LevelId>(
     appState.settings.academyFocus?.sentenceCourse || appState.settings.selectedLevel || 'A1.1'
   );
+  useEffect(()=>setSelectedLevel(appState.settings.academyFocus?.sentenceCourse || appState.settings.selectedLevel),[appState.settings.academyFocus?.sentenceCourse,appState.settings.selectedLevel]);
+
 
   useEffect(() => {
     if (sentenceInitialLevel) {
@@ -365,6 +367,7 @@ export const LearnView: React.FC<LearnViewProps> = ({
       {activeSection === 'grammar' && (
         <GrammarHandbookView
           appState={appState}
+          onRecordPracticeActivity={onRecordPracticeActivity}
           initialUnitId={grammarInitialUnitId}
           onStartStudy={onStartStudy}
           onInspectUnitInLibrary={(uId, lvl) => {

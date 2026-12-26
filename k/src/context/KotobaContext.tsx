@@ -1,3 +1,4 @@
+import { retainProgress } from '../engine/lessonRevision';
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import type {
   CEFRLevel,
@@ -828,7 +829,10 @@ export const KotobaProvider: React.FC<{
    * previously only activated abilities[0]!). Skips vocab-listening when no ja-JP voice exists.
    */
   const activateEntityForStudy = useCallback(
-    async (entityType: 'lexeme' | 'kanji', entityId: string, senseIndex = 0) => {
+    async (entityType: 'lexeme' | 'kanji', entityId: string, requestedSense?: number) => {
+      const entry = entityType==='lexeme' ? contentService.getAnyLexemeById(entityId) : undefined;
+      const senseIndex = requestedSense ?? entry?.instructionSense ?? 0;
+      if (entry && !entry.senses.some(s=>s.index===senseIndex)) throw Error('Unknown lexical sense');
       const profileAbilities = getProfileAbilities(preferences.learningProfile, preferences.handwritingEnabled).filter(
         (a) => {
           if (entityType === 'lexeme') {
@@ -869,13 +873,14 @@ export const KotobaProvider: React.FC<{
     [audioAvailable, memoryTargets, preferences.handwritingEnabled, preferences.learningProfile, repository]
   );
 
-  const markLessonProgress = useCallback(async (record: LessonProgressRecord) => {
+  const markLessonProgress = useCallback(async (input: LessonProgressRecord) => {
+    const record = retainProgress(input, lessonProgress.find(p=>p.lessonId===input.lessonId));
     await repository.saveLessonProgress(record);
     setLessonProgress((prev) => {
       const idx = prev.findIndex((l) => l.lessonId === record.lessonId);
       return idx === -1 ? [...prev, record] : prev.map((l, i) => (i === idx ? record : l));
     });
-  }, [repository]);
+  }, [repository, lessonProgress]);
 
   const saveSessionCheckpoint = useCallback(async (cp: StudySessionCheckpoint) => {
     await repository.saveStudySession(cp);

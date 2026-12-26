@@ -1,3 +1,4 @@
+import readingR70 from './readingR70Content.json';
 import {
   ALL_LEVELS,
   ContentProvenance,
@@ -1417,7 +1418,11 @@ export const READING_ACADEMY_PASSAGES: ReadingPassage[] = [
   ...A2_TO_C1_READINGS,
   ...BUNSHO_21_EXTRA_READINGS,
   ...BUNSHO_24_READINGS,
-].sort((a, b) => LEVEL_SORT_ORDER[a.level] - LEVEL_SORT_ORDER[b.level]);
+].map(passage => {
+  const extra = (readingR70 as Record<string, {original: Pick<ReadingQuestion,'id'|'questionJa'|'evidenceBlockIndices'>; supplement: ReadingQuestion}>)[passage.id];
+  if (!extra) return passage;
+  return {...passage, questions: [...passage.questions.map(q => q.id === extra.original.id ? {...q,...extra.original} : q), extra.supplement]};
+}).sort((a, b) => LEVEL_SORT_ORDER[a.level] - LEVEL_SORT_ORDER[b.level]);
 
 export const READINGS_BY_ID: Record<string, ReadingPassage> = Object.fromEntries(
   READING_ACADEMY_PASSAGES.map((r) => [r.id, r])

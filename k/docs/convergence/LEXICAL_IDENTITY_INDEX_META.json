@@ -1,15 +1,15 @@
 {
   "schemaVersion": "1.0.0",
   "sourceApp": "kotoba",
-  "contentVersion": "2026.12.4",
+  "contentVersion": "2026.12.4-c05.1",
   "indexFile": "docs/convergence/lexical-identity-index.jsonl",
   "format": "JSONL (sorted deterministically by canonical lex:jmdict:* id)",
-  "sha256": "bdd116389b19cd47f1540e354be036cb71bba5b29143fc339440104b4b7aa600",
-  "byteSize": 19625340,
+  "sha256": "271a6b52ffdec67927c152fa2b3cea7d1004feac82b0a6c7c01318add9a0baaa",
+  "byteSize": 19999448,
   "counts": {
-    "curatedLexemeCount": 11000,
+    "curatedLexemeCount": 11057,
     "referenceLexemeCount": 60000,
-    "overlappingLexemeCount": 10997,
+    "overlappingLexemeCount": 11054,
     "curatedOnlyLexemeCount": 3,
     "distinctUnionLexemeCount": 60003,
     "entriesWithFormRestrictions": 257
@@ -19,19 +19,19 @@
       "id": "lex:jmdict:2796330",
       "primaryForm": "嫌い",
       "primaryReading": "ぎらい",
-      "level": "A1"
+      "level": "C1"
     },
     {
       "id": "lex:jmdict:2849347",
       "primaryForm": "肉",
       "primaryReading": "しし",
-      "level": "A1"
+      "level": "B2"
     },
     {
       "id": "lex:jmdict:2862467",
       "primaryForm": "眼鏡",
       "primaryReading": "がんきょう",
-      "level": "A1"
+      "level": "A2"
     }
   ],
   "crosswalkGuarantees": {

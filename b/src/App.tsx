@@ -1,3 +1,5 @@
+import { updateListeningProgress, normalizeListeningProgress } from './utils/listeningProgress';
+import { updateGrammarTargetProgress } from './utils/grammarTargetProgress';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { GRAMMAR_ACADEMY_LESSONS } from './data/grammarCatalog';
@@ -816,6 +818,8 @@ export default function App() {
         return {
           ...prev,
           practiceHistory: [record, ...(prev.practiceHistory || [])].slice(0, 200),
+          grammarTargetProgress: updateGrammarTargetProgress(prev.grammarTargetProgress, record),
+          listeningProgress: updateListeningProgress(normalizeListeningProgress(prev.listeningProgress,prev.practiceHistory), record),
           dailyLogs: {
             ...prev.dailyLogs,
             [todayStr]: {

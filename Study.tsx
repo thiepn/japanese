@@ -1,3 +1,5 @@
+import type { PathLane, PathKind } from './learningPath';
+import { ALL_LEVELS, getBandForLevel, type LevelId } from './b/src/types/curriculum';
 import { Finder, Preferences } from "./Product";
 import { RoundBar } from "./RoundBar";
 import React, { useEffect, useState } from "react";
@@ -229,7 +231,7 @@ const library: Tile[] = [
     "本",
     "Personal reader|개인 리더|Eigene Texte",
     "Immersion, documents & subtitles|몰입 학습, 문서와 자막|Lektüre, Dokumente und Untertitel",
-    K + "immersion",
+    K + "immersion&tab=personal",
   ],
   [
     "栞",
@@ -411,6 +413,71 @@ function Tiles({ list }: { list: Tile[] }) {
     </div>
   );
 }
+const pathNames:Record<PathKind,string>={
+  kana:labels[0],vocabulary:labels[1],kanji:labels[2],grammar:labels[3],sentences:labels[4],
+  reading:"Reading|독해|Lesen",listening:"Listening|듣기|Hören"
+};
+const pathMetric:Record<PathKind,string>={
+  kana:"Lessons completed|완료 레슨|Abgeschlossene Lektionen",
+  vocabulary:"Lessons completed|완료 레슨|Abgeschlossene Lektionen",
+  kanji:"Characters with direct success|직접 정답 한자|Kanji mit direktem Erfolg",
+  grammar:"Targets practiced|연습한 문법 항목|Geübte Grammatikziele",
+  sentences:"Sentences studied|학습한 문장|Gelernte Sätze",
+  reading:"Latest quiz passed|최근 퀴즈 통과|Letzter Quiz bestanden",
+  listening:"Correct without transcript|원문 없이 정답|Richtig ohne Text",
+};
+function laneTile(lane:PathLane):Tile {
+  const glyph:Record<PathKind,string>={kana:"あ",vocabulary:"語",kanji:"漢",grammar:"文",sentences:"話",reading:"読",listening:"耳"};
+  return [glyph[lane.kind],pathNames[lane.kind],(lane.next??lane.level??"") ,lane.href];
+}
+function UnifiedPath({report,lang}: {report:Report;lang:UiLanguage}) {
+  const l=text(lang);
+  const [chosen,setChosen]=useState<LevelId>(report.path.focus);
+  const [saving,setSaving]=useState(false);
+  const [message,setMessage]=useState("");
+  useEffect(()=>{setChosen(report.path.focus)},[report.path.focus]);
+  const align=async()=>{
+    if(saving)return;
+    setSaving(true);setMessage("");
+    const host=window.japaneseHost!;
+    try {
+      await host.flush();
+      const state=await host.K.loadFullState();
+      const band=getBandForLevel(chosen);
+      // Explicit learner action only; never silently move an academy or replace progress.
+      await host.K.savePreferences({...state.preferences,selectedLevel:band,selectedKanjiBand:band});
+      const b=host.B.load();
+      const result=host.B.save({...b,settings:{...b.settings,selectedLevel:chosen,academyFocus:{sentenceCourse:chosen,grammarCourse:chosen,readingCourse:chosen}}});
+      if(!result.ok)throw Error(result.error||"Could not save course focus");
+      await host.flush();
+      setMessage(l("Course focus saved|과정 목표 저장됨|Kursfokus gespeichert"));
+    } catch(e) {setMessage(l("Could not align every course. Reload and check the selected levels.|모든 과정 목표를 맞추지 못했습니다. 다시 불러와 확인하세요.|Nicht alle Kurse konnten abgestimmt werden. Bitte neu laden und Niveaus prüfen."));}
+    finally{setSaving(false);}
+  };
+  return <section className="jp-path" aria-label={l("Learning path|학습 경로|Lernpfad")}>
+    <div className="jp-path-head">
+      <h2>{l("Today's learning path|오늘의 학습 경로|Heutiger Lernpfad")}</h2>
+      <div className="jp-focus-control">
+        <label htmlFor="path-focus">{l("Align course levels|과정 레벨 맞추기|Kursniveaus abstimmen")}</label>
+        <select id="path-focus" value={chosen} onChange={e=>setChosen(e.target.value as LevelId)} disabled={saving}>
+          {ALL_LEVELS.map(level=><option key={level}>{level}</option>)}
+        </select>
+        <button type="button" onClick={()=>void align()} disabled={saving||(report.path.aligned&&chosen===report.path.focus)}>{l(saving?"Saving…|저장 중…|Speichern…":"Apply|적용|Anwenden")}</button>
+      </div>
+    </div>
+    <p className="jp-path-summary" role="status">{report.path.practiced}/{report.path.eligible} {l("available, unfinished areas practiced today|오늘 연습한 진행 중 영역|heute geübte verfügbare, offene Bereiche")}{!report.path.aligned?" · "+l("Independent course levels|과정별 레벨 다름|Unabhängige Kursniveaus"):""}{message?" · "+message:""}</p>
+    <p className="jp-path-summary">{l("Today's activity counts span all levels; progress bars use each displayed course.|오늘 활동은 모든 레벨을 포함하며 진도는 표시된 과정 기준입니다.|Tagesaktivitäten umfassen alle Niveaus; Fortschritt bezieht sich auf den angezeigten Kurs.")}</p>
+    <div className="jp-path-grid">
+      {report.path.lanes.map(lane=><button className="jp-path-card" key={lane.kind} type="button" onClick={()=>go(lane.href)}>
+        <span className="jp-path-card-title"><strong>{l(pathNames[lane.kind])}</strong>{lane.level&&<span>{lane.level}</span>}</span>
+        {lane.total!==undefined&&lane.done!==undefined&&<><span className="jp-path-value">{lane.done}/{lane.total} <small>{l(pathMetric[lane.kind])}</small></span><progress aria-label={l(pathMetric[lane.kind])} max={Math.max(1,lane.total)} value={Math.min(lane.total,lane.done)}/></>}
+        {lane.next&&lane.kind!=="vocabulary"&&lane.kind!=="listening"&&<span className="jp-path-next" lang="ja">{lane.next}</span>}
+        <span className="jp-path-card-bottom"><span>{lane.today>0?<> <CheckCircle2 size={15}/>{lane.today} {l("recorded today|오늘 기록|heute erfasst")}</>:l("Not practiced today|오늘 미연습|Heute nicht geübt")}</span><ChevronRight size={16}/></span>
+        {!lane.available&&<span>{l("Japanese voice unavailable; transcript practice available|일본어 음성 없음 · 원문 연습 가능|Japanische Stimme fehlt; Textübung möglich")}</span>}
+      </button>)}
+    </div>
+  </section>
+}
 export function CompassPage({ page }: { page: string }) {
   const lang = useLanguage(),
     l = text(lang),
@@ -422,13 +489,11 @@ export function CompassPage({ page }: { page: string }) {
 
   const [installed, install] = useState(false);
   useEffect(() => {
-    let active = true;
-    void navigator.serviceWorker?.ready.then(() => {
-      if (active) install(true);
-    });
-    return () => {
-      active = false;
-    };
+    const worker=navigator.serviceWorker;
+    const update=()=>install(Boolean(worker?.controller));
+    update();
+    worker?.addEventListener("controllerchange",update);
+    return ()=>worker?.removeEventListener("controllerchange",update);
   }, []);
   const budget = data?.goal ?? 15;
   const d =
@@ -467,15 +532,11 @@ export function CompassPage({ page }: { page: string }) {
     String(d?.counts[i] ?? 0) + " " + l("due|복습 대기|fällig"),
     reviews[i],
   ]);
+  const fallback: Tile=["復", "Review options|복습 선택|Wiederholungen", "Today's available learning mix complete|오늘의 학습 경로 완료|Heutiger Lernmix abgeschlossen", "/?view=review"];
   const lead =
     d && d.first >= 0
       ? dueTiles[d.first]
-      : (resumes[0] ??
-        (data?.plans.kana.recommendedNextLesson && !data.words
-          ? learn[0]
-          : data?.words && !data.grammar
-            ? learn[3]
-            : learn[1]));
+      : resumes[0] ?? (data?.path.next ? laneTile(data.path.next) : fallback);
   const showDay = page === "today" || page === "review";
   return (
     <main className="jp-page" id="main-content">
@@ -550,11 +611,11 @@ export function CompassPage({ page }: { page: string }) {
                       ? l("Review|복습|Wiederholen") + " · " + l(lead[1])
                       : resumes.length
                         ? l(lead[2])
-                        : lead === learn[0]
-                          ? (data.plans.kana.recommendedNextLesson?.title[
-                              lang
-                            ] ?? l(lead[1]))
-                          : l(lead[1])}
+                        : lead === fallback
+                          ? l(lead[2])
+                          : data.path.next?.kind==="kana" && data.plans.kana.recommendedNextLesson
+                            ? (data.plans.kana.recommendedNextLesson.title[lang] ?? l(lead[1]))
+                            : l(lead[1])}
                   </h2>
                   <p>
                     {data.completedToday}{" "}
@@ -571,24 +632,21 @@ export function CompassPage({ page }: { page: string }) {
                         " ≤ " +
                         d.allowance
                       : l(
-                          "Focus on retention today|오늘은 복습에 집중하세요|Heute steht Wiederholen im Fokus",
+                          "Suggested new items: 0|권장 신규 항목: 0|Empfohlene neue Einträge: 0",
                         )}
                   </p>
                   <button
                     className="jp-primary"
-                    onClick={() =>
-                      go(lead === learn[0] ? T + "lesson#academy" : lead[3])
-                    }
+                    onClick={() => go(lead[3])}
                   >
-                    {lead === learn[0]
-                      ? l("Start lesson|수업 시작|Lektion starten")
-                      : l("Continue|계속하기|Weiter")}
+                    {lead === fallback ? l("Review options|복습 선택|Wiederholungen") : l("Continue|계속하기|Weiter")}
                     <ArrowRight size={17} />
                   </button>
                 </div>
                 <img src={art} alt="" />
               </section>
             )}
+            {page === "today" && <UnifiedPath report={data} lang={lang} />}
             {resumes.length > 0 && (
               <>
                 <h2>{l("Continue studying|이어서 학습|Weiterlernen")}</h2>
@@ -765,11 +823,12 @@ export function CompassPage({ page }: { page: string }) {
           <Tiles list={settings.slice(0, 3)} />
           <h2>{l("Progress|진도|Fortschritt")}</h2>
           <Tiles list={settings.slice(3)} />
+          <p className="jp-status">C05.1 R73 · {l("Release candidate|출시 후보|Freigabekandidat")}</p>
           <p className="jp-status">
-            <CheckCircle2 size={16} />
+            {installed && <CheckCircle2 size={16} />}
             {installed
               ? l(
-                  "Offline worker active|오프라인 서비스 실행 중|Offline-Dienst aktiv",
+                  "App controlled by offline worker|오프라인 워커 제어 중|Offline-Worker steuert App",
                 )
               : l(
                   "Offline installation unconfirmed|오프라인 설치 미확인|Offline-Installation unbestätigt",

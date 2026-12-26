@@ -1186,6 +1186,7 @@ const A2_TO_C1_LESSONS: GrammarAcademyLesson[] = [
   },
 ];
 
+import lessonTargets from './lesson-targets.json';
 const HANGUL_RE = /[\uAC00-\uD7A3]/;
 
 export const GRAMMAR_ACADEMY_LESSONS: GrammarAcademyLesson[] = [
@@ -1195,7 +1196,8 @@ export const GRAMMAR_ACADEMY_LESSONS: GrammarAcademyLesson[] = [
   ...GRAMMAR_SUPPLEMENTAL_B2_C1,
 ]
   .sort((a, b) => a.unitNumber - b.unitNumber)
-  .map((lesson) => {
+  .map((source) => {
+    const lesson = {...source,grammarTargetIds:(lessonTargets as Record<string,string[]>)[source.id] ?? source.grammarTargetIds};
     const ov = GRAMMAR_LESSONS_KOREAN_OVERLAY[lesson.id];
     if (!ov) return lesson;
     const kbHasHangul = HANGUL_RE.test(lesson.koreanBridge?.comparison || '');

@@ -1,0 +1,23 @@
+THIEPN Japanese C05.1 R73 — release candidate
+
+BUILT APP (no npm dependencies)
+1. Extract the offline-build ZIP. Keep dist and serve-r73.mjs together.
+2. Windows: double-click START-R73.cmd, or run node serve-r73.mjs from this folder.
+   macOS/Linux: run sh START-R73.sh.
+3. Open http://127.0.0.1:42837/ in the usual browser profile.
+   Required: Node.js (Node 24 used for development); terminal stays open.
+   Browser's storage origin is the same as the existing npm start command.
+
+The app is local-first. The production service worker needs to finish its
+installation before relying on cached content. Device Japanese TTS and
+microphone availability depend on your browser and installed voices.
+Keep the same origin and profile to reuse existing learner data.
+
+SOURCE EDITING
+Extract the source ZIP into the same japanese folder; run npm ci,
+npm run build, then npm start (or node serve-r73.mjs).
+
+STATUS
+Compiled local candidate. Browser, hardware, regression and real-user
+acceptance evidence for this revision has not been established.
+See C05.1-R73-REPORT.md in the source archive.

@@ -1,3 +1,5 @@
+import { updateListeningProgress, normalizeListeningProgress } from './utils/listeningProgress';
+import { updateGrammarTargetProgress } from './utils/grammarTargetProgress';
 import {ALL_SENTENCES} from './data/sentences'
 import {READING_ACADEMY_PASSAGES} from './data/readings'
 import {useLayoutEffect} from 'react'
@@ -707,6 +709,8 @@ export function BunshoWorkspace({repository,section,emit,createController}:{crea
         return {
           ...prev,
           practiceHistory: [record, ...(prev.practiceHistory || [])].slice(0, 200),
+          grammarTargetProgress: updateGrammarTargetProgress(prev.grammarTargetProgress, record),
+          listeningProgress: updateListeningProgress(normalizeListeningProgress(prev.listeningProgress,prev.practiceHistory), record),
           dailyLogs: {
             ...prev.dailyLogs,
             [todayStr]: {

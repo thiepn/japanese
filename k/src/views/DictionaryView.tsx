@@ -334,7 +334,7 @@ export const DictionaryView: React.FC = () => {
       if (row.matchedCanonicalId) {
         await addItemToDeck(targetDeck, row.matchedCanonicalId);
         if (importEnrollFsrs) {
-          await activateEntityForStudy('lexeme', row.matchedCanonicalId, 0);
+          await activateEntityForStudy('lexeme', row.matchedCanonicalId);
         }
         linkedCanonical++;
       } else {
@@ -350,7 +350,7 @@ export const DictionaryView: React.FC = () => {
         };
         await addCustomVocab(entry, targetDeck);
         if (importEnrollFsrs) {
-          await activateEntityForStudy('lexeme', entry.id, 0);
+          await activateEntityForStudy('lexeme', entry.id);
         }
         added++;
       }
@@ -377,8 +377,8 @@ export const DictionaryView: React.FC = () => {
         rows.push({
           form: lex.primaryForm,
           reading: lex.primaryReading,
-          en: lex.senses[0]?.en?.join('; ') || '',
-          ko: lex.senses[0]?.ko?.join('; ') || '',
+          en: lex.senses[lex.instructionSense??0]?.en?.join('; ') || '',
+          ko: lex.senses[lex.instructionSense??0]?.ko?.join('; ') || '',
           notes: note?.note,
           tags: note?.tags || [deck.name],
           level: lex.level || 'reference',
@@ -591,7 +591,7 @@ export const DictionaryView: React.FC = () => {
                             type="button"
                             onClick={async () => {
                               contentService.ensureReferencePromoted(entry);
-                              await activateEntityForStudy('lexeme', entry.id, 0);
+                              await activateEntityForStudy('lexeme', entry.id);
                               await addItemToDeck(personalDecks[0]?.id || 'deck-inbox', entry.id);
                             }}
                             className="rounded-lg bg-[#27496D] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#1E3A57] dark:bg-[#6B9FD4] dark:text-[#111318]"

@@ -54,7 +54,10 @@ export function lookup(
           if (s === surface && found.size) break;
         }
         if (!found.size) return { status: "not-found" };
-        const rows = [...found.values()].slice(0, Math.max(1, q.limit ?? 12));
+        // Prefer curriculum packs to general dictionary variants at equal rank.
+        const rows = [...found.values()].sort((a,b) =>
+          Number(!a[3].startsWith("vocab-"))-Number(!b[3].startsWith("vocab-"))
+        ).slice(0, Math.max(1, q.limit ?? 12));
         await service.loadRequiredPacks([...new Set(rows.map((x) => x[3]))]);
         const values: LexicalCandidate[] = rows.map(([id]) => {
           const hit = service.getFullLexeme(id);
@@ -62,14 +65,14 @@ export function lookup(
           const x = hit.value,
             ko =
               q.preferredLanguage === "ko" &&
-              x.senses.some((s) => s.ko?.length);
+              x.senses.some((s) => s.koGradable && s.ko?.length);
           return {
             lexemeId: id,
             writtenForm: x.primaryForm,
             reading: x.primaryReading,
             resolution: found.size > 1 ? "ambiguous" : "candidate",
-            gloss: x.senses
-              .flatMap((s) => (ko ? s.ko : s.en))
+            gloss: x.senses.slice().sort((a,b)=>Number(b.index===(x.instructionSense??0))-Number(a.index===(x.instructionSense??0)))
+              .flatMap((s) => (ko ? s.koGradable ? s.ko : [] : s.en))
               .slice(0, 5)
               .join(" · "),
             glossLanguage: ko ? "ko" : "en",

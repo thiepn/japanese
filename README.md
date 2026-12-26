@@ -1,8 +1,21 @@
-# THIEPN Japanese · C04-R2
+# THIEPN Japanese · C05.1 R73 release candidate
+
+Use Node 24 and run npm ci, npm run build, then npm start. The ZIP includes dist. The Git baseline does not include installed dependencies. Use a disposable browser profile for evaluation. Preserve existing profiles and export backups before changing versions.
+
+## Current continuation
+
+C05.1 R73 integrates the R66 vocabulary repairs, R68 grammar progression, R71 kanji/reading/listening material, and R72 unified learning path. See C05.1-R73-REPORT.md. The offline-build archive now includes a dependency-free Node launcher (RUN-R73.txt). This is a local release candidate, not a certified or deployed production release.
+
+## Verification
+
+Run npm run check, npm test and npm run test:isolation. Run node content-check.mjs and python k/audit.py. With the production build and Playwright Chromium installed, set CHROME_PATH to the browser executable if needed. Run npm run test:c05, npm run test:five and npm run smoke:r2. The browser scripts use isolated contexts and local ports. node r2-benchmark.mjs uses the installed offline app. Create verification/R and verification/R2 first on fresh checkouts.
+
+See C05-IMPLEMENTATION-REPORT.md, C05-ACCEPTANCE-REGISTER.md and C05-REMAINING-LIMITATIONS.md for scope. Search and reference disclosure can change review eligibility. Assisted scheduled attempts can count as Again and increment repetitions without earning independent success.
+
 
 ## Run locally
 
-In this directory run `npm start`, then open http://127.0.0.1:42837/ in the same browser profile each time. The built application is in `dist`. The workspace already has the dependencies. For a fresh source checkout use Node 24, `npm ci`, then `npm run build`. Use `npm run dev` for editing. The dev server has a different storage origin and does not install the production worker.
+In this directory run `npm start`, then open http://127.0.0.1:42837/ in the same browser profile each time. The built application is in `dist`.  For a fresh source checkout use Node 24, `npm ci`, then `npm run build`. Use `npm run dev` for editing. The dev server has a different storage origin and does not install the production worker.
 
 The app keeps its data on this device. Give the production worker time to install before disconnecting. A browser can evict cached content or storage. Export a backup before clearing site data. Speech and microphone features depend on device voices, permissions and browser support.
 
@@ -18,7 +31,7 @@ Entering Kotoba or Bunshō makes one local copy of eligible saved texts from the
 
 ## Screens and evidence
 
-See verification/R2 and C04-R2-REPORT.md for this revision. Earlier verification folders and reports describe previous builds.
+See C05.1-R73-REPORT.md for this revision. Earlier verification folders and reports describe earlier builds only. Historical verification files and the editorial authoring archive remain with the separately delivered private source ZIP; they are intentionally not included in the public-source candidate.
 
 ## Backups
 
@@ -49,3 +62,26 @@ Also run `npm run test:isolation` and `npm run smoke:r2` for the protected inven
 
 Foundations and Bunshō were extracted from the two named P05 archives. The available 195-file Kotoba source was kotoba-—-言葉(2).zip. The requested (2)(1) copy was unavailable, so the supplied equivalence finding was used. Integration Specification V2 was not located. The implementation follows the C03 instructions and the exported interfaces. All source archives are unchanged. The separate Kotoba-V4-upstream.zip is a hash-verified copy of the earlier 2026.12.4 production archive.
 
+## C05.1 local content continuation
+
+See C05.1-IMPLEMENTATION-REPORT.md, C05.1-ACCEPTANCE-REGISTER.md and C05.1-ATTRIBUTION.md. The complete compiled course and dictionary ship locally. Source batches live under editorial. Use Python 3.10+ and the local Node toolchain. From this directory in PowerShell, with dependencies installed, run
+
+~~~powershell
+py -X utf8 editorial/compile.py
+Push-Location k
+node scripts/generate_lexical_identity_index.mjs
+Pop-Location
+py -X utf8 k/audit.py
+node content-check.mjs
+npm.cmd run check
+npm.cmd test
+npm.cmd run test:isolation
+npm.cmd run build
+node --import tsx curriculum-flow.mjs
+node --import tsx korean-flow.mjs
+node --import tsx offline51.mjs
+npm.cmd run test:five
+npm.cmd start
+~~~
+
+Set CHROME_PATH to a local Chromium executable if needed. The comparison command py -X utf8 editorial/verify.py ../C05.1-before.zip uses the separate snapshot. Historical editorial regeneration uses editorial/source-c05.zip from the separately retained authoring archive. Run the ordinary npm build against the frozen R73 packs for publication. Edit the tagged sources instead of generated packs. Keep answer-keys.json as the base lesson-order check. Add separate exact-sense corrections and validate each new context before assigning it. The C05 audit script is a verification command here. Its older write mode is not the C05.1 compiler.

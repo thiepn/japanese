@@ -22,7 +22,7 @@ export const SUPPORTED_UI_LANGUAGES: readonly UiLanguage[] = ['en', 'ko', 'de'] 
 
 export const KOTOBA_LANGUAGE_CAPABILITIES = {
   uiChrome: { en: 'full', ko: 'full', de: 'full-ui-chrome' },
-  vocabGlosses: { en: 'curated-11000+ref-60000', ko: 'curated-7258-gradable+ref-49099', de: 'unavailable-fallback-en' },
+  vocabGlosses: { en: 'curated-11001+ref-60000', ko: 'curated-1171-gradable+ref-49099', de: 'unavailable-fallback-en' },
   kanjiMeanings: { en: 'joyo-2136', ko: 'joyo-2130+hangul-2134', de: 'unavailable-fallback-en' },
   comparisonLanguage: { ko: 'hanja-bridge-enabled', en: 'nuance-groups-370', de: 'unavailable-fallback-en' },
 } as const;

@@ -277,7 +277,7 @@ export const SENTENCES_GERMAN_B22_PART2: Record<string, string> = {
   'b22-u10-b23-42': 'Kurz gesagt kostet Zeit für Vorbeugung weit weniger Aufwand als spätere Schadensbegrenzung.',
   'b22-u10-b23-43': 'Selbst wenn sich Einzelheiten des Systems ändern, bleibt das Prinzip höherer Transparenz im Kern unverändert.',
   'b22-u10-b23-44': 'Kurz gesagt entstand das Missverständnis, weil unsere Grundannahmen auseinandergingen.',
-  'b22-u10-b23-45': 'Fasst man die lange Erklärung in einem Satz zusammen, lautet sie: Verlässlichkeit schafft Vertrauen.',
+  'b22-u10-b23-45': 'Kurz gesagt, Beständigkeit schafft Vertrauen.',
   'b22-u10-b23-46': 'Kurz gesagt soll diese Reform Verfahren für kleine und mittlere Unternehmen vereinfachen.',
   'b22-u10-b23-47': 'Die Faktoren sind vielfältig, doch im Kern liegt der demografische Strukturwandel zugrunde.',
   'b22-u10-b23-48': 'Kurz gesagt zählt nicht nur das Anhäufen von Wissen, sondern die Bereitschaft, es praktisch zu erproben.',

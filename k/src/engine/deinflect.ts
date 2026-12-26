@@ -415,6 +415,18 @@ export function conjugateLexeme(
     };
   }
 
+  // Standard existential ある has suppletive ない. Avoid productive
+  // passive, potential and causative forms on this elementary paradigm.
+  if (['ある','有る','在る'].includes(f) && r==='ある' && posStr.includes('v5')) {
+    return {verbClass:'godan',labelEn:'Irregular negative',labelKo:'불규칙 부정형',forms:[
+      {key:'dict',labelEn:'Dictionary',labelKo:'사전형',form:f,reading:r},
+      {key:'polite',labelEn:'Polite',labelKo:'정중형',form:'あります',reading:'あります'},
+      {key:'neg',labelEn:'Negative',labelKo:'부정형',form:'ない',reading:'ない'},
+      {key:'past',labelEn:'Past',labelKo:'과거형',form:'あった',reading:'あった'},
+      {key:'te',labelEn:'Te-form',labelKo:'て형',form:'あって',reading:'あって'},
+      {key:'cond',labelEn:'Conditional',labelKo:'조건형',form:'あれば',reading:'あれば'}
+    ]};
+  }
   // Godan verb
   const lastF = f.slice(-1);
   const lastR = r.slice(-1);

@@ -155,6 +155,7 @@ export interface ConfusionRecord {
 }
 
 export interface LessonProgressRecord {
+  previousVersions?: Omit<LessonProgressRecord, 'previousVersions'>[];
   lessonId: string;
   level: CEFRLevel;
   status: 'opened' | 'in-progress' | 'completed';

@@ -61,11 +61,9 @@ export function speakJapanese(text: string, opts: SpeakOptions = {}): boolean {
   const jpVoices = voices.filter((v) => v.lang.toLowerCase().startsWith('ja'));
 
   if (jpVoices.length === 0) {
-    // Some browsers populate voices asynchronously; still allow setting lang='ja-JP' only if voices list is empty on first call
-    if (voices.length > 0) {
-      opts.onError?.('No Japanese (ja-JP) voice is installed on this device.');
-      return false;
-    }
+    // An empty voice list is not confirmation of a Japanese voice.
+    opts.onError?.('No Japanese (ja-JP) voice is available yet on this device.');
+    return false;
   }
 
   try {

@@ -1,3 +1,4 @@
+import {useDisclosure,AssistanceNotice} from '../../../disclosure';
 import {LessonMeter} from "../../../Learning"
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -404,6 +405,7 @@ export const StudySessionView: React.FC = () => {
     return previewFSRSRatings(previewTarget, preferences.desiredRetention);
   }, [previewTarget, preferences.desiredRetention]);
 
+  const aid=useDisclosure(current?.entityId??'',(current?.testedAbility??'')+':'+(current?.senseIndex??0),memoryTargets.find(t=>t.id===current?.targetId)?.revision??sessionId,[...(current?.expectedAnswers??[]),...(current?.testedAbility.includes('reading') ? current.acceptedReadingAnswers??[] : [])])
   if (!activeStudy) return null;
 
   const isReadingTarget =
@@ -428,7 +430,7 @@ export const StudySessionView: React.FC = () => {
       !isNewTargetEnrollment
   );
   const answerWasLeakedOnCard = Boolean(
-    hintDisclosed ||
+    aid.seen || hintDisclosed ||
       openedDictionaryOnCard ||
       revealedWithoutAnswerOnCard ||
       (playedReadingAudioOnCard && isReadingTarget)
@@ -458,6 +460,14 @@ export const StudySessionView: React.FC = () => {
     stats: nextStats,
   });
 
+  // The first question must be recoverable even before the first grade.
+  const savedLaunch = useRef(false)
+  useEffect(()=>{
+    if(savedLaunch.current || !items.length || activeStudy.resumeSessionId || !activeStudy.targets?.length || !new URLSearchParams(location.search).has('round'))return
+    savedLaunch.current=true
+    void saveSessionCheckpoint(buildCheckpoint(0,stats)).catch(()=>{savedLaunch.current=false;setCheckpointFailed(true)})
+  },[items])
+  const [checkpointFailed,setCheckpointFailed]=useState(false)
   const advanceCard = async (overrideStats?: typeof stats, isDiscoverCard = false) => {
     const useStats = overrideStats || stats;
     const nextExposed = new Set(exposedEntitiesInSession);
@@ -478,7 +488,7 @@ export const StudySessionView: React.FC = () => {
       await saveSessionCheckpoint(buildCheckpoint(nextIdx, useStats, true, nextExposed, nextDiscovered));
       // Release a finished scheduled batch before the next subject uses this provider.
       // An interrupted session must remain mounted and resumable.
-      if (new URLSearchParams(location.search).has('round') && activeStudy.targets?.length) {
+      if (new URLSearchParams(location.search).has('round') && (activeStudy.targets?.length || activeStudy.resumeSessionId)) {
         closeStudy();
         return;
       }
@@ -523,13 +533,12 @@ export const StudySessionView: React.FC = () => {
       setTypedInput(finalizedInput);
     }
     const allowedAnswerLanguages: ('en' | 'ko')[] =
-      preferences.learningLanguage === 'ko'
-        ? ['ko']
-        : preferences.learningLanguage === 'en'
-          ? ['en']
-          : ['en', 'ko'];
+      current.allowedMeaningAnswerLanguages ??
+      (current.koGradableWarning ? ['en'] :
+        preferences.learningLanguage === 'ko' ? ['ko'] :
+        preferences.learningLanguage === 'en' ? ['en'] : ['en', 'ko']);
     const currentLexeme = current.entityType === 'lexeme' ? getLexemeById(current.entityId) : undefined;
-    const currentSenseKind: 'curated' | 'reference-aggregate' = currentLexeme?.isReferencePromoted
+    const currentSenseKind: 'curated' | 'reference-aggregate' = (currentLexeme?.isReferencePromoted || currentLexeme?.senses[current.senseIndex??0]?.senseKind==='reference-aggregate')
       ? 'reference-aggregate'
       : 'curated';
     const { eligibleAliases } = resolveScopedPersonalAliases(
@@ -560,11 +569,9 @@ export const StudySessionView: React.FC = () => {
     const trimmed = typedInput.trim();
     const aliasLang: 'ko' | 'en' = /[\uac00-\ud7a3]/.test(trimmed)
       ? 'ko'
-      : isKo && preferences.learningLanguage === 'ko'
-        ? 'ko'
-        : 'en';
+      : 'en';
     const currentLexeme = current.entityType === 'lexeme' ? getLexemeById(current.entityId) : undefined;
-    const currentSenseKind: 'curated' | 'reference-aggregate' = currentLexeme?.isReferencePromoted
+    const currentSenseKind: 'curated' | 'reference-aggregate' = (currentLexeme?.isReferencePromoted || currentLexeme?.senses[current.senseIndex??0]?.senseKind==='reference-aggregate')
       ? 'reference-aggregate'
       : 'curated';
 
@@ -685,7 +692,7 @@ export const StudySessionView: React.FC = () => {
       openedDictionary: openedDictionaryOnCard || undefined,
       playedReadingAudio: playedReadingAudioOnCard || undefined,
       usedHint: revealedHints.length > 0 || undefined,
-      disclosedAnswer: hintDisclosed || undefined,
+      disclosedAnswer: aid.check() || hintDisclosed || undefined,
       revealedAnswer: revealedWithoutAnswerOnCard || undefined,
     };
 
@@ -693,7 +700,7 @@ export const StudySessionView: React.FC = () => {
       family: current.family,
       testedAbility: current.testedAbility,
       outcome,
-      hintDisclosedAnswer: hintDisclosed,
+      hintDisclosedAnswer: aid.check() || hintDisclosed,
       recentRelatedExposure: isRecentLeakage,
       practiceOnly,
       requestedRating: rating,
@@ -738,7 +745,7 @@ export const StudySessionView: React.FC = () => {
               : 'deterministic-typed',
         outcome,
         hintUsed: revealedHints.join(',') || undefined,
-        hintDisclosedAnswer: answerWasLeakedOnCard,
+        hintDisclosedAnswer: aid.check() || answerWasLeakedOnCard,
         recentRelatedExposure: isRecentLeakage,
         submittedAnswer: typedInput || undefined,
         expectedAnswer: current.expectedAnswers[0],
@@ -777,6 +784,7 @@ export const StudySessionView: React.FC = () => {
       );
     }
 
+    aid.finish();
     await advanceCard(nextStats, false);
   };
 
@@ -916,7 +924,7 @@ export const StudySessionView: React.FC = () => {
       const h = keyboardHandlersRef.current;
       if (!h.current || h.finished || h.isComposing) return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
-      if (document.querySelector('[role="dialog"]')) return;
+      if (e.defaultPrevented || e.isComposing || document.querySelector('dialog[open],[role="dialog"]')) return;
 
       const target = e.target as HTMLElement | null;
       const inEditable = Boolean(
@@ -1096,7 +1104,8 @@ export const StudySessionView: React.FC = () => {
 
   return (
     <div className={`study-task mx-auto px-4 py-6 ${zenMode ? 'max-w-2xl py-10' : 'max-w-3xl'}`}>
-      {/* Study Header Bar */}
+      {aid.seen && <AssistanceNotice/>}
+      {checkpointFailed && <p role="alert">{isKo?'저장 실패. 페이지를 닫지 마세요.':preferences.uiLanguage==='de'?'Speichern fehlgeschlagen. Seite offen lassen.':'Checkpoint failed. Keep this page open.'}</p>}
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2.5">
         <button
           type="button"
@@ -1608,7 +1617,7 @@ export const StudySessionView: React.FC = () => {
                       {t.study.leakageNotice}
                     </p>
                   )}
-                  {isNewTargetEnrollment && !answerWasLeakedOnCard && evalResult.status === 'correct' && (
+                  {!existingTargetForCurrent && isNewTargetEnrollment && !answerWasLeakedOnCard && evalResult.status === 'correct' && (
                     <p className="mt-1.5 text-xs font-medium text-[#2E7D5B] dark:text-[#4FB286]">
                       {isKo
                         ? '첫 독립 회상에 성공하여 FSRS 복습 일정에 정식 등록됩니다.'
@@ -1645,6 +1654,8 @@ export const StudySessionView: React.FC = () => {
                         </button>
                         {current.evaluationMode === 'bilingual-meaning' &&
                           current.entityType === 'lexeme' &&
+                          !(current.koGradableWarning && /[가-힣]/.test(typedInput)) &&
+                          !getLexemeById(current.entityId)?.senses.some(s=>s.index!==current.senseIndex && s.koGradable && s.ko.includes(typedInput.trim())) &&
                           typedInput.trim().length > 0 &&
                           !aliasSavedNotice && (
                             <button
@@ -1667,7 +1678,10 @@ export const StudySessionView: React.FC = () => {
 
                 {/* Post-Reveal Rotating Example Context Switcher */}
                 {current.entityType === 'lexeme' && (() => {
-                  const lex = getLexemeById(current.entityId);
+                  const source = getLexemeById(current.entityId);
+                  const exact = source?.examples.filter(e=>!e.referenceOnly && e.senseIndex===(current.senseIndex??0))??[];
+                  const authored = exact.filter(e=>e.editorialVersion);
+                  const lex = {examples:authored.length ? authored : exact};
                   if (!lex || lex.examples.length === 0) return null;
                   const activeIdx = contextCursor % lex.examples.length;
                   const activeEx = lex.examples[activeIdx];
@@ -1679,7 +1693,7 @@ export const StudySessionView: React.FC = () => {
                             {activeEx.ja}
                           </p>
                           <p className="mt-0.5 text-xs text-[#5C5952] dark:text-[#A4A9B4]">
-                            {isKo ? activeEx.ko || activeEx.en : activeEx.en}
+                            {preferences.learningLanguage==='ko'||(isKo && preferences.learningLanguage!=='en') ? activeEx.ko || 'EN · '+activeEx.en : preferences.uiLanguage==='de' ? activeEx.de || 'EN · '+activeEx.en : activeEx.en}
                           </p>
                         </div>
                         <div className="flex shrink-0 items-center gap-1.5">

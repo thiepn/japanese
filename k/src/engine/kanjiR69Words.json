@@ -1,0 +1,1007 @@
+{
+  "日": [
+    {
+      "word": "日曜日",
+      "reading": "にちようび",
+      "en": "Sunday",
+      "ko": "일요일",
+      "de": "Sonntag"
+    },
+    {
+      "word": "今日",
+      "reading": "きょう",
+      "en": "today (whole-word reading)",
+      "ko": "오늘 (단어 전체 읽기)",
+      "de": "heute (Ganzwortlesung)"
+    }
+  ],
+  "生": [
+    {
+      "word": "学生",
+      "reading": "がくせい",
+      "en": "student",
+      "ko": "학생",
+      "de": "Student/in"
+    },
+    {
+      "word": "生まれる",
+      "reading": "うまれる",
+      "en": "be born",
+      "ko": "태어나다",
+      "de": "geboren werden"
+    }
+  ],
+  "行": [
+    {
+      "word": "銀行",
+      "reading": "ぎんこう",
+      "en": "bank",
+      "ko": "은행",
+      "de": "Bank"
+    },
+    {
+      "word": "行く",
+      "reading": "いく",
+      "en": "go",
+      "ko": "가다",
+      "de": "gehen"
+    }
+  ],
+  "上": [
+    {
+      "word": "上着",
+      "reading": "うわぎ",
+      "en": "jacket",
+      "ko": "겉옷",
+      "de": "Jacke"
+    },
+    {
+      "word": "上る",
+      "reading": "のぼる",
+      "en": "go up",
+      "ko": "오르다",
+      "de": "hinaufgehen"
+    }
+  ],
+  "下": [
+    {
+      "word": "地下",
+      "reading": "ちか",
+      "en": "underground",
+      "ko": "지하",
+      "de": "unterirdisch"
+    },
+    {
+      "word": "下りる",
+      "reading": "おりる",
+      "en": "get off; go down",
+      "ko": "내리다",
+      "de": "aussteigen; hinuntergehen"
+    }
+  ],
+  "人": [
+    {
+      "word": "日本人",
+      "reading": "にほんじん",
+      "en": "Japanese person",
+      "ko": "일본인",
+      "de": "Japaner/in"
+    },
+    {
+      "word": "一人",
+      "reading": "ひとり",
+      "en": "one person; alone",
+      "ko": "한 명; 혼자",
+      "de": "eine Person; allein"
+    }
+  ],
+  "大": [
+    {
+      "word": "大人",
+      "reading": "おとな",
+      "en": "adult (whole-word reading)",
+      "ko": "어른 (단어 전체 읽기)",
+      "de": "Erwachsene/r (Ganzwortlesung)"
+    },
+    {
+      "word": "大学",
+      "reading": "だいがく",
+      "en": "university",
+      "ko": "대학교",
+      "de": "Universität"
+    }
+  ],
+  "月": [
+    {
+      "word": "月曜日",
+      "reading": "げつようび",
+      "en": "Monday",
+      "ko": "월요일",
+      "de": "Montag"
+    },
+    {
+      "word": "今月",
+      "reading": "こんげつ",
+      "en": "this month",
+      "ko": "이번 달",
+      "de": "dieser Monat"
+    }
+  ],
+  "明": [
+    {
+      "word": "明日",
+      "reading": "あした",
+      "en": "tomorrow (whole-word reading)",
+      "ko": "내일 (단어 전체 읽기)",
+      "de": "morgen (Ganzwortlesung)"
+    },
+    {
+      "word": "明るい",
+      "reading": "あかるい",
+      "en": "bright",
+      "ko": "밝다",
+      "de": "hell"
+    }
+  ],
+  "来": [
+    {
+      "word": "来週",
+      "reading": "らいしゅう",
+      "en": "next week",
+      "ko": "다음 주",
+      "de": "nächste Woche"
+    },
+    {
+      "word": "来る",
+      "reading": "くる",
+      "en": "come",
+      "ko": "오다",
+      "de": "kommen"
+    }
+  ],
+  "食": [
+    {
+      "word": "食事",
+      "reading": "しょくじ",
+      "en": "meal",
+      "ko": "식사",
+      "de": "Mahlzeit"
+    },
+    {
+      "word": "食べる",
+      "reading": "たべる",
+      "en": "eat",
+      "ko": "먹다",
+      "de": "essen"
+    }
+  ],
+  "読": [
+    {
+      "word": "読書",
+      "reading": "どくしょ",
+      "en": "reading books",
+      "ko": "독서",
+      "de": "Lesen"
+    },
+    {
+      "word": "読む",
+      "reading": "よむ",
+      "en": "read",
+      "ko": "읽다",
+      "de": "lesen"
+    }
+  ],
+  "会": [
+    {
+      "word": "会社",
+      "reading": "かいしゃ",
+      "en": "company",
+      "ko": "회사",
+      "de": "Firma"
+    },
+    {
+      "word": "会う",
+      "reading": "あう",
+      "en": "meet",
+      "ko": "만나다",
+      "de": "treffen"
+    }
+  ],
+  "話": [
+    {
+      "word": "電話",
+      "reading": "でんわ",
+      "en": "telephone",
+      "ko": "전화",
+      "de": "Telefon"
+    },
+    {
+      "word": "話す",
+      "reading": "はなす",
+      "en": "speak",
+      "ko": "말하다",
+      "de": "sprechen"
+    }
+  ],
+  "目": [
+    {
+      "word": "目的",
+      "reading": "もくてき",
+      "en": "purpose",
+      "ko": "목적",
+      "de": "Zweck"
+    },
+    {
+      "word": "目薬",
+      "reading": "めぐすり",
+      "en": "eye drops",
+      "ko": "안약",
+      "de": "Augentropfen"
+    }
+  ],
+  "藤": [
+    {
+      "word": "藤の花",
+      "reading": "ふじのはな",
+      "en": "wisteria flower",
+      "ko": "등나무 꽃",
+      "de": "Glyzinienblüte"
+    }
+  ],
+  "松": [
+    {
+      "word": "松の木",
+      "reading": "まつのき",
+      "en": "pine tree",
+      "ko": "소나무",
+      "de": "Kiefer"
+    }
+  ],
+  "江": [
+    {
+      "word": "江戸",
+      "reading": "えど",
+      "en": "Edo (historical Tokyo)",
+      "ko": "에도 (옛 도쿄)",
+      "de": "Edo (historisches Tokio)"
+    }
+  ],
+  "吉": [
+    {
+      "word": "大吉",
+      "reading": "だいきち",
+      "en": "great good fortune",
+      "ko": "대길",
+      "de": "großes Glück"
+    }
+  ],
+  "伸": [
+    {
+      "word": "伸びる",
+      "reading": "のびる",
+      "en": "stretch; grow",
+      "ko": "늘어나다; 자라다",
+      "de": "sich dehnen; wachsen"
+    }
+  ],
+  "狙": [
+    {
+      "word": "狙う",
+      "reading": "ねらう",
+      "en": "aim at",
+      "ko": "노리다",
+      "de": "auf etwas zielen"
+    }
+  ],
+  "葬": [
+    {
+      "word": "葬式",
+      "reading": "そうしき",
+      "en": "funeral",
+      "ko": "장례식",
+      "de": "Beerdigung"
+    }
+  ],
+  "患": [
+    {
+      "word": "患者",
+      "reading": "かんじゃ",
+      "en": "patient",
+      "ko": "환자",
+      "de": "Patient/in"
+    }
+  ],
+  "奈": [
+    {
+      "word": "奈良",
+      "reading": "なら",
+      "en": "Nara (place name)",
+      "ko": "나라 (지명)",
+      "de": "Nara (Ortsname)"
+    }
+  ],
+  "拒": [
+    {
+      "word": "拒否",
+      "reading": "きょひ",
+      "en": "refusal",
+      "ko": "거부",
+      "de": "Ablehnung"
+    }
+  ],
+  "塚": [
+    {
+      "word": "貝塚",
+      "reading": "かいづか",
+      "en": "shell mound",
+      "ko": "조개무지",
+      "de": "Muschelhügel"
+    }
+  ],
+  "繰": [
+    {
+      "word": "繰り返す",
+      "reading": "くりかえす",
+      "en": "repeat",
+      "ko": "반복하다",
+      "de": "wiederholen"
+    }
+  ],
+  "尾": [
+    {
+      "word": "尾",
+      "reading": "お",
+      "en": "tail",
+      "ko": "꼬리",
+      "de": "Schwanz"
+    }
+  ],
+  "鈴": [
+    {
+      "word": "鈴",
+      "reading": "すず",
+      "en": "small bell",
+      "ko": "방울",
+      "de": "Glöckchen"
+    }
+  ],
+  "還": [
+    {
+      "word": "還元",
+      "reading": "かんげん",
+      "en": "reduction; return",
+      "ko": "환원",
+      "de": "Reduktion; Rückführung"
+    }
+  ],
+  "枚": [
+    {
+      "word": "二枚",
+      "reading": "にまい",
+      "en": "two flat items",
+      "ko": "두 장",
+      "de": "zwei flache Gegenstände"
+    }
+  ],
+  "巻": [
+    {
+      "word": "巻く",
+      "reading": "まく",
+      "en": "wind; roll up",
+      "ko": "감다; 말다",
+      "de": "wickeln; aufrollen"
+    }
+  ],
+  "貢": [
+    {
+      "word": "貢献",
+      "reading": "こうけん",
+      "en": "contribution",
+      "ko": "기여",
+      "de": "Beitrag"
+    }
+  ],
+  "紹": [
+    {
+      "word": "紹介",
+      "reading": "しょうかい",
+      "en": "introduction",
+      "ko": "소개",
+      "de": "Vorstellung"
+    }
+  ],
+  "徹": [
+    {
+      "word": "徹夜",
+      "reading": "てつや",
+      "en": "staying up all night",
+      "ko": "철야",
+      "de": "Durchmachen der Nacht"
+    }
+  ],
+  "埼": [
+    {
+      "word": "埼玉",
+      "reading": "さいたま",
+      "en": "Saitama (place name)",
+      "ko": "사이타마 (지명)",
+      "de": "Saitama (Ortsname)"
+    }
+  ],
+  "衝": [
+    {
+      "word": "衝突",
+      "reading": "しょうとつ",
+      "en": "collision",
+      "ko": "충돌",
+      "de": "Zusammenstoß"
+    }
+  ],
+  "浦": [
+    {
+      "word": "浦島太郎",
+      "reading": "うらしまたろう",
+      "en": "Urashima Tarō (character name)",
+      "ko": "우라시마 타로 (인명)",
+      "de": "Urashima Tarō (Figurenname)"
+    }
+  ],
+  "譲": [
+    {
+      "word": "譲る",
+      "reading": "ゆずる",
+      "en": "yield; give up",
+      "ko": "양보하다",
+      "de": "nachgeben; überlassen"
+    }
+  ],
+  "控": [
+    {
+      "word": "控える",
+      "reading": "ひかえる",
+      "en": "refrain; hold back",
+      "ko": "삼가다; 자제하다",
+      "de": "sich zurückhalten"
+    }
+  ],
+  "俊": [
+    {
+      "word": "俊敏",
+      "reading": "しゅんびん",
+      "en": "agile; quick",
+      "ko": "민첩하다",
+      "de": "wendig; schnell"
+    }
+  ],
+  "渋": [
+    {
+      "word": "渋滞",
+      "reading": "じゅうたい",
+      "en": "traffic congestion",
+      "ko": "정체",
+      "de": "Stau"
+    }
+  ],
+  "奥": [
+    {
+      "word": "奥",
+      "reading": "おく",
+      "en": "inner part",
+      "ko": "안쪽",
+      "de": "Inneres"
+    }
+  ],
+  "撮": [
+    {
+      "word": "撮影",
+      "reading": "さつえい",
+      "en": "photography; filming",
+      "ko": "촬영",
+      "de": "Aufnahme; Filmen"
+    }
+  ],
+  "括": [
+    {
+      "word": "一括",
+      "reading": "いっかつ",
+      "en": "all at once; as a group",
+      "ko": "일괄",
+      "de": "gebündelt"
+    }
+  ],
+  "掛": [
+    {
+      "word": "掛ける",
+      "reading": "かける",
+      "en": "hang; place",
+      "ko": "걸다",
+      "de": "aufhängen"
+    }
+  ],
+  "津": [
+    {
+      "word": "津波",
+      "reading": "つなみ",
+      "en": "tsunami",
+      "ko": "쓰나미; 지진해일",
+      "de": "Tsunami"
+    }
+  ],
+  "壁": [
+    {
+      "word": "壁",
+      "reading": "かべ",
+      "en": "wall",
+      "ko": "벽",
+      "de": "Wand"
+    }
+  ],
+  "芝": [
+    {
+      "word": "芝生",
+      "reading": "しばふ",
+      "en": "lawn",
+      "ko": "잔디",
+      "de": "Rasen"
+    }
+  ],
+  "訟": [
+    {
+      "word": "訴訟",
+      "reading": "そしょう",
+      "en": "lawsuit",
+      "ko": "소송",
+      "de": "Gerichtsverfahren"
+    }
+  ],
+  "戒": [
+    {
+      "word": "警戒",
+      "reading": "けいかい",
+      "en": "vigilance",
+      "ko": "경계",
+      "de": "Wachsamkeit"
+    }
+  ],
+  "祉": [
+    {
+      "word": "福祉",
+      "reading": "ふくし",
+      "en": "welfare",
+      "ko": "복지",
+      "de": "Wohlfahrt"
+    }
+  ],
+  "歓": [
+    {
+      "word": "歓迎",
+      "reading": "かんげい",
+      "en": "welcome",
+      "ko": "환영",
+      "de": "Willkommen"
+    }
+  ],
+  "甲": [
+    {
+      "word": "甲板",
+      "reading": "かんぱん",
+      "en": "ship deck",
+      "ko": "갑판",
+      "de": "Schiffsdeck"
+    }
+  ],
+  "郷": [
+    {
+      "word": "故郷",
+      "reading": "ふるさと",
+      "en": "hometown",
+      "ko": "고향",
+      "de": "Heimatort"
+    }
+  ],
+  "既": [
+    {
+      "word": "既に",
+      "reading": "すでに",
+      "en": "already",
+      "ko": "이미",
+      "de": "bereits"
+    }
+  ],
+  "薦": [
+    {
+      "word": "薦める",
+      "reading": "すすめる",
+      "en": "recommend",
+      "ko": "추천하다",
+      "de": "empfehlen"
+    }
+  ],
+  "範": [
+    {
+      "word": "模範",
+      "reading": "もはん",
+      "en": "model; example",
+      "ko": "모범",
+      "de": "Vorbild"
+    }
+  ],
+  "杉": [
+    {
+      "word": "杉",
+      "reading": "すぎ",
+      "en": "Japanese cedar",
+      "ko": "삼나무",
+      "de": "Japanische Zeder"
+    }
+  ],
+  "微": [
+    {
+      "word": "微妙",
+      "reading": "びみょう",
+      "en": "subtle; delicate",
+      "ko": "미묘하다",
+      "de": "subtil; heikel"
+    }
+  ],
+  "隆": [
+    {
+      "word": "隆盛",
+      "reading": "りゅうせい",
+      "en": "prosperity",
+      "ko": "융성",
+      "de": "Blütezeit"
+    }
+  ],
+  "暫": [
+    {
+      "word": "暫く",
+      "reading": "しばらく",
+      "en": "for a while",
+      "ko": "잠시; 한동안",
+      "de": "eine Weile"
+    }
+  ],
+  "肝": [
+    {
+      "word": "肝臓",
+      "reading": "かんぞう",
+      "en": "liver",
+      "ko": "간",
+      "de": "Leber"
+    }
+  ],
+  "喚": [
+    {
+      "word": "召喚",
+      "reading": "しょうかん",
+      "en": "summons",
+      "ko": "소환",
+      "de": "Vorladung"
+    }
+  ],
+  "妙": [
+    {
+      "word": "奇妙",
+      "reading": "きみょう",
+      "en": "strange",
+      "ko": "기묘하다",
+      "de": "merkwürdig"
+    }
+  ],
+  "吹": [
+    {
+      "word": "吹く",
+      "reading": "ふく",
+      "en": "blow",
+      "ko": "불다",
+      "de": "blasen"
+    }
+  ],
+  "懇": [
+    {
+      "word": "懇親会",
+      "reading": "こんしんかい",
+      "en": "social gathering",
+      "ko": "친목회",
+      "de": "geselliges Treffen"
+    }
+  ],
+  "麻": [
+    {
+      "word": "麻酔",
+      "reading": "ますい",
+      "en": "anesthesia",
+      "ko": "마취",
+      "de": "Narkose"
+    }
+  ],
+  "胸": [
+    {
+      "word": "胸",
+      "reading": "むね",
+      "en": "chest",
+      "ko": "가슴",
+      "de": "Brust"
+    }
+  ],
+  "剤": [
+    {
+      "word": "洗剤",
+      "reading": "せんざい",
+      "en": "detergent",
+      "ko": "세제",
+      "de": "Reinigungsmittel"
+    }
+  ],
+  "瀬": [
+    {
+      "word": "瀬戸内海",
+      "reading": "せとないかい",
+      "en": "Seto Inland Sea",
+      "ko": "세토 내해",
+      "de": "Seto-Inlandsee"
+    }
+  ],
+  "仙": [
+    {
+      "word": "仙台",
+      "reading": "せんだい",
+      "en": "Sendai (place name)",
+      "ko": "센다이 (지명)",
+      "de": "Sendai (Ortsname)"
+    }
+  ],
+  "慰": [
+    {
+      "word": "慰める",
+      "reading": "なぐさめる",
+      "en": "comfort",
+      "ko": "위로하다",
+      "de": "trösten"
+    }
+  ],
+  "兼": [
+    {
+      "word": "兼ねる",
+      "reading": "かねる",
+      "en": "serve both purposes",
+      "ko": "겸하다",
+      "de": "zugleich dienen"
+    }
+  ],
+  "柳": [
+    {
+      "word": "柳",
+      "reading": "やなぎ",
+      "en": "willow",
+      "ko": "버드나무",
+      "de": "Weide"
+    }
+  ],
+  "較": [
+    {
+      "word": "比較",
+      "reading": "ひかく",
+      "en": "comparison",
+      "ko": "비교",
+      "de": "Vergleich"
+    }
+  ],
+  "床": [
+    {
+      "word": "床",
+      "reading": "ゆか",
+      "en": "floor",
+      "ko": "바닥",
+      "de": "Fußboden"
+    }
+  ],
+  "抵": [
+    {
+      "word": "抵抗",
+      "reading": "ていこう",
+      "en": "resistance",
+      "ko": "저항",
+      "de": "Widerstand"
+    }
+  ],
+  "脅": [
+    {
+      "word": "脅す",
+      "reading": "おどす",
+      "en": "threaten",
+      "ko": "위협하다",
+      "de": "bedrohen"
+    }
+  ],
+  "茂": [
+    {
+      "word": "茂る",
+      "reading": "しげる",
+      "en": "grow thickly",
+      "ko": "무성하게 자라다",
+      "de": "dicht wachsen"
+    }
+  ],
+  "犠": [
+    {
+      "word": "犠牲",
+      "reading": "ぎせい",
+      "en": "sacrifice; victim",
+      "ko": "희생",
+      "de": "Opfer"
+    }
+  ],
+  "飾": [
+    {
+      "word": "飾る",
+      "reading": "かざる",
+      "en": "decorate",
+      "ko": "장식하다",
+      "de": "schmücken"
+    }
+  ],
+  "網": [
+    {
+      "word": "網",
+      "reading": "あみ",
+      "en": "net",
+      "ko": "그물",
+      "de": "Netz"
+    }
+  ],
+  "竜": [
+    {
+      "word": "竜",
+      "reading": "りゅう",
+      "en": "dragon",
+      "ko": "용",
+      "de": "Drache"
+    }
+  ],
+  "繁": [
+    {
+      "word": "繁忙期",
+      "reading": "はんぼうき",
+      "en": "busy season",
+      "ko": "성수기; 바쁜 시기",
+      "de": "Hochsaison"
+    }
+  ],
+  "殿": [
+    {
+      "word": "宮殿",
+      "reading": "きゅうでん",
+      "en": "palace",
+      "ko": "궁전",
+      "de": "Palast"
+    }
+  ],
+  "翼": [
+    {
+      "word": "翼",
+      "reading": "つばさ",
+      "en": "wing",
+      "ko": "날개",
+      "de": "Flügel"
+    }
+  ],
+  "擁": [
+    {
+      "word": "擁護",
+      "reading": "ようご",
+      "en": "defense; protection",
+      "ko": "옹호",
+      "de": "Verteidigung"
+    }
+  ],
+  "肩": [
+    {
+      "word": "肩",
+      "reading": "かた",
+      "en": "shoulder",
+      "ko": "어깨",
+      "de": "Schulter"
+    }
+  ],
+  "圏": [
+    {
+      "word": "首都圏",
+      "reading": "しゅとけん",
+      "en": "metropolitan area",
+      "ko": "수도권",
+      "de": "Metropolregion"
+    }
+  ],
+  "怒": [
+    {
+      "word": "怒る",
+      "reading": "おこる",
+      "en": "be angry",
+      "ko": "화내다",
+      "de": "wütend werden"
+    }
+  ],
+  "礎": [
+    {
+      "word": "基礎",
+      "reading": "きそ",
+      "en": "foundation",
+      "ko": "기초",
+      "de": "Grundlage"
+    }
+  ],
+  "腐": [
+    {
+      "word": "豆腐",
+      "reading": "とうふ",
+      "en": "tofu",
+      "ko": "두부",
+      "de": "Tofu"
+    }
+  ],
+  "梅": [
+    {
+      "word": "梅干し",
+      "reading": "うめぼし",
+      "en": "pickled plum",
+      "ko": "우메보시; 매실 절임",
+      "de": "eingelegte Ume"
+    }
+  ],
+  "杯": [
+    {
+      "word": "一杯",
+      "reading": "いっぱい",
+      "en": "one cup; one glass",
+      "ko": "한 잔",
+      "de": "eine Tasse; ein Glas"
+    }
+  ],
+  "僕": [
+    {
+      "word": "僕",
+      "reading": "ぼく",
+      "en": "I (usually male, informal)",
+      "ko": "나 (주로 남성 구어체)",
+      "de": "ich (meist männlich, informell)"
+    }
+  ],
+  "炎": [
+    {
+      "word": "炎",
+      "reading": "ほのお",
+      "en": "flame",
+      "ko": "불꽃",
+      "de": "Flamme"
+    }
+  ],
+  "賠": [
+    {
+      "word": "賠償",
+      "reading": "ばいしょう",
+      "en": "compensation",
+      "ko": "배상",
+      "de": "Schadensersatz"
+    }
+  ],
+  "摩": [
+    {
+      "word": "摩擦",
+      "reading": "まさつ",
+      "en": "friction",
+      "ko": "마찰",
+      "de": "Reibung"
+    }
+  ],
+  "励": [
+    {
+      "word": "励ます",
+      "reading": "はげます",
+      "en": "encourage",
+      "ko": "격려하다",
+      "de": "ermutigen"
+    }
+  ]
+}

@@ -34,7 +34,7 @@ export function resolveScopedPersonalAliases(
   records: readonly PersonalCorrectionRecord[],
   exercise: Pick<
     ExerciseItem,
-    'entityId' | 'senseIndex' | 'testedAbility' | 'evaluationMode' | 'koGradableWarning'
+    'entityId' | 'senseIndex' | 'testedAbility' | 'evaluationMode' | 'koGradableWarning' | 'allowedMeaningAnswerLanguages'
   >,
   options?: {
     allowedAnswerLanguages?: ('en' | 'ko')[];
@@ -51,7 +51,7 @@ export function resolveScopedPersonalAliases(
     options?.koreanGradingAllowed !== undefined
       ? options.koreanGradingAllowed
       : !exercise.koGradableWarning;
-  const allowedLangs = options?.allowedAnswerLanguages ?? ['en', 'ko'];
+  const allowedLangs = exercise.allowedMeaningAnswerLanguages ?? options?.allowedAnswerLanguages ?? (koreanAllowed ? ['en', 'ko'] : ['en']);
 
   for (const rec of records) {
     if (rec.kind !== 'accepted-answer') continue;
@@ -181,7 +181,8 @@ export function evaluateAnswer(
     const cleanSub = stripJapanesePunctuation(submitted);
     const accepted = (exercise.acceptedReadingAnswers || exercise.expectedAnswers).map(stripJapanesePunctuation);
 
-    if (accepted.includes(cleanSub)) {
+    const kana = (s:string) => s.replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
+    if (accepted.includes(cleanSub) || (exercise.scriptRequired !== 'kanji' && accepted.some(a=>kana(a)===kana(cleanSub)))) {
       // Check script constraint if explicitly required
       if (exercise.scriptRequired === 'hiragana' && !isHiraganaOnly(cleanSub)) {
         return {
@@ -265,11 +266,10 @@ export function evaluateAnswer(
     exercise.evaluationMode === 'kanji-character'
   ) {
     const cleanSub = stripJapanesePunctuation(submitted);
-    const allAccepted = [
-      ...exercise.expectedAnswers,
-      ...(exercise.acceptedKanjiAnswers || []),
-      ...(exercise.scriptRequired === 'kanji' ? [] : exercise.acceptedReadingAnswers || []),
-    ].map(stripJapanesePunctuation);
+    const allAccepted = (exercise.scriptRequired === 'kanji'
+      ? (exercise.acceptedKanjiAnswers?.length ? exercise.acceptedKanjiAnswers : exercise.expectedAnswers.filter(a => /[\u3400-\u9fff]/.test(a)))
+      : [...exercise.expectedAnswers, ...(exercise.acceptedKanjiAnswers || []), ...(exercise.acceptedReadingAnswers || [])]
+    ).map(stripJapanesePunctuation).filter(Boolean);
 
     if (allAccepted.includes(cleanSub)) {
       return {
@@ -324,15 +324,24 @@ export function evaluateAnswer(
 
   // 4. Bilingual Meaning evaluation (English & Korean) — NO unrestricted fuzzy matching (§69)
   if (exercise.evaluationMode === 'bilingual-meaning') {
-    const normSub = normalizeMeaning(submitted);
+    const hangul = /[가-힣ㄱ-ㅎㅏ-ㅣᄀ-ᇿ]/;
+    if (exercise.koGradableWarning && hangul.test(submitted)) {
+      return {status:'incorrect',requiresSelfAssess:false,suggestedRating:'Again',
+        feedbackKo:'이 의미의 한국어 풀이는 참고용입니다. 영어로 답하세요.',
+        feedbackEn:'Korean is for reference here. Answer in English.',
+        feedbackDe:'Die koreanische Übersetzung dient hier zur Orientierung. Antworte auf Englisch.'};
+    }
+    const clean = (s:string) => hangul.test(s)
+      ? normalizeUnicode(s).replace(/^~+\s*/, '').replace(/[.!?。]+$/, '').trim()
+      : normalizeMeaning(s);
+    const qualified = !hangul.test(submitted) && /[()]/.test(submitted);
+    const normSub = qualified ? submitted.toLowerCase() : clean(submitted);
     const expandedAccepted: string[] = [];
     for (const ans of exercise.expectedAnswers) {
-      const norm = normalizeMeaning(ans);
+      const norm = qualified ? normalizeUnicode(ans).toLowerCase() : clean(ans);
       if (norm) expandedAccepted.push(norm);
-      for (const piece of ans.split(/[;,/]/)) {
-        const np = normalizeMeaning(piece);
-        if (np.length >= 2) expandedAccepted.push(np);
-      }
+      // A comma, slash or semicolon can be inside a qualifying gloss.
+      // Only whole glosses and separately scoped aliases are authoritative.
     }
 
     if (expandedAccepted.includes(normSub)) {
@@ -351,7 +360,7 @@ export function evaluateAnswer(
 
     // Check learner-owned personal accepted aliases (kept strictly separate from canonical dictionary!)
     if (personalAcceptedAliases.length > 0) {
-      const personalNorms = personalAcceptedAliases.map(normalizeMeaning).filter(Boolean);
+      const personalNorms = personalAcceptedAliases.map(clean).filter(Boolean);
       if (personalNorms.includes(normSub)) {
         return {
           status: 'correct',
@@ -371,6 +380,17 @@ export function evaluateAnswer(
       }
     }
 
+    // Korean spacing can be a harmless writing variant, but is not always
+    // semantically interchangeable (못하다 vs 못 하다). Ask for self-assessment,
+    // never automatically pass a changed canonical answer on this basis alone.
+    if (hangul.test(submitted) && expandedAccepted.some(acc => hangul.test(acc) &&
+        acc.replace(/\s+/g, '') === normSub.replace(/\s+/g, ''))) {
+      return { status: 'uncertain', requiresSelfAssess: true, suggestedRating: null,
+        feedbackEn: 'Only Korean spacing differs. Confirm that the meaning is the same.',
+        feedbackKo: '띄어쓰기만 다릅니다. 뜻이 같은지 확인해 주세요.',
+        feedbackDe: 'Nur die koreanische Worttrennung unterscheidet sich. Prüfe, ob die Bedeutung gleich ist.' };
+    }
+
     // Check high-precision word-token overlap for multi-word glosses (offers honest self-assessment rather than blindly failing or blindly passing!)
     const subTokens = new Set(normSub.split(' ').filter((w) => w.length >= 2));
     let partialOverlap = false;
@@ -386,7 +406,7 @@ export function evaluateAnswer(
       }
     }
 
-    if (partialOverlap) {
+    if (partialOverlap && !qualified && !hangul.test(submitted)) {
       return {
         status: 'uncertain',
         feedbackEn: `Your answer overlaps with the reference sense ("${exercise.expectedAnswers.slice(0, 3).join('; ')}"). Compare carefully and self-assess honestly.`,
