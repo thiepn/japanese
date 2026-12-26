@@ -1,3 +1,4 @@
+import { PracticeSprint } from "../components/PracticeSprint";
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
@@ -48,6 +49,7 @@ import {
 } from '../components/retention/VocabRetentionLabs';
 
 type PracticeSubTab =
+  | 'sprint'
   | 'collocations'
   | 'scramble'
   | 'transitivity'
@@ -223,7 +225,10 @@ export const PracticeView: React.FC = () => {
   } = useKotoba();
 
   const isKo = preferences.uiLanguage === 'ko';
-  const [subTab, setSubTab] = useState<PracticeSubTab>(()=>{const tab=new URLSearchParams(location.search).get('tab');return tab&&['collocations','scramble','transitivity','leech','scenarios','fluency','listening','hanja','games','assessments','analytics'].includes(tab)?tab as PracticeSubTab:'collocations'});
+  const [subTab, setSubTab] = useState<PracticeSubTab>(()=>{const tab=new URLSearchParams(location.search).get('tab');return tab&&['sprint','collocations','scramble','transitivity','leech','scenarios','fluency','listening','hanja','games','assessments','analytics'].includes(tab)?tab as PracticeSubTab:'sprint'});
+  useEffect(()=>{ const tab=new URLSearchParams(location.search).get("tab");
+    if(tab && ['sprint','collocations','scramble','transitivity','leech','scenarios','fluency','listening','hanja','games','assessments','analytics'].includes(tab))setSubTab(tab as PracticeSubTab);
+  },[location.search]);
   const [scrambleFocusId, setScrambleFocusId] = useState<string | undefined>(undefined);
 
   useEffect(() => {
@@ -838,6 +843,7 @@ export const PracticeView: React.FC = () => {
       <div className="skill-switcher" role="group" aria-label={t.nav.practice}>
         {(
           [
+            ['sprint', isKo?'집중 연습':preferences.uiLanguage==='de'?'Übungssprint':'Practice Sprint'],
             ['collocations', isKo ? '연어 (3,307)' : 'Collocations (3,307)'],
             ['scramble', isKo ? '문장 조립' : 'Sentence Scramble'],
             ['transitivity', isKo ? '자·타동사 짝' : 'Transitivity Pairs'],
@@ -870,6 +876,7 @@ export const PracticeView: React.FC = () => {
         ))}
       </div>
 
+      {subTab === 'sprint' && <PracticeSprint/>}
       {subTab === 'scramble' && (
         <SentenceScrambleLab
           focusLexemeId={scrambleFocusId}

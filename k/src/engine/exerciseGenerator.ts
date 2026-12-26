@@ -1,3 +1,4 @@
+import { validTypedClozeExamples } from "./typedCloze";
 import type {
   ExampleSentence,
   KanjiEntry,
@@ -335,9 +336,31 @@ export function generateVocabExercise(params: {
   });
   const ex0 = rotatingGeneral.example?.senseIndex === senseIndex ? rotatingGeneral.example : undefined;
 
+  // New exact-source-form context reconstruction, using a single validated
+  // occurrence only; no generated answer or claim of exhaustive alternatives.
+  if (params.family === 'sentence-cloze-typed') {
+    const valid=validTypedClozeExamples(entry,senseIndex);
+    const example=valid.length?valid[Math.abs(seed)%valid.length]:undefined;
+    if(example){
+      const span=example.targetSpans![0];
+      const blanked=example.ja.slice(0,span.start)+'＿＿'+example.ja.slice(span.end);
+      const instruction=uiLang==='ko'?'원문의 빈칸을 일본어로 입력하세요':uiLang==='de'?'Ergänze die Lücke mit der japanischen Originalform':'Type the missing Japanese form from the source sentence';
+      const translation=uiLang==='ko'?example.ko||example.en:uiLang==='de'?example.de||example.en:example.en;
+      return {
+        id:`ex-typed-cloze-${entry.id}-s${senseIndex}-${seed}`,
+        family:'sentence-cloze-typed',evidenceClass:'production',entityType:'lexeme',entityId:entry.id,senseIndex,
+        testedAbility:'vocab-production',evaluationMode:'japanese-word',scheduledEligible:false,
+        promptMain:blanked,promptSub:[instruction,translation].filter(Boolean).join(' · '),
+        promptAudioText:example.ja,expectedAnswers:[span.surface],acceptedKanjiAnswers:[span.surface],
+        hints:[{id:'full-reveal',labelEn:'Reveal source form',labelKo:'원문 형태 보기',content:span.surface,disclosesAnswer:true}],
+        explanationEn:`${example.ja} — ${example.en??''} · Source form: ${span.surface}. Other natural completions may be possible.`,
+        explanationKo:`${example.ja} — ${example.ko||example.en||''} · 원문 형태: ${span.surface}. 다른 자연스러운 답도 가능할 수 있습니다.`
+      };
+    }
+  }
   // If sentence-cloze was requested but no clean clozeEligible example exists, fall back cleanly to meaning-mc!
   let family: ExerciseFamily =
-    params.family === 'sentence-cloze' && !clozeEx ? 'meaning-mc' : params.family;
+    params.family === 'sentence-cloze-typed' ? 'meaning-typed' : params.family === 'sentence-cloze' && !clozeEx ? 'meaning-mc' : params.family;
   let distractors: LexicalEntry[] = [];
   if (family === 'meaning-mc' || family === 'listening-mc') {
     distractors = pickDistractors(entry, pool, 3, rng, 'meaning',

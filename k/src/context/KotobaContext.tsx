@@ -1,3 +1,4 @@
+import type { LessonStyle } from "../engine/lessonMix";
 import { retainProgress } from '../engine/lessonRevision';
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import type {
@@ -123,6 +124,7 @@ export interface ActiveStudyLaunch {
   targets?: MemoryTarget[];
   practiceOnly?: boolean;
   resumeSessionId?: string;
+  lessonStyle?: LessonStyle;
 }
 
 interface KotobaContextValue {

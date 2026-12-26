@@ -1,3 +1,4 @@
+import { buildLessonMix, buildPracticeMix } from "../engine/lessonMix";
 import {useDisclosure,AssistanceNotice} from '../../../disclosure';
 import {LessonMeter,ReturnToPlan} from "../../../Learning"
 import React, { useEffect, useMemo, useRef, useState } from 'react';
@@ -36,6 +37,12 @@ import { MascotCompanion } from '../components/MascotCompanion';
 import type { EvaluationResult, ExerciseItem } from '../types/study';
 import type { AssistanceFlags, FSRSRatingName, FuriganaMode, StudySessionCheckpoint } from '../types/learner';
 
+// Audio is the prompt in listening exercises; it is an answer in reading,
+ // production and cloze exercises, so never autoplay it there.
+function audioDiscloses(item:ExerciseItem|undefined) {
+  return !!item && (item.testedAbility==="vocab-reading" || item.testedAbility==="kanji-context-reading" ||
+    item.testedAbility==="vocab-production" || item.testedAbility==="kanji-recall" || item.family.includes("cloze"));
+}
 export const StudySessionView: React.FC = () => {
   const {
     activeStudy,
@@ -68,7 +75,7 @@ export const StudySessionView: React.FC = () => {
   const [startedAt, setStartedAt] = useState(() => new Date().toISOString());
   const [items, setItems] = useState<ExerciseItem[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [practiceOnly, setPracticeOnly] = useState(Boolean(activeStudy?.practiceOnly));
+  const [practiceOnly, setPracticeOnly] = useState(Boolean(activeStudy?.practiceOnly || activeStudy?.mode==="practice-no-schedule"));
 
   // QoL study ergonomics state
   const [wrapUpOpen, setWrapUpOpen] = useState(false);
@@ -117,6 +124,10 @@ export const StudySessionView: React.FC = () => {
   });
   const [difficultIds, setDifficultIds] = useState<string[]>([]);
   const completedEventIds = React.useRef<string[]>([]);
+  const lessonEntryIds = useRef<string[]>([]);
+  const lessonRequired = useRef<number>(0);
+  const missed = useRef<string[]>([]);
+  const [queueReady,setQueueReady]=useState(false);
   const [finished, setFinished] = useState(false);
 
   // Activity reactivation re-runs effects. Keep the queue, assistance and draft.
@@ -136,6 +147,12 @@ export const StudySessionView: React.FC = () => {
         setCurrentIndex(Math.min(saved.currentIndex, saved.persistedItems.length - 1));
         setStartedAt(saved.startedAt);
         setStats(saved.stats);
+        setPracticeOnly(Boolean(saved.practiceOnly ?? (saved.mode==="practice-no-schedule" || activeStudy.practiceOnly)));
+        lessonEntryIds.current=[...new Set(saved.lessonEntryIds??activeStudy.entryIds??[])];
+        lessonRequired.current=saved.lessonRequiredItems??(saved.lessonId?lessonEntryIds.current.length*3:0);
+        missed.current=saved.difficultEntityIds??[];
+        setDifficultIds(missed.current);
+        setQueueReady(true);
         completedEventIds.current = saved.completedEventIds || [];
         setExposedEntitiesInSession(new Set(saved.exposedEntityIds || []));
         setDiscoveredEntitiesInSession(new Set(saved.discoveredEntityIds || []));
@@ -199,51 +216,16 @@ export const StudySessionView: React.FC = () => {
         }
       });
     } else if (activeStudy.mode === 'lesson' && activeStudy.entryIds?.length) {
-      // 3. Adaptive Lesson Lifecycle: Discover -> First Retrieval (enrolls into FSRS!) -> Independent Recall
-      const entries = activeStudy.entryIds
-        .map((id) => getLexemeById(id))
-        .filter((x): x is NonNullable<typeof x> => Boolean(x));
-
-      entries.forEach((entry, idx) => {
-        queue.push(
-          generateVocabExercise({
-            entry,
-            pool,
-            family: 'vocab-discover',
-            langMode: preferences.learningLanguage,
-            uiLang: preferences.uiLanguage,
-            hanjaEnabled: preferences.hanjaBridgeEnabled,
-            seed: seedBase + idx * 11,
-          })
-        );
-      });
-      entries.forEach((entry, idx) => {
-        queue.push(
-          generateVocabExercise({
-            entry,
-            pool,
-            family: idx % 2 === 0 ? 'meaning-mc' : 'sentence-cloze',
-            langMode: preferences.learningLanguage,
-            uiLang: preferences.uiLanguage,
-            hanjaEnabled: preferences.hanjaBridgeEnabled,
-            seed: seedBase + idx * 17 + 100,
-          })
-        );
-      });
-      entries.forEach((entry, idx) => {
-        const useReading = entry.constituentKanji.length > 0 && idx % 2 === 1;
-        queue.push(
-          generateVocabExercise({
-            entry,
-            pool,
-            family: useReading ? 'reading-typed' : 'production-typed',
-            langMode: preferences.learningLanguage,
-            uiLang: preferences.uiLanguage,
-            hanjaEnabled: preferences.hanjaBridgeEnabled,
-            seed: seedBase + idx * 23 + 200,
-          })
-        );
-      });
+      // Native learning stages, plus bounded non-scheduled active challenges.
+      const entries=activeStudy.entryIds.map(id=>getLexemeById(id)).filter((e):e is NonNullable<typeof e>=>Boolean(e));
+      const mixed=buildLessonMix({entries,pool,style:activeStudy.lessonStyle??"balanced",langMode:preferences.learningLanguage,uiLang:preferences.uiLanguage,hanjaEnabled:preferences.hanjaBridgeEnabled,audioAvailable,seed:seedBase});
+      queue.push(...mixed.items);
+      lessonEntryIds.current=[...new Set(activeStudy.entryIds)];
+      // If a pack was missing, don't mark the whole lesson complete.
+      lessonRequired.current=mixed.entryIds.length===lessonEntryIds.current.length?mixed.required:lessonEntryIds.current.length*3+mixed.items.length;
+    } else if(activeStudy.mode==="practice-no-schedule" && activeStudy.entryIds?.length){
+      const entries=activeStudy.entryIds.map(id=>getLexemeById(id)).filter((e):e is NonNullable<typeof e>=>Boolean(e));
+      queue.push(...buildPracticeMix({entries,pool,style:activeStudy.lessonStyle??"balanced",langMode:preferences.learningLanguage,uiLang:preferences.uiLanguage,hanjaEnabled:preferences.hanjaBridgeEnabled,audioAvailable,seed:seedBase}));
     } else if (activeStudy.entityType === 'kanji' && activeStudy.kanjiIds?.length) {
       const kObjs = activeStudy.kanjiIds
         .map((id) => contentService.kanjiById.get(id) || contentService.kanjiByLiteral.get(id))
@@ -317,6 +299,7 @@ export const StudySessionView: React.FC = () => {
     }
 
     setItems(queue);
+    setQueueReady(true);
     setCurrentIndex(0);
     cardStartRef.current = Date.now();
 
@@ -365,8 +348,7 @@ export const StudySessionView: React.FC = () => {
     }
     cardStartRef.current = Date.now();
 
-    const isReadingCard =
-      current?.testedAbility === 'vocab-reading' || current?.testedAbility === 'kanji-context-reading';
+    const isReadingCard = audioDiscloses(current);
     if (
       current &&
       audioAvailable &&
@@ -408,8 +390,7 @@ export const StudySessionView: React.FC = () => {
   const aid=useDisclosure(current?.entityId??'',(current?.testedAbility??'')+':'+(current?.senseIndex??0),memoryTargets.find(t=>t.id===current?.targetId)?.revision??sessionId,[...(current?.expectedAnswers??[]),...(current?.testedAbility.includes('reading') ? current.acceptedReadingAnswers??[] : [])])
   if (!activeStudy) return null;
 
-  const isReadingTarget =
-    current?.testedAbility === 'vocab-reading' || current?.testedAbility === 'kanji-context-reading';
+  const isReadingTarget = audioDiscloses(current);
   const existingTargetForCurrent = current
     ? memoryTargets.find(
         (m) =>
@@ -420,7 +401,7 @@ export const StudySessionView: React.FC = () => {
     : undefined;
   const isNewTargetEnrollment = Boolean(
     current &&
-      current.family !== 'vocab-discover' &&
+      current.family !== 'vocab-discover' && current.scheduledEligible && !practiceOnly &&
       (!existingTargetForCurrent || existingTargetForCurrent.revision === 0)
   );
   const isRecentLeakage = Boolean(
@@ -453,6 +434,11 @@ export const StudySessionView: React.FC = () => {
     activeTimeMs: Math.max(1000, Date.now() - new Date(startedAt).getTime()),
     queue: items.map((x) => x.entityId),
     persistedItems: items,
+    practiceOnly,
+    lessonStyle: activeStudy.lessonStyle,
+    lessonEntryIds: lessonEntryIds.current,
+    lessonRequiredItems: lessonRequired.current,
+    difficultEntityIds: missed.current,
     exposedEntityIds: Array.from(nextExposed || exposedEntitiesInSession),
     discoveredEntityIds: Array.from(nextDiscovered || discoveredEntitiesInSession),
     completedEventIds: completedEventIds.current,
@@ -463,7 +449,7 @@ export const StudySessionView: React.FC = () => {
   // The first question must be recoverable even before the first grade.
   const savedLaunch = useRef(false)
   useEffect(()=>{
-    if(savedLaunch.current || !items.length || activeStudy.resumeSessionId || !activeStudy.targets?.length || !new URLSearchParams(location.search).has('round'))return
+    if(savedLaunch.current || !items.length || activeStudy.resumeSessionId)return
     savedLaunch.current=true
     void saveSessionCheckpoint(buildCheckpoint(0,stats)).catch(()=>{savedLaunch.current=false;setCheckpointFailed(true)})
   },[items])
@@ -493,15 +479,16 @@ export const StudySessionView: React.FC = () => {
         return;
       }
       if (activeStudy.lessonId) {
+        const coreComplete=nextIdx>=lessonRequired.current && lessonEntryIds.current.every(id=>nextDiscovered.has(id));
         await markLessonProgress({
           lessonId: activeStudy.lessonId,
           level: preferences.selectedLevel,
-          status: 'completed',
-          introducedIds: activeStudy.entryIds || [],
-          recalledIds: (activeStudy.entryIds || []).filter((id) => !difficultIds.includes(id)),
+          status: coreComplete ? 'completed' : 'in-progress',
+          introducedIds: [...nextDiscovered].filter(id=>lessonEntryIds.current.includes(id)),
+          recalledIds: lessonEntryIds.current.filter(id=>nextExposed.has(id) && !missed.current.includes(id)),
           lastStepIndex: nextIdx,
           startedAt,
-          completedAt: new Date().toISOString(),
+          completedAt: coreComplete ? new Date().toISOString() : undefined,
           updatedAt: new Date().toISOString(),
         });
       }
@@ -681,7 +668,7 @@ export const StudySessionView: React.FC = () => {
       revealedWithoutAnswerOnCard
         ? 'revealed'
         : evalResult?.status === 'correct'
-          ? revealedHints.length > 0 && !answerWasLeakedOnCard
+          ? (revealedHints.length > 0 || answerWasLeakedOnCard)
             ? 'assisted'
             : 'correct'
           : evalResult?.status === 'wrong-form-right-lexeme'
@@ -702,7 +689,7 @@ export const StudySessionView: React.FC = () => {
       outcome,
       hintDisclosedAnswer: aid.check() || hintDisclosed,
       recentRelatedExposure: isRecentLeakage,
-      practiceOnly,
+      practiceOnly: practiceOnly || !current.scheduledEligible,
       requestedRating: rating,
       assistance: assistanceFlags,
       isNewTargetEnrollment,
@@ -720,7 +707,8 @@ export const StudySessionView: React.FC = () => {
     };
     setStats(nextStats);
     if ((outcome === 'incorrect' || outcome === 'revealed') && !difficultIds.includes(current.entityId)) {
-      setDifficultIds((prev) => [...prev, current.entityId]);
+      missed.current=[...new Set([...missed.current,current.entityId])];
+      setDifficultIds(missed.current);
     }
 
     const nextExposed = new Set(exposedEntitiesInSession).add(current.entityId);
@@ -1037,7 +1025,9 @@ export const StudySessionView: React.FC = () => {
     setContextCursor(0);
   }, [currentIndex]);
 
-  if (finished || items.length === 0) {
+  if(!queueReady)return <div className="jp-page" role="status">{isKo?"학습 준비 중…":preferences.uiLanguage==="de"?"Übung wird vorbereitet…":"Preparing your activities…"}</div>;
+  if(items.length===0)return <div className="jp-page"><p role="status">{isKo?"사용할 수 있는 문항이 없습니다.":preferences.uiLanguage==="de"?"Keine geeigneten Aufgaben verfügbar.":"No eligible activities available."}</p><button className="r74-return" type="button" onClick={closeStudy}>{t.study.returnToAcademy}</button></div>;
+  if (finished) {
     const minutesSpent = Math.max(1, Math.round((Date.now() - new Date(startedAt).getTime()) / 60000));
     return (
       <div className="mx-auto max-w-2xl px-4 py-10">
@@ -1086,6 +1076,7 @@ export const StudySessionView: React.FC = () => {
               {t.study.returnToAcademy}
             </button>
             <ReturnToPlan onLeave={closeStudy}/>
+            {missed.current.length>0 && <button type="button" className="r74-return" onClick={()=>{closeStudy();window.japaneseNavigate('/?module=kotoba&section=practice&tab=sprint&source=missed')}}>{isKo?"오답 집중 연습":preferences.uiLanguage==="de"?"Fehler gezielt üben":"Practice missed words"}</button>}
           </div>
         </div>
       </div>
@@ -1228,7 +1219,8 @@ export const StudySessionView: React.FC = () => {
               <input
                 type="checkbox"
                 checked={practiceOnly}
-                onChange={(e) => setPracticeOnly(e.target.checked)}
+                disabled={activeStudy.mode==="practice-no-schedule"}
+                onChange={(e) => {const value=e.target.checked;setPracticeOnly(value);void saveSessionCheckpoint({...buildCheckpoint(currentIndex,stats),practiceOnly:value}).catch(()=>setCheckpointFailed(true));}}
                 className="accent-[#27496D]"
               />
               {isKo ? '일정 미반영' : 'No-schedule'}
@@ -1248,13 +1240,8 @@ export const StudySessionView: React.FC = () => {
       <div className="rounded-xl border border-[#E5E1D9] bg-white p-6 dark:border-[#2C313E] dark:bg-[#1A1D24] sm:p-8">
         <div className="flex items-center justify-between gap-2 text-xs text-[#5C5952] dark:text-[#A4A9B4]">
           <span>
-            {current.family === 'vocab-discover'
-              ? t.study.discoverStage
-              : current.family.includes('cloze')
-                ? t.study.contextStage
-                : t.study.recallStage}{' '}
-            · {current.testedAbility}
-            {current.evidenceClass ? ` · ${current.evidenceClass}` : ''}
+            {current.family==="vocab-discover"?t.study.discoverStage:current.family==="sentence-cloze-typed"?(isKo?"문맥 직접 완성":preferences.uiLanguage==="de"?"Lückentext eintippen":"Type in context"):current.family.includes("listening")?(isKo?"듣기":preferences.uiLanguage==="de"?"Hören":"Listen"):current.family.includes("reading")?(isKo?"독음 회상":preferences.uiLanguage==="de"?"Lesung abrufen":"Reading recall"):current.family.includes("production")?(isKo?"일본어 산출":preferences.uiLanguage==="de"?"Japanisch bilden":"Japanese production"):current.family.includes("cloze")?t.study.contextStage:t.study.recallStage}
+            {!current.scheduledEligible&&current.family!=="vocab-discover"&&<span className="ml-2 text-xs">· {isKo?"보조 연습":preferences.uiLanguage==="de"?"Zusatzübung":"Supporting practice"}</span>}
           </span>
           <div className="flex items-center gap-2">
             {current.promptAudioText && (
@@ -1293,11 +1280,11 @@ export const StudySessionView: React.FC = () => {
           <div className="mt-3 rounded-lg border border-[#B57A1A]/35 bg-[#B57A1A]/10 px-3 py-2 text-xs text-[#1C1B19] dark:text-[#F2F0EC]">
             {openedDictionaryOnCard
               ? isKo
-                ? '활성 카드 중 사전 상세를 확인하여 정답이 노출되었습니다. 이번 카드는 정직한 재복습(Again)으로 기록됩니다.'
-                : 'Dictionary inspection disclosed this card while active; it will be recorded as Again for honest re-scheduling.'
+                ? '활성 카드 중 사전 상세를 확인하여 정답이 공개되었습니다. 독립 회상으로 기록되지 않습니다.'
+                : 'Dictionary inspection disclosed the answer. This cannot count as independent recall.'
               : isKo
-                ? '독음 평가 중 발음을 재생하여 독음이 노출되었습니다. 이번 카드는 Again으로 기록됩니다.'
-                : 'Playing pronunciation audio during a reading prompt disclosed the reading; it will be recorded as Again.'}
+                ? '정답 음성을 재생하여 답이 공개되었습니다. 독립 회상으로 기록되지 않습니다.'
+                : 'Playing the answer audio during this prompt disclosed the answer. It cannot count as independent recall.'}
           </div>
         )}
 
@@ -1803,9 +1790,11 @@ export const StudySessionView: React.FC = () => {
                 {!evalResult.requiresSelfAssess && (
                   <div>
                     <p className="mb-2 text-xs font-medium text-[#5C5952] dark:text-[#A4A9B4]">
-                      {practiceOnly ? t.study.practiceNoSchedule : t.study.rateMemory}
+                      {practiceOnly || !current.scheduledEligible ? t.study.practiceNoSchedule : t.study.rateMemory}
                     </p>
-                    {evalResult.status === 'incorrect' || answerWasLeakedOnCard ? (
+                    {practiceOnly || !current.scheduledEligible ? (
+                      <button type="button" className="journey-main-action w-full" onClick={()=>void handleCommitOutcome(evalResult.status==="correct"&&!answerWasLeakedOnCard?"Good":"Again")}>{isKo?"다음 활동":preferences.uiLanguage==="de"?"Nächste Aufgabe":"Continue"}</button>
+                    ) : evalResult.status === 'incorrect' || answerWasLeakedOnCard ? (
                       <button
                         type="button"
                         onClick={() => handleCommitOutcome('Again')}

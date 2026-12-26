@@ -29,6 +29,7 @@ export const EXERCISE_EVIDENCE_DESCRIPTORS: Record<ExerciseFamily, ExerciseEvide
   'reading-mc': { evidenceClass: 'recognition', isMultipleChoice: true, canAdvanceProduction: false, defaultScheduledEligible: true },
   'listening-mc': { evidenceClass: 'listening', isMultipleChoice: true, canAdvanceProduction: false, defaultScheduledEligible: true },
   'listening-dictation': { evidenceClass: 'listening', isMultipleChoice: false, canAdvanceProduction: true, defaultScheduledEligible: true },
+  'sentence-cloze-typed': { evidenceClass: 'production', isMultipleChoice: false, canAdvanceProduction: false, defaultScheduledEligible: false },
   'sentence-cloze': { evidenceClass: 'recognition', isMultipleChoice: true, canAdvanceProduction: false, defaultScheduledEligible: true },
   'collocation-mc': { evidenceClass: 'recognition', isMultipleChoice: true, canAdvanceProduction: false, defaultScheduledEligible: true },
   'contrast-mc': { evidenceClass: 'recognition', isMultipleChoice: true, canAdvanceProduction: false, defaultScheduledEligible: true },
@@ -123,6 +124,14 @@ export function classifyExerciseEvidence(params: {
     };
   }
 
+  // Exact source-form context drills are supporting practice. A different
+  // natural completion may also be valid, so never modify a due schedule.
+  if (family === 'sentence-cloze-typed') return {
+    evidenceKind: outcome === 'correct' ? 'supporting' : 'exposure',
+    evidenceClass, scheduledEligible:false, eligibleRating:null, countsAsIndependent:false,
+    reasonEn:'Context reconstruction is supporting practice only.',
+    reasonKo:'문맥 복원은 보조 연습으로만 기록됩니다.',
+  };
   // 3. Skipped without attempting retrieval -> no rating
   if (outcome === 'skipped' || outcome === 'uncertain') {
     return {

@@ -11,6 +11,7 @@ export type ExerciseFamily =
   | 'listening-mc'
   | 'listening-dictation'
   | 'sentence-cloze'
+  | 'sentence-cloze-typed'
   | 'collocation-mc'
   | 'contrast-mc'
   | 'homophone-mc'

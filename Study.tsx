@@ -753,6 +753,15 @@ export function CompassPage({ page }: { page: string }) {
       )}
       {page === "practice" && (
         <>
+          <section className="r74-lesson-intro mb-5"><p className="journey-kicker">{l("ACTIVE PRACTICE|능동 연습|AKTIVES TRAINING")}</p><h2>{l("Practice Sprint|집중 연습|Übungssprint")}</h2><p>{l("Mix active recall, context reconstruction and listening in a short native practice session. Review dates stay unchanged.|짧은 세션에서 회상·문맥·듣기를 연습하세요. 복습 일정은 바뀌지 않습니다.|Kurze Übungen mit Abruf, Kontext und Hörtraining. Wiederholungsdaten bleiben unverändert.")}</p><button type="button" className="journey-main-action mt-4" onClick={()=>go(K+"practice&tab=sprint")}>{l("Choose a challenge|연습 방식 선택|Übung wählen")}<ArrowRight size={17}/></button></section>
+          <h2>{l("Try something different|다양한 연습|Abwechslungsreich üben")}</h2>
+          <Tiles list={[
+            ["句","Sentence scramble|문장 조립|Satzpuzzle","Reconstruct real sentences|실제 문장 재구성|Echte Sätze zusammensetzen",K+"practice&tab=scramble"],
+            ["話","Branching dialogues|분기 대화|Verzweigte Dialoge","Choose responses in situations|상황에서 응답 선택|In Situationen antworten",K+"practice&tab=scenarios"],
+            ["復","Mistake rescue|오답 집중|Fehlertraining","Practice difficult items again|어려운 항목 재연습|Schwierige Wörter erneut üben",K+"practice&tab=sprint&source=missed"],
+            ["音","Sound and pitch|음성·피치|Laut und Tonhöhe","Mora, rhythm and sound|모라·리듬·소리|Moren, Rhythmus und Laute",K+"practice&tab=listening"]
+          ]}/>
+          <h2>{l("All practice areas|모든 연습 영역|Alle Übungsbereiche")}</h2>
           <Tiles list={practice} />
           <h2>{l("Guided workout|가이드 훈련|Geführtes Training")}</h2>
           <Tiles
@@ -772,7 +781,7 @@ export function CompassPage({ page }: { page: string }) {
           <Tiles list={settings.slice(0, 3)} />
           <h2>{l("Progress|진도|Fortschritt")}</h2>
           <Tiles list={settings.slice(3)} />
-          <p className="jp-status">C05.1 R74 · {l("Release candidate|출시 후보|Freigabekandidat")}</p>
+          <p className="jp-status">C05.1 R75 · {l("Release candidate|출시 후보|Freigabekandidat")}</p>
           <p className="jp-status">
             {installed && <CheckCircle2 size={16} />}
             {installed

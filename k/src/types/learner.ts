@@ -186,6 +186,11 @@ export interface StudySessionCheckpoint {
   completedAt?: string;
   activeTimeMs: number;
   queue: string[]; // item keys
+  practiceOnly?: boolean;
+  lessonStyle?: 'balanced'|'recall'|'context'|'listening';
+  lessonEntryIds?: string[];
+  lessonRequiredItems?: number;
+  difficultEntityIds?: string[];
   persistedItems?: ExerciseItem[]; // Exact serialized ExerciseItem queue for faithful reload restoration
   exposedEntityIds?: string[]; // Entities already answered/revealed in this session
   discoveredEntityIds?: string[]; // Entities seen in vocab-discover (valid for initial FSRS enrollment!)

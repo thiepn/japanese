@@ -1,3 +1,5 @@
+import { LessonStylePicker } from "../components/PracticeSprint";
+import type { LessonStyle } from "../engine/lessonMix";
 import React, { useMemo } from 'react';
 import {
   ArrowRight,
@@ -41,6 +43,7 @@ export const TodayView: React.FC = () => {
     launchStudy,
     setActiveTab,
     ensureLevelLoaded,
+    audioAvailable,
     getLexemeById,
     setActiveGoalPreset,
     setInspectedWordId,
@@ -145,6 +148,7 @@ export const TodayView: React.FC = () => {
   const [unavailable, setUnavailable] = React.useState(false)
   const [loadingReview, setLoadingReview] = React.useState(false)
   const [openingLesson,setOpeningLesson]=React.useState(false);
+  const [lessonStyle,setLessonStyle]=React.useState<LessonStyle>("balanced");
   const [lessonError,setLessonError]=React.useState(false);
   const startVocabReviews = async () => {
     if (plan.dueVocabTargets.length === 0) return;
@@ -213,6 +217,7 @@ export const TodayView: React.FC = () => {
       if (lesson) {
         launchStudy({
           mode: 'lesson',
+          lessonStyle: lessonStyle==='listening'&&!audioAvailable?'balanced':lessonStyle,
           lessonId: lesson.id,
           titleEn: `${lesson.level} · ${lesson.titleEn}`,
           titleKo: `${lesson.level} · ${lesson.titleKo}`,
@@ -247,8 +252,10 @@ export const TodayView: React.FC = () => {
       titleEn: 'Resumed Session',
       titleKo: '이어하는 학습 세션',
       resumeSessionId: interruptedSession.sessionId,
-      entryIds: interruptedSession.queue.filter((id) => !id.startsWith('kanji:')),
-      kanjiIds: interruptedSession.queue.filter((id) => id.startsWith('kanji:')),
+      practiceOnly: interruptedSession.practiceOnly ?? interruptedSession.mode==="practice-no-schedule",
+      lessonStyle: interruptedSession.lessonStyle,
+      entryIds: interruptedSession.lessonEntryIds ?? [...new Set(interruptedSession.queue.filter((id) => !id.startsWith('kanji:')))],
+      kanjiIds: [...new Set(interruptedSession.queue.filter((id) => id.startsWith('kanji:')))],
     });
   };
 
@@ -273,6 +280,7 @@ export const TodayView: React.FC = () => {
           <div>{l("02 Recall","02 기억","02 Abrufen")}<small>{l("Try an answer before revealing it.","정답을 보기 전에 답해 보세요.","Versuche eine Antwort vor dem Aufdecken.")}</small></div>
           <div>{l("03 Review","03 복습","03 Wiederholen")}<small>{l("See feedback and revisit difficult items.","피드백을 보고 어려운 항목을 복습하세요.","Feedback ansehen und Schwieriges wiederholen.")}</small></div>
         </div>}
+        {!interruptedSession&&lesson&&<><h3 className="font-semibold text-sm mt-5">{l("Choose today’s lesson style","오늘 학습 방식 선택","Wähle deinen heutigen Lernstil")}</h3><LessonStylePicker lang={preferences.uiLanguage} style={lessonStyle} select={setLessonStyle} audio={audioAvailable}/><p className="text-xs">{l("Core discovery and recall stay the same; a short extra challenge adapts to your chosen style.","기본 발견·회상은 유지되며 선택한 방식에 따라 추가 활동이 달라집니다.","Entdecken und Abrufen bleiben; eine kurze Zusatzrunde passt sich deinem Stil an.")}</p></>}
         {loadingReview&&<p role="status">{l("Loading review material…","복습 자료 불러오는 중…","Lernmaterial wird geladen…")}</p>}
         {unavailable&&<button className="r74-return" type="button" onClick={()=>void startVocabReviews()}>{l("Review content unavailable. Retry","복습 자료를 불러올 수 없습니다. 다시 시도","Lernmaterial fehlt. Erneut versuchen")}</button>}
         {lessonError&&<p role="alert">{l("Could not open this lesson. Try again.","레슨을 열 수 없습니다. 다시 시도하세요.","Lektion konnte nicht geöffnet werden. Erneut versuchen.")}</p>}
