@@ -1,4 +1,6 @@
 import contextualWords from '../engine/kanjiR69Words.json';
+import expandedContextualWords from '../engine/kanjiR76Words.json';
+import { AudioButton } from './AudioButton';
 import React, { useEffect, useMemo, useState } from 'react';
 import { CheckCircle2, AlertTriangle, Plus, Sparkles, X, Columns2 } from 'lucide-react';
 import { useKotoba } from '../context/KotobaContext';
@@ -8,6 +10,44 @@ import { recommendVocabForKanji } from '../engine/planner';
 import { getKnowledgeState } from '../engine/fsrsEngine';
 import { exploreAttestedCompounds } from '../engine/lexicalIntelligence';
 import { getKeiseiBreakdown, getVisualTwinsForKanji } from '../engine/kanjiRetention';
+
+type ContextWord = { word: string; reading: string; en: string; ko: string; de: string; phrase?: string };
+type ContextLanguage = 'en' | 'ko' | 'de';
+
+function ContextWordSection({ words, language }: { words: ContextWord[]; language: ContextLanguage }) {
+  const [revealed, setRevealed] = useState<Record<string, boolean>>({});
+  const copy = {
+    en: { title: 'Readings in real words', instructions: 'Try reading each word aloud before revealing its full reading. Use the example phrase to see it in context.', reveal: 'Reveal reading', hide: 'Hide reading', context: 'In context', note: 'Reference practice only. Whole-word readings are not rules for every use of a kanji, and these cards do not alter review schedules.' },
+    ko: { title: '단어 속 실제 읽기', instructions: '독음을 확인하기 전에 단어를 소리 내어 읽어 보세요. 예시 표현으로 문맥도 익혀 보세요.', reveal: '읽기 확인', hide: '읽기 숨기기', context: '문맥', note: '참고 연습입니다. 단어 전체의 읽기를 모든 한자 용례에 적용할 수는 없으며, 복습 일정에 영향을 주지 않습니다.' },
+    de: { title: 'Lesungen im Wortkontext', instructions: 'Lies das Wort laut, bevor du die vollständige Lesung aufdeckst. Die Beispielphrase zeigt die Verwendung im Kontext.', reveal: 'Lesung aufdecken', hide: 'Lesung verbergen', context: 'Im Kontext', note: 'Nur Referenzübung. Ganzwortlesungen sind keine allgemeinen Kanji-Regeln. Der Wiederholungsplan bleibt unverändert.' },
+  }[language];
+  return (
+    <section className="mt-5 space-y-2">
+      <h3 className="text-sm font-semibold" style={{color:'var(--ink)'}}>{copy.title}</h3>
+      <p className="text-xs" style={{color:'var(--muted)'}}>{copy.instructions}</p>
+      <div className="grid gap-3 sm:grid-cols-2">
+        {words.map(w => {
+          const key = w.word + '|' + w.reading;
+          const open = !!revealed[key];
+          return <div key={key} className="rounded-xl border p-3 space-y-2" style={{background:'var(--card)',borderColor:'var(--stroke)'}}>
+            <div lang="ja" className="font-jp text-xl font-semibold" style={{color:'var(--ink)'}}>{w.word}</div>
+            <div className="text-sm" style={{color:'var(--ink)'}}>{w[language]}</div>
+            {w.phrase && <div className="rounded-lg px-3 py-2" style={{background:'var(--paper)'}}>
+              <span className="block text-[11px]" style={{color:'var(--muted)'}}>{copy.context}</span>
+              <span lang="ja" className="font-jp text-sm" style={{color:'var(--ink)'}}>{w.phrase}</span>
+            </div>}
+            <div className="flex items-center flex-wrap gap-2">
+              <button type="button" aria-expanded={open} onClick={() => setRevealed(prev => ({...prev,[key]:!open}))}
+                className="rounded-lg border px-3 py-2 text-xs font-semibold" style={{borderColor:'var(--stroke)',color:'var(--ink)'}}>{open ? copy.hide : copy.reveal}</button>
+              {open && <><span lang="ja" className="font-jp text-sm font-semibold" style={{color:'var(--ink)'}}>{w.reading}</span><AudioButton text={w.word} reading={w.reading} compact /></>}
+            </div>
+          </div>;
+        })}
+      </div>
+      <p className="text-[11px]" style={{color:'var(--muted)'}}>{copy.note}</p>
+    </section>
+  );
+}
 
 export const KanjiDetailModal: React.FC = () => {
   const {
@@ -84,7 +124,7 @@ export const KanjiDetailModal: React.FC = () => {
   if (!inspectedKanjiLiteral || !kanji) return null;
 
   const isKo = preferences.uiLanguage === 'ko';
-  const wordExamples = (contextualWords as Record<string, {word:string;reading:string;en:string;ko:string;de:string}[]>)[kanji.literal] || [];
+  const wordExamples = [...(contextualWords as Record<string, ContextWord[]>)[kanji.literal] || [], ...(expandedContextualWords as Record<string, ContextWord[]>)[kanji.literal] || []];
   const relatedVocab = recommendVocabForKanji(kanji, contentService.vocabById, preferences.selectedLevel);
   const kanjiTargets = memoryTargets.filter((m) => m.entityId === kanji.id);
 
@@ -223,6 +263,7 @@ export const KanjiDetailModal: React.FC = () => {
           )}
         </div>
 
+        {wordExamples.length > 0 && <ContextWordSection key={kanji.literal} words={wordExamples} language={preferences.uiLanguage} />}
         {/* Keisei Phonetic-Semantic Breakdown */}
         {keisei && (() => {
           const totalFamily = keisei.regularSiblings.length + keisei.exceptionSiblings.length;
@@ -503,15 +544,6 @@ export const KanjiDetailModal: React.FC = () => {
           </div>
         </div>
 
-        {wordExamples.length > 0 && <section className="mt-5 space-y-2">
-          <h3 className="text-sm font-semibold">{isKo ? '단어 속 실제 읽기' : preferences.uiLanguage === 'de' ? 'Lesungen im Wortkontext' : 'Readings in real words'}</h3>
-          <p className="text-xs text-stone-600 dark:text-slate-400">{isKo ? '단어 전체의 읽기입니다. 한 글자의 음독·훈독을 모든 단어에 그대로 적용할 수는 없습니다.' : preferences.uiLanguage === 'de' ? 'Dies sind Ganzwortlesungen, keine Regeln für jede Verwendung des Kanji.' : 'These are whole-word readings, not rules that predict every use of the character.'}</p>
-          <div className="grid gap-2 sm:grid-cols-2">{wordExamples.map(w => <div key={w.word} className="rounded-lg border border-[#E5E1D9] dark:border-[#2C313E] p-2.5">
-            <div lang="ja" className="font-jp font-semibold">{w.word} <span className="text-xs font-normal text-stone-500">{w.reading}</span></div>
-            <div className="text-xs text-stone-600 dark:text-slate-300">{w[preferences.uiLanguage]}</div>
-          </div>)}</div>
-          <p className="text-[11px] text-stone-500">{isKo ? '참고 예시 · 자동 채점 어휘 아님' : preferences.uiLanguage === 'de' ? 'Referenzbeispiele · keine zusätzlichen bewerteten Wörter' : 'Reference examples · not additional graded vocabulary'}</p>
-        </section>}
         {/* Connected Vocabulary */}
         <div className="mt-5">
           <h3 className="text-sm font-semibold text-[#1C1B19] dark:text-[#F2F0EC]">
