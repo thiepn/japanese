@@ -188,7 +188,7 @@ export interface ContextualReturnTarget {
 
 export interface ResumableSessionCheckpoint {
   id: string;
-  kind: 'study' | 'mixed' | 'reading' | 'dialogue' | 'assessment' | 'grammar_practice';
+  kind: 'study' | 'mixed' | 'reading' | 'dialogue' | 'assessment' | 'grammar_practice' | 'grammar_review';
   updatedAt: string;
   titleEn: string;
   titleKo: string;
@@ -259,6 +259,9 @@ export interface ResumableSessionCheckpoint {
   } | null;
   /** Sentence Forge native resumable practice state, validated by its own component. */
   forgeState?: unknown;
+  grammarReviewIds?: string[];
+  grammarReviewRevisions?: Record<string,number>;
+  grammarReviewSkipped?: number;
   /** Standalone Grammar Practice continuity */
   grammarTool?:
     | 'conjugation'

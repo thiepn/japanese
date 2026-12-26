@@ -1,5 +1,6 @@
 import {useDisclosure,AssistanceNotice} from '../../../disclosure';
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useState, useRef, useEffect } from 'react';
+import { ResumableSessionCheckpoint } from '../utils/navigation';
 import {
   AlertTriangle,
   BookOpen,
@@ -16,7 +17,7 @@ import {
 } from 'lucide-react';
 import { SENTENCES_BY_ID } from '../data/sentences';
 import { GRAMMAR_ACADEMY_LESSONS } from '../data/grammarCatalog';
-import { LevelId, PersistedAppState, PracticeActivityRecord, ReviewGrade } from '../types/curriculum';
+import { ALL_LEVELS, LevelId, PersistedAppState, PracticeActivityRecord, ReviewGrade } from '../types/curriculum';
 import { StudyLaunchConfig } from './StudyView';
 import {
   getDueGrammarIds,
@@ -50,7 +51,9 @@ interface ReviewHubViewProps {
     eventId?: string,
     assistanceReasons?: string[]
   ) => void;
-  onGradeGrammar: (grammarId: string, grade: ReviewGrade, eventId?: string) => void;
+  onGradeGrammar: (grammarId: string, grade: ReviewGrade, eventId?: string) => void | boolean;
+  onSaveCheckpoint?: (checkpoint: ResumableSessionCheckpoint) => void;
+  onClearCheckpoint?: (id: string) => void;
   onUndoLastGrade: () => void;
   canUndo: boolean;
   onToggleSuspendSentence: (sentenceId: string) => void;
@@ -73,6 +76,8 @@ export const ReviewHubView: React.FC<ReviewHubViewProps> = ({
   onStartStudy,
   onGradeCard,
   onGradeGrammar,
+  onSaveCheckpoint,
+  onClearCheckpoint,
   onUndoLastGrade,
   canUndo,
   onToggleSuspendSentence,
@@ -187,23 +192,64 @@ export const ReviewHubView: React.FC<ReviewHubViewProps> = ({
     return match?.id;
   }, [initialGrammarTargetId, grammarById]);
 
-  // Active inline FSRS-4.5 Grammar Review session state
-  const [grammarSessionActive, setGrammarSessionActive] = useState(
-    Boolean(resolvedTargetLessonId)
-  );
-  const [skippedIds, setSkippedIds] = useState<string[]>([]);
-  const [revealed, setRevealed] = useState(false);
+  // Review Studio: native queues, not new scheduling rules.
+  const [reviewLevel, setReviewLevel] = useState<LevelId | 'all'>('all');
+  const [batchSize, setBatchSize] = useState(20);
+  const [sentenceFormat, setSentenceFormat] = useState<'flashcard'|'typed_recall'|'dictation'>('flashcard');
+  const sentenceBatch = dueSentencesAll.filter(s=>reviewLevel==='all'||s.level===reviewLevel);
+  const grammarBatch = dueGrammarIds.filter(id=>reviewLevel==='all'||grammarById.get(id)?.level===reviewLevel);
+  const sentenceLimit = Math.min(batchSize, appState.settings.dailyReviewCap,500);
+  const grammarLimit = Math.min(batchSize,appState.settings.dailyReviewCap);
+  const savedGrammar = appState.sessionCheckpoints?.['active-grammar-review'] as ResumableSessionCheckpoint|undefined;
+  const initialQueue = savedGrammar?.kind==='grammar_review' ? savedGrammar.grammarReviewIds || [] :
+    resolvedTargetLessonId && !appState.grammarRecords?.[resolvedTargetLessonId]?.suspended ?
+      [resolvedTargetLessonId,...dueGrammarIds.filter(id=>id!==resolvedTargetLessonId)] : [];
+  const revisionOf = (id:string)=>appState.grammarRecords?.[id]?.totalReviews??0;
+  const [queue, setQueue] = useState<string[]>(initialQueue);
+  const [revisions,setRevisions] = useState<Record<string,number>>(()=>savedGrammar?.grammarReviewRevisions||Object.fromEntries(initialQueue.map(id=>[id,revisionOf(id)])));
+  const [gradedCount,setGradedCount] = useState(savedGrammar?.completedCount||0);
+  const [skippedCount,setSkippedCount] = useState(savedGrammar?.grammarReviewSkipped||0);
+  const [grammarDraft,setGrammarDraft] = useState(savedGrammar?.draftInput||'');
+  const [sessionId,setSessionId] = useState(savedGrammar?.sessionId||crypto.randomUUID());
+  const [grammarSessionActive, setGrammarSessionActive] = useState(initialQueue.length>0);
+  const [revealed, setRevealed] = useState(Boolean(savedGrammar?.revealed));
   const [showManageSuspended, setShowManageSuspended] = useState(false);
-
-  const activeGrammarQueue = useMemo(() => {
-    const base = dueGrammarIds.filter((id) => !skippedIds.includes(id));
-    if (resolvedTargetLessonId && !skippedIds.includes(resolvedTargetLessonId)) {
-      return [resolvedTargetLessonId, ...base.filter((id) => id !== resolvedTargetLessonId)];
-    }
-    return base;
-  }, [dueGrammarIds, skippedIds, resolvedTargetLessonId]);
-
+  const [error,setError] = useState(false);
+  const commitLock = useRef<string|null>(null);
+  const runnerRef = useRef<HTMLElement|null>(null);
+  useEffect(()=>{if(grammarSessionActive)runnerRef.current?.scrollIntoView({block:'start'});},[grammarSessionActive]);
+  const activeGrammarQueue = queue.filter(id=>grammarById.has(id)&&!appState.grammarRecords?.[id]?.suspended&&revisions[id]===revisionOf(id));
   const currentGrammarId = activeGrammarQueue[0];
+  const [draftCard,setDraftCard] = useState(initialQueue[0]);
+  const lastCard = useRef(initialQueue[0]);
+  useEffect(()=>{
+    if(lastCard.current!==currentGrammarId){
+      lastCard.current=currentGrammarId;setDraftCard(currentGrammarId);
+      setGrammarDraft('');setRevealed(false);setError(false);commitLock.current=null;
+    }
+  },[currentGrammarId]);
+  const startGrammar = (ids:string[])=>{
+    if(!ids.length)return;
+    setQueue(ids);setRevisions(Object.fromEntries(ids.map(id=>[id,revisionOf(id)])));
+    setSessionId(crypto.randomUUID());setGradedCount(0);setSkippedCount(0);
+    setGrammarDraft('');setRevealed(false);setError(false);commitLock.current=null;
+    lastCard.current=ids[0];setDraftCard(ids[0]);setGrammarSessionActive(true);
+  };
+  const remainingKey=activeGrammarQueue.join('|');
+  useEffect(()=>{
+    if(!grammarSessionActive)return;
+    if(!activeGrammarQueue.length){onClearCheckpoint?.('active-grammar-review');return;}
+    const sameCard=draftCard===currentGrammarId;
+    onSaveCheckpoint?.({
+      id:'active-grammar-review',kind:'grammar_review',updatedAt:new Date().toISOString(),
+      titleEn:`Grammar review · ${activeGrammarQueue.length} remaining`,
+      titleKo:`문법 복습 · ${activeGrammarQueue.length}개 남음`,
+      titleDe:`Grammatik-Wiederholung · ${activeGrammarQueue.length} verbleibend`,
+      sessionId,grammarReviewIds:activeGrammarQueue,grammarReviewRevisions:revisions,
+      completedCount:gradedCount,grammarReviewSkipped:skippedCount,
+      draftInput:sameCard?grammarDraft:undefined,revealed:sameCard&&revealed
+    });
+  },[grammarSessionActive,remainingKey,sessionId,revisions,gradedCount,skippedCount,grammarDraft,revealed,draftCard,onSaveCheckpoint,onClearCheckpoint]);
   const currentGrammarRaw = currentGrammarId ? grammarById.get(currentGrammarId) : undefined;
   const currentGrammar = useMemo(
     () => (currentGrammarRaw ? localizeGrammarLesson(currentGrammarRaw, lang) : undefined),
@@ -226,7 +272,7 @@ export const ReviewHubView: React.FC<ReviewHubViewProps> = ({
     if(!kind)return;
     history.replaceState({...history.state,launched:true},'');
     if(kind==='sentence'&&dueSentencesAll.length)onStartStudy({mode:'daily_review',level:appState.settings.academyFocus?.sentenceCourse||appState.settings.selectedLevel});
-    if(kind==='grammar'&&dueGrammarIds.length)setGrammarSessionActive(true);
+    if(kind==='grammar'&&dueGrammarIds.length&&!savedGrammar)startGrammar(dueGrammarIds);
   },[]);
   const totalDue = dueSentencesAll.length + dueGrammarIds.length;
   const reviewCap = appState.settings.dailyReviewCap;
@@ -234,24 +280,20 @@ export const ReviewHubView: React.FC<ReviewHubViewProps> = ({
     reviewCap < 999 ? Math.min(dueSentencesAll.length, reviewCap) : dueSentencesAll.length;
 
   const handleCommitGrammarGrade = (grade: ReviewGrade) => {
-    if (!currentGrammarId) return;
-    const eventId = buildStableAttemptId(
-      'gr-'+(appState.committedReviewEventIds?.length??0),
-      todayStr,
-      currentGrammarId,
-      (currentGrammarRec?.totalReviews ?? 0) + 1
-    );
-    onGradeGrammar(currentGrammarId, aid.check()?'again':grade, eventId);
+    if (!currentGrammarId || !revealed || draftCard!==currentGrammarId || commitLock.current===currentGrammarId) return;
+    commitLock.current=currentGrammarId;
+    const eventId = buildStableAttemptId('gr-'+(appState.committedReviewEventIds?.length??0),sessionId,currentGrammarId,(currentGrammarRec?.totalReviews??0)+1);
+    const result=onGradeGrammar(currentGrammarId, aid.check()?'again':grade, eventId);
+    if(result===false){commitLock.current=null;setError(true);return;}
     aid.finish();
-    setRevealed(false);
+    setQueue(prev=>prev.filter(id=>id!==currentGrammarId));
+    setGradedCount(n=>n+1);setGrammarDraft('');setRevealed(false);
   };
-
   const handleSkipGrammar = () => {
     if (!currentGrammarId) return;
-    setSkippedIds((prev) => [...prev, currentGrammarId]);
-    setRevealed(false);
+    aid.finish();setQueue(prev=>prev.filter(id=>id!==currentGrammarId));
+    setSkippedCount(n=>n+1);setGrammarDraft('');setRevealed(false);
   };
-
   const localizeMistakeAcademy = (academy: string) => {
     if (academy === 'sentence') return t3(lang, { en: 'Sentence', ko: '문장', de: 'Satz' });
     if (academy === 'grammar') return t3(lang, { en: 'Grammar', ko: '문법', de: 'Grammatik' });
@@ -281,7 +323,7 @@ export const ReviewHubView: React.FC<ReviewHubViewProps> = ({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          {canUndo && (
+          {canUndo && !grammarSessionActive && (
             <button
               type="button"
               onClick={() => {
@@ -334,6 +376,47 @@ export const ReviewHubView: React.FC<ReviewHubViewProps> = ({
         </div>
       )}
 
+      {/* Native due-only Review Studio */}
+      <section className="rounded-2xl p-4 sm:p-5 border border-[var(--stroke)] bg-[var(--card)] space-y-4" data-testid="bunsho-review-studio">
+        <div>
+          <h2 className="font-display text-xl font-bold">{t3(lang,'Review Studio','복습 스튜디오','Wiederholungsstudio')}</h2>
+          <p className="text-sm text-[var(--muted)]">{t3(lang,'Choose a focused batch of due cards. Skipped and unselected cards remain due.','예정된 복습 중 원하는 학습량을 선택하세요. 건너뛴 항목은 계속 복습 대기 상태로 남습니다.','Wähle eine gezielte Auswahl fälliger Karten. Übersprungene und nicht ausgewählte Karten bleiben fällig.')}</p>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <label className="grid gap-1 text-xs font-semibold">{t3(lang,'Course level','과정 레벨','Kursniveau')}
+            <select className="min-h-11 p-2 rounded-xl bg-[var(--paper)] border border-[var(--stroke)]" value={reviewLevel} onChange={e=>setReviewLevel(e.target.value as LevelId|'all')}>
+              <option value="all">{t3(lang,'All levels','모든 레벨','Alle Niveaus')}</option>
+              {ALL_LEVELS.map(level=><option key={level}>{level}</option>)}
+            </select>
+          </label>
+          <label className="grid gap-1 text-xs font-semibold">{t3(lang,'Batch size','복습 분량','Sitzungsgröße')}
+            <select className="min-h-11 p-2 rounded-xl bg-[var(--paper)] border border-[var(--stroke)]" value={batchSize} onChange={e=>setBatchSize(Number(e.target.value))}>
+              {[10,20,40,999].map(n=><option key={n} value={n}>{n===999?t3(lang,'All due (up to 500)','전체 (최대 500개)','Alle (bis zu 500)'):n}</option>)}
+            </select>
+          </label>
+          <label className="grid gap-1 text-xs font-semibold">{t3(lang,'Sentence format','문장 복습 방식','Satzformat')}
+            <select className="min-h-11 p-2 rounded-xl bg-[var(--paper)] border border-[var(--stroke)]" value={sentenceFormat} onChange={e=>setSentenceFormat(e.target.value as typeof sentenceFormat)}>
+              <option value="flashcard">{t3(lang,'Meaning recall','뜻 회상','Bedeutung abrufen')}</option>
+              <option value="typed_recall">{t3(lang,'Japanese production','일본어 직접 입력','Japanisch schreiben')}</option>
+              <option value="dictation">{t3(lang,'Audio dictation','받아쓰기','Hördiktat')}</option>
+            </select>
+          </label>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button type="button" disabled={!sentenceBatch.length} onClick={()=>onStartStudy({mode:'daily_review',level:reviewLevel==='all'?appState.settings.selectedLevel:reviewLevel,practiceFormat:sentenceFormat,customSet:sentenceBatch.slice(0,sentenceLimit)})}
+            className="min-h-12 rounded-xl px-4 py-2 font-semibold bg-[var(--appearance-accent)] text-[var(--appearance-button-ink)] disabled:opacity-45">
+            {t3(lang,'Review sentences','문장 복습','Sätze wiederholen')} · {Math.min(sentenceBatch.length,sentenceLimit)}/{sentenceBatch.length}
+          </button>
+          <button type="button" disabled={!grammarBatch.length||queue.length>0&&activeGrammarQueue.length>0} onClick={()=>startGrammar(grammarBatch.slice(0,grammarLimit))}
+            className="min-h-12 rounded-xl px-4 py-2 font-semibold border border-[var(--stroke)] bg-[var(--paper)] disabled:opacity-45">
+            {t3(lang,'Review grammar','문법 복습','Grammatik wiederholen')} · {Math.min(grammarBatch.length,grammarLimit)}/{grammarBatch.length}
+          </button>
+        </div>
+        {!grammarSessionActive&&activeGrammarQueue.length>0&&<div className="flex flex-wrap gap-2 items-center">
+          <button type="button" className="rounded-xl px-4 py-2 border border-[var(--stroke)] font-semibold" onClick={()=>setGrammarSessionActive(true)}>{t3(lang,'Resume grammar batch','문법 복습 이어서','Grammatik fortsetzen')} · {activeGrammarQueue.length}</button>
+          <button type="button" className="rounded-xl px-4 py-2 text-[var(--muted)]" onClick={()=>{setQueue([]);onClearCheckpoint?.('active-grammar-review');}}>{t3(lang,'End batch without grading remaining cards','남은 항목은 평가하지 않고 종료','Sitzung ohne weitere Bewertungen beenden')}</button>
+        </div>}
+      </section>
       {/* Two Authoritative SRS Engine Summary Cards */}
       <section className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {/* Card 1: Sentence SM-2 */}
@@ -436,12 +519,8 @@ export const ReviewHubView: React.FC<ReviewHubViewProps> = ({
           </div>
           <button
             type="button"
-            disabled={dueGrammarIds.length === 0}
-            onClick={() => {
-              setSkippedIds([]);
-              setRevealed(false);
-              setGrammarSessionActive(true);
-            }}
+            disabled={dueGrammarIds.length === 0 || activeGrammarQueue.length>0}
+            onClick={() => startGrammar(dueGrammarIds)}
             className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-stone-900 dark:bg-white text-white dark:text-stone-950 hover:bg-stone-800 dark:hover:bg-stone-200 disabled:opacity-45 disabled:cursor-not-allowed transition-colors cursor-pointer"
           >
             <Sparkles className="w-3.5 h-3.5" />
@@ -511,7 +590,7 @@ export const ReviewHubView: React.FC<ReviewHubViewProps> = ({
 
       {/* Inline FSRS-4.5 Grammar Review Runner */}
       {grammarSessionActive && currentGrammar && (
-        <section className="bg-[#FCFBF7] dark:bg-[#141923] border-2 border-[#C83E2B]/40 dark:border-rose-700/50 rounded-2xl p-6 space-y-5 shadow-sm">
+        <section ref={runnerRef} className="scroll-mt-20 bg-[#FCFBF7] dark:bg-[#141923] border-2 border-[#C83E2B]/40 dark:border-rose-700/50 rounded-2xl p-4 sm:p-6 space-y-5 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E7DEC8] dark:border-slate-800">
             <div className="flex items-center gap-2 text-xs">
               <span className="font-mono-tabular font-bold text-[#C83E2B] dark:text-rose-400">
@@ -524,9 +603,9 @@ export const ReviewHubView: React.FC<ReviewHubViewProps> = ({
               <span aria-hidden="true">·</span>
               <span className="text-stone-500 dark:text-slate-400">
                 {t3(lang, {
-                  en: `${activeGrammarQueue.length} remaining · ${currentGrammar.level}`,
-                  ko: `${activeGrammarQueue.length}개 남음 · ${currentGrammar.level}`,
-                  de: `${activeGrammarQueue.length} verbleibend · ${currentGrammar.level}`,
+                  en: `${gradedCount} rated · ${activeGrammarQueue.length} remaining · ${currentGrammar.level}`,
+                  ko: `${gradedCount}개 평가 · ${activeGrammarQueue.length}개 남음 · ${currentGrammar.level}`,
+                  de: `${gradedCount} bewertet · ${activeGrammarQueue.length} verbleibend · ${currentGrammar.level}`,
                 })}
               </span>
               {currentGrammarRec?.fsrs && (
@@ -535,7 +614,8 @@ export const ReviewHubView: React.FC<ReviewHubViewProps> = ({
                 </span>
               )}
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <button type="button" className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--stroke)]" onClick={()=>setGrammarSessionActive(false)}><PauseCircle className="w-4 h-4" />{t3(lang,'Pause batch','복습 일시정지','Sitzung pausieren')}</button>
               <button
                 type="button"
                 onClick={handleSkipGrammar}
@@ -561,7 +641,7 @@ export const ReviewHubView: React.FC<ReviewHubViewProps> = ({
                 onClick={() => {
                   if (suspendDisabled) return;
                   onToggleSuspendGrammar(currentGrammar.id);
-                  setRevealed(false);
+                  handleSkipGrammar();
                 }}
                 className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold ${
                   suspendDisabled
@@ -596,8 +676,11 @@ export const ReviewHubView: React.FC<ReviewHubViewProps> = ({
             </p>
           </div>
 
-          {!revealed ? (
-            <div className="pt-2">
+          {!revealed || draftCard!==currentGrammarId ? (
+            <div className="pt-2 space-y-3">
+              <label className="block text-xs font-semibold text-[var(--muted)]">{t3(lang,'Optional recall: write the pattern or your own example before revealing','선택: 정답을 보기 전에 문형이나 자신의 예문을 입력하세요','Optional: Notiere vor dem Aufdecken das Muster oder ein eigenes Beispiel')}
+                <textarea value={draftCard===currentGrammarId?grammarDraft:''} onChange={e=>setGrammarDraft(e.target.value.slice(0,2000))} rows={3} className="mt-1 w-full rounded-xl p-3 border border-[var(--stroke)] bg-[var(--paper)] text-[var(--ink)]" lang="ja" />
+              </label>
               <button
                 type="button"
                 onClick={() => setRevealed(true)}
@@ -615,6 +698,7 @@ export const ReviewHubView: React.FC<ReviewHubViewProps> = ({
             </div>
           ) : (
             <div className="space-y-4">
+              {grammarDraft.trim()&&<div className="rounded-xl border border-[var(--stroke)] p-3 space-y-1"><div className="text-xs text-[var(--muted)] font-semibold">{t3(lang,'Your recall (self-check, not automatically graded)','나의 답안 (자동 채점이 아닌 자기 평가)','Dein Abruf (Selbstprüfung, keine automatische Bewertung)')}</div><p className="whitespace-pre-wrap break-words" lang="ja">{grammarDraft}</p></div>}
               <div className="p-4 rounded-xl bg-[#F6F1E6] dark:bg-slate-900 border border-[#DFD6C7] dark:border-slate-800 space-y-2">
                 <div className="font-jp text-lg font-bold text-stone-900 dark:text-white">
                   {currentGrammar.patternFormula}
@@ -626,18 +710,19 @@ export const ReviewHubView: React.FC<ReviewHubViewProps> = ({
                 <p className="text-sm text-stone-700 dark:text-slate-200 leading-relaxed">
                   {currentGrammar.coreExplanation}
                 </p>
-                {currentGrammar.examples[0] && (
-                  <div className="pt-2 mt-2 border-t border-[#DFD6C7] dark:border-slate-800 flex items-center justify-between gap-3">
+                <p className="text-sm text-[var(--muted)]">{currentGrammar.keyTip}</p>
+                {currentGrammar.examples.slice(0,3).map((example,i)=>(
+                  <div key={i} className="pt-2 mt-2 border-t border-[#DFD6C7] dark:border-slate-800 flex items-center justify-between gap-3">
                     <div>
                       <div className="font-jp text-base font-medium text-stone-900 dark:text-white">
-                        {currentGrammar.examples[0].japanese}
+                        {example.japanese}
                       </div>
                       <div className="text-xs text-stone-500 dark:text-slate-400">
-                        {getSentenceTranslation(currentGrammar.examples[0], lang)}
+                        {getSentenceTranslation(example, lang)}
                       </div>
                       {comparisonLang && (
                         <div className="text-[11px] text-stone-400 dark:text-slate-500 mt-0.5">
-                          {getSentenceTranslation(currentGrammar.examples[0], comparisonLang)}
+                          {getSentenceTranslation(example, comparisonLang)}
                         </div>
                       )}
                     </div>
@@ -645,7 +730,7 @@ export const ReviewHubView: React.FC<ReviewHubViewProps> = ({
                       type="button"
                       onClick={() =>
                         speakJapaneseSentence(
-                          currentGrammar.examples[0].japanese,
+                          example.japanese,
                           appState.settings.audioSpeed,
                           undefined,
                           undefined,
@@ -663,11 +748,12 @@ export const ReviewHubView: React.FC<ReviewHubViewProps> = ({
                       <Volume2 className="w-4 h-4" />
                     </button>
                   </div>
-                )}
+                ))}
               </div>
 
               {/* Honest FSRS-4.5 Rating Controls (Spec §64) */}
               <div className="space-y-2">
+                {error&&<p role="alert" className="text-sm text-red-600">{t3(lang,'Review could not be saved. Please retry.','복습을 저장하지 못했습니다. 다시 시도하세요.','Wiederholung konnte nicht gespeichert werden. Erneut versuchen.')}</p>}
                 <div className="text-[11px] text-stone-500 dark:text-slate-400">
                   {lang === 'ko' ? (
                     <>
@@ -714,7 +800,7 @@ export const ReviewHubView: React.FC<ReviewHubViewProps> = ({
                         cls: 'border-sky-300 dark:border-sky-800 text-sky-800 dark:text-sky-300 hover:bg-sky-50 dark:hover:bg-sky-950/40',
                       },
                     ]
-                  ).map((btn) => (
+                  ).filter(btn=>!aid.seen||btn.grade==='again').map((btn) => (
                     <button
                       key={btn.grade}
                       type="button"
@@ -753,9 +839,9 @@ export const ReviewHubView: React.FC<ReviewHubViewProps> = ({
               </div>
               <div className="text-xs text-emerald-800 dark:text-emerald-300">
                 {t3(lang, {
-                  en: 'All due grammar targets have been scheduled with updated stability and difficulty.',
-                  ko: '예정된 모든 문법 항목의 안정도(Stability)와 난이도(Difficulty)가 갱신되었습니다.',
-                  de: 'Alle fälligen Grammatikziele wurden mit aktualisierter Stabilität und Schwierigkeit geplant.',
+                  en: `${gradedCount} rated · ${skippedCount} skipped. Unrated items retain their existing schedule.`,
+                  ko: `${gradedCount}개 평가 · ${skippedCount}개 건너뜀. 미평가 항목은 기존 일정을 유지합니다.`,
+                  de: `${gradedCount} bewertet · ${skippedCount} übersprungen. Nicht bewertete Karten behalten ihren Zeitplan.`,
                 })}
               </div>
             </div>

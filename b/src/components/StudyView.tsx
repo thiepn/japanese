@@ -148,7 +148,7 @@ interface StudyViewProps {
     isNewCard: boolean,
     eventId?: string,
     assistanceReasons?: string[]
-  ) => void;
+  ) => void | boolean;
   onLogPracticeCard: () => void;
   onUndoLastGrade: () => void;
   canUndo: boolean;
@@ -256,6 +256,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
     appState.settings.preferredScrambleMode || 'flexible'
   );
   const [typedInput, setTypedInput] = useState<string>('');
+  const [saveError,setSaveError]=useState(false);
   const [typedResult, setTypedResult] = useState<EvaluationResult | null>(null);
   const [dictationResult, setDictationResult] = useState<DictationEvaluationResult | null>(null);
   const [dictationStrictKanji, setDictationStrictKanji] = useState<boolean>(
@@ -369,6 +370,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
     setSelectedScrambleTiles([]);
     setTypedInput('');
     setTypedResult(null);
+    setSaveError(false);
     setDictationResult(null);
     setActiveHintUsed(false);
     setActiveAssistanceReasons([]);
@@ -606,8 +608,8 @@ export const StudyView: React.FC<StudyViewProps> = ({
   const currentGrammarNote = useMemo(() => {
     if (!currentSentence) return undefined;
     const raw =
-      GRAMMAR_ACADEMY_LESSONS.find((g) => g.unitId === currentSentence.unitId) ||
-      GRAMMAR_ACADEMY_LESSONS.find((g) => g.level === currentSentence.level);
+      GRAMMAR_ACADEMY_LESSONS.find(g=>g.grammarTargetIds?.some(id=>currentSentence.grammarTargetIds?.includes(id))) ||
+      (!currentSentence.grammarTargetIds?.length ? GRAMMAR_ACADEMY_LESSONS.find(g=>g.unitId===currentSentence.unitId) : undefined);
     return raw ? localizeGrammarLesson(raw, lang) : undefined;
   }, [currentSentence, lang, packRevision]);
 
@@ -618,6 +620,13 @@ export const StudyView: React.FC<StudyViewProps> = ({
 
   const aid=useDisclosure(currentSentence?.id??'','sentence',currentSentence?appState.records[currentSentence.id]?.totalReviews??0:0,currentSentence?[currentSentence.japanese,getSentenceTranslation(currentSentence,lang)]:[])
   const currentRecord = currentSentence ? appState.records[currentSentence.id] : undefined;
+  const productionReview = studyMode==='daily_review'&&(practiceFormat==='typed_recall'||practiceFormat==='dictation');
+  const reviewAnswer = useMemo(()=>productionReview&&hasRevealedOnce&&currentSentence&&typedInput.trim()
+    ? practiceFormat==='dictation' ? evaluateJapaneseDictation(typedInput,currentSentence,{uiLanguage:lang,strictKanji:dictationStrictKanji})
+      : evaluateTypedRecall(typedInput,currentSentence,lang)
+    : null,[productionReview,hasRevealedOnce,currentSentence,typedInput,practiceFormat,lang,dictationStrictKanji]);
+  const failedProduction = productionReview&&hasRevealedOnce&&(!typedInput.trim()||reviewAnswer?.outcome==='incorrect'||(practiceFormat==='dictation'&&reviewAnswer?.outcome==='partial'));
+  const unchangedReview = aid.seen||activeHintUsed||activeAssistanceReasons.length>0;
   const intervalPreviews = useMemo(
     () => getGradeIntervalPreview(currentRecord, todayStr, lang),
     [currentRecord, todayStr, lang]
@@ -648,7 +657,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
 
   const handlePlayAudio = useCallback(
     (speedOverride?: number) => {
-      if (!currentSentence) return;
+      if (!currentSentence || (productionReview&&practiceFormat==='typed_recall'&&!hasRevealedOnce)) return;
       if (isSpeaking && speedOverride === undefined) {
         cancelSpeech();
         setIsSpeaking(false);
@@ -670,6 +679,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
     },
     [
       currentSentence,
+      productionReview,practiceFormat,hasRevealedOnce,
       isSpeaking,
       appState.settings.audioSpeed,
       appState.settings.preferredVoiceURI,
@@ -689,7 +699,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
       currentSentence &&
       cardFace === 'front' &&
       !hasRevealedOnce &&
-      (appState.settings.autoPlayAudio ||
+      ((appState.settings.autoPlayAudio && !(productionReview&&practiceFormat==='typed_recall')) ||
         practiceFormat === 'listening_first' ||
         practiceFormat === 'dictation' ||
         practiceFormat === 'listening_comprehension')
@@ -713,20 +723,21 @@ export const StudyView: React.FC<StudyViewProps> = ({
     appState.settings.autoPlayAudio,
     appState.settings.audioSpeed,
     appState.settings.preferredVoiceURI,
-    practiceFormat,
+    practiceFormat,productionReview,
   ]);
 
   const handleRevealAnswer = useCallback(() => {
+    if(productionReview&&practiceFormat==='dictation'&&!listeningInputReady&&typedInput.trim())return;
     playJapaneseChime('flip', appState.settings.soundEffectsEnabled);
     setCardFace('back');
     setHasRevealedOnce(true);
     setShowBreakdownDrawer(appState.settings.autoExpandBreakdown);
-  }, [appState.settings.autoExpandBreakdown, appState.settings.soundEffectsEnabled]);
+  }, [appState.settings.autoExpandBreakdown, appState.settings.soundEffectsEnabled,productionReview,practiceFormat,listeningInputReady,typedInput]);
 
   const handleGrade = useCallback(
     (grade: ReviewGrade) => {
-      if (!currentSentence) return;
-      if(aid.check())grade="again";
+      if (!currentSentence || !hasRevealedOnce) return;
+      if(aid.check()||failedProduction)grade="again";
       const slotKey = `${sessionIdRef.current}:${currentIndex}:${currentSentence.id}`;
       if (gradedSlotRef.current === slotKey) return;
       gradedSlotRef.current = slotKey;
@@ -754,7 +765,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
         ...(aid.check()?['reference']:[]),
         ...(activeHintUsed && !activeAssistanceReasons.includes('hint-used') ? ['hint-used'] : []),
       ];
-      onGradeCard(
+      const saved=onGradeCard(
         currentSentence.id,
         grade,
         isNew,
@@ -762,12 +773,14 @@ export const StudyView: React.FC<StudyViewProps> = ({
         effectiveAssistance.length > 0 ? effectiveAssistance : undefined
       );
 
+      if(saved===false){gradedSlotRef.current=null;setSaveError(true);return;}
+      setSaveError(false);
       aid.finish();
       sessionHistoryRef.current.push({
         queueIds: sessionQueueIds,
         index: currentIndex,
         completed: completedCount,
-        isSrsGrade: true,
+        isSrsGrade: effectiveAssistance.length===0,
       });
 
       if (grade === 'again') {
@@ -789,7 +802,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
       attemptNumber,
       activeAssistanceReasons,
       activeHintUsed,
-      aid.seen, aid.check, onGradeCard,
+      aid.seen, aid.check, onGradeCard,hasRevealedOnce,failedProduction,
       resetCardInteractiveStates,
     ]
   );
@@ -831,7 +844,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
     ]
   );
 
-  const canUndoCurrentCard = decideStudyUndoAction({
+  const canUndoCurrentCard = sessionHistoryRef.current.length>0 && decideStudyUndoAction({
     currentIndex,
     studyMode,
     canUndoGlobalSrs: canUndo,
@@ -840,6 +853,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
 
   const handleUndo = useCallback(() => {
     const peek = sessionHistoryRef.current[sessionHistoryRef.current.length - 1];
+    if(!peek)return;
     const decision = decideStudyUndoAction({
       currentIndex,
       studyMode,
@@ -1786,7 +1800,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
                     </button>
                   )}
 
-                {hasRevealedOnce && (
+                {hasRevealedOnce && !productionReview && (
                   <button
                     type="button"
                     onClick={() => {
@@ -1806,6 +1820,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
 
                 <button
                   type="button"
+                  disabled={productionReview&&practiceFormat==='typed_recall'&&!hasRevealedOnce}
                   onClick={() => handlePlayAudio()}
                   aria-label={
                     isSpeaking
@@ -1826,7 +1841,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
                   </span>
                 </button>
 
-                <CopyButton
+                {(!productionReview||hasRevealedOnce)&&<CopyButton
                   text={currentSentence.japanese}
                   size="sm"
                   testId="study-copy-japanese"
@@ -1843,7 +1858,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
                     'Japanischen Satz kopiert'
                   )}
                   className="min-h-[40px] min-w-[40px] border-transparent bg-[#EFE9DC] dark:bg-slate-800 hover:bg-[#E5DEC9] dark:hover:bg-slate-700"
-                />
+                />}
 
                 {cardFace === 'back' && currentSentence.readingKana && (
                   <CopyButton
@@ -1949,6 +1964,15 @@ export const StudyView: React.FC<StudyViewProps> = ({
                     );
                   })()}
 
+                  {productionReview&&<div className="mt-4 w-full text-left rounded-xl border border-[var(--stroke)] bg-[var(--paper)] p-4 space-y-2" data-testid="sentence-review-comparison">
+                    <div className="text-xs font-semibold text-[var(--muted)]">{t3(lang,'Your answer','나의 답안','Deine Antwort')}</div>
+                    <p className="font-jp text-lg break-words whitespace-pre-wrap" lang="ja">{typedInput.trim()||t3(lang,'No answer entered','입력한 답안 없음','Keine Antwort eingegeben')}</p>
+                    <div className="text-xs font-semibold text-[var(--muted)]">{t3(lang,'Model sentence','모범 문장','Mustersatz')}</div>
+                    <p className="font-jp text-lg font-semibold" lang="ja">{currentSentence.japanese}</p>
+                    <p className="font-jp text-sm text-[var(--muted)]" lang="ja">{currentSentence.readingKana}</p>
+                    {reviewAnswer&&<p className="text-sm">{reviewAnswer.feedback}</p>}
+                    {reviewAnswer?.outcome==='unrecognized'&&<p className="text-xs text-[var(--muted)]">{t3(lang,'A different natural translation may be valid. Compare meaning and grammar before self-rating.','다른 자연스러운 번역도 정답일 수 있습니다. 의미와 문법을 비교한 후 스스로 평가하세요.','Eine andere natürliche Übersetzung kann richtig sein. Vergleiche Bedeutung und Grammatik vor der Selbstbewertung.')}</p>}
+                  </div>}
                   {/* Reference Japanese with Particle Highlights & Click-to-Inspect */}
                   <div
                     lang="ja"
@@ -2427,7 +2451,8 @@ export const StudyView: React.FC<StudyViewProps> = ({
                       if (typedResult) setTypedResult(null);
                     }}
                     onKeyDown={(e) => {
-                      if (e.key === 'Enter' && isSafeToSubmitOnEnter(e)) {
+                      if (e.key === 'Enter' && isSafeToSubmitOnEnter(e) && e.currentTarget.value.trim()) {
+                        if(productionReview){setTypedInput(e.currentTarget.value);handleRevealAnswer();return;}
                         const res = evaluateTypedRecall(e.currentTarget.value, currentSentence, lang);
                         setTypedResult(res);
                         playJapaneseChime(res.outcome === 'correct' ? 'good' : 'again', appState.settings.soundEffectsEnabled);
@@ -2456,7 +2481,9 @@ export const StudyView: React.FC<StudyViewProps> = ({
                     <button
                       type="button"
                       data-testid="typed-recall-check"
+                      disabled={!typedInput.trim()}
                       onClick={() => {
+                        if(productionReview){handleRevealAnswer();return;}
                         const res = evaluateTypedRecall(typedInput, currentSentence, lang);
                         setTypedResult(res);
                         playJapaneseChime(res.outcome === 'correct' ? 'good' : 'again', appState.settings.soundEffectsEnabled);
@@ -2561,6 +2588,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
                     }}
                     onKeyDown={(e) => {
                       if (e.key === 'Enter' && isSafeToSubmitOnEnter(e) && listeningInputReady && !dictationResult && e.currentTarget.value.trim()) {
+                        if(productionReview){setTypedInput(e.currentTarget.value);handleRevealAnswer();return;}
                         const res = evaluateJapaneseDictation(e.currentTarget.value, currentSentence, {
                           uiLanguage: lang,
                           strictKanji: dictationStrictKanji,
@@ -2596,6 +2624,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
                       disabled={!listeningInputReady || Boolean(dictationResult) || !typedInput.trim()}
                       onClick={() => {
                         if (!listeningInputReady || dictationResult || !typedInput.trim()) return;
+                        if(productionReview){handleRevealAnswer();return;}
                         const res = evaluateJapaneseDictation(typedInput, currentSentence, {
                           uiLanguage: lang,
                           strictKanji: dictationStrictKanji,
@@ -3270,10 +3299,13 @@ export const StudyView: React.FC<StudyViewProps> = ({
 
           {/* Action / Hanko Grading Deck Below Card */}
           <div className="mt-5">
+            {saveError&&<p role="alert" className="text-sm text-red-600 mb-2">{t3(lang,'Review could not be saved. Please retry.','복습을 저장하지 못했습니다. 다시 시도하세요.','Wiederholung konnte nicht gespeichert werden. Erneut versuchen.')}</p>}
+            {hasRevealedOnce&&studyMode!=='free_practice'&&unchangedReview&&<p role="status" className="text-xs mb-2 text-[var(--muted)]">{t3(lang,'Assisted attempt: the independent review schedule stays unchanged.','도움을 받은 시도: 독립 복습 일정은 변경되지 않습니다.','Unterstützter Versuch: Der unabhängige Wiederholungsplan bleibt unverändert.')}</p>}
             {!hasRevealedOnce ? (
               <button
                 type="button"
                 onClick={handleRevealAnswer}
+                disabled={productionReview&&practiceFormat==='dictation'&&!listeningInputReady&&Boolean(typedInput.trim())}
                 className="w-full py-4 px-6 bg-stone-900 hover:bg-stone-800 dark:bg-[#C83E2B] dark:hover:bg-[#B03221] text-white font-semibold text-base rounded-xl shadow-xs transition-colors cursor-pointer"
               >
                 {practiceFormat === 'typed_recall' || practiceFormat === 'dictation'
@@ -3332,12 +3364,13 @@ export const StudyView: React.FC<StudyViewProps> = ({
                     </span>
                   </div>
                   <span className="text-xs font-mono-tabular text-stone-500 dark:text-slate-400">
-                    {intervalPreviews.again}
+                    {unchangedReview?t3(lang,'Unchanged','변경 없음','Unverändert'):intervalPreviews.again}
                   </span>
                 </button>
 
                 <button
                   type="button"
+                  disabled={failedProduction||aid.seen}
                   onClick={() => handleGrade('hard')}
                   className="py-3 px-4 bg-[#FCFBF7] dark:bg-slate-900 border border-[#DFD6C7] dark:border-slate-800 hover:border-amber-600 dark:hover:border-amber-500 rounded-xl transition-colors cursor-pointer flex flex-col items-center gap-1"
                 >
@@ -3353,12 +3386,13 @@ export const StudyView: React.FC<StudyViewProps> = ({
                     </span>
                   </div>
                   <span className="text-xs font-mono-tabular text-stone-500 dark:text-slate-400">
-                    {intervalPreviews.hard}
+                    {failedProduction||aid.seen?'—':unchangedReview?t3(lang,'Unchanged','변경 없음','Unverändert'):intervalPreviews.hard}
                   </span>
                 </button>
 
                 <button
                   type="button"
+                  disabled={failedProduction||aid.seen}
                   onClick={() => handleGrade('good')}
                   className="py-3 px-4 bg-[#FCFBF7] dark:bg-slate-900 border border-[#DFD6C7] dark:border-slate-800 hover:border-emerald-600 dark:hover:border-emerald-500 rounded-xl transition-colors cursor-pointer flex flex-col items-center gap-1"
                 >
@@ -3374,12 +3408,13 @@ export const StudyView: React.FC<StudyViewProps> = ({
                     </span>
                   </div>
                   <span className="text-xs font-mono-tabular text-stone-500 dark:text-slate-400">
-                    {intervalPreviews.good}
+                    {failedProduction||aid.seen?'—':unchangedReview?t3(lang,'Unchanged','변경 없음','Unverändert'):intervalPreviews.good}
                   </span>
                 </button>
 
                 <button
                   type="button"
+                  disabled={failedProduction||aid.seen}
                   onClick={() => handleGrade('easy')}
                   className="py-3 px-4 bg-[#FCFBF7] dark:bg-slate-900 border border-[#DFD6C7] dark:border-slate-800 hover:border-sky-600 dark:hover:border-sky-500 rounded-xl transition-colors cursor-pointer flex flex-col items-center gap-1"
                 >
@@ -3395,7 +3430,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
                     </span>
                   </div>
                   <span className="text-xs font-mono-tabular text-stone-500 dark:text-slate-400">
-                    {intervalPreviews.easy}
+                    {failedProduction||aid.seen?'—':unchangedReview?t3(lang,'Unchanged','변경 없음','Unverändert'):intervalPreviews.easy}
                   </span>
                 </button>
               </div>
@@ -3456,9 +3491,9 @@ export const StudyView: React.FC<StudyViewProps> = ({
             {studyMode === 'daily_review' && completedCount === 0
               ? t3(
                   lang,
-                  'You have completed all scheduled spaced-repetition reviews for today. You can learn new sentences or practice freely.',
-                  '오늘 예정된 간격 반복 복습을 모두 마쳤습니다. 새 문장을 배우거나 자유 연습으로 실력을 다져보세요.',
-                  'Du hast alle geplanten Wiederholungen für heute erledigt. Lerne neue Sätze oder übe frei weiter.'
+                  'No cards remain in this review batch. Other due reviews may still be available in Review Studio.',
+                  '현재 복습 묶음에 남은 항목이 없습니다. 복습 스튜디오에서 다른 예정 복습을 확인하세요.',
+                  'In dieser Sitzung sind keine Karten mehr übrig. Weitere fällige Karten findest du im Wiederholungsstudio.'
                 )
               : studyMode === 'free_practice' && totalCardsInQueue === 0
               ? t3(

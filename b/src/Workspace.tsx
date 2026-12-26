@@ -505,10 +505,10 @@ export function BunshoWorkspace({repository,section,emit,createController}:{crea
     })
   },[repository,emit])
   const handleGradeCard=useCallback((id:string,grade:ReviewGrade,isNew:boolean,eventId?:string,reasons?:string[])=>{
-    gradeController().gradeCard(id,grade,isNew,eventId,reasons)
+    return gradeController().gradeCard(id,grade,isNew,eventId,reasons).ok
   },[gradeController])
   const handleGradeGrammar=useCallback((id:string,grade:ReviewGrade,eventId?:string)=>{
-    gradeController().gradeGrammar(id,grade,eventId)
+    return gradeController().gradeGrammar(id,grade,eventId).ok
   },[gradeController])
 
   const handleToggleSuspendSentence = useCallback(
@@ -1555,6 +1555,10 @@ export function BunshoWorkspace({repository,section,emit,createController}:{crea
         setActiveScreen('practice');
         return;
       }
+      if (cp.kind === 'grammar_review') {
+        setActiveScreen('review');
+        return;
+      }
       if (cp.kind === 'grammar_practice') {
         setPracticeTab(cp.id === 'active-forge' ? 'forge' : 'grammar');
         if (cp.level) setPracticeInitLevel(cp.level);
@@ -1820,6 +1824,8 @@ export function BunshoWorkspace({repository,section,emit,createController}:{crea
         {activeScreen === 'review' && (
           <ReviewHubView
             appState={appState}
+            onSaveCheckpoint={handleSaveCheckpoint}
+            onClearCheckpoint={handleClearCheckpoint}
             onRecordPracticeActivity={handleRecordPracticeActivity}
             onStartStudy={handleStartStudy}
             onGradeCard={handleGradeCard}

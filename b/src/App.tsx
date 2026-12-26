@@ -479,7 +479,8 @@ export default function App() {
   );
 
   const handleGradeCard = useCallback(
-    (sentenceId: string, grade: ReviewGrade, isNewCard: boolean, eventId?: string) => {
+    (sentenceId: string, grade: ReviewGrade, isNewCard: boolean, eventId?: string, reasons?:string[]) => {
+      if(reasons?.length)return;
       const current = appStateRef.current;
       const currentCommitted = current.committedReviewEventIds || [];
       if (eventId && currentCommitted.includes(eventId)) {
@@ -1640,6 +1641,10 @@ export default function App() {
         setActiveScreen('practice');
         return;
       }
+      if (cp.kind === 'grammar_review') {
+        setActiveScreen('review');
+        return;
+      }
       if (cp.kind === 'grammar_practice') {
         setPracticeTab(cp.id === 'active-forge' ? 'forge' : 'grammar');
         if (cp.level) setPracticeInitLevel(cp.level);
@@ -1927,6 +1932,8 @@ export default function App() {
         {activeScreen === 'review' && (
           <ReviewHubView
             appState={appState}
+            onSaveCheckpoint={handleSaveCheckpoint}
+            onClearCheckpoint={handleClearCheckpoint}
             onRecordPracticeActivity={handleRecordPracticeActivity}
             onStartStudy={handleStartStudy}
             onGradeCard={handleGradeCard}

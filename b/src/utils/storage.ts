@@ -228,6 +228,7 @@ const VALID_CHECKPOINT_KINDS = new Set([
   'interactive_dialogue',
   'assessment',
   'grammar_practice',
+  'grammar_review',
 ]);
 
 function sanitizeSessionCheckpoint(
@@ -288,6 +289,16 @@ function sanitizeSessionCheckpoint(
     clean.sentenceIds = Array.isArray(cp.sentenceIds)
       ? cp.sentenceIds.filter((s): s is string => typeof s === 'string').slice(0, 500)
       : [];
+  }
+  if(cp.kind==='grammar_review'){
+    if(!Array.isArray(cp.grammarReviewIds)||!cp.grammarReviewRevisions||typeof cp.grammarReviewRevisions!=='object')return null;
+    const ids=[...new Set(cp.grammarReviewIds.filter((s):s is string=>typeof s==='string'&&s.length<=120))].slice(0,500);
+    const revisions=cp.grammarReviewRevisions as Record<string,unknown>;
+    clean.grammarReviewIds=ids.filter(id=>isFiniteNumber(revisions[id])&&Number(revisions[id])>=0);
+    clean.grammarReviewRevisions=Object.fromEntries((clean.grammarReviewIds as string[]).map(id=>[id,Math.floor(Number(revisions[id]))]));
+    clean.grammarReviewSkipped=isFiniteNumber(cp.grammarReviewSkipped)?Math.max(0,Math.floor(cp.grammarReviewSkipped)):0;
+    clean.draftInput=typeof cp.draftInput==='string'?cp.draftInput.slice(0,2000):'';
+    clean.revealed=cp.revealed===true;
   }
   if (cp.mixedItemIds !== undefined) {
     clean.mixedItemIds = Array.isArray(cp.mixedItemIds)
