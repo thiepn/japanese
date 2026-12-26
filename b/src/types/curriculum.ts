@@ -351,6 +351,8 @@ export interface AssessmentAttemptRecord {
   suggestedSentenceCourse?: LevelId;
   suggestedGrammarCourse?: LevelId;
   suggestedReadingCourse?: LevelId;
+  /** R86 placement stores aggregate probe evidence only, not question answers. */
+  placementEvidence?: {grammar: {level:LevelId;total:number;answered:number;correct:number}[];reading:{level:LevelId;total:number;answered:number;correct:number}[]};
   /** Bunshō 2.7 additive evidence metadata (optional for v1–v3 backup compatibility) */
   assessmentKind?: 'unit' | 'course' | 'proficiency' | 'placement';
   revision?: string;

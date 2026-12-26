@@ -310,6 +310,7 @@ export async function connect() {
         .map((x) => x.entityId),
     ).size;
     const insights = studyInsights(t, k, b);
+    const studyGoals=normalizeStudyGoals(await d.get("state",goalsKey));
     const todayInsight = insights.days[insights.days.length - 1];
     const knownMinutes = Math.floor(todayInsight.recordedMs / 60000);
     const completedToday = todayInsight.reviews.reduce((total,n)=>total+n,0);
@@ -317,9 +318,11 @@ export async function connect() {
       rows,
       all,
       plans,
-      path: learningPath(t,k,b,audio),
+      path: learningPath(t,k,b,audio,new Date(),studyGoals),
       insights,
-      studyGoals: normalizeStudyGoals(await d.get("state", goalsKey)),
+      studyGoals,
+      placement: (b.assessmentAttempts||[]).filter(x=>x.assessmentId==="multidimensional-placement")
+        .sort((a,b)=>b.completedAt.localeCompare(a.completedAt))[0]||null,
       goal: t.settings.dailyGoalMinutes,
       focus: LEARNING_GOAL_PRESETS.find(
         (p) => p.id === k.preferences.activeGoalPreset,
@@ -390,10 +393,11 @@ export async function connect() {
     }
     return cached.data;
   }
-  async function saveStudyGoals(value: StudyGoals) {
+  async function saveStudyGoals(value: Partial<StudyGoals>) {
     await flush();
-    const goals = normalizeStudyGoals(value);
-    await d.put("state", goals, goalsKey);
+    const tx=d.transaction("state","readwrite");
+    const goals=normalizeStudyGoals({...normalizeStudyGoals(await tx.store.get(goalsKey)),...value});
+    await tx.store.put(goals,goalsKey);await tx.done;
     cached = undefined;
     changed();
     return goals;

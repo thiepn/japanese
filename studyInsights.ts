@@ -6,11 +6,15 @@ import { dateKey } from "./daily";
 
 export const insightAreas:PathKind[]=["kana","vocabulary","kanji","grammar","sentences","reading","listening"];
 export const goalsKey="study-goals-r83";
-export type StudyGoals={days:number;areas:number};
+export const pathways=["balanced","conversation","reading","exam","travel"] as const;
+export type StudyPathway=typeof pathways[number];
+export type StudyGoals={days:number;areas:number;pathway?:StudyPathway;priority?:PathKind|"none"};
 export function normalizeStudyGoals(raw:unknown):StudyGoals {
   const r=raw&&typeof raw==="object"?raw as Partial<StudyGoals>:{};
   const bound=(n:unknown,f:number)=>typeof n==="number"&&Number.isInteger(n)&&n>=1&&n<=7?n:f;
-  return {days:bound(r.days,5),areas:bound(r.areas,5)};
+  return {days:bound(r.days,5),areas:bound(r.areas,5),
+    pathway:pathways.includes(r.pathway as StudyPathway)?r.pathway:"balanced",
+    priority:insightAreas.includes(r.priority as PathKind)?r.priority:"none"};
 }
 type Outcome={independent:number;otherCorrect:number;assisted:number;incorrect:number;other:number};
 export type InsightDay={

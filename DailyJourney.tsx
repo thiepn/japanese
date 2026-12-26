@@ -5,6 +5,7 @@ import { launchDailyRound } from "./RoundBar";
 import { failure } from "./repository";
 import { daily } from "./daily";
 import type {PathLane} from "./learningPath";
+import {pathReasons} from './PathwaySettings';
 import "./journey.css";
 
 type Report=Awaited<ReturnType<NonNullable<Window["japaneseHost"]>["summary"]>>;
@@ -44,7 +45,7 @@ export function DailyJourney({report, lang, resumes, paths}:{
   recommended==="repair"?l(repair!.title):recommended==="learn"?l(names[next!.kind]):l("Nice work today|오늘도 수고했어요|Gut gemacht heute");
  const sub=recommended==="resume"?l(resume[1])+" · "+l(resume[2]):
   recommended==="review"?l("Your due cards are ready in one guided review round.|복습할 카드를 하나의 세션으로 이어서 학습하세요.|Deine fälligen Karten sind in einer geführten Runde bereit."):
-  recommended==="repair"?repair!.count+" · "+l(repair!.detail):recommended==="learn"?(concrete?concrete+" · ":"")+l(instructions[next!.kind]):l("All currently recommended areas have been practiced or are complete. Choose what you want to explore next.|오늘 권장 영역을 모두 연습했거나 완료했습니다. 다음 학습을 자유롭게 선택하세요.|Alle empfohlenen Bereiche wurden heute geübt oder sind abgeschlossen. Wähle deinen nächsten Lernbereich.");
+  recommended==="repair"?repair!.count+" · "+l(repair!.detail):recommended==="learn"?(concrete?concrete+" · ":"")+(report.path.recommendations[0]?l(pathReasons[report.path.recommendations[0].reason]):l(instructions[next!.kind])):l("All currently recommended areas have been practiced or are complete. Choose what you want to explore next.|오늘 권장 영역을 모두 연습했거나 완료했습니다. 다음 학습을 자유롭게 선택하세요.|Alle empfohlenen Bereiche wurden heute geübt oder sind abgeschlossen. Wähle deinen nächsten Lernbereich.");
  return <section className="daily-journey" aria-label={l("Today’s study plan|오늘의 학습 계획|Heutiger Lernplan")}>
   <div className="journey-top"><div><p className="journey-kicker"><Target size={14}/>{l("YOUR NEXT STEP|다음 학습|DEIN NÄCHSTER SCHRITT")}</p><h2>{title}</h2><p>{sub}</p>
     <button type="button" className="journey-main-action" disabled={busy} onClick={primary}>{l(busy?"Opening…|여는 중…|Wird geöffnet…":recommended==="resume"?"Resume session|학습 이어가기|Sitzung fortsetzen":recommended==="review"?"Start / resume review|복습 시작·이어가기|Wiederholung starten/fortsetzen":recommended==="repair"?"Recover recent mistakes|최근 오답 복구|Aktuelle Fehler üben":recommended==="learn"?"Continue learning|학습 계속|Weiterlernen":"Choose a lesson|레슨 선택|Lektion wählen")}<ArrowRight size={18}/></button>

@@ -97,6 +97,7 @@ export function BunshoWorkspace({repository,section,emit,createController}:{crea
   const [activeScreen, setActiveScreen] = useState<AppScreen>(() => {
     // Explicit resume requests must not be replaced by the history entry's old screen.
     if(section==='resume')return 'today';
+    if(section==='practice'&&new URLSearchParams(location.search).get('assess')==='placement')return 'practice';
     if(restoredRoute&& !['study','workout'].includes(restoredRoute.screen))return restoredRoute.screen as AppScreen;
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search);
@@ -114,8 +115,8 @@ export function BunshoWorkspace({repository,section,emit,createController}:{crea
 
   const [learnSection, setLearnSection] = useState<LearnSectionId>(restoredRoute?.learnSection as LearnSectionId??(['grammar','reading','sentences'].includes(section)?section as LearnSectionId:'courses'));
   const [activeUnitId, setActiveUnitId] = useState<string>(restoredRoute?.activeUnitId??'a11-u01');
-  const [practiceTab, setPracticeTab] = useState<PracticeHubTab>(()=>{if(restoredRoute)return resolvePracticeTabFromHistory(restoredRoute);const tab=new URLSearchParams(location.search).get('tab');return tab&&['grammar','listening','application','mixed','forge'].includes(tab)?tab as PracticeHubTab:'sentences'});
-  const [assessmentInitTab, setAssessmentInitTab] = useState<AssessTab | undefined>(()=>new URLSearchParams(location.search).get('assess')==='1'?'units':undefined);
+  const [practiceTab, setPracticeTab] = useState<PracticeHubTab>(()=>{if(new URLSearchParams(location.search).get('assess')==='placement')return 'mixed';if(restoredRoute)return resolvePracticeTabFromHistory(restoredRoute);const tab=new URLSearchParams(location.search).get('tab');return tab&&['grammar','listening','application','mixed','forge'].includes(tab)?tab as PracticeHubTab:'sentences'});
+  const [assessmentInitTab, setAssessmentInitTab] = useState<AssessTab | undefined>(()=>new URLSearchParams(location.search).get('assess')==='placement'?'placement':new URLSearchParams(location.search).get('assess')==='1'?'units':undefined);
   const [assessmentInitUnitId, setAssessmentInitUnitId] = useState<string | undefined>(undefined);
   const [practiceInitLevel, setPracticeInitLevel] = useState<LevelId | undefined>(undefined);
 
@@ -1056,6 +1057,7 @@ export function BunshoWorkspace({repository,section,emit,createController}:{crea
   const handleSaveAssessmentAttempt = useCallback(
     (attempt: AssessmentAttemptRecord, newlyExposedIds: string[]) => {
       setAppState((prev) => {
+        if((prev.assessmentAttempts||[]).some(a=>a.id===attempt.id||(attempt.attemptSeed&&a.assessmentId===attempt.assessmentId&&a.attemptSeed===attempt.attemptSeed)))return prev;
         const exposed = Array.from(
           new Set([...(prev.exposedAssessmentItemIds || []), ...newlyExposedIds])
         );

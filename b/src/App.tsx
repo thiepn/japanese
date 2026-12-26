@@ -1151,6 +1151,7 @@ export default function App() {
   const handleSaveAssessmentAttempt = useCallback(
     (attempt: AssessmentAttemptRecord, newlyExposedIds: string[]) => {
       setAppState((prev) => {
+        if((prev.assessmentAttempts||[]).some(a=>a.id===attempt.id||(attempt.attemptSeed&&a.assessmentId===attempt.assessmentId&&a.attemptSeed===attempt.attemptSeed)))return prev;
         const exposed = Array.from(
           new Set([...(prev.exposedAssessmentItemIds || []), ...newlyExposedIds])
         );

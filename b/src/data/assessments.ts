@@ -784,64 +784,32 @@ export const PLACEMENT_QUESTIONS: PlacementQuestion[] = [
   return LEVEL_SORT_INDEX[a.bandLevel] - LEVEL_SORT_INDEX[b.bandLevel];
 });
 
-export function recommendPlacementCourses(
-  answers: Record<string, number>
-): {
-  sentenceCourse: LevelId;
-  grammarCourse: LevelId;
-  readingCourse: LevelId;
-  grammarScore: number;
-  readingScore: number;
-  grammarTotal: number;
-  readingTotal: number;
-  answeredCount: number;
-  insufficientEvidence: boolean;
-  summary: string;
-} {
-  const grammarQs = PLACEMENT_QUESTIONS.filter((q) => q.dimension === 'grammar');
-  const readingQs = PLACEMENT_QUESTIONS.filter((q) => q.dimension === 'reading');
-
-  const answeredCount = PLACEMENT_QUESTIONS.filter((q) => answers[q.id] !== undefined).length;
-  const grammarScore = grammarQs.filter((q) => answers[q.id] === q.correctIndex).length;
-  const readingScore = readingQs.filter((q) => answers[q.id] === q.correctIndex).length;
-
-  const insufficientEvidence = answeredCount < 5;
-
-  const ratioToCourse = (score: number, total: number): LevelId => {
-    const pct = total > 0 ? score / total : 0;
-    if (pct < 0.15) return 'A1.1';
-    if (pct < 0.25) return 'A1.2';
-    if (pct < 0.38) return 'A2.1';
-    if (pct < 0.5) return 'A2.2';
-    if (pct < 0.62) return 'B1.1';
-    if (pct < 0.72) return 'B1.2';
-    if (pct < 0.82) return 'B2.1';
-    if (pct < 0.9) return 'B2.2';
-    if (pct < 0.96) return 'C1.1';
-    return 'C1.2';
+export function recommendPlacementCourses(answers: Record<string, number>) {
+  const levels=Object.keys(LEVEL_SORT_INDEX) as LevelId[];
+  const isAnswered=(q:PlacementQuestion)=>Number.isInteger(answers[q.id])&&answers[q.id]>=0&&answers[q.id]<q.options.length;
+  const axis=(dimension:"grammar"|"reading")=>{
+    const qs=PLACEMENT_QUESTIONS.filter(q=>q.dimension===dimension);
+    const answered=qs.filter(isAnswered).length,correct=qs.filter(q=>isAnswered(q)&&answers[q.id]===q.correctIndex).length;
+    const probes=levels.map(level=>{
+      const group=qs.filter(q=>q.bandLevel===level);
+      return {level,total:group.length,answered:group.filter(isAnswered).length,correct:group.filter(q=>isAnswered(q)&&answers[q.id]===q.correctIndex).length};
+    });
+    // Start at the first course where evidence is incomplete or incorrect.
+    // Higher isolated successes cannot compensate for an unanswered prerequisite.
+    // An untested course is not marked failed and an unseen course is not certified.
+    const first=probes.find(p=>p.total===0||p.answered<p.total||p.correct<p.total);
+    const course=first?.level??levels[levels.length-1];
+    return {course,total:qs.length,answered,correct,probes};
   };
-
-  const grammarCourse = insufficientEvidence ? 'A1.1' : ratioToCourse(grammarScore, grammarQs.length);
-  const readingCourse = insufficientEvidence ? 'A1.1' : ratioToCourse(readingScore, readingQs.length);
-  const sentenceCourse =
-    LEVEL_SORT_INDEX[grammarCourse] <= LEVEL_SORT_INDEX[readingCourse]
-      ? grammarCourse
-      : readingCourse;
-
-  const summary = insufficientEvidence
-    ? `Insufficient evidence (${answeredCount}/${PLACEMENT_QUESTIONS.length} items answered; minimum 5 required for a diagnostic estimate). Answer at least 5 items across Grammar and Reading for a starting recommendation, or freely choose any of the 10 courses directly.`
-    : `Suggested starting points based on this ${PLACEMENT_QUESTIONS.length}-item diagnostic (${answeredCount} answered): Sentence ${sentenceCourse}, Grammar ${grammarCourse}, Reading ${readingCourse}. This is an internal starting recommendation only — all 10 courses remain freely open and you may override any focus anytime.`;
-
-  return {
-    sentenceCourse,
-    grammarCourse,
-    readingCourse,
-    grammarScore,
-    readingScore,
-    grammarTotal: grammarQs.length,
-    readingTotal: readingQs.length,
-    answeredCount,
-    insufficientEvidence,
-    summary,
-  };
+  const grammar=axis("grammar"),reading=axis("reading");
+  const answeredCount=grammar.answered+reading.answered;
+  const insufficientEvidence=answeredCount<5||grammar.answered<2||reading.answered<2;
+  const grammarCourse=insufficientEvidence?"A1.1":grammar.course;
+  const readingCourse=insufficientEvidence?"A1.1":reading.course;
+  const sentenceCourse=LEVEL_SORT_INDEX[grammarCourse]<=LEVEL_SORT_INDEX[readingCourse]?grammarCourse:readingCourse;
+  return {sentenceCourse,grammarCourse,readingCourse,grammarScore:grammar.correct,readingScore:reading.correct,
+    grammarTotal:grammar.total,readingTotal:reading.total,grammarAnswered:grammar.answered,readingAnswered:reading.answered,
+    grammarProbes:grammar.probes,readingProbes:reading.probes,answeredCount,insufficientEvidence,
+    summary:insufficientEvidence?"Answer at least five valid questions, including at least two in each dimension."
+      :"Suggested starting courses are conservative: the first level with an incorrect or unanswered probe. A small diagnostic is not proof of proficiency."};
 }

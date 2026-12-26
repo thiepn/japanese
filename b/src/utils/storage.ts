@@ -290,6 +290,13 @@ function sanitizeSessionCheckpoint(
       ? cp.sentenceIds.filter((s): s is string => typeof s === 'string').slice(0, 500)
       : [];
   }
+  if(cp.kind==='assessment'&&cp.assessmentKind==='placement'){
+    if(id!=='active-placement'||typeof cp.assessmentSeed!=='string')return null;
+    clean.assessmentSeed=cp.assessmentSeed.slice(0,200);
+    clean.assessmentAnswers=cp.assessmentAnswers&&typeof cp.assessmentAnswers==='object'?Object.fromEntries(Object.entries(cp.assessmentAnswers).filter(([key,value])=>key.length<=120&&Number.isInteger(value)&&Number(value)>=0&&Number(value)<20).slice(0,25)):{};
+    clean.exposedItemIds=Array.isArray(cp.exposedItemIds)?cp.exposedItemIds.filter((value):value is string=>typeof value==='string'&&value.length<=120).slice(0,25):[];
+    clean.currentIndex=isFiniteNumber(cp.currentIndex)?Math.max(0,Math.min(24,Math.floor(cp.currentIndex))):0;
+  }
   if(cp.kind==='grammar_review'){
     if(!Array.isArray(cp.grammarReviewIds)||!cp.grammarReviewRevisions||typeof cp.grammarReviewRevisions!=='object')return null;
     const ids=[...new Set(cp.grammarReviewIds.filter((s):s is string=>typeof s==='string'&&s.length<=120))].slice(0,500);
@@ -969,6 +976,19 @@ export function validateAndNormalizeStateObject(
             VALID_LEVELS.has(a.suggestedReadingCourse as LevelId)
               ? (a.suggestedReadingCourse as LevelId)
               : undefined,
+          placementEvidence: a.assessmentKind==='placement' && a.placementEvidence && typeof a.placementEvidence==='object' ? (() => {
+            const e=a.placementEvidence as Record<string,unknown>;
+            const axis=(value:unknown)=>{
+              if(!Array.isArray(value))return [];
+              const seen=new Set<string>();
+              return value.filter((row):row is {level:LevelId;total:number;answered:number;correct:number}=>{
+                if(!row||typeof row!=='object'||!VALID_LEVELS.has(row.level)||seen.has(row.level)||![row.total,row.answered,row.correct].every(Number.isInteger)||row.correct<0||row.answered<row.correct||row.total<row.answered||row.total>25)return false;
+                seen.add(row.level);return true;
+              }).slice(0,10).map(({level,total,answered,correct})=>({level,total,answered,correct}));
+            };
+            const grammar=axis(e.grammar),reading=axis(e.reading);
+            return grammar.length&&reading.length?{grammar,reading}:undefined;
+          })():undefined,
           attemptSeed: typeof a.attemptSeed === 'string' ? a.attemptSeed : undefined,
         });
       }

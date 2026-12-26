@@ -1,4 +1,5 @@
 import { ProgressInsights, ProgressPreview } from "./ProgressInsights";
+import { PathwaySettings,NextActivities } from "./PathwaySettings";
 import { DailyJourney } from "./DailyJourney";
 import type { PathLane, PathKind } from './learningPath';
 import { ALL_LEVELS, getBandForLevel, type LevelId } from './b/src/types/curriculum';
@@ -483,7 +484,7 @@ function UnifiedPath({report,lang}: {report:Report;lang:UiLanguage}) {
       </div>
       </details>
     </div>
-    <p className="jp-path-summary" role="status">{report.path.practiced}/{report.path.eligible} {l("available, unfinished areas practiced today|오늘 연습한 진행 중 영역|heute geübte verfügbare, offene Bereiche")}{!report.path.aligned?" · "+l("Independent course levels|과정별 레벨 다름|Unabhängige Kursniveaus"):""}{message?" · "+message:""}</p>
+    <PathwaySettings report={report} lang={lang}/><NextActivities report={report} lang={lang}/><p className="jp-path-summary" role="status">{report.path.practiced}/{report.path.eligible} {l("available, unfinished areas practiced today|오늘 연습한 진행 중 영역|heute geübte verfügbare, offene Bereiche")}{!report.path.aligned?" · "+l("Independent course levels|과정별 레벨 다름|Unabhängige Kursniveaus"):""}{message?" · "+message:""}</p>
     <details className="journey-metrics-note"><summary>{l("How progress is counted|진도 계산 방식|So wird Fortschritt gezählt")}</summary><p>{l("Today's activity counts span all levels; progress bars use each displayed course.|오늘 활동은 모든 레벨을 포함하며 진도는 표시된 과정 기준입니다.|Tagesaktivitäten umfassen alle Niveaus; Fortschritt bezieht sich auf den angezeigten Kurs.")}</p></details>
     <div className="jp-path-grid">
       {report.path.lanes.map(lane=><button className="jp-path-card" key={lane.kind} type="button" onClick={()=>go(lane.href)}>
@@ -738,6 +739,7 @@ export function CompassPage({ page }: { page: string }) {
       )}
       {page === "learn" && (
         <>
+          {data&&<PathwaySettings report={data} lang={lang}/>}
           {data?.path.next && <section className="r74-lesson-intro mb-5"><p className="journey-kicker">{l("PICK UP YOUR LEARNING PATH|학습 경로 이어가기|LERNPFAD FORTSETZEN")}</p><h2>{l(pathNames[data.path.next.kind])}{data.path.next.level?" · "+data.path.next.level:""}</h2><button className="journey-main-action" type="button" onClick={()=>go(data.path.next!.href)}>{l("Continue next activity|다음 활동 계속|Nächste Aktivität")}<ArrowRight size={16}/></button></section>}
           <Tiles list={learn} />
           <h2>{l("Study paths|학습 경로|Lernwege")}</h2>
@@ -788,7 +790,7 @@ export function CompassPage({ page }: { page: string }) {
           <Tiles list={settings.slice(0, 3)} />
           <h2>{l("Progress|진도|Fortschritt")}</h2>
           <Tiles list={[["歩","Progress & goals|진도와 목표|Fortschritt & Ziele","All academies · study history|전체 아카데미 · 학습 기록|Alle Akademien · Lernverlauf","/?view=progress"],...settings.slice(3)]} />
-          <p className="jp-status">C05.1 R85 · {l("Release candidate|출시 후보|Freigabekandidat")}</p>
+          <p className="jp-status">C05.1 R86 · {l("Release candidate|출시 후보|Freigabekandidat")}</p>
           <p className="jp-status">
             {installed && <CheckCircle2 size={16} />}
             {installed

@@ -151,13 +151,40 @@ export const AssessmentsView: React.FC<AssessmentsViewProps> = ({
   );
 
   // Multidimensional Placement state (25 held-out items)
-  const [placementAnswers, setPlacementAnswers] = useState<Record<string, number>>({});
+  const storedPlacement=appState.sessionCheckpoints?.['active-placement'] as ResumableSessionCheckpoint|undefined;
+  const savedPlacement=storedPlacement?.assessmentSeed&&!appState.assessmentAttempts?.some(a=>a.assessmentId==='multidimensional-placement'&&a.attemptSeed===storedPlacement.assessmentSeed)?storedPlacement:undefined;
+  const [placementAnswers, setPlacementAnswers] = useState<Record<string, number>>(()=>{
+    const values=savedPlacement?.assessmentAnswers||{};
+    return Object.fromEntries(PLACEMENT_QUESTIONS.filter(q=>Number.isInteger(values[q.id])&&values[q.id]>=0&&values[q.id]<q.options.length).map(q=>[q.id,values[q.id]]));
+  });
+  // Interleave grammar and reading from the lowest tested level upward.
+  const placementOrder=useMemo(()=>[...PLACEMENT_QUESTIONS].sort((a,b)=>a.bandLevel.localeCompare(b.bandLevel)||a.dimension.localeCompare(b.dimension)),[]);
+  const [placementIndex,setPlacementIndex]=useState(()=>Math.max(0,Math.min(PLACEMENT_QUESTIONS.length-1,savedPlacement?.currentIndex||0)));
+  const [placementSeen,setPlacementSeen]=useState<string[]>(()=>savedPlacement?.exposedItemIds?.filter(id=>PLACEMENT_QUESTIONS.some(q=>q.id===id))||[]);
+  const currentPlacement=placementOrder[placementIndex];
   const [placementSubmitted, setPlacementSubmitted] = useState(false);
+  const [placementFamiliar,setPlacementFamiliar]=useState(false);
   const [placementAttemptSeed, setPlacementAttemptSeed] = useState<string>(() =>
-    createAttemptSeed('placement')
+    savedPlacement?.assessmentSeed||createAttemptSeed('placement')
   );
   const [appliedToast, setAppliedToast] = useState(false);
   const submittedAttemptSeedsRef = useRef<Set<string>>(new Set());
+  useEffect(()=>{
+    if(activeTab!=="placement"||placementSubmitted)return;
+    setPlacementSeen(prev=>prev.includes(currentPlacement.id)?prev:[...prev,currentPlacement.id]);
+  },[activeTab,placementSubmitted,currentPlacement.id]);
+  useEffect(()=>{
+    if(activeTab!=="placement"||placementSubmitted||!onSaveCheckpoint)return;
+    if(storedPlacement&&!savedPlacement&&!Object.keys(placementAnswers).length&&!placementIndex){onClearCheckpoint?.('active-placement');return;}
+    if(!Object.keys(placementAnswers).length&&!placementIndex)return;
+    if(appState.assessmentAttempts?.some(x=>x.assessmentId==="multidimensional-placement"&&x.attemptSeed===placementAttemptSeed)){
+      onClearCheckpoint?.("active-placement");return;
+    }
+    const n=Object.keys(placementAnswers).length;
+    onSaveCheckpoint({id:"active-placement",kind:"assessment",assessmentKind:"placement",updatedAt:new Date().toISOString(),
+      titleEn:`Placement diagnostic (${n}/${PLACEMENT_QUESTIONS.length})`,titleKo:`레벨 진단 (${n}/${PLACEMENT_QUESTIONS.length})`,titleDe:`Einstufung (${n}/${PLACEMENT_QUESTIONS.length})`,
+      assessmentSeed:placementAttemptSeed,assessmentAnswers:placementAnswers,currentIndex:placementIndex,exposedItemIds:placementSeen});
+  },[activeTab,placementSubmitted,placementAnswers,placementIndex,placementAttemptSeed,placementSeen,onSaveCheckpoint,onClearCheckpoint]);
 
   useEffect(() => {
     if (!onSaveCheckpoint || activeTab !== 'courses' || !selectedAssessment || phase !== 'taking') {
@@ -365,15 +392,17 @@ export const AssessmentsView: React.FC<AssessmentsViewProps> = ({
   };
 
   const handleSubmitPlacement = () => {
-    if (placementSubmitted || submittedAttemptSeedsRef.current.has(placementAttemptSeed)) return;
+    if (placementSubmitted || placementRec.insufficientEvidence || submittedAttemptSeedsRef.current.has(placementAttemptSeed) || appState.assessmentAttempts?.some(x=>x.assessmentId==='multidimensional-placement'&&x.attemptSeed===placementAttemptSeed)) return;
     submittedAttemptSeedsRef.current.add(placementAttemptSeed);
     const answeredIds = PLACEMENT_QUESTIONS.filter(
       (q) => placementAnswers[q.id] !== undefined
     ).map((q) => q.id);
-    const isFamiliarRetake = answeredIds.some((id) => exposedSet.has(id));
+    const viewedIds=[...new Set([...placementSeen,...answeredIds,currentPlacement.id])];
+    const isFamiliarRetake = viewedIds.some((id) => exposedSet.has(id));setPlacementFamiliar(isFamiliarRetake);
     const totalCorrect = placementRec.grammarScore + placementRec.readingScore;
     const attempt: AssessmentAttemptRecord = {
-      id: `pl-${Date.now()}`,
+      id: `pl-${placementAttemptSeed}`,
+      assessmentKind:'placement',revision:'R86',
       assessmentId: 'multidimensional-placement',
       level: 'PLACEMENT',
       title: placementRec.insufficientEvidence
@@ -382,7 +411,7 @@ export const AssessmentsView: React.FC<AssessmentsViewProps> = ({
       completedAt: new Date().toISOString(),
       isFamiliarRetake,
       objectiveCorrect: totalCorrect,
-      objectiveTotal: PLACEMENT_QUESTIONS.length,
+      objectiveTotal: placementRec.answeredCount,
       assistanceUsed: [
         `Unassisted ${PLACEMENT_QUESTIONS.length}-item diagnostic (${placementRec.answeredCount} answered)`,
       ],
@@ -396,9 +425,10 @@ export const AssessmentsView: React.FC<AssessmentsViewProps> = ({
         ? undefined
         : placementRec.readingCourse,
       attemptSeed: placementAttemptSeed,
+      placementEvidence:{grammar:placementRec.grammarProbes,reading:placementRec.readingProbes},
     };
-    onSaveAssessmentAttempt(attempt, answeredIds);
-    setPlacementSubmitted(true);
+    onSaveAssessmentAttempt(attempt, viewedIds);
+    setPlacementSubmitted(true);onClearCheckpoint?.('active-placement');
   };
 
   return (
@@ -1378,9 +1408,9 @@ export const AssessmentsView: React.FC<AssessmentsViewProps> = ({
               </h2>
               <p className="mt-1 text-xs text-stone-600 dark:text-slate-400">
                 {t3(lang, {
-                  en: `${PLACEMENT_QUESTIONS.length} held-out items spanning A1.1–C1.2 probing Grammar/Syntax (${placementRec.grammarTotal}) and Reading Comprehension (${placementRec.readingTotal}) separately. Answer at least 5 items for a diagnostic recommendation (fewer returns “Insufficient evidence”). Never locks access to any course and never certifies official CEFR or JLPT level.`,
-                  ko: `A1.1–C1.2 전 범위에 걸친 ${PLACEMENT_QUESTIONS.length}개 비공개 문항으로 문법·구문(${placementRec.grammarTotal}문항)과 독해력(${placementRec.readingTotal}문항)을 분리 진단합니다. 유효한 추천을 위해 최소 5문항 이상 응답해 주세요(5문항 미만은 ‘근거 부족’으로 표시됩니다). 어떤 코스도 잠그지 않으며 공식 CEFR·JLPT 인증이 아닙니다.`,
-                  de: `${PLACEMENT_QUESTIONS.length} unabhängige Aufgaben über A1.1–C1.2, die Grammatik/Syntax (${placementRec.grammarTotal}) und Leseverständnis (${placementRec.readingTotal}) getrennt prüfen. Beantworte mindestens 5 Aufgaben für eine Empfehlung. Kein Kurs wird gesperrt und es handelt sich nicht um ein offizielles GER-/JLPT-Zertifikat.`,
+                  en: `${PLACEMENT_QUESTIONS.length} held-out items spanning A1.1–C1.2 probing Grammar/Syntax (${placementRec.grammarTotal}) and Reading Comprehension (${placementRec.readingTotal}) separately. Answer at least five, including two per dimension. Unanswered probes are not wrong answers. Never locks access to any course and never certifies official CEFR or JLPT level.`,
+                  ko: `A1.1–C1.2 전 범위에 걸친 ${PLACEMENT_QUESTIONS.length}개 비공개 문항으로 문법·구문(${placementRec.grammarTotal}문항)과 독해력(${placementRec.readingTotal}문항)을 분리 진단합니다. 영역별 최소 2문항, 총 최소 5문항에 답하세요. 미응답은 오답이 아닙니다. 어떤 코스도 잠그지 않으며 공식 CEFR·JLPT 인증이 아닙니다.`,
+                  de: `${PLACEMENT_QUESTIONS.length} unabhängige Aufgaben über A1.1–C1.2, die Grammatik/Syntax (${placementRec.grammarTotal}) und Leseverständnis (${placementRec.readingTotal}) getrennt prüfen. Beantworte mindestens fünf Aufgaben, davon zwei je Bereich. Ausgelassene Aufgaben zählen nicht als falsch. Kein Kurs wird gesperrt und es handelt sich nicht um ein offizielles GER-/JLPT-Zertifikat.`,
                 })}
               </p>
             </div>
@@ -1388,7 +1418,11 @@ export const AssessmentsView: React.FC<AssessmentsViewProps> = ({
 
           {!placementSubmitted ? (
             <div className="space-y-4">
-              {PLACEMENT_QUESTIONS.map((q, idx) => {
+              <div className="space-y-2" data-testid="placement-stepper">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-sm"><strong>{placementIndex+1}/{PLACEMENT_QUESTIONS.length}</strong><span>{t3(lang,'Answered','응답','Beantwortet')} {placementRec.answeredCount}/{PLACEMENT_QUESTIONS.length}</span></div>
+                <progress className="w-full h-2 accent-[var(--appearance-accent)]" max={PLACEMENT_QUESTIONS.length} value={placementRec.answeredCount} aria-label={t3(lang,'Answered questions','응답한 문항','Beantwortete Aufgaben')}/>
+              </div>
+              {[currentPlacement].map((q) => {const idx=placementIndex;
                 const locQ = localizePlacementQuestion(q, lang);
                 return (
                   <div
@@ -1430,7 +1464,8 @@ export const AssessmentsView: React.FC<AssessmentsViewProps> = ({
                               [q.id]: opt.logicalIndex,
                             }))
                           }
-                          className={`p-2.5 rounded-xl border text-left text-xs font-medium cursor-pointer ${
+                          aria-pressed={placementAnswers[q.id]===opt.logicalIndex}
+                          className={`min-h-12 p-3 rounded-xl border text-left text-sm font-medium cursor-pointer ${
                             placementAnswers[q.id] === opt.logicalIndex
                               ? 'bg-[#C83E2B] text-white border-[#C83E2B]'
                               : 'bg-white dark:bg-slate-950 border-[#DFD6C7] dark:border-slate-700 text-stone-800 dark:text-slate-200 hover:bg-[#EFE9DC]'
@@ -1443,11 +1478,20 @@ export const AssessmentsView: React.FC<AssessmentsViewProps> = ({
                   </div>
                 );
               })}
+              <div className="flex flex-wrap items-center gap-2">
+                <button type="button" disabled={placementIndex===0} onClick={()=>setPlacementIndex(n=>n-1)} className="px-4 min-h-11 rounded-xl border border-[var(--stroke)] disabled:opacity-40">{t3(lang,'Previous','이전','Zurück')}</button>
+                <button type="button" disabled={placementIndex===PLACEMENT_QUESTIONS.length-1} onClick={()=>setPlacementIndex(n=>n+1)} className="px-4 min-h-11 rounded-xl border border-[var(--stroke)] disabled:opacity-40">{placementAnswers[currentPlacement.id]===undefined?t3(lang,'Skip for now','일단 건너뛰기','Vorerst überspringen'):t3(lang,'Next','다음','Weiter')}</button>
+                {placementAnswers[currentPlacement.id]!==undefined&&<button type="button" className="min-h-11 px-3 text-[var(--muted)]" onClick={()=>setPlacementAnswers(prev=>{const next={...prev};delete next[currentPlacement.id];return next;})}>{t3(lang,'Clear answer','답변 지우기','Antwort löschen')}</button>}
+              </div>
+              <div className="flex flex-wrap gap-1" aria-label={t3(lang,'Question navigation','문항 이동','Aufgabennavigation')}>
+                {placementOrder.map((q,i)=><button type="button" aria-label={`${t3(lang,'Question','문항','Frage')} ${i+1} · ${q.bandLevel} · ${q.dimension==='grammar'?t3(lang,'Grammar','문법','Grammatik'):t3(lang,'Reading','독해','Lesen')} ${placementAnswers[q.id]!==undefined?t3(lang,'answered','응답함','beantwortet'):t3(lang,'unanswered','미응답','offen')}`} aria-current={i===placementIndex?'step':undefined} key={q.id} onClick={()=>setPlacementIndex(i)} className={`w-10 h-10 rounded-lg border ${i===placementIndex?'border-[var(--appearance-accent)] ring-1 ring-[var(--appearance-accent)]':'border-[var(--stroke)]'} ${placementAnswers[q.id]!==undefined?'bg-[var(--tint)] font-bold':'bg-[var(--paper)]'}`}>{i+1}</button>)}
+              </div>
               <div className="flex flex-wrap items-center gap-3">
                 <button
                   type="button"
+                  disabled={placementRec.insufficientEvidence}
                   onClick={handleSubmitPlacement}
-                  className="px-5 py-2.5 rounded-xl bg-[#C83E2B] hover:bg-[#B13524] text-white text-sm font-semibold cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl bg-[#C83E2B] hover:bg-[#B13524] text-white text-sm font-semibold cursor-pointer disabled:opacity-45"
                 >
                   {t3(lang, {
                     en: `Compute Suggested Starting Courses (${placementRec.answeredCount}/${PLACEMENT_QUESTIONS.length})`,
@@ -1455,12 +1499,12 @@ export const AssessmentsView: React.FC<AssessmentsViewProps> = ({
                     de: `Empfohlene Startkurse berechnen (${placementRec.answeredCount}/${PLACEMENT_QUESTIONS.length})`,
                   })}
                 </button>
-                {placementRec.answeredCount < 5 && (
+                {placementRec.insufficientEvidence && (
                   <span className="text-xs text-amber-800 dark:text-amber-300">
                     {t3(lang, {
-                      en: 'Answer at least 5 items for a valid estimate (submitting fewer reports “Insufficient evidence”).',
-                      ko: '유효한 진단을 위해 최소 5문항 이상 응답하세요 (미만 제출 시 ‘근거 부족’으로 표시됩니다).',
-                      de: 'Beantworte mindestens 5 Aufgaben für eine gültige Einschätzung (darunter wird „Unzureichende Daten“ gemeldet).',
+                      en: 'Answer at least five items, with at least two grammar and two reading answers.',
+                      ko: '최소 문법 2문항, 독해 2문항 포함 총 5문항 이상 응답하세요.',
+                      de: 'Mindestens fünf Antworten, davon zwei Grammatik- und zwei Leseaufgaben.',
                     })}
                   </span>
                 )}
@@ -1520,8 +1564,8 @@ export const AssessmentsView: React.FC<AssessmentsViewProps> = ({
                   <p className="text-xs text-stone-700 dark:text-slate-300">
                     {t3(lang, {
                       en: placementRec.summary,
-                      ko: `총 ${placementRec.answeredCount}/${PLACEMENT_QUESTIONS.length}문항 응답 결과(문법 ${placementRec.grammarScore}/${placementRec.grammarTotal}, 독해 ${placementRec.readingScore}/${placementRec.readingTotal})를 바탕으로 세 학당의 권장 시작 코스를 제안합니다. 공식 CEFR·JLPT 인증이 아니며 모든 코스는 자유롭게 이용할 수 있습니다.`,
-                      de: `Basierend auf ${placementRec.answeredCount}/${PLACEMENT_QUESTIONS.length} Antworten (Grammatik ${placementRec.grammarScore}/${placementRec.grammarTotal}, Lesen ${placementRec.readingScore}/${placementRec.readingTotal}) werden diese Startkurse empfohlen. Kein offizielles GER-/JLPT-Zertifikat; alle Kurse bleiben frei zugänglich.`,
+                      ko: '오답 또는 미응답 진단 항목이 처음 나타나는 과정부터 시작하도록 보수적으로 추천합니다. 소수 문항으로 능력 수준을 인증할 수 없습니다.',
+                      de: 'Empfohlen wird konservativ die erste Stufe mit einer falschen oder unbeantworteten Probe. Wenige Aufgaben belegen kein Sprachniveau.',
                     })}
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
@@ -1540,9 +1584,9 @@ export const AssessmentsView: React.FC<AssessmentsViewProps> = ({
                     <div className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-[#DFD6C7] dark:border-slate-800">
                       <div className="text-[11px] text-stone-500">
                         {t3(lang, {
-                          en: `Grammar Focus (${placementRec.grammarScore}/${placementRec.grammarTotal})`,
-                          ko: `문법 집중 (${placementRec.grammarScore}/${placementRec.grammarTotal})`,
-                          de: `Grammatikfokus (${placementRec.grammarScore}/${placementRec.grammarTotal})`,
+                          en: `Grammar Focus (${placementRec.grammarScore}/${placementRec.grammarAnswered} correct)`,
+                          ko: `문법 집중 (${placementRec.grammarScore}/${placementRec.grammarAnswered} 정답)`,
+                          de: `Grammatikfokus (${placementRec.grammarScore}/${placementRec.grammarAnswered} richtig)`,
                         })}
                       </div>
                       <div className="font-mono-tabular text-xl font-bold text-[#C83E2B] dark:text-rose-400">
@@ -1552,9 +1596,9 @@ export const AssessmentsView: React.FC<AssessmentsViewProps> = ({
                     <div className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-[#DFD6C7] dark:border-slate-800">
                       <div className="text-[11px] text-stone-500">
                         {t3(lang, {
-                          en: `Reading Focus (${placementRec.readingScore}/${placementRec.readingTotal})`,
-                          ko: `독해 집중 (${placementRec.readingScore}/${placementRec.readingTotal})`,
-                          de: `Lesefokus (${placementRec.readingScore}/${placementRec.readingTotal})`,
+                          en: `Reading Focus (${placementRec.readingScore}/${placementRec.readingAnswered} correct)`,
+                          ko: `독해 집중 (${placementRec.readingScore}/${placementRec.readingAnswered} 정답)`,
+                          de: `Lesefokus (${placementRec.readingScore}/${placementRec.readingAnswered} richtig)`,
                         })}
                       </div>
                       <div className="font-mono-tabular text-xl font-bold text-[#C83E2B] dark:text-rose-400">
@@ -1562,6 +1606,13 @@ export const AssessmentsView: React.FC<AssessmentsViewProps> = ({
                       </div>
                     </div>
                   </div>
+                  <div className="overflow-x-auto rounded-xl border border-[var(--stroke)]" data-testid="placement-evidence">
+                    <table className="w-full text-sm text-left"><thead><tr><th className="p-2">{t3(lang,'Course','과정','Kurs')}</th><th className="p-2">{t3(lang,'Grammar','문법','Grammatik')}</th><th className="p-2">{t3(lang,'Reading','독해','Lesen')}</th></tr></thead>
+                      <tbody>{placementRec.grammarProbes.map((g,i)=>{const r=placementRec.readingProbes[i];return <tr key={g.level} className="border-t border-[var(--stroke)]"><th className="p-2">{g.level}</th>{[g,r].map((p,j)=><td key={j} className="p-2">{p.answered?`${p.correct}/${p.answered} ${t3(lang,'correct','정답','richtig')}`:t3(lang,'Not tested','미진단','Nicht geprüft')} {p.answered<p.total&&<span className="text-[var(--muted)]">· {p.total-p.answered} {t3(lang,'unanswered','미응답','offen')}</span>}</td>)}</tr>})}</tbody>
+                    </table>
+                  </div>
+                  <p className="text-sm text-[var(--muted)]">{t3(lang,'Sentence focus is inferred from the lower grammar/reading recommendation. Kana, vocabulary, kanji, speaking and listening were not independently measured.','문장 단계는 문법·독해 중 낮은 추천을 기준으로 합니다. 가나, 어휘, 한자, 말하기, 듣기는 별도 측정하지 않았습니다.','Das Satzniveau folgt der niedrigeren Empfehlung aus Grammatik/Lesen. Kana, Wortschatz, Kanji, Sprechen und Hören wurden nicht eigenständig gemessen.')}</p>
+                  {placementFamiliar&&<p className="text-sm text-[var(--muted)]">{t3(lang,'Previously seen questions may inflate the estimate.','기존에 본 문항은 추정치를 높일 수 있습니다.','Bereits bekannte Aufgaben können die Empfehlung verzerren.')}</p>}
                   <div className="flex flex-wrap items-center gap-2 pt-2">
                     <button
                       type="button"
@@ -1585,7 +1636,7 @@ export const AssessmentsView: React.FC<AssessmentsViewProps> = ({
                       type="button"
                       onClick={() => {
                         setPlacementSubmitted(false);
-                        setPlacementAnswers({});
+                        setPlacementAnswers({});setPlacementSeen([]);setPlacementIndex(0);
                         setPlacementAttemptSeed(createAttemptSeed('placement'));
                         setAppliedToast(false);
                       }}

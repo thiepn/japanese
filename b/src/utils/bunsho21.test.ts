@@ -248,14 +248,14 @@ test('Bunsho 2.1 Held-Out Assessments cover 112 Unit Checks (224 items), 10 Cour
     assert.equal(studyTexts.has(q.prompt.trim()), false, `Placement text leak: ${q.id}`);
   }
 
-  // Placement diagnostic §44 Insufficient Evidence guard (< 5 answers vs >= 5 answers)
+  // Placement diagnostic R86 requires evidence from both dimensions
   const fourAnswers: Record<string, number> = {};
   for (const q of PLACEMENT_QUESTIONS.slice(0, 4)) fourAnswers[q.id] = q.correctIndex;
   assert.equal(recommendPlacementCourses(fourAnswers).insufficientEvidence, true);
 
   const fiveAnswers: Record<string, number> = {};
   for (const q of PLACEMENT_QUESTIONS.slice(0, 5)) fiveAnswers[q.id] = q.correctIndex;
-  assert.equal(recommendPlacementCourses(fiveAnswers).insufficientEvidence, false);
+  assert.equal(recommendPlacementCourses(fiveAnswers).insufficientEvidence, true);
 });
 
 test('Live CURRICULUM_MANIFEST accurately reconciles runtime inventories without stale claims', () => {

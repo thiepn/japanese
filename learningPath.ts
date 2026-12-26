@@ -1,3 +1,4 @@
+import type { StudyGoals,StudyPathway } from "./studyInsights";
 import { adaptiveRecovery } from './adaptiveRecovery';
 import { normalizeListeningProgress } from './b/src/utils/listeningProgress';
 import index from "./path-index.generated.json";
@@ -18,7 +19,15 @@ const grammarById=Object.fromEntries(grammar.map(g=>[g.id,g]));
 const goals=["kana","vocabulary","kanji","grammar","sentences","reading","listening"] as const;
 const date=(value?:string)=>{if(!value)return ""; if(/^\d{4}-\d{2}-\d{2}$/.test(value))return value;const parsed=new Date(value);return Number.isFinite(parsed.getTime())?dateKey(parsed):""};
 const matches=(a:string[],b:string[])=>{const members=new Set(b);return a.length===members.size&&a.every(x=>members.has(x));};
-export function learningPath(t:Foundations,k:FullLearnerSnapshot,b:PersistedAppState,audio:boolean,now=new Date()) {
+export const pathwayWeights:Record<StudyPathway,Partial<Record<PathKind,number>>>={
+  balanced:{},
+  conversation:{sentences:5,listening:5,vocabulary:3,grammar:2},
+  reading:{reading:6,kanji:5,vocabulary:3,grammar:2},
+  exam:{grammar:5,reading:4,vocabulary:4,kanji:3,listening:3},
+  travel:{listening:5,sentences:5,vocabulary:4,kana:2},
+};
+export type PathReason="priority"|"goal"|"foundation"|"recovery"|"coverage";
+export function learningPath(t:Foundations,k:FullLearnerSnapshot,b:PersistedAppState,audio:boolean,now=new Date(),preferences:StudyGoals={days:5,areas:5}) {
   const day=dateKey(now);
   const activity=Object.fromEntries(goals.map(g=>[g,new Map<string,string>()])) as Record<PathKind,Map<string,string>>;
   const add=(kind:PathKind,id:string,when?:string)=>{
@@ -93,7 +102,15 @@ export function learningPath(t:Foundations,k:FullLearnerSnapshot,b:PersistedAppS
   // prefer areas with observed recent errors, without redefining mastery.
   const pressure=(kind:PathKind)=>Math.min(8,recovery.groups.filter(g=>g.kind===kind&&g.ready).reduce((n,g)=>n+g.priority,0));
   const age=(lane:PathLane)=>lane.last?Math.max(0,Math.floor((now.getTime()-Date.parse(lane.last+'T00:00:00'))/86400000)):365;
-  const next=[...eligible.filter(x=>!x.today)].sort((a,b)=>Math.floor(age(b)/3)-Math.floor(age(a)/3)||pressure(b.kind)-pressure(a.kind)||a.last.localeCompare(b.last)||goals.indexOf(a.kind)-goals.indexOf(b.kind))[0];
+  const pathway=preferences.pathway??"balanced";
+  const weights=pathwayWeights[pathway]??{};
+  const foundationPriority=(lane:PathLane)=>lane.kind==="kana"&&focus.sentenceCourse.startsWith("A1")&&kanaDone<kanaLessons.length;
+  // Never-practiced and neglected lanes gain weight over time, while the chosen
+  // goal and priority influence the order without excluding other subjects.
+  const score=(lane:PathLane)=>Math.min(30,age(lane))*1.2+(weights[lane.kind]||0)+(preferences.priority===lane.kind?9:0)+(foundationPriority(lane)?7:0)+pressure(lane.kind)*.6;
+  const reason=(lane:PathLane):PathReason=>preferences.priority===lane.kind?"priority":foundationPriority(lane)?"foundation":pressure(lane.kind)>0?"recovery":weights[lane.kind]?"goal":"coverage";
+  const recommendations=eligible.filter(x=>!x.today).sort((a,b)=>score(b)-score(a)||a.last.localeCompare(b.last)||goals.indexOf(a.kind)-goals.indexOf(b.kind)).map(lane=>({lane,reason:reason(lane)}));
+  const next=recommendations[0]?.lane;
   const aligned=focus.sentenceCourse===focus.grammarCourse&&focus.sentenceCourse===focus.readingCourse&&focus.sentenceCourse.slice(0,2)===wordLevel&&wordLevel===kanjiLevel;
-  return {lanes,next,recovery,aligned,focus:focus.sentenceCourse,eligible:eligible.length,practiced:eligible.filter(x=>x.today>0).length};
+  return {lanes,next,recommendations,recovery,aligned,focus:focus.sentenceCourse,academyFocus:focus,eligible:eligible.length,practiced:eligible.filter(x=>x.today>0).length};
 }
