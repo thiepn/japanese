@@ -1791,6 +1791,7 @@ export function BunshoWorkspace({repository,section,emit,createController}:{crea
         {activeScreen === 'review' && (
           <ReviewHubView
             appState={appState}
+            onRecordPracticeActivity={handleRecordPracticeActivity}
             onStartStudy={handleStartStudy}
             onGradeCard={handleGradeCard}
             onGradeGrammar={handleGradeGrammar}

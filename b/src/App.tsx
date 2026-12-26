@@ -1927,6 +1927,7 @@ export default function App() {
         {activeScreen === 'review' && (
           <ReviewHubView
             appState={appState}
+            onRecordPracticeActivity={handleRecordPracticeActivity}
             onStartStudy={handleStartStudy}
             onGradeCard={handleGradeCard}
             onGradeGrammar={handleGradeGrammar}

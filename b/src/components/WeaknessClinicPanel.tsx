@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   ArrowRight,
@@ -12,11 +12,12 @@ import {
   X,
 } from 'lucide-react';
 import { getSentenceTranslation } from '../data/sentences';
-import { MistakeCategory, PersistedAppState, ReviewGrade } from '../types/curriculum';
+import { MistakeCategory, PersistedAppState, PracticeActivityRecord, ReviewGrade } from '../types/curriculum';
 import { useLocale, useLocalePack } from '../contexts/LocaleContext';
 import { speakJapaneseSentence } from '../utils/audio';
 import { isSafeToSubmitOnEnter } from '../utils/evaluation';
 import { t3 } from '../utils/i18n';
+import { createAttemptSeed } from '../utils/optionPermutation';
 import { buildStableAttemptId } from '../utils/interactionSafety';
 import { getLocalDateString } from '../utils/srs';
 import {
@@ -31,6 +32,7 @@ import { JapaneseInput } from './JapaneseInput';
 interface WeaknessClinicPanelProps {
   appState: PersistedAppState;
   onResolveMistake?: (mistakeId: string) => void;
+  onRecordPracticeActivity?: (record:PracticeActivityRecord)=>void;
   onGradeCard?: (sentenceId: string, grade: ReviewGrade, isNewCard: boolean, eventId?: string) => void;
   onOpenUnitGrammar?: (unitId: string) => void;
 }
@@ -38,11 +40,17 @@ interface WeaknessClinicPanelProps {
 export const WeaknessClinicPanel: React.FC<WeaknessClinicPanelProps> = ({
   appState,
   onResolveMistake,
+  onRecordPracticeActivity,
   onGradeCard,
 }) => {
   const { lang, packRevision } = useLocale();
   useLocalePack('sentences');
   const todayStr = getLocalDateString();
+  const focused = typeof window!=='undefined'&&new URLSearchParams(location.search).get('rescue')==='1';
+  const [clinicSeed,setClinicSeed]=useState(()=>createAttemptSeed('clinic'));
+  const checkedAttempts=useRef(new Set<string>());
+  const [previousSeen,setPreviousSeen]=useState(false);
+  useEffect(()=>{if(focused)requestAnimationFrame(()=>document.querySelector('[data-testid="weakness-clinic-panel"]')?.scrollIntoView({block:'start'}));},[focused]);
 
   const summary = useMemo(
     () => buildWeaknessClinicSummary(appState, todayStr, lang),
@@ -71,20 +79,27 @@ export const WeaknessClinicPanel: React.FC<WeaknessClinicPanelProps> = ({
   }>({ drilled: 0, mistakesResolved: 0, leechesReinforced: 0, passedClean: 0 });
   const [sessionFinished, setSessionFinished] = useState<boolean>(false);
 
+  const focusedCount=new Set(summary.items.filter(x=>x.kind==='mistake').map(x=>x.kind==='mistake'?[x.mistake.academy,x.mistake.sourceId,x.prompt,x.expectedAnswer].join('|'):x.id)).size;
   const resetCardState = () => {
     setInputValue('');
     setShowPreviousMistake(false);
+    setPreviousSeen(false);
     setHintLevel(0);
     setEvalResult(null);
     setAutoResolvedCurrent(false);
   };
 
   const startClinic = (category: MistakeCategory | 'ALL') => {
-    const items =
-      category === 'ALL'
-        ? summary.items.slice(0, 15)
-        : (summary.byCategory[category] || []).slice(0, 15);
+    const pool=category === 'ALL'?summary.items:(summary.byCategory[category]||[]);
+    const unique=new Map<string,ClinicDrillItem>();
+    for(const item of pool){
+      if(focused&&item.kind!=='mistake')continue;
+      const key=item.kind==='mistake'?[item.mistake.academy,item.mistake.sourceId,item.prompt,item.expectedAnswer].join('|'):item.id;
+      if(!unique.has(key))unique.set(key,item);
+    }
+    const items=[...unique.values()].slice(0,focused?8:15);
     if (items.length === 0) return;
+    setClinicSeed(createAttemptSeed('clinic'));checkedAttempts.current.clear();
     setActiveCategory(category);
     setDrillQueue(items);
     setCurrentIndex(0);
@@ -130,7 +145,7 @@ export const WeaknessClinicPanel: React.FC<WeaknessClinicPanelProps> = ({
         item.sentence.id,
         (rec?.totalReviews ?? 0) + 1
       );
-      onGradeCard(item.sentence.id, 'good', false, eventId);
+      if(!focused)onGradeCard(item.sentence.id, 'good', false, eventId);
       leechNow = true;
     }
 
@@ -147,11 +162,14 @@ export const WeaknessClinicPanel: React.FC<WeaknessClinicPanelProps> = ({
     if (!currentItem || evalResult) return;
     if (!inputValue.trim()) return;
 
+    const attemptId=buildStableAttemptId('clinic-recovery',clinicSeed,currentItem.id,currentIndex+1);
+    if(checkedAttempts.current.has(attemptId))return;
+    checkedAttempts.current.add(attemptId);
     const result = evaluateClinicAttempt(currentItem, inputValue, lang);
     setEvalResult(result);
 
-    const unassisted = hintLevel === 0;
-
+    const unassisted = hintLevel === 0 && !previousSeen && !requeuedIds.has(currentItem.id);
+    if(currentItem.kind==='mistake')onRecordPracticeActivity?.({id:attemptId,format:'mistake_recovery',itemId:currentItem.mistake.id,level:currentItem.level,completedAt:new Date().toISOString(),outcomes:{[result.outcome]:1},assistedCount:unassisted?0:1,totalItems:1});
     if (result.passed) {
       commitPassForItem(currentItem, unassisted);
     } else {
@@ -173,30 +191,8 @@ export const WeaknessClinicPanel: React.FC<WeaknessClinicPanelProps> = ({
 
   const handleSelfConfirmCorrect = () => {
     if (!currentItem || !evalResult || evalResult.outcome !== 'unrecognized') return;
-    const unassisted = hintLevel === 0;
-    let resolvedNow = false;
-    let leechNow = false;
-    if (currentItem.kind === 'mistake' && unassisted && onResolveMistake) {
-      onResolveMistake(currentItem.mistake.id);
-      resolvedNow = true;
-    } else if (currentItem.kind === 'leech' && unassisted && onGradeCard) {
-      const rec = appState.records[currentItem.sentence.id];
-      const eventId = buildStableAttemptId(
-        'clinic-leech-self',
-        todayStr,
-        currentItem.sentence.id,
-        (rec?.totalReviews ?? 0) + 1
-      );
-      onGradeCard(currentItem.sentence.id, 'good', false, eventId);
-      leechNow = true;
-    }
-    setAutoResolvedCurrent(resolvedNow || leechNow);
-    setSessionStats((prev) => ({
-      ...prev,
-      mistakesResolved: prev.mistakesResolved + (resolvedNow ? 1 : 0),
-      leechesReinforced: prev.leechesReinforced + (leechNow ? 1 : 0),
-      passedClean: prev.passedClean + (unassisted ? 1 : 0),
-    }));
+    // The model was already shown; this is a personal comparison, not independent evidence.
+    // Keep the item unresolved for a future independent attempt and leave schedules unchanged.
     handleAdvance();
   };
 
@@ -412,7 +408,7 @@ export const WeaknessClinicPanel: React.FC<WeaknessClinicPanelProps> = ({
               <div className="mt-2.5 pt-2 border-t border-[#E2D9C5] dark:border-slate-800">
                 <button
                   type="button"
-                  onClick={() => setShowPreviousMistake((v) => !v)}
+                  onClick={() => {if(!showPreviousMistake)setPreviousSeen(true);setShowPreviousMistake(v=>!v);}}
                   className="inline-flex items-center gap-1.5 text-xs font-medium text-stone-500 dark:text-slate-400 hover:text-stone-800 dark:hover:text-slate-200 cursor-pointer"
                 >
                   <Eye className="w-3.5 h-3.5" />
@@ -613,7 +609,7 @@ export const WeaknessClinicPanel: React.FC<WeaknessClinicPanelProps> = ({
             )}
 
             <div className="flex flex-wrap items-center justify-end gap-2 pt-1">
-              {evalResult.passed && !autoResolvedCurrent && currentItem.kind === 'mistake' && onResolveMistake && (
+              {evalResult.passed && !autoResolvedCurrent && currentItem.kind === 'mistake' && onResolveMistake && !focused && (
                 <button
                   type="button"
                   onClick={handleManualResolveAfterHint}
@@ -629,9 +625,9 @@ export const WeaknessClinicPanel: React.FC<WeaknessClinicPanelProps> = ({
                   className="px-3.5 py-2 rounded-lg border border-emerald-300 dark:border-emerald-700 bg-white dark:bg-slate-900 text-xs font-semibold text-emerald-800 dark:text-emerald-300 cursor-pointer"
                 >
                   {t3(lang, {
-                    en: 'My Japanese matches the meaning (Accept)',
-                    ko: '의미가 정확합니다 (정답 인정)',
-                    de: 'Mein Japanisch stimmt sinngemäß (Akzeptieren)',
+                    en: 'I compared my alternative (self-review)',
+                    ko: '다른 표현과 비교했습니다 (자가 점검)',
+                    de: 'Ich habe meine Alternative verglichen (Selbstprüfung)',
                   })}
                 </button>
               )}
@@ -692,23 +688,23 @@ export const WeaknessClinicPanel: React.FC<WeaknessClinicPanelProps> = ({
         </div>
         <button
           type="button"
-          data-testid="clinic-start-mixed-btn"
+          disabled={focused&&!summary.totalOpenMistakes} data-testid="clinic-start-mixed-btn"
           onClick={() => startClinic('ALL')}
           className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#C83E2B] hover:bg-[#B03221] text-white text-xs font-semibold transition-colors cursor-pointer shrink-0"
         >
           <Sparkles className="w-3.5 h-3.5" />
           <span>
             {t3(lang, {
-              en: `Start Mixed Clinic (${Math.min(15, summary.totalItems)})`,
-              ko: `통합 클리닉 시작 (${Math.min(15, summary.totalItems)})`,
-              de: `Gemischte Klinik starten (${Math.min(15, summary.totalItems)})`,
+              en: `Start Mixed Clinic (${Math.min(focused?8:15, focused?focusedCount:summary.totalItems)})`,
+              ko: `통합 클리닉 시작 (${Math.min(focused?8:15, focused?focusedCount:summary.totalItems)})`,
+              de: `Gemischte Klinik starten (${Math.min(focused?8:15, focused?focusedCount:summary.totalItems)})`,
             })}
           </span>
         </button>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-        {summary.categoriesWithCounts.map((cat) => (
+        {summary.categoriesWithCounts.filter(cat=>!focused||cat.mistakeCount>0).map((cat) => (
           <div
             key={cat.category}
             className="p-4 rounded-xl bg-[#F6F1E6]/85 dark:bg-slate-900/80 border border-[#E2D9C5] dark:border-slate-800 flex items-center justify-between gap-3"
@@ -731,7 +727,7 @@ export const WeaknessClinicPanel: React.FC<WeaknessClinicPanelProps> = ({
               className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-[#DFD6C7] dark:border-slate-700 hover:border-[#C83E2B] text-xs font-semibold text-stone-800 dark:text-slate-200 cursor-pointer shrink-0"
             >
               <Play className="w-3 h-3 text-[#C83E2B] dark:text-rose-400" />
-              <span className="font-mono-tabular">{cat.total}</span>
+              <span className="font-mono-tabular">{focused?cat.mistakeCount:cat.total}</span>
             </button>
           </div>
         ))}

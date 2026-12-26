@@ -258,7 +258,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
     savedDialogueCp?.dialogueId &&
       INTERACTIVE_DIALOGUE_SCENARIOS.some((s) => s.id === savedDialogueCp.dialogueId)
       ? savedDialogueCp.dialogueId
-      : (newJourneyRoute ? INTERACTIVE_DIALOGUE_SCENARIOS.find(sc=>sc.id.startsWith('r79-dialogue-'))?.id : undefined) || INTERACTIVE_DIALOGUE_SCENARIOS[0].id
+      : (typeof window!=='undefined'?INTERACTIVE_DIALOGUE_SCENARIOS.find(sc=>sc.id===new URLSearchParams(location.search).get('dialogue'))?.id:undefined) || (newJourneyRoute ? INTERACTIVE_DIALOGUE_SCENARIOS.find(sc=>sc.id.startsWith('r79-dialogue-'))?.id : undefined) || INTERACTIVE_DIALOGUE_SCENARIOS[0].id
   );
   const [scenarioTurnIdx, setScenarioTurnIdx] = useState(savedDialogueCp?.dialogueStepIndex || 0);
   const [scenarioPickedOpt, setScenarioPickedOpt] = useState<string | null>(

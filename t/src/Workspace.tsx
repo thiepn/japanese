@@ -26,6 +26,11 @@ export const FoundationsWorkspace: React.FC = () => {
     if(mode==='lesson'&&dailyPlan.recommendedNextLesson&&!state.activeCheckpoint)void startLessonSession(dailyPlan.recommendedNextLesson.id);
     else if(mode==='resume'&&state.activeCheckpoint)resumeSavedCheckpoint();
     else if(mode==='review'&&!state.activeCheckpoint)void startAdaptiveSession({purpose:'due_reviews'});
+    else if(mode==='weakness'&&!state.activeCheckpoint){
+      const pairs=Object.values(state.confusions).filter(c=>!c.dismissed&&c.errorCount>c.resolvedCount).sort((a,b)=>(b.errorCount-b.resolvedCount)-(a.errorCount-a.resolvedCount)||b.lastErrorAt.localeCompare(a.lastErrorAt)).slice(0,4);
+      const ids=[...new Set(pairs.flatMap(c=>[c.expectedId,c.chosenId]))];
+      if(ids.length)void startAdaptiveSession({purpose:'weakness',customKanaIds:ids,maxItems:8,modifySchedule:false});
+    }
   },[loading,activeSession,state.activeCheckpoint]);
   const locale = state.settings.locale;
 

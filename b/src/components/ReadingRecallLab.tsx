@@ -41,7 +41,12 @@ interface Props { appState:PersistedAppState; lang:UiLanguage; level:LevelId; on
 export function ReadingRecallLab({appState,lang,level,onExit,onRecord,onSave,onClear}:Props) {
   const l=(en:string,ko:string,de:string)=>t3(lang,en,ko,de);
   const [course,setCourse]=useState(level);
-  const [session,setSession]=useState<Session|null>(()=>restore((appState.sessionCheckpoints?.[checkpointId] as ResumableSessionCheckpoint|undefined)?.retellState));
+  const [session,setSession]=useState<Session|null>(()=>{
+    const saved=restore((appState.sessionCheckpoints?.[checkpointId] as ResumableSessionCheckpoint|undefined)?.retellState);
+    if(saved)return saved;
+    const id=typeof window!=='undefined'?new URLSearchParams(location.search).get('recall'):null;
+    return id&&byId.has(id)?{id:createAttemptSeed('retell'),lessonId:id,phase:'read',qIndex:0,selected:[],results:[],translation:false,furigana:false,supportUsed:false,peeked:false,sourceOpen:false,draft:'',spoken:false,criteria:[]}:null;
+  });
   const [finished,setFinished]=useState<Session|null>(null);
   const recorded=useRef(new Set<string>());
   useEffect(()=>()=>{cancelSpeech();},[]);

@@ -1,4 +1,5 @@
 import { PracticeSprint } from "../components/PracticeSprint";
+import { RecoverySprint } from "../components/RecoverySprint";
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
@@ -876,7 +877,7 @@ export const PracticeView: React.FC = () => {
         ))}
       </div>
 
-      {subTab === 'sprint' && <PracticeSprint/>}
+      {subTab === 'sprint' && <><RecoverySprint/><PracticeSprint/></>}
       {subTab === 'scramble' && (
         <SentenceScrambleLab
           focusLexemeId={scrambleFocusId}

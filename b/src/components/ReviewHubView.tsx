@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 import { SENTENCES_BY_ID } from '../data/sentences';
 import { GRAMMAR_ACADEMY_LESSONS } from '../data/grammarCatalog';
-import { LevelId, PersistedAppState, ReviewGrade } from '../types/curriculum';
+import { LevelId, PersistedAppState, PracticeActivityRecord, ReviewGrade } from '../types/curriculum';
 import { StudyLaunchConfig } from './StudyView';
 import {
   getDueGrammarIds,
@@ -62,6 +62,7 @@ interface ReviewHubViewProps {
   onOpenUnitGrammar: (unitId: string) => void;
   onOpenLibraryMistakes: () => void;
   onResolveMistake?: (mistakeId: string) => void;
+  onRecordPracticeActivity?: (record:PracticeActivityRecord)=>void;
   onDismissMistake?: (mistakeId: string) => void;
   onOpenReadingAcademy?: (readingId?: string) => void;
   onOpenPracticeTool?: (tab: 'grammar' | 'application' | 'mixed', level?: LevelId) => void;
@@ -81,6 +82,7 @@ export const ReviewHubView: React.FC<ReviewHubViewProps> = ({
   onOpenUnitGrammar,
   onOpenLibraryMistakes,
   onResolveMistake,
+  onRecordPracticeActivity,
   onDismissMistake,
   onOpenReadingAcademy,
   onOpenPracticeTool,
@@ -906,6 +908,7 @@ export const ReviewHubView: React.FC<ReviewHubViewProps> = ({
       {/* Smart Weakness Clinic Remediation Drills */}
       <WeaknessClinicPanel
         appState={appState}
+        onRecordPracticeActivity={onRecordPracticeActivity}
         onResolveMistake={onResolveMistake}
         onGradeCard={onGradeCard}
         onOpenUnitGrammar={onOpenUnitGrammar}

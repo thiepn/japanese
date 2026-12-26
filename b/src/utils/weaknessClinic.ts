@@ -207,7 +207,11 @@ export function buildWeaknessClinicSummary(
     unknown: [],
   };
 
-  const openMistakes = (appState.mistakes || []).filter((m) => !m.resolved && !m.dismissed);
+  const openMistakes = (appState.mistakes || []).filter((m) => !m.resolved && !m.dismissed && m.academy!=='assessment' && m.prompt?.trim() && m.expectedAnswer?.trim());
+  const repetitionKey=(m:MistakeEntry)=>[m.academy,m.sourceId,m.prompt,m.expectedAnswer].join('|');
+  const frequencies=new Map<string,number>();
+  for(const m of openMistakes){const key=repetitionKey(m);frequencies.set(key,(frequencies.get(key)||0)+1);}
+  openMistakes.sort((a,b)=>(frequencies.get(repetitionKey(b))||0)-(frequencies.get(repetitionKey(a))||0)||b.timestamp.localeCompare(a.timestamp));
   const combinedPool = getCombinedStudyPool(appState.minedSentences, true);
   const leeches = getLeechAndDifficultSentences(combinedPool, appState.records, todayStr);
 

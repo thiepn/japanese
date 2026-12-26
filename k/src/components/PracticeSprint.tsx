@@ -4,6 +4,7 @@ import { useKotoba } from "../context/KotobaContext";
 import { contentService } from "../services/contentLoader";
 import { createSeededRng,shuffleSeeded } from "../engine/exerciseGenerator";
 import { LESSON_STYLES,type LessonStyle } from "../engine/lessonMix";
+import { recoverySignals } from "../engine/recoverySignals";
 import { validTypedClozeExamples } from "../engine/typedCloze";
 import type {CEFRLevel,UILanguage} from "../types/content";
 import "./sprint.css";
@@ -23,7 +24,7 @@ export function LessonStylePicker({lang,style,select,audio}:{lang:UILanguage;sty
 type Source="level"|"studied"|"missed";
 const levels:CEFRLevel[]=["A1","A2","B1","B2","C1"];
 export function PracticeSprint(){
- const {preferences,audioAvailable,memoryTargets,attempts,ensureLevelLoaded,launchStudy,loadedLevels}=useKotoba();
+ const {preferences,audioAvailable,memoryTargets,attempts,reviewEvents,ensureLevelLoaded,launchStudy,loadedLevels}=useKotoba();
  const lang=preferences.uiLanguage,l=(en:string,ko:string,de:string)=>language(lang,en,ko,de);
  const [level,setLevel]=useState<CEFRLevel>(preferences.selectedLevel);
  const [style,setStyle]=useState<LessonStyle>("balanced");
@@ -33,12 +34,10 @@ export function PracticeSprint(){
  const [status,setStatus]=useState("");
  const targets=useMemo(()=>new Set(memoryTargets.filter(x=>x.entityType==="lexeme"&&!x.archivedReason&&!x.suspended).map(x=>x.entityId)),[memoryTargets]);
  const missed=useMemo(()=>{
-  const latest=new Map<string,typeof attempts[number]>();
-  for(const a of attempts){if(a.entityType!=="lexeme"||!["correct","assisted","incorrect","revealed"].includes(a.outcome)||a.exerciseFamily==="vocab-discover")continue;
-   const old=latest.get(a.entityId);if(!old||old.timestamp<a.timestamp)latest.set(a.entityId,a);}
-  const failed=[...latest.values()].filter(a=>a.outcome==="incorrect"||a.outcome==="revealed").sort((a,b)=>b.timestamp.localeCompare(a.timestamp));
-  return new Map(failed.map((x,i)=>[x.entityId,i]));
- },[attempts]);
+  const rows=recoverySignals(attempts,memoryTargets,audioAvailable,preferences.hanjaBridgeEnabled,new Date(),reviewEvents).filter(r=>r.attempt.entityType==='lexeme');
+  const ids=[...new Set(rows.map(r=>r.attempt.entityId))];
+  return new Map(ids.map((id,i)=>[id,i]));
+ },[attempts,reviewEvents,memoryTargets,audioAvailable,preferences.hanjaBridgeEnabled]);
  const eligible=()=>{
   const entries=contentService.getAllLoadedVocab().filter(e=>e.level===level&&!e.isReferencePromoted&&e.frequencyTier!=="reference"&&e.senses[e.instructionSense??0]?.senseKind!=="reference-aggregate");
   return entries.filter(e=>(source==="level"||source==="studied"&&targets.has(e.id)||source==="missed"&&missed.has(e.id))&&(style!=="context"||validTypedClozeExamples(e,e.instructionSense??0).length>0));

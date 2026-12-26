@@ -337,7 +337,7 @@ export async function connect() {
       grammar: Object.keys(b.grammarRecords ?? {}).length,
       bResume: Object.keys(b.sessionCheckpoints ?? {}).length > 0,
       mistakes: (b.mistakes ?? []).filter(
-        (x) => !x.resolved && x.academy !== "assessment",
+        (x) => !x.resolved && !x.dismissed && x.academy !== "assessment",
       ).length,
       introduced: Object.keys(t.lessons).length,
       dailyNew: Math.max(

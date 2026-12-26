@@ -51,6 +51,7 @@ export interface ExerciseItem {
   entityType: 'lexeme' | 'kanji';
   entityId: string;
   senseIndex?: number;
+  recoveryPractice?: boolean;
   testedAbility: TargetAbility;
   evaluationMode: EvaluationMode;
   scheduledEligible: boolean;

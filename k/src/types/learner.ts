@@ -131,6 +131,10 @@ export interface ExerciseAttempt {
   entityType: 'lexeme' | 'kanji';
   entityId: string;
   exerciseFamily: string;
+  senseIndex?: number;
+  recoveryPractice?: boolean;
+  /** Unassisted practice, not scheduled mastery evidence. */
+  independentPractice?: boolean;
   testedAbility: TargetAbility;
   evidenceKind: EvidenceKind;
   evidenceClass?: EvidenceClass;

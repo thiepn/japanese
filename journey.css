@@ -55,3 +55,19 @@ html[data-r74-focus] #root [data-testid="top-nav-header"],html[data-r74-focus] #
 .r74-quiz-progress progress{flex:1;min-width:0;}
 [data-r74-reading-section]{scroll-margin-top:80px;}
 @media(max-width:650px){.journey-top,.journey-steps{grid-template-columns:1fr;}.journey-goal{padding:12px;}.journey-main-action{width:100%}.journey-step{min-height:60px;padding:9px 12px}.journey-steps{gap:7px;margin-top:12px}.journey-evidence{gap:5px 10px}.journey-goal-foot{padding-top:8px}.r74-intro-steps{grid-template-columns:1fr}.r74-lesson-chrome{position:relative;margin:10px 0 14px;}.journey-align{width:100%;}}
+
+/* R81: native evidence-driven recovery cards. */
+.journey-steps{grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))}
+.r81-recovery{margin-top:16px;border:1px solid var(--stroke);border-radius:14px;padding:14px;background:var(--paper)}
+.r81-recovery h3{font-size:14px;font-weight:750;margin:0}
+.r81-recovery>div>span,.r81-recovery p,.r81-recovery summary{font-size:11px;color:var(--muted)}
+.r81-recovery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.r81-recovery-grid button{display:flex;align-items:center;gap:10px;text-align:left;padding:12px;border:1px solid var(--stroke);border-radius:10px;background:var(--card);color:var(--ink);min-width:0}
+.r81-recovery-grid button:hover{border-color:var(--vermilion)}
+.r81-recovery-grid button div{flex:1;min-width:0}
+.r81-recovery-grid strong,.r81-recovery-grid small{display:block;overflow-wrap:anywhere;font-size:12px}
+.r81-recovery-grid small{font-size:11px;color:var(--muted);margin-top:4px}
+.r81-recovery-grid b{font-variant-numeric:tabular-nums;font-size:16px;color:var(--vermilion)}
+.r81-recovery p{margin:12px 0 0;line-height:1.4}
+.r81-recovery details{margin-top:10px}
+@media(max-width:650px){.journey-steps,.r81-recovery-grid{grid-template-columns:1fr}}

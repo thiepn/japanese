@@ -1,3 +1,4 @@
+import { adaptiveRecovery } from './adaptiveRecovery';
 import { normalizeListeningProgress } from './b/src/utils/listeningProgress';
 import index from "./path-index.generated.json";
 import type { PersistedAppState, LevelId } from "./b/src/types/curriculum";
@@ -61,7 +62,7 @@ export function learningPath(t:Foundations,k:FullLearnerSnapshot,b:PersistedAppS
     const p=b.readingAssessments?.[x.id];return Boolean(p&&p.totalQuestions===x.questionCount&&p.score/x.questionCount>=.6);
   };
   const rDone=rs.filter(currentPass).length;
-  const rNext=rs.find(x=>!currentPass(x));
+  const rNext=rs.find(x=>!currentPass(x)&&(b.readingAssessments?.[x.id]?.attempts??0)>0)||rs.find(x=>!currentPass(x));
   const ss=Object.values(SENTENCES_BY_ID).filter(x=>x.level===focus.sentenceCourse);
   const sDone=ss.filter(x=>(b.records[x.id]?.totalReviews||0)>0).length;
   const ls=index.listening.filter(x=>x.level===focus.readingCourse);
@@ -87,7 +88,12 @@ export function learningPath(t:Foundations,k:FullLearnerSnapshot,b:PersistedAppS
   const eligible=lanes.filter(x=>x.available&&x.recommend);
   // When there is no review or resume, prefer a field that hasn't been touched today;
   // ties use longest time since recorded practice, then rotate in a stable pedagogical order.
-  const next=[...eligible.filter(x=>!x.today)].sort((a,b)=>a.last.localeCompare(b.last)||goals.indexOf(a.kind)-goals.indexOf(b.kind))[0];
+  const recovery=adaptiveRecovery(t,k,b,audio,now);
+  // Maintain coverage across untouched skills; among similarly neglected lanes
+  // prefer areas with observed recent errors, without redefining mastery.
+  const pressure=(kind:PathKind)=>Math.min(8,recovery.groups.filter(g=>g.kind===kind&&g.ready).reduce((n,g)=>n+g.priority,0));
+  const age=(lane:PathLane)=>lane.last?Math.max(0,Math.floor((now.getTime()-Date.parse(lane.last+'T00:00:00'))/86400000)):365;
+  const next=[...eligible.filter(x=>!x.today)].sort((a,b)=>Math.floor(age(b)/3)-Math.floor(age(a)/3)||pressure(b.kind)-pressure(a.kind)||a.last.localeCompare(b.last)||goals.indexOf(a.kind)-goals.indexOf(b.kind))[0];
   const aligned=focus.sentenceCourse===focus.grammarCourse&&focus.sentenceCourse===focus.readingCourse&&focus.sentenceCourse.slice(0,2)===wordLevel&&wordLevel===kanjiLevel;
-  return {lanes,next,aligned,focus:focus.sentenceCourse,eligible:eligible.length,practiced:eligible.filter(x=>x.today>0).length};
+  return {lanes,next,recovery,aligned,focus:focus.sentenceCourse,eligible:eligible.length,practiced:eligible.filter(x=>x.today>0).length};
 }

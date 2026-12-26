@@ -169,7 +169,9 @@ export const StudySessionView: React.FC = () => {
     const seedBase = Date.now();
 
     // 2. Exact-target queue generation for scheduled due reviews (Defect #22)
-    if (activeStudy.targets && activeStudy.targets.length > 0) {
+    if (activeStudy.mode==='practice-no-schedule' && activeStudy.practiceItems?.length) {
+      queue.push(...activeStudy.practiceItems.map(item=>({...item,scheduledEligible:false,targetId:undefined})));
+    } else if (activeStudy.targets && activeStudy.targets.length > 0) {
       activeStudy.targets.forEach((target, idx) => {
         if (target.entityType === 'lexeme') {
           const entry = getLexemeById(target.entityId);
@@ -757,6 +759,9 @@ export const StudySessionView: React.FC = () => {
           entityType: current.entityType,
           entityId: current.entityId,
           exerciseFamily: current.family,
+          senseIndex: current.senseIndex,
+          recoveryPractice: current.recoveryPractice || undefined,
+          independentPractice: outcome==='correct'&&!isRecentLeakage&&!Object.values(assistanceFlags).some(Boolean)&&current.evaluationMode!=='self-assessment',
           testedAbility: current.testedAbility,
           evidenceKind: policy.evidenceKind,
           evidenceClass: policy.evidenceClass,
@@ -1076,7 +1081,7 @@ export const StudySessionView: React.FC = () => {
               {t.study.returnToAcademy}
             </button>
             <ReturnToPlan onLeave={closeStudy}/>
-            {missed.current.length>0 && <button type="button" className="r74-return" onClick={()=>{closeStudy();window.japaneseNavigate('/?module=kotoba&section=practice&tab=sprint&source=missed')}}>{isKo?"오답 집중 연습":preferences.uiLanguage==="de"?"Fehler gezielt üben":"Practice missed words"}</button>}
+            {missed.current.length>0 && <button type="button" className="r74-return" onClick={()=>{closeStudy();window.japaneseNavigate('/?module=kotoba&section=practice&tab=sprint&source=recovery')}}>{isKo?"오답 집중 연습":preferences.uiLanguage==="de"?"Fehler gezielt üben":"Practice missed words"}</button>}
           </div>
         </div>
       </div>

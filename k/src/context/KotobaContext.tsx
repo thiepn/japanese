@@ -1,3 +1,4 @@
+import type { ExerciseItem } from '../types/study';
 import type { LessonStyle } from "../engine/lessonMix";
 import { retainProgress } from '../engine/lessonRevision';
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
@@ -123,6 +124,7 @@ export interface ActiveStudyLaunch {
   kanjiIds?: string[];
   targets?: MemoryTarget[];
   practiceOnly?: boolean;
+  practiceItems?: ExerciseItem[];
   resumeSessionId?: string;
   lessonStyle?: LessonStyle;
 }
@@ -672,6 +674,8 @@ export const KotobaProvider: React.FC<{
         entityType: params.entityType,
         entityId: params.entityId,
         exerciseFamily: params.exerciseFamily,
+        senseIndex: params.senseIndex,
+        independentPractice: params.countsAsIndependent,
         testedAbility: params.ability,
         evidenceKind: 'direct',
         evidenceClass: params.evidenceClass,

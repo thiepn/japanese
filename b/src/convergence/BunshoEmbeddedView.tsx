@@ -1085,6 +1085,7 @@ export const BunshoEmbeddedView: React.FC<BunshoEmbeddedViewProps> = ({
             {surface === 'review' && (
               <ReviewHubView
                 appState={effectiveState}
+            onRecordPracticeActivity={wiredRecordPracticeActivity}
                 onStartStudy={defaultStartStudy}
                 onGradeCard={wiredGradeCard}
                 onGradeGrammar={wiredGradeGrammar}
