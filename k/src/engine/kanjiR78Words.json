@@ -1,0 +1,3642 @@
+{
+  "紺": [
+    {
+      "word": "紺色",
+      "reading": "こんいろ",
+      "en": "navy blue",
+      "ko": "남색",
+      "de": "Dunkelblau",
+      "phrase": "紺色の制服"
+    }
+  ],
+  "慌": [
+    {
+      "word": "慌てる",
+      "reading": "あわてる",
+      "en": "panic; rush",
+      "ko": "당황하다; 허둥대다",
+      "de": "in Panik geraten; sich beeilen",
+      "phrase": "慌てて家を出る"
+    }
+  ],
+  "娯": [
+    {
+      "word": "娯楽",
+      "reading": "ごらく",
+      "en": "entertainment",
+      "ko": "오락",
+      "de": "Unterhaltung",
+      "phrase": "娯楽施設"
+    }
+  ],
+  "羅": [
+    {
+      "word": "羅列",
+      "reading": "られつ",
+      "en": "listing without organization",
+      "ko": "나열",
+      "de": "bloße Aufzählung",
+      "phrase": "事実を羅列する"
+    }
+  ],
+  "坊": [
+    {
+      "word": "坊主",
+      "reading": "ぼうず",
+      "en": "Buddhist monk; shaved head (colloquial)",
+      "ko": "스님; 삭발 머리 (구어)",
+      "de": "Mönch; kahl geschorener Kopf (umgangssprachlich)",
+      "phrase": "坊主頭"
+    }
+  ],
+  "峡": [
+    {
+      "word": "峡谷",
+      "reading": "きょうこく",
+      "en": "gorge; canyon",
+      "ko": "협곡",
+      "de": "Schlucht",
+      "phrase": "深い峡谷"
+    }
+  ],
+  "俸": [
+    {
+      "word": "年俸",
+      "reading": "ねんぽう",
+      "en": "annual salary",
+      "ko": "연봉",
+      "de": "Jahresgehalt",
+      "phrase": "年俸を交渉する"
+    }
+  ],
+  "厘": [
+    {
+      "word": "一厘",
+      "reading": "いちりん",
+      "en": "one rin (historical unit)",
+      "ko": "1리 (옛 단위)",
+      "de": "ein Rin (historische Einheit)",
+      "phrase": "一厘という単位"
+    }
+  ],
+  "峰": [
+    {
+      "word": "峰",
+      "reading": "みね",
+      "en": "mountain peak",
+      "ko": "봉우리",
+      "de": "Gipfel",
+      "phrase": "雪をかぶった峰"
+    }
+  ],
+  "醸": [
+    {
+      "word": "醸造",
+      "reading": "じょうぞう",
+      "en": "brewing; fermentation-based production",
+      "ko": "양조",
+      "de": "Brauen; Gärungsherstellung",
+      "phrase": "酒を醸造する"
+    }
+  ],
+  "弔": [
+    {
+      "word": "弔う",
+      "reading": "とむらう",
+      "en": "mourn; commemorate the dead",
+      "ko": "애도하다",
+      "de": "der Verstorbenen gedenken",
+      "phrase": "故人を弔う"
+    }
+  ],
+  "乙": [
+    {
+      "word": "甲乙",
+      "reading": "こうおつ",
+      "en": "A and B; relative ranking",
+      "ko": "갑과 을; 우열",
+      "de": "A und B; Rangfolge",
+      "phrase": "甲乙つけがたい"
+    }
+  ],
+  "汁": [
+    {
+      "word": "味噌汁",
+      "reading": "みそしる",
+      "en": "miso soup",
+      "ko": "된장국 (일본식)",
+      "de": "Miso-Suppe",
+      "phrase": "味噌汁を飲む"
+    }
+  ],
+  "尼": [
+    {
+      "word": "尼僧",
+      "reading": "にそう",
+      "en": "Buddhist nun",
+      "ko": "비구니",
+      "de": "buddhistische Nonne",
+      "phrase": "尼僧の生活"
+    }
+  ],
+  "衡": [
+    {
+      "word": "均衡",
+      "reading": "きんこう",
+      "en": "equilibrium; balance",
+      "ko": "균형",
+      "de": "Gleichgewicht",
+      "phrase": "均衡を保つ"
+    }
+  ],
+  "薫": [
+    {
+      "word": "薫製",
+      "reading": "くんせい",
+      "en": "smoked food; smoking food (also 燻製)",
+      "ko": "훈제 (燻製로도 표기)",
+      "de": "Räucherware; Räuchern (auch 燻製)",
+      "phrase": "薫製の魚"
+    }
+  ],
+  "瓦": [
+    {
+      "word": "瓦",
+      "reading": "かわら",
+      "en": "roof tile",
+      "ko": "기와",
+      "de": "Dachziegel",
+      "phrase": "瓦屋根"
+    }
+  ],
+  "猟": [
+    {
+      "word": "狩猟",
+      "reading": "しゅりょう",
+      "en": "hunting",
+      "ko": "수렵",
+      "de": "Jagd",
+      "phrase": "狩猟の歴史"
+    }
+  ],
+  "款": [
+    {
+      "word": "定款",
+      "reading": "ていかん",
+      "en": "articles of association",
+      "ko": "정관",
+      "de": "Satzung",
+      "phrase": "会社の定款"
+    }
+  ],
+  "閲": [
+    {
+      "word": "閲覧",
+      "reading": "えつらん",
+      "en": "viewing; perusal",
+      "ko": "열람",
+      "de": "Einsichtnahme",
+      "phrase": "資料を閲覧する"
+    }
+  ],
+  "偵": [
+    {
+      "word": "探偵",
+      "reading": "たんてい",
+      "en": "detective",
+      "ko": "탐정",
+      "de": "Detektiv",
+      "phrase": "探偵小説"
+    }
+  ],
+  "喝": [
+    {
+      "word": "喝采",
+      "reading": "かっさい",
+      "en": "applause; acclaim",
+      "ko": "갈채",
+      "de": "Beifall",
+      "phrase": "喝采を浴びる"
+    }
+  ],
+  "敢": [
+    {
+      "word": "勇敢",
+      "reading": "ゆうかん",
+      "en": "brave",
+      "ko": "용감하다",
+      "de": "mutig",
+      "phrase": "勇敢な行動"
+    }
+  ],
+  "胎": [
+    {
+      "word": "胎児",
+      "reading": "たいじ",
+      "en": "fetus",
+      "ko": "태아",
+      "de": "Fötus",
+      "phrase": "胎児の発育"
+    }
+  ],
+  "酵": [
+    {
+      "word": "発酵",
+      "reading": "はっこう",
+      "en": "fermentation",
+      "ko": "발효",
+      "de": "Gärung",
+      "phrase": "牛乳を発酵させる"
+    }
+  ],
+  "憤": [
+    {
+      "word": "憤り",
+      "reading": "いきどおり",
+      "en": "indignation",
+      "ko": "분노",
+      "de": "Empörung",
+      "phrase": "憤りを感じる"
+    }
+  ],
+  "豚": [
+    {
+      "word": "豚肉",
+      "reading": "ぶたにく",
+      "en": "pork",
+      "ko": "돼지고기",
+      "de": "Schweinefleisch",
+      "phrase": "豚肉を焼く"
+    }
+  ],
+  "遮": [
+    {
+      "word": "遮る",
+      "reading": "さえぎる",
+      "en": "block; interrupt",
+      "ko": "가로막다; 차단하다",
+      "de": "abschirmen; unterbrechen",
+      "phrase": "光を遮る"
+    }
+  ],
+  "扉": [
+    {
+      "word": "扉",
+      "reading": "とびら",
+      "en": "door",
+      "ko": "문",
+      "de": "Tür",
+      "phrase": "扉を開ける"
+    }
+  ],
+  "硫": [
+    {
+      "word": "硫黄",
+      "reading": "いおう",
+      "en": "sulfur (whole-word reading)",
+      "ko": "황 (유황)",
+      "de": "Schwefel",
+      "phrase": "硫黄のにおい"
+    }
+  ],
+  "赦": [
+    {
+      "word": "恩赦",
+      "reading": "おんしゃ",
+      "en": "amnesty; pardon",
+      "ko": "은사; 사면",
+      "de": "Amnestie; Begnadigung",
+      "phrase": "恩赦を受ける"
+    }
+  ],
+  "挫": [
+    {
+      "word": "挫折",
+      "reading": "ざせつ",
+      "en": "setback; frustration",
+      "ko": "좌절",
+      "de": "Rückschlag",
+      "phrase": "挫折を経験する"
+    }
+  ],
+  "挟": [
+    {
+      "word": "挟む",
+      "reading": "はさむ",
+      "en": "sandwich; put between",
+      "ko": "끼우다",
+      "de": "einklemmen; dazwischenlegen",
+      "phrase": "パンに具を挟む"
+    }
+  ],
+  "窃": [
+    {
+      "word": "窃盗",
+      "reading": "せっとう",
+      "en": "theft",
+      "ko": "절도",
+      "de": "Diebstahl",
+      "phrase": "窃盗事件"
+    }
+  ],
+  "泡": [
+    {
+      "word": "泡",
+      "reading": "あわ",
+      "en": "foam; bubble",
+      "ko": "거품",
+      "de": "Schaum; Blase",
+      "phrase": "泡が立つ"
+    }
+  ],
+  "又": [
+    {
+      "word": "又",
+      "reading": "また",
+      "en": "again; also (often written in kana)",
+      "ko": "다시; 또 (주로 가나 표기)",
+      "de": "wieder; auch (oft Kana)",
+      "phrase": "又会いましょう"
+    }
+  ],
+  "慨": [
+    {
+      "word": "感慨",
+      "reading": "かんがい",
+      "en": "deep emotion; reflection",
+      "ko": "감개",
+      "de": "tiefe Rührung",
+      "phrase": "感慨深い"
+    }
+  ],
+  "紡": [
+    {
+      "word": "紡ぐ",
+      "reading": "つむぐ",
+      "en": "spin thread; weave words",
+      "ko": "실을 잣다; 이야기를 엮다",
+      "de": "spinnen; Worte verweben",
+      "phrase": "物語を紡ぐ"
+    }
+  ],
+  "恨": [
+    {
+      "word": "恨む",
+      "reading": "うらむ",
+      "en": "resent; bear a grudge",
+      "ko": "원망하다",
+      "de": "jemandem etwas nachtragen",
+      "phrase": "人を恨む"
+    }
+  ],
+  "肪": [
+    {
+      "word": "脂肪",
+      "reading": "しぼう",
+      "en": "fat",
+      "ko": "지방",
+      "de": "Fett",
+      "phrase": "脂肪が燃える"
+    }
+  ],
+  "扶": [
+    {
+      "word": "扶養",
+      "reading": "ふよう",
+      "en": "financial support (dependents)",
+      "ko": "부양",
+      "de": "Unterhalt",
+      "phrase": "家族を扶養する"
+    }
+  ],
+  "戯": [
+    {
+      "word": "戯れる",
+      "reading": "たわむれる",
+      "en": "frolic; play",
+      "ko": "장난치다; 놀다",
+      "de": "tollen; spielen",
+      "phrase": "猫と戯れる"
+    }
+  ],
+  "忌": [
+    {
+      "word": "忌引",
+      "reading": "きびき",
+      "en": "bereavement leave",
+      "ko": "경조 휴가 (상례)",
+      "de": "Trauerurlaub",
+      "phrase": "忌引休暇"
+    }
+  ],
+  "濁": [
+    {
+      "word": "濁る",
+      "reading": "にごる",
+      "en": "become cloudy; muddy",
+      "ko": "탁해지다",
+      "de": "trüb werden",
+      "phrase": "水が濁る"
+    }
+  ],
+  "奔": [
+    {
+      "word": "奔走",
+      "reading": "ほんそう",
+      "en": "running about; making efforts",
+      "ko": "분주히 뛰어다님",
+      "de": "geschäftiges Bemühen",
+      "phrase": "解決のために奔走する"
+    }
+  ],
+  "斗": [
+    {
+      "word": "北斗七星",
+      "reading": "ほくとしちせい",
+      "en": "Big Dipper",
+      "ko": "북두칠성",
+      "de": "Großer Wagen",
+      "phrase": "北斗七星を探す"
+    }
+  ],
+  "迅": [
+    {
+      "word": "迅速",
+      "reading": "じんそく",
+      "en": "rapid; prompt",
+      "ko": "신속하다",
+      "de": "rasch; zügig",
+      "phrase": "迅速な対応"
+    }
+  ],
+  "肖": [
+    {
+      "word": "肖像",
+      "reading": "しょうぞう",
+      "en": "portrait",
+      "ko": "초상",
+      "de": "Porträt",
+      "phrase": "肖像画"
+    }
+  ],
+  "鉢": [
+    {
+      "word": "植木鉢",
+      "reading": "うえきばち",
+      "en": "flowerpot",
+      "ko": "화분",
+      "de": "Blumentopf",
+      "phrase": "植木鉢に花を植える"
+    }
+  ],
+  "朽": [
+    {
+      "word": "朽ちる",
+      "reading": "くちる",
+      "en": "decay; rot",
+      "ko": "썩다; 부식되다",
+      "de": "verrotten",
+      "phrase": "木が朽ちる"
+    }
+  ],
+  "殻": [
+    {
+      "word": "殻",
+      "reading": "から",
+      "en": "shell; husk",
+      "ko": "껍데기",
+      "de": "Schale; Hülle",
+      "phrase": "卵の殻"
+    }
+  ],
+  "享": [
+    {
+      "word": "享受",
+      "reading": "きょうじゅ",
+      "en": "enjoyment; benefiting from",
+      "ko": "향유",
+      "de": "Genuss; Teilhabe",
+      "phrase": "恩恵を享受する"
+    }
+  ],
+  "藩": [
+    {
+      "word": "藩",
+      "reading": "はん",
+      "en": "feudal domain (historical)",
+      "ko": "번 (일본 역사)",
+      "de": "Fürstentum (historisch)",
+      "phrase": "江戸時代の藩"
+    }
+  ],
+  "沙": [
+    {
+      "word": "沙汰",
+      "reading": "さた",
+      "en": "decision; news (fixed expressions)",
+      "ko": "처분; 소식",
+      "de": "Bescheid; Nachricht",
+      "phrase": "音沙汰がない"
+    }
+  ],
+  "媒": [
+    {
+      "word": "媒介",
+      "reading": "ばいかい",
+      "en": "mediation; intermediation",
+      "ko": "매개",
+      "de": "Vermittlung",
+      "phrase": "情報を媒介する"
+    }
+  ],
+  "鶏": [
+    {
+      "word": "鶏肉",
+      "reading": "とりにく",
+      "en": "chicken meat",
+      "ko": "닭고기",
+      "de": "Hühnerfleisch",
+      "phrase": "鶏肉を炒める"
+    }
+  ],
+  "禅": [
+    {
+      "word": "座禅",
+      "reading": "ざぜん",
+      "en": "seated Zen meditation",
+      "ko": "좌선",
+      "de": "Zen-Sitzmeditation",
+      "phrase": "座禅を組む"
+    }
+  ],
+  "嘱": [
+    {
+      "word": "嘱託",
+      "reading": "しょくたく",
+      "en": "commission; contracted employment",
+      "ko": "촉탁",
+      "de": "Beauftragung; Vertragsbeschäftigung",
+      "phrase": "嘱託職員"
+    }
+  ],
+  "胴": [
+    {
+      "word": "胴体",
+      "reading": "どうたい",
+      "en": "torso; fuselage",
+      "ko": "몸통; 동체",
+      "de": "Rumpf",
+      "phrase": "人形の胴体"
+    }
+  ],
+  "迭": [
+    {
+      "word": "更迭",
+      "reading": "こうてつ",
+      "en": "replacement of an official",
+      "ko": "경질",
+      "de": "Abberufung und Ablösung",
+      "phrase": "大臣を更迭する"
+    }
+  ],
+  "挿": [
+    {
+      "word": "挿入",
+      "reading": "そうにゅう",
+      "en": "insertion",
+      "ko": "삽입",
+      "de": "Einfügung",
+      "phrase": "画像を挿入する"
+    }
+  ],
+  "嵐": [
+    {
+      "word": "嵐",
+      "reading": "あらし",
+      "en": "storm",
+      "ko": "폭풍",
+      "de": "Sturm",
+      "phrase": "嵐が来る"
+    }
+  ],
+  "椎": [
+    {
+      "word": "頸椎",
+      "reading": "けいつい",
+      "en": "cervical vertebrae",
+      "ko": "경추",
+      "de": "Halswirbel",
+      "phrase": "頸椎の検査"
+    }
+  ],
+  "陪": [
+    {
+      "word": "陪審員",
+      "reading": "ばいしんいん",
+      "en": "juror",
+      "ko": "배심원",
+      "de": "Geschworener",
+      "phrase": "陪審員制度"
+    }
+  ],
+  "剖": [
+    {
+      "word": "解剖",
+      "reading": "かいぼう",
+      "en": "dissection; anatomy",
+      "ko": "해부",
+      "de": "Sektion; Anatomie",
+      "phrase": "解剖学"
+    }
+  ],
+  "譜": [
+    {
+      "word": "楽譜",
+      "reading": "がくふ",
+      "en": "sheet music",
+      "ko": "악보",
+      "de": "Notenblatt",
+      "phrase": "楽譜を読む"
+    }
+  ],
+  "悠": [
+    {
+      "word": "悠々",
+      "reading": "ゆうゆう",
+      "en": "at ease; unhurriedly",
+      "ko": "유유히",
+      "de": "gelassen; gemächlich",
+      "phrase": "悠々と歩く"
+    }
+  ],
+  "淑": [
+    {
+      "word": "淑女",
+      "reading": "しゅくじょ",
+      "en": "lady (formal)",
+      "ko": "숙녀",
+      "de": "Dame (formell)",
+      "phrase": "紳士淑女"
+    }
+  ],
+  "帆": [
+    {
+      "word": "帆",
+      "reading": "ほ",
+      "en": "sail",
+      "ko": "돛",
+      "de": "Segel",
+      "phrase": "帆を張る"
+    }
+  ],
+  "暁": [
+    {
+      "word": "暁",
+      "reading": "あかつき",
+      "en": "dawn (literary)",
+      "ko": "새벽 (문어)",
+      "de": "Morgengrauen (literarisch)",
+      "phrase": "暁の空"
+    }
+  ],
+  "奴": [
+    {
+      "word": "奴隷",
+      "reading": "どれい",
+      "en": "slave",
+      "ko": "노예",
+      "de": "Sklave",
+      "phrase": "奴隷制度"
+    }
+  ],
+  "錠": [
+    {
+      "word": "錠剤",
+      "reading": "じょうざい",
+      "en": "tablet (medicine)",
+      "ko": "정제; 알약",
+      "de": "Tablette",
+      "phrase": "錠剤を飲む"
+    }
+  ],
+  "拳": [
+    {
+      "word": "拳",
+      "reading": "こぶし",
+      "en": "fist",
+      "ko": "주먹",
+      "de": "Faust",
+      "phrase": "拳を握る"
+    }
+  ],
+  "遷": [
+    {
+      "word": "変遷",
+      "reading": "へんせん",
+      "en": "transition; historical change",
+      "ko": "변천",
+      "de": "Wandel",
+      "phrase": "時代の変遷"
+    }
+  ],
+  "拙": [
+    {
+      "word": "稚拙",
+      "reading": "ちせつ",
+      "en": "clumsy; immature",
+      "ko": "유치하고 서투르다",
+      "de": "unbeholfen; unreif",
+      "phrase": "稚拙な表現"
+    }
+  ],
+  "侍": [
+    {
+      "word": "侍",
+      "reading": "さむらい",
+      "en": "samurai",
+      "ko": "사무라이",
+      "de": "Samurai",
+      "phrase": "侍の歴史"
+    }
+  ],
+  "峠": [
+    {
+      "word": "峠",
+      "reading": "とうげ",
+      "en": "mountain pass",
+      "ko": "고갯길",
+      "de": "Gebirgspass",
+      "phrase": "峠を越える"
+    }
+  ],
+  "篤": [
+    {
+      "word": "篤志",
+      "reading": "とくし",
+      "en": "public-spirited goodwill (formal)",
+      "ko": "독지가의 뜻; 선의",
+      "de": "gemeinnütziger guter Wille (formell)",
+      "phrase": "篤志家の寄付"
+    }
+  ],
+  "渇": [
+    {
+      "word": "渇く",
+      "reading": "かわく",
+      "en": "be thirsty",
+      "ko": "목마르다",
+      "de": "Durst haben",
+      "phrase": "喉が渇く"
+    }
+  ],
+  "俺": [
+    {
+      "word": "俺",
+      "reading": "おれ",
+      "en": "I (casual, often masculine)",
+      "ko": "나 (격의 없는 남성적 표현)",
+      "de": "ich (salopp, oft männlich)",
+      "phrase": "俺も行く"
+    }
+  ],
+  "叔": [
+    {
+      "word": "叔父",
+      "reading": "おじ",
+      "en": "uncle (parent's younger brother)",
+      "ko": "작은아버지; 외삼촌",
+      "de": "Onkel (jüngerer Bruder eines Elternteils)",
+      "phrase": "叔父の家"
+    }
+  ],
+  "雌": [
+    {
+      "word": "雌",
+      "reading": "めす",
+      "en": "female (animal)",
+      "ko": "암컷",
+      "de": "Weibchen",
+      "phrase": "雌の鳥"
+    }
+  ],
+  "堪": [
+    {
+      "word": "堪える",
+      "reading": "こらえる",
+      "en": "endure; hold back",
+      "ko": "참다; 억누르다",
+      "de": "aushalten; zurückhalten",
+      "phrase": "笑いを堪える"
+    }
+  ],
+  "叙": [
+    {
+      "word": "叙述",
+      "reading": "じょじゅつ",
+      "en": "description; narration",
+      "ko": "서술",
+      "de": "Darstellung; Schilderung",
+      "phrase": "事実を叙述する"
+    }
+  ],
+  "酢": [
+    {
+      "word": "酢",
+      "reading": "す",
+      "en": "vinegar",
+      "ko": "식초",
+      "de": "Essig",
+      "phrase": "酢を加える"
+    }
+  ],
+  "吟": [
+    {
+      "word": "吟味",
+      "reading": "ぎんみ",
+      "en": "careful examination",
+      "ko": "음미; 면밀한 검토",
+      "de": "sorgfältige Prüfung",
+      "phrase": "内容を吟味する"
+    }
+  ],
+  "逓": [
+    {
+      "word": "逓減",
+      "reading": "ていげん",
+      "en": "gradual decrease (technical)",
+      "ko": "체감; 점차 감소",
+      "de": "allmähliche Abnahme",
+      "phrase": "限界効用逓減の法則"
+    }
+  ],
+  "痕": [
+    {
+      "word": "痕跡",
+      "reading": "こんせき",
+      "en": "trace",
+      "ko": "흔적",
+      "de": "Spur",
+      "phrase": "痕跡を残す"
+    }
+  ],
+  "袖": [
+    {
+      "word": "袖",
+      "reading": "そで",
+      "en": "sleeve",
+      "ko": "소매",
+      "de": "Ärmel",
+      "phrase": "袖をまくる"
+    }
+  ],
+  "甚": [
+    {
+      "word": "甚大",
+      "reading": "じんだい",
+      "en": "enormous (damage etc.)",
+      "ko": "막대하다",
+      "de": "gewaltig",
+      "phrase": "甚大な被害"
+    }
+  ],
+  "妖": [
+    {
+      "word": "妖怪",
+      "reading": "ようかい",
+      "en": "supernatural creature",
+      "ko": "요괴",
+      "de": "übernatürliches Wesen",
+      "phrase": "妖怪の物語"
+    }
+  ],
+  "闇": [
+    {
+      "word": "闇",
+      "reading": "やみ",
+      "en": "darkness",
+      "ko": "어둠",
+      "de": "Dunkelheit",
+      "phrase": "闇の中"
+    }
+  ],
+  "漆": [
+    {
+      "word": "漆",
+      "reading": "うるし",
+      "en": "lacquer",
+      "ko": "옻; 옻칠",
+      "de": "Urushi-Lack",
+      "phrase": "漆を塗る"
+    }
+  ],
+  "岬": [
+    {
+      "word": "岬",
+      "reading": "みさき",
+      "en": "cape; headland",
+      "ko": "곶",
+      "de": "Kap; Landspitze",
+      "phrase": "岬の灯台"
+    }
+  ],
+  "癖": [
+    {
+      "word": "癖",
+      "reading": "くせ",
+      "en": "habit; quirk",
+      "ko": "버릇",
+      "de": "Angewohnheit",
+      "phrase": "癖になる"
+    }
+  ],
+  "愉": [
+    {
+      "word": "愉快",
+      "reading": "ゆかい",
+      "en": "pleasant; amusing",
+      "ko": "유쾌하다",
+      "de": "vergnüglich",
+      "phrase": "愉快な仲間"
+    }
+  ],
+  "捉": [
+    {
+      "word": "捉える",
+      "reading": "とらえる",
+      "en": "capture; perceive",
+      "ko": "포착하다; 파악하다",
+      "de": "erfassen",
+      "phrase": "特徴を捉える"
+    }
+  ],
+  "礁": [
+    {
+      "word": "珊瑚礁",
+      "reading": "さんごしょう",
+      "en": "coral reef",
+      "ko": "산호초",
+      "de": "Korallenriff",
+      "phrase": "珊瑚礁を守る"
+    }
+  ],
+  "屯": [
+    {
+      "word": "駐屯",
+      "reading": "ちゅうとん",
+      "en": "stationing (troops)",
+      "ko": "주둔",
+      "de": "Stationierung",
+      "phrase": "駐屯地"
+    }
+  ],
+  "姻": [
+    {
+      "word": "婚姻",
+      "reading": "こんいん",
+      "en": "marriage (legal/formal)",
+      "ko": "혼인",
+      "de": "Eheschließung",
+      "phrase": "婚姻届"
+    }
+  ],
+  "賭": [
+    {
+      "word": "賭ける",
+      "reading": "かける",
+      "en": "bet; stake",
+      "ko": "걸다; 내기하다",
+      "de": "wetten; aufs Spiel setzen",
+      "phrase": "名誉を賭ける"
+    }
+  ],
+  "擬": [
+    {
+      "word": "模擬",
+      "reading": "もぎ",
+      "en": "simulation; mock",
+      "ko": "모의",
+      "de": "Simulation; Probe",
+      "phrase": "模擬試験"
+    }
+  ],
+  "塀": [
+    {
+      "word": "塀",
+      "reading": "へい",
+      "en": "wall; fence",
+      "ko": "담장",
+      "de": "Mauer",
+      "phrase": "塀の向こう"
+    }
+  ],
+  "唇": [
+    {
+      "word": "唇",
+      "reading": "くちびる",
+      "en": "lip",
+      "ko": "입술",
+      "de": "Lippe",
+      "phrase": "唇が乾く"
+    }
+  ],
+  "睦": [
+    {
+      "word": "親睦",
+      "reading": "しんぼく",
+      "en": "friendship; fellowship",
+      "ko": "친목",
+      "de": "freundschaftliches Miteinander",
+      "phrase": "親睦を深める"
+    }
+  ],
+  "閑": [
+    {
+      "word": "閑静",
+      "reading": "かんせい",
+      "en": "quiet; peaceful",
+      "ko": "한적하다",
+      "de": "ruhig",
+      "phrase": "閑静な住宅街"
+    }
+  ],
+  "幽": [
+    {
+      "word": "幽霊",
+      "reading": "ゆうれい",
+      "en": "ghost",
+      "ko": "유령",
+      "de": "Gespenst",
+      "phrase": "幽霊が出る"
+    }
+  ],
+  "曹": [
+    {
+      "word": "法曹",
+      "reading": "ほうそう",
+      "en": "legal profession",
+      "ko": "법조",
+      "de": "Juristenstand",
+      "phrase": "法曹界"
+    }
+  ],
+  "詠": [
+    {
+      "word": "詠む",
+      "reading": "よむ",
+      "en": "compose poetry",
+      "ko": "시를 읊다; 짓다",
+      "de": "dichten",
+      "phrase": "俳句を詠む"
+    }
+  ],
+  "卑": [
+    {
+      "word": "卑怯",
+      "reading": "ひきょう",
+      "en": "cowardly; unfair",
+      "ko": "비겁하다",
+      "de": "feige; unfair",
+      "phrase": "卑怯な手段"
+    }
+  ],
+  "侮": [
+    {
+      "word": "侮る",
+      "reading": "あなどる",
+      "en": "underestimate; despise",
+      "ko": "얕보다; 업신여기다",
+      "de": "unterschätzen; geringschätzen",
+      "phrase": "相手を侮る"
+    }
+  ],
+  "鋳": [
+    {
+      "word": "鋳造",
+      "reading": "ちゅうぞう",
+      "en": "casting (metal)",
+      "ko": "주조",
+      "de": "Gießen (Metall)",
+      "phrase": "金属を鋳造する"
+    }
+  ],
+  "抹": [
+    {
+      "word": "抹茶",
+      "reading": "まっちゃ",
+      "en": "matcha",
+      "ko": "말차",
+      "de": "Matcha",
+      "phrase": "抹茶を飲む"
+    }
+  ],
+  "尉": [
+    {
+      "word": "大尉",
+      "reading": "たいい",
+      "en": "captain (military rank)",
+      "ko": "대위",
+      "de": "Hauptmann (Dienstgrad)",
+      "phrase": "大尉に昇進する"
+    }
+  ],
+  "隷": [
+    {
+      "word": "奴隷",
+      "reading": "どれい",
+      "en": "slave",
+      "ko": "노예",
+      "de": "Sklave",
+      "phrase": "奴隷解放"
+    }
+  ],
+  "禍": [
+    {
+      "word": "災禍",
+      "reading": "さいか",
+      "en": "calamity",
+      "ko": "재앙",
+      "de": "Unheil",
+      "phrase": "災禍を乗り越える"
+    }
+  ],
+  "酪": [
+    {
+      "word": "酪農",
+      "reading": "らくのう",
+      "en": "dairy farming",
+      "ko": "낙농",
+      "de": "Milchwirtschaft",
+      "phrase": "酪農を営む"
+    }
+  ],
+  "茎": [
+    {
+      "word": "茎",
+      "reading": "くき",
+      "en": "stem (plant)",
+      "ko": "줄기",
+      "de": "Stängel",
+      "phrase": "茎を切る"
+    }
+  ],
+  "汎": [
+    {
+      "word": "汎用",
+      "reading": "はんよう",
+      "en": "general-purpose use",
+      "ko": "범용",
+      "de": "universelle Verwendung",
+      "phrase": "汎用性"
+    }
+  ],
+  "帥": [
+    {
+      "word": "元帥",
+      "reading": "げんすい",
+      "en": "marshal (rank)",
+      "ko": "원수 (군 계급)",
+      "de": "Marschall",
+      "phrase": "元帥の称号"
+    }
+  ],
+  "逝": [
+    {
+      "word": "逝去",
+      "reading": "せいきょ",
+      "en": "passing away (respectful)",
+      "ko": "서거; 별세",
+      "de": "Ableben (ehrerbietig)",
+      "phrase": "逝去を悼む"
+    }
+  ],
+  "滴": [
+    {
+      "word": "水滴",
+      "reading": "すいてき",
+      "en": "water droplet",
+      "ko": "물방울",
+      "de": "Wassertropfen",
+      "phrase": "水滴が落ちる"
+    }
+  ],
+  "謎": [
+    {
+      "word": "謎",
+      "reading": "なぞ",
+      "en": "mystery; riddle",
+      "ko": "수수께끼",
+      "de": "Rätsel",
+      "phrase": "謎を解く"
+    }
+  ],
+  "匿": [
+    {
+      "word": "匿名",
+      "reading": "とくめい",
+      "en": "anonymity",
+      "ko": "익명",
+      "de": "Anonymität",
+      "phrase": "匿名で投稿する"
+    }
+  ],
+  "爪": [
+    {
+      "word": "爪",
+      "reading": "つめ",
+      "en": "nail; claw",
+      "ko": "손톱; 발톱",
+      "de": "Nagel; Kralle",
+      "phrase": "爪を切る"
+    }
+  ],
+  "襟": [
+    {
+      "word": "襟",
+      "reading": "えり",
+      "en": "collar",
+      "ko": "옷깃",
+      "de": "Kragen",
+      "phrase": "襟を正す"
+    }
+  ],
+  "蛍": [
+    {
+      "word": "蛍",
+      "reading": "ほたる",
+      "en": "firefly",
+      "ko": "반딧불이",
+      "de": "Glühwürmchen",
+      "phrase": "蛍が光る"
+    }
+  ],
+  "寡": [
+    {
+      "word": "寡黙",
+      "reading": "かもく",
+      "en": "taciturn",
+      "ko": "과묵하다",
+      "de": "schweigsam",
+      "phrase": "寡黙な人"
+    }
+  ],
+  "痢": [
+    {
+      "word": "下痢",
+      "reading": "げり",
+      "en": "diarrhea",
+      "ko": "설사",
+      "de": "Durchfall",
+      "phrase": "下痢の症状"
+    }
+  ],
+  "庸": [
+    {
+      "word": "凡庸",
+      "reading": "ぼんよう",
+      "en": "mediocre; ordinary",
+      "ko": "범용하다; 평범하다",
+      "de": "mittelmäßig",
+      "phrase": "凡庸な発想"
+    }
+  ],
+  "坑": [
+    {
+      "word": "坑道",
+      "reading": "こうどう",
+      "en": "mine tunnel",
+      "ko": "갱도",
+      "de": "Bergwerksstollen",
+      "phrase": "坑道を調査する"
+    }
+  ],
+  "藍": [
+    {
+      "word": "藍色",
+      "reading": "あいいろ",
+      "en": "indigo",
+      "ko": "쪽빛; 남색",
+      "de": "Indigoblau",
+      "phrase": "藍色の布"
+    }
+  ],
+  "賊": [
+    {
+      "word": "盗賊",
+      "reading": "とうぞく",
+      "en": "robber; bandit",
+      "ko": "도적",
+      "de": "Räuber",
+      "phrase": "盗賊の物語"
+    }
+  ],
+  "搾": [
+    {
+      "word": "搾る",
+      "reading": "しぼる",
+      "en": "squeeze out liquid",
+      "ko": "짜다",
+      "de": "auspressen",
+      "phrase": "牛乳を搾る"
+    }
+  ],
+  "臼": [
+    {
+      "word": "臼歯",
+      "reading": "きゅうし",
+      "en": "molar",
+      "ko": "어금니",
+      "de": "Backenzahn",
+      "phrase": "臼歯の治療"
+    }
+  ],
+  "畔": [
+    {
+      "word": "湖畔",
+      "reading": "こはん",
+      "en": "lakeside",
+      "ko": "호숫가",
+      "de": "Seeufer",
+      "phrase": "湖畔を散歩する"
+    }
+  ],
+  "唄": [
+    {
+      "word": "子守唄",
+      "reading": "こもりうた",
+      "en": "lullaby",
+      "ko": "자장가",
+      "de": "Wiegenlied",
+      "phrase": "子守唄を歌う"
+    }
+  ],
+  "孔": [
+    {
+      "word": "毛孔",
+      "reading": "もうこう",
+      "en": "skin pore (technical)",
+      "ko": "모공",
+      "de": "Hautpore",
+      "phrase": "毛孔が目立つ"
+    }
+  ],
+  "拷": [
+    {
+      "word": "拷問",
+      "reading": "ごうもん",
+      "en": "torture",
+      "ko": "고문",
+      "de": "Folter",
+      "phrase": "拷問を禁止する"
+    }
+  ],
+  "嬢": [
+    {
+      "word": "お嬢さん",
+      "reading": "おじょうさん",
+      "en": "daughter (polite); young lady",
+      "ko": "따님; 아가씨",
+      "de": "Tochter (höflich); junge Dame",
+      "phrase": "お嬢さんに会う"
+    }
+  ],
+  "渓": [
+    {
+      "word": "渓谷",
+      "reading": "けいこく",
+      "en": "ravine; valley",
+      "ko": "계곡",
+      "de": "Schlucht; Tal",
+      "phrase": "渓谷を歩く"
+    }
+  ],
+  "翁": [
+    {
+      "word": "翁",
+      "reading": "おきな",
+      "en": "old man (literary)",
+      "ko": "노인 (문어)",
+      "de": "alter Mann (literarisch)",
+      "phrase": "竹取の翁"
+    }
+  ],
+  "廉": [
+    {
+      "word": "廉価",
+      "reading": "れんか",
+      "en": "inexpensive (formal)",
+      "ko": "저렴함",
+      "de": "preisgünstig (formell)",
+      "phrase": "廉価版"
+    }
+  ],
+  "牙": [
+    {
+      "word": "牙",
+      "reading": "きば",
+      "en": "fang; tusk",
+      "ko": "송곳니; 엄니",
+      "de": "Fangzahn; Stoßzahn",
+      "phrase": "牙をむく"
+    }
+  ],
+  "謹": [
+    {
+      "word": "謹慎",
+      "reading": "きんしん",
+      "en": "disciplinary suspension; restraint",
+      "ko": "근신",
+      "de": "Disziplinarsuspendierung; Zurückhaltung",
+      "phrase": "謹慎処分"
+    }
+  ],
+  "瞳": [
+    {
+      "word": "瞳",
+      "reading": "ひとみ",
+      "en": "pupil of the eye",
+      "ko": "눈동자",
+      "de": "Pupille",
+      "phrase": "瞳が輝く"
+    }
+  ],
+  "湧": [
+    {
+      "word": "湧く",
+      "reading": "わく",
+      "en": "well up; spring forth",
+      "ko": "솟다",
+      "de": "hervorquellen",
+      "phrase": "泉が湧く"
+    }
+  ],
+  "窯": [
+    {
+      "word": "窯",
+      "reading": "かま",
+      "en": "kiln",
+      "ko": "가마",
+      "de": "Brennofen",
+      "phrase": "窯で陶器を焼く"
+    }
+  ],
+  "褒": [
+    {
+      "word": "褒める",
+      "reading": "ほめる",
+      "en": "praise",
+      "ko": "칭찬하다",
+      "de": "loben",
+      "phrase": "努力を褒める"
+    }
+  ],
+  "醜": [
+    {
+      "word": "醜い",
+      "reading": "みにくい",
+      "en": "ugly",
+      "ko": "추하다",
+      "de": "hässlich",
+      "phrase": "醜い争い"
+    }
+  ],
+  "升": [
+    {
+      "word": "一升",
+      "reading": "いっしょう",
+      "en": "one shō (approx. 1.8 L)",
+      "ko": "한 되 (일본 단위 약 1.8L)",
+      "de": "ein Shō (ca. 1,8 l)",
+      "phrase": "一升瓶"
+    }
+  ],
+  "殉": [
+    {
+      "word": "殉職",
+      "reading": "じゅんしょく",
+      "en": "death in the line of duty",
+      "ko": "순직",
+      "de": "Tod im Dienst",
+      "phrase": "殉職者を悼む"
+    }
+  ],
+  "煩": [
+    {
+      "word": "煩わしい",
+      "reading": "わずらわしい",
+      "en": "troublesome",
+      "ko": "번거롭다",
+      "de": "lästig",
+      "phrase": "煩わしい手続き"
+    }
+  ],
+  "枕": [
+    {
+      "word": "枕",
+      "reading": "まくら",
+      "en": "pillow",
+      "ko": "베개",
+      "de": "Kopfkissen",
+      "phrase": "枕を使う"
+    }
+  ],
+  "劾": [
+    {
+      "word": "弾劾",
+      "reading": "だんがい",
+      "en": "impeachment",
+      "ko": "탄핵",
+      "de": "Amtsenthebungsverfahren",
+      "phrase": "弾劾裁判"
+    }
+  ],
+  "堕": [
+    {
+      "word": "堕落",
+      "reading": "だらく",
+      "en": "moral degradation; degeneration",
+      "ko": "타락",
+      "de": "Verfall; Entartung",
+      "phrase": "堕落を防ぐ"
+    }
+  ],
+  "丼": [
+    {
+      "word": "牛丼",
+      "reading": "ぎゅうどん",
+      "en": "beef rice bowl",
+      "ko": "규동; 소고기 덮밥",
+      "de": "Rindfleisch-Reisschüssel",
+      "phrase": "牛丼を注文する"
+    }
+  ],
+  "租": [
+    {
+      "word": "租税",
+      "reading": "そぜい",
+      "en": "taxes",
+      "ko": "조세",
+      "de": "Steuern",
+      "phrase": "租税制度"
+    }
+  ],
+  "桟": [
+    {
+      "word": "桟橋",
+      "reading": "さんばし",
+      "en": "pier; jetty",
+      "ko": "잔교; 부두",
+      "de": "Anlegesteg",
+      "phrase": "桟橋を渡る"
+    }
+  ],
+  "惧": [
+    {
+      "word": "危惧",
+      "reading": "きぐ",
+      "en": "apprehension; concern",
+      "ko": "우려",
+      "de": "Besorgnis",
+      "phrase": "悪化を危惧する"
+    }
+  ],
+  "婿": [
+    {
+      "word": "婿",
+      "reading": "むこ",
+      "en": "son-in-law; groom",
+      "ko": "사위; 신랑",
+      "de": "Schwiegersohn; Bräutigam",
+      "phrase": "婿を迎える"
+    }
+  ],
+  "慕": [
+    {
+      "word": "慕う",
+      "reading": "したう",
+      "en": "admire; long for",
+      "ko": "사모하다",
+      "de": "verehren; sich sehnen nach",
+      "phrase": "恩師を慕う"
+    }
+  ],
+  "罷": [
+    {
+      "word": "罷免",
+      "reading": "ひめん",
+      "en": "dismissal from office",
+      "ko": "파면",
+      "de": "Amtsenthebung",
+      "phrase": "大臣が罷免される"
+    }
+  ],
+  "矯": [
+    {
+      "word": "矯正",
+      "reading": "きょうせい",
+      "en": "correction; orthodontics",
+      "ko": "교정",
+      "de": "Korrektur",
+      "phrase": "歯の矯正"
+    }
+  ],
+  "某": [
+    {
+      "word": "某氏",
+      "reading": "ぼうし",
+      "en": "a certain person (unnamed)",
+      "ko": "모 씨",
+      "de": "eine gewisse Person (ungenannt)",
+      "phrase": "某氏の発言"
+    }
+  ],
+  "囚": [
+    {
+      "word": "囚人",
+      "reading": "しゅうじん",
+      "en": "prisoner",
+      "ko": "죄수",
+      "de": "Gefangener",
+      "phrase": "囚人の生活"
+    }
+  ],
+  "虹": [
+    {
+      "word": "虹",
+      "reading": "にじ",
+      "en": "rainbow",
+      "ko": "무지개",
+      "de": "Regenbogen",
+      "phrase": "虹が出る"
+    }
+  ],
+  "泌": [
+    {
+      "word": "分泌",
+      "reading": "ぶんぴつ",
+      "en": "secretion",
+      "ko": "분비",
+      "de": "Sekretion",
+      "phrase": "ホルモンを分泌する"
+    }
+  ],
+  "漸": [
+    {
+      "word": "漸進",
+      "reading": "ぜんしん",
+      "en": "gradual progress",
+      "ko": "점진",
+      "de": "schrittweiser Fortschritt",
+      "phrase": "漸進的な改善"
+    }
+  ],
+  "膳": [
+    {
+      "word": "御膳",
+      "reading": "ごぜん",
+      "en": "meal served on a tray",
+      "ko": "상차림; 정식",
+      "de": "Mahlzeit auf einem Tablett",
+      "phrase": "御膳をいただく"
+    }
+  ],
+  "蚊": [
+    {
+      "word": "蚊",
+      "reading": "か",
+      "en": "mosquito",
+      "ko": "모기",
+      "de": "Mücke",
+      "phrase": "蚊に刺される"
+    }
+  ],
+  "厄": [
+    {
+      "word": "厄年",
+      "reading": "やくどし",
+      "en": "unlucky age (traditional belief)",
+      "ko": "액년",
+      "de": "Unglücksjahr (traditioneller Glaube)",
+      "phrase": "厄年を迎える"
+    }
+  ],
+  "藻": [
+    {
+      "word": "海藻",
+      "reading": "かいそう",
+      "en": "seaweed",
+      "ko": "해조류",
+      "de": "Meeresalgen",
+      "phrase": "海藻を食べる"
+    }
+  ],
+  "嫡": [
+    {
+      "word": "嫡出",
+      "reading": "ちゃくしゅつ",
+      "en": "birth within marriage (legal/historical terminology)",
+      "ko": "적출 (혼인 중 출생)",
+      "de": "eheliche Geburt (Rechtssprache)",
+      "phrase": "嫡出子"
+    }
+  ],
+  "呪": [
+    {
+      "word": "呪文",
+      "reading": "じゅもん",
+      "en": "spell; incantation",
+      "ko": "주문",
+      "de": "Zauberspruch",
+      "phrase": "呪文を唱える"
+    }
+  ],
+  "怨": [
+    {
+      "word": "怨念",
+      "reading": "おんねん",
+      "en": "deep-seated grudge",
+      "ko": "원념; 원한",
+      "de": "tiefer Groll",
+      "phrase": "怨念を抱く"
+    }
+  ],
+  "串": [
+    {
+      "word": "串焼き",
+      "reading": "くしやき",
+      "en": "grilled skewers",
+      "ko": "꼬치구이",
+      "de": "Grillspieß",
+      "phrase": "串焼きを食べる"
+    }
+  ],
+  "嚇": [
+    {
+      "word": "威嚇",
+      "reading": "いかく",
+      "en": "intimidation",
+      "ko": "위협",
+      "de": "Einschüchterung",
+      "phrase": "威嚇する動物"
+    }
+  ],
+  "凸": [
+    {
+      "word": "凸凹",
+      "reading": "でこぼこ",
+      "en": "unevenness; bumpy (whole-word reading)",
+      "ko": "울퉁불퉁함",
+      "de": "Unebenheit",
+      "phrase": "凸凹の道"
+    }
+  ],
+  "腫": [
+    {
+      "word": "腫れる",
+      "reading": "はれる",
+      "en": "swell",
+      "ko": "붓다",
+      "de": "anschwellen",
+      "phrase": "足が腫れる"
+    }
+  ],
+  "韻": [
+    {
+      "word": "韻",
+      "reading": "いん",
+      "en": "rhyme",
+      "ko": "운; 각운",
+      "de": "Reim",
+      "phrase": "韻を踏む"
+    }
+  ],
+  "霜": [
+    {
+      "word": "霜",
+      "reading": "しも",
+      "en": "frost",
+      "ko": "서리",
+      "de": "Reif",
+      "phrase": "霜が降りる"
+    }
+  ],
+  "餅": [
+    {
+      "word": "餅",
+      "reading": "もち",
+      "en": "rice cake",
+      "ko": "떡 (일본 모치)",
+      "de": "Mochi-Reiskuchen",
+      "phrase": "餅を焼く"
+    }
+  ],
+  "硝": [
+    {
+      "word": "硝酸",
+      "reading": "しょうさん",
+      "en": "nitric acid",
+      "ko": "질산",
+      "de": "Salpetersäure",
+      "phrase": "硝酸の性質"
+    }
+  ],
+  "勅": [
+    {
+      "word": "勅令",
+      "reading": "ちょくれい",
+      "en": "imperial decree (historical)",
+      "ko": "칙령",
+      "de": "kaiserlicher Erlass (historisch)",
+      "phrase": "勅令を公布する"
+    }
+  ],
+  "棺": [
+    {
+      "word": "棺",
+      "reading": "ひつぎ",
+      "en": "coffin",
+      "ko": "관",
+      "de": "Sarg",
+      "phrase": "棺に納める"
+    }
+  ],
+  "儒": [
+    {
+      "word": "儒教",
+      "reading": "じゅきょう",
+      "en": "Confucianism",
+      "ko": "유교",
+      "de": "Konfuzianismus",
+      "phrase": "儒教の思想"
+    }
+  ],
+  "斑": [
+    {
+      "word": "斑点",
+      "reading": "はんてん",
+      "en": "spot; speckle",
+      "ko": "반점",
+      "de": "Fleck",
+      "phrase": "皮膚の斑点"
+    }
+  ],
+  "摯": [
+    {
+      "word": "真摯",
+      "reading": "しんし",
+      "en": "sincere; earnest",
+      "ko": "진지하다; 성실하다",
+      "de": "aufrichtig; ernsthaft",
+      "phrase": "真摯な態度"
+    }
+  ],
+  "愁": [
+    {
+      "word": "郷愁",
+      "reading": "きょうしゅう",
+      "en": "nostalgia; homesickness",
+      "ko": "향수",
+      "de": "Heimweh; Nostalgie",
+      "phrase": "郷愁を感じる"
+    }
+  ],
+  "楼": [
+    {
+      "word": "高楼",
+      "reading": "こうろう",
+      "en": "tall building (literary/formal)",
+      "ko": "고루; 높은 건물",
+      "de": "hohes Gebäude (literarisch)",
+      "phrase": "高楼がそびえる"
+    }
+  ],
+  "眉": [
+    {
+      "word": "眉毛",
+      "reading": "まゆげ",
+      "en": "eyebrow",
+      "ko": "눈썹",
+      "de": "Augenbraue",
+      "phrase": "眉毛を整える"
+    }
+  ],
+  "薪": [
+    {
+      "word": "薪",
+      "reading": "まき",
+      "en": "firewood",
+      "ko": "장작",
+      "de": "Brennholz",
+      "phrase": "薪を割る"
+    }
+  ],
+  "堆": [
+    {
+      "word": "堆積",
+      "reading": "たいせき",
+      "en": "accumulation; deposition",
+      "ko": "퇴적",
+      "de": "Ablagerung",
+      "phrase": "砂が堆積する"
+    }
+  ],
+  "褐": [
+    {
+      "word": "褐色",
+      "reading": "かっしょく",
+      "en": "brown",
+      "ko": "갈색",
+      "de": "Braun",
+      "phrase": "褐色の土"
+    }
+  ],
+  "賜": [
+    {
+      "word": "賜る",
+      "reading": "たまわる",
+      "en": "receive respectfully; be granted (formal)",
+      "ko": "하사받다; 받들어 받다",
+      "de": "gnädig erhalten (formell)",
+      "phrase": "ご指導を賜る"
+    }
+  ],
+  "繕": [
+    {
+      "word": "繕う",
+      "reading": "つくろう",
+      "en": "mend; patch up",
+      "ko": "수선하다; 꾸미다",
+      "de": "flicken; ausbessern",
+      "phrase": "服を繕う"
+    }
+  ],
+  "栓": [
+    {
+      "word": "栓",
+      "reading": "せん",
+      "en": "plug; stopper",
+      "ko": "마개",
+      "de": "Stöpsel",
+      "phrase": "栓を抜く"
+    }
+  ],
+  "芯": [
+    {
+      "word": "芯",
+      "reading": "しん",
+      "en": "core; wick",
+      "ko": "심; 심지",
+      "de": "Kern; Docht",
+      "phrase": "鉛筆の芯"
+    }
+  ],
+  "蜜": [
+    {
+      "word": "蜂蜜",
+      "reading": "はちみつ",
+      "en": "honey",
+      "ko": "꿀",
+      "de": "Honig",
+      "phrase": "蜂蜜を入れる"
+    }
+  ],
+  "凹": [
+    {
+      "word": "凹む",
+      "reading": "へこむ",
+      "en": "be dented; feel down",
+      "ko": "움푹 들어가다; 풀이 죽다",
+      "de": "eingedrückt sein; niedergeschlagen sein",
+      "phrase": "車体が凹む"
+    }
+  ],
+  "艶": [
+    {
+      "word": "艶",
+      "reading": "つや",
+      "en": "gloss; luster",
+      "ko": "윤기",
+      "de": "Glanz",
+      "phrase": "髪に艶がある"
+    }
+  ],
+  "伺": [
+    {
+      "word": "伺う",
+      "reading": "うかがう",
+      "en": "visit; ask (humble)",
+      "ko": "찾아뵙다; 여쭙다",
+      "de": "besuchen; fragen (bescheiden)",
+      "phrase": "明日伺います"
+    }
+  ],
+  "股": [
+    {
+      "word": "股関節",
+      "reading": "こかんせつ",
+      "en": "hip joint",
+      "ko": "고관절",
+      "de": "Hüftgelenk",
+      "phrase": "股関節を動かす"
+    }
+  ],
+  "匂": [
+    {
+      "word": "匂い",
+      "reading": "におい",
+      "en": "smell; scent",
+      "ko": "냄새",
+      "de": "Geruch; Duft",
+      "phrase": "花の匂い"
+    }
+  ],
+  "玩": [
+    {
+      "word": "玩具",
+      "reading": "がんぐ",
+      "en": "toy (formal word)",
+      "ko": "완구; 장난감",
+      "de": "Spielzeug",
+      "phrase": "玩具売り場"
+    }
+  ],
+  "錬": [
+    {
+      "word": "鍛錬",
+      "reading": "たんれん",
+      "en": "training; discipline",
+      "ko": "단련",
+      "de": "Training; Schulung",
+      "phrase": "心身を鍛錬する"
+    }
+  ],
+  "蜂": [
+    {
+      "word": "蜂",
+      "reading": "はち",
+      "en": "bee; wasp",
+      "ko": "벌",
+      "de": "Biene; Wespe",
+      "phrase": "蜂が飛ぶ"
+    }
+  ],
+  "衷": [
+    {
+      "word": "折衷",
+      "reading": "せっちゅう",
+      "en": "compromise; synthesis",
+      "ko": "절충",
+      "de": "Kompromiss; Synthese",
+      "phrase": "和洋折衷"
+    }
+  ],
+  "逐": [
+    {
+      "word": "逐次",
+      "reading": "ちくじ",
+      "en": "successively; sequentially",
+      "ko": "축차; 차례로",
+      "de": "nacheinander",
+      "phrase": "逐次報告する"
+    }
+  ],
+  "斥": [
+    {
+      "word": "排斥",
+      "reading": "はいせき",
+      "en": "exclusion; rejection",
+      "ko": "배척",
+      "de": "Ausschluss; Ablehnung",
+      "phrase": "異なる意見を排斥する"
+    }
+  ],
+  "詔": [
+    {
+      "word": "詔書",
+      "reading": "しょうしょ",
+      "en": "imperial rescript (historical/formal)",
+      "ko": "조서 (일본 천황의 문서)",
+      "de": "kaiserlicher Erlass (historisch)",
+      "phrase": "詔書を公布する"
+    }
+  ],
+  "挨": [
+    {
+      "word": "挨拶",
+      "reading": "あいさつ",
+      "en": "greeting",
+      "ko": "인사",
+      "de": "Gruß; Begrüßung",
+      "phrase": "朝の挨拶"
+    }
+  ],
+  "憧": [
+    {
+      "word": "憧れる",
+      "reading": "あこがれる",
+      "en": "admire; long for",
+      "ko": "동경하다",
+      "de": "schwärmen; sich sehnen nach",
+      "phrase": "海外生活に憧れる"
+    }
+  ],
+  "宵": [
+    {
+      "word": "宵",
+      "reading": "よい",
+      "en": "early evening (literary)",
+      "ko": "초저녁 (문어)",
+      "de": "früher Abend (literarisch)",
+      "phrase": "春の宵"
+    }
+  ],
+  "妄": [
+    {
+      "word": "妄想",
+      "reading": "もうそう",
+      "en": "fantasy; delusion",
+      "ko": "망상",
+      "de": "Fantasie; Wahnvorstellung",
+      "phrase": "妄想にふける"
+    }
+  ],
+  "酌": [
+    {
+      "word": "酌む",
+      "reading": "くむ",
+      "en": "draw liquid; take feelings into account",
+      "ko": "따르다; 헤아리다",
+      "de": "schöpfen; berücksichtigen",
+      "phrase": "事情を酌む"
+    }
+  ],
+  "餌": [
+    {
+      "word": "餌",
+      "reading": "えさ",
+      "en": "animal feed; bait",
+      "ko": "먹이; 미끼",
+      "de": "Futter; Köder",
+      "phrase": "魚に餌をやる"
+    }
+  ],
+  "頒": [
+    {
+      "word": "頒布",
+      "reading": "はんぷ",
+      "en": "distribution (formal)",
+      "ko": "반포; 배포",
+      "de": "Verbreitung; Verteilung",
+      "phrase": "冊子を頒布する"
+    }
+  ],
+  "肢": [
+    {
+      "word": "選択肢",
+      "reading": "せんたくし",
+      "en": "option; choice",
+      "ko": "선택지",
+      "de": "Wahlmöglichkeit",
+      "phrase": "選択肢を増やす"
+    }
+  ],
+  "謄": [
+    {
+      "word": "謄本",
+      "reading": "とうほん",
+      "en": "certified copy (complete transcript)",
+      "ko": "등본",
+      "de": "beglaubigte Abschrift",
+      "phrase": "戸籍謄本"
+    }
+  ],
+  "脊": [
+    {
+      "word": "脊椎",
+      "reading": "せきつい",
+      "en": "spine; vertebral column",
+      "ko": "척추",
+      "de": "Wirbelsäule",
+      "phrase": "脊椎の検査"
+    }
+  ],
+  "嗣": [
+    {
+      "word": "嗣子",
+      "reading": "しし",
+      "en": "heir (old/formal term)",
+      "ko": "후계자; 상속자 (문어)",
+      "de": "Erbe (veraltet/formell)",
+      "phrase": "嗣子を定める"
+    }
+  ],
+  "凄": [
+    {
+      "word": "凄い",
+      "reading": "すごい",
+      "en": "amazing; intense (often kana)",
+      "ko": "대단하다 (주로 가나)",
+      "de": "großartig; heftig (oft Kana)",
+      "phrase": "凄い景色"
+    }
+  ],
+  "嫉": [
+    {
+      "word": "嫉妬",
+      "reading": "しっと",
+      "en": "jealousy",
+      "ko": "질투",
+      "de": "Eifersucht",
+      "phrase": "嫉妬を感じる"
+    }
+  ],
+  "膝": [
+    {
+      "word": "膝",
+      "reading": "ひざ",
+      "en": "knee",
+      "ko": "무릎",
+      "de": "Knie",
+      "phrase": "膝を曲げる"
+    }
+  ],
+  "恣": [
+    {
+      "word": "恣意的",
+      "reading": "しいてき",
+      "en": "arbitrary",
+      "ko": "자의적",
+      "de": "willkürlich",
+      "phrase": "恣意的な判断"
+    }
+  ],
+  "畝": [
+    {
+      "word": "畝",
+      "reading": "うね",
+      "en": "ridge in a field",
+      "ko": "이랑",
+      "de": "Beetdamm; Ackerbeet",
+      "phrase": "畑に畝を作る"
+    }
+  ],
+  "抄": [
+    {
+      "word": "抄録",
+      "reading": "しょうろく",
+      "en": "abstract; excerpt",
+      "ko": "초록; 발췌",
+      "de": "Abstract; Auszug",
+      "phrase": "論文の抄録"
+    }
+  ],
+  "麺": [
+    {
+      "word": "麺",
+      "reading": "めん",
+      "en": "noodles",
+      "ko": "면",
+      "de": "Nudeln",
+      "phrase": "麺をゆでる"
+    }
+  ],
+  "戴": [
+    {
+      "word": "頂戴",
+      "reading": "ちょうだい",
+      "en": "receipt; please give (humble/casual request)",
+      "ko": "받음; 주세요",
+      "de": "Erhalt; bitte gib mir",
+      "phrase": "一口頂戴"
+    }
+  ],
+  "爽": [
+    {
+      "word": "爽やか",
+      "reading": "さわやか",
+      "en": "refreshing",
+      "ko": "상쾌하다",
+      "de": "erfrischend",
+      "phrase": "爽やかな朝"
+    }
+  ],
+  "裾": [
+    {
+      "word": "裾",
+      "reading": "すそ",
+      "en": "hem",
+      "ko": "옷자락; 밑단",
+      "de": "Saum",
+      "phrase": "ズボンの裾"
+    }
+  ],
+  "惰": [
+    {
+      "word": "惰性",
+      "reading": "だせい",
+      "en": "inertia",
+      "ko": "타성",
+      "de": "Trägheit",
+      "phrase": "惰性で続ける"
+    }
+  ],
+  "蛮": [
+    {
+      "word": "野蛮",
+      "reading": "やばん",
+      "en": "barbaric; uncivilized",
+      "ko": "야만적",
+      "de": "barbarisch",
+      "phrase": "野蛮な行為"
+    }
+  ],
+  "旺": [
+    {
+      "word": "旺盛",
+      "reading": "おうせい",
+      "en": "vigorous; abundant",
+      "ko": "왕성하다",
+      "de": "lebhaft; ausgeprägt",
+      "phrase": "食欲旺盛"
+    }
+  ],
+  "冥": [
+    {
+      "word": "冥福",
+      "reading": "めいふく",
+      "en": "peace of the deceased",
+      "ko": "명복",
+      "de": "Seelenfrieden der Verstorbenen",
+      "phrase": "冥福を祈る"
+    }
+  ],
+  "壱": [
+    {
+      "word": "壱万円",
+      "reading": "いちまんえん",
+      "en": "ten thousand yen (formal numeral)",
+      "ko": "1만 엔 (갖은자 표기)",
+      "de": "zehntausend Yen (formelle Zahlschrift)",
+      "phrase": "金壱万円と記す"
+    }
+  ],
+  "瑠": [
+    {
+      "word": "瑠璃",
+      "reading": "るり",
+      "en": "lapis lazuli; deep blue",
+      "ko": "유리 (청색 보석); 청금석",
+      "de": "Lapislazuli; Tiefblau",
+      "phrase": "瑠璃色の空"
+    }
+  ],
+  "侯": [
+    {
+      "word": "侯爵",
+      "reading": "こうしゃく",
+      "en": "marquess (historical noble rank)",
+      "ko": "후작",
+      "de": "Marquis (historischer Adelstitel)",
+      "phrase": "侯爵の称号"
+    }
+  ],
+  "麓": [
+    {
+      "word": "麓",
+      "reading": "ふもと",
+      "en": "foot of a mountain",
+      "ko": "산기슭",
+      "de": "Bergfuß",
+      "phrase": "山の麓"
+    }
+  ],
+  "弧": [
+    {
+      "word": "弧",
+      "reading": "こ",
+      "en": "arc (geometry)",
+      "ko": "호 (기하)",
+      "de": "Bogen (Geometrie)",
+      "phrase": "円の弧"
+    }
+  ],
+  "稽": [
+    {
+      "word": "稽古",
+      "reading": "けいこ",
+      "en": "practice; rehearsal",
+      "ko": "연습; 수련",
+      "de": "Übung; Probe",
+      "phrase": "剣道の稽古"
+    }
+  ],
+  "蹴": [
+    {
+      "word": "蹴る",
+      "reading": "ける",
+      "en": "kick",
+      "ko": "차다",
+      "de": "treten",
+      "phrase": "ボールを蹴る"
+    }
+  ],
+  "訃": [
+    {
+      "word": "訃報",
+      "reading": "ふほう",
+      "en": "notice of death",
+      "ko": "부고",
+      "de": "Todesnachricht",
+      "phrase": "訃報が届く"
+    }
+  ],
+  "蓋": [
+    {
+      "word": "蓋",
+      "reading": "ふた",
+      "en": "lid",
+      "ko": "뚜껑",
+      "de": "Deckel",
+      "phrase": "鍋の蓋"
+    }
+  ],
+  "畏": [
+    {
+      "word": "畏敬",
+      "reading": "いけい",
+      "en": "awe; reverence",
+      "ko": "외경",
+      "de": "Ehrfurcht",
+      "phrase": "自然に畏敬の念を抱く"
+    }
+  ],
+  "喉": [
+    {
+      "word": "喉",
+      "reading": "のど",
+      "en": "throat",
+      "ko": "목; 목구멍",
+      "de": "Kehle",
+      "phrase": "喉が痛い"
+    }
+  ],
+  "附": [
+    {
+      "word": "附属",
+      "reading": "ふぞく",
+      "en": "affiliated; attached (also 付属)",
+      "ko": "부속",
+      "de": "angegliedert (auch 付属)",
+      "phrase": "大学の附属病院"
+    }
+  ],
+  "但": [
+    {
+      "word": "但し",
+      "reading": "ただし",
+      "en": "however; provided that (often kana)",
+      "ko": "단, 다만 (주로 가나)",
+      "de": "allerdings; vorausgesetzt (oft Kana)",
+      "phrase": "但し書き"
+    }
+  ],
+  "芋": [
+    {
+      "word": "芋",
+      "reading": "いも",
+      "en": "tuber; potato",
+      "ko": "감자; 고구마 등",
+      "de": "Knolle; Kartoffel",
+      "phrase": "芋をふかす"
+    }
+  ],
+  "拭": [
+    {
+      "word": "拭く",
+      "reading": "ふく",
+      "en": "wipe",
+      "ko": "닦다",
+      "de": "wischen",
+      "phrase": "机を拭く"
+    }
+  ],
+  "婆": [
+    {
+      "word": "老婆",
+      "reading": "ろうば",
+      "en": "old woman (literary, can sound rude)",
+      "ko": "노파 (문어, 무례할 수 있음)",
+      "de": "alte Frau (literarisch, ggf. abwertend)",
+      "phrase": "老婆の登場する昔話"
+    }
+  ],
+  "貼": [
+    {
+      "word": "貼る",
+      "reading": "はる",
+      "en": "stick; paste",
+      "ko": "붙이다",
+      "de": "kleben",
+      "phrase": "ポスターを貼る"
+    }
+  ],
+  "倣": [
+    {
+      "word": "倣う",
+      "reading": "ならう",
+      "en": "follow an example",
+      "ko": "본받다; 따르다",
+      "de": "einem Vorbild folgen",
+      "phrase": "前例に倣う"
+    }
+  ],
+  "諦": [
+    {
+      "word": "諦める",
+      "reading": "あきらめる",
+      "en": "give up",
+      "ko": "포기하다",
+      "de": "aufgeben",
+      "phrase": "夢を諦めない"
+    }
+  ],
+  "煎": [
+    {
+      "word": "煎茶",
+      "reading": "せんちゃ",
+      "en": "sencha green tea",
+      "ko": "센차; 일본 녹차",
+      "de": "Sencha-Grüntee",
+      "phrase": "煎茶を入れる"
+    }
+  ],
+  "緻": [
+    {
+      "word": "緻密",
+      "reading": "ちみつ",
+      "en": "precise; meticulous",
+      "ko": "치밀하다",
+      "de": "präzise; sorgfältig",
+      "phrase": "緻密な計画"
+    }
+  ],
+  "哺": [
+    {
+      "word": "哺乳類",
+      "reading": "ほにゅうるい",
+      "en": "mammals",
+      "ko": "포유류",
+      "de": "Säugetiere",
+      "phrase": "哺乳類の進化"
+    }
+  ],
+  "罵": [
+    {
+      "word": "罵る",
+      "reading": "ののしる",
+      "en": "verbally abuse; curse",
+      "ko": "욕하다; 모욕하다",
+      "de": "beschimpfen",
+      "phrase": "相手を罵る"
+    }
+  ],
+  "乞": [
+    {
+      "word": "乞う",
+      "reading": "こう",
+      "en": "ask earnestly (formal)",
+      "ko": "청하다; 간청하다",
+      "de": "inständig bitten",
+      "phrase": "許しを乞う"
+    }
+  ],
+  "倹": [
+    {
+      "word": "倹約",
+      "reading": "けんやく",
+      "en": "thrift; frugality",
+      "ko": "검약; 절약",
+      "de": "Sparsamkeit",
+      "phrase": "生活費を倹約する"
+    }
+  ],
+  "嗅": [
+    {
+      "word": "嗅ぐ",
+      "reading": "かぐ",
+      "en": "smell; sniff",
+      "ko": "냄새를 맡다",
+      "de": "riechen",
+      "phrase": "香りを嗅ぐ"
+    }
+  ],
+  "蔑": [
+    {
+      "word": "軽蔑",
+      "reading": "けいべつ",
+      "en": "contempt",
+      "ko": "경멸",
+      "de": "Verachtung",
+      "phrase": "他人を軽蔑する"
+    }
+  ],
+  "繭": [
+    {
+      "word": "繭",
+      "reading": "まゆ",
+      "en": "cocoon",
+      "ko": "고치",
+      "de": "Kokon",
+      "phrase": "蚕の繭"
+    }
+  ],
+  "巾": [
+    {
+      "word": "巾着",
+      "reading": "きんちゃく",
+      "en": "drawstring pouch",
+      "ko": "복주머니; 조임 주머니",
+      "de": "Zugbeutel",
+      "phrase": "巾着に入れる"
+    }
+  ],
+  "勾": [
+    {
+      "word": "勾配",
+      "reading": "こうばい",
+      "en": "slope; gradient",
+      "ko": "경사; 기울기",
+      "de": "Steigung; Gefälle",
+      "phrase": "道路の勾配"
+    }
+  ],
+  "斤": [
+    {
+      "word": "一斤",
+      "reading": "いっきん",
+      "en": "one kin (bread unit)",
+      "ko": "식빵 한 덩이 (단위)",
+      "de": "ein Kin (Brotmaßeinheit)",
+      "phrase": "食パン一斤"
+    }
+  ],
+  "且": [
+    {
+      "word": "且つ",
+      "reading": "かつ",
+      "en": "and also (often kana/formal)",
+      "ko": "또한; 그리고 (문어)",
+      "de": "zugleich; und (formell)",
+      "phrase": "安全且つ確実"
+    }
+  ],
+  "丙": [
+    {
+      "word": "甲乙丙",
+      "reading": "こうおつへい",
+      "en": "A, B, C (traditional labels)",
+      "ko": "갑을병",
+      "de": "A, B, C (traditionelle Bezeichnungen)",
+      "phrase": "甲乙丙の区分"
+    }
+  ],
+  "旦": [
+    {
+      "word": "元旦",
+      "reading": "がんたん",
+      "en": "New Year's morning",
+      "ko": "설날 아침; 새해 첫날 아침",
+      "de": "Neujahrsmorgen",
+      "phrase": "元旦に初詣をする"
+    }
+  ],
+  "氾": [
+    {
+      "word": "氾濫",
+      "reading": "はんらん",
+      "en": "overflow; flooding",
+      "ko": "범람",
+      "de": "Überschwemmung",
+      "phrase": "川が氾濫する"
+    }
+  ],
+  "𠮟": [
+    {
+      "word": "𠮟る",
+      "reading": "しかる",
+      "en": "scold (also 叱る)",
+      "ko": "꾸짖다",
+      "de": "schelten (auch 叱る)",
+      "phrase": "子供を𠮟る"
+    }
+  ],
+  "伎": [
+    {
+      "word": "歌舞伎",
+      "reading": "かぶき",
+      "en": "kabuki theater",
+      "ko": "가부키",
+      "de": "Kabuki-Theater",
+      "phrase": "歌舞伎を見る"
+    }
+  ],
+  "吏": [
+    {
+      "word": "官吏",
+      "reading": "かんり",
+      "en": "government official (historical/formal)",
+      "ko": "관리 (공무원)",
+      "de": "Beamter (historisch/formell)",
+      "phrase": "官吏制度"
+    }
+  ],
+  "弐": [
+    {
+      "word": "弐千円",
+      "reading": "にせんえん",
+      "en": "two thousand yen (formal numeral)",
+      "ko": "2천 엔 (갖은자 표기)",
+      "de": "zweitausend Yen (formelle Zahlschrift)",
+      "phrase": "金弐千円と記す"
+    }
+  ],
+  "冶": [
+    {
+      "word": "鍛冶",
+      "reading": "かじ",
+      "en": "blacksmithing",
+      "ko": "대장일",
+      "de": "Schmiedekunst",
+      "phrase": "鍛冶屋"
+    }
+  ],
+  "弄": [
+    {
+      "word": "弄ぶ",
+      "reading": "もてあそぶ",
+      "en": "toy with; trifle with",
+      "ko": "가지고 놀다; 농락하다",
+      "de": "mit etwas spielen; zum Spielball machen",
+      "phrase": "感情を弄ぶ"
+    }
+  ],
+  "汰": [
+    {
+      "word": "沙汰",
+      "reading": "さた",
+      "en": "news; decision (fixed expressions)",
+      "ko": "소식; 처분",
+      "de": "Nachricht; Bescheid",
+      "phrase": "ご無沙汰しています"
+    }
+  ],
+  "沃": [
+    {
+      "word": "肥沃",
+      "reading": "ひよく",
+      "en": "fertile",
+      "ko": "비옥하다",
+      "de": "fruchtbar",
+      "phrase": "肥沃な土地"
+    }
+  ],
+  "肘": [
+    {
+      "word": "肘",
+      "reading": "ひじ",
+      "en": "elbow",
+      "ko": "팔꿈치",
+      "de": "Ellenbogen",
+      "phrase": "肘を曲げる"
+    }
+  ],
+  "刹": [
+    {
+      "word": "刹那",
+      "reading": "せつな",
+      "en": "instant (literary)",
+      "ko": "찰나",
+      "de": "Augenblick (literarisch)",
+      "phrase": "刹那の輝き"
+    }
+  ],
+  "妬": [
+    {
+      "word": "妬む",
+      "reading": "ねたむ",
+      "en": "envy",
+      "ko": "시기하다",
+      "de": "beneiden",
+      "phrase": "才能を妬む"
+    }
+  ],
+  "宛": [
+    {
+      "word": "宛先",
+      "reading": "あてさき",
+      "en": "recipient address",
+      "ko": "받는 사람 주소",
+      "de": "Empfängeradresse",
+      "phrase": "宛先を書く"
+    }
+  ],
+  "拉": [
+    {
+      "word": "拉致",
+      "reading": "らち",
+      "en": "abduction",
+      "ko": "납치",
+      "de": "Entführung",
+      "phrase": "拉致事件"
+    }
+  ],
+  "苛": [
+    {
+      "word": "苛酷",
+      "reading": "かこく",
+      "en": "harsh; severe (also 過酷)",
+      "ko": "가혹하다",
+      "de": "hart; grausam (auch 過酷)",
+      "phrase": "苛酷な労働"
+    }
+  ],
+  "采": [
+    {
+      "word": "采配",
+      "reading": "さいはい",
+      "en": "direction; command",
+      "ko": "지휘; 통솔",
+      "de": "Leitung; Führung",
+      "phrase": "采配を振る"
+    }
+  ],
+  "侶": [
+    {
+      "word": "伴侶",
+      "reading": "はんりょ",
+      "en": "companion; spouse",
+      "ko": "반려자",
+      "de": "Lebensgefährte",
+      "phrase": "人生の伴侶"
+    }
+  ],
+  "勃": [
+    {
+      "word": "勃発",
+      "reading": "ぼっぱつ",
+      "en": "sudden outbreak",
+      "ko": "발발",
+      "de": "Ausbruch",
+      "phrase": "紛争が勃発する"
+    }
+  ],
+  "咽": [
+    {
+      "word": "咽喉",
+      "reading": "いんこう",
+      "en": "throat; pharyngeal region (medical)",
+      "ko": "인후",
+      "de": "Rachen; Kehle (medizinisch)",
+      "phrase": "咽喉の炎症"
+    }
+  ],
+  "拶": [
+    {
+      "word": "挨拶",
+      "reading": "あいさつ",
+      "en": "greeting",
+      "ko": "인사",
+      "de": "Gruß",
+      "phrase": "挨拶を交わす"
+    }
+  ],
+  "昧": [
+    {
+      "word": "曖昧",
+      "reading": "あいまい",
+      "en": "ambiguous; vague",
+      "ko": "애매하다",
+      "de": "mehrdeutig; vage",
+      "phrase": "曖昧な返事"
+    }
+  ],
+  "柵": [
+    {
+      "word": "柵",
+      "reading": "さく",
+      "en": "fence; barrier",
+      "ko": "울타리",
+      "de": "Zaun",
+      "phrase": "柵を設ける"
+    }
+  ],
+  "剝": [
+    {
+      "word": "剝く",
+      "reading": "むく",
+      "en": "peel (also 剥く)",
+      "ko": "껍질을 벗기다",
+      "de": "schälen (auch 剥く)",
+      "phrase": "りんごの皮を剝く"
+    }
+  ],
+  "捗": [
+    {
+      "word": "進捗",
+      "reading": "しんちょく",
+      "en": "progress",
+      "ko": "진척",
+      "de": "Fortschritt",
+      "phrase": "進捗を確認する"
+    }
+  ],
+  "朕": [
+    {
+      "word": "朕",
+      "reading": "ちん",
+      "en": "I (imperial first-person pronoun; historical)",
+      "ko": "짐 (천황의 1인칭, 역사적)",
+      "de": "Ich (kaiserliches Pronomen; historisch)",
+      "phrase": "朕と称する"
+    }
+  ],
+  "桁": [
+    {
+      "word": "桁",
+      "reading": "けた",
+      "en": "digit; place value",
+      "ko": "자릿수",
+      "de": "Ziffer; Stellenwert",
+      "phrase": "桁が違う"
+    }
+  ],
+  "耗": [
+    {
+      "word": "消耗",
+      "reading": "しょうもう",
+      "en": "wear; exhaustion",
+      "ko": "소모",
+      "de": "Verschleiß; Verbrauch",
+      "phrase": "体力を消耗する"
+    }
+  ],
+  "酎": [
+    {
+      "word": "焼酎",
+      "reading": "しょうちゅう",
+      "en": "shōchū distilled spirit",
+      "ko": "쇼추; 일본 증류주",
+      "de": "Shōchū",
+      "phrase": "焼酎の原料"
+    }
+  ],
+  "唾": [
+    {
+      "word": "唾液",
+      "reading": "だえき",
+      "en": "saliva",
+      "ko": "침; 타액",
+      "de": "Speichel",
+      "phrase": "唾液が出る"
+    }
+  ],
+  "崖": [
+    {
+      "word": "崖",
+      "reading": "がけ",
+      "en": "cliff",
+      "ko": "절벽",
+      "de": "Klippe",
+      "phrase": "崖の上"
+    }
+  ],
+  "戚": [
+    {
+      "word": "親戚",
+      "reading": "しんせき",
+      "en": "relative",
+      "ko": "친척",
+      "de": "Verwandte",
+      "phrase": "親戚に会う"
+    }
+  ],
+  "捻": [
+    {
+      "word": "捻挫",
+      "reading": "ねんざ",
+      "en": "sprain",
+      "ko": "염좌",
+      "de": "Verstauchung",
+      "phrase": "足首の捻挫"
+    }
+  ],
+  "梗": [
+    {
+      "word": "心筋梗塞",
+      "reading": "しんきんこうそく",
+      "en": "myocardial infarction",
+      "ko": "심근경색",
+      "de": "Herzinfarkt",
+      "phrase": "心筋梗塞の予防"
+    }
+  ],
+  "淫": [
+    {
+      "word": "淫ら",
+      "reading": "みだら",
+      "en": "obscene; lewd (negative/formal)",
+      "ko": "음란하다",
+      "de": "obszön (abwertend)",
+      "phrase": "淫らな言動"
+    }
+  ],
+  "羞": [
+    {
+      "word": "羞恥",
+      "reading": "しゅうち",
+      "en": "shame; embarrassment",
+      "ko": "수치",
+      "de": "Scham",
+      "phrase": "羞恥心"
+    }
+  ],
+  "舷": [
+    {
+      "word": "舷側",
+      "reading": "げんそく",
+      "en": "side of a ship (nautical)",
+      "ko": "현측; 배의 측면",
+      "de": "Schiffsseite",
+      "phrase": "舷側に寄る"
+    }
+  ],
+  "萎": [
+    {
+      "word": "萎縮",
+      "reading": "いしゅく",
+      "en": "atrophy; shrinking back",
+      "ko": "위축",
+      "de": "Atrophie; Verunsicherung",
+      "phrase": "緊張して萎縮する"
+    }
+  ],
+  "貪": [
+    {
+      "word": "貪欲",
+      "reading": "どんよく",
+      "en": "greedy; eager",
+      "ko": "탐욕스럽다; 열망하다",
+      "de": "gierig; begierig",
+      "phrase": "貪欲に学ぶ"
+    }
+  ],
+  "僅": [
+    {
+      "word": "僅か",
+      "reading": "わずか",
+      "en": "only a little (often kana)",
+      "ko": "겨우; 아주 조금",
+      "de": "gering; nur wenig",
+      "phrase": "僅かな差"
+    }
+  ],
+  "喩": [
+    {
+      "word": "比喩",
+      "reading": "ひゆ",
+      "en": "figurative expression; metaphor",
+      "ko": "비유",
+      "de": "bildlicher Ausdruck; Metapher",
+      "phrase": "比喩を用いる"
+    }
+  ],
+  "痘": [
+    {
+      "word": "天然痘",
+      "reading": "てんねんとう",
+      "en": "smallpox",
+      "ko": "천연두",
+      "de": "Pocken",
+      "phrase": "天然痘の根絶"
+    }
+  ],
+  "痩": [
+    {
+      "word": "痩せる",
+      "reading": "やせる",
+      "en": "lose weight; become thin",
+      "ko": "살이 빠지다",
+      "de": "abnehmen",
+      "phrase": "少し痩せる"
+    }
+  ],
+  "傲": [
+    {
+      "word": "傲慢",
+      "reading": "ごうまん",
+      "en": "arrogant",
+      "ko": "오만하다",
+      "de": "arrogant",
+      "phrase": "傲慢な態度"
+    }
+  ],
+  "塑": [
+    {
+      "word": "可塑性",
+      "reading": "かそせい",
+      "en": "plasticity",
+      "ko": "가소성",
+      "de": "Plastizität",
+      "phrase": "材料の可塑性"
+    }
+  ],
+  "塞": [
+    {
+      "word": "塞ぐ",
+      "reading": "ふさぐ",
+      "en": "block; cover",
+      "ko": "막다",
+      "de": "versperren; verschließen",
+      "phrase": "穴を塞ぐ"
+    }
+  ],
+  "塡": [
+    {
+      "word": "充塡",
+      "reading": "じゅうてん",
+      "en": "filling (also 充填)",
+      "ko": "충전; 채움",
+      "de": "Füllung (auch 充填)",
+      "phrase": "容器に充塡する"
+    }
+  ],
+  "彙": [
+    {
+      "word": "語彙",
+      "reading": "ごい",
+      "en": "vocabulary",
+      "ko": "어휘",
+      "de": "Wortschatz",
+      "phrase": "語彙を増やす"
+    }
+  ],
+  "慄": [
+    {
+      "word": "戦慄",
+      "reading": "せんりつ",
+      "en": "shudder; horror",
+      "ko": "전율",
+      "de": "Schaudern",
+      "phrase": "戦慄を覚える"
+    }
+  ],
+  "楷": [
+    {
+      "word": "楷書",
+      "reading": "かいしょ",
+      "en": "regular script (calligraphy)",
+      "ko": "해서",
+      "de": "Regelschrift (Kalligrafie)",
+      "phrase": "楷書で書く"
+    }
+  ],
+  "毀": [
+    {
+      "word": "毀損",
+      "reading": "きそん",
+      "en": "damage; defamation",
+      "ko": "훼손",
+      "de": "Beschädigung; Rufschädigung",
+      "phrase": "名誉毀損"
+    }
+  ],
+  "溺": [
+    {
+      "word": "溺れる",
+      "reading": "おぼれる",
+      "en": "drown",
+      "ko": "물에 빠지다",
+      "de": "ertrinken",
+      "phrase": "川で溺れる"
+    }
+  ],
+  "窟": [
+    {
+      "word": "洞窟",
+      "reading": "どうくつ",
+      "en": "cave",
+      "ko": "동굴",
+      "de": "Höhle",
+      "phrase": "洞窟の入り口"
+    }
+  ],
+  "羨": [
+    {
+      "word": "羨ましい",
+      "reading": "うらやましい",
+      "en": "envious",
+      "ko": "부럽다",
+      "de": "neidisch",
+      "phrase": "羨ましいと思う"
+    }
+  ],
+  "腺": [
+    {
+      "word": "甲状腺",
+      "reading": "こうじょうせん",
+      "en": "thyroid gland",
+      "ko": "갑상샘; 갑상선",
+      "de": "Schilddrüse",
+      "phrase": "甲状腺の検査"
+    }
+  ],
+  "虞": [
+    {
+      "word": "虞",
+      "reading": "おそれ",
+      "en": "risk; apprehension (formal, usually 恐れ)",
+      "ko": "우려 (문어)",
+      "de": "Gefahr; Befürchtung (formell)",
+      "phrase": "誤解の虞がある"
+    }
+  ],
+  "詣": [
+    {
+      "word": "初詣",
+      "reading": "はつもうで",
+      "en": "first shrine or temple visit of the year",
+      "ko": "하쓰모데; 새해 첫 참배",
+      "de": "erster Schrein- oder Tempelbesuch im Jahr",
+      "phrase": "初詣に行く"
+    }
+  ],
+  "詮": [
+    {
+      "word": "詮索",
+      "reading": "せんさく",
+      "en": "prying; probing",
+      "ko": "캐묻기; 천착",
+      "de": "Ausfragen; Herumschnüffeln",
+      "phrase": "他人の事情を詮索する"
+    }
+  ],
+  "賂": [
+    {
+      "word": "賄賂",
+      "reading": "わいろ",
+      "en": "bribe",
+      "ko": "뇌물",
+      "de": "Bestechungsgeld",
+      "phrase": "賄賂を受け取る"
+    }
+  ],
+  "遜": [
+    {
+      "word": "謙遜",
+      "reading": "けんそん",
+      "en": "modesty",
+      "ko": "겸손",
+      "de": "Bescheidenheit",
+      "phrase": "謙遜する"
+    }
+  ],
+  "遡": [
+    {
+      "word": "遡る",
+      "reading": "さかのぼる",
+      "en": "go upstream; go back in time",
+      "ko": "거슬러 올라가다",
+      "de": "zurückgehen; flussaufwärts gehen",
+      "phrase": "歴史を遡る"
+    }
+  ],
+  "隙": [
+    {
+      "word": "隙間",
+      "reading": "すきま",
+      "en": "gap",
+      "ko": "틈",
+      "de": "Spalt; Lücke",
+      "phrase": "隙間を埋める"
+    }
+  ],
+  "頓": [
+    {
+      "word": "整頓",
+      "reading": "せいとん",
+      "en": "tidying",
+      "ko": "정돈",
+      "de": "Ordnung; Aufräumen",
+      "phrase": "整理整頓"
+    }
+  ],
+  "瘍": [
+    {
+      "word": "潰瘍",
+      "reading": "かいよう",
+      "en": "ulcer",
+      "ko": "궤양",
+      "de": "Geschwür",
+      "phrase": "胃潰瘍"
+    }
+  ],
+  "箇": [
+    {
+      "word": "箇所",
+      "reading": "かしょ",
+      "en": "place; point; section",
+      "ko": "곳; 개소",
+      "de": "Stelle",
+      "phrase": "修正箇所"
+    }
+  ],
+  "箋": [
+    {
+      "word": "付箋",
+      "reading": "ふせん",
+      "en": "sticky note; tag",
+      "ko": "포스트잇; 쪽지",
+      "de": "Haftnotiz",
+      "phrase": "付箋を貼る"
+    }
+  ],
+  "綻": [
+    {
+      "word": "綻びる",
+      "reading": "ほころびる",
+      "en": "come apart at a seam; begin to smile",
+      "ko": "솔기가 터지다; 미소가 번지다",
+      "de": "auftrennen; aufblühen",
+      "phrase": "縫い目が綻びる"
+    }
+  ],
+  "貌": [
+    {
+      "word": "容貌",
+      "reading": "ようぼう",
+      "en": "facial appearance",
+      "ko": "용모",
+      "de": "Aussehen",
+      "phrase": "容貌の特徴"
+    }
+  ],
+  "辣": [
+    {
+      "word": "辛辣",
+      "reading": "しんらつ",
+      "en": "scathing",
+      "ko": "신랄하다",
+      "de": "scharf; beißend",
+      "phrase": "辛辣な批評"
+    }
+  ],
+  "嘲": [
+    {
+      "word": "嘲笑",
+      "reading": "ちょうしょう",
+      "en": "ridicule",
+      "ko": "조소",
+      "de": "Spott",
+      "phrase": "嘲笑を浴びる"
+    }
+  ],
+  "憬": [
+    {
+      "word": "憧憬",
+      "reading": "しょうけい",
+      "en": "longing; admiration (literary/formal, also どうけい)",
+      "ko": "동경",
+      "de": "Sehnsucht (literarisch)",
+      "phrase": "異国への憧憬"
+    }
+  ],
+  "潰": [
+    {
+      "word": "潰す",
+      "reading": "つぶす",
+      "en": "crush; smash",
+      "ko": "으깨다; 짓누르다",
+      "de": "zerdrücken",
+      "phrase": "じゃがいもを潰す"
+    }
+  ],
+  "璃": [
+    {
+      "word": "瑠璃",
+      "reading": "るり",
+      "en": "lapis lazuli; deep blue",
+      "ko": "청금석; 청색 보석",
+      "de": "Lapislazuli; Tiefblau",
+      "phrase": "瑠璃色の器"
+    }
+  ],
+  "蔽": [
+    {
+      "word": "隠蔽",
+      "reading": "いんぺい",
+      "en": "concealment; cover-up",
+      "ko": "은폐",
+      "de": "Vertuschung",
+      "phrase": "事実を隠蔽する"
+    }
+  ],
+  "謁": [
+    {
+      "word": "謁見",
+      "reading": "えっけん",
+      "en": "audience with a monarch (formal)",
+      "ko": "알현",
+      "de": "Audienz (formell)",
+      "phrase": "国王に謁見する"
+    }
+  ],
+  "賦": [
+    {
+      "word": "賦課",
+      "reading": "ふか",
+      "en": "imposition; levy",
+      "ko": "부과",
+      "de": "Auferlegung; Erhebung",
+      "phrase": "税の賦課"
+    }
+  ],
+  "踪": [
+    {
+      "word": "失踪",
+      "reading": "しっそう",
+      "en": "disappearance",
+      "ko": "실종",
+      "de": "Verschwinden",
+      "phrase": "失踪事件"
+    }
+  ],
+  "遵": [
+    {
+      "word": "遵守",
+      "reading": "じゅんしゅ",
+      "en": "compliance",
+      "ko": "준수",
+      "de": "Einhaltung",
+      "phrase": "規則を遵守する"
+    }
+  ],
+  "墾": [
+    {
+      "word": "開墾",
+      "reading": "かいこん",
+      "en": "cultivation of new land",
+      "ko": "개간",
+      "de": "Urbarmachung",
+      "phrase": "土地を開墾する"
+    }
+  ],
+  "諧": [
+    {
+      "word": "俳諧",
+      "reading": "はいかい",
+      "en": "haikai poetry (historical)",
+      "ko": "하이카이 (일본 고전 시문학)",
+      "de": "Haikai-Dichtung (historisch)",
+      "phrase": "俳諧の歴史"
+    }
+  ],
+  "醒": [
+    {
+      "word": "覚醒",
+      "reading": "かくせい",
+      "en": "awakening; becoming alert",
+      "ko": "각성",
+      "de": "Erwachen",
+      "phrase": "意識の覚醒"
+    }
+  ],
+  "錮": [
+    {
+      "word": "禁錮",
+      "reading": "きんこ",
+      "en": "confinement (historical Japanese legal penalty)",
+      "ko": "금고 (일본의 옛 형벌)",
+      "de": "Freiheitsstrafe ohne Zwangsarbeit (historisch)",
+      "phrase": "禁錮刑"
+    }
+  ],
+  "頰": [
+    {
+      "word": "頰",
+      "reading": "ほお",
+      "en": "cheek (also 頬)",
+      "ko": "뺨",
+      "de": "Wange (auch 頬)",
+      "phrase": "頰が赤くなる"
+    }
+  ],
+  "骸": [
+    {
+      "word": "残骸",
+      "reading": "ざんがい",
+      "en": "wreckage; remains",
+      "ko": "잔해",
+      "de": "Trümmer; Überreste",
+      "phrase": "船の残骸"
+    }
+  ],
+  "曖": [
+    {
+      "word": "曖昧",
+      "reading": "あいまい",
+      "en": "vague; ambiguous",
+      "ko": "애매하다",
+      "de": "vage; mehrdeutig",
+      "phrase": "曖昧な表現"
+    }
+  ],
+  "爵": [
+    {
+      "word": "男爵",
+      "reading": "だんしゃく",
+      "en": "baron (historical noble rank)",
+      "ko": "남작",
+      "de": "Baron (historischer Titel)",
+      "phrase": "男爵の称号"
+    }
+  ],
+  "瞭": [
+    {
+      "word": "明瞭",
+      "reading": "めいりょう",
+      "en": "clear; distinct",
+      "ko": "명료하다",
+      "de": "deutlich; klar",
+      "phrase": "明瞭な説明"
+    }
+  ],
+  "臆": [
+    {
+      "word": "臆病",
+      "reading": "おくびょう",
+      "en": "timid; cowardly",
+      "ko": "겁이 많다",
+      "de": "ängstlich",
+      "phrase": "臆病な性格"
+    }
+  ],
+  "濫": [
+    {
+      "word": "濫用",
+      "reading": "らんよう",
+      "en": "abuse; misuse (also 乱用)",
+      "ko": "남용",
+      "de": "Missbrauch (auch 乱用)",
+      "phrase": "権力を濫用する"
+    }
+  ],
+  "璧": [
+    {
+      "word": "完璧",
+      "reading": "かんぺき",
+      "en": "perfect",
+      "ko": "완벽하다",
+      "de": "perfekt",
+      "phrase": "完璧な準備"
+    }
+  ],
+  "顎": [
+    {
+      "word": "顎",
+      "reading": "あご",
+      "en": "jaw; chin",
+      "ko": "턱",
+      "de": "Kiefer; Kinn",
+      "phrase": "顎を動かす"
+    }
+  ],
+  "璽": [
+    {
+      "word": "御璽",
+      "reading": "ぎょじ",
+      "en": "imperial seal (formal)",
+      "ko": "옥새; 천황의 인장",
+      "de": "kaiserliches Siegel (formell)",
+      "phrase": "御璽を押す"
+    }
+  ],
+  "籠": [
+    {
+      "word": "籠",
+      "reading": "かご",
+      "en": "basket (also かご)",
+      "ko": "바구니",
+      "de": "Korb",
+      "phrase": "籠に入れる"
+    }
+  ],
+  "鬱": [
+    {
+      "word": "憂鬱",
+      "reading": "ゆううつ",
+      "en": "melancholy; gloom",
+      "ko": "우울",
+      "de": "Niedergeschlagenheit",
+      "phrase": "憂鬱な気分"
+    }
+  ]
+}

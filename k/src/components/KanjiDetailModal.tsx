@@ -1,5 +1,6 @@
 import contextualWords from '../engine/kanjiR69Words.json';
 import expandedContextualWords from '../engine/kanjiR76Words.json';
+import completeContextualWords from '../engine/kanjiR78Words.json';
 import { AudioButton } from './AudioButton';
 import React, { useEffect, useMemo, useState } from 'react';
 import { CheckCircle2, AlertTriangle, Plus, Sparkles, X, Columns2 } from 'lucide-react';
@@ -17,9 +18,9 @@ type ContextLanguage = 'en' | 'ko' | 'de';
 function ContextWordSection({ words, language }: { words: ContextWord[]; language: ContextLanguage }) {
   const [revealed, setRevealed] = useState<Record<string, boolean>>({});
   const copy = {
-    en: { title: 'Readings in real words', instructions: 'Try reading each word aloud before revealing its full reading. Use the example phrase to see it in context.', reveal: 'Reveal reading', hide: 'Hide reading', context: 'In context', note: 'Reference practice only. Whole-word readings are not rules for every use of a kanji, and these cards do not alter review schedules.' },
-    ko: { title: '단어 속 실제 읽기', instructions: '독음을 확인하기 전에 단어를 소리 내어 읽어 보세요. 예시 표현으로 문맥도 익혀 보세요.', reveal: '읽기 확인', hide: '읽기 숨기기', context: '문맥', note: '참고 연습입니다. 단어 전체의 읽기를 모든 한자 용례에 적용할 수는 없으며, 복습 일정에 영향을 주지 않습니다.' },
-    de: { title: 'Lesungen im Wortkontext', instructions: 'Lies das Wort laut, bevor du die vollständige Lesung aufdeckst. Die Beispielphrase zeigt die Verwendung im Kontext.', reveal: 'Lesung aufdecken', hide: 'Lesung verbergen', context: 'Im Kontext', note: 'Nur Referenzübung. Ganzwortlesungen sind keine allgemeinen Kanji-Regeln. Der Wiederholungsplan bleibt unverändert.' },
+    en: { title: 'Readings in real words', instructions: 'Try reading each word aloud before revealing its full reading. Use the example phrase to see it in context.', reveal: 'Reveal reading', hide: 'Hide reading', context: 'In context', note: 'Reference practice only. Some examples are literary, formal, historical or specialized; they are not all everyday study priorities. Whole-word readings do not predict every use of a kanji. Review schedules are unchanged.' },
+    ko: { title: '단어 속 실제 읽기', instructions: '독음을 확인하기 전에 단어를 소리 내어 읽어 보세요. 예시 표현으로 문맥도 익혀 보세요.', reveal: '읽기 확인', hide: '읽기 숨기기', context: '문맥', note: '참고 연습입니다. 문어·격식체·역사·전문 용어도 포함되므로 모두 일상 학습의 우선순위는 아닙니다. 단어 전체의 읽기를 모든 한자 용례에 적용할 수 없으며 복습 일정은 바뀌지 않습니다.' },
+    de: { title: 'Lesungen im Wortkontext', instructions: 'Lies das Wort laut, bevor du die vollständige Lesung aufdeckst. Die Beispielphrase zeigt die Verwendung im Kontext.', reveal: 'Lesung aufdecken', hide: 'Lesung verbergen', context: 'Im Kontext', note: 'Nur Referenzübung. Manche Beispiele sind literarisch, formell, historisch oder fachsprachlich und nicht alle für den Alltag vorrangig. Ganzwortlesungen sind keine allgemeinen Kanji-Regeln. Der Wiederholungsplan bleibt unverändert.' },
   }[language];
   return (
     <section className="mt-5 space-y-2">
@@ -124,7 +125,7 @@ export const KanjiDetailModal: React.FC = () => {
   if (!inspectedKanjiLiteral || !kanji) return null;
 
   const isKo = preferences.uiLanguage === 'ko';
-  const wordExamples = [...(contextualWords as Record<string, ContextWord[]>)[kanji.literal] || [], ...(expandedContextualWords as Record<string, ContextWord[]>)[kanji.literal] || []];
+  const wordExamples = [...(contextualWords as Record<string, ContextWord[]>)[kanji.literal] || [], ...(expandedContextualWords as Record<string, ContextWord[]>)[kanji.literal] || [], ...(completeContextualWords as Record<string, ContextWord[]>)[kanji.literal] || []];
   const relatedVocab = recommendVocabForKanji(kanji, contentService.vocabById, preferences.selectedLevel);
   const kanjiTargets = memoryTargets.filter((m) => m.entityId === kanji.id);
 
