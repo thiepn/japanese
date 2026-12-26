@@ -39,7 +39,7 @@ export function learningPath(t:Foundations,k:FullLearnerSnapshot,b:PersistedAppS
     if(!x.totalItems || !Object.entries(x.outcomes||{}).some(([key,value])=>key!=="skipped" && Number(value)>0))continue;
     const group=(["dictation","listening_comprehension","listening_first","passage_listening"].includes(x.format)?"listening":
       ["grammar_target_guided","grammar_target_application","grammar_cloze","grammar_contrast","grammar_error_correction"].includes(x.format)?"grammar":
-      x.format==="reading_production"?"reading":"sentences") as PathKind;
+      ["reading_production","reading_evidence"].includes(x.format)?"reading":"sentences") as PathKind;
     add(group,x.format==="passage_listening"&&x.itemId?x.itemId:x.id,x.completedAt);
   }
   const focus=b.settings.academyFocus||{sentenceCourse:b.settings.selectedLevel,grammarCourse:b.settings.selectedLevel,readingCourse:b.settings.selectedLevel};

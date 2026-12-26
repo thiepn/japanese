@@ -262,6 +262,7 @@ export interface PracticeActivityRecord {
     | 'speaking_rehearsal'
     | 'mixed_retrieval'
     | 'reading_production'
+    | 'reading_evidence'
     | 'grammar_target_guided'
     | 'grammar_target_application'
     | 'passage_listening';

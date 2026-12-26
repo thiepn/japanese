@@ -1,6 +1,7 @@
 import { ReturnToPlan } from "../../../Learning";
 import { normalizeListeningProgress } from '../utils/listeningProgress';
 import { ListeningLab } from './ListeningLab';
+import { ReadingRecallLab } from './ReadingRecallLab';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
@@ -171,6 +172,9 @@ export const ReadingAcademyView: React.FC<ReadingAcademyViewProps> = ({
   const lang: UiLanguage = appState.settings.uiLanguage || 'en';
   const activeReadingCourse =
     appState.settings.academyFocus?.readingCourse || appState.settings.selectedLevel;
+  const recallCheckpoint = appState.sessionCheckpoints?.['active-retell'] as ResumableSessionCheckpoint|undefined;
+  const [showRecallLab,setShowRecallLab] = useState(()=> (typeof window!=='undefined'&&new URLSearchParams(window.location.search).get('retell')==='1') || Boolean(initialReadingId && recallCheckpoint?.readingId===initialReadingId));
+  useEffect(()=>{if(initialReadingId && recallCheckpoint?.readingId===initialReadingId)setShowRecallLab(true);},[initialReadingId]);
   const [showJapaneseQuizPrompts, setShowJapaneseQuizPrompts] = useState<boolean>(false);
   const [productionSavedNotice, setProductionSavedNotice] = useState<boolean>(false);
 
@@ -403,7 +407,7 @@ export const ReadingAcademyView: React.FC<ReadingAcademyViewProps> = ({
 
   // Persist reading session checkpoint for seamless continuity
   useEffect(() => {
-    if (!onSaveCheckpoint || !activePassage) return;
+    if (showRecallLab || !onSaveCheckpoint || !activePassage) return;
     if (
       lastInteractedBlockIdx > 0 ||
       Object.keys(selectedAnswers).length > 0 ||
@@ -427,6 +431,7 @@ export const ReadingAcademyView: React.FC<ReadingAcademyViewProps> = ({
       });
     }
   }, [
+    showRecallLab,
     activePassage,
     lastInteractedBlockIdx,
     readingMode,
@@ -675,6 +680,8 @@ export const ReadingAcademyView: React.FC<ReadingAcademyViewProps> = ({
     return set.size;
   }, [appState.completedDialogues, appState.readingAssessments]);
 
+  if(showRecallLab)return <ReadingRecallLab appState={appState} lang={lang} level={activeReadingCourse} onExit={()=>setShowRecallLab(false)} onRecord={onRecordPracticeActivity} onSave={onSaveCheckpoint} onClear={onClearCheckpoint}/>;
+
   return (
     <div
       className={
@@ -762,6 +769,7 @@ export const ReadingAcademyView: React.FC<ReadingAcademyViewProps> = ({
         </div>
       </header>
 
+      <section className="rounded-2xl border p-4 sm:p-6 space-y-3" style={{background:'var(--card)',borderColor:'var(--stroke)',color:'var(--ink)'}}><h2 className="text-xl font-bold">{t3(lang,'Read & Retell','읽고 다시 말하기','Lesen & Nacherzählen')}</h2><p className="text-sm">{t3(lang,'30 guided passages. Locate textual evidence, close the passage and retell it in your own words.','가이드 지문 30개. 근거를 찾고 지문을 닫아 자신의 말로 다시 이야기하세요.','30 geführte Texte. Belege finden, Text schließen und in eigenen Worten nacherzählen.')}</p><button type="button" className="rounded-xl border px-4 py-2 text-sm font-semibold" style={{background:'var(--ink)',color:'var(--paper)',borderColor:'var(--ink)'}} onClick={()=>{stopPlayback();setShowRecallLab(true);}}>{recallCheckpoint?t3(lang,'Resume reading recall','독해 회상 이어가기','Leseabruf fortsetzen'):t3(lang,'Start reading recall','독해 회상 시작','Leseabruf starten')}</button></section>
       <ListeningLab lang={lang} level={activeReadingCourse} rate={appState.settings.audioSpeed} voice={appState.settings.preferredVoiceURI} progress={normalizeListeningProgress(appState.listeningProgress,appState.practiceHistory)} onRecord={onRecordPracticeActivity} />
       {/* Personal Text Import Drawer (Spec §53) */}
       {showPersonalImport && onAddPersonalText && (
