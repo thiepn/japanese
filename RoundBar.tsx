@@ -6,6 +6,28 @@ type Report = Awaited<
   ReturnType<NonNullable<Window["japaneseHost"]>["summary"]>
 >;
 const storageKey = "review-round-1";
+// The Today screen uses the exact same native round state and target counters.
+export async function launchDailyRound(report: Report, paths: string[]): Promise<boolean> {
+  const d = await db;
+  const tx = d.transaction("state", "readwrite");
+  const saved = await tx.store.get(storageKey) as Round | undefined;
+  const ongoing = saved?.date === today() ? progress(saved, report.all, report.rows) : null;
+  let round = saved;
+  let group = ongoing?.pending.length ? Math.min(...ongoing.pending) : undefined;
+  if (group === undefined) {
+    round = begin(report.rows, today(), [0,1,2,3,4]);
+    if (!round.targets.length) { await tx.done; return false; }
+    group = Math.min(...round.targets.map(t=>t.group));
+    await tx.store.put(round,storageKey);
+  }
+  await tx.done;
+  if (!round || !paths[group]) return false;
+  const url=new URL(paths[group],location.href);
+  url.searchParams.set("round",round.id);
+  url.searchParams.set("batch",String(group));
+  window.japaneseNavigate(url.href);
+  return true;
+}
 export function RoundBar({
   report,
   lang,

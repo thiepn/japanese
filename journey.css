@@ -1,0 +1,57 @@
+/* R74: a calmer, evidence-backed daily agenda and shared lesson chrome. */
+.daily-journey{border:1px solid var(--stroke);border-radius:22px;background:var(--card);padding:clamp(16px,3vw,28px);color:var(--ink);}
+.journey-top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(16px,3vw,30px);align-items:stretch;}
+.journey-kicker{display:flex;align-items:center;gap:6px;font-size:11px!important;font-weight:750;letter-spacing:.08em;color:var(--vermilion)!important;}
+.daily-journey .journey-top h2{font-size:clamp(24px,3.2vw,36px);margin:10px 0;line-height:1.12;}
+.journey-top>div>p:not(.journey-kicker){max-width:50ch;margin:0 0 20px;line-height:1.55;}
+.journey-main-action{display:inline-flex;gap:12px;align-items:center;justify-content:center;min-height:46px;padding:12px 18px;background:var(--appearance-accent,#12665b);color:var(--appearance-button-ink,#fff);font-weight:750;font-size:14px;border:none;border-radius:12px;}
+.journey-main-action:disabled{opacity:.6;cursor:wait;}
+.journey-goal{display:flex;flex-direction:column;justify-content:center;gap:10px;background:var(--paper);border:1px solid var(--stroke);border-radius:15px;padding:16px;min-width:0;}
+.journey-goal-heading{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);}
+.journey-goal-heading svg{color:var(--vermilion);}
+.journey-metric{font-size:35px;line-height:1.08;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums;}
+.journey-metric span{color:var(--muted);font-size:15px;letter-spacing:0;font-weight:500;}
+.journey-goal progress,.r74-quiz-progress progress{width:100%;max-width:none;height:7px;accent-color:var(--vermilion);}
+.journey-goal>small{color:var(--muted);font-size:11px;line-height:1.45;}
+.journey-goal-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--stroke);padding-top:10px;font-size:12px;color:var(--muted);}
+.journey-goal-foot strong{color:var(--ink);}
+.journey-steps{margin-top:20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+.journey-step{display:flex;align-items:center;gap:10px;text-align:left;min-height:75px;background:var(--paper);border:1px solid var(--stroke);padding:12px;border-radius:12px;color:var(--ink);min-width:0;}
+.journey-step:hover{border-color:var(--vermilion);}
+.journey-step-icon{display:grid;place-items:center;width:36px;height:36px;flex:none;border-radius:9px;background:var(--tint);color:var(--vermilion);}
+.journey-step[data-status="done"] .journey-step-icon{background:transparent;color:var(--muted);}
+.journey-step>span:nth-child(2){flex:1;min-width:0;}
+.journey-step strong,.journey-step small{display:block;overflow-wrap:anywhere;font-size:13px;}
+.journey-step small{font-size:11px;line-height:1.4;color:var(--muted);margin-top:3px;}
+.journey-step>svg{flex:none;color:var(--muted);}
+.journey-evidence{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:16px;color:var(--muted);font-size:12px;}
+.journey-evidence strong,.journey-goal-hit{color:var(--vermilion);font-weight:750;}
+.journey-extra,.journey-align,.journey-metrics-note{border:1px solid var(--stroke);border-radius:12px;padding:10px 14px;margin-top:12px;background:var(--card);}
+.journey-extra>summary,.journey-align>summary,.journey-metrics-note>summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--ink);}
+.journey-extra .jp-grid{margin-top:14px;}
+.journey-align[open] .jp-focus-control{margin-top:10px;flex-wrap:wrap;justify-content:flex-start;}
+.journey-metrics-note{background:transparent;margin:8px 0 12px;padding:7px 11px;}
+.journey-metrics-note>summary,.journey-metrics-note p{font-size:11px;color:var(--muted);}
+.journey-metrics-note p{margin:7px 0 0;}
+.r74-lesson-chrome{display:grid;gap:6px;margin:12px 0 20px;color:var(--ink);background:var(--card);border:1px solid var(--stroke);border-radius:12px;padding:10px 13px;}
+.r74-lesson-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+.r74-lesson-row strong{font-size:13px;font-weight:750;font-variant-numeric:tabular-nums;}
+.r74-lesson-row small{color:var(--muted);margin-left:8px;}
+.r74-lesson-chrome .lesson-meter{margin:0;width:100%;max-width:none;}
+.r74-lesson-toggle,.r74-return,.r74-reading-nav button{border:1px solid var(--stroke);border-radius:9px;color:var(--ink);background:var(--paper);padding:7px 11px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:6px;min-height:34px;}
+.r74-lesson-toggle[aria-pressed="true"]{border-color:var(--vermilion);color:var(--vermilion);background:var(--tint);}
+html[data-r74-lesson] #root nav.activities:not(.review-links):not(.settings-tabs){display:none;}
+html[data-r74-focus] #root [data-testid="top-nav-header"],html[data-r74-focus] #root [data-testid="mobile-bottom-nav"]{display:none;}
+.r74-return{padding:10px 14px;}
+.r74-lesson-intro{max-width:700px;margin:0 auto;background:var(--card);border:1px solid var(--stroke);border-radius:18px;padding:clamp(18px,4vw,30px);}
+.r74-lesson-intro h2{margin:12px 0;font-size:clamp(22px,3.5vw,30px);}
+.r74-lesson-intro .journey-kicker{margin:0;}
+.r74-intro-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0;}
+.r74-intro-steps div{background:var(--paper);border-radius:10px;border:1px solid var(--stroke);padding:12px;font-size:13px;font-weight:700;}
+.r74-intro-steps small{display:block;margin-top:4px;color:var(--muted);font-size:11px;font-weight:500;}
+.r74-reading-nav{display:flex;gap:8px;flex-wrap:wrap;padding:10px;border:1px solid var(--stroke);border-radius:12px;background:var(--card);}
+.r74-reading-nav button:hover{border-color:var(--vermilion);}
+.r74-quiz-progress{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:12px;}
+.r74-quiz-progress progress{flex:1;min-width:0;}
+[data-r74-reading-section]{scroll-margin-top:80px;}
+@media(max-width:650px){.journey-top,.journey-steps{grid-template-columns:1fr;}.journey-goal{padding:12px;}.journey-main-action{width:100%}.journey-step{min-height:60px;padding:9px 12px}.journey-steps{gap:7px;margin-top:12px}.journey-evidence{gap:5px 10px}.journey-goal-foot{padding-top:8px}.r74-intro-steps{grid-template-columns:1fr}.r74-lesson-chrome{position:relative;margin:10px 0 14px;}.journey-align{width:100%;}}

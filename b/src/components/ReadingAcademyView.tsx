@@ -1,3 +1,4 @@
+import { ReturnToPlan } from "../../../Learning";
 import { normalizeListeningProgress } from '../utils/listeningProgress';
 import { ListeningLab } from './ListeningLab';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
@@ -1278,6 +1279,17 @@ export const ReadingAcademyView: React.FC<ReadingAcademyViewProps> = ({
             </div>
           </div>
 
+          <nav className="r74-reading-nav" aria-label={t3(lang,"Reading steps","독해 단계","Leseschritte")}>
+            {[
+              ["text",t3(lang,"1. Read / listen","1. 읽기 / 듣기","1. Lesen / hören")],
+              ["quiz",t3(lang,"2. Check comprehension","2. 이해도 확인","2. Verständnis prüfen")],
+              ...(productionPrompt?[["production",t3(lang,"3. Write in Japanese","3. 일본어로 쓰기","3. Auf Japanisch schreiben")]]:[])
+            ].map(([section,label])=><button type="button" key={section} onClick={()=>{
+              const target=Array.from(document.querySelectorAll<HTMLElement>('[data-r74-reading-section="'+section+'"]')).find(x=>x.getClientRects().length>0);
+              if(target){target.scrollIntoView({behavior:document.documentElement.hasAttribute("data-reduced")?"instant":"smooth",block:"start"});target.focus({preventScroll:true});}
+            }}>{label}</button>)}
+          </nav>
+
           {/* Reader Toolbar */}
           <div className="relative z-10 flex flex-wrap items-center justify-between gap-2.5 p-3 rounded-xl bg-[#F6F1E6] dark:bg-slate-900 border border-[#E2D9C5] dark:border-slate-800">
             <div className="flex flex-wrap items-center gap-2">
@@ -1518,7 +1530,7 @@ export const ReadingAcademyView: React.FC<ReadingAcademyViewProps> = ({
           )}
 
           {/* Passage Text Blocks with Clickable Token Inspection & Sentence Mining */}
-          <div className="relative z-10 space-y-3.5">
+          <div className="relative z-10 space-y-3.5" data-r74-reading-section="text" tabIndex={-1}>
             <div className="text-[11px] text-stone-500 dark:text-slate-400">
               {lang === 'ko' ? (
                 <>
@@ -1664,7 +1676,7 @@ export const ReadingAcademyView: React.FC<ReadingAcademyViewProps> = ({
           </div>
 
           {/* Comprehension Check */}
-          <div className="relative z-10 pt-5 border-t border-[#E6DEC8] dark:border-slate-800 space-y-4">
+          <div className="relative z-10 pt-5 border-t border-[#E6DEC8] dark:border-slate-800 space-y-4" data-r74-reading-section="quiz" tabIndex={-1}>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h3 className="font-display text-lg font-bold text-stone-900 dark:text-white">
@@ -1731,6 +1743,10 @@ export const ReadingAcademyView: React.FC<ReadingAcademyViewProps> = ({
               </div>
             </div>
 
+            <div className="r74-quiz-progress" aria-live="polite">
+              <progress max={Math.max(1,activePassage.questions.length)} value={activePassage.questions.filter(q=>typeof selectedAnswers[q.id]==="number").length} aria-label={t3(lang,"Questions answered","답변한 문항","Beantwortete Fragen")}/>
+              <span>{activePassage.questions.filter(q=>typeof selectedAnswers[q.id]==="number").length}/{activePassage.questions.length} {t3(lang,"answered","답변 완료","beantwortet")}</span>
+            </div>
             <div className="space-y-4">
               {activePassage.questions.map((q, qIdx) => {
                 const locQ = localizeReadingQuestion(q, lang);
@@ -1835,6 +1851,7 @@ export const ReadingAcademyView: React.FC<ReadingAcademyViewProps> = ({
                   {t3(lang, 'Retake Comprehension Check', '이해력 점검 다시 풀기', 'Verständnistest wiederholen')}
                 </button>
               )}
+              {quizSubmitted && <ReturnToPlan/>}
             </div>
           </div>
 
@@ -1842,6 +1859,8 @@ export const ReadingAcademyView: React.FC<ReadingAcademyViewProps> = ({
           {productionPrompt && (
           <div
             data-testid="reading-production-panel"
+            data-r74-reading-section="production"
+            tabIndex={-1}
             className="relative z-10 pt-5 border-t border-[#E6DEC8] dark:border-slate-800 space-y-3"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">

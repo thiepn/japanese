@@ -1,5 +1,5 @@
 import {useDisclosure,AssistanceNotice} from '../../../disclosure';
-import {LessonMeter} from "../../../Learning"
+import {LessonMeter,ReturnToPlan} from "../../../Learning"
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Archive,
@@ -1085,6 +1085,7 @@ export const StudySessionView: React.FC = () => {
             >
               {t.study.returnToAcademy}
             </button>
+            <ReturnToPlan onLeave={closeStudy}/>
           </div>
         </div>
       </div>

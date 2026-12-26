@@ -1,5 +1,5 @@
 import {useDisclosure,AssistanceNotice} from '../../../disclosure';
-import {LessonMeter} from "../../../Learning"
+import {LessonMeter,ReturnToPlan} from "../../../Learning"
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   BookOpen,
@@ -1694,7 +1694,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
         </div>
       </div>
 
-      <LessonMeter index={currentIndex} total={totalCardsInQueue} />
+      <LessonMeter index={currentIndex} total={currentSentence ? totalCardsInQueue : 0} />
       {/* Main Flashcard Stage or Completed / Empty State */}
       {currentSentence ? (
         <div className="mt-4">
@@ -3499,6 +3499,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
             >
               {t3(lang, 'Browse Curriculum Units', '커리큘럼 단원 둘러보기', 'Lehrplan-Einheiten ansehen')}
             </button>
+            <ReturnToPlan/>
           </div>
         </div>
       )}

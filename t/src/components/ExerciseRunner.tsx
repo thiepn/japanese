@@ -1,5 +1,5 @@
 import {useDisclosure,AssistanceNotice} from '../../../disclosure';
-import {LessonMeter} from "../../../Learning"
+import {LessonMeter,ReturnToPlan} from "../../../Learning"
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertCircle,
@@ -1313,6 +1313,7 @@ export const SessionSummaryCard: React.FC = () => {
           >
             {t(locale, 'session.summaryBackHub')}
           </button>
+          <ReturnToPlan onLeave={clearLastSummary}/>
         </div>
       </div>
     </div>

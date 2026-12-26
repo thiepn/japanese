@@ -144,6 +144,8 @@ export const TodayView: React.FC = () => {
 
   const [unavailable, setUnavailable] = React.useState(false)
   const [loadingReview, setLoadingReview] = React.useState(false)
+  const [openingLesson,setOpeningLesson]=React.useState(false);
+  const [lessonError,setLessonError]=React.useState(false);
   const startVocabReviews = async () => {
     if (plan.dueVocabTargets.length === 0) return;
     const ids = Array.from(new Set(plan.dueVocabTargets.map((x) => x.entityId)));
@@ -203,7 +205,9 @@ export const TodayView: React.FC = () => {
     const lvlData =
       curriculum.levels.find((l) => l.level === preferences.selectedLevel) || curriculum.levels[0];
     if (!lvlData) return;
+    const origin=location.href;
     await ensureLevelLoaded(lvlData.level);
+    if(location.href!==origin)return;
     for (const unit of lvlData.units) {
       const lesson = unit.lessons.find((l) => l.id === plan.recommendedNextLessonId);
       if (lesson) {
@@ -234,7 +238,9 @@ export const TodayView: React.FC = () => {
 
   const resumeInterrupted = async () => {
     if (!interruptedSession) return;
+    const origin=location.href;
     await ensureLevelLoaded(preferences.selectedLevel);
+    if(location.href!==origin)return;
     launchStudy({
       mode: interruptedSession.mode,
       lessonId: interruptedSession.lessonId,
@@ -246,12 +252,38 @@ export const TodayView: React.FC = () => {
     });
   };
 
-  if(new URLSearchParams(location.search).get('section')!=='progress') return <div className="jp-page">
-    {loadingReview?<progress aria-label={t.today.resumeSession}/>:unavailable?<button className="jp-primary" onClick={()=>void startVocabReviews()}>{isKo?'복습 자료를 불러올 수 없습니다. 다시 시도':preferences.uiLanguage==='de'?'Lernmaterial fehlt. Erneut versuchen':'Review content unavailable. Retry'}</button>:interruptedSession ? <button className="jp-primary" onClick={resumeInterrupted}>{t.today.resumeSession}</button> :
-    <button className="jp-primary" onClick={()=>window.japaneseNavigate('/?view=review')}>{t.nav.today} · {plan.unifiedDueTargets.length}</button>}
-    {!interruptedSession && plan.recommendedNextLessonId && <button className="jp-primary" type="button" onClick={()=>void startRecommendedLesson().catch(()=>setUnavailable(true))}>{isKo?'다음 어휘 레슨':preferences.uiLanguage==='de'?'Nächste Wortschatzlektion':'Start next vocabulary lesson'} · {preferences.selectedLevel}</button>}
-    {!interruptedSession && !plan.recommendedNextLessonId && <button className="jp-primary" type="button" onClick={()=>setActiveTab('academy')}>{isKo?'어휘 아카데미':preferences.uiLanguage==='de'?'Wortschatzakademie':'Vocabulary academy'}</button>}
-  </div>
+  if(new URLSearchParams(location.search).get('section')!=='progress') {
+    const l=(en:string,ko:string,de:string)=>isKo?ko:preferences.uiLanguage==='de'?de:en;
+    const lesson=curriculum?.levels.flatMap(level=>level.units.flatMap(unit=>unit.lessons)).find(x=>x.id===plan.recommendedNextLessonId);
+    const open=async(resume=false)=>{
+      if(openingLesson)return;
+      setOpeningLesson(true);setLessonError(false);
+      try{if(resume)await resumeInterrupted();else await startRecommendedLesson();}
+      catch(e){setLessonError(true);}
+      finally{setOpeningLesson(false);}
+    };
+    return <div className="jp-page">
+      <section className="r74-lesson-intro">
+        <p className="journey-kicker"><BookOpen size={15}/>{l("VOCABULARY ACADEMY","어휘 아카데미","WORTSCHATZAKADEMIE")} · {preferences.selectedLevel}</p>
+        <h2>{interruptedSession?l("Continue your session","학습 이어가기","Setze deine Sitzung fort"):lesson?(isKo?lesson.titleKo:lesson.titleEn):l("Choose your next lesson","다음 레슨 선택","Wähle deine nächste Lektion")}</h2>
+        <p>{interruptedSession?l("Your previous position is saved. Pick up from the next card.","이전 진행 위치가 저장되어 있습니다. 다음 카드부터 계속하세요.","Deine Position ist gespeichert. Fahre mit der nächsten Karte fort."):lesson?
+        l(`Work with ${lesson.entryIds.length} vocabulary entries through discovery and recall.`,`${lesson.entryIds.length}개 어휘를 발견하고 기억하는 연습을 하세요.`,`Entdecke und wiederhole ${lesson.entryIds.length} Wortschatzeinträge.`):l("Open the academy to select a unit or return to your daily plan.","아카데미에서 단원을 선택하거나 오늘 학습으로 돌아가세요.","Wähle eine Einheit in der Akademie oder kehre zum Tagesplan zurück.")}</p>
+        {interruptedSession?<div className="r74-quiz-progress"><progress max={Math.max(1,interruptedSession.queue.length)} value={Math.min(interruptedSession.currentIndex,interruptedSession.queue.length)}/><span>{interruptedSession.currentIndex}/{interruptedSession.queue.length}</span></div>:lesson&&<div className="r74-intro-steps">
+          <div>{l("01 Discover","01 발견","01 Entdecken")}<small>{l("Meet new words and meanings.","새로운 단어와 뜻을 익히세요.","Neue Wörter und Bedeutungen kennenlernen.")}</small></div>
+          <div>{l("02 Recall","02 기억","02 Abrufen")}<small>{l("Try an answer before revealing it.","정답을 보기 전에 답해 보세요.","Versuche eine Antwort vor dem Aufdecken.")}</small></div>
+          <div>{l("03 Review","03 복습","03 Wiederholen")}<small>{l("See feedback and revisit difficult items.","피드백을 보고 어려운 항목을 복습하세요.","Feedback ansehen und Schwieriges wiederholen.")}</small></div>
+        </div>}
+        {loadingReview&&<p role="status">{l("Loading review material…","복습 자료 불러오는 중…","Lernmaterial wird geladen…")}</p>}
+        {unavailable&&<button className="r74-return" type="button" onClick={()=>void startVocabReviews()}>{l("Review content unavailable. Retry","복습 자료를 불러올 수 없습니다. 다시 시도","Lernmaterial fehlt. Erneut versuchen")}</button>}
+        {lessonError&&<p role="alert">{l("Could not open this lesson. Try again.","레슨을 열 수 없습니다. 다시 시도하세요.","Lektion konnte nicht geöffnet werden. Erneut versuchen.")}</p>}
+        <div className="flex flex-wrap gap-2 mt-5">
+          {(interruptedSession||lesson)?<button className="journey-main-action" type="button" disabled={openingLesson||loadingReview} onClick={()=>void open(Boolean(interruptedSession))}>{openingLesson?l("Opening…","여는 중…","Wird geöffnet…"):interruptedSession?l("Resume session","학습 이어가기","Sitzung fortsetzen"):l("Start lesson","레슨 시작","Lektion starten")}<ArrowRight size={17}/></button>:<button className="journey-main-action" type="button" onClick={()=>setActiveTab('academy')}>{l("Browse academy","어휘 아카데미","Akademie öffnen")}<ArrowRight size={17}/></button>}
+          <button className="r74-return" type="button" onClick={()=>window.japaneseNavigate('/?view=review')}>{l("Reviews","복습","Wiederholungen")} · {plan.unifiedDueTargets.length}</button>
+          <button className="r74-return" type="button" onClick={()=>window.japaneseNavigate('/')}>{l("Today’s plan","오늘 학습","Heutiger Lernplan")}</button>
+        </div>
+      </section>
+    </div>;
+  }
   return (
     <div className="space-y-8">
       {/* Quiet Active Leech Rescue Callout (only shown when stubborn unrescued leeches exist) */}

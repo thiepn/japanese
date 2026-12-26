@@ -1,3 +1,4 @@
+import { DailyJourney } from "./DailyJourney";
 import type { PathLane, PathKind } from './learningPath';
 import { ALL_LEVELS, getBandForLevel, type LevelId } from './b/src/types/curriculum';
 import { Finder, Preferences } from "./Product";
@@ -17,7 +18,6 @@ import {
   Search,
   CheckCircle2,
 } from "lucide-react";
-import art from "./k/src/assets/images/hero_kotoba_studio_1795269971304.jpg";
 import type { UiLanguage } from "./t/src/convergence/sharedContract";
 
 type Report = Awaited<
@@ -162,6 +162,12 @@ const learn: Tile[] = [
     "Reading|독해|Lesen",
     "Passages & comprehension|지문과 독해 연습|Texte und Verständnis",
     B + "reading",
+  ],
+  [
+    "耳",
+    "Listening|듣기|Hören",
+    "Situations, listening and comprehension|상황별 듣기와 이해|Situationen, Hören und Verständnis",
+    B + "reading&lab=1",
   ],
 ];
 const practice: Tile[] = [
@@ -457,6 +463,7 @@ function UnifiedPath({report,lang}: {report:Report;lang:UiLanguage}) {
   return <section className="jp-path" aria-label={l("Learning path|학습 경로|Lernpfad")}>
     <div className="jp-path-head">
       <h2>{l("Today's learning path|오늘의 학습 경로|Heutiger Lernpfad")}</h2>
+      <details className="journey-align"><summary>{l("Course levels|과정 레벨|Kursniveaus")} · {report.path.focus}</summary>
       <div className="jp-focus-control">
         <label htmlFor="path-focus">{l("Align course levels|과정 레벨 맞추기|Kursniveaus abstimmen")}</label>
         <select id="path-focus" value={chosen} onChange={e=>setChosen(e.target.value as LevelId)} disabled={saving}>
@@ -464,9 +471,10 @@ function UnifiedPath({report,lang}: {report:Report;lang:UiLanguage}) {
         </select>
         <button type="button" onClick={()=>void align()} disabled={saving||(report.path.aligned&&chosen===report.path.focus)}>{l(saving?"Saving…|저장 중…|Speichern…":"Apply|적용|Anwenden")}</button>
       </div>
+      </details>
     </div>
     <p className="jp-path-summary" role="status">{report.path.practiced}/{report.path.eligible} {l("available, unfinished areas practiced today|오늘 연습한 진행 중 영역|heute geübte verfügbare, offene Bereiche")}{!report.path.aligned?" · "+l("Independent course levels|과정별 레벨 다름|Unabhängige Kursniveaus"):""}{message?" · "+message:""}</p>
-    <p className="jp-path-summary">{l("Today's activity counts span all levels; progress bars use each displayed course.|오늘 활동은 모든 레벨을 포함하며 진도는 표시된 과정 기준입니다.|Tagesaktivitäten umfassen alle Niveaus; Fortschritt bezieht sich auf den angezeigten Kurs.")}</p>
+    <details className="journey-metrics-note"><summary>{l("How progress is counted|진도 계산 방식|So wird Fortschritt gezählt")}</summary><p>{l("Today's activity counts span all levels; progress bars use each displayed course.|오늘 활동은 모든 레벨을 포함하며 진도는 표시된 과정 기준입니다.|Tagesaktivitäten umfassen alle Niveaus; Fortschritt bezieht sich auf den angezeigten Kurs.")}</p></details>
     <div className="jp-path-grid">
       {report.path.lanes.map(lane=><button className="jp-path-card" key={lane.kind} type="button" onClick={()=>go(lane.href)}>
         <span className="jp-path-card-title"><strong>{l(pathNames[lane.kind])}</strong>{lane.level&&<span>{lane.level}</span>}</span>
@@ -532,11 +540,6 @@ export function CompassPage({ page }: { page: string }) {
     String(d?.counts[i] ?? 0) + " " + l("due|복습 대기|fällig"),
     reviews[i],
   ]);
-  const fallback: Tile=["復", "Review options|복습 선택|Wiederholungen", "Today's available learning mix complete|오늘의 학습 경로 완료|Heutiger Lernmix abgeschlossen", "/?view=review"];
-  const lead =
-    d && d.first >= 0
-      ? dueTiles[d.first]
-      : resumes[0] ?? (data?.path.next ? laneTile(data.path.next) : fallback);
   const showDay = page === "today" || page === "review";
   return (
     <main className="jp-page" id="main-content">
@@ -594,69 +597,13 @@ export function CompassPage({ page }: { page: string }) {
           </p>
         ) : (
           <>
-            {page === "today" && (
-              <section className="jp-hero">
-                <div>
-                  <small>
-                    {l("Next up|다음 학습|Als Nächstes")}
-                    {data.focus && data.words > 0
-                      ? " · " +
-                        (lang === "ko"
-                          ? data.focus.labelKo
-                          : data.focus.labelEn)
-                      : ""}
-                  </small>
-                  <h2>
-                    {d.total
-                      ? l("Review|복습|Wiederholen") + " · " + l(lead[1])
-                      : resumes.length
-                        ? l(lead[2])
-                        : lead === fallback
-                          ? l(lead[2])
-                          : data.path.next?.kind==="kana" && data.plans.kana.recommendedNextLesson
-                            ? (data.plans.kana.recommendedNextLesson.title[lang] ?? l(lead[1]))
-                            : l(lead[1])}
-                  </h2>
-                  <p>
-                    {data.completedToday}{" "}
-                    {l("reviewed today|오늘 복습 완료|heute wiederholt")} ·{" "}
-                    {d.total} {l("due|복습 대기|fällig")} · {d.overdue}{" "}
-                    {l("overdue|기한 초과|überfällig")} · {d.estimate}{" "}
-                    {l("min of review|분 복습|Min. Wiederholung")}
-                  </p>
-                  <p>
-                    {d.allowance
-                      ? l(
-                          "Suggested new items|권장 신규 항목|Empfohlene neue Einträge",
-                        ) +
-                        " ≤ " +
-                        d.allowance
-                      : l(
-                          "Suggested new items: 0|권장 신규 항목: 0|Empfohlene neue Einträge: 0",
-                        )}
-                  </p>
-                  <button
-                    className="jp-primary"
-                    onClick={() => go(lead[3])}
-                  >
-                    {lead === fallback ? l("Review options|복습 선택|Wiederholungen") : l("Continue|계속하기|Weiter")}
-                    <ArrowRight size={17} />
-                  </button>
-                </div>
-                <img src={art} alt="" />
-              </section>
-            )}
+            {page === "today" && <DailyJourney report={data} lang={lang} resumes={resumes} paths={reviews}/>}
             {page === "today" && <UnifiedPath report={data} lang={lang} />}
             {resumes.length > 0 && (
               <>
                 <h2>{l("Continue studying|이어서 학습|Weiterlernen")}</h2>
                 <Tiles list={resumes} />
               </>
-            )}
-            {page === "today" && (
-              <h2>
-                {l("Review|복습|Wiederholen")} · {d.total}
-              </h2>
             )}
             {page === "review" && (
               <p>
@@ -672,7 +619,7 @@ export function CompassPage({ page }: { page: string }) {
                     )}
               </p>
             )}
-            <div className="jp-counts">
+            {page === "review" && <div className="jp-counts">
               {dueTiles.map(([glyph, name, , path], i) => (
                 <button
                   key={path}
@@ -683,7 +630,7 @@ export function CompassPage({ page }: { page: string }) {
                   {l(name)}
                 </button>
               ))}
-            </div>
+            </div>}
             {page === "review" ? (
               <>
                 <h2>{l("Next seven days|향후 7일|Nächste sieben Tage")}</h2>
@@ -713,7 +660,7 @@ export function CompassPage({ page }: { page: string }) {
               </>
             ) : (
               <>
-                <h2>{l("Study history|학습 기록|Lernverlauf")}</h2>
+                <details className="journey-extra"><summary>{l("Study history|학습 기록|Lernverlauf")}</summary>
                 <Tiles
                   list={[
                     [
@@ -742,6 +689,7 @@ export function CompassPage({ page }: { page: string }) {
                     ],
                   ]}
                 />
+                </details>
                 {(data.mistakes > 0 ||
                   data.plans.kana.topConfusionIds.length > 0 ||
                   data.plans.words.remediationEntityIds.length > 0) && (
@@ -786,6 +734,7 @@ export function CompassPage({ page }: { page: string }) {
         ))}
       {page === "learn" && (
         <>
+          {data?.path.next && <section className="r74-lesson-intro mb-5"><p className="journey-kicker">{l("PICK UP YOUR LEARNING PATH|학습 경로 이어가기|LERNPFAD FORTSETZEN")}</p><h2>{l(pathNames[data.path.next.kind])}{data.path.next.level?" · "+data.path.next.level:""}</h2><button className="journey-main-action" type="button" onClick={()=>go(data.path.next!.href)}>{l("Continue next activity|다음 활동 계속|Nächste Aktivität")}<ArrowRight size={16}/></button></section>}
           <Tiles list={learn} />
           <h2>{l("Study paths|학습 경로|Lernwege")}</h2>
           <Tiles
@@ -823,7 +772,7 @@ export function CompassPage({ page }: { page: string }) {
           <Tiles list={settings.slice(0, 3)} />
           <h2>{l("Progress|진도|Fortschritt")}</h2>
           <Tiles list={settings.slice(3)} />
-          <p className="jp-status">C05.1 R73 · {l("Release candidate|출시 후보|Freigabekandidat")}</p>
+          <p className="jp-status">C05.1 R74 · {l("Release candidate|출시 후보|Freigabekandidat")}</p>
           <p className="jp-status">
             {installed && <CheckCircle2 size={16} />}
             {installed
