@@ -1,0 +1,1185 @@
+[
+  {
+    "id": "forge-r77-001",
+    "targetId": "G006",
+    "mode": "build",
+    "prompt": {
+      "en": "This is my older sister's umbrella.",
+      "ko": "이것은 제 언니/누나의 우산입니다.",
+      "de": "Das ist der Regenschirm meiner älteren Schwester."
+    },
+    "model": "これは私の姉の傘です。",
+    "tiles": [
+      "これ",
+      "は",
+      "私",
+      "の",
+      "姉",
+      "の",
+      "傘",
+      "です。"
+    ],
+    "tip": {
+      "en": "の links nouns; it can be chained to show whose umbrella it is.",
+      "ko": "の는 명사를 이어 소유 관계를 나타내며 연속으로 쓸 수 있습니다.",
+      "de": "の verbindet Nomina und kann mehrfach Besitz anzeigen."
+    }
+  },
+  {
+    "id": "forge-r77-002",
+    "targetId": "G021",
+    "mode": "build",
+    "prompt": {
+      "en": "I read books in the park.",
+      "ko": "공원에서 책을 읽습니다.",
+      "de": "Ich lese Bücher im Park."
+    },
+    "model": "公園で本を読みます。",
+    "tiles": [
+      "公園",
+      "で",
+      "本",
+      "を",
+      "読みます。"
+    ],
+    "tip": {
+      "en": "Use で for where an action happens, not に.",
+      "ko": "행동이 일어나는 장소에는 に가 아니라 で를 씁니다.",
+      "de": "で kennzeichnet den Ort einer Handlung, nicht に."
+    }
+  },
+  {
+    "id": "forge-r77-003",
+    "targetId": "G015",
+    "mode": "rewrite",
+    "prompt": {
+      "en": "Make the verb politely negative, keeping the other words.",
+      "ko": "다른 단어는 그대로 두고 동사를 정중한 부정형으로 바꾸세요.",
+      "de": "Setze das Verb in die höfliche Verneinung; behalte die übrigen Wörter."
+    },
+    "model": "毎朝、コーヒーを飲みません。",
+    "source": "毎朝、コーヒーを飲みます。",
+    "alternatives": [
+      "まいあさ、コーヒーをのみません。"
+    ],
+    "tip": {
+      "en": "飲みます becomes 飲みません; the topic and object remain the same.",
+      "ko": "飲みます는 飲みません으로 바뀌고 주제와 목적어는 유지됩니다.",
+      "de": "飲みます wird zu 飲みません; Thema und Objekt bleiben gleich."
+    }
+  },
+  {
+    "id": "forge-r77-004",
+    "targetId": "G014",
+    "mode": "rewrite",
+    "prompt": {
+      "en": "Replace コンビニ with a living person: 友達. Change the existence verb as needed.",
+      "ko": "コンビニ를 사람인 友達로 바꾸고 존재 동사도 바꾸세요.",
+      "de": "Ersetze コンビニ durch die Person 友達 und passe das Existenzverb an."
+    },
+    "model": "駅には友達がいます。",
+    "source": "駅にはコンビニがあります。",
+    "alternatives": [
+      "えきにはともだちがいます。"
+    ],
+    "tip": {
+      "en": "For people and animals use いる/います; for inanimate objects use ある/あります.",
+      "ko": "사람과 동물에는 いる/います, 무생물에는 ある/あります를 씁니다.",
+      "de": "Für Menschen und Tiere gilt いる/います, für unbelebte Dinge ある/あります."
+    }
+  },
+  {
+    "id": "forge-r77-005",
+    "targetId": "G017",
+    "mode": "respond",
+    "prompt": {
+      "en": "Ask a friend politely what they eat for breakfast.",
+      "ko": "친구에게 아침으로 무엇을 먹는지 정중하게 물어보세요.",
+      "de": "Frage einen Freund höflich, was er zum Frühstück isst."
+    },
+    "model": "朝ご飯に何を食べますか。",
+    "tip": {
+      "en": "Use 何を for the object of 食べる and か for a polite question.",
+      "ko": "食べる의 목적어는 何を, 정중한 의문문 끝에는 か를 씁니다.",
+      "de": "何を fragt nach dem Objekt von 食べる; か markiert die höfliche Frage."
+    }
+  },
+  {
+    "id": "forge-r77-006",
+    "targetId": "G019",
+    "mode": "respond",
+    "prompt": {
+      "en": "Say how you get to university, using で for transport.",
+      "ko": "대학에 어떤 교통수단으로 가는지 で를 사용해 말하세요.",
+      "de": "Sage, wie du zur Universität kommst; verwende で für das Verkehrsmittel."
+    },
+    "model": "自転車で大学に行きます。",
+    "tip": {
+      "en": "Transport takes で; destination takes に or へ.",
+      "ko": "교통수단에는 で, 목적지에는 に 또는 へ를 씁니다.",
+      "de": "Verkehrsmittel mit で, Ziel mit に oder へ."
+    }
+  },
+  {
+    "id": "forge-r77-007",
+    "targetId": "G032",
+    "mode": "build",
+    "prompt": {
+      "en": "I get up at seven and drink water.",
+      "ko": "일곱 시에 일어나 물을 마십니다.",
+      "de": "Ich stehe um sieben auf und trinke Wasser."
+    },
+    "model": "七時に起きて、水を飲みます。",
+    "tiles": [
+      "七時",
+      "に",
+      "起きて、",
+      "水",
+      "を",
+      "飲みます。"
+    ],
+    "tip": {
+      "en": "起きる becomes 起きて to connect it to the next action.",
+      "ko": "起きる를 起きて로 바꿔 다음 행동을 연결합니다.",
+      "de": "起きる wird zu 起きて und verbindet die nächste Handlung."
+    }
+  },
+  {
+    "id": "forge-r77-008",
+    "targetId": "G048",
+    "mode": "build",
+    "prompt": {
+      "en": "The room is small, but it is bright.",
+      "ko": "방은 작지만 밝습니다.",
+      "de": "Das Zimmer ist klein, aber hell."
+    },
+    "model": "部屋は狭いですが、明るいです。",
+    "tiles": [
+      "部屋",
+      "は",
+      "狭い",
+      "です",
+      "が、",
+      "明るい",
+      "です。"
+    ],
+    "tip": {
+      "en": "が after the first clause introduces the contrast.",
+      "ko": "첫 번째 절 뒤의 が가 대조를 나타냅니다.",
+      "de": "が nach dem ersten Teilsatz leitet den Gegensatz ein."
+    }
+  },
+  {
+    "id": "forge-r77-009",
+    "targetId": "G027",
+    "mode": "rewrite",
+    "prompt": {
+      "en": "Change only the verb to polite past negative.",
+      "ko": "동사만 정중한 과거 부정형으로 바꾸세요.",
+      "de": "Setze nur das Verb in die höfliche Vergangenheitsverneinung."
+    },
+    "model": "昨日、宿題をしませんでした。",
+    "source": "昨日、宿題をしました。",
+    "alternatives": [
+      "きのう、しゅくだいをしませんでした。"
+    ],
+    "tip": {
+      "en": "しました becomes しませんでした, not しませんです.",
+      "ko": "しました는 しませんでした로 바뀝니다.",
+      "de": "しました wird zu しませんでした, nicht しませんです."
+    }
+  },
+  {
+    "id": "forge-r77-010",
+    "targetId": "G029",
+    "mode": "rewrite",
+    "prompt": {
+      "en": "Make this a positive past statement.",
+      "ko": "긍정 과거형으로 바꾸세요.",
+      "de": "Setze den Satz in die bejahte Vergangenheit."
+    },
+    "model": "映画は面白かったです。",
+    "source": "映画は面白いです。",
+    "alternatives": [
+      "えいがはおもしろかったです。"
+    ],
+    "tip": {
+      "en": "An い-adjective uses かったです for polite affirmative past.",
+      "ko": "い형용사의 정중한 긍정 과거는 かったです입니다.",
+      "de": "Ein い-Adjektiv bildet die höfliche bejahte Vergangenheit mit かったです."
+    }
+  },
+  {
+    "id": "forge-r77-011",
+    "targetId": "G037",
+    "mode": "respond",
+    "prompt": {
+      "en": "Invite a friend politely to go to the library together tomorrow.",
+      "ko": "친구에게 내일 함께 도서관에 가자고 정중하게 권유하세요.",
+      "de": "Lade einen Freund höflich ein, morgen gemeinsam in die Bibliothek zu gehen."
+    },
+    "model": "明日、一緒に図書館に行きませんか。",
+    "tip": {
+      "en": "〜ませんか is a polite invitation rather than a literal negative question here.",
+      "ko": "여기서 〜ませんか는 단순한 부정 의문문이 아니라 정중한 권유입니다.",
+      "de": "〜ませんか ist hier eine höfliche Einladung statt einer wörtlichen Negativfrage."
+    }
+  },
+  {
+    "id": "forge-r77-012",
+    "targetId": "G045",
+    "mode": "respond",
+    "prompt": {
+      "en": "Say something you would like to do in Japan, using たいです.",
+      "ko": "일본에서 하고 싶은 일을 たいです로 표현하세요.",
+      "de": "Sage mit たいです, was du in Japan gerne machen möchtest."
+    },
+    "model": "日本で温泉に入りたいです。",
+    "tip": {
+      "en": "Attach たい to the masu stem: 入ります → 入りたいです.",
+      "ko": "동사의 ます 앞 어간에 たい를 붙입니다: 入ります → 入りたいです.",
+      "de": "たい steht am Masu-Stamm: 入ります → 入りたいです."
+    }
+  },
+  {
+    "id": "forge-r77-013",
+    "targetId": "G058",
+    "mode": "build",
+    "prompt": {
+      "en": "On my days off I do things like cook and take walks.",
+      "ko": "쉬는 날에는 요리하거나 산책하거나 합니다.",
+      "de": "An freien Tagen koche ich zum Beispiel oder gehe spazieren."
+    },
+    "model": "休みの日は料理をしたり、散歩をしたりします。",
+    "tiles": [
+      "休みの日は",
+      "料理をしたり、",
+      "散歩をしたり",
+      "します。"
+    ],
+    "tip": {
+      "en": "Use two たり forms followed by する to give non-exhaustive examples.",
+      "ko": "두 가지 たり형 뒤에 する를 써서 행동을 예시합니다.",
+      "de": "Zwei たり-Formen mit folgendem する nennen nicht abschließende Beispiele."
+    }
+  },
+  {
+    "id": "forge-r77-014",
+    "targetId": "G069",
+    "mode": "build",
+    "prompt": {
+      "en": "I have been to Kyoto before.",
+      "ko": "교토에 가 본 적이 있습니다.",
+      "de": "Ich war schon einmal in Kyoto."
+    },
+    "model": "京都に行ったことがあります。",
+    "tiles": [
+      "京都",
+      "に",
+      "行った",
+      "こと",
+      "が",
+      "あります。"
+    ],
+    "tip": {
+      "en": "Past plain verb + ことがある expresses prior experience.",
+      "ko": "동사의 보통체 과거형 + ことがある는 경험을 나타냅니다.",
+      "de": "Einfache Vergangenheitsform + ことがある drückt Erfahrung aus."
+    }
+  },
+  {
+    "id": "forge-r77-015",
+    "targetId": "G054",
+    "mode": "rewrite",
+    "prompt": {
+      "en": "Change the verb to the plain negative.",
+      "ko": "동사를 보통체 부정형으로 바꾸세요.",
+      "de": "Setze das Verb in die einfache Verneinung."
+    },
+    "model": "今日は図書館で勉強しない。",
+    "source": "今日は図書館で勉強する。",
+    "alternatives": [
+      "きょうはとしょかんでべんきょうしない。"
+    ],
+    "tip": {
+      "en": "する becomes しない in the plain negative.",
+      "ko": "する의 보통체 부정형은 しない입니다.",
+      "de": "Die einfache Verneinung von する lautet しない."
+    }
+  },
+  {
+    "id": "forge-r77-016",
+    "targetId": "G075",
+    "mode": "rewrite",
+    "prompt": {
+      "en": "Change 書きます into the polite potential form and mark the object with が.",
+      "ko": "書きます를 정중한 가능형으로 바꾸고 목적어에 が를 쓰세요.",
+      "de": "Setze 書きます in die höfliche Potentialform und verwende が für das Objekt."
+    },
+    "model": "私は漢字が書けます。",
+    "source": "私は漢字を書きます。",
+    "alternatives": [
+      "わたしはかんじがかけます。"
+    ],
+    "tip": {
+      "en": "書く becomes 書ける; polite potential is 書けます. が is traditional but を can occur too.",
+      "ko": "書く는 書ける, 정중형은 書けます입니다. 가능형에 が를 쓰며 を도 쓰일 수 있습니다.",
+      "de": "書く wird zu 書ける, höflich 書けます. が ist üblich; を ist ebenfalls möglich."
+    }
+  },
+  {
+    "id": "forge-r77-017",
+    "targetId": "G063",
+    "mode": "respond",
+    "prompt": {
+      "en": "Ask permission to take a photo inside a museum.",
+      "ko": "박물관 안에서 사진을 찍어도 되는지 물어보세요.",
+      "de": "Bitte um Erlaubnis, in einem Museum ein Foto zu machen."
+    },
+    "model": "ここで写真を撮ってもいいですか。",
+    "tip": {
+      "en": "て-form + もいいですか asks if an action is permitted.",
+      "ko": "て형 + もいいですか는 행동의 허가를 묻습니다.",
+      "de": "て-Form + もいいですか bittet um Erlaubnis."
+    }
+  },
+  {
+    "id": "forge-r77-018",
+    "targetId": "G078",
+    "mode": "respond",
+    "prompt": {
+      "en": "Tell someone your intention for next weekend, using つもりです.",
+      "ko": "다음 주말에 무엇을 할 생각인지 つもりです로 말하세요.",
+      "de": "Sage mit つもりです, was du nächstes Wochenende vorhast."
+    },
+    "model": "来週末は家で勉強するつもりです。",
+    "tip": {
+      "en": "Plain nonpast verb + つもりです expresses an intention.",
+      "ko": "동사의 보통체 비과거형 + つもりです는 의도를 표현합니다.",
+      "de": "Einfache Nichtvergangenheit + つもりです drückt eine Absicht aus."
+    }
+  },
+  {
+    "id": "forge-r77-019",
+    "targetId": "G089",
+    "mode": "build",
+    "prompt": {
+      "en": "I listen to music while washing the dishes.",
+      "ko": "설거지하면서 음악을 듣습니다.",
+      "de": "Ich höre Musik, während ich das Geschirr spüle."
+    },
+    "model": "皿を洗いながら、音楽を聞きます。",
+    "tiles": [
+      "皿を",
+      "洗いながら、",
+      "音楽を",
+      "聞きます。"
+    ],
+    "tip": {
+      "en": "Use the masu stem before ながら; the following verb is the main action.",
+      "ko": "ます 앞 어간에 ながら를 붙이며 뒤의 동사가 주된 행동입니다.",
+      "de": "Vor ながら steht der Masu-Stamm; das folgende Verb ist die Haupthandlung."
+    }
+  },
+  {
+    "id": "forge-r77-020",
+    "targetId": "G115",
+    "mode": "build",
+    "prompt": {
+      "en": "When I arrive at the station, I will call you.",
+      "ko": "역에 도착하면 전화하겠습니다.",
+      "de": "Wenn ich am Bahnhof ankomme, rufe ich dich an."
+    },
+    "model": "駅に着いたら、電話します。",
+    "tiles": [
+      "駅に",
+      "着いたら、",
+      "電話",
+      "します。"
+    ],
+    "tip": {
+      "en": "Past plain form + ら can express a future condition or point in time.",
+      "ko": "보통체 과거형 + ら는 미래의 조건이나 시점을 나타낼 수 있습니다.",
+      "de": "Einfache Vergangenheitsform + ら kann eine zukünftige Bedingung oder Zeit ausdrücken."
+    }
+  },
+  {
+    "id": "forge-r77-021",
+    "targetId": "G110",
+    "mode": "rewrite",
+    "prompt": {
+      "en": "Express that the room has become quiet (polite past).",
+      "ko": "방이 조용해졌다고 정중한 과거형으로 표현하세요.",
+      "de": "Drücke höflich in der Vergangenheit aus, dass das Zimmer ruhig geworden ist."
+    },
+    "model": "部屋は静かになりました。",
+    "source": "部屋は静かです。",
+    "alternatives": [
+      "へやはしずかになりました。"
+    ],
+    "tip": {
+      "en": "For a な-adjective, use に + なる to describe becoming something.",
+      "ko": "な형용사는 に + なる로 상태의 변화를 표현합니다.",
+      "de": "Bei な-Adjektiven zeigt に + なる eine Zustandsänderung an."
+    }
+  },
+  {
+    "id": "forge-r77-022",
+    "targetId": "G119",
+    "mode": "rewrite",
+    "prompt": {
+      "en": "Say you will print the materials in advance. Use ておきます.",
+      "ko": "내일 자료를 미리 인쇄한다고 ておきます로 말하세요.",
+      "de": "Sage mit ておきます, dass du die Unterlagen im Voraus ausdruckst."
+    },
+    "model": "明日の資料を印刷しておきます。",
+    "source": "明日の資料を印刷します。",
+    "alternatives": [
+      "あしたのしりょうをいんさつしておきます。"
+    ],
+    "tip": {
+      "en": "ておく is used for preparation in advance.",
+      "ko": "ておく는 미리 해 두는 행동을 나타냅니다.",
+      "de": "ておく bezeichnet eine vorbereitende Handlung."
+    }
+  },
+  {
+    "id": "forge-r77-023",
+    "targetId": "G099",
+    "mode": "respond",
+    "prompt": {
+      "en": "A friend looks exhausted. Give advice using たほうがいいです.",
+      "ko": "친구가 지쳐 보입니다. たほうがいいです로 조언하세요.",
+      "de": "Ein Freund wirkt erschöpft. Gib ihm einen Rat mit たほうがいいです."
+    },
+    "model": "今日は早く寝たほうがいいです。",
+    "tip": {
+      "en": "Past verb + ほうがいい gives advice to do something.",
+      "ko": "동사의 과거형 + ほうがいい로 어떤 행동을 권합니다.",
+      "de": "Verb in der Vergangenheitsform + ほうがいい erteilt einen Rat."
+    }
+  },
+  {
+    "id": "forge-r77-024",
+    "targetId": "G116",
+    "mode": "respond",
+    "prompt": {
+      "en": "Tell a friend you will go hiking even if it rains.",
+      "ko": "비가 와도 등산할 것이라고 말하세요.",
+      "de": "Sage einem Freund, dass du selbst bei Regen wandern gehst."
+    },
+    "model": "雨が降っても、山に行きます。",
+    "tip": {
+      "en": "て-form + も describes a concession: even if the condition holds.",
+      "ko": "て형 + も는 조건이 성립해도 결과가 유지되는 양보를 나타냅니다.",
+      "de": "て-Form + も drückt „selbst wenn“ aus."
+    }
+  },
+  {
+    "id": "forge-r77-025",
+    "targetId": "G130",
+    "mode": "build",
+    "prompt": {
+      "en": "Let's leave before it gets dark.",
+      "ko": "어두워지기 전에 출발합시다.",
+      "de": "Lass uns aufbrechen, bevor es dunkel wird."
+    },
+    "model": "暗くならないうちに、出発しましょう。",
+    "tiles": [
+      "暗く",
+      "ならない",
+      "うちに、",
+      "出発",
+      "しましょう。"
+    ],
+    "tip": {
+      "en": "ないうちに means while something has not yet happened.",
+      "ko": "ないうちに는 아직 어떤 일이 일어나기 전을 뜻합니다.",
+      "de": "ないうちに bedeutet, bevor etwas eingetreten ist."
+    }
+  },
+  {
+    "id": "forge-r77-026",
+    "targetId": "G152",
+    "mode": "build",
+    "prompt": {
+      "en": "I had my friend help me move.",
+      "ko": "친구에게 이사를 도와달라고 해서 도움을 받았습니다.",
+      "de": "Mein Freund hat mir beim Umzug geholfen."
+    },
+    "model": "友達に引っ越しを手伝ってもらいました。",
+    "tiles": [
+      "友達に",
+      "引っ越しを",
+      "手伝って",
+      "もらいました。"
+    ],
+    "tip": {
+      "en": "Person + に + て もらう frames the action as a benefit received.",
+      "ko": "행위자 + に + てもらう는 도움을 받는 쪽에서 표현합니다.",
+      "de": "Person + に + てもらう beschreibt die Handlung als erhaltene Hilfe."
+    }
+  },
+  {
+    "id": "forge-r77-027",
+    "targetId": "G138",
+    "mode": "rewrite",
+    "prompt": {
+      "en": "Make 私 the topic of the passive sentence, retaining the teacher as agent.",
+      "ko": "私를 주제로 하고 선생님을 행위자로 남겨 수동문으로 바꾸세요.",
+      "de": "Mache 私 zum Thema des Passivsatzes; behalte den Lehrer als Handelnden."
+    },
+    "model": "私は先生に褒められました。",
+    "source": "先生が私を褒めました。",
+    "alternatives": [
+      "わたしはせんせいにほめられました。"
+    ],
+    "tip": {
+      "en": "褒める becomes 褒められる; the agent takes に.",
+      "ko": "褒める의 수동형은 褒められる이고 행위자는 に로 표시합니다.",
+      "de": "褒める wird zu 褒められる; der Handelnde steht mit に."
+    }
+  },
+  {
+    "id": "forge-r77-028",
+    "targetId": "G162",
+    "mode": "rewrite",
+    "prompt": {
+      "en": "Report the information as hearsay, using polite そうです.",
+      "ko": "정중한 전달 표현 そうです를 붙이세요.",
+      "de": "Gib die Information als Hörensagen mit höflichem そうです wieder."
+    },
+    "model": "明日は雪が降るそうです。",
+    "source": "明日は雪が降る。",
+    "alternatives": [
+      "あしたはゆきがふるそうです。"
+    ],
+    "tip": {
+      "en": "Plain form + そうだ is hearsay; it differs from stem + そう (appearance).",
+      "ko": "보통체 + そうだ는 전달, 어간 + そう는 모양이나 추측입니다.",
+      "de": "Einfache Form + そうだ ist Hörensagen; Stamm + そう beschreibt einen Eindruck."
+    }
+  },
+  {
+    "id": "forge-r77-029",
+    "targetId": "G144",
+    "mode": "respond",
+    "prompt": {
+      "en": "Politely ask to be allowed to explain your own idea first.",
+      "ko": "먼저 자신의 생각을 설명하게 해 달라고 정중하게 부탁하세요.",
+      "de": "Bitte höflich darum, zuerst deine eigene Idee erklären zu dürfen."
+    },
+    "model": "先に私の考えを説明させてください。",
+    "tip": {
+      "en": "Causative させて + ください requests permission to act.",
+      "ko": "사역형 させて + ください로 행동의 허가를 부탁합니다.",
+      "de": "Kausativ させて + ください bittet darum, etwas tun zu dürfen."
+    }
+  },
+  {
+    "id": "forge-r77-030",
+    "targetId": "G155",
+    "mode": "respond",
+    "prompt": {
+      "en": "Say what you do every day so that you can speak Japanese better. Use ように.",
+      "ko": "일본어를 더 잘 말할 수 있도록 매일 하는 일을 ように로 설명하세요.",
+      "de": "Sage mit ように, was du täglich tust, um besser Japanisch sprechen zu können."
+    },
+    "model": "日本語がもっと話せるように、毎日声に出して練習しています。",
+    "tip": {
+      "en": "Potential form + ように expresses a desired ability or result.",
+      "ko": "가능형 + ように로 원하는 능력이나 결과를 나타냅니다.",
+      "de": "Potentialform + ように bezeichnet eine angestrebte Fähigkeit oder ein Ergebnis."
+    }
+  },
+  {
+    "id": "forge-r77-031",
+    "targetId": "G180",
+    "mode": "build",
+    "prompt": {
+      "en": "The table has already been prepared on purpose.",
+      "ko": "탁자가 이미 준비되어 있습니다.",
+      "de": "Der Tisch ist bereits vorbereitet worden."
+    },
+    "model": "テーブルはもう用意してあります。",
+    "tiles": [
+      "テーブル",
+      "は",
+      "もう",
+      "用意して",
+      "あります。"
+    ],
+    "tip": {
+      "en": "Transitive てある describes a resulting state intentionally prepared by someone.",
+      "ko": "타동사 てある는 누군가 의도적으로 준비한 결과 상태를 나타냅니다.",
+      "de": "Transitives てある bezeichnet einen bewusst herbeigeführten Zustand."
+    }
+  },
+  {
+    "id": "forge-r77-032",
+    "targetId": "G196",
+    "mode": "build",
+    "prompt": {
+      "en": "Even though I checked the map, I got lost.",
+      "ko": "지도를 확인했는데도 길을 잃었습니다.",
+      "de": "Obwohl ich die Karte geprüft habe, habe ich mich verlaufen."
+    },
+    "model": "地図を確認したのに、道に迷いました。",
+    "tiles": [
+      "地図を",
+      "確認した",
+      "のに、",
+      "道に",
+      "迷いました。"
+    ],
+    "tip": {
+      "en": "のに emphasizes a result contrary to expectation.",
+      "ko": "のに는 기대와 어긋나는 결과를 강조합니다.",
+      "de": "のに hebt ein unerwartetes Ergebnis hervor."
+    }
+  },
+  {
+    "id": "forge-r77-033",
+    "targetId": "G176",
+    "mode": "rewrite",
+    "prompt": {
+      "en": "Describe only the change to the window, using the intransitive verb in polite past and が.",
+      "ko": "자동사와 が를 사용하여 창문의 변화만 정중한 과거형으로 표현하세요.",
+      "de": "Beschreibe nur die Veränderung des Fensters; verwende das intransitive Verb, höfliche Vergangenheit und が."
+    },
+    "model": "窓が開きました。",
+    "source": "私が窓を開けました。",
+    "alternatives": [
+      "まどがあきました。"
+    ],
+    "tip": {
+      "en": "開く with が is intransitive; 開ける with を is transitive.",
+      "ko": "が + 開く는 자동사, を + 開ける는 타동사입니다.",
+      "de": "開く mit が ist intransitiv; 開ける mit を ist transitiv."
+    }
+  },
+  {
+    "id": "forge-r77-034",
+    "targetId": "G209",
+    "mode": "rewrite",
+    "prompt": {
+      "en": "Keep the topic and amount; express the limitation with しか〜ない politely.",
+      "ko": "주제와 금액은 그대로 두고 しか〜ない를 정중하게 사용하세요.",
+      "de": "Behalte Thema und Betrag bei und verwende höflich しか〜ない."
+    },
+    "model": "財布には五百円しかありません。",
+    "source": "財布には五百円だけあります。",
+    "alternatives": [
+      "さいふにはごひゃくえんしかありません。"
+    ],
+    "tip": {
+      "en": "しか requires a negative predicate even though the meaning is a positive amount.",
+      "ko": "しか는 실제로 일정량이 있다는 뜻이어도 부정 술어를 요구합니다.",
+      "de": "しか verlangt ein negatives Prädikat, auch bei einer vorhandenen Menge."
+    }
+  },
+  {
+    "id": "forge-r77-035",
+    "targetId": "G189",
+    "mode": "respond",
+    "prompt": {
+      "en": "Thank someone for helping you finish a difficult task on time, using おかげで.",
+      "ko": "어려운 일을 제때 끝내게 도와준 사람에게 おかげで를 사용해 감사하세요.",
+      "de": "Bedanke dich mit おかげで bei jemandem, der dir geholfen hat, eine schwierige Aufgabe rechtzeitig zu beenden."
+    },
+    "model": "手伝ってくれたおかげで、期限までに終わりました。",
+    "tip": {
+      "en": "おかげで credits a favorable cause, often another person's help.",
+      "ko": "おかげで는 좋은 결과의 원인, 흔히 다른 사람의 도움을 나타냅니다.",
+      "de": "おかげで schreibt ein günstiges Ergebnis einer Ursache oder Hilfe zu."
+    }
+  },
+  {
+    "id": "forge-r77-036",
+    "targetId": "G186",
+    "mode": "respond",
+    "prompt": {
+      "en": "You missed the last train. Express regret about not leaving earlier using ばよかった.",
+      "ko": "막차를 놓쳤습니다. 좀 더 일찍 출발하지 않은 것을 ばよかった로 후회하세요.",
+      "de": "Du hast den letzten Zug verpasst. Drücke mit ばよかった aus, dass du früher hättest losgehen sollen."
+    },
+    "model": "もっと早く出発すればよかったです。",
+    "tip": {
+      "en": "〜ばよかった expresses regret about a missed better choice.",
+      "ko": "〜ばよかった는 더 나은 선택을 하지 않은 후회를 표현합니다.",
+      "de": "〜ばよかった drückt Bedauern über eine verpasste bessere Entscheidung aus."
+    }
+  },
+  {
+    "id": "forge-r77-037",
+    "targetId": "G242",
+    "mode": "build",
+    "prompt": {
+      "en": "Although the repair is complete, the cause remains unknown.",
+      "ko": "수리는 완료했지만 원인은 아직 밝혀지지 않았다.",
+      "de": "Obwohl die Reparatur abgeschlossen ist, bleibt die Ursache unbekannt."
+    },
+    "model": "修理は終わったものの、原因はまだ分かっていない。",
+    "tiles": [
+      "修理は",
+      "終わった",
+      "ものの、",
+      "原因は",
+      "まだ",
+      "分かっていない。"
+    ],
+    "tip": {
+      "en": "ものの introduces a fact followed by an unexpected or unresolved situation.",
+      "ko": "ものの는 사실을 인정한 뒤 예상과 다른 상황을 제시합니다.",
+      "de": "ものの nennt eine Tatsache, gefolgt von einer unerwarteten oder ungelösten Lage."
+    }
+  },
+  {
+    "id": "forge-r77-038",
+    "targetId": "G240",
+    "mode": "build",
+    "prompt": {
+      "en": "Unless we secure enough staff, we cannot extend business hours.",
+      "ko": "충분한 인력을 확보하지 않는 한 영업시간을 연장할 수 없다.",
+      "de": "Solange wir nicht genügend Personal haben, können wir die Öffnungszeiten nicht verlängern."
+    },
+    "model": "十分な人員を確保しない限り、営業時間を延長することはできない。",
+    "tiles": [
+      "十分な人員を",
+      "確保しない",
+      "限り、",
+      "営業時間を",
+      "延長することは",
+      "できない。"
+    ],
+    "tip": {
+      "en": "ない限り means unless the condition changes.",
+      "ko": "ない限り는 조건이 바뀌지 않는 한이라는 의미입니다.",
+      "de": "ない限り bedeutet, solange sich die Bedingung nicht ändert."
+    }
+  },
+  {
+    "id": "forge-r77-039",
+    "targetId": "G230",
+    "mode": "rewrite",
+    "prompt": {
+      "en": "Keep the cause and change するしかない to ざるを得ない. Preserve the rest.",
+      "ko": "원인은 그대로 두고 するしかない를 ざるを得ない로 바꾸세요.",
+      "de": "Behalte den Grund bei und ersetze するしかない durch ざるを得ない."
+    },
+    "model": "人手が足りないので、計画を変更せざるを得ない。",
+    "source": "人手が足りないので、計画を変更するしかない。",
+    "alternatives": [
+      "ひとでがたりないので、けいかくをへんこうせざるをえない。"
+    ],
+    "tip": {
+      "en": "する uses the irregular form せざるを得ない, not しざるを得ない.",
+      "ko": "する는 しざる가 아니라 せざるを得ない로 활용합니다.",
+      "de": "する bildet unregelmäßig せざるを得ない, nicht しざるを得ない."
+    }
+  },
+  {
+    "id": "forge-r77-040",
+    "targetId": "G261",
+    "mode": "rewrite",
+    "prompt": {
+      "en": "Make the refusal more formal using the verb stem plus かねます.",
+      "ko": "동사의 연용형에 かねます를 붙여 거절을 더 격식 있게 표현하세요.",
+      "de": "Formuliere die Ablehnung förmlicher mit Verbstamm + かねます."
+    },
+    "model": "この件には回答しかねます。",
+    "source": "この件には回答できません。",
+    "alternatives": [
+      "このけんにはかいとうしかねます。"
+    ],
+    "tip": {
+      "en": "かねる follows the masu stem and softens a refusal or inability.",
+      "ko": "かねる는 ます 앞 어간 뒤에 붙어 거절이나 곤란함을 완곡하게 표현합니다.",
+      "de": "かねる folgt dem Masu-Stamm und mildert eine Ablehnung ab."
+    }
+  },
+  {
+    "id": "forge-r77-041",
+    "targetId": "G227",
+    "mode": "respond",
+    "prompt": {
+      "en": "Politely challenge the idea that expensive products are always good, using とは限らない.",
+      "ko": "비싼 상품이 항상 좋은 것은 아니라는 의견을 とは限らない로 정중하게 표현하세요.",
+      "de": "Widersprich höflich der Annahme, teure Produkte seien immer gut; verwende とは限らない."
+    },
+    "model": "高い商品が必ずしも良いとは限りません。",
+    "tip": {
+      "en": "とは限らない rejects an absolute generalization, not every individual case.",
+      "ko": "とは限らない는 모든 경우에 성립한다는 일반화를 부정합니다.",
+      "de": "とは限らない verneint eine pauschale Aussage, nicht jeden Einzelfall."
+    }
+  },
+  {
+    "id": "forge-r77-042",
+    "targetId": "G276",
+    "mode": "respond",
+    "prompt": {
+      "en": "In a meeting, propose revising a schedule based on everyone's feedback. Use を踏まえて.",
+      "ko": "회의에서 모두의 의견을 반영해 일정을 수정하자고 を踏まえて로 제안하세요.",
+      "de": "Schlage in einer Sitzung mit を踏まえて vor, den Zeitplan anhand des Feedbacks aller zu überarbeiten."
+    },
+    "model": "皆さんの意見を踏まえて、日程を見直しましょう。",
+    "tip": {
+      "en": "を踏まえて introduces evidence or feedback taken into account.",
+      "ko": "を踏まえて는 고려한 근거나 의견을 제시합니다.",
+      "de": "を踏まえて leitet berücksichtigte Gründe oder Rückmeldungen ein."
+    }
+  },
+  {
+    "id": "forge-r77-043",
+    "targetId": "G301",
+    "mode": "build",
+    "prompt": {
+      "en": "We will make a decision based on the survey results.",
+      "ko": "설문 결과에 근거해 판단하겠습니다.",
+      "de": "Wir werden auf Grundlage der Umfrageergebnisse entscheiden."
+    },
+    "model": "アンケートの結果に基づいて、判断します。",
+    "tiles": [
+      "アンケートの結果",
+      "に基づいて、",
+      "判断",
+      "します。"
+    ],
+    "tip": {
+      "en": "に基づいて identifies the factual basis for the decision.",
+      "ko": "に基づいて는 판단의 근거를 나타냅니다.",
+      "de": "に基づいて benennt die sachliche Grundlage einer Entscheidung."
+    }
+  },
+  {
+    "id": "forge-r77-044",
+    "targetId": "G307",
+    "mode": "build",
+    "prompt": {
+      "en": "Anyone can apply regardless of age or nationality.",
+      "ko": "나이나 국적에 관계없이 누구나 지원할 수 있습니다.",
+      "de": "Unabhängig von Alter oder Nationalität kann sich jeder bewerben."
+    },
+    "model": "年齢や国籍を問わず、誰でも応募できます。",
+    "tiles": [
+      "年齢や国籍",
+      "を問わず、",
+      "誰でも",
+      "応募",
+      "できます。"
+    ],
+    "tip": {
+      "en": "を問わず means that a category is irrelevant to eligibility.",
+      "ko": "を問わず는 해당 범주를 조건으로 삼지 않음을 뜻합니다.",
+      "de": "を問わず bedeutet, dass eine Kategorie für die Teilnahme unerheblich ist."
+    }
+  },
+  {
+    "id": "forge-r77-045",
+    "targetId": "G281",
+    "mode": "rewrite",
+    "prompt": {
+      "en": "Use the honorific expression for 帰る, お帰りになる in polite past (keep the topic).",
+      "ko": "주어는 그대로 두고 お帰りになる의 정중한 과거형으로 바꾸세요.",
+      "de": "Verwende die ehrerbietige Wendung お帰りになる in der höflichen Vergangenheit; behalte das Thema bei."
+    },
+    "model": "部長はもうお帰りになりました。",
+    "source": "部長はもう帰りました。",
+    "alternatives": [
+      "ぶちょうはもうおかえりになりました。"
+    ],
+    "tip": {
+      "en": "お + masu stem + になる is a respectful form for another person's action.",
+      "ko": "お + ます 앞 어간 + になる는 상대나 윗사람의 행동을 높입니다.",
+      "de": "お + Masu-Stamm + になる ist eine ehrerbietige Form für fremde Handlungen."
+    }
+  },
+  {
+    "id": "forge-r77-046",
+    "targetId": "G293",
+    "mode": "rewrite",
+    "prompt": {
+      "en": "Rewrite in formal written style with である.",
+      "ko": "である를 사용해 격식 있는 문어체로 바꾸세요.",
+      "de": "Schreibe den Satz im formellen schriftlichen Stil mit である."
+    },
+    "model": "この建物は地域の公共施設である。",
+    "source": "この建物は地域の公共施設です。",
+    "alternatives": [
+      "このたてものはちいきのこうきょうしせつである。"
+    ],
+    "tip": {
+      "en": "である is a formal written copula, not the polite spoken form.",
+      "ko": "である는 격식 있는 문어체 계사로 구어 정중형과 다릅니다.",
+      "de": "である ist eine formelle schriftliche Kopula, keine höfliche Sprechform."
+    }
+  },
+  {
+    "id": "forge-r77-047",
+    "targetId": "G291",
+    "mode": "respond",
+    "prompt": {
+      "en": "Politely ask a customer to wait a little, beginning with 恐れ入りますが.",
+      "ko": "恐れ入りますが로 시작해서 고객에게 잠시 기다려 달라고 정중하게 부탁하세요.",
+      "de": "Bitte einen Kunden höflich, kurz zu warten; beginne mit 恐れ入りますが."
+    },
+    "model": "恐れ入りますが、少々お待ちいただけますか。",
+    "tip": {
+      "en": "恐れ入りますが softens a request in customer-facing speech.",
+      "ko": "恐れ入りますが는 고객 응대에서 부탁을 부드럽게 시작합니다.",
+      "de": "恐れ入りますが leitet eine Bitte im Kundenkontakt höflich ein."
+    }
+  },
+  {
+    "id": "forge-r77-048",
+    "targetId": "G308",
+    "mode": "respond",
+    "prompt": {
+      "en": "Tell a colleague you will contact them as soon as the results are available, using 次第.",
+      "ko": "결과가 나오는 대로 연락하겠다고 次第를 사용해 동료에게 말하세요.",
+      "de": "Sage einem Kollegen mit 次第, dass du dich meldest, sobald die Ergebnisse vorliegen."
+    },
+    "model": "結果が分かり次第、ご連絡します。",
+    "tip": {
+      "en": "Masu stem + 次第 indicates an action immediately after another event.",
+      "ko": "ます 앞 어간 + 次第는 다른 사건 직후의 행동을 나타냅니다.",
+      "de": "Masu-Stamm + 次第 bezeichnet eine Handlung unmittelbar nach einem Ereignis."
+    }
+  },
+  {
+    "id": "forge-r77-049",
+    "targetId": "G336",
+    "mode": "build",
+    "prompt": {
+      "en": "The new policy affects not only employees but also their families.",
+      "ko": "새 정책은 직원뿐 아니라 가족에게도 영향을 미친다.",
+      "de": "Die neue Regelung betrifft nicht nur die Beschäftigten, sondern auch ihre Familien."
+    },
+    "model": "新しい方針は従業員のみならず、その家族にも影響を与える。",
+    "tiles": [
+      "新しい方針は",
+      "従業員",
+      "のみならず、",
+      "その家族にも",
+      "影響を与える。"
+    ],
+    "tip": {
+      "en": "のみならず formally expands scope beyond the first element.",
+      "ko": "のみならず는 격식 있게 첫 범위를 넘어 내용을 추가합니다.",
+      "de": "のみならず erweitert im formellen Stil den Umfang über das erste Element hinaus."
+    }
+  },
+  {
+    "id": "forge-r77-050",
+    "targetId": "G368",
+    "mode": "build",
+    "prompt": {
+      "en": "An explanatory session will be held prior to the start of construction.",
+      "ko": "공사 시작에 앞서 설명회가 열립니다.",
+      "de": "Vor Baubeginn findet eine Informationsveranstaltung statt."
+    },
+    "model": "工事の開始に先立ち、説明会が開かれます。",
+    "tiles": [
+      "工事の開始",
+      "に先立ち、",
+      "説明会が",
+      "開かれます。"
+    ],
+    "tip": {
+      "en": "に先立ち means prior to a planned event or action.",
+      "ko": "に先立ち는 예정된 사건이나 행동에 앞선다는 뜻입니다.",
+      "de": "に先立ち bedeutet „im Vorfeld eines geplanten Ereignisses“."
+    }
+  },
+  {
+    "id": "forge-r77-051",
+    "targetId": "G340",
+    "mode": "rewrite",
+    "prompt": {
+      "en": "Replace the concession with たところで. Keep the rest.",
+      "ko": "양보 표현을 たところで로 바꾸고 나머지는 유지하세요.",
+      "de": "Ersetze den Einräumungsausdruck durch たところで; behalte den Rest bei."
+    },
+    "model": "今から走ったところで、始発列車には間に合わない。",
+    "source": "今から走っても、始発列車には間に合わない。",
+    "alternatives": [
+      "いまからはしったところで、しはつれっしゃにはまにあわない。"
+    ],
+    "tip": {
+      "en": "たところで suggests even taking the action would not help.",
+      "ko": "たところで는 그 행동을 해도 소용없다는 뉘앙스입니다.",
+      "de": "たところで deutet an, dass selbst die Handlung nichts ändern würde."
+    }
+  },
+  {
+    "id": "forge-r77-052",
+    "targetId": "G377",
+    "mode": "rewrite",
+    "prompt": {
+      "en": "Express 'nothing more than speculation' using に過ぎない, keep これは.",
+      "ko": "これは를 유지하면서 に過ぎない로 단지 추측일 뿐이라고 표현하세요.",
+      "de": "Drücke mit に過ぎない „nichts weiter als eine Vermutung“ aus; behalte これは bei."
+    },
+    "model": "これは推測に過ぎない。",
+    "source": "これは単なる推測だ。",
+    "alternatives": [
+      "これはすいそくにすぎない。"
+    ],
+    "tip": {
+      "en": "に過ぎない limits the claim to something of lesser significance.",
+      "ko": "に過ぎない는 주장의 의미나 중요성을 제한합니다.",
+      "de": "に過ぎない stuft etwas als nicht mehr als eine bestimmte Sache ein."
+    }
+  },
+  {
+    "id": "forge-r77-053",
+    "targetId": "G361",
+    "mode": "respond",
+    "prompt": {
+      "en": "In an essay, express that a person's decision to ignore clear evidence is hard to understand. Use がたい.",
+      "ko": "논설문에서 명확한 증거를 무시한 결정을 이해하기 어렵다고 がたい로 표현하세요.",
+      "de": "Drücke in einem Aufsatz mit がたい aus, dass eine Entscheidung, klare Beweise zu ignorieren, schwer nachvollziehbar ist."
+    },
+    "model": "明白な証拠を無視するという判断は理解しがたい。",
+    "tip": {
+      "en": "Masu stem + がたい expresses extreme difficulty, often a subjective judgment.",
+      "ko": "ます 앞 어간 + がたい는 매우 어려움을, 흔히 주관적 판단을 나타냅니다.",
+      "de": "Masu-Stamm + がたい drückt große, oft subjektive Schwierigkeit aus."
+    }
+  },
+  {
+    "id": "forge-r77-054",
+    "targetId": "G366",
+    "mode": "respond",
+    "prompt": {
+      "en": "A committee is reviewing an application. State that it should assess it in light of the published criteria, using に照らして.",
+      "ko": "위원회가 신청서를 검토 중입니다. 공개 기준에 비추어 평가해야 한다고 に照らして로 말하세요.",
+      "de": "Ein Ausschuss prüft einen Antrag. Sage mit に照らして, dass er anhand der veröffentlichten Kriterien beurteilt werden sollte."
+    },
+    "model": "公表された基準に照らして、申請内容を評価すべきである。",
+    "tip": {
+      "en": "に照らして means assessing something in light of a standard.",
+      "ko": "に照らして는 어떤 기준에 비추어 평가함을 뜻합니다.",
+      "de": "に照らして bezeichnet die Beurteilung im Licht eines Maßstabs."
+    }
+  },
+  {
+    "id": "forge-r77-055",
+    "targetId": "G385",
+    "mode": "build",
+    "prompt": {
+      "en": "Rising energy costs, combined with labor shortages, have increased the burden on businesses.",
+      "ko": "에너지 비용 상승이 인력 부족과 맞물려 기업의 부담을 늘렸다.",
+      "de": "Steigende Energiekosten haben zusammen mit Personalmangel die Belastung der Unternehmen erhöht."
+    },
+    "model": "エネルギー費の上昇が人手不足と相まって、企業の負担を増大させた。",
+    "tiles": [
+      "エネルギー費の上昇が",
+      "人手不足",
+      "と相まって、",
+      "企業の負担を",
+      "増大させた。"
+    ],
+    "tip": {
+      "en": "と相まって combines factors that jointly contribute to an effect.",
+      "ko": "と相まって는 여러 요인이 맞물려 결과를 낳는다는 뜻입니다.",
+      "de": "と相まって verbindet Faktoren, die gemeinsam eine Wirkung haben."
+    }
+  },
+  {
+    "id": "forge-r77-056",
+    "targetId": "G397",
+    "mode": "build",
+    "prompt": {
+      "en": "Starting with the Osaka event, the exhibition will tour the country.",
+      "ko": "오사카 행사를 시작으로 전시회는 전국을 순회한다.",
+      "de": "Beginnend mit der Veranstaltung in Osaka wird die Ausstellung durchs Land reisen."
+    },
+    "model": "大阪での開催を皮切りに、展覧会は全国を巡回する。",
+    "tiles": [
+      "大阪での開催",
+      "を皮切りに、",
+      "展覧会は",
+      "全国を",
+      "巡回する。"
+    ],
+    "tip": {
+      "en": "を皮切りに identifies the first event in a subsequent series.",
+      "ko": "を皮切りに는 이어지는 일련의 사건 중 첫 사건을 나타냅니다.",
+      "de": "を皮切りに bezeichnet den Auftakt einer anschließenden Reihe."
+    }
+  },
+  {
+    "id": "forge-r77-057",
+    "targetId": "G398",
+    "mode": "rewrite",
+    "prompt": {
+      "en": "Retain the cause and topic; use イベントの中止を余儀なくされた.",
+      "ko": "원인과 주제는 유지하고 イベントの中止を余儀なくされた로 바꾸세요.",
+      "de": "Behalte Ursache und Thema bei; verwende イベントの中止を余儀なくされた."
+    },
+    "model": "大雨のため、主催者はイベントの中止を余儀なくされた。",
+    "source": "大雨のため、主催者はイベントを中止せざるを得なかった。",
+    "alternatives": [
+      "おおあめのため、しゅさいしゃはイベントのちゅうしをよぎなくされた。"
+    ],
+    "tip": {
+      "en": "Noun + を余儀なくされる expresses being compelled by circumstances.",
+      "ko": "명사 + を余儀なくされる는 상황에 의해 어쩔 수 없이 하게 됨을 뜻합니다.",
+      "de": "Nomen + を余儀なくされる drückt einen durch Umstände erzwungenen Schritt aus."
+    }
+  },
+  {
+    "id": "forge-r77-058",
+    "targetId": "G390",
+    "mode": "rewrite",
+    "prompt": {
+      "en": "Keep この制度には and express that remaining problems cannot be denied, using は否めない.",
+      "ko": "この制度には를 유지하고 과제가 남아 있음을 부정할 수 없다고 は否めない로 표현하세요.",
+      "de": "Behalte この制度には bei und drücke mit は否めない aus, dass verbleibende Probleme nicht zu leugnen sind."
+    },
+    "model": "この制度には課題が残っていることは否めない。",
+    "source": "この制度には確かに課題が残っている。",
+    "alternatives": [
+      "このせいどにはかだいがのこっていることはいなめない。"
+    ],
+    "tip": {
+      "en": "ことは否めない acknowledges a fact that cannot reasonably be denied.",
+      "ko": "ことは否めない는 합리적으로 부정하기 어려운 사실을 인정합니다.",
+      "de": "ことは否めない räumt eine nicht überzeugend bestreitbare Tatsache ein."
+    }
+  },
+  {
+    "id": "forge-r77-059",
+    "targetId": "G381",
+    "mode": "respond",
+    "prompt": {
+      "en": "In a formal proposal, recommend reviewing an outdated rule in light of recent social changes. Use に鑑み.",
+      "ko": "공식 제안서에서 최근의 사회 변화에 비추어 낡은 규칙을 재검토하자고 に鑑み를 사용해 제안하세요.",
+      "de": "Empfiehl in einem formellen Vorschlag mit に鑑み, angesichts jüngerer gesellschaftlicher Veränderungen eine veraltete Regel zu überprüfen."
+    },
+    "model": "近年の社会情勢の変化に鑑み、現行の規則を見直すことを提案する。",
+    "tip": {
+      "en": "に鑑み is a formal way to consider circumstances when proposing a measure.",
+      "ko": "に鑑み는 대책을 제안할 때 상황을 고려하는 격식 있는 표현입니다.",
+      "de": "に鑑み berücksichtigt Umstände in einer formellen Empfehlung."
+    }
+  },
+  {
+    "id": "forge-r77-060",
+    "targetId": "G401",
+    "mode": "respond",
+    "prompt": {
+      "en": "Explain why trustworthy research is impossible without transparency, using なくして〜ない.",
+      "ko": "투명성 없이는 신뢰할 수 있는 연구가 불가능하다는 점을 なくして〜ない로 설명하세요.",
+      "de": "Erkläre mit なくして〜ない, warum vertrauenswürdige Forschung ohne Transparenz unmöglich ist."
+    },
+    "model": "透明性なくして、信頼できる研究は成り立たない。",
+    "tip": {
+      "en": "なくして〜ない states that something is indispensable for the result.",
+      "ko": "なくして〜ない는 어떤 결과에 필수적인 조건을 나타냅니다.",
+      "de": "なくして〜ない formuliert eine unverzichtbare Voraussetzung für das Ergebnis."
+    }
+  }
+]

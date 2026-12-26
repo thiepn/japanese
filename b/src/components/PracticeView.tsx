@@ -75,7 +75,9 @@ import { ConjugationDojoPanel } from './ConjugationDojoPanel';
 import { getOutcomeBadgeStyle, getOutcomeLabel } from './ProficiencyAssessmentsTab';
 import { StudyLaunchConfig } from './StudyView';
 
-export type PracticeHubTab = 'sentences' | 'grammar' | 'listening' | 'application' | 'mixed';
+import { SentenceForge } from './SentenceForge';
+
+export type PracticeHubTab = 'sentences' | 'grammar' | 'listening' | 'application' | 'mixed' | 'forge';
 
 interface PracticeViewProps {
   appState: PersistedAppState;
@@ -1073,7 +1075,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                 setVariationIdx(0);
                 setVariationInput('');
                 setVariationRevealed(false);
-                handleStartFreshMixed(lvl);
+                if (activeTab !== 'forge') handleStartFreshMixed(lvl);
               }}
               className="bg-[#FCFBF7] dark:bg-slate-900 border border-[#DFD6C7] dark:border-slate-700 text-stone-900 dark:text-white text-xs font-semibold rounded-xl px-3 py-2 cursor-pointer"
             >
@@ -1096,6 +1098,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             [
               { id: 'sentences' as PracticeHubTab, icon: Keyboard, en: 'Sentences', ko: '문장 생산', de: 'Sätze' },
               { id: 'grammar' as PracticeHubTab, icon: FileText, en: 'Grammar', ko: '문법 응용', de: 'Grammatik' },
+              { id: 'forge' as PracticeHubTab, icon: Puzzle, en: 'Sentence Forge', ko: '문장 제작소', de: 'Satzwerkstatt' },
               { id: 'listening' as PracticeHubTab, icon: Ear, en: 'Listening', ko: '듣기·받아쓰기', de: 'Hören & Diktat' },
               { id: 'application' as PracticeHubTab, icon: MessageSquare, en: 'Application', ko: '대화·발화', de: 'Dialoge & Sprechen' },
               { id: 'mixed' as PracticeHubTab, icon: ClipboardCheck, en: 'Mixed & Assessments', ko: '통합 & 평가', de: 'Gemischt & Tests' },
@@ -1124,6 +1127,8 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
           })}
         </div>
       </header>
+
+      {activeTab === 'forge' && <SentenceForge appState={appState} lang={lang} level={scopeLevel} onRecord={onRecordPracticeActivity} onSave={onSaveCheckpoint} onClear={onClearCheckpoint} />}
 
       {/* TAB 1: SENTENCE ACTIVE PRODUCTION LAUNCHER */}
       {activeTab === 'sentences' && (

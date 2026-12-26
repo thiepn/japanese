@@ -246,6 +246,8 @@ export interface ResumableSessionCheckpoint {
     feedback: string;
     expected: string;
   } | null;
+  /** Sentence Forge native resumable practice state, validated by its own component. */
+  forgeState?: unknown;
   /** Standalone Grammar Practice continuity */
   grammarTool?:
     | 'conjugation'

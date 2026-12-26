@@ -112,7 +112,7 @@ export function BunshoWorkspace({repository,section,emit,createController}:{crea
 
   const [learnSection, setLearnSection] = useState<LearnSectionId>(restoredRoute?.learnSection as LearnSectionId??(['grammar','reading','sentences'].includes(section)?section as LearnSectionId:'courses'));
   const [activeUnitId, setActiveUnitId] = useState<string>(restoredRoute?.activeUnitId??'a11-u01');
-  const [practiceTab, setPracticeTab] = useState<PracticeHubTab>(()=>{if(restoredRoute)return resolvePracticeTabFromHistory(restoredRoute);const tab=new URLSearchParams(location.search).get('tab');return tab&&['grammar','listening','application','mixed'].includes(tab)?tab as PracticeHubTab:'sentences'});
+  const [practiceTab, setPracticeTab] = useState<PracticeHubTab>(()=>{if(restoredRoute)return resolvePracticeTabFromHistory(restoredRoute);const tab=new URLSearchParams(location.search).get('tab');return tab&&['grammar','listening','application','mixed','forge'].includes(tab)?tab as PracticeHubTab:'sentences'});
   const [assessmentInitTab, setAssessmentInitTab] = useState<AssessTab | undefined>(()=>new URLSearchParams(location.search).get('assess')==='1'?'units':undefined);
   const [assessmentInitUnitId, setAssessmentInitUnitId] = useState<string | undefined>(undefined);
   const [practiceInitLevel, setPracticeInitLevel] = useState<LevelId | undefined>(undefined);
@@ -1532,7 +1532,7 @@ export function BunshoWorkspace({repository,section,emit,createController}:{crea
         return;
       }
       if (cp.kind === 'grammar_practice') {
-        setPracticeTab('grammar');
+        setPracticeTab(cp.id === 'active-forge' ? 'forge' : 'grammar');
         if (cp.level) setPracticeInitLevel(cp.level);
         setAssessmentInitTab(undefined);
         setAssessmentInitUnitId(undefined);

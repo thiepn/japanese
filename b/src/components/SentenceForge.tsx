@@ -1,0 +1,167 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { ArrowRight, CheckCircle2, Lightbulb, RotateCcw, Volume2 } from 'lucide-react';
+import rawData from '../data/forgeR77.json';
+import { GRAMMAR_TARGETS_BY_ID } from '../data/grammarTargetMap';
+import { ALL_LEVELS, type LevelId, type PersistedAppState, type PracticeActivityRecord, type UiLanguage } from '../types/curriculum';
+import type { ResumableSessionCheckpoint } from '../utils/navigation';
+import { createAttemptSeed, getOptionPermutation } from '../utils/optionPermutation';
+import { t3 } from '../utils/i18n';
+import { speakJapaneseSentence } from '../utils/audio';
+import { JapaneseTextarea } from './JapaneseInput';
+
+type Mode = 'build' | 'rewrite' | 'respond';
+type Result = 'correct' | 'unrecognized' | 'self_assessed' | 'skipped';
+type Item = {
+  id: string; targetId: string; mode: Mode; prompt: Record<UiLanguage, string>;
+  model: string; tip: Record<UiLanguage,string>; tiles?: string[]; source?: string; alternatives?: string[];
+};
+type ForgeSession = {
+  id: string; ids: string[]; index: number; draft: string; selected: number[];
+  hint: boolean; revealed: boolean; results: Result[];
+};
+const ITEMS = (rawData as Item[]).filter(i => GRAMMAR_TARGETS_BY_ID[i.targetId]);
+const BY_ID = new Map(ITEMS.map(i => [i.id, i]));
+const allowedResults: Result[] = ['correct','unrecognized','self_assessed','skipped'];
+const checkpointId = 'active-forge';
+const normalize = (s: string) => s.normalize('NFKC').replace(/\s/g,'').replace(/[。！？!?]$/u,'').replace(/、/g,'');
+function restore(value: unknown): ForgeSession | null {
+  if (!value || typeof value !== 'object') return null;
+  const s = value as ForgeSession;
+  if (typeof s.id !== 'string' || !Array.isArray(s.ids) || !s.ids.length || s.ids.length > 60 || new Set(s.ids).size !== s.ids.length || s.ids.some(i => !BY_ID.has(i)) ||
+    !Number.isInteger(s.index) || s.index < 0 || s.index >= s.ids.length || !Array.isArray(s.results) || ![s.index, s.index+1].includes(s.results.length) || s.results.some(r => !allowedResults.includes(r))) return null;
+  const item = BY_ID.get(s.ids[s.index])!;
+  const selected = Array.isArray(s.selected) ? [...new Set(s.selected.filter(n => Number.isInteger(n) && n >= 0 && n < (item.tiles?.length ?? 0)))] : [];
+  return { ...s, draft: typeof s.draft === 'string' ? s.draft.slice(0,1500) : '', selected, hint: !!s.hint, revealed: !!s.revealed && s.results.length === s.index };
+}
+
+interface Props {
+  appState: PersistedAppState; lang: UiLanguage; level: LevelId;
+  onRecord?: (record: PracticeActivityRecord) => void;
+  onSave?: (cp: ResumableSessionCheckpoint) => void;
+  onClear?: (id: string) => void;
+}
+export function SentenceForge({ appState, lang, level, onRecord, onSave, onClear }: Props) {
+  const l = (en: string, ko: string, de: string) => t3(lang,en,ko,de);
+  const [session, setSession] = useState<ForgeSession | null>(() => restore((appState.sessionCheckpoints?.[checkpointId] as ResumableSessionCheckpoint | undefined)?.forgeState));
+  const [filter, setFilter] = useState<'mixed'|Mode>('mixed');
+  const [summary, setSummary] = useState<ForgeSession | null>(null);
+  const submitted = useRef('');
+  const item = session ? BY_ID.get(session.ids[session.index])! : null;
+  const currentResult = session?.results[session.index];
+  const target = item ? GRAMMAR_TARGETS_BY_ID[item.targetId] : null;
+  const scoped = ITEMS.filter(i => GRAMMAR_TARGETS_BY_ID[i.targetId].level === level);
+  const candidates = filter==='mixed' ? [0,1].flatMap(n=>(['build','rewrite','respond'] as const).flatMap(m=>scoped.filter(i=>i.mode===m).slice(n,n+1))) : scoped.filter(i=>i.mode===filter);
+  const history = appState.practiceHistory ?? [];
+  const recordedIds = new Set(history.filter(h => h.itemId?.startsWith('forge-r77-')).map(h=>h.itemId));
+  const studied = scoped.filter(i=>recordedIds.has(i.id)).length;
+  const modeName = (mode: Mode) => mode === 'build' ? l('Build a sentence','문장 조립','Satzbau') : mode === 'rewrite' ? l('Change the form','문장 변환','Umformen') : l('Respond yourself','직접 답하기','Selbst antworten');
+
+  useEffect(() => {
+    if (!session || !item || !target) return;
+    onSave?.({id:checkpointId, kind:'grammar_practice', updatedAt:new Date().toISOString(),
+      titleEn:'Sentence Forge',titleKo:'문장 제작소',titleDe:'Satzwerkstatt',
+      level:target.level,currentIndex:session.index,completedCount:session.results.length,forgeState:session});
+  }, [session,onSave]);
+
+  const start = (ids: string[]) => {
+    if (!ids.length) return;
+    setSummary(null); submitted.current='';
+    setSession({id:createAttemptSeed('forge'),ids,index:0,draft:'',selected:[],hint:false,revealed:false,results:[]});
+  };
+  const update = (partial: Partial<ForgeSession>) => setSession(s => s ? {...s,...partial} : s);
+  const answer = item?.mode === 'build' ? session?.selected.map(n=>item.tiles![n]).join('') ?? '' : session?.draft ?? '';
+  const record = (result: Result, assisted: boolean) => {
+    if (!item || !target || !session || currentResult) return;
+    const id = session.id + ':' + item.id;
+    if (submitted.current === id) return;
+    submitted.current=id;
+    onRecord?.({id,format:item.mode==='build'?'sentence_scramble':item.mode==='rewrite'?'sentence_transformation':'sentence_variation',
+      completedAt:new Date().toISOString(),level:target.level,unitId:target.unitId,itemId:item.id,targetIds:[target.id],
+      outcomes:{[result]:1},assistedCount:assisted?1:0,totalItems:1});
+    update({results:[...session.results,result],revealed:false});
+  };
+  const check = () => {
+    if (!item || !session || currentResult || !answer.trim()) return;
+    if (item.mode === 'build' && session.selected.length !== item.tiles!.length) return;
+    if (item.mode === 'respond') { update({revealed:true}); return; }
+    const matched=[item.model,...(item.alternatives||[])].some(m=>normalize(m)===normalize(answer));
+    record(matched?'correct':'unrecognized',session.hint);
+  };
+  const next = () => {
+    if (!session || !currentResult) return;
+    if (session.index+1 >= session.ids.length) {
+      setSummary(session); setSession(null); onClear?.(checkpointId);
+    } else {
+      submitted.current='';
+      update({index:session.index+1,draft:'',selected:[],hint:false,revealed:false});
+    }
+  };
+  const abandon = () => {setSession(null);setSummary(null);onClear?.(checkpointId);};
+  const card = 'rounded-2xl border p-4 sm:p-6 space-y-4';
+  const cardStyle = {background:'var(--card)',borderColor:'var(--stroke)',color:'var(--ink)'};
+  const button = 'inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold disabled:opacity-40';
+  const neutral = {color:'var(--ink)',borderColor:'var(--stroke)',background:'var(--paper)'};
+  const strong = {color:'var(--paper)',borderColor:'var(--ink)',background:'var(--ink)'};
+  if (summary && !session) {
+    const matches=summary.results.filter(r=>r==='correct').length;
+    const reviewed=summary.results.filter(r=>r==='self_assessed').length;
+    const retry=summary.ids.filter((_,i)=>['unrecognized','skipped'].includes(summary.results[i]));
+    return <section className={card} style={cardStyle}>
+      <h2 className="text-xl font-bold">{l('Challenge complete','도전 완료','Training abgeschlossen')}</h2>
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        {[[matches,l('Model matches','모범 답안 일치','Modelltreffer')],[reviewed,l('Self-reviewed','자기 검토','Selbst geprüft')],[summary.results.filter(r=>r==='unrecognized').length,l('Different answer','다른 답안','Andere Antwort')],[summary.results.filter(r=>r==='skipped').length,l('Skipped','건너뜀','Übersprungen')]].map(([n,name])=><div key={String(name)} className="rounded-xl border p-3" style={neutral}><div className="text-2xl font-bold">{n}</div><div className="text-xs">{name}</div></div>)}
+      </div>
+      <p className="text-sm" style={{color:'var(--muted)'}}>{l('These are practice results, not a fluency score. Different answers may also be valid.','연습 결과이며 유창성 점수가 아닙니다. 다른 답안도 맞을 수 있습니다.','Dies sind Übungsergebnisse, kein Sprachkompetenzwert. Andere Antworten können ebenfalls richtig sein.')}</p>
+      <div className="flex flex-wrap gap-2">
+        {retry.length>0 && <button className={button} style={strong} onClick={()=>start(retry)}><RotateCcw size={16}/>{l('Try again','다시 도전','Erneut versuchen')} ({retry.length})</button>}
+        <button className={button} style={neutral} onClick={()=>setSummary(null)}>{l('Choose another challenge','다른 연습 선택','Neue Übung wählen')}</button>
+      </div>
+    </section>;
+  }
+  if (!session || !item || !target) {
+    return <section className={card} style={cardStyle}>
+      <div><p className="text-xs uppercase tracking-wider font-bold" style={{color:'var(--muted)'}}>文法 · {level}</p><h2 className="text-2xl font-bold">{l('Sentence Forge','문장 제작소','Satzwerkstatt')}</h2></div>
+      <p className="text-sm">{l('Build, transform and produce new Japanese sentences. Six original challenges per course, with all three types in a mixed round.','새로운 일본어 문장을 조립하고 변환하고 직접 만들어 보세요. 각 과정에 여섯 문항과 세 가지 유형이 있습니다.','Baue, forme um und bilde neue japanische Sätze. Sechs eigenständige Aufgaben pro Kurs, mit drei Typen in einer gemischten Runde.')}</p>
+      <p className="text-xs" style={{color:'var(--muted)'}}>{studied}/{scoped.length} {l('seen in recent practice','최근 연습에서 시도함','in letzter Zeit bearbeitet')}</p>
+      <div className="grid sm:grid-cols-2 gap-2">
+        {(['mixed','build','rewrite','respond'] as const).map(m=><button key={m} type="button" aria-pressed={filter===m} onClick={()=>setFilter(m)} className={button+' justify-between'} style={filter===m?strong:neutral}>{m==='mixed'?l('Mixed challenge','혼합 도전','Gemischtes Training'):modeName(m)}<span>{scoped.filter(i=>m==='mixed'||i.mode===m).length}</span></button>)}
+      </div>
+      <button type="button" onClick={()=>start(candidates.map(i=>i.id))} disabled={!candidates.length} className={button} style={strong}>{l('Start challenge','도전 시작','Training starten')} <ArrowRight size={16}/></button>
+      <p className="text-xs" style={{color:'var(--muted)'}}>{l('Practice is saved separately from spaced repetition and assessments.','복습 일정이나 평가와 별도로 연습이 저장됩니다.','Übungen werden getrennt von Wiederholungsplänen und Prüfungen gespeichert.')}</p>
+    </section>;
+  }
+  let order = item.tiles ? getOptionPermutation(session.id,item.id,item.tiles.length) : [];
+  if (order.length>1 && order.every((v,i)=>v===i)) order=[...order.slice(1),order[0]];
+  const locked=!!currentResult || session.revealed;
+  return <section className={card} style={cardStyle} aria-label={l('Sentence Forge','문장 제작소','Satzwerkstatt')}>
+    <div className="flex justify-between gap-3 items-center text-xs" style={{color:'var(--muted)'}}><span>{target.level} · {modeName(item.mode)}</span><span>{session.index+1} / {session.ids.length}</span></div>
+    <div className="h-2 rounded-full overflow-hidden" style={{background:'var(--stroke)'}}><div className="h-full rounded-full" style={{background:'var(--ink)',width:(100*session.results.length/session.ids.length)+'%'}}/></div>
+    <h2 className="text-lg sm:text-xl font-bold">{item.prompt[lang]}</h2>
+    {item.mode==='build' && <p className="text-xs" style={{color:'var(--muted)'}}>{l('Tap every tile to arrange the sentence. Tap a placed tile to remove it.','모든 조각을 눌러 문장을 만드세요. 먼저 놓은 조각을 누르면 제거됩니다.','Tippe alle Bausteine in der richtigen Reihenfolge an; tippe einen platzierten Baustein an, um ihn zu entfernen.')}</p>}
+    {item.source && <p lang="ja" className="font-jp text-xl rounded-xl border p-4" style={neutral}>{item.source}</p>}
+    {item.mode==='build' ? <>
+      <div className="min-h-16 flex flex-wrap items-start gap-2 rounded-xl border p-3" style={neutral}>
+        {session.selected.map((n,i)=><button key={n} type="button" lang="ja" disabled={locked} className={button+' font-jp'} style={cardStyle} onClick={()=>update({selected:session.selected.filter((_,j)=>j!==i)})}>{item.tiles![n]}</button>)}
+        {!session.selected.length&&<span className="text-sm" style={{color:'var(--muted)'}}>{l('Your sentence goes here','여기에 문장을 만드세요','Hier entsteht dein Satz')}</span>}
+      </div>
+      <div className="flex flex-wrap gap-2">
+        {order.map(n=><button type="button" key={n} lang="ja" disabled={locked||session.selected.includes(n)} onClick={()=>update({selected:[...session.selected,n]})} className={button+' font-jp'} style={neutral}>{item.tiles![n]}</button>)}
+      </div>
+    </> : <JapaneseTextarea value={session.draft} onValueChange={draft=>update({draft})} disabled={locked} rows={3} maxLength={1500} className="w-full rounded-xl border px-3 py-3 text-base font-jp" style={neutral} placeholder={l('Write in Japanese…','일본어로 입력하세요…','Schreibe auf Japanisch…')}/>}
+    {!locked && <div className="flex flex-wrap gap-2">
+      <button type="button" className={button} style={strong} disabled={!answer.trim()||(item.mode==='build'&&session.selected.length!==item.tiles!.length)} onClick={check}>{item.mode==='respond'?l('Compare with model','예시 답안과 비교','Mit Modell vergleichen'):l('Check answer','답안 확인','Antwort prüfen')}</button>
+      <button type="button" className={button} style={neutral} onClick={()=>update({hint:true})}><Lightbulb size={16}/>{l('Grammar hint','문법 힌트','Grammatikhinweis')}</button>
+      <button type="button" className={button} style={neutral} onClick={()=>record('skipped',true)}>{l('Skip and reveal','건너뛰고 확인','Überspringen und zeigen')}</button>
+    </div>}
+    {session.hint && !locked && <div className="rounded-xl border p-3" style={neutral}><p className="text-xs">{l('Target pattern','목표 문형','Zielstruktur')}</p><p lang="ja" className="font-jp font-semibold">{target.canonicalForm}</p><p className="text-sm mt-1">{item.tip[lang]}</p></div>}
+    {locked && <div className="rounded-xl border p-4 space-y-3" style={neutral} aria-live="polite">
+      <p className="font-semibold flex items-center gap-2">{currentResult==='correct'?<><CheckCircle2 size={18}/>{l('Matches an accepted model','등록된 예시 답안과 일치합니다','Entspricht einem akzeptierten Modell')}</>:currentResult==='unrecognized'?l('Different from the stored model. Compare before deciding; your answer may still be valid.','등록된 예시와 다릅니다. 비교해 보세요. 다른 답도 맞을 수 있습니다.','Weicht vom hinterlegten Modell ab. Vergleiche die Antwort; sie kann dennoch richtig sein.'):currentResult==='skipped'?l('Skipped · model revealed','건너뜀 · 예시 공개','Übersprungen · Modell aufgedeckt'):l('Compare your meaning, grammar pattern and register. Open production is self-reviewed.','의미, 문형, 높임말을 비교해 스스로 검토하세요.','Vergleiche Bedeutung, Grammatik und Register. Freie Antworten werden selbst überprüft.')}</p>
+      <p className="text-xs" style={{color:'var(--muted)'}}>{l('Model answer','예시 답안','Modellantwort')}</p><p lang="ja" className="font-jp text-xl font-semibold">{item.model}</p>
+      <p className="text-xs">{l('Target pattern','목표 문형','Zielstruktur')} · <span lang="ja">{target.canonicalForm}</span></p><p className="text-sm">{item.tip[lang]}</p>
+      <button type="button" className={button} style={cardStyle} onClick={()=>speakJapaneseSentence(item.model)}><Volume2 size={16}/>{l('Listen to model (device voice)','예시 듣기 (기기 음성)','Modell hören (Gerätestimme)')}</button>
+      {session.revealed && !currentResult && <button type="button" className={button} style={strong} onClick={()=>record('self_assessed',true)}>{l('I compared my response','답안을 비교했습니다','Ich habe meine Antwort verglichen')}</button>}
+      {currentResult && <button type="button" className={button} style={strong} onClick={next}>{session.index+1===session.ids.length?l('See results','결과 보기','Ergebnisse ansehen'):l('Next challenge','다음 도전','Nächste Aufgabe')}<ArrowRight size={16}/></button>}
+    </div>}
+    <details className="text-xs" style={{color:'var(--muted)'}}><summary className="cursor-pointer">{l('End this round','이번 연습 종료','Runde beenden')}</summary><p className="my-2">{l('Completed attempts remain recorded; the current round will be cleared.','완료한 기록은 유지되며 현재 연습만 삭제됩니다.','Abgeschlossene Versuche bleiben erhalten; die aktuelle Runde wird verworfen.')}</p><button type="button" className={button} style={neutral} onClick={abandon}>{l('End round','연습 종료','Runde beenden')}</button></details>
+  </section>;
+}
