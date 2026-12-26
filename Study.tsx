@@ -758,6 +758,7 @@ export function CompassPage({ page }: { page: string }) {
           <Tiles list={[
             ["文","Sentence Forge|문장 제작소|Satzwerkstatt","60 grammar challenges · build, rewrite, respond|60문항 · 조립·변환·응답|60 Aufgaben · Satzbau, Umformung, Antwort",B+"practice&tab=forge"],
             ["句","Sentence scramble|문장 조립|Satzpuzzle","Reconstruct real sentences|실제 문장 재구성|Echte Sätze zusammensetzen",K+"practice&tab=scramble"],
+            ["会","Guided conversations|가이드 회화|Geführte Gespräche","20 new multi-turn journeys across A1–C1|A1–C1 새 다중 턴 여정 20개|20 neue mehrstufige Dialoge A1–C1",B+"practice&tab=application&journeys=1"],
             ["話","Branching dialogues|분기 대화|Verzweigte Dialoge","Choose responses in situations|상황에서 응답 선택|In Situationen antworten",K+"practice&tab=scenarios"],
             ["復","Mistake rescue|오답 집중|Fehlertraining","Practice difficult items again|어려운 항목 재연습|Schwierige Wörter erneut üben",K+"practice&tab=sprint&source=missed"],
             ["音","Sound and pitch|음성·피치|Laut und Tonhöhe","Mora, rhythm and sound|모라·리듬·소리|Moren, Rhythmus und Laute",K+"practice&tab=listening"]
@@ -782,7 +783,7 @@ export function CompassPage({ page }: { page: string }) {
           <Tiles list={settings.slice(0, 3)} />
           <h2>{l("Progress|진도|Fortschritt")}</h2>
           <Tiles list={settings.slice(3)} />
-          <p className="jp-status">C05.1 R78 · {l("Release candidate|출시 후보|Freigabekandidat")}</p>
+          <p className="jp-status">C05.1 R79 · {l("Release candidate|출시 후보|Freigabekandidat")}</p>
           <p className="jp-status">
             {installed && <CheckCircle2 size={16} />}
             {installed

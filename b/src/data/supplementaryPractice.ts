@@ -2,6 +2,7 @@ import { LevelId } from '../types/curriculum';
 import { KnownErrorPattern } from '../utils/evaluation';
 import { BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK } from './contextualGrammarClozeBank';
 import { BUNSHO_31_INTERACTIVE_DIALOGUE_SCENARIOS } from './interactiveDialogueBank';
+import { R79_GUIDED_DIALOGUES } from './interactiveDialogueR79';
 import { READING_PRODUCTION_BANK } from './readingProductionBank';
 import {
   BUNSHO_31_CONTEXTUAL_TRANSFORMATION_BANK,
@@ -19,7 +20,7 @@ import { BUNSHO_31_SENTENCE_VARIATION_BANK } from './sentenceVariationBank';
  * - Verified by `bunsho30.test.ts` and `bunsho31.test.ts` for zero leakage against all 602 held-out assessment items.
  */
 
-export type SupplementaryProvenance = 'bunsho_30_supplementary' | 'bunsho_31_supplementary';
+export type SupplementaryProvenance = 'bunsho_30_supplementary' | 'bunsho_31_supplementary' | 'bunsho_r79_supplementary';
 
 export interface ContextualGrammarClozeItem {
   id: string;
@@ -1699,6 +1700,7 @@ export const SENTENCE_VARIATION_BANK: SentenceVariationItem[] = [
 export const INTERACTIVE_DIALOGUE_SCENARIOS: InteractiveDialogueScenario[] = [
   ...BUNSHO_30_INTERACTIVE_DIALOGUE_SCENARIOS,
   ...BUNSHO_31_INTERACTIVE_DIALOGUE_SCENARIOS,
+  ...R79_GUIDED_DIALOGUES,
 ];
 
 export { READING_PRODUCTION_BANK };

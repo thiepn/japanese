@@ -1,0 +1,3582 @@
+[
+  {
+    "scenario": {
+      "id": "r79-dialogue-01",
+      "level": "A1.1",
+      "unitId": "a11-u01",
+      "titleJa": "駅の案内所",
+      "titleEn": "At the station information desk",
+      "titleKo": "역 안내소",
+      "settingEn": "You need to find platform three, then ask when your train leaves.",
+      "settingKo": "3번 승강장을 찾고 열차가 언제 출발하는지 물어보세요.",
+      "register": "polite",
+      "targetIds": [
+        "G003"
+      ],
+      "turns": [
+        {
+          "id": "r79-dialogue-01-t1",
+          "speakerJa": "係員",
+          "speakerEn": "Attendant",
+          "speakerKo": "직원",
+          "role": "partner",
+          "japanese": "こんにちは。何かお困りですか。",
+          "english": "Hello. Can I help you?",
+          "korean": "안녕하세요. 도움이 필요하신가요?"
+        },
+        {
+          "id": "r79-dialogue-01-t2",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_branch",
+          "japanese": "三番線はどこですか。",
+          "english": "Where is platform three?",
+          "korean": "3번 승강장은 어디예요?",
+          "branchPromptEn": "Ask about platform three.",
+          "branchPromptKo": "3번 승강장을 물어보세요.",
+          "branches": [
+            {
+              "id": "r79-dialogue-01-t2-b1",
+              "labelJa": "三番線はどこですか。",
+              "labelEn": "Where is platform three?",
+              "labelKo": "3번 승강장은 어디예요?",
+              "appropriateness": "natural",
+              "replySpeakerJa": "係員",
+              "replyJa": "あちらです。",
+              "replyEn": "It's over there.",
+              "replyKo": "저쪽입니다.",
+              "feedbackEn": "You ask for the location politely.",
+              "feedbackKo": "위치를 정중하게 물었습니다."
+            },
+            {
+              "id": "r79-dialogue-01-t2-b2",
+              "labelJa": "三時ですか。",
+              "labelEn": "Is it three o'clock?",
+              "labelKo": "3시인가요?",
+              "appropriateness": "off_context",
+              "replySpeakerJa": "係員",
+              "replyJa": "三番線のことですか。",
+              "replyEn": "Do you mean platform three?",
+              "replyKo": "3번 승강장을 말씀하시나요?",
+              "feedbackEn": "三時 is a time, not a platform number.",
+              "feedbackKo": "三時는 시간이지 승강장 번호가 아닙니다."
+            }
+          ]
+        },
+        {
+          "id": "r79-dialogue-01-t3",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_produce",
+          "japanese": "電車は何時に出ますか。",
+          "english": "What time does the train leave?",
+          "korean": "열차는 몇 시에 출발하나요?",
+          "productionPromptEn": "Ask when the train leaves.",
+          "productionPromptKo": "열차가 몇 시에 출발하는지 물어보세요.",
+          "constraintsEn": "Use 何時 and a polite question.",
+          "constraintsKo": "何時와 정중한 의문문을 쓰세요.",
+          "expectedAnswers": [
+            "電車は何時に出ますか。"
+          ],
+          "modelAnswerJa": "電車は何時に出ますか。",
+          "modelAnswerEn": "What time does the train leave?",
+          "modelAnswerKo": "열차는 몇 시에 출발하나요?",
+          "rubricEn": [
+            "Use 何時 and a polite question."
+          ],
+          "rubricKo": [
+            "何時와 정중한 의문문을 쓰세요."
+          ]
+        },
+        {
+          "id": "r79-dialogue-01-t4",
+          "speakerJa": "係員",
+          "speakerEn": "Attendant",
+          "speakerKo": "직원",
+          "role": "partner",
+          "japanese": "十時です。",
+          "english": "At ten.",
+          "korean": "10시입니다."
+        },
+        {
+          "id": "r79-dialogue-01-t5",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_produce",
+          "japanese": "ありがとうございます。",
+          "english": "Thank you very much.",
+          "korean": "감사합니다.",
+          "productionPromptEn": "Thank the attendant.",
+          "productionPromptKo": "직원에게 감사하세요.",
+          "constraintsEn": "Use a polite expression of thanks.",
+          "constraintsKo": "정중한 감사 표현을 쓰세요.",
+          "expectedAnswers": [
+            "ありがとうございます。"
+          ],
+          "modelAnswerJa": "ありがとうございます。",
+          "modelAnswerEn": "Thank you very much.",
+          "modelAnswerKo": "감사합니다.",
+          "rubricEn": [
+            "Use a polite expression of thanks."
+          ],
+          "rubricKo": [
+            "정중한 감사 표현을 쓰세요."
+          ]
+        }
+      ],
+      "provenance": "bunsho_r79_supplementary"
+    },
+    "de": {
+      "titleDe": "Am Bahnhofsschalter",
+      "settingDe": "Du suchst Gleis drei und möchtest die Abfahrtszeit erfahren.",
+      "turnsDe": {
+        "r79-dialogue-01-t1": {
+          "speakerDe": "Mitarbeiter",
+          "partnerDe": "Guten Tag. Kann ich Ihnen helfen?"
+        },
+        "r79-dialogue-01-t2": {
+          "speakerDe": "Du",
+          "promptDe": "Frage nach Gleis drei.",
+          "branchLabelsDe": {
+            "r79-dialogue-01-t2-b1": "Wo ist Gleis drei?",
+            "r79-dialogue-01-t2-b2": "Ist es drei Uhr?"
+          },
+          "branchRepliesDe": {
+            "r79-dialogue-01-t2-b1": "Dort drüben.",
+            "r79-dialogue-01-t2-b2": "Meinen Sie Gleis drei?"
+          },
+          "branchFeedbackDe": {
+            "r79-dialogue-01-t2-b1": "Du fragst höflich nach dem Ort.",
+            "r79-dialogue-01-t2-b2": "三時 ist eine Uhrzeit, keine Gleisnummer."
+          }
+        },
+        "r79-dialogue-01-t3": {
+          "speakerDe": "Du",
+          "promptDe": "Frage, wann der Zug abfährt.",
+          "constraintsDe": "Verwende 何時 und eine höfliche Frage.",
+          "modelAnswerDe": "Um wie viel Uhr fährt der Zug ab?",
+          "rubricDe": [
+            "Verwende 何時 und eine höfliche Frage."
+          ]
+        },
+        "r79-dialogue-01-t4": {
+          "speakerDe": "Mitarbeiter",
+          "partnerDe": "Um zehn Uhr."
+        },
+        "r79-dialogue-01-t5": {
+          "speakerDe": "Du",
+          "promptDe": "Bedanke dich beim Mitarbeiter.",
+          "constraintsDe": "Verwende einen höflichen Dank.",
+          "modelAnswerDe": "Vielen Dank.",
+          "rubricDe": [
+            "Verwende einen höflichen Dank."
+          ]
+        }
+      }
+    }
+  },
+  {
+    "scenario": {
+      "id": "r79-dialogue-02",
+      "level": "A1.1",
+      "unitId": "a11-u05",
+      "titleJa": "部屋の設備",
+      "titleEn": "Checking a room",
+      "titleKo": "방의 시설 확인",
+      "settingEn": "You are at a hotel and want to know whether the room has a refrigerator.",
+      "settingKo": "호텔에서 방에 냉장고가 있는지 확인하고 싶습니다.",
+      "register": "polite",
+      "targetIds": [
+        "G012"
+      ],
+      "turns": [
+        {
+          "id": "r79-dialogue-02-t1",
+          "speakerJa": "ホテルの人",
+          "speakerEn": "Hotel staff",
+          "speakerKo": "호텔 직원",
+          "role": "partner",
+          "japanese": "お部屋について、ご質問はありますか。",
+          "english": "Do you have a question about the room?",
+          "korean": "방에 대해 질문이 있으신가요?"
+        },
+        {
+          "id": "r79-dialogue-02-t2",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_branch",
+          "japanese": "部屋に冷蔵庫がありますか。",
+          "english": "Is there a refrigerator in the room?",
+          "korean": "방에 냉장고가 있나요?",
+          "branchPromptEn": "Ask if the room has a refrigerator.",
+          "branchPromptKo": "방에 냉장고가 있는지 물어보세요.",
+          "branches": [
+            {
+              "id": "r79-dialogue-02-t2-b1",
+              "labelJa": "部屋に冷蔵庫がありますか。",
+              "labelEn": "Is there a refrigerator in the room?",
+              "labelKo": "방에 냉장고가 있나요?",
+              "appropriateness": "natural",
+              "replySpeakerJa": "ホテルの人",
+              "replyJa": "はい、あります。",
+              "replyEn": "Yes, there is.",
+              "replyKo": "네, 있습니다.",
+              "feedbackEn": "あります is correct for objects.",
+              "feedbackKo": "물건에는 あります가 맞습니다."
+            },
+            {
+              "id": "r79-dialogue-02-t2-b2",
+              "labelJa": "部屋に冷蔵庫がいますか。",
+              "labelEn": "Is a refrigerator there? (animate verb)",
+              "labelKo": "방에 냉장고가 있나요? (생물 동사)",
+              "appropriateness": "off_context",
+              "replySpeakerJa": "ホテルの人",
+              "replyJa": "冷蔵庫ですね。ありますよ。",
+              "replyEn": "A refrigerator? Yes.",
+              "replyKo": "냉장고 말씀이시죠. 있습니다.",
+              "feedbackEn": "A refrigerator is not a living being; use あります.",
+              "feedbackKo": "냉장고는 생물이 아니므로 あります를 쓰세요."
+            }
+          ]
+        },
+        {
+          "id": "r79-dialogue-02-t3",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_produce",
+          "japanese": "テレビもありますか。",
+          "english": "Is there a television too?",
+          "korean": "텔레비전도 있나요?",
+          "productionPromptEn": "Ask if there is also a television.",
+          "productionPromptKo": "텔레비전도 있는지 물어보세요.",
+          "constraintsEn": "Use も and ありますか.",
+          "constraintsKo": "も와 ありますか를 사용하세요.",
+          "expectedAnswers": [
+            "テレビもありますか。"
+          ],
+          "modelAnswerJa": "テレビもありますか。",
+          "modelAnswerEn": "Is there a television too?",
+          "modelAnswerKo": "텔레비전도 있나요?",
+          "rubricEn": [
+            "Use も and ありますか."
+          ],
+          "rubricKo": [
+            "も와 ありますか를 사용하세요."
+          ]
+        },
+        {
+          "id": "r79-dialogue-02-t4",
+          "speakerJa": "ホテルの人",
+          "speakerEn": "Hotel staff",
+          "speakerKo": "호텔 직원",
+          "role": "partner",
+          "japanese": "はい、あります。",
+          "english": "Yes, there is.",
+          "korean": "네, 있습니다."
+        },
+        {
+          "id": "r79-dialogue-02-t5",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_produce",
+          "japanese": "いい部屋ですね。ありがとうございます。",
+          "english": "It's a nice room. Thank you.",
+          "korean": "좋은 방이네요. 감사합니다.",
+          "productionPromptEn": "Say the room is nice and thank them.",
+          "productionPromptKo": "방이 좋다고 말하고 감사 인사를 하세요.",
+          "constraintsEn": "Use polite Japanese.",
+          "constraintsKo": "정중한 일본어를 쓰세요.",
+          "expectedAnswers": [
+            "いい部屋ですね。ありがとうございます。"
+          ],
+          "modelAnswerJa": "いい部屋ですね。ありがとうございます。",
+          "modelAnswerEn": "It's a nice room. Thank you.",
+          "modelAnswerKo": "좋은 방이네요. 감사합니다.",
+          "rubricEn": [
+            "Use polite Japanese."
+          ],
+          "rubricKo": [
+            "정중한 일본어를 쓰세요."
+          ]
+        }
+      ],
+      "provenance": "bunsho_r79_supplementary"
+    },
+    "de": {
+      "titleDe": "Zimmerausstattung erfragen",
+      "settingDe": "Im Hotel möchtest du wissen, ob das Zimmer einen Kühlschrank hat.",
+      "turnsDe": {
+        "r79-dialogue-02-t1": {
+          "speakerDe": "Hotelpersonal",
+          "partnerDe": "Haben Sie Fragen zum Zimmer?"
+        },
+        "r79-dialogue-02-t2": {
+          "speakerDe": "Du",
+          "promptDe": "Frage, ob es einen Kühlschrank im Zimmer gibt.",
+          "branchLabelsDe": {
+            "r79-dialogue-02-t2-b1": "Gibt es einen Kühlschrank im Zimmer?",
+            "r79-dialogue-02-t2-b2": "Ist ein Kühlschrank da? (Verb für Lebewesen)"
+          },
+          "branchRepliesDe": {
+            "r79-dialogue-02-t2-b1": "Ja, den gibt es.",
+            "r79-dialogue-02-t2-b2": "Ein Kühlschrank? Ja."
+          },
+          "branchFeedbackDe": {
+            "r79-dialogue-02-t2-b1": "Für Gegenstände ist あります richtig.",
+            "r79-dialogue-02-t2-b2": "Ein Kühlschrank ist kein Lebewesen; verwende あります."
+          }
+        },
+        "r79-dialogue-02-t3": {
+          "speakerDe": "Du",
+          "promptDe": "Frage, ob es auch einen Fernseher gibt.",
+          "constraintsDe": "Verwende も und ありますか.",
+          "modelAnswerDe": "Gibt es auch einen Fernseher?",
+          "rubricDe": [
+            "Verwende も und ありますか."
+          ]
+        },
+        "r79-dialogue-02-t4": {
+          "speakerDe": "Hotelpersonal",
+          "partnerDe": "Ja."
+        },
+        "r79-dialogue-02-t5": {
+          "speakerDe": "Du",
+          "promptDe": "Sage, dass das Zimmer schön ist, und danke.",
+          "constraintsDe": "Verwende höfliches Japanisch.",
+          "modelAnswerDe": "Ein schönes Zimmer. Vielen Dank.",
+          "rubricDe": [
+            "Verwende höfliches Japanisch."
+          ]
+        }
+      }
+    }
+  },
+  {
+    "scenario": {
+      "id": "r79-dialogue-03",
+      "level": "A1.2",
+      "unitId": "a12-u04",
+      "titleJa": "注文を変更する",
+      "titleEn": "Changing an order",
+      "titleKo": "주문 변경",
+      "settingEn": "You ordered hot tea but would like iced tea instead.",
+      "settingKo": "따뜻한 차를 주문했지만 대신 차가운 차를 원합니다.",
+      "register": "polite",
+      "targetIds": [
+        "G035"
+      ],
+      "turns": [
+        {
+          "id": "r79-dialogue-03-t1",
+          "speakerJa": "店員",
+          "speakerEn": "Server",
+          "speakerKo": "점원",
+          "role": "partner",
+          "japanese": "ホットのお茶ですね。",
+          "english": "Hot tea, correct?",
+          "korean": "따뜻한 차 맞으시죠?"
+        },
+        {
+          "id": "r79-dialogue-03-t2",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_branch",
+          "japanese": "冷たいお茶にしてください。",
+          "english": "Please make it cold tea.",
+          "korean": "차가운 차로 해 주세요.",
+          "branchPromptEn": "Politely ask to change the drink.",
+          "branchPromptKo": "음료 변경을 정중히 부탁하세요.",
+          "branches": [
+            {
+              "id": "r79-dialogue-03-t2-b1",
+              "labelJa": "冷たいお茶にしてください。",
+              "labelEn": "Please make it cold tea.",
+              "labelKo": "차가운 차로 해 주세요.",
+              "appropriateness": "natural",
+              "replySpeakerJa": "店員",
+              "replyJa": "冷たいお茶ですね。",
+              "replyEn": "Cold tea, right?",
+              "replyKo": "차가운 차 말씀이시죠.",
+              "feedbackEn": "〜にしてください makes the change clear.",
+              "feedbackKo": "〜にしてください로 변경을 명확하게 전달합니다."
+            },
+            {
+              "id": "r79-dialogue-03-t2-b2",
+              "labelJa": "冷たいのにして。",
+              "labelEn": "Make it cold. (casual)",
+              "labelKo": "차가운 걸로 해. (반말)",
+              "appropriateness": "awkward_register",
+              "replySpeakerJa": "店員",
+              "replyJa": "冷たいお茶でよろしいですか。",
+              "replyEn": "Would cold tea be all right?",
+              "replyKo": "차가운 차로 괜찮으신가요?",
+              "feedbackEn": "This is too casual for an unfamiliar server.",
+              "feedbackKo": "낯선 점원에게 지나치게 반말입니다."
+            }
+          ]
+        },
+        {
+          "id": "r79-dialogue-03-t3",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_produce",
+          "japanese": "はい、氷なしでお願いします。",
+          "english": "Yes, without ice, please.",
+          "korean": "네, 얼음 없이 부탁합니다.",
+          "productionPromptEn": "Confirm cold tea and say you would like no ice.",
+          "productionPromptKo": "차가운 차를 확인하고 얼음 없이 부탁하세요.",
+          "constraintsEn": "Use 〜なしでお願いします or a polite request.",
+          "constraintsKo": "〜なしでお願いします 또는 정중한 부탁 표현을 쓰세요.",
+          "expectedAnswers": [
+            "はい、氷なしでお願いします。"
+          ],
+          "modelAnswerJa": "はい、氷なしでお願いします。",
+          "modelAnswerEn": "Yes, without ice, please.",
+          "modelAnswerKo": "네, 얼음 없이 부탁합니다.",
+          "rubricEn": [
+            "Use 〜なしでお願いします or a polite request."
+          ],
+          "rubricKo": [
+            "〜なしでお願いします 또는 정중한 부탁 표현을 쓰세요."
+          ]
+        },
+        {
+          "id": "r79-dialogue-03-t4",
+          "speakerJa": "店員",
+          "speakerEn": "Server",
+          "speakerKo": "점원",
+          "role": "partner",
+          "japanese": "かしこまりました。ほかにご注文はありますか。",
+          "english": "Certainly. Anything else?",
+          "korean": "알겠습니다. 다른 주문 있으세요?"
+        },
+        {
+          "id": "r79-dialogue-03-t5",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_produce",
+          "japanese": "サンドイッチを一つください。",
+          "english": "One sandwich, please.",
+          "korean": "샌드위치 하나 주세요.",
+          "productionPromptEn": "Order one sandwich.",
+          "productionPromptKo": "샌드위치 하나를 주문하세요.",
+          "constraintsEn": "Use 〜を一つください.",
+          "constraintsKo": "〜を一つください를 쓰세요.",
+          "expectedAnswers": [
+            "サンドイッチを一つください。"
+          ],
+          "modelAnswerJa": "サンドイッチを一つください。",
+          "modelAnswerEn": "One sandwich, please.",
+          "modelAnswerKo": "샌드위치 하나 주세요.",
+          "rubricEn": [
+            "Use 〜を一つください."
+          ],
+          "rubricKo": [
+            "〜を一つください를 쓰세요."
+          ]
+        }
+      ],
+      "provenance": "bunsho_r79_supplementary"
+    },
+    "de": {
+      "titleDe": "Eine Bestellung ändern",
+      "settingDe": "Du hast heißen Tee bestellt, möchtest aber Eistee.",
+      "turnsDe": {
+        "r79-dialogue-03-t1": {
+          "speakerDe": "Servicekraft",
+          "partnerDe": "Heißer Tee, richtig?"
+        },
+        "r79-dialogue-03-t2": {
+          "speakerDe": "Du",
+          "promptDe": "Bitte höflich um eine Änderung.",
+          "branchLabelsDe": {
+            "r79-dialogue-03-t2-b1": "Könnte ich stattdessen kalten Tee bekommen?",
+            "r79-dialogue-03-t2-b2": "Mach es kalt. (salopp)"
+          },
+          "branchRepliesDe": {
+            "r79-dialogue-03-t2-b1": "Kalter Tee, richtig?",
+            "r79-dialogue-03-t2-b2": "Kalter Tee, ist das richtig?"
+          },
+          "branchFeedbackDe": {
+            "r79-dialogue-03-t2-b1": "〜にしてください macht die Änderung deutlich.",
+            "r79-dialogue-03-t2-b2": "Das ist für fremdes Servicepersonal zu salopp."
+          }
+        },
+        "r79-dialogue-03-t3": {
+          "speakerDe": "Du",
+          "promptDe": "Bestätige kalten Tee und bitte um Tee ohne Eis.",
+          "constraintsDe": "Verwende 〜なしでお願いします oder eine höfliche Bitte.",
+          "modelAnswerDe": "Ja, bitte ohne Eis.",
+          "rubricDe": [
+            "Verwende 〜なしでお願いします oder eine höfliche Bitte."
+          ]
+        },
+        "r79-dialogue-03-t4": {
+          "speakerDe": "Servicekraft",
+          "partnerDe": "Gerne. Möchten Sie noch etwas?"
+        },
+        "r79-dialogue-03-t5": {
+          "speakerDe": "Du",
+          "promptDe": "Bestelle ein Sandwich.",
+          "constraintsDe": "Verwende 〜を一つください.",
+          "modelAnswerDe": "Ein Sandwich bitte.",
+          "rubricDe": [
+            "Verwende 〜を一つください."
+          ]
+        }
+      }
+    }
+  },
+  {
+    "scenario": {
+      "id": "r79-dialogue-04",
+      "level": "A1.2",
+      "unitId": "a12-u05",
+      "titleJa": "週末の約束",
+      "titleEn": "Making weekend plans",
+      "titleKo": "주말 약속",
+      "settingEn": "You would like a friend to visit a museum with you on Sunday; Saturday is busy.",
+      "settingKo": "친구와 일요일에 박물관에 가고 싶습니다. 토요일은 바쁩니다.",
+      "register": "polite",
+      "targetIds": [
+        "G037"
+      ],
+      "turns": [
+        {
+          "id": "r79-dialogue-04-t1",
+          "speakerJa": "友達",
+          "speakerEn": "Friend",
+          "speakerKo": "친구",
+          "role": "partner",
+          "japanese": "週末、何かしますか。",
+          "english": "Doing anything this weekend?",
+          "korean": "주말에 뭐 하세요?"
+        },
+        {
+          "id": "r79-dialogue-04-t2",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_branch",
+          "japanese": "日曜日、一緒に博物館に行きませんか。",
+          "english": "Want to go to the museum together Sunday?",
+          "korean": "일요일에 같이 박물관에 가지 않을래?",
+          "branchPromptEn": "Invite your friend to the museum on Sunday.",
+          "branchPromptKo": "친구에게 일요일 박물관 나들이를 제안하세요.",
+          "branches": [
+            {
+              "id": "r79-dialogue-04-t2-b1",
+              "labelJa": "日曜日、一緒に博物館に行きませんか。",
+              "labelEn": "Want to go to the museum together Sunday?",
+              "labelKo": "일요일에 같이 박물관에 가지 않을래?",
+              "appropriateness": "natural",
+              "replySpeakerJa": "友達",
+              "replyJa": "いいですね。日曜日は大丈夫です。",
+              "replyEn": "Sounds good. Sunday works.",
+              "replyKo": "좋아. 일요일은 괜찮아.",
+              "feedbackEn": "行きませんか is a natural polite invitation.",
+              "feedbackKo": "行きませんか는 자연스러운 정중한 권유입니다."
+            },
+            {
+              "id": "r79-dialogue-04-t2-b2",
+              "labelJa": "土曜日に行きましょう。",
+              "labelEn": "Let's go Saturday.",
+              "labelKo": "토요일에 가자.",
+              "appropriateness": "off_context",
+              "replySpeakerJa": "友達",
+              "replyJa": "土曜日でいいですか。",
+              "replyEn": "Passt Samstag wirklich?",
+              "replyKo": "토요일에 괜찮은 거야?",
+              "feedbackEn": "Saturday conflicts with your plans.",
+              "feedbackKo": "토요일은 바쁘다는 설정과 맞지 않습니다."
+            }
+          ]
+        },
+        {
+          "id": "r79-dialogue-04-t3",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_produce",
+          "japanese": "日曜日の十時はどうですか。",
+          "english": "How about ten on Sunday?",
+          "korean": "일요일 10시는 어때?",
+          "productionPromptEn": "Suggest Sunday at ten instead of Saturday.",
+          "productionPromptKo": "토요일 대신 일요일 10시를 제안하세요.",
+          "constraintsEn": "Use ～はどうですか or ～にしましょう.",
+          "constraintsKo": "～はどうですか 또는 ～にしましょう를 쓰세요.",
+          "expectedAnswers": [
+            "日曜日の十時はどうですか。"
+          ],
+          "modelAnswerJa": "日曜日の十時はどうですか。",
+          "modelAnswerEn": "How about ten on Sunday?",
+          "modelAnswerKo": "일요일 10시는 어때?",
+          "rubricEn": [
+            "Use ～はどうですか or ～にしましょう."
+          ],
+          "rubricKo": [
+            "～はどうですか 또는 ～にしましょう를 쓰세요."
+          ]
+        },
+        {
+          "id": "r79-dialogue-04-t4",
+          "speakerJa": "友達",
+          "speakerEn": "Friend",
+          "speakerKo": "친구",
+          "role": "partner",
+          "japanese": "はい、いいですよ。どこで会いますか。",
+          "english": "Sure. Where shall we meet?",
+          "korean": "응, 좋아. 어디서 만날까?"
+        },
+        {
+          "id": "r79-dialogue-04-t5",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_produce",
+          "japanese": "駅の前で会いましょう。",
+          "english": "Let's meet in front of the station.",
+          "korean": "역 앞에서 만나자.",
+          "productionPromptEn": "Suggest meeting in front of the station.",
+          "productionPromptKo": "역 앞에서 만나자고 제안하세요.",
+          "constraintsEn": "Use で for the meeting place.",
+          "constraintsKo": "만나는 장소는 で를 쓰세요.",
+          "expectedAnswers": [
+            "駅の前で会いましょう。"
+          ],
+          "modelAnswerJa": "駅の前で会いましょう。",
+          "modelAnswerEn": "Let's meet in front of the station.",
+          "modelAnswerKo": "역 앞에서 만나자.",
+          "rubricEn": [
+            "Use で for the meeting place."
+          ],
+          "rubricKo": [
+            "만나는 장소는 で를 쓰세요."
+          ]
+        }
+      ],
+      "provenance": "bunsho_r79_supplementary"
+    },
+    "de": {
+      "titleDe": "Wochenendpläne",
+      "settingDe": "Du möchtest am Sonntag mit einem Freund ins Museum. Samstag bist du beschäftigt.",
+      "turnsDe": {
+        "r79-dialogue-04-t1": {
+          "speakerDe": "Freund",
+          "partnerDe": "Machen Sie am Wochenende etwas?"
+        },
+        "r79-dialogue-04-t2": {
+          "speakerDe": "Du",
+          "promptDe": "Lade deinen Freund für Sonntag ins Museum ein.",
+          "branchLabelsDe": {
+            "r79-dialogue-04-t2-b1": "Wollen wir Sonntag zusammen ins Museum?",
+            "r79-dialogue-04-t2-b2": "Gehen wir Samstag."
+          },
+          "branchRepliesDe": {
+            "r79-dialogue-04-t2-b1": "Gerne. Sonntag passt.",
+            "r79-dialogue-04-t2-b2": "Geht Samstag wirklich?"
+          },
+          "branchFeedbackDe": {
+            "r79-dialogue-04-t2-b1": "行きませんか ist eine natürliche höfliche Einladung.",
+            "r79-dialogue-04-t2-b2": "Samstag passt nicht zu deinen Plänen."
+          }
+        },
+        "r79-dialogue-04-t3": {
+          "speakerDe": "Du",
+          "promptDe": "Schlage Sonntag um zehn statt Samstag vor.",
+          "constraintsDe": "Verwende ～はどうですか oder ～にしましょう.",
+          "modelAnswerDe": "Wie wäre Sonntag um zehn?",
+          "rubricDe": [
+            "Verwende ～はどうですか oder ～にしましょう."
+          ]
+        },
+        "r79-dialogue-04-t4": {
+          "speakerDe": "Freund",
+          "partnerDe": "Ja, gerne. Wo treffen wir uns?"
+        },
+        "r79-dialogue-04-t5": {
+          "speakerDe": "Du",
+          "promptDe": "Schlage vor, euch vor dem Bahnhof zu treffen.",
+          "constraintsDe": "Verwende で für den Treffpunkt.",
+          "modelAnswerDe": "Treffen wir uns vor dem Bahnhof.",
+          "rubricDe": [
+            "Verwende で für den Treffpunkt."
+          ]
+        }
+      }
+    }
+  },
+  {
+    "scenario": {
+      "id": "r79-dialogue-05",
+      "level": "A2.1",
+      "unitId": "a21-u05",
+      "titleJa": "美術館で撮影",
+      "titleEn": "Asking permission at a museum",
+      "titleKo": "미술관 촬영 허가",
+      "settingEn": "You want to take photos but must check the rules.",
+      "settingKo": "사진을 찍고 싶지만 규칙을 확인해야 합니다.",
+      "register": "polite",
+      "targetIds": [
+        "G063"
+      ],
+      "turns": [
+        {
+          "id": "r79-dialogue-05-t1",
+          "speakerJa": "係員",
+          "speakerEn": "Museum attendant",
+          "speakerKo": "안내 직원",
+          "role": "partner",
+          "japanese": "こちらが展示室です。",
+          "english": "This is the exhibition room.",
+          "korean": "여기가 전시실입니다."
+        },
+        {
+          "id": "r79-dialogue-05-t2",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_branch",
+          "japanese": "写真を撮ってもいいですか。",
+          "english": "May I take a picture?",
+          "korean": "사진을 찍어도 되나요?",
+          "branchPromptEn": "Ask if you may take a picture.",
+          "branchPromptKo": "사진을 찍어도 되는지 물어보세요.",
+          "branches": [
+            {
+              "id": "r79-dialogue-05-t2-b1",
+              "labelJa": "写真を撮ってもいいですか。",
+              "labelEn": "May I take a picture?",
+              "labelKo": "사진을 찍어도 되나요?",
+              "appropriateness": "natural",
+              "replySpeakerJa": "係員",
+              "replyJa": "はい、フラッシュは使わないでください。",
+              "replyEn": "Yes, but please don't use flash.",
+              "replyKo": "네, 플래시는 사용하지 마세요.",
+              "feedbackEn": "て-form + もいいですか is a permission request.",
+              "feedbackKo": "て형 + もいいですか는 허가를 묻습니다."
+            },
+            {
+              "id": "r79-dialogue-05-t2-b2",
+              "labelJa": "写真を撮らなければなりませんか。",
+              "labelEn": "Do I have to take photos?",
+              "labelKo": "사진을 찍어야 하나요?",
+              "appropriateness": "off_context",
+              "replySpeakerJa": "係員",
+              "replyJa": "撮影は自由です。フラッシュは使わないでください。",
+              "replyEn": "Photos are optional. Please do not use flash.",
+              "replyKo": "촬영은 자유입니다. 플래시는 사용하지 마세요.",
+              "feedbackEn": "なければなりませんか asks about obligation, not permission.",
+              "feedbackKo": "なければなりませんか는 허가가 아니라 의무를 묻습니다."
+            }
+          ]
+        },
+        {
+          "id": "r79-dialogue-05-t3",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_produce",
+          "japanese": "分かりました。フラッシュは使いません。",
+          "english": "Understood. I won't use flash.",
+          "korean": "알겠습니다. 플래시는 쓰지 않겠습니다.",
+          "productionPromptEn": "Confirm that you will not use flash.",
+          "productionPromptKo": "플래시를 사용하지 않겠다고 확인하세요.",
+          "constraintsEn": "Use the plain negative in a polite promise.",
+          "constraintsKo": "정중한 약속에서 부정형을 쓰세요.",
+          "expectedAnswers": [
+            "分かりました。フラッシュは使いません。"
+          ],
+          "modelAnswerJa": "分かりました。フラッシュは使いません。",
+          "modelAnswerEn": "Understood. I won't use flash.",
+          "modelAnswerKo": "알겠습니다. 플래시는 쓰지 않겠습니다.",
+          "rubricEn": [
+            "Use the plain negative in a polite promise."
+          ],
+          "rubricKo": [
+            "정중한 약속에서 부정형을 쓰세요."
+          ]
+        },
+        {
+          "id": "r79-dialogue-05-t4",
+          "speakerJa": "係員",
+          "speakerEn": "Museum attendant",
+          "speakerKo": "안내 직원",
+          "role": "partner",
+          "japanese": "動画の撮影は禁止です。",
+          "english": "Video recording is prohibited.",
+          "korean": "동영상 촬영은 금지입니다."
+        },
+        {
+          "id": "r79-dialogue-05-t5",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_produce",
+          "japanese": "スケッチを描いてもいいですか。",
+          "english": "May I draw a sketch?",
+          "korean": "스케치를 그려도 될까요?",
+          "productionPromptEn": "Ask whether sketches are allowed.",
+          "productionPromptKo": "스케치를 해도 되는지 물어보세요.",
+          "constraintsEn": "Use 描いてもいいですか.",
+          "constraintsKo": "描いてもいいですか를 사용하세요.",
+          "expectedAnswers": [
+            "スケッチを描いてもいいですか。"
+          ],
+          "modelAnswerJa": "スケッチを描いてもいいですか。",
+          "modelAnswerEn": "May I draw a sketch?",
+          "modelAnswerKo": "스케치를 그려도 될까요?",
+          "rubricEn": [
+            "Use 描いてもいいですか."
+          ],
+          "rubricKo": [
+            "描いてもいいですか를 사용하세요."
+          ]
+        }
+      ],
+      "provenance": "bunsho_r79_supplementary"
+    },
+    "de": {
+      "titleDe": "Im Museum um Erlaubnis bitten",
+      "settingDe": "Du möchtest Fotos machen, musst aber die Regeln klären.",
+      "turnsDe": {
+        "r79-dialogue-05-t1": {
+          "speakerDe": "Aufsicht",
+          "partnerDe": "Hier ist der Ausstellungsraum."
+        },
+        "r79-dialogue-05-t2": {
+          "speakerDe": "Du",
+          "promptDe": "Frage, ob du fotografieren darfst.",
+          "branchLabelsDe": {
+            "r79-dialogue-05-t2-b1": "Darf ich ein Foto machen?",
+            "r79-dialogue-05-t2-b2": "Muss ich fotografieren?"
+          },
+          "branchRepliesDe": {
+            "r79-dialogue-05-t2-b1": "Ja, aber bitte ohne Blitz.",
+            "r79-dialogue-05-t2-b2": "Fotografieren ist freiwillig. Bitte keinen Blitz verwenden."
+          },
+          "branchFeedbackDe": {
+            "r79-dialogue-05-t2-b1": "て-Form + もいいですか bittet um Erlaubnis.",
+            "r79-dialogue-05-t2-b2": "なければなりませんか fragt nach einer Verpflichtung, nicht nach Erlaubnis."
+          }
+        },
+        "r79-dialogue-05-t3": {
+          "speakerDe": "Du",
+          "promptDe": "Bestätige, dass du keinen Blitz verwenden wirst.",
+          "constraintsDe": "Verwende eine Verneinung in einer höflichen Zusage.",
+          "modelAnswerDe": "Verstanden. Ich benutze keinen Blitz.",
+          "rubricDe": [
+            "Verwende eine Verneinung in einer höflichen Zusage."
+          ]
+        },
+        "r79-dialogue-05-t4": {
+          "speakerDe": "Aufsicht",
+          "partnerDe": "Videoaufnahmen sind verboten."
+        },
+        "r79-dialogue-05-t5": {
+          "speakerDe": "Du",
+          "promptDe": "Frage, ob Skizzen erlaubt sind.",
+          "constraintsDe": "Verwende 描いてもいいですか.",
+          "modelAnswerDe": "Darf ich eine Skizze zeichnen?",
+          "rubricDe": [
+            "Verwende 描いてもいいですか."
+          ]
+        }
+      }
+    }
+  },
+  {
+    "scenario": {
+      "id": "r79-dialogue-06",
+      "level": "A2.1",
+      "unitId": "a21-u10",
+      "titleJa": "新しい習い事",
+      "titleEn": "Choosing a new hobby",
+      "titleKo": "새로운 취미",
+      "settingEn": "You want to try calligraphy next month but need information about lessons.",
+      "settingKo": "다음 달 서예를 시작해 보고 싶고 수업 정보를 원합니다.",
+      "register": "polite",
+      "targetIds": [
+        "G078"
+      ],
+      "turns": [
+        {
+          "id": "r79-dialogue-06-t1",
+          "speakerJa": "知り合い",
+          "speakerEn": "Acquaintance",
+          "speakerKo": "지인",
+          "role": "partner",
+          "japanese": "来月は何か新しいことを始めますか。",
+          "english": "Will you start anything new next month?",
+          "korean": "다음 달에 새로 시작하는 것이 있나요?"
+        },
+        {
+          "id": "r79-dialogue-06-t2",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_branch",
+          "japanese": "書道を習うつもりです。",
+          "english": "I intend to learn calligraphy.",
+          "korean": "서예를 배울 생각입니다.",
+          "branchPromptEn": "Express a concrete intention, not past experience.",
+          "branchPromptKo": "과거 경험이 아닌 구체적인 의도를 표현하세요.",
+          "branches": [
+            {
+              "id": "r79-dialogue-06-t2-b1",
+              "labelJa": "書道を習うつもりです。",
+              "labelEn": "I intend to learn calligraphy.",
+              "labelKo": "서예를 배울 생각입니다.",
+              "appropriateness": "natural",
+              "replySpeakerJa": "知り合い",
+              "replyJa": "いいですね。近くに教室がありますよ。",
+              "replyEn": "Nice. There is a class nearby.",
+              "replyKo": "좋네요. 가까운 곳에 교실이 있어요.",
+              "feedbackEn": "つもりです states your intention.",
+              "feedbackKo": "つもりです는 의도를 나타냅니다."
+            },
+            {
+              "id": "r79-dialogue-06-t2-b2",
+              "labelJa": "書道を習ったことがあります。",
+              "labelEn": "I have learned calligraphy before.",
+              "labelKo": "서예를 배운 적이 있습니다.",
+              "appropriateness": "off_context",
+              "replySpeakerJa": "知り合い",
+              "replyJa": "これからも習うんですか。",
+              "replyEn": "Will you continue learning it?",
+              "replyKo": "앞으로도 배우실 건가요?",
+              "feedbackEn": "This describes experience, not the planned start.",
+              "feedbackKo": "앞으로의 계획이 아니라 과거 경험입니다."
+            }
+          ]
+        },
+        {
+          "id": "r79-dialogue-06-t3",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_produce",
+          "japanese": "来月から始めるつもりです。教室はどこですか。",
+          "english": "I plan to start next month. Where is the class?",
+          "korean": "다음 달부터 시작할 생각입니다. 교실은 어디인가요?",
+          "productionPromptEn": "Say you plan to start next month and ask where the class is.",
+          "productionPromptKo": "다음 달에 시작할 계획이라고 말하고 교실 위치를 물어보세요.",
+          "constraintsEn": "Use つもりです and a location question.",
+          "constraintsKo": "つもりです와 장소 의문문을 쓰세요.",
+          "expectedAnswers": [
+            "来月から始めるつもりです。教室はどこですか。"
+          ],
+          "modelAnswerJa": "来月から始めるつもりです。教室はどこですか。",
+          "modelAnswerEn": "I plan to start next month. Where is the class?",
+          "modelAnswerKo": "다음 달부터 시작할 생각입니다. 교실은 어디인가요?",
+          "rubricEn": [
+            "Use つもりです and a location question."
+          ],
+          "rubricKo": [
+            "つもりです와 장소 의문문을 쓰세요."
+          ]
+        },
+        {
+          "id": "r79-dialogue-06-t4",
+          "speakerJa": "知り合い",
+          "speakerEn": "Acquaintance",
+          "speakerKo": "지인",
+          "role": "partner",
+          "japanese": "駅の近くです。土曜日にも授業があります。",
+          "english": "Near the station. There are lessons on Saturdays too.",
+          "korean": "역 근처예요. 토요일에도 수업이 있어요."
+        },
+        {
+          "id": "r79-dialogue-06-t5",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_produce",
+          "japanese": "申し込む前に、授業を見学してもいいですか。",
+          "english": "May I observe a lesson before signing up?",
+          "korean": "신청하기 전에 수업을 견학해도 될까요?",
+          "productionPromptEn": "Ask if you can observe a lesson before joining.",
+          "productionPromptKo": "등록하기 전에 수업을 견학할 수 있는지 물어보세요.",
+          "constraintsEn": "Use 前に and てもいいですか.",
+          "constraintsKo": "前に와 てもいいですか를 쓰세요.",
+          "expectedAnswers": [
+            "申し込む前に、授業を見学してもいいですか。"
+          ],
+          "modelAnswerJa": "申し込む前に、授業を見学してもいいですか。",
+          "modelAnswerEn": "May I observe a lesson before signing up?",
+          "modelAnswerKo": "신청하기 전에 수업을 견학해도 될까요?",
+          "rubricEn": [
+            "Use 前に and てもいいですか."
+          ],
+          "rubricKo": [
+            "前に와 てもいいですか를 쓰세요."
+          ]
+        }
+      ],
+      "provenance": "bunsho_r79_supplementary"
+    },
+    "de": {
+      "titleDe": "Ein neues Hobby wählen",
+      "settingDe": "Du möchtest nächsten Monat Kalligrafie ausprobieren und brauchst Kursinformationen.",
+      "turnsDe": {
+        "r79-dialogue-06-t1": {
+          "speakerDe": "Bekannte",
+          "partnerDe": "Fangen Sie nächsten Monat etwas Neues an?"
+        },
+        "r79-dialogue-06-t2": {
+          "speakerDe": "Du",
+          "promptDe": "Drücke eine klare Absicht aus, keine vergangene Erfahrung.",
+          "branchLabelsDe": {
+            "r79-dialogue-06-t2-b1": "Ich habe vor, Kalligrafie zu lernen.",
+            "r79-dialogue-06-t2-b2": "Ich habe schon einmal Kalligrafie gelernt."
+          },
+          "branchRepliesDe": {
+            "r79-dialogue-06-t2-b1": "Schön. In der Nähe gibt es einen Kurs.",
+            "r79-dialogue-06-t2-b2": "Werden Sie weiterhin lernen?"
+          },
+          "branchFeedbackDe": {
+            "r79-dialogue-06-t2-b1": "つもりです drückt deine Absicht aus.",
+            "r79-dialogue-06-t2-b2": "Das beschreibt Erfahrung, nicht den geplanten Beginn."
+          }
+        },
+        "r79-dialogue-06-t3": {
+          "speakerDe": "Du",
+          "promptDe": "Sage, dass du nächsten Monat beginnen willst, und frage nach dem Kursort.",
+          "constraintsDe": "Verwende つもりです und eine Ortsfrage.",
+          "modelAnswerDe": "Ich möchte nächsten Monat anfangen. Wo ist der Kurs?",
+          "rubricDe": [
+            "Verwende つもりです und eine Ortsfrage."
+          ]
+        },
+        "r79-dialogue-06-t4": {
+          "speakerDe": "Bekannte",
+          "partnerDe": "In Bahnhofsnähe. Samstags gibt es auch Unterricht."
+        },
+        "r79-dialogue-06-t5": {
+          "speakerDe": "Du",
+          "promptDe": "Frage, ob du vor der Anmeldung eine Stunde ansehen kannst.",
+          "constraintsDe": "Verwende 前に und てもいいですか.",
+          "modelAnswerDe": "Darf ich vor der Anmeldung eine Stunde besuchen?",
+          "rubricDe": [
+            "Verwende 前に und てもいいですか."
+          ]
+        }
+      }
+    }
+  },
+  {
+    "scenario": {
+      "id": "r79-dialogue-07",
+      "level": "A2.2",
+      "unitId": "a22-u01",
+      "titleJa": "予約の変更",
+      "titleEn": "Rescheduling an appointment",
+      "titleKo": "예약 변경",
+      "settingEn": "You cannot make tomorrow's appointment because of university.",
+      "settingKo": "대학 일정 때문에 내일 예약에 갈 수 없습니다.",
+      "register": "polite",
+      "targetIds": [
+        "G086"
+      ],
+      "turns": [
+        {
+          "id": "r79-dialogue-07-t1",
+          "speakerJa": "受付",
+          "speakerEn": "Receptionist",
+          "speakerKo": "접수 직원",
+          "role": "partner",
+          "japanese": "明日の午後三時にご予約されていますね。",
+          "english": "You have an appointment tomorrow at three p.m., correct?",
+          "korean": "내일 오후 3시에 예약되어 있으시죠?"
+        },
+        {
+          "id": "r79-dialogue-07-t2",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_branch",
+          "japanese": "明日は大学の授業があるので、行けません。",
+          "english": "I can't come tomorrow because I have class.",
+          "korean": "내일은 대학 수업이 있어서 갈 수 없습니다.",
+          "branchPromptEn": "Explain why you cannot come tomorrow.",
+          "branchPromptKo": "내일 올 수 없는 이유를 설명하세요.",
+          "branches": [
+            {
+              "id": "r79-dialogue-07-t2-b1",
+              "labelJa": "明日は大学の授業があるので、行けません。",
+              "labelEn": "I can't come tomorrow because I have class.",
+              "labelKo": "내일은 대학 수업이 있어서 갈 수 없습니다.",
+              "appropriateness": "natural",
+              "replySpeakerJa": "受付",
+              "replyJa": "それでは、別の日はいかがですか。",
+              "replyEn": "Then how about another day?",
+              "replyKo": "그럼 다른 날은 어떠세요?",
+              "feedbackEn": "ので connects the reason politely.",
+              "feedbackKo": "ので로 이유를 정중하게 연결합니다."
+            },
+            {
+              "id": "r79-dialogue-07-t2-b2",
+              "labelJa": "明日は大学の授業があるので、行きます。",
+              "labelEn": "I'll come because I have class.",
+              "labelKo": "내일 대학 수업이 있어서 가겠습니다.",
+              "appropriateness": "off_context",
+              "replySpeakerJa": "受付",
+              "replyJa": "明日はお越しになれますか。",
+              "replyEn": "Can you come tomorrow?",
+              "replyKo": "내일 오실 수 있나요?",
+              "feedbackEn": "行きます contradicts your inability to attend.",
+              "feedbackKo": "行きます는 갈 수 없다는 상황과 반대입니다."
+            }
+          ]
+        },
+        {
+          "id": "r79-dialogue-07-t3",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_produce",
+          "japanese": "金曜日に変更できますか。",
+          "english": "Can I change it to Friday?",
+          "korean": "금요일로 변경할 수 있을까요?",
+          "productionPromptEn": "Ask to change the appointment to Friday.",
+          "productionPromptKo": "예약을 금요일로 변경할 수 있는지 물어보세요.",
+          "constraintsEn": "Use a polite request or potential form.",
+          "constraintsKo": "정중한 부탁 또는 가능형을 사용하세요.",
+          "expectedAnswers": [
+            "金曜日に変更できますか。"
+          ],
+          "modelAnswerJa": "金曜日に変更できますか。",
+          "modelAnswerEn": "Can I change it to Friday?",
+          "modelAnswerKo": "금요일로 변경할 수 있을까요?",
+          "rubricEn": [
+            "Use a polite request or potential form."
+          ],
+          "rubricKo": [
+            "정중한 부탁 또는 가능형을 사용하세요."
+          ]
+        },
+        {
+          "id": "r79-dialogue-07-t4",
+          "speakerJa": "受付",
+          "speakerEn": "Receptionist",
+          "speakerKo": "접수 직원",
+          "role": "partner",
+          "japanese": "金曜日の午前十一時なら空いています。",
+          "english": "Friday at eleven a.m. is available.",
+          "korean": "금요일 오전 11시는 비어 있습니다."
+        },
+        {
+          "id": "r79-dialogue-07-t5",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_produce",
+          "japanese": "金曜日の十一時でお願いします。ありがとうございます。",
+          "english": "Friday at eleven, please. Thank you.",
+          "korean": "금요일 11시로 부탁합니다. 감사합니다.",
+          "productionPromptEn": "Accept Friday at eleven and thank them.",
+          "productionPromptKo": "금요일 11시로 수락하고 감사하세요.",
+          "constraintsEn": "Confirm the day and time.",
+          "constraintsKo": "요일과 시간을 확인하세요.",
+          "expectedAnswers": [
+            "金曜日の十一時でお願いします。ありがとうございます。"
+          ],
+          "modelAnswerJa": "金曜日の十一時でお願いします。ありがとうございます。",
+          "modelAnswerEn": "Friday at eleven, please. Thank you.",
+          "modelAnswerKo": "금요일 11시로 부탁합니다. 감사합니다.",
+          "rubricEn": [
+            "Confirm the day and time."
+          ],
+          "rubricKo": [
+            "요일과 시간을 확인하세요."
+          ]
+        }
+      ],
+      "provenance": "bunsho_r79_supplementary"
+    },
+    "de": {
+      "titleDe": "Einen Termin verschieben",
+      "settingDe": "Wegen der Universität kannst du den morgigen Termin nicht wahrnehmen.",
+      "turnsDe": {
+        "r79-dialogue-07-t1": {
+          "speakerDe": "Empfang",
+          "partnerDe": "Sie haben morgen um 15 Uhr einen Termin, richtig?"
+        },
+        "r79-dialogue-07-t2": {
+          "speakerDe": "Du",
+          "promptDe": "Erkläre, warum du morgen nicht kommen kannst.",
+          "branchLabelsDe": {
+            "r79-dialogue-07-t2-b1": "Ich kann morgen wegen des Uni-Unterrichts nicht kommen.",
+            "r79-dialogue-07-t2-b2": "Ich komme, weil ich Unterricht habe."
+          },
+          "branchRepliesDe": {
+            "r79-dialogue-07-t2-b1": "Wie wäre es dann mit einem anderen Tag?",
+            "r79-dialogue-07-t2-b2": "Können Sie morgen kommen?"
+          },
+          "branchFeedbackDe": {
+            "r79-dialogue-07-t2-b1": "ので verbindet den Grund höflich.",
+            "r79-dialogue-07-t2-b2": "行きます widerspricht deiner Verhinderung."
+          }
+        },
+        "r79-dialogue-07-t3": {
+          "speakerDe": "Du",
+          "promptDe": "Bitte um Verschiebung auf Freitag.",
+          "constraintsDe": "Verwende eine höfliche Bitte oder Potentialform.",
+          "modelAnswerDe": "Kann ich den Termin auf Freitag verschieben?",
+          "rubricDe": [
+            "Verwende eine höfliche Bitte oder Potentialform."
+          ]
+        },
+        "r79-dialogue-07-t4": {
+          "speakerDe": "Empfang",
+          "partnerDe": "Freitag um elf Uhr ist noch frei."
+        },
+        "r79-dialogue-07-t5": {
+          "speakerDe": "Du",
+          "promptDe": "Nimm Freitag um elf an und bedanke dich.",
+          "constraintsDe": "Bestätige Tag und Uhrzeit.",
+          "modelAnswerDe": "Freitag um elf bitte. Vielen Dank.",
+          "rubricDe": [
+            "Bestätige Tag und Uhrzeit."
+          ]
+        }
+      }
+    }
+  },
+  {
+    "scenario": {
+      "id": "r79-dialogue-08",
+      "level": "A2.2",
+      "unitId": "a22-u11",
+      "titleJa": "忘れ物の相談",
+      "titleEn": "Reporting a forgotten item",
+      "titleKo": "분실물 문의",
+      "settingEn": "You left your wallet at a café and are calling the shop.",
+      "settingKo": "카페에 지갑을 두고 와서 가게에 전화합니다.",
+      "register": "polite",
+      "targetIds": [
+        "G120"
+      ],
+      "turns": [
+        {
+          "id": "r79-dialogue-08-t1",
+          "speakerJa": "店員",
+          "speakerEn": "Staff member",
+          "speakerKo": "점원",
+          "role": "partner",
+          "japanese": "はい、カフェさくらです。",
+          "english": "Hello, Café Sakura.",
+          "korean": "네, 카페 사쿠라입니다."
+        },
+        {
+          "id": "r79-dialogue-08-t2",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_branch",
+          "japanese": "財布を忘れてしまったんですが。",
+          "english": "I'm afraid I left my wallet there.",
+          "korean": "지갑을 두고 왔는데요.",
+          "branchPromptEn": "Explain that you accidentally left your wallet there.",
+          "branchPromptKo": "실수로 지갑을 두고 왔다고 설명하세요.",
+          "branches": [
+            {
+              "id": "r79-dialogue-08-t2-b1",
+              "labelJa": "財布を忘れてしまったんですが。",
+              "labelEn": "I'm afraid I left my wallet there.",
+              "labelKo": "지갑을 두고 왔는데요.",
+              "appropriateness": "natural",
+              "replySpeakerJa": "店員",
+              "replyJa": "どんな財布ですか。",
+              "replyEn": "What does it look like?",
+              "replyKo": "어떤 지갑인가요?",
+              "feedbackEn": "てしまう conveys the unintended mistake.",
+              "feedbackKo": "てしまう는 의도하지 않은 실수를 나타냅니다."
+            },
+            {
+              "id": "r79-dialogue-08-t2-b2",
+              "labelJa": "財布を忘れておいたんですが。",
+              "labelEn": "I left my wallet there deliberately in advance.",
+              "labelKo": "지갑을 미리 두고 왔는데요.",
+              "appropriateness": "off_context",
+              "replySpeakerJa": "店員",
+              "replyJa": "お忘れ物ですか。",
+              "replyEn": "Is this a lost item?",
+              "replyKo": "분실물인가요?",
+              "feedbackEn": "ておく suggests deliberate preparation, unlike your accident.",
+              "feedbackKo": "ておく는 미리 의도적으로 해 놓는 행동입니다."
+            }
+          ]
+        },
+        {
+          "id": "r79-dialogue-08-t3",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_produce",
+          "japanese": "小さい黒い財布です。",
+          "english": "It's a small black wallet.",
+          "korean": "작고 검은 지갑입니다.",
+          "productionPromptEn": "Describe your wallet as small and black.",
+          "productionPromptKo": "작고 검은 지갑이라고 설명하세요.",
+          "constraintsEn": "Use adjectives before the noun.",
+          "constraintsKo": "명사 앞에 형용사를 쓰세요.",
+          "expectedAnswers": [
+            "小さい黒い財布です。"
+          ],
+          "modelAnswerJa": "小さい黒い財布です。",
+          "modelAnswerEn": "It's a small black wallet.",
+          "modelAnswerKo": "작고 검은 지갑입니다.",
+          "rubricEn": [
+            "Use adjectives before the noun."
+          ],
+          "rubricKo": [
+            "명사 앞에 형용사를 쓰세요."
+          ]
+        },
+        {
+          "id": "r79-dialogue-08-t4",
+          "speakerJa": "店員",
+          "speakerEn": "Staff member",
+          "speakerKo": "점원",
+          "role": "partner",
+          "japanese": "黒い財布が一つ届いています。",
+          "english": "One black wallet has been handed in.",
+          "korean": "검은 지갑 하나가 들어와 있습니다."
+        },
+        {
+          "id": "r79-dialogue-08-t5",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_produce",
+          "japanese": "今晩、取りに行ってもいいですか。",
+          "english": "May I come to pick it up tonight?",
+          "korean": "오늘 저녁에 찾으러 가도 될까요?",
+          "productionPromptEn": "Ask if you can pick it up this evening.",
+          "productionPromptKo": "오늘 저녁에 찾으러 가도 되는지 물어보세요.",
+          "constraintsEn": "Use 取りに行く and permission.",
+          "constraintsKo": "取りに行く와 허가 표현을 쓰세요.",
+          "expectedAnswers": [
+            "今晩、取りに行ってもいいですか。"
+          ],
+          "modelAnswerJa": "今晩、取りに行ってもいいですか。",
+          "modelAnswerEn": "May I come to pick it up tonight?",
+          "modelAnswerKo": "오늘 저녁에 찾으러 가도 될까요?",
+          "rubricEn": [
+            "Use 取りに行く and permission."
+          ],
+          "rubricKo": [
+            "取りに行く와 허가 표현을 쓰세요."
+          ]
+        }
+      ],
+      "provenance": "bunsho_r79_supplementary"
+    },
+    "de": {
+      "titleDe": "Nach einem vergessenen Gegenstand fragen",
+      "settingDe": "Du hast deine Geldbörse im Café vergessen und rufst an.",
+      "turnsDe": {
+        "r79-dialogue-08-t1": {
+          "speakerDe": "Servicekraft",
+          "partnerDe": "Hallo, Café Sakura."
+        },
+        "r79-dialogue-08-t2": {
+          "speakerDe": "Du",
+          "promptDe": "Erkläre, dass du versehentlich deine Geldbörse vergessen hast.",
+          "branchLabelsDe": {
+            "r79-dialogue-08-t2-b1": "Ich habe leider meine Geldbörse vergessen.",
+            "r79-dialogue-08-t2-b2": "Ich habe die Geldbörse absichtlich dort gelassen."
+          },
+          "branchRepliesDe": {
+            "r79-dialogue-08-t2-b1": "Wie sieht sie aus?",
+            "r79-dialogue-08-t2-b2": "Ist es ein verlorener Gegenstand?"
+          },
+          "branchFeedbackDe": {
+            "r79-dialogue-08-t2-b1": "てしまう drückt das unbeabsichtigte Missgeschick aus.",
+            "r79-dialogue-08-t2-b2": "ておく bezeichnet bewusste Vorbereitung, keinen Unfall."
+          }
+        },
+        "r79-dialogue-08-t3": {
+          "speakerDe": "Du",
+          "promptDe": "Beschreibe die Geldbörse als klein und schwarz.",
+          "constraintsDe": "Verwende Adjektive vor dem Nomen.",
+          "modelAnswerDe": "Es ist eine kleine schwarze Geldbörse.",
+          "rubricDe": [
+            "Verwende Adjektive vor dem Nomen."
+          ]
+        },
+        "r79-dialogue-08-t4": {
+          "speakerDe": "Servicekraft",
+          "partnerDe": "Eine schwarze Geldbörse wurde abgegeben."
+        },
+        "r79-dialogue-08-t5": {
+          "speakerDe": "Du",
+          "promptDe": "Frage, ob du sie heute Abend abholen kannst.",
+          "constraintsDe": "Verwende 取りに行く und eine Erlaubnisfrage.",
+          "modelAnswerDe": "Darf ich sie heute Abend abholen?",
+          "rubricDe": [
+            "Verwende 取りに行く und eine Erlaubnisfrage."
+          ]
+        }
+      }
+    }
+  },
+  {
+    "scenario": {
+      "id": "r79-dialogue-09",
+      "level": "B1.1",
+      "unitId": "b11-u07",
+      "titleJa": "引っ越しのお礼",
+      "titleEn": "Thanking a friend for moving help",
+      "titleKo": "이사 도움에 감사",
+      "settingEn": "A colleague helped you move. You want to show gratitude and offer lunch.",
+      "settingKo": "동료가 이사를 도와줬습니다. 감사하고 점심을 대접하려 합니다.",
+      "register": "polite",
+      "targetIds": [
+        "G152"
+      ],
+      "turns": [
+        {
+          "id": "r79-dialogue-09-t1",
+          "speakerJa": "同僚",
+          "speakerEn": "Colleague",
+          "speakerKo": "동료",
+          "role": "partner",
+          "japanese": "引っ越しは無事に終わりましたか。",
+          "english": "Did the move go well?",
+          "korean": "이사 잘 끝났나요?"
+        },
+        {
+          "id": "r79-dialogue-09-t2",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_branch",
+          "japanese": "手伝ってもらって、本当に助かりました。",
+          "english": "Your help really saved me.",
+          "korean": "도와주셔서 정말 도움이 됐어요.",
+          "branchPromptEn": "Acknowledge the help you received.",
+          "branchPromptKo": "받은 도움을 인정하고 감사하세요.",
+          "branches": [
+            {
+              "id": "r79-dialogue-09-t2-b1",
+              "labelJa": "手伝ってもらって、本当に助かりました。",
+              "labelEn": "Your help really saved me.",
+              "labelKo": "도와주셔서 정말 도움이 됐어요.",
+              "appropriateness": "natural",
+              "replySpeakerJa": "同僚",
+              "replyJa": "それはよかったです。",
+              "replyEn": "I'm glad to hear that.",
+              "replyKo": "다행입니다.",
+              "feedbackEn": "てもらう takes the receiver's perspective.",
+              "feedbackKo": "てもらう는 도움을 받은 사람의 관점입니다."
+            },
+            {
+              "id": "r79-dialogue-09-t2-b2",
+              "labelJa": "手伝ってあげて、助かりました。",
+              "labelEn": "I helped you, so I was relieved.",
+              "labelKo": "제가 도와줘서 도움이 됐어요.",
+              "appropriateness": "off_context",
+              "replySpeakerJa": "同僚",
+              "replyJa": "私が手伝ったんですよね。",
+              "replyEn": "I was the one who helped, right?",
+              "replyKo": "제가 도와드린 거죠?",
+              "feedbackEn": "てあげる reverses who helped whom.",
+              "feedbackKo": "てあげる는 도움의 방향을 반대로 바꿉니다."
+            }
+          ]
+        },
+        {
+          "id": "r79-dialogue-09-t3",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_produce",
+          "japanese": "お礼に、今度お昼をごちそうさせてください。",
+          "english": "Let me treat you to lunch as thanks.",
+          "korean": "감사의 뜻으로 다음에 점심을 대접하게 해 주세요.",
+          "productionPromptEn": "Thank them and offer to buy lunch.",
+          "productionPromptKo": "감사하고 점심을 사겠다고 제안하세요.",
+          "constraintsEn": "Use お礼 and a polite invitation.",
+          "constraintsKo": "お礼와 정중한 권유를 쓰세요.",
+          "expectedAnswers": [
+            "お礼に、今度お昼をごちそうさせてください。"
+          ],
+          "modelAnswerJa": "お礼に、今度お昼をごちそうさせてください。",
+          "modelAnswerEn": "Let me treat you to lunch as thanks.",
+          "modelAnswerKo": "감사의 뜻으로 다음에 점심을 대접하게 해 주세요.",
+          "rubricEn": [
+            "Use お礼 and a polite invitation."
+          ],
+          "rubricKo": [
+            "お礼와 정중한 권유를 쓰세요."
+          ]
+        },
+        {
+          "id": "r79-dialogue-09-t4",
+          "speakerJa": "同僚",
+          "speakerEn": "Colleague",
+          "speakerKo": "동료",
+          "role": "partner",
+          "japanese": "ありがとうございます。来週なら時間があります。",
+          "english": "Thank you. I have time next week.",
+          "korean": "감사합니다. 다음 주라면 시간이 있어요."
+        },
+        {
+          "id": "r79-dialogue-09-t5",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_produce",
+          "japanese": "火曜日はどうですか。",
+          "english": "How about Tuesday?",
+          "korean": "화요일은 어떠세요?",
+          "productionPromptEn": "Ask whether Tuesday would work.",
+          "productionPromptKo": "화요일이 괜찮은지 물어보세요.",
+          "constraintsEn": "Use 〜はどうですか.",
+          "constraintsKo": "〜はどうですか를 쓰세요.",
+          "expectedAnswers": [
+            "火曜日はどうですか。"
+          ],
+          "modelAnswerJa": "火曜日はどうですか。",
+          "modelAnswerEn": "How about Tuesday?",
+          "modelAnswerKo": "화요일은 어떠세요?",
+          "rubricEn": [
+            "Use 〜はどうですか."
+          ],
+          "rubricKo": [
+            "〜はどうですか를 쓰세요."
+          ]
+        }
+      ],
+      "provenance": "bunsho_r79_supplementary"
+    },
+    "de": {
+      "titleDe": "Dank für Umzugshilfe",
+      "settingDe": "Ein Kollege hat dir beim Umzug geholfen. Du möchtest danken und Mittagessen anbieten.",
+      "turnsDe": {
+        "r79-dialogue-09-t1": {
+          "speakerDe": "Kollege",
+          "partnerDe": "Ist der Umzug gut gelaufen?"
+        },
+        "r79-dialogue-09-t2": {
+          "speakerDe": "Du",
+          "promptDe": "Erwähne die erhaltene Hilfe.",
+          "branchLabelsDe": {
+            "r79-dialogue-09-t2-b1": "Ihre Hilfe hat mir wirklich sehr geholfen.",
+            "r79-dialogue-09-t2-b2": "Ich habe Ihnen geholfen und war erleichtert."
+          },
+          "branchRepliesDe": {
+            "r79-dialogue-09-t2-b1": "Das freut mich.",
+            "r79-dialogue-09-t2-b2": "Ich habe doch geholfen, oder?"
+          },
+          "branchFeedbackDe": {
+            "r79-dialogue-09-t2-b1": "てもらう nimmt die Perspektive des Empfängers ein.",
+            "r79-dialogue-09-t2-b2": "てあげる kehrt die Richtung der Hilfe um."
+          }
+        },
+        "r79-dialogue-09-t3": {
+          "speakerDe": "Du",
+          "promptDe": "Bedanke dich und biete an, das Mittagessen zu bezahlen.",
+          "constraintsDe": "Verwende お礼 und eine höfliche Einladung.",
+          "modelAnswerDe": "Lassen Sie mich als Dank das nächste Mal zum Mittagessen einladen.",
+          "rubricDe": [
+            "Verwende お礼 und eine höfliche Einladung."
+          ]
+        },
+        "r79-dialogue-09-t4": {
+          "speakerDe": "Kollege",
+          "partnerDe": "Danke. Nächste Woche habe ich Zeit."
+        },
+        "r79-dialogue-09-t5": {
+          "speakerDe": "Du",
+          "promptDe": "Frage, ob Dienstag passt.",
+          "constraintsDe": "Verwende 〜はどうですか.",
+          "modelAnswerDe": "Wie wäre Dienstag?",
+          "rubricDe": [
+            "Verwende 〜はどうですか."
+          ]
+        }
+      }
+    }
+  },
+  {
+    "scenario": {
+      "id": "r79-dialogue-10",
+      "level": "B1.1",
+      "unitId": "b11-u10",
+      "titleJa": "イベントの情報",
+      "titleEn": "Sharing event information",
+      "titleKo": "행사 정보 전달",
+      "settingEn": "You heard from an organizer that an outdoor event was moved indoors. Tell a friend.",
+      "settingKo": "주최자에게 야외 행사가 실내로 옮겨졌다고 들었습니다. 친구에게 알려 주세요.",
+      "register": "polite",
+      "targetIds": [
+        "G162"
+      ],
+      "turns": [
+        {
+          "id": "r79-dialogue-10-t1",
+          "speakerJa": "友達",
+          "speakerEn": "Friend",
+          "speakerKo": "친구",
+          "role": "partner",
+          "japanese": "明日のイベント、外でやるんですか。",
+          "english": "Will tomorrow's event be held outside?",
+          "korean": "내일 행사는 밖에서 하나요?"
+        },
+        {
+          "id": "r79-dialogue-10-t2",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_branch",
+          "japanese": "主催者によると、室内で行うそうです。",
+          "english": "According to the organizer, it will be indoors.",
+          "korean": "주최자에 따르면 실내에서 진행한대요.",
+          "branchPromptEn": "Relay what the organizer told you.",
+          "branchPromptKo": "주최자에게 들은 정보를 전달하세요.",
+          "branches": [
+            {
+              "id": "r79-dialogue-10-t2-b1",
+              "labelJa": "主催者によると、室内で行うそうです。",
+              "labelEn": "According to the organizer, it will be indoors.",
+              "labelKo": "주최자에 따르면 실내에서 진행한대요.",
+              "appropriateness": "natural",
+              "replySpeakerJa": "友達",
+              "replyJa": "そうなんですね。場所は同じですか。",
+              "replyEn": "I see. Is the location the same?",
+              "replyKo": "그렇군요. 장소는 같은가요?",
+              "feedbackEn": "Plain form + そうです reports hearsay.",
+              "feedbackKo": "보통체 + そうです는 들은 내용을 전달합니다."
+            },
+            {
+              "id": "r79-dialogue-10-t2-b2",
+              "labelJa": "室内で行いそうです。",
+              "labelEn": "It looks like they'll hold it indoors.",
+              "labelKo": "실내에서 할 것 같아요.",
+              "appropriateness": "off_context",
+              "replySpeakerJa": "友達",
+              "replyJa": "まだ決まっていないんですか。",
+              "replyEn": "Has it not been decided yet?",
+              "replyKo": "아직 결정되지 않았나요?",
+              "feedbackEn": "Stem + そう expresses appearance, not confirmed hearsay.",
+              "feedbackKo": "어간 + そう는 전언이 아니라 추측을 나타냅니다."
+            }
+          ]
+        },
+        {
+          "id": "r79-dialogue-10-t3",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_produce",
+          "japanese": "室内で行うことは決まったそうですが、部屋はまだ聞いていません。",
+          "english": "I hear it is definitely indoors, but I haven't heard which room.",
+          "korean": "실내 진행은 결정됐다고 하지만 방은 아직 못 들었어요.",
+          "productionPromptEn": "Explain that it is confirmed, but you haven't heard the exact room.",
+          "productionPromptKo": "확정되었지만 정확한 방은 듣지 못했다고 말하세요.",
+          "constraintsEn": "Separate what is known from what is unknown.",
+          "constraintsKo": "아는 사실과 모르는 사실을 구분하세요.",
+          "expectedAnswers": [
+            "室内で行うことは決まったそうですが、部屋はまだ聞いていません。"
+          ],
+          "modelAnswerJa": "室内で行うことは決まったそうですが、部屋はまだ聞いていません。",
+          "modelAnswerEn": "I hear it is definitely indoors, but I haven't heard which room.",
+          "modelAnswerKo": "실내 진행은 결정됐다고 하지만 방은 아직 못 들었어요.",
+          "rubricEn": [
+            "Separate what is known from what is unknown."
+          ],
+          "rubricKo": [
+            "아는 사실과 모르는 사실을 구분하세요."
+          ]
+        },
+        {
+          "id": "r79-dialogue-10-t4",
+          "speakerJa": "友達",
+          "speakerEn": "Friend",
+          "speakerKo": "친구",
+          "role": "partner",
+          "japanese": "分かったら教えてください。",
+          "english": "Please tell me when you find out.",
+          "korean": "알게 되면 알려 주세요."
+        },
+        {
+          "id": "r79-dialogue-10-t5",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_produce",
+          "japanese": "確認できたら、連絡します。",
+          "english": "I'll contact you when I can confirm it.",
+          "korean": "확인되면 연락할게요.",
+          "productionPromptEn": "Promise to message them when you have confirmation.",
+          "productionPromptKo": "확인되면 메시지를 보내겠다고 약속하세요.",
+          "constraintsEn": "Use たら or a similar time condition.",
+          "constraintsKo": "たら 등의 시간 조건을 쓰세요.",
+          "expectedAnswers": [
+            "確認できたら、連絡します。"
+          ],
+          "modelAnswerJa": "確認できたら、連絡します。",
+          "modelAnswerEn": "I'll contact you when I can confirm it.",
+          "modelAnswerKo": "확인되면 연락할게요.",
+          "rubricEn": [
+            "Use たら or a similar time condition."
+          ],
+          "rubricKo": [
+            "たら 등의 시간 조건을 쓰세요."
+          ]
+        }
+      ],
+      "provenance": "bunsho_r79_supplementary"
+    },
+    "de": {
+      "titleDe": "Veranstaltungsinformationen weitergeben",
+      "settingDe": "Du hast vom Veranstalter gehört, dass ein Freiluft-Event nach drinnen verlegt wurde. Informiere einen Freund.",
+      "turnsDe": {
+        "r79-dialogue-10-t1": {
+          "speakerDe": "Freund",
+          "partnerDe": "Findet die Veranstaltung morgen draußen statt?"
+        },
+        "r79-dialogue-10-t2": {
+          "speakerDe": "Du",
+          "promptDe": "Gib die Information des Veranstalters weiter.",
+          "branchLabelsDe": {
+            "r79-dialogue-10-t2-b1": "Laut Veranstalter findet sie drinnen statt.",
+            "r79-dialogue-10-t2-b2": "Es sieht so aus, als würde sie drinnen stattfinden."
+          },
+          "branchRepliesDe": {
+            "r79-dialogue-10-t2-b1": "Verstehe. Ist der Ort derselbe?",
+            "r79-dialogue-10-t2-b2": "Ist es noch nicht entschieden?"
+          },
+          "branchFeedbackDe": {
+            "r79-dialogue-10-t2-b1": "Einfache Form + そうです gibt Gehörtes wieder.",
+            "r79-dialogue-10-t2-b2": "Stamm + そう bezeichnet einen Eindruck, kein Hörensagen."
+          }
+        },
+        "r79-dialogue-10-t3": {
+          "speakerDe": "Du",
+          "promptDe": "Erkläre, dass es feststeht, du aber den genauen Raum nicht kennst.",
+          "constraintsDe": "Trenne Bekanntes von Unbekanntem.",
+          "modelAnswerDe": "Es steht wohl fest, dass sie drinnen stattfindet, aber den Raum kenne ich noch nicht.",
+          "rubricDe": [
+            "Trenne Bekanntes von Unbekanntem."
+          ]
+        },
+        "r79-dialogue-10-t4": {
+          "speakerDe": "Freund",
+          "partnerDe": "Sag mir bitte Bescheid, wenn du es weißt."
+        },
+        "r79-dialogue-10-t5": {
+          "speakerDe": "Du",
+          "promptDe": "Versprich, nach der Bestätigung eine Nachricht zu schicken.",
+          "constraintsDe": "Verwende たら oder eine ähnliche Zeitbedingung.",
+          "modelAnswerDe": "Ich melde mich, wenn ich es bestätigt habe.",
+          "rubricDe": [
+            "Verwende たら oder eine ähnliche Zeitbedingung."
+          ]
+        }
+      }
+    }
+  },
+  {
+    "scenario": {
+      "id": "r79-dialogue-11",
+      "level": "B1.2",
+      "unitId": "b12-u03",
+      "titleJa": "締め切りを逃した",
+      "titleEn": "Discussing a missed deadline",
+      "titleKo": "마감일을 놓쳤을 때",
+      "settingEn": "You missed an application deadline and want to express regret and plan for next time.",
+      "settingKo": "신청 마감일을 놓쳐 후회하고 다음번 계획을 세우려 합니다.",
+      "register": "polite",
+      "targetIds": [
+        "G186"
+      ],
+      "turns": [
+        {
+          "id": "r79-dialogue-11-t1",
+          "speakerJa": "同級生",
+          "speakerEn": "Classmate",
+          "speakerKo": "동기",
+          "role": "partner",
+          "japanese": "申し込み、間に合いましたか。",
+          "english": "Did you submit your application in time?",
+          "korean": "신청 제때 하셨어요?"
+        },
+        {
+          "id": "r79-dialogue-11-t2",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_branch",
+          "japanese": "もっと早く日付を確認すればよかったです。",
+          "english": "I should have checked the date earlier.",
+          "korean": "날짜를 더 일찍 확인했으면 좋았을 텐데요.",
+          "branchPromptEn": "Express regret about not checking the date sooner.",
+          "branchPromptKo": "날짜를 더 일찍 확인하지 않은 것을 후회하세요.",
+          "branches": [
+            {
+              "id": "r79-dialogue-11-t2-b1",
+              "labelJa": "もっと早く日付を確認すればよかったです。",
+              "labelEn": "I should have checked the date earlier.",
+              "labelKo": "날짜를 더 일찍 확인했으면 좋았을 텐데요.",
+              "appropriateness": "natural",
+              "replySpeakerJa": "同級生",
+              "replyJa": "残念でしたね。",
+              "replyEn": "That's unfortunate.",
+              "replyKo": "아쉽네요.",
+              "feedbackEn": "ばよかった expresses regret about the past.",
+              "feedbackKo": "ばよかった는 과거에 대한 후회 표현입니다."
+            },
+            {
+              "id": "r79-dialogue-11-t2-b2",
+              "labelJa": "もっと早く日付を確認すればいいです。",
+              "labelEn": "It's enough to check the date earlier.",
+              "labelKo": "날짜를 더 일찍 확인하면 됩니다.",
+              "appropriateness": "off_context",
+              "replySpeakerJa": "同級生",
+              "replyJa": "もう締め切りは過ぎたんですよね。",
+              "replyEn": "The deadline has already passed, right?",
+              "replyKo": "이미 마감일이 지났잖아요.",
+              "feedbackEn": "ばいい gives current advice, not past regret.",
+              "feedbackKo": "ばいい는 현재의 조언이지 과거의 후회가 아닙니다."
+            }
+          ]
+        },
+        {
+          "id": "r79-dialogue-11-t3",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_produce",
+          "japanese": "リマインダーも設定しておけばよかったです。",
+          "english": "I should have set a reminder too.",
+          "korean": "알림도 설정해 두었으면 좋았을 텐데요.",
+          "productionPromptEn": "Say you should also have set a reminder.",
+          "productionPromptKo": "알림도 설정했어야 했다고 말하세요.",
+          "constraintsEn": "Use ばよかった.",
+          "constraintsKo": "ばよかった를 사용하세요.",
+          "expectedAnswers": [
+            "リマインダーも設定しておけばよかったです。"
+          ],
+          "modelAnswerJa": "リマインダーも設定しておけばよかったです。",
+          "modelAnswerEn": "I should have set a reminder too.",
+          "modelAnswerKo": "알림도 설정해 두었으면 좋았을 텐데요.",
+          "rubricEn": [
+            "Use ばよかった."
+          ],
+          "rubricKo": [
+            "ばよかった를 사용하세요."
+          ]
+        },
+        {
+          "id": "r79-dialogue-11-t4",
+          "speakerJa": "同級生",
+          "speakerEn": "Classmate",
+          "speakerKo": "동기",
+          "role": "partner",
+          "japanese": "次回はどうしますか。",
+          "english": "What will you do next time?",
+          "korean": "다음번에는 어떻게 하실 건가요?"
+        },
+        {
+          "id": "r79-dialogue-11-t5",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_produce",
+          "japanese": "これからは締め切りをカレンダーに入れることにしました。",
+          "english": "I've decided to put deadlines in my calendar from now on.",
+          "korean": "앞으로 마감일을 달력에 넣기로 했습니다.",
+          "productionPromptEn": "Say you have decided to put deadlines in your calendar.",
+          "productionPromptKo": "마감일을 달력에 적기로 했다고 말하세요.",
+          "constraintsEn": "Use ことにしました.",
+          "constraintsKo": "ことにしました를 쓰세요.",
+          "expectedAnswers": [
+            "これからは締め切りをカレンダーに入れることにしました。"
+          ],
+          "modelAnswerJa": "これからは締め切りをカレンダーに入れることにしました。",
+          "modelAnswerEn": "I've decided to put deadlines in my calendar from now on.",
+          "modelAnswerKo": "앞으로 마감일을 달력에 넣기로 했습니다.",
+          "rubricEn": [
+            "Use ことにしました."
+          ],
+          "rubricKo": [
+            "ことにしました를 쓰세요."
+          ]
+        }
+      ],
+      "provenance": "bunsho_r79_supplementary"
+    },
+    "de": {
+      "titleDe": "Eine verpasste Frist besprechen",
+      "settingDe": "Du hast eine Bewerbungsfrist verpasst und möchtest daraus lernen.",
+      "turnsDe": {
+        "r79-dialogue-11-t1": {
+          "speakerDe": "Mitstudent",
+          "partnerDe": "Hast du die Bewerbung rechtzeitig eingereicht?"
+        },
+        "r79-dialogue-11-t2": {
+          "speakerDe": "Du",
+          "promptDe": "Bedauere, das Datum nicht früher geprüft zu haben.",
+          "branchLabelsDe": {
+            "r79-dialogue-11-t2-b1": "Ich hätte das Datum früher prüfen sollen.",
+            "r79-dialogue-11-t2-b2": "Es reicht, das Datum früher zu prüfen."
+          },
+          "branchRepliesDe": {
+            "r79-dialogue-11-t2-b1": "Schade.",
+            "r79-dialogue-11-t2-b2": "Die Frist ist doch schon vorbei, oder?"
+          },
+          "branchFeedbackDe": {
+            "r79-dialogue-11-t2-b1": "ばよかった drückt Bedauern über die Vergangenheit aus.",
+            "r79-dialogue-11-t2-b2": "ばいい gibt einen Rat, kein Bedauern."
+          }
+        },
+        "r79-dialogue-11-t3": {
+          "speakerDe": "Du",
+          "promptDe": "Sage, du hättest auch eine Erinnerung einstellen sollen.",
+          "constraintsDe": "Verwende ばよかった.",
+          "modelAnswerDe": "Ich hätte auch eine Erinnerung einstellen sollen.",
+          "rubricDe": [
+            "Verwende ばよかった."
+          ]
+        },
+        "r79-dialogue-11-t4": {
+          "speakerDe": "Mitstudent",
+          "partnerDe": "Was machst du beim nächsten Mal?"
+        },
+        "r79-dialogue-11-t5": {
+          "speakerDe": "Du",
+          "promptDe": "Sage, du hast beschlossen, Fristen in den Kalender einzutragen.",
+          "constraintsDe": "Verwende ことにしました.",
+          "modelAnswerDe": "Ich habe beschlossen, Fristen künftig in den Kalender einzutragen.",
+          "rubricDe": [
+            "Verwende ことにしました."
+          ]
+        }
+      }
+    }
+  },
+  {
+    "scenario": {
+      "id": "r79-dialogue-12",
+      "level": "B1.2",
+      "unitId": "b12-u06",
+      "titleJa": "受け取った商品の問題",
+      "titleEn": "Discussing a delivery problem",
+      "titleKo": "배송 상품 문제",
+      "settingEn": "You ordered blue shoes but received black ones. Contact customer service politely.",
+      "settingKo": "파란 신발을 주문했지만 검은 신발을 받았습니다. 정중하게 고객센터에 연락하세요.",
+      "register": "polite",
+      "targetIds": [
+        "G196"
+      ],
+      "turns": [
+        {
+          "id": "r79-dialogue-12-t1",
+          "speakerJa": "担当者",
+          "speakerEn": "Support agent",
+          "speakerKo": "담당자",
+          "role": "partner",
+          "japanese": "お問い合わせありがとうございます。ご注文の商品についてでしょうか。",
+          "english": "Thank you for contacting us. Is it about your order?",
+          "korean": "문의 감사합니다. 주문 상품에 관한 건가요?"
+        },
+        {
+          "id": "r79-dialogue-12-t2",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_branch",
+          "japanese": "青い靴を注文したのに、黒い靴が届きました。",
+          "english": "Although I ordered blue shoes, black ones arrived.",
+          "korean": "파란 신발을 주문했는데 검은 신발이 왔습니다.",
+          "branchPromptEn": "Describe the unexpected result.",
+          "branchPromptKo": "예상과 다른 결과를 설명하세요.",
+          "branches": [
+            {
+              "id": "r79-dialogue-12-t2-b1",
+              "labelJa": "青い靴を注文したのに、黒い靴が届きました。",
+              "labelEn": "Although I ordered blue shoes, black ones arrived.",
+              "labelKo": "파란 신발을 주문했는데 검은 신발이 왔습니다.",
+              "appropriateness": "natural",
+              "replySpeakerJa": "担当者",
+              "replyJa": "ご迷惑をおかけしました。",
+              "replyEn": "We're sorry for the inconvenience.",
+              "replyKo": "불편을 드려 죄송합니다.",
+              "feedbackEn": "のに conveys that the outcome contradicts your expectation.",
+              "feedbackKo": "のに는 기대와 다른 결과를 나타냅니다."
+            },
+            {
+              "id": "r79-dialogue-12-t2-b2",
+              "labelJa": "青い靴を注文したので、黒い靴が届きました。",
+              "labelEn": "Because I ordered blue shoes, black ones arrived.",
+              "labelKo": "파란 신발을 주문했기 때문에 검은 신발이 왔습니다.",
+              "appropriateness": "off_context",
+              "replySpeakerJa": "担当者",
+              "replyJa": "色が違っていたということですか。",
+              "replyEn": "Do you mean the color was wrong?",
+              "replyKo": "색상이 달랐다는 말씀이신가요?",
+              "feedbackEn": "ので signals cause rather than a contradiction.",
+              "feedbackKo": "ので는 대조가 아니라 원인을 나타냅니다."
+            }
+          ]
+        },
+        {
+          "id": "r79-dialogue-12-t3",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_produce",
+          "japanese": "青い靴に交換していただけますか。",
+          "english": "Could you exchange them for blue shoes?",
+          "korean": "파란 신발로 교환해 주실 수 있을까요?",
+          "productionPromptEn": "Politely request an exchange for the blue pair.",
+          "productionPromptKo": "파란 신발로 교환을 정중히 요청하세요.",
+          "constraintsEn": "Use 交換していただけますか or equivalent.",
+          "constraintsKo": "交換していただけますか 등의 표현을 쓰세요.",
+          "expectedAnswers": [
+            "青い靴に交換していただけますか。"
+          ],
+          "modelAnswerJa": "青い靴に交換していただけますか。",
+          "modelAnswerEn": "Could you exchange them for blue shoes?",
+          "modelAnswerKo": "파란 신발로 교환해 주실 수 있을까요?",
+          "rubricEn": [
+            "Use 交換していただけますか or equivalent."
+          ],
+          "rubricKo": [
+            "交換していただけますか 등의 표현을 쓰세요."
+          ]
+        },
+        {
+          "id": "r79-dialogue-12-t4",
+          "speakerJa": "担当者",
+          "speakerEn": "Support agent",
+          "speakerKo": "담당자",
+          "role": "partner",
+          "japanese": "交換できます。返品用の伝票をお送りします。",
+          "english": "We can exchange them. We'll send a return label.",
+          "korean": "교환 가능합니다. 반품용 송장을 보내 드리겠습니다."
+        },
+        {
+          "id": "r79-dialogue-12-t5",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_produce",
+          "japanese": "返送料は私が負担しなければなりませんか。",
+          "english": "Do I have to cover return shipping?",
+          "korean": "반품 배송비는 제가 부담해야 하나요?",
+          "productionPromptEn": "Ask whether you have to pay return shipping.",
+          "productionPromptKo": "반품 배송비를 내야 하는지 물어보세요.",
+          "constraintsEn": "Use a polite question about necessity.",
+          "constraintsKo": "필요성을 묻는 정중한 의문문을 쓰세요.",
+          "expectedAnswers": [
+            "返送料は私が負担しなければなりませんか。"
+          ],
+          "modelAnswerJa": "返送料は私が負担しなければなりませんか。",
+          "modelAnswerEn": "Do I have to cover return shipping?",
+          "modelAnswerKo": "반품 배송비는 제가 부담해야 하나요?",
+          "rubricEn": [
+            "Use a polite question about necessity."
+          ],
+          "rubricKo": [
+            "필요성을 묻는 정중한 의문문을 쓰세요."
+          ]
+        }
+      ],
+      "provenance": "bunsho_r79_supplementary"
+    },
+    "de": {
+      "titleDe": "Ein Lieferproblem klären",
+      "settingDe": "Du hast blaue Schuhe bestellt, aber schwarze erhalten. Kontaktiere höflich den Kundendienst.",
+      "turnsDe": {
+        "r79-dialogue-12-t1": {
+          "speakerDe": "Kundendienst",
+          "partnerDe": "Vielen Dank für Ihre Anfrage. Geht es um Ihre Bestellung?"
+        },
+        "r79-dialogue-12-t2": {
+          "speakerDe": "Du",
+          "promptDe": "Beschreibe das unerwartete Ergebnis.",
+          "branchLabelsDe": {
+            "r79-dialogue-12-t2-b1": "Obwohl ich blaue Schuhe bestellt habe, kamen schwarze an.",
+            "r79-dialogue-12-t2-b2": "Weil ich blaue Schuhe bestellt habe, kamen schwarze an."
+          },
+          "branchRepliesDe": {
+            "r79-dialogue-12-t2-b1": "Wir entschuldigen uns für die Unannehmlichkeiten.",
+            "r79-dialogue-12-t2-b2": "Meinen Sie, die Farbe war falsch?"
+          },
+          "branchFeedbackDe": {
+            "r79-dialogue-12-t2-b1": "のに zeigt das unerwartete Ergebnis.",
+            "r79-dialogue-12-t2-b2": "ので bezeichnet eine Ursache statt eines Widerspruchs."
+          }
+        },
+        "r79-dialogue-12-t3": {
+          "speakerDe": "Du",
+          "promptDe": "Bitte höflich um einen Umtausch gegen das blaue Paar.",
+          "constraintsDe": "Verwende 交換していただけますか oder etwas Gleichwertiges.",
+          "modelAnswerDe": "Könnten Sie sie gegen blaue Schuhe umtauschen?",
+          "rubricDe": [
+            "Verwende 交換していただけますか oder etwas Gleichwertiges."
+          ]
+        },
+        "r79-dialogue-12-t4": {
+          "speakerDe": "Kundendienst",
+          "partnerDe": "Ein Umtausch ist möglich. Wir schicken Ihnen ein Rücksendeetikett."
+        },
+        "r79-dialogue-12-t5": {
+          "speakerDe": "Du",
+          "promptDe": "Frage, ob du die Rücksendekosten tragen musst.",
+          "constraintsDe": "Verwende eine höfliche Frage nach der Verpflichtung.",
+          "modelAnswerDe": "Muss ich die Rücksendekosten tragen?",
+          "rubricDe": [
+            "Verwende eine höfliche Frage nach der Verpflichtung."
+          ]
+        }
+      }
+    }
+  },
+  {
+    "scenario": {
+      "id": "r79-dialogue-13",
+      "level": "B2.1",
+      "unitId": "b21-u05",
+      "titleJa": "研究計画の見直し",
+      "titleEn": "Revising a research plan",
+      "titleKo": "연구 계획 재검토",
+      "settingEn": "You have completed the initial survey, but not enough responses have arrived. Tell your supervisor.",
+      "settingKo": "초기 설문은 끝났지만 응답이 부족합니다. 지도교수에게 설명하세요.",
+      "register": "formal",
+      "targetIds": [
+        "G242"
+      ],
+      "turns": [
+        {
+          "id": "r79-dialogue-13-t1",
+          "speakerJa": "指導教員",
+          "speakerEn": "Supervisor",
+          "speakerKo": "지도교수",
+          "role": "partner",
+          "japanese": "調査の進捗はいかがですか。",
+          "english": "How is the survey progressing?",
+          "korean": "조사 진행 상황은 어떻습니까?"
+        },
+        {
+          "id": "r79-dialogue-13-t2",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_branch",
+          "japanese": "調査は実施したものの、回答数が足りません。",
+          "english": "Although the survey was conducted, we have too few responses.",
+          "korean": "조사는 실시했지만 응답 수가 부족합니다.",
+          "branchPromptEn": "Acknowledge progress while explaining the unresolved issue.",
+          "branchPromptKo": "진척을 인정하면서 남은 문제를 설명하세요.",
+          "branches": [
+            {
+              "id": "r79-dialogue-13-t2-b1",
+              "labelJa": "調査は実施したものの、回答数が足りません。",
+              "labelEn": "Although the survey was conducted, we have too few responses.",
+              "labelKo": "조사는 실시했지만 응답 수가 부족합니다.",
+              "appropriateness": "natural",
+              "replySpeakerJa": "指導教員",
+              "replyJa": "追加の募集は可能ですか。",
+              "replyEn": "Can you recruit additional participants?",
+              "replyKo": "추가 모집은 가능합니까?",
+              "feedbackEn": "ものの clearly contrasts progress with the remaining limitation.",
+              "feedbackKo": "ものの는 진척과 남은 한계를 대조합니다."
+            },
+            {
+              "id": "r79-dialogue-13-t2-b2",
+              "labelJa": "調査を実施したため、回答数が十分です。",
+              "labelEn": "Because we conducted the survey, the response count is sufficient.",
+              "labelKo": "조사를 실시해서 응답 수가 충분합니다.",
+              "appropriateness": "off_context",
+              "replySpeakerJa": "指導教員",
+              "replyJa": "十分な回答が集まったのですか。",
+              "replyEn": "Did you receive enough responses?",
+              "replyKo": "충분한 응답이 모였나요?",
+              "feedbackEn": "This contradicts the actual shortage.",
+              "feedbackKo": "실제 응답 부족 상황과 어긋납니다."
+            }
+          ]
+        },
+        {
+          "id": "r79-dialogue-13-t3",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_produce",
+          "japanese": "募集期間を一週間延長してはいかがでしょうか。",
+          "english": "How about extending recruitment by one week?",
+          "korean": "모집 기간을 일주일 연장하면 어떨까요?",
+          "productionPromptEn": "Propose recruiting participants for another week.",
+          "productionPromptKo": "참가자를 일주일 더 모집하자고 제안하세요.",
+          "constraintsEn": "Make a tentative formal proposal.",
+          "constraintsKo": "격식 있게 제안하세요.",
+          "expectedAnswers": [
+            "募集期間を一週間延長してはいかがでしょうか。"
+          ],
+          "modelAnswerJa": "募集期間を一週間延長してはいかがでしょうか。",
+          "modelAnswerEn": "How about extending recruitment by one week?",
+          "modelAnswerKo": "모집 기간을 일주일 연장하면 어떨까요?",
+          "rubricEn": [
+            "Make a tentative formal proposal."
+          ],
+          "rubricKo": [
+            "격식 있게 제안하세요."
+          ]
+        },
+        {
+          "id": "r79-dialogue-13-t4",
+          "speakerJa": "指導教員",
+          "speakerEn": "Supervisor",
+          "speakerKo": "지도교수",
+          "role": "partner",
+          "japanese": "では、修正した計画を提出してください。",
+          "english": "Then please submit the revised plan.",
+          "korean": "그럼 수정한 계획을 제출하세요."
+        },
+        {
+          "id": "r79-dialogue-13-t5",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_produce",
+          "japanese": "金曜日までに修正案を提出いたします。",
+          "english": "I will submit the revised proposal by Friday.",
+          "korean": "금요일까지 수정안을 제출하겠습니다.",
+          "productionPromptEn": "Confirm you will submit the revision by Friday.",
+          "productionPromptKo": "금요일까지 수정안을 제출하겠다고 확인하세요.",
+          "constraintsEn": "Use までに with a polite commitment.",
+          "constraintsKo": "までに와 정중한 약속 표현을 사용하세요.",
+          "expectedAnswers": [
+            "金曜日までに修正案を提出いたします。"
+          ],
+          "modelAnswerJa": "金曜日までに修正案を提出いたします。",
+          "modelAnswerEn": "I will submit the revised proposal by Friday.",
+          "modelAnswerKo": "금요일까지 수정안을 제출하겠습니다.",
+          "rubricEn": [
+            "Use までに with a polite commitment."
+          ],
+          "rubricKo": [
+            "までに와 정중한 약속 표현을 사용하세요."
+          ]
+        }
+      ],
+      "provenance": "bunsho_r79_supplementary"
+    },
+    "de": {
+      "titleDe": "Einen Forschungsplan überarbeiten",
+      "settingDe": "Die erste Befragung ist abgeschlossen, aber es gibt zu wenige Antworten. Informiere deine Betreuungsperson.",
+      "turnsDe": {
+        "r79-dialogue-13-t1": {
+          "speakerDe": "Betreuungsperson",
+          "partnerDe": "Wie läuft die Untersuchung?"
+        },
+        "r79-dialogue-13-t2": {
+          "speakerDe": "Du",
+          "promptDe": "Erkenne den Fortschritt an und erläutere das ungelöste Problem.",
+          "branchLabelsDe": {
+            "r79-dialogue-13-t2-b1": "Die Befragung wurde durchgeführt, aber die Antwortzahl reicht nicht.",
+            "r79-dialogue-13-t2-b2": "Weil die Befragung durchgeführt wurde, ist die Antwortzahl ausreichend."
+          },
+          "branchRepliesDe": {
+            "r79-dialogue-13-t2-b1": "Ist zusätzliche Rekrutierung möglich?",
+            "r79-dialogue-13-t2-b2": "Haben Sie genügend Antworten erhalten?"
+          },
+          "branchFeedbackDe": {
+            "r79-dialogue-13-t2-b1": "ものの stellt Fortschritt und verbleibende Einschränkung gegenüber.",
+            "r79-dialogue-13-t2-b2": "Das widerspricht dem tatsächlichen Mangel."
+          }
+        },
+        "r79-dialogue-13-t3": {
+          "speakerDe": "Du",
+          "promptDe": "Schlage vor, eine weitere Woche Teilnehmer zu gewinnen.",
+          "constraintsDe": "Formuliere einen vorsichtigen formellen Vorschlag.",
+          "modelAnswerDe": "Wie wäre es, den Rekrutierungszeitraum um eine Woche zu verlängern?",
+          "rubricDe": [
+            "Formuliere einen vorsichtigen formellen Vorschlag."
+          ]
+        },
+        "r79-dialogue-13-t4": {
+          "speakerDe": "Betreuungsperson",
+          "partnerDe": "Reichen Sie dann den überarbeiteten Plan ein."
+        },
+        "r79-dialogue-13-t5": {
+          "speakerDe": "Du",
+          "promptDe": "Bestätige, dass du die Überarbeitung bis Freitag einreichst.",
+          "constraintsDe": "Verwende までに und eine höfliche Zusage.",
+          "modelAnswerDe": "Ich reiche den überarbeiteten Vorschlag bis Freitag ein.",
+          "rubricDe": [
+            "Verwende までに und eine höfliche Zusage."
+          ]
+        }
+      }
+    }
+  },
+  {
+    "scenario": {
+      "id": "r79-dialogue-14",
+      "level": "B2.1",
+      "unitId": "b21-u09",
+      "titleJa": "個人情報の依頼を断る",
+      "titleEn": "Declining an information request",
+      "titleKo": "정보 제공 요청 거절",
+      "settingEn": "A caller asks for a client's private contact details. You must decline and offer an official contact route.",
+      "settingKo": "전화로 고객의 사적인 연락처를 요청받았습니다. 거절하고 공식 연락 방법을 안내해야 합니다.",
+      "register": "formal",
+      "targetIds": [
+        "G261"
+      ],
+      "turns": [
+        {
+          "id": "r79-dialogue-14-t1",
+          "speakerJa": "電話の相手",
+          "speakerEn": "Caller",
+          "speakerKo": "전화 상대",
+          "role": "partner",
+          "japanese": "その方の個人の電話番号を教えていただけますか。",
+          "english": "Could you give me their personal phone number?",
+          "korean": "그분의 개인 전화번호를 알려 주실 수 있을까요?"
+        },
+        {
+          "id": "r79-dialogue-14-t2",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_branch",
+          "japanese": "申し訳ありませんが、個人の連絡先はお伝えしかねます。",
+          "english": "I'm sorry, but I cannot disclose personal contact details.",
+          "korean": "죄송하지만 개인 연락처는 알려 드리기 어렵습니다.",
+          "branchPromptEn": "Politely decline without disclosing the number.",
+          "branchPromptKo": "번호를 공개하지 않고 정중하게 거절하세요.",
+          "branches": [
+            {
+              "id": "r79-dialogue-14-t2-b1",
+              "labelJa": "申し訳ありませんが、個人の連絡先はお伝えしかねます。",
+              "labelEn": "I'm sorry, but I cannot disclose personal contact details.",
+              "labelKo": "죄송하지만 개인 연락처는 알려 드리기 어렵습니다.",
+              "appropriateness": "natural",
+              "replySpeakerJa": "電話の相手",
+              "replyJa": "そうですか。では、どう連絡すればよいでしょうか。",
+              "replyEn": "I see. How should I contact them then?",
+              "replyKo": "그렇군요. 그럼 어떻게 연락해야 할까요?",
+              "feedbackEn": "かねます softens a formal refusal.",
+              "feedbackKo": "かねます는 격식 있는 거절을 완곡하게 표현합니다."
+            },
+            {
+              "id": "r79-dialogue-14-t2-b2",
+              "labelJa": "そんなの教えられないよ。",
+              "labelEn": "I can't tell you that. (blunt)",
+              "labelKo": "그런 건 못 알려 줘. (반말)",
+              "appropriateness": "awkward_register",
+              "replySpeakerJa": "電話の相手",
+              "replyJa": "別の方法はありますか。",
+              "replyEn": "Is there another way?",
+              "replyKo": "다른 방법은 있나요?",
+              "feedbackEn": "The refusal is correct, but too blunt for an official caller.",
+              "feedbackKo": "거절은 맞지만 공식 응대에는 너무 직설적입니다."
+            }
+          ]
+        },
+        {
+          "id": "r79-dialogue-14-t3",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_produce",
+          "japanese": "よろしければ、こちらからご用件をお伝えします。",
+          "english": "If you like, we'll pass on your message.",
+          "korean": "괜찮으시다면 저희가 용건을 전달하겠습니다.",
+          "productionPromptEn": "Offer to pass on the caller's message through the office.",
+          "productionPromptKo": "사무실을 통해 메시지를 전달하겠다고 제안하세요.",
+          "constraintsEn": "Use a polite alternative.",
+          "constraintsKo": "정중한 대안을 제시하세요.",
+          "expectedAnswers": [
+            "よろしければ、こちらからご用件をお伝えします。"
+          ],
+          "modelAnswerJa": "よろしければ、こちらからご用件をお伝えします。",
+          "modelAnswerEn": "If you like, we'll pass on your message.",
+          "modelAnswerKo": "괜찮으시다면 저희가 용건을 전달하겠습니다.",
+          "rubricEn": [
+            "Use a polite alternative."
+          ],
+          "rubricKo": [
+            "정중한 대안을 제시하세요."
+          ]
+        },
+        {
+          "id": "r79-dialogue-14-t4",
+          "speakerJa": "電話の相手",
+          "speakerEn": "Caller",
+          "speakerKo": "전화 상대",
+          "role": "partner",
+          "japanese": "では、明日までに連絡が欲しいとお伝えください。",
+          "english": "Please tell them I'd like to hear back by tomorrow.",
+          "korean": "그럼 내일까지 연락을 받고 싶다고 전해 주세요."
+        },
+        {
+          "id": "r79-dialogue-14-t5",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_produce",
+          "japanese": "承知いたしました。ご希望をお伝えいたします。",
+          "english": "Understood. I'll pass on your request.",
+          "korean": "알겠습니다. 요청 사항을 전달하겠습니다.",
+          "productionPromptEn": "Confirm you will relay the request without promising a reply.",
+          "productionPromptKo": "답변을 보장하지 않고 요청을 전달하겠다고 확인하세요.",
+          "constraintsEn": "Use a formal acknowledgement.",
+          "constraintsKo": "격식 있는 확인 표현을 쓰세요.",
+          "expectedAnswers": [
+            "承知いたしました。ご希望をお伝えいたします。"
+          ],
+          "modelAnswerJa": "承知いたしました。ご希望をお伝えいたします。",
+          "modelAnswerEn": "Understood. I'll pass on your request.",
+          "modelAnswerKo": "알겠습니다. 요청 사항을 전달하겠습니다.",
+          "rubricEn": [
+            "Use a formal acknowledgement."
+          ],
+          "rubricKo": [
+            "격식 있는 확인 표현을 쓰세요."
+          ]
+        }
+      ],
+      "provenance": "bunsho_r79_supplementary"
+    },
+    "de": {
+      "titleDe": "Eine Auskunftsanfrage ablehnen",
+      "settingDe": "Jemand fragt telefonisch nach privaten Kontaktdaten eines Kunden. Lehne ab und biete einen offiziellen Kontaktweg an.",
+      "turnsDe": {
+        "r79-dialogue-14-t1": {
+          "speakerDe": "Anrufer",
+          "partnerDe": "Könnten Sie mir die private Telefonnummer der Person geben?"
+        },
+        "r79-dialogue-14-t2": {
+          "speakerDe": "Du",
+          "promptDe": "Lehne höflich ab, ohne die Nummer weiterzugeben.",
+          "branchLabelsDe": {
+            "r79-dialogue-14-t2-b1": "Es tut mir leid, aber private Kontaktdaten können wir nicht weitergeben.",
+            "r79-dialogue-14-t2-b2": "Das verrate ich dir nicht. (salopp)"
+          },
+          "branchRepliesDe": {
+            "r79-dialogue-14-t2-b1": "Verstehe. Wie kann ich dann Kontakt aufnehmen?",
+            "r79-dialogue-14-t2-b2": "Gibt es einen anderen Weg?"
+          },
+          "branchFeedbackDe": {
+            "r79-dialogue-14-t2-b1": "かねます mildert eine formelle Ablehnung.",
+            "r79-dialogue-14-t2-b2": "Die Ablehnung stimmt, ist aber für einen offiziellen Anruf zu schroff."
+          }
+        },
+        "r79-dialogue-14-t3": {
+          "speakerDe": "Du",
+          "promptDe": "Biete an, die Nachricht über das Büro weiterzuleiten.",
+          "constraintsDe": "Biete eine höfliche Alternative an.",
+          "modelAnswerDe": "Wenn Sie möchten, geben wir Ihr Anliegen weiter.",
+          "rubricDe": [
+            "Biete eine höfliche Alternative an."
+          ]
+        },
+        "r79-dialogue-14-t4": {
+          "speakerDe": "Anrufer",
+          "partnerDe": "Bitte richten Sie aus, dass ich bis morgen eine Rückmeldung möchte."
+        },
+        "r79-dialogue-14-t5": {
+          "speakerDe": "Du",
+          "promptDe": "Bestätige die Weiterleitung, ohne eine Antwort zu versprechen.",
+          "constraintsDe": "Verwende eine formelle Bestätigung.",
+          "modelAnswerDe": "Verstanden. Ich leite Ihren Wunsch weiter.",
+          "rubricDe": [
+            "Verwende eine formelle Bestätigung."
+          ]
+        }
+      }
+    }
+  },
+  {
+    "scenario": {
+      "id": "r79-dialogue-15",
+      "level": "B2.2",
+      "unitId": "b22-u03",
+      "titleJa": "資料の再送を頼む",
+      "titleEn": "Requesting an attachment again",
+      "titleKo": "첨부 자료 재전송 요청",
+      "settingEn": "A business contact's email arrived without its attachment. Request it tactfully.",
+      "settingKo": "거래처 이메일에 첨부 파일이 없습니다. 정중하고 배려 있게 요청하세요.",
+      "register": "keigo",
+      "targetIds": [
+        "G291"
+      ],
+      "turns": [
+        {
+          "id": "r79-dialogue-15-t1",
+          "speakerJa": "取引先",
+          "speakerEn": "Business contact",
+          "speakerKo": "거래처",
+          "role": "partner",
+          "japanese": "先ほど資料をメールでお送りしました。ご確認いただけましたか。",
+          "english": "I sent the materials by email earlier. Were you able to check them?",
+          "korean": "조금 전 이메일로 자료를 보내 드렸습니다. 확인하셨을까요?"
+        },
+        {
+          "id": "r79-dialogue-15-t2",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_branch",
+          "japanese": "恐れ入りますが、添付ファイルが見当たりませんでした。",
+          "english": "I'm sorry to trouble you, but I couldn't find the attachment.",
+          "korean": "죄송하지만 첨부 파일을 찾을 수 없었습니다.",
+          "branchPromptEn": "Raise the issue without accusing the sender.",
+          "branchPromptKo": "상대를 탓하지 않고 문제를 알리세요.",
+          "branches": [
+            {
+              "id": "r79-dialogue-15-t2-b1",
+              "labelJa": "恐れ入りますが、添付ファイルが見当たりませんでした。",
+              "labelEn": "I'm sorry to trouble you, but I couldn't find the attachment.",
+              "labelKo": "죄송하지만 첨부 파일을 찾을 수 없었습니다.",
+              "appropriateness": "natural",
+              "replySpeakerJa": "取引先",
+              "replyJa": "失礼いたしました。",
+              "replyEn": "I apologize.",
+              "replyKo": "죄송합니다.",
+              "feedbackEn": "恐れ入りますが softens the potentially delicate request.",
+              "feedbackKo": "恐れ入りますが는 민감할 수 있는 요청을 부드럽게 만듭니다."
+            },
+            {
+              "id": "r79-dialogue-15-t2-b2",
+              "labelJa": "ファイルを忘れたんでしょ。",
+              "labelEn": "You forgot the file, didn't you?",
+              "labelKo": "파일 잊어버렸죠? (직설적)",
+              "appropriateness": "awkward_register",
+              "replySpeakerJa": "取引先",
+              "replyJa": "申し訳ございません。",
+              "replyEn": "I apologize.",
+              "replyKo": "죄송합니다.",
+              "feedbackEn": "This directly assigns blame before checking.",
+              "feedbackKo": "확인 전에 바로 상대를 탓하는 표현입니다."
+            }
+          ]
+        },
+        {
+          "id": "r79-dialogue-15-t3",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_produce",
+          "japanese": "お手数ですが、もう一度お送りいただけますか。",
+          "english": "Sorry for the trouble, could you send it again?",
+          "korean": "번거로우시겠지만 한 번 더 보내 주실 수 있을까요?",
+          "productionPromptEn": "Politely ask them to send the file again.",
+          "productionPromptKo": "파일을 다시 보내 달라고 정중하게 부탁하세요.",
+          "constraintsEn": "Use お送りいただけますか or similar.",
+          "constraintsKo": "お送りいただけますか 등의 표현을 사용하세요.",
+          "expectedAnswers": [
+            "お手数ですが、もう一度お送りいただけますか。"
+          ],
+          "modelAnswerJa": "お手数ですが、もう一度お送りいただけますか。",
+          "modelAnswerEn": "Sorry for the trouble, could you send it again?",
+          "modelAnswerKo": "번거로우시겠지만 한 번 더 보내 주실 수 있을까요?",
+          "rubricEn": [
+            "Use お送りいただけますか or similar."
+          ],
+          "rubricKo": [
+            "お送りいただけますか 등의 표현을 사용하세요."
+          ]
+        },
+        {
+          "id": "r79-dialogue-15-t4",
+          "speakerJa": "取引先",
+          "speakerEn": "Business contact",
+          "speakerKo": "거래처",
+          "role": "partner",
+          "japanese": "すぐに再送いたします。",
+          "english": "I'll resend it right away.",
+          "korean": "바로 다시 보내겠습니다."
+        },
+        {
+          "id": "r79-dialogue-15-t5",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_produce",
+          "japanese": "迅速にご対応いただき、ありがとうございます。",
+          "english": "Thank you for your prompt assistance.",
+          "korean": "신속하게 대응해 주셔서 감사합니다.",
+          "productionPromptEn": "Thank them for their prompt help.",
+          "productionPromptKo": "신속한 도움에 감사하세요.",
+          "constraintsEn": "Maintain business politeness.",
+          "constraintsKo": "비즈니스 경어를 유지하세요.",
+          "expectedAnswers": [
+            "迅速にご対応いただき、ありがとうございます。"
+          ],
+          "modelAnswerJa": "迅速にご対応いただき、ありがとうございます。",
+          "modelAnswerEn": "Thank you for your prompt assistance.",
+          "modelAnswerKo": "신속하게 대응해 주셔서 감사합니다.",
+          "rubricEn": [
+            "Maintain business politeness."
+          ],
+          "rubricKo": [
+            "비즈니스 경어를 유지하세요."
+          ]
+        }
+      ],
+      "provenance": "bunsho_r79_supplementary"
+    },
+    "de": {
+      "titleDe": "Einen Anhang erneut anfordern",
+      "settingDe": "Eine geschäftliche E-Mail ist ohne Anhang angekommen. Bitte taktvoll um erneute Zusendung.",
+      "turnsDe": {
+        "r79-dialogue-15-t1": {
+          "speakerDe": "Geschäftskontakt",
+          "partnerDe": "Ich habe die Unterlagen per E-Mail geschickt. Konnten Sie sie prüfen?"
+        },
+        "r79-dialogue-15-t2": {
+          "speakerDe": "Du",
+          "promptDe": "Sprich das Problem an, ohne Vorwürfe zu machen.",
+          "branchLabelsDe": {
+            "r79-dialogue-15-t2-b1": "Entschuldigen Sie bitte, ich konnte den Anhang nicht finden.",
+            "r79-dialogue-15-t2-b2": "Sie haben die Datei vergessen, nicht wahr?"
+          },
+          "branchRepliesDe": {
+            "r79-dialogue-15-t2-b1": "Ich bitte um Entschuldigung.",
+            "r79-dialogue-15-t2-b2": "Ich bitte um Entschuldigung."
+          },
+          "branchFeedbackDe": {
+            "r79-dialogue-15-t2-b1": "恐れ入りますが mildert die heikle Bitte ab.",
+            "r79-dialogue-15-t2-b2": "Das weist die Schuld direkt zu, bevor etwas geklärt ist."
+          }
+        },
+        "r79-dialogue-15-t3": {
+          "speakerDe": "Du",
+          "promptDe": "Bitte höflich um erneutes Senden der Datei.",
+          "constraintsDe": "Verwende お送りいただけますか oder Ähnliches.",
+          "modelAnswerDe": "Entschuldigen Sie die Mühe, könnten Sie es erneut senden?",
+          "rubricDe": [
+            "Verwende お送りいただけますか oder Ähnliches."
+          ]
+        },
+        "r79-dialogue-15-t4": {
+          "speakerDe": "Geschäftskontakt",
+          "partnerDe": "Ich sende es umgehend erneut."
+        },
+        "r79-dialogue-15-t5": {
+          "speakerDe": "Du",
+          "promptDe": "Bedanke dich für die schnelle Hilfe.",
+          "constraintsDe": "Bleibe geschäftlich höflich.",
+          "modelAnswerDe": "Vielen Dank für Ihre schnelle Unterstützung.",
+          "rubricDe": [
+            "Bleibe geschäftlich höflich."
+          ]
+        }
+      }
+    }
+  },
+  {
+    "scenario": {
+      "id": "r79-dialogue-16",
+      "level": "B2.2",
+      "unitId": "b22-u07",
+      "titleJa": "配送時刻の案内",
+      "titleEn": "Communicating an uncertain delivery time",
+      "titleKo": "배송 시각 안내",
+      "settingEn": "A customer wants an exact delivery time; you can only confirm it once the carrier responds.",
+      "settingKo": "고객은 정확한 배송 시각을 원하지만 운송업체 답변 후에만 확인 가능합니다.",
+      "register": "formal",
+      "targetIds": [
+        "G308"
+      ],
+      "turns": [
+        {
+          "id": "r79-dialogue-16-t1",
+          "speakerJa": "顧客",
+          "speakerEn": "Customer",
+          "speakerKo": "고객",
+          "role": "partner",
+          "japanese": "荷物は何時に届きますか。",
+          "english": "What time will the package arrive?",
+          "korean": "짐은 몇 시에 도착하나요?"
+        },
+        {
+          "id": "r79-dialogue-16-t2",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_branch",
+          "japanese": "配送会社から連絡が入り次第、ご案内します。",
+          "english": "I'll let you know as soon as the carrier contacts us.",
+          "korean": "배송 회사에서 연락이 오는 대로 안내하겠습니다.",
+          "branchPromptEn": "Offer a reliable update without inventing a time.",
+          "branchPromptKo": "시간을 지어내지 않고 신뢰할 수 있는 안내를 약속하세요.",
+          "branches": [
+            {
+              "id": "r79-dialogue-16-t2-b1",
+              "labelJa": "配送会社から連絡が入り次第、ご案内します。",
+              "labelEn": "I'll let you know as soon as the carrier contacts us.",
+              "labelKo": "배송 회사에서 연락이 오는 대로 안내하겠습니다.",
+              "appropriateness": "natural",
+              "replySpeakerJa": "顧客",
+              "replyJa": "分かりました。",
+              "replyEn": "Understood.",
+              "replyKo": "알겠습니다.",
+              "feedbackEn": "次第 ties your update to an actual confirmation.",
+              "feedbackKo": "次第는 실제 확인 후 안내하겠다는 의미입니다."
+            },
+            {
+              "id": "r79-dialogue-16-t2-b2",
+              "labelJa": "たぶん午後二時に届きます。",
+              "labelEn": "It'll probably arrive at two p.m.",
+              "labelKo": "아마 오후 두 시에 도착할 거예요.",
+              "appropriateness": "off_context",
+              "replySpeakerJa": "顧客",
+              "replyJa": "その時間は確実ですか。",
+              "replyEn": "Is that time certain?",
+              "replyKo": "그 시간이 확실한가요?",
+              "feedbackEn": "You don't have evidence for that estimate.",
+              "feedbackKo": "그 추정을 뒷받침할 정보가 없습니다."
+            }
+          ]
+        },
+        {
+          "id": "r79-dialogue-16-t3",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_produce",
+          "japanese": "現時点では、正確な到着時刻は確認できておりません。",
+          "english": "At present, the exact arrival time has not been confirmed.",
+          "korean": "현재로서는 정확한 도착 시각이 확인되지 않았습니다.",
+          "productionPromptEn": "Explain that the exact time is not confirmed yet.",
+          "productionPromptKo": "정확한 시간이 아직 확정되지 않았다고 설명하세요.",
+          "constraintsEn": "Use a formal statement without speculation.",
+          "constraintsKo": "추측 없이 격식 있는 표현을 사용하세요.",
+          "expectedAnswers": [
+            "現時点では、正確な到着時刻は確認できておりません。"
+          ],
+          "modelAnswerJa": "現時点では、正確な到着時刻は確認できておりません。",
+          "modelAnswerEn": "At present, the exact arrival time has not been confirmed.",
+          "modelAnswerKo": "현재로서는 정확한 도착 시각이 확인되지 않았습니다.",
+          "rubricEn": [
+            "Use a formal statement without speculation."
+          ],
+          "rubricKo": [
+            "추측 없이 격식 있는 표현을 사용하세요."
+          ]
+        },
+        {
+          "id": "r79-dialogue-16-t4",
+          "speakerJa": "顧客",
+          "speakerEn": "Customer",
+          "speakerKo": "고객",
+          "role": "partner",
+          "japanese": "では、メールで知らせていただけますか。",
+          "english": "Then could you let me know by email?",
+          "korean": "그럼 이메일로 알려 주실 수 있을까요?"
+        },
+        {
+          "id": "r79-dialogue-16-t5",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_produce",
+          "japanese": "到着時刻が確認でき次第、メールでお知らせいたします。",
+          "english": "I'll notify you by email as soon as the arrival time is confirmed.",
+          "korean": "도착 시각이 확인되는 대로 이메일로 알려 드리겠습니다.",
+          "productionPromptEn": "Say you will send an email as soon as the time is confirmed.",
+          "productionPromptKo": "시간이 확인되는 대로 이메일을 보내겠다고 말하세요.",
+          "constraintsEn": "Use confirmation + 次第.",
+          "constraintsKo": "확인 + 次第를 사용하세요.",
+          "expectedAnswers": [
+            "到着時刻が確認でき次第、メールでお知らせいたします。"
+          ],
+          "modelAnswerJa": "到着時刻が確認でき次第、メールでお知らせいたします。",
+          "modelAnswerEn": "I'll notify you by email as soon as the arrival time is confirmed.",
+          "modelAnswerKo": "도착 시각이 확인되는 대로 이메일로 알려 드리겠습니다.",
+          "rubricEn": [
+            "Use confirmation + 次第."
+          ],
+          "rubricKo": [
+            "확인 + 次第를 사용하세요."
+          ]
+        }
+      ],
+      "provenance": "bunsho_r79_supplementary"
+    },
+    "de": {
+      "titleDe": "Über eine unklare Lieferzeit informieren",
+      "settingDe": "Ein Kunde möchte eine genaue Lieferzeit, die du erst nach Rückmeldung des Transporteurs bestätigen kannst.",
+      "turnsDe": {
+        "r79-dialogue-16-t1": {
+          "speakerDe": "Kunde",
+          "partnerDe": "Um wie viel Uhr kommt das Paket an?"
+        },
+        "r79-dialogue-16-t2": {
+          "speakerDe": "Du",
+          "promptDe": "Biete ein verlässliches Update an, ohne eine Zeit zu erfinden.",
+          "branchLabelsDe": {
+            "r79-dialogue-16-t2-b1": "Sobald sich der Lieferdienst meldet, informieren wir Sie.",
+            "r79-dialogue-16-t2-b2": "Es kommt wahrscheinlich um 14 Uhr."
+          },
+          "branchRepliesDe": {
+            "r79-dialogue-16-t2-b1": "Verstanden.",
+            "r79-dialogue-16-t2-b2": "Ist diese Uhrzeit sicher?"
+          },
+          "branchFeedbackDe": {
+            "r79-dialogue-16-t2-b1": "次第 knüpft die Auskunft an eine tatsächliche Bestätigung.",
+            "r79-dialogue-16-t2-b2": "Für diese Schätzung fehlen Informationen."
+          }
+        },
+        "r79-dialogue-16-t3": {
+          "speakerDe": "Du",
+          "promptDe": "Erkläre, dass die genaue Uhrzeit noch nicht bestätigt wurde.",
+          "constraintsDe": "Formuliere sachlich und ohne Spekulation.",
+          "modelAnswerDe": "Der genaue Ankunftszeitpunkt ist derzeit noch nicht bestätigt.",
+          "rubricDe": [
+            "Formuliere sachlich und ohne Spekulation."
+          ]
+        },
+        "r79-dialogue-16-t4": {
+          "speakerDe": "Kunde",
+          "partnerDe": "Könnten Sie mich dann per E-Mail informieren?"
+        },
+        "r79-dialogue-16-t5": {
+          "speakerDe": "Du",
+          "promptDe": "Sage, dass du nach Bestätigung sofort eine E-Mail sendest.",
+          "constraintsDe": "Verwende Bestätigung + 次第.",
+          "modelAnswerDe": "Sobald die Ankunftszeit bestätigt ist, informieren wir Sie per E-Mail.",
+          "rubricDe": [
+            "Verwende Bestätigung + 次第."
+          ]
+        }
+      }
+    }
+  },
+  {
+    "scenario": {
+      "id": "r79-dialogue-17",
+      "level": "C1.1",
+      "unitId": "c11-u08",
+      "titleJa": "評価基準の確認",
+      "titleEn": "Discussing assessment criteria",
+      "titleKo": "평가 기준 확인",
+      "settingEn": "A review panel is evaluating an application. Argue for applying the published criteria rather than personal impressions.",
+      "settingKo": "심사위원회가 신청서를 평가합니다. 개인적 인상보다 공개 기준을 적용하자고 주장하세요.",
+      "register": "academic",
+      "targetIds": [
+        "G366"
+      ],
+      "turns": [
+        {
+          "id": "r79-dialogue-17-t1",
+          "speakerJa": "委員",
+          "speakerEn": "Committee member",
+          "speakerKo": "위원",
+          "role": "partner",
+          "japanese": "個人的な印象も評価に入れてはどうでしょうか。",
+          "english": "How about including personal impressions in the evaluation?",
+          "korean": "개인적인 인상도 평가에 넣으면 어떨까요?"
+        },
+        {
+          "id": "r79-dialogue-17-t2",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_branch",
+          "japanese": "公表した基準に照らして判断するのが妥当だと思います。",
+          "english": "I think we should judge in light of the published criteria.",
+          "korean": "공개한 기준에 비추어 판단하는 것이 타당하다고 생각합니다.",
+          "branchPromptEn": "Respond using the published standards as a reference point.",
+          "branchPromptKo": "공개 기준에 비추어 답하세요.",
+          "branches": [
+            {
+              "id": "r79-dialogue-17-t2-b1",
+              "labelJa": "公表した基準に照らして判断するのが妥当だと思います。",
+              "labelEn": "I think we should judge in light of the published criteria.",
+              "labelKo": "공개한 기준에 비추어 판단하는 것이 타당하다고 생각합니다.",
+              "appropriateness": "natural",
+              "replySpeakerJa": "委員",
+              "replyJa": "判断の根拠を明確にする必要がありますね。",
+              "replyEn": "We need to make the grounds for the decision clear.",
+              "replyKo": "판단 근거를 명확히 할 필요가 있겠군요.",
+              "feedbackEn": "に照らして establishes the standard for evaluation.",
+              "feedbackKo": "に照らして는 평가의 기준을 명시합니다."
+            },
+            {
+              "id": "r79-dialogue-17-t2-b2",
+              "labelJa": "印象だけで判断すればいいと思います。",
+              "labelEn": "I think impressions alone are enough.",
+              "labelKo": "인상만으로 판단하면 된다고 생각합니다.",
+              "appropriateness": "off_context",
+              "replySpeakerJa": "委員",
+              "replyJa": "それで公平性を確保できますか。",
+              "replyEn": "Can we ensure fairness that way?",
+              "replyKo": "그렇게 공정성을 확보할 수 있나요?",
+              "feedbackEn": "Personal impressions alone do not follow the stated criteria.",
+              "feedbackKo": "개인적 인상만으로는 명시된 기준을 따르지 않습니다."
+            }
+          ]
+        },
+        {
+          "id": "r79-dialogue-17-t3",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_produce",
+          "japanese": "透明性を確保するため、各判断の根拠を記録してはいかがでしょうか。",
+          "english": "How about recording the grounds for each decision to ensure transparency?",
+          "korean": "투명성을 확보하기 위해 각 판단의 근거를 기록하면 어떨까요?",
+          "productionPromptEn": "Propose recording the reason for each decision.",
+          "productionPromptKo": "각 판단의 근거를 기록하자고 제안하세요.",
+          "constraintsEn": "Use a formal proposal that mentions transparency.",
+          "constraintsKo": "투명성을 언급하며 격식 있게 제안하세요.",
+          "expectedAnswers": [
+            "透明性を確保するため、各判断の根拠を記録してはいかがでしょうか。"
+          ],
+          "modelAnswerJa": "透明性を確保するため、各判断の根拠を記録してはいかがでしょうか。",
+          "modelAnswerEn": "How about recording the grounds for each decision to ensure transparency?",
+          "modelAnswerKo": "투명성을 확보하기 위해 각 판단의 근거를 기록하면 어떨까요?",
+          "rubricEn": [
+            "Use a formal proposal that mentions transparency."
+          ],
+          "rubricKo": [
+            "투명성을 언급하며 격식 있게 제안하세요."
+          ]
+        },
+        {
+          "id": "r79-dialogue-17-t4",
+          "speakerJa": "委員",
+          "speakerEn": "Committee member",
+          "speakerKo": "위원",
+          "role": "partner",
+          "japanese": "異議が出た場合はどう対応しますか。",
+          "english": "How will we handle objections?",
+          "korean": "이의가 제기되면 어떻게 대응할까요?"
+        },
+        {
+          "id": "r79-dialogue-17-t5",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_produce",
+          "japanese": "同じ基準に照らして、根拠を改めて検討すべきだと思います。",
+          "english": "I think we should reconsider the grounds against the same criteria.",
+          "korean": "같은 기준에 비추어 근거를 다시 검토해야 한다고 생각합니다.",
+          "productionPromptEn": "Suggest re-examining the evidence against the same standards.",
+          "productionPromptKo": "동일한 기준에 따라 근거를 재검토하자고 제안하세요.",
+          "constraintsEn": "Use に照らして or に基づいて.",
+          "constraintsKo": "に照らして 또는 に基づいて를 쓰세요.",
+          "expectedAnswers": [
+            "同じ基準に照らして、根拠を改めて検討すべきだと思います。"
+          ],
+          "modelAnswerJa": "同じ基準に照らして、根拠を改めて検討すべきだと思います。",
+          "modelAnswerEn": "I think we should reconsider the grounds against the same criteria.",
+          "modelAnswerKo": "같은 기준에 비추어 근거를 다시 검토해야 한다고 생각합니다.",
+          "rubricEn": [
+            "Use に照らして or に基づいて."
+          ],
+          "rubricKo": [
+            "に照らして 또는 に基づいて를 쓰세요."
+          ]
+        }
+      ],
+      "provenance": "bunsho_r79_supplementary"
+    },
+    "de": {
+      "titleDe": "Bewertungskriterien besprechen",
+      "settingDe": "Ein Ausschuss prüft einen Antrag. Plädiere für die veröffentlichten Kriterien statt persönlicher Eindrücke.",
+      "turnsDe": {
+        "r79-dialogue-17-t1": {
+          "speakerDe": "Ausschussmitglied",
+          "partnerDe": "Wie wäre es, auch persönliche Eindrücke zu berücksichtigen?"
+        },
+        "r79-dialogue-17-t2": {
+          "speakerDe": "Du",
+          "promptDe": "Antworte unter Bezug auf die veröffentlichten Maßstäbe.",
+          "branchLabelsDe": {
+            "r79-dialogue-17-t2-b1": "Ich halte eine Beurteilung anhand der veröffentlichten Kriterien für angemessen.",
+            "r79-dialogue-17-t2-b2": "Ich halte Eindrücke allein für ausreichend."
+          },
+          "branchRepliesDe": {
+            "r79-dialogue-17-t2-b1": "Die Entscheidungsgrundlage muss klar sein.",
+            "r79-dialogue-17-t2-b2": "Können wir so Fairness gewährleisten?"
+          },
+          "branchFeedbackDe": {
+            "r79-dialogue-17-t2-b1": "に照らして bezeichnet den Bewertungsmaßstab.",
+            "r79-dialogue-17-t2-b2": "Persönliche Eindrücke allein entsprechen nicht den festgelegten Kriterien."
+          }
+        },
+        "r79-dialogue-17-t3": {
+          "speakerDe": "Du",
+          "promptDe": "Schlage vor, die Gründe für jede Entscheidung zu dokumentieren.",
+          "constraintsDe": "Formuliere einen formellen Vorschlag mit Transparenz.",
+          "modelAnswerDe": "Wie wäre es, zur Sicherung der Transparenz die Gründe jeder Entscheidung festzuhalten?",
+          "rubricDe": [
+            "Formuliere einen formellen Vorschlag mit Transparenz."
+          ]
+        },
+        "r79-dialogue-17-t4": {
+          "speakerDe": "Ausschussmitglied",
+          "partnerDe": "Wie gehen wir mit Einwänden um?"
+        },
+        "r79-dialogue-17-t5": {
+          "speakerDe": "Du",
+          "promptDe": "Schlage vor, die Belege anhand derselben Maßstäbe erneut zu prüfen.",
+          "constraintsDe": "Verwende に照らして oder に基づいて.",
+          "modelAnswerDe": "Wir sollten die Gründe anhand derselben Maßstäbe erneut prüfen.",
+          "rubricDe": [
+            "Verwende に照らして oder に基づいて."
+          ]
+        }
+      }
+    }
+  },
+  {
+    "scenario": {
+      "id": "r79-dialogue-18",
+      "level": "C1.1",
+      "unitId": "c11-u02",
+      "titleJa": "急な予定変更",
+      "titleEn": "Responding to a last-minute disruption",
+      "titleKo": "갑작스러운 일정 변경",
+      "settingEn": "A venue is unavailable. You know rushing to the old venue cannot solve the issue; propose a realistic alternative.",
+      "settingKo": "행사장을 이용할 수 없습니다. 기존 행사장에 서둘러 가도 해결되지 않으므로 현실적인 대안을 제시하세요.",
+      "register": "formal",
+      "targetIds": [
+        "G340"
+      ],
+      "turns": [
+        {
+          "id": "r79-dialogue-18-t1",
+          "speakerJa": "運営担当者",
+          "speakerEn": "Event coordinator",
+          "speakerKo": "운영 담당자",
+          "role": "partner",
+          "japanese": "会場が使えなくなりました。今から現地に向かいましょうか。",
+          "english": "The venue is unavailable. Shall we head there now?",
+          "korean": "행사장을 이용할 수 없게 됐습니다. 지금 현장에 갈까요?"
+        },
+        {
+          "id": "r79-dialogue-18-t2",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_branch",
+          "japanese": "今から現地に向かったところで、会場は使えないでしょう。",
+          "english": "Even if we head there now, we probably cannot use the venue.",
+          "korean": "지금 현장에 가 봤자 행사장은 사용할 수 없겠죠.",
+          "branchPromptEn": "Explain that going there now would not solve the problem.",
+          "branchPromptKo": "지금 가도 문제를 해결할 수 없다고 설명하세요.",
+          "branches": [
+            {
+              "id": "r79-dialogue-18-t2-b1",
+              "labelJa": "今から現地に向かったところで、会場は使えないでしょう。",
+              "labelEn": "Even if we head there now, we probably cannot use the venue.",
+              "labelKo": "지금 현장에 가 봤자 행사장은 사용할 수 없겠죠.",
+              "appropriateness": "natural",
+              "replySpeakerJa": "運営担当者",
+              "replyJa": "別の場所を探す必要がありますね。",
+              "replyEn": "We need to find another place.",
+              "replyKo": "다른 장소를 찾아야겠군요.",
+              "feedbackEn": "たところで emphasizes that the proposed action would be futile.",
+              "feedbackKo": "たところで는 제안한 행동이 소용없다는 뜻입니다."
+            },
+            {
+              "id": "r79-dialogue-18-t2-b2",
+              "labelJa": "今から現地に向かえば、会場が使えます。",
+              "labelEn": "If we head there now, we can use the venue.",
+              "labelKo": "지금 현장에 가면 행사장을 이용할 수 있습니다.",
+              "appropriateness": "off_context",
+              "replySpeakerJa": "運営担当者",
+              "replyJa": "使用できないと連絡がありましたよ。",
+              "replyEn": "We've been told it is unavailable.",
+              "replyKo": "이용할 수 없다고 연락이 왔는데요.",
+              "feedbackEn": "The statement contradicts the confirmed unavailability.",
+              "feedbackKo": "확인된 이용 불가 상황과 모순됩니다."
+            }
+          ]
+        },
+        {
+          "id": "r79-dialogue-18-t3",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_produce",
+          "japanese": "まず代替会場の空き状況を確認してはどうでしょうか。",
+          "english": "How about first checking whether an alternative venue is available?",
+          "korean": "먼저 대체 장소의 예약 가능 여부를 확인하면 어떨까요?",
+          "productionPromptEn": "Propose checking an alternative venue first.",
+          "productionPromptKo": "먼저 대체 장소를 확인하자고 제안하세요.",
+          "constraintsEn": "Use a formal suggestion.",
+          "constraintsKo": "격식 있게 제안하세요.",
+          "expectedAnswers": [
+            "まず代替会場の空き状況を確認してはどうでしょうか。"
+          ],
+          "modelAnswerJa": "まず代替会場の空き状況を確認してはどうでしょうか。",
+          "modelAnswerEn": "How about first checking whether an alternative venue is available?",
+          "modelAnswerKo": "먼저 대체 장소의 예약 가능 여부를 확인하면 어떨까요?",
+          "rubricEn": [
+            "Use a formal suggestion."
+          ],
+          "rubricKo": [
+            "격식 있게 제안하세요."
+          ]
+        },
+        {
+          "id": "r79-dialogue-18-t4",
+          "speakerJa": "運営担当者",
+          "speakerEn": "Event coordinator",
+          "speakerKo": "운영 담당자",
+          "role": "partner",
+          "japanese": "候補が見つからない場合はどうしますか。",
+          "english": "What if we cannot find a candidate?",
+          "korean": "후보 장소를 찾지 못하면 어떻게 하죠?"
+        },
+        {
+          "id": "r79-dialogue-18-t5",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_produce",
+          "japanese": "会場を確保できない場合は、開催を延期するほかないと思います。",
+          "english": "If we cannot secure a venue, I think we have no option but to postpone.",
+          "korean": "행사장을 확보하지 못한다면 연기할 수밖에 없다고 생각합니다.",
+          "productionPromptEn": "Suggest postponing the event rather than making an unconfirmed promise.",
+          "productionPromptKo": "확인되지 않은 약속을 하기보다 행사 연기를 제안하세요.",
+          "constraintsEn": "Use a condition and measured recommendation.",
+          "constraintsKo": "조건과 신중한 권고를 사용하세요.",
+          "expectedAnswers": [
+            "会場を確保できない場合は、開催を延期するほかないと思います。"
+          ],
+          "modelAnswerJa": "会場を確保できない場合は、開催を延期するほかないと思います。",
+          "modelAnswerEn": "If we cannot secure a venue, I think we have no option but to postpone.",
+          "modelAnswerKo": "행사장을 확보하지 못한다면 연기할 수밖에 없다고 생각합니다.",
+          "rubricEn": [
+            "Use a condition and measured recommendation."
+          ],
+          "rubricKo": [
+            "조건과 신중한 권고를 사용하세요."
+          ]
+        }
+      ],
+      "provenance": "bunsho_r79_supplementary"
+    },
+    "de": {
+      "titleDe": "Auf eine kurzfristige Störung reagieren",
+      "settingDe": "Ein Veranstaltungsort fällt aus. Es bringt nichts, zum alten Ort zu eilen; schlage eine realistische Alternative vor.",
+      "turnsDe": {
+        "r79-dialogue-18-t1": {
+          "speakerDe": "Veranstaltungskoordination",
+          "partnerDe": "Der Veranstaltungsort ist nicht verfügbar. Sollen wir jetzt dorthin fahren?"
+        },
+        "r79-dialogue-18-t2": {
+          "speakerDe": "Du",
+          "promptDe": "Erkläre, dass eine Fahrt dorthin das Problem nicht lösen würde.",
+          "branchLabelsDe": {
+            "r79-dialogue-18-t2-b1": "Selbst wenn wir jetzt hinfahren, können wir den Ort wohl nicht nutzen.",
+            "r79-dialogue-18-t2-b2": "Wenn wir jetzt hinfahren, können wir den Ort nutzen."
+          },
+          "branchRepliesDe": {
+            "r79-dialogue-18-t2-b1": "Wir müssen einen anderen Ort suchen.",
+            "r79-dialogue-18-t2-b2": "Uns wurde mitgeteilt, dass der Ort nicht verfügbar ist."
+          },
+          "branchFeedbackDe": {
+            "r79-dialogue-18-t2-b1": "たところで hebt die Aussichtslosigkeit der Handlung hervor.",
+            "r79-dialogue-18-t2-b2": "Die Aussage widerspricht der bestätigten Nichtverfügbarkeit."
+          }
+        },
+        "r79-dialogue-18-t3": {
+          "speakerDe": "Du",
+          "promptDe": "Schlage vor, zuerst einen Ersatzort zu prüfen.",
+          "constraintsDe": "Formuliere einen formellen Vorschlag.",
+          "modelAnswerDe": "Wie wäre es, zuerst die Verfügbarkeit eines Ersatzortes zu prüfen?",
+          "rubricDe": [
+            "Formuliere einen formellen Vorschlag."
+          ]
+        },
+        "r79-dialogue-18-t4": {
+          "speakerDe": "Veranstaltungskoordination",
+          "partnerDe": "Was tun wir, wenn wir keinen Ersatzort finden?"
+        },
+        "r79-dialogue-18-t5": {
+          "speakerDe": "Du",
+          "promptDe": "Schlage eine Verschiebung vor, statt eine unbestätigte Zusage zu geben.",
+          "constraintsDe": "Verwende eine Bedingung und eine abgewogene Empfehlung.",
+          "modelAnswerDe": "Wenn wir keinen Ort sichern können, bleibt uns wohl nur eine Verschiebung.",
+          "rubricDe": [
+            "Verwende eine Bedingung und eine abgewogene Empfehlung."
+          ]
+        }
+      }
+    }
+  },
+  {
+    "scenario": {
+      "id": "r79-dialogue-19",
+      "level": "C1.2",
+      "unitId": "c12-u03",
+      "titleJa": "新制度の評価",
+      "titleEn": "Evaluating a new system",
+      "titleKo": "새 제도 평가",
+      "settingEn": "You support a new system but acknowledge the remaining issues. Avoid absolute claims.",
+      "settingKo": "새 제도를 지지하지만 남은 문제를 인정합니다. 절대적인 주장은 피하세요.",
+      "register": "academic",
+      "targetIds": [
+        "G390"
+      ],
+      "turns": [
+        {
+          "id": "r79-dialogue-19-t1",
+          "speakerJa": "同僚",
+          "speakerEn": "Colleague",
+          "speakerKo": "동료",
+          "role": "partner",
+          "japanese": "この新制度は完全に成功したと言えるでしょうか。",
+          "english": "Can we call the new system a complete success?",
+          "korean": "이 새 제도가 완전히 성공했다고 할 수 있을까요?"
+        },
+        {
+          "id": "r79-dialogue-19-t2",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_branch",
+          "japanese": "一定の成果はあるものの、課題が残っていることは否めません。",
+          "english": "It has produced some results, but remaining problems cannot be denied.",
+          "korean": "일정한 성과가 있지만 과제가 남아 있다는 점은 부정할 수 없습니다.",
+          "branchPromptEn": "Offer a balanced acknowledgment.",
+          "branchPromptKo": "균형 있게 문제를 인정하세요.",
+          "branches": [
+            {
+              "id": "r79-dialogue-19-t2-b1",
+              "labelJa": "一定の成果はあるものの、課題が残っていることは否めません。",
+              "labelEn": "It has produced some results, but remaining problems cannot be denied.",
+              "labelKo": "일정한 성과가 있지만 과제가 남아 있다는 점은 부정할 수 없습니다.",
+              "appropriateness": "natural",
+              "replySpeakerJa": "同僚",
+              "replyJa": "具体的にはどのような課題ですか。",
+              "replyEn": "What issues specifically?",
+              "replyKo": "구체적으로 어떤 과제인가요?",
+              "feedbackEn": "ことは否めません acknowledges a limitation without rejecting the whole system.",
+              "feedbackKo": "ことは否めません는 제도 전체를 부정하지 않으면서 한계를 인정합니다."
+            },
+            {
+              "id": "r79-dialogue-19-t2-b2",
+              "labelJa": "課題は全くないと言い切れます。",
+              "labelEn": "We can categorically say there are no problems.",
+              "labelKo": "과제가 전혀 없다고 단언할 수 있습니다.",
+              "appropriateness": "off_context",
+              "replySpeakerJa": "同僚",
+              "replyJa": "根拠は十分でしょうか。",
+              "replyEn": "Is the evidence sufficient?",
+              "replyKo": "근거가 충분할까요?",
+              "feedbackEn": "That is more absolute than the evidence supports.",
+              "feedbackKo": "근거가 허용하는 것보다 지나치게 단정적입니다."
+            }
+          ]
+        },
+        {
+          "id": "r79-dialogue-19-t3",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_produce",
+          "japanese": "利用しにくいと感じる人への配慮がまだ十分とは言えません。",
+          "english": "Consideration for people who find it difficult to use is not yet sufficient.",
+          "korean": "이용하기 어렵다고 느끼는 사람에 대한 배려가 아직 충분하다고 할 수 없습니다.",
+          "productionPromptEn": "Identify accessibility as a remaining concern.",
+          "productionPromptKo": "접근성을 남은 문제로 지적하세요.",
+          "constraintsEn": "Qualify the claim without inventing statistics.",
+          "constraintsKo": "통계를 지어내지 말고 신중하게 표현하세요.",
+          "expectedAnswers": [
+            "利用しにくいと感じる人への配慮がまだ十分とは言えません。"
+          ],
+          "modelAnswerJa": "利用しにくいと感じる人への配慮がまだ十分とは言えません。",
+          "modelAnswerEn": "Consideration for people who find it difficult to use is not yet sufficient.",
+          "modelAnswerKo": "이용하기 어렵다고 느끼는 사람에 대한 배려가 아직 충분하다고 할 수 없습니다.",
+          "rubricEn": [
+            "Qualify the claim without inventing statistics."
+          ],
+          "rubricKo": [
+            "통계를 지어내지 말고 신중하게 표현하세요."
+          ]
+        },
+        {
+          "id": "r79-dialogue-19-t4",
+          "speakerJa": "同僚",
+          "speakerEn": "Colleague",
+          "speakerKo": "동료",
+          "role": "partner",
+          "japanese": "では、どのように改善を進めるべきでしょうか。",
+          "english": "How should we proceed with improvement?",
+          "korean": "그럼 어떻게 개선해야 할까요?"
+        },
+        {
+          "id": "r79-dialogue-19-t5",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_produce",
+          "japanese": "利用者の意見を踏まえて、改善策を検討すべきです。",
+          "english": "We should consider improvements based on user feedback.",
+          "korean": "이용자 의견을 바탕으로 개선책을 검토해야 합니다.",
+          "productionPromptEn": "Recommend gathering feedback before deciding changes.",
+          "productionPromptKo": "변경 결정을 내리기 전에 의견을 수집하자고 권고하세요.",
+          "constraintsEn": "Use を踏まえて or を前提として.",
+          "constraintsKo": "を踏まえて 또는 を前提として를 사용하세요.",
+          "expectedAnswers": [
+            "利用者の意見を踏まえて、改善策を検討すべきです。"
+          ],
+          "modelAnswerJa": "利用者の意見を踏まえて、改善策を検討すべきです。",
+          "modelAnswerEn": "We should consider improvements based on user feedback.",
+          "modelAnswerKo": "이용자 의견을 바탕으로 개선책을 검토해야 합니다.",
+          "rubricEn": [
+            "Use を踏まえて or を前提として."
+          ],
+          "rubricKo": [
+            "を踏まえて 또는 を前提として를 사용하세요."
+          ]
+        }
+      ],
+      "provenance": "bunsho_r79_supplementary"
+    },
+    "de": {
+      "titleDe": "Ein neues System beurteilen",
+      "settingDe": "Du unterstützt ein neues System, erkennst aber verbleibende Probleme an. Vermeide absolute Behauptungen.",
+      "turnsDe": {
+        "r79-dialogue-19-t1": {
+          "speakerDe": "Kollege",
+          "partnerDe": "Kann man das neue System als vollständigen Erfolg bezeichnen?"
+        },
+        "r79-dialogue-19-t2": {
+          "speakerDe": "Du",
+          "promptDe": "Gib eine abgewogene Einschätzung.",
+          "branchLabelsDe": {
+            "r79-dialogue-19-t2-b1": "Es gibt Erfolge, doch verbleibende Probleme lassen sich nicht leugnen.",
+            "r79-dialogue-19-t2-b2": "Wir können kategorisch sagen, dass es keine Probleme gibt."
+          },
+          "branchRepliesDe": {
+            "r79-dialogue-19-t2-b1": "Welche Probleme konkret?",
+            "r79-dialogue-19-t2-b2": "Sind die Belege ausreichend?"
+          },
+          "branchFeedbackDe": {
+            "r79-dialogue-19-t2-b1": "ことは否めません räumt einen Mangel ein, ohne das gesamte System abzulehnen.",
+            "r79-dialogue-19-t2-b2": "Das ist absoluter, als die Belege erlauben."
+          }
+        },
+        "r79-dialogue-19-t3": {
+          "speakerDe": "Du",
+          "promptDe": "Benenne Zugänglichkeit als verbleibendes Problem.",
+          "constraintsDe": "Formuliere vorsichtig, ohne Statistiken zu erfinden.",
+          "modelAnswerDe": "Die Rücksicht auf Menschen, für die die Nutzung schwierig ist, reicht noch nicht aus.",
+          "rubricDe": [
+            "Formuliere vorsichtig, ohne Statistiken zu erfinden."
+          ]
+        },
+        "r79-dialogue-19-t4": {
+          "speakerDe": "Kollege",
+          "partnerDe": "Wie sollten wir die Verbesserung angehen?"
+        },
+        "r79-dialogue-19-t5": {
+          "speakerDe": "Du",
+          "promptDe": "Empfiehl, vor Änderungen Rückmeldungen einzuholen.",
+          "constraintsDe": "Verwende を踏まえて oder を前提として.",
+          "modelAnswerDe": "Wir sollten Verbesserungsmaßnahmen anhand des Nutzerfeedbacks prüfen.",
+          "rubricDe": [
+            "Verwende を踏まえて oder を前提として."
+          ]
+        }
+      }
+    }
+  },
+  {
+    "scenario": {
+      "id": "r79-dialogue-20",
+      "level": "C1.2",
+      "unitId": "c12-u01",
+      "titleJa": "方針改定の提案",
+      "titleEn": "Proposing a policy revision",
+      "titleKo": "방침 개정 제안",
+      "settingEn": "You are in a committee discussing outdated rules after social changes. Give a measured proposal.",
+      "settingKo": "사회 변화로 낡은 규칙을 논의하는 위원회에서 신중한 제안을 하세요.",
+      "register": "formal",
+      "targetIds": [
+        "G381"
+      ],
+      "turns": [
+        {
+          "id": "r79-dialogue-20-t1",
+          "speakerJa": "委員長",
+          "speakerEn": "Chairperson",
+          "speakerKo": "위원장",
+          "role": "partner",
+          "japanese": "現行の方針を今後も維持すべきでしょうか。",
+          "english": "Should we maintain the current policy going forward?",
+          "korean": "현행 방침을 앞으로도 유지해야 할까요?"
+        },
+        {
+          "id": "r79-dialogue-20-t2",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_branch",
+          "japanese": "近年の社会情勢の変化に鑑み、見直しが必要だと考えます。",
+          "english": "In light of recent social changes, I think a review is necessary.",
+          "korean": "최근 사회 정세 변화에 비추어 재검토가 필요하다고 생각합니다.",
+          "branchPromptEn": "Ground a revision in changed circumstances.",
+          "branchPromptKo": "변화한 상황에 근거하여 개정을 제안하세요.",
+          "branches": [
+            {
+              "id": "r79-dialogue-20-t2-b1",
+              "labelJa": "近年の社会情勢の変化に鑑み、見直しが必要だと考えます。",
+              "labelEn": "In light of recent social changes, I think a review is necessary.",
+              "labelKo": "최근 사회 정세 변화에 비추어 재검토가 필요하다고 생각합니다.",
+              "appropriateness": "natural",
+              "replySpeakerJa": "委員長",
+              "replyJa": "改定の範囲をどう設定しますか。",
+              "replyEn": "How should we define the scope of the revision?",
+              "replyKo": "개정 범위를 어떻게 설정할까요?",
+              "feedbackEn": "に鑑み formally bases judgment on circumstances.",
+              "feedbackKo": "に鑑み는 상황에 비추어 판단한다는 격식체 표현입니다."
+            },
+            {
+              "id": "r79-dialogue-20-t2-b2",
+              "labelJa": "変化は考慮せず、すべてを改定すべきです。",
+              "labelEn": "We should revise everything without considering changes.",
+              "labelKo": "변화를 고려하지 않고 모두 개정해야 합니다.",
+              "appropriateness": "off_context",
+              "replySpeakerJa": "委員長",
+              "replyJa": "根拠を示していただけますか。",
+              "replyEn": "Could you give us the rationale?",
+              "replyKo": "근거를 제시해 주실 수 있나요?",
+              "feedbackEn": "The proposal lacks a reasoned scope or basis.",
+              "feedbackKo": "제안에 합리적인 범위와 근거가 없습니다."
+            }
+          ]
+        },
+        {
+          "id": "r79-dialogue-20-t3",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_produce",
+          "japanese": "まず現状にそぐわない条項を洗い出すことを提案します。",
+          "english": "I propose first identifying provisions that no longer fit current conditions.",
+          "korean": "우선 현 상황에 맞지 않는 조항을 추려 내자고 제안합니다.",
+          "productionPromptEn": "Propose first identifying clauses that no longer fit current conditions.",
+          "productionPromptKo": "먼저 현 상황에 맞지 않는 조항을 파악하자고 제안하세요.",
+          "constraintsEn": "Use formal language and a concrete first step.",
+          "constraintsKo": "격식체와 구체적인 첫 단계를 쓰세요.",
+          "expectedAnswers": [
+            "まず現状にそぐわない条項を洗い出すことを提案します。"
+          ],
+          "modelAnswerJa": "まず現状にそぐわない条項を洗い出すことを提案します。",
+          "modelAnswerEn": "I propose first identifying provisions that no longer fit current conditions.",
+          "modelAnswerKo": "우선 현 상황에 맞지 않는 조항을 추려 내자고 제안합니다.",
+          "rubricEn": [
+            "Use formal language and a concrete first step."
+          ],
+          "rubricKo": [
+            "격식체와 구체적인 첫 단계를 쓰세요."
+          ]
+        },
+        {
+          "id": "r79-dialogue-20-t4",
+          "speakerJa": "委員長",
+          "speakerEn": "Chairperson",
+          "speakerKo": "위원장",
+          "role": "partner",
+          "japanese": "関係者からの意見はどの段階で聞きますか。",
+          "english": "At what stage should we hear from stakeholders?",
+          "korean": "관계자 의견은 어느 단계에서 듣나요?"
+        },
+        {
+          "id": "r79-dialogue-20-t5",
+          "speakerJa": "あなた",
+          "speakerEn": "You",
+          "speakerKo": "나",
+          "role": "learner_produce",
+          "japanese": "改定案の確定に先立ち、関係者の意見を聴取すべきだと考えます。",
+          "english": "I think we should consult stakeholders before finalizing the revision.",
+          "korean": "개정안 확정에 앞서 관계자 의견을 청취해야 한다고 생각합니다.",
+          "productionPromptEn": "Suggest consultation before finalizing the revision.",
+          "productionPromptKo": "개정안을 확정하기 전에 의견을 듣자고 제안하세요.",
+          "constraintsEn": "Use に先立ち or に際して.",
+          "constraintsKo": "に先立ち 또는 に際して를 사용하세요.",
+          "expectedAnswers": [
+            "改定案の確定に先立ち、関係者の意見を聴取すべきだと考えます。"
+          ],
+          "modelAnswerJa": "改定案の確定に先立ち、関係者の意見を聴取すべきだと考えます。",
+          "modelAnswerEn": "I think we should consult stakeholders before finalizing the revision.",
+          "modelAnswerKo": "개정안 확정에 앞서 관계자 의견을 청취해야 한다고 생각합니다.",
+          "rubricEn": [
+            "Use に先立ち or に際して."
+          ],
+          "rubricKo": [
+            "に先立ち 또는 に際して를 사용하세요."
+          ]
+        }
+      ],
+      "provenance": "bunsho_r79_supplementary"
+    },
+    "de": {
+      "titleDe": "Eine Richtlinienänderung vorschlagen",
+      "settingDe": "Ein Ausschuss bespricht nach gesellschaftlichen Veränderungen veraltete Regeln. Formuliere einen abgewogenen Vorschlag.",
+      "turnsDe": {
+        "r79-dialogue-20-t1": {
+          "speakerDe": "Vorsitz",
+          "partnerDe": "Sollten wir die aktuelle Richtlinie weiterhin beibehalten?"
+        },
+        "r79-dialogue-20-t2": {
+          "speakerDe": "Du",
+          "promptDe": "Begründe die Überarbeitung mit den veränderten Umständen.",
+          "branchLabelsDe": {
+            "r79-dialogue-20-t2-b1": "Angesichts jüngerer gesellschaftlicher Veränderungen halte ich eine Überprüfung für nötig.",
+            "r79-dialogue-20-t2-b2": "Wir sollten alles ändern, ohne die Veränderungen zu berücksichtigen."
+          },
+          "branchRepliesDe": {
+            "r79-dialogue-20-t2-b1": "Wie legen wir den Umfang der Überarbeitung fest?",
+            "r79-dialogue-20-t2-b2": "Können Sie die Begründung nennen?"
+          },
+          "branchFeedbackDe": {
+            "r79-dialogue-20-t2-b1": "に鑑み begründet ein Urteil formell mit den Umständen.",
+            "r79-dialogue-20-t2-b2": "Dem Vorschlag fehlt ein begründeter Umfang und eine Grundlage."
+          }
+        },
+        "r79-dialogue-20-t3": {
+          "speakerDe": "Du",
+          "promptDe": "Schlage vor, zuerst nicht mehr zeitgemäße Bestimmungen zu ermitteln.",
+          "constraintsDe": "Verwende formelle Sprache und einen konkreten ersten Schritt.",
+          "modelAnswerDe": "Ich schlage vor, zunächst nicht mehr zeitgemäße Bestimmungen zu ermitteln.",
+          "rubricDe": [
+            "Verwende formelle Sprache und einen konkreten ersten Schritt."
+          ]
+        },
+        "r79-dialogue-20-t4": {
+          "speakerDe": "Vorsitz",
+          "partnerDe": "In welcher Phase holen wir die Meinungen der Beteiligten ein?"
+        },
+        "r79-dialogue-20-t5": {
+          "speakerDe": "Du",
+          "promptDe": "Schlage eine Anhörung vor, bevor die Überarbeitung beschlossen wird.",
+          "constraintsDe": "Verwende に先立ち oder に際して.",
+          "modelAnswerDe": "Vor der endgültigen Fassung sollten wir die Beteiligten anhören.",
+          "rubricDe": [
+            "Verwende に先立ち oder に際して."
+          ]
+        }
+      }
+    }
+  }
+]

@@ -206,6 +206,10 @@ export interface ResumableSessionCheckpoint {
   dialogueModelRevealed?: boolean;
   dialogueSelectedBranchId?: string | null;
   dialogueSubmitted?: boolean;
+  dialogueAssisted?: boolean;
+  dialogueSpokenDone?: boolean;
+  dialogueShowTranslations?: boolean;
+  dialogueTranslationUsed?: boolean;
   dialogueEval?: {
     outcome: 'correct' | 'incorrect' | 'partial' | 'unrecognized' | 'self_assessed' | 'skipped';
     messageEn: string;
@@ -214,6 +218,7 @@ export interface ResumableSessionCheckpoint {
   } | null;
   dialogueLog?: Array<{
     partner: string;
+    reply?: string;
     learnerResponse: string;
     modelAnswer?: string;
     modelRevealed?: boolean;

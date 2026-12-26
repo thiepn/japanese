@@ -246,11 +246,19 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
     savedDialogueCp?.level || 'ALL'
   );
   const [dialogueSearch, setDialogueSearch] = useState('');
+  const newJourneyRoute = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('journeys') === '1';
+  const [guidedOnly, setGuidedOnly] = useState(!savedDialogueCp && newJourneyRoute);
+  const [scenarioSeed, setScenarioSeed] = useState(savedDialogueCp?.sessionId || savedDialogueCp?.dialogueId || createAttemptSeed('dialogue'));
+  const [scenarioStarted, setScenarioStarted] = useState(Boolean(savedDialogueCp) || newJourneyRoute);
+  const advancingDialogue = useRef('');
+  const [showDialogueTranslations, setShowDialogueTranslations] = useState(savedDialogueCp?.dialogueShowTranslations !== false);
+  const [dialogueTranslationUsed, setDialogueTranslationUsed] = useState(savedDialogueCp?.dialogueTranslationUsed ?? (savedDialogueCp?.dialogueShowTranslations !== false));
+  const [produceAssisted, setProduceAssisted] = useState(Boolean(savedDialogueCp?.dialogueAssisted ?? savedDialogueCp?.dialogueModelRevealed));
   const [selectedScenarioId, setSelectedScenarioId] = useState<string>(
     savedDialogueCp?.dialogueId &&
       INTERACTIVE_DIALOGUE_SCENARIOS.some((s) => s.id === savedDialogueCp.dialogueId)
       ? savedDialogueCp.dialogueId
-      : INTERACTIVE_DIALOGUE_SCENARIOS[0].id
+      : (newJourneyRoute ? INTERACTIVE_DIALOGUE_SCENARIOS.find(sc=>sc.id.startsWith('r79-dialogue-'))?.id : undefined) || INTERACTIVE_DIALOGUE_SCENARIOS[0].id
   );
   const [scenarioTurnIdx, setScenarioTurnIdx] = useState(savedDialogueCp?.dialogueStepIndex || 0);
   const [scenarioPickedOpt, setScenarioPickedOpt] = useState<string | null>(
@@ -260,7 +268,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   const [produceSubmitted, setProduceSubmitted] = useState(
     Boolean(savedDialogueCp?.dialogueSubmitted)
   );
-  const [produceSpokenDone, setProduceSpokenDone] = useState(false);
+  const [produceSpokenDone, setProduceSpokenDone] = useState(Boolean(savedDialogueCp?.dialogueSpokenDone));
   const [produceModelRevealed, setProduceModelRevealed] = useState(
     Boolean(savedDialogueCp?.dialogueModelRevealed)
   );
@@ -281,6 +289,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   const [scenarioLog, setScenarioLog] = useState<
     Array<{
       partner: string;
+      reply?: string;
       learnerResponse: string;
       modelAnswer?: string;
       modelRevealed?: boolean;
@@ -426,11 +435,13 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
 
   const filteredScenarios = useMemo(() => {
     const q = dialogueSearch.trim().toLowerCase();
-    return INTERACTIVE_DIALOGUE_SCENARIOS.filter((sc) => {
+    return [...INTERACTIVE_DIALOGUE_SCENARIOS].sort((a,b)=>Number(b.id.startsWith('r79-dialogue-'))-Number(a.id.startsWith('r79-dialogue-'))).filter((sc) => {
+      if (guidedOnly && !sc.id.startsWith('r79-dialogue-')) return false;
       if (dialogueLevelFilter !== 'ALL' && sc.level !== dialogueLevelFilter) return false;
       if (q) {
         const deOverlay = getInteractiveDialogueDeOverlay(sc.id);
         return (
+          sc.titleJa.toLowerCase().includes(q) ||
           sc.titleEn.toLowerCase().includes(q) ||
           sc.titleKo.toLowerCase().includes(q) ||
           sc.settingEn.toLowerCase().includes(q) ||
@@ -443,7 +454,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
       }
       return true;
     });
-  }, [dialogueLevelFilter, dialogueSearch, packRevision]);
+  }, [dialogueLevelFilter, dialogueSearch, packRevision, guidedOnly]);
 
   const activeContrast = contrastiveDrills[contrastIdx % contrastiveDrills.length];
   const activeError =
@@ -610,7 +621,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
       return;
     }
     if (
-      scenarioTurnIdx > 0 ||
+      scenarioStarted || scenarioTurnIdx > 0 ||
       produceInput.trim().length > 0 ||
       produceModelRevealed ||
       scenarioPickedOpt !== null ||
@@ -629,6 +640,11 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
         titleDe: `${activeScenario.level} Dialog: ${scenarioTitleDe}`,
         level: activeScenario.level,
         dialogueId: activeScenario.id,
+        sessionId: scenarioSeed,
+        dialogueAssisted: produceAssisted,
+        dialogueSpokenDone: produceSpokenDone,
+        dialogueShowTranslations: showDialogueTranslations,
+        dialogueTranslationUsed,
         dialogueStepIndex: scenarioTurnIdx,
         draftInput: produceInput || undefined,
         dialogueModelRevealed: produceModelRevealed || undefined,
@@ -655,6 +671,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
     activeScenario.titleKo,
     activeScenario.turns.length,
     scenarioTurnIdx,
+    scenarioSeed, scenarioStarted, produceAssisted, produceSpokenDone, showDialogueTranslations, dialogueTranslationUsed,
     produceInput,
     produceModelRevealed,
     scenarioPickedOpt,
@@ -1075,7 +1092,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                 setVariationIdx(0);
                 setVariationInput('');
                 setVariationRevealed(false);
-                if (activeTab !== 'forge') handleStartFreshMixed(lvl);
+                if (activeTab !== 'forge' && activeTab !== 'application') handleStartFreshMixed(lvl);
               }}
               className="bg-[#FCFBF7] dark:bg-slate-900 border border-[#DFD6C7] dark:border-slate-700 text-stone-900 dark:text-white text-xs font-semibold rounded-xl px-3 py-2 cursor-pointer"
             >
@@ -2151,12 +2168,13 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                     onChange={(e) => setDialogueSearch(e.target.value)}
                     placeholder={t3(
                       lang,
-                      'Search 100 scenarios...',
-                      '100개 시나리오 검색...',
-                      '100 Szenarien durchsuchen...'
+                      `Search ${INTERACTIVE_DIALOGUE_SCENARIOS.length} scenarios...`,
+                      `${INTERACTIVE_DIALOGUE_SCENARIOS.length}개 시나리오 검색...`,
+                      `${INTERACTIVE_DIALOGUE_SCENARIOS.length} Szenarien durchsuchen...`
                     )}
                     className="w-full px-3 py-1.5 rounded-lg border border-[#DFD6C7] dark:border-slate-700 bg-white dark:bg-slate-950 text-xs text-stone-900 dark:text-white"
                   />
+                  <button type="button" aria-pressed={guidedOnly} onClick={()=>{setGuidedOnly(v=>!v);setDialogueSearch('');setDialogueLevelFilter('ALL');}} className="px-3 py-2 rounded-lg border text-xs font-semibold" style={{background:guidedOnly?'var(--ink)':'var(--paper)',color:guidedOnly?'var(--paper)':'var(--ink)',borderColor:'var(--stroke)'}}>{t3(lang,'New guided journeys (20)','새 가이드 대화 (20)','Neue geführte Dialoge (20)')}</button>
                   <div className="flex flex-wrap items-center gap-1">
                     {(['ALL', ...ALL_LEVELS] as const).map((lvl) => (
                       <button
@@ -2193,6 +2211,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                         onClick={() => {
                           setDialogueSearch('');
                           setDialogueLevelFilter('ALL');
+                          setGuidedOnly(false);
                         }}
                         className="px-3 py-1.5 rounded-lg bg-[#C83E2B] text-white text-xs font-semibold cursor-pointer"
                       >
@@ -2210,6 +2229,11 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                           type="button"
                           onClick={() => {
                             setSelectedScenarioId(sc.id);
+                            setScenarioSeed(createAttemptSeed('dialogue'));
+                            setScenarioStarted(true);
+                            advancingDialogue.current='';
+                            setProduceAssisted(false);
+                            setDialogueTranslationUsed(showDialogueTranslations);
                             setScenarioTurnIdx(0);
                             setScenarioPickedOpt(null);
                             setProduceInput('');
@@ -2277,6 +2301,10 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                   </p>
                 </div>
 
+                <div className="flex flex-wrap justify-between items-center gap-3 rounded-xl border p-3" style={{borderColor:'var(--stroke)',background:'var(--paper)',color:'var(--ink)'}}>
+                  <p className="text-xs max-w-lg">{t3(lang,'Scripted role-play. Your choices receive different replies; further turns follow the guided script, not live AI.','가이드 역할극입니다. 선택에 따라 다른 응답을 받으며 이후에는 실시간 AI가 아닌 정해진 대화가 이어집니다.','Geführtes Rollenspiel. Die Auswahl verändert die Antwort; weitere Schritte folgen dem Drehbuch, keiner Live-KI.')}</p>
+                  <button type="button" aria-pressed={showDialogueTranslations} onClick={()=>{if(!showDialogueTranslations)setDialogueTranslationUsed(true);setShowDialogueTranslations(v=>!v);}} className="rounded-lg border px-3 py-2 text-xs font-semibold" style={{borderColor:'var(--stroke)',color:'var(--ink)'}}>{showDialogueTranslations?t3(lang,'Hide translations','번역 숨기기','Übersetzungen ausblenden'):t3(lang,'Show translations','번역 보기','Übersetzungen anzeigen')}</button>
+                </div>
                 {/* Conversation Log (strictly separates learner response from reference model) */}
                 {scenarioLog.length > 0 && (
                   <div
@@ -2290,7 +2318,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                             {entry.partner}
                           </div>
                         )}
-                        <div className="p-2.5 rounded-lg bg-emerald-50/70 dark:bg-emerald-950/30 font-jp text-emerald-950 dark:text-emerald-200 ml-6 space-y-1">
+                        {(entry.learnerResponse || entry.outcome === 'skipped' || entry.modelAnswer) && <div className="p-2.5 rounded-lg bg-emerald-50/70 dark:bg-emerald-950/30 font-jp text-emerald-950 dark:text-emerald-200 ml-6 space-y-1">
                           <div>
                             <span className="font-sans text-[10px] font-bold uppercase mr-1.5 opacity-75">
                               {t3(lang, 'Your Response', '내 응답', 'Deine Antwort')} ({entry.outcome}):
@@ -2308,7 +2336,8 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                               <span>{entry.modelAnswer}</span>
                             </div>
                           )}
-                        </div>
+                        </div>}
+                        {entry.reply && <div lang="ja" className="p-2.5 rounded-lg bg-[#F6F1E6] dark:bg-slate-900 font-jp">{entry.reply}</div>}
                       </div>
                     ))}
                   </div>
@@ -2372,14 +2401,16 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                               )}
                             </div>
                           </>
+                        ) : activeTurn.role === 'learner_branch' ? (
+                          <div lang={lang} className="text-sm sm:text-base font-bold text-stone-900 dark:text-white">{t3(lang,activeTurn.branchPromptEn || 'Choose your response.',activeTurn.branchPromptKo || '응답을 선택하세요.',activeTurnDe?.promptDe || 'Wähle deine Antwort.')}</div>
                         ) : (
                           <>
                             <div lang="ja" className="font-jp text-lg font-bold text-stone-900 dark:text-white">
-                              {activeTurn.role === 'learner_cloze' && activeTurn.blankBefore !== undefined
-                                ? `${activeTurn.blankBefore}［＿＿］${activeTurn.blankAfter || ''}`
+                              {activeTurn.role === 'learner_cloze'
+                                ? `${activeTurn.blankBefore || ''}［＿＿］${activeTurn.blankAfter || ''}`
                                 : activeTurn.japanese}
                             </div>
-                            <div lang={lang} className="text-xs text-stone-600 dark:text-slate-400">
+                            {showDialogueTranslations && <div lang={lang} className="text-xs text-stone-600 dark:text-slate-400">
                               {t3(
                                 lang,
                                 activeTurn.english,
@@ -2387,7 +2418,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                                 activeTurnDe?.partnerDe ||
                                   getMissingTranslationNotice('de', 'practice')
                               )}
-                            </div>
+                            </div>}
                             {activeTurn.branchPromptEn && (
                               <div lang={lang} className="text-xs font-semibold text-stone-800 dark:text-slate-200 pt-1">
                                 {t3(
@@ -2404,7 +2435,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                         )}
                       </div>
 
-                      {activeTurn.role !== 'learner_produce' && (
+                      {activeTurn.role === 'partner' && (
                         <button
                           type="button"
                           onClick={() =>
@@ -2427,7 +2458,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
 
                     {activeTurn.role === 'learner_branch' && activeTurn.branches && (
                       <div className="space-y-2">
-                        {activeTurn.branches.map((opt) => {
+                        {permuteOptions(activeTurn.branches, scenarioSeed, activeTurn.id).map(({value:opt}) => {
                           const picked = scenarioPickedOpt === opt.id;
                           const appropriatenessLabel =
                             opt.appropriateness === 'natural'
@@ -2439,7 +2470,8 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                             <button
                               key={opt.id}
                               type="button"
-                              onClick={() => setScenarioPickedOpt(opt.id)}
+                              onClick={() => {if(!scenarioPickedOpt)setScenarioPickedOpt(opt.id);}}
+                              disabled={scenarioPickedOpt !== null}
                               className={`w-full text-left p-3.5 rounded-xl border transition-colors cursor-pointer ${
                                 picked
                                   ? 'border-[#C83E2B] bg-rose-50/70 dark:bg-rose-950/35'
@@ -2449,7 +2481,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                               <div lang="ja" className="font-jp text-sm font-bold text-stone-900 dark:text-white">
                                 {opt.labelJa}
                               </div>
-                              <div lang={lang} className="text-xs text-stone-500 dark:text-slate-400 mt-0.5">
+                              {showDialogueTranslations && <div lang={lang} className="text-xs text-stone-500 dark:text-slate-400 mt-0.5">
                                 {t3(
                                   lang,
                                   opt.labelEn,
@@ -2457,7 +2489,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                                   activeTurnDe?.branchLabelsDe?.[opt.id] ||
                                     getMissingTranslationNotice('de', 'practice')
                                 )}
-                              </div>
+                              </div>}
                               {picked && (
                                 <div className="mt-2 pt-2 border-t border-[#E6DEC8] dark:border-slate-800 text-xs text-stone-700 dark:text-slate-300 space-y-1">
                                   <div>
@@ -2485,11 +2517,13 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                                   <div lang="ja" className="font-jp font-semibold text-stone-900 dark:text-white">
                                     {opt.replySpeakerJa}: {opt.replyJa}
                                   </div>
+                                  {showDialogueTranslations && <p lang={lang} className="text-xs">{t3(lang,opt.replyEn,opt.replyKo,activeTurnDe?.branchRepliesDe?.[opt.id] || getMissingTranslationNotice('de','practice'))}</p>}
                                 </div>
                               )}
                             </button>
                           );
                         })}
+                        {scenarioPickedOpt && activeTurn.branches.find(b=>b.id===scenarioPickedOpt) && <button type="button" className="inline-flex items-center gap-2 px-3 py-2 rounded-lg border text-xs font-semibold" style={{color:'var(--ink)',borderColor:'var(--stroke)'}} onClick={()=>speakJapaneseSentence(activeTurn.branches!.find(b=>b.id===scenarioPickedOpt)!.replyJa,appState.settings.audioSpeed,undefined,undefined,undefined,appState.settings.preferredVoiceURI)}><Volume2 size={15}/>{t3(lang,'Listen to the reply','상대 응답 듣기','Antwort anhören')}</button>}
                       </div>
                     )}
 
@@ -2503,7 +2537,8 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                             <button
                               key={key}
                               type="button"
-                              onClick={() => setScenarioPickedOpt(key)}
+                              onClick={() => {if(!scenarioPickedOpt)setScenarioPickedOpt(key);}}
+                              disabled={scenarioPickedOpt !== null}
                               className={`p-3 rounded-xl border text-left font-jp text-sm cursor-pointer ${
                                 picked
                                   ? isRight
@@ -2526,6 +2561,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                           rows={2}
                           data-testid="dialogue-produce-input"
                           value={produceInput}
+                          disabled={produceSubmitted}
                           onValueChange={(nextVal) => {
                             setProduceInput(nextVal);
                             if (produceEval || produceSubmitted) {
@@ -2570,7 +2606,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                           <button
                             type="button"
                             data-testid="dialogue-produce-submit"
-                            disabled={produceInput.trim().length === 0}
+                            disabled={produceInput.trim().length === 0 || produceSubmitted}
                             onClick={() => {
                               const expectedPool = [
                                 activeTurn.modelAnswerJa || activeTurn.japanese,
@@ -2593,6 +2629,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                           <button
                             type="button"
                             data-testid="dialogue-produce-spoken"
+                            disabled={produceSubmitted}
                             onClick={() => {
                               setProduceSpokenDone(true);
                               setProduceSubmitted(true);
@@ -2611,7 +2648,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                           <button
                             type="button"
                             data-testid="dialogue-produce-reveal"
-                            onClick={() => setProduceModelRevealed((v) => !v)}
+                            onClick={() => {if (!produceSubmitted && !produceModelRevealed)setProduceAssisted(true);setProduceModelRevealed(v=>!v);}}
                             className="px-3.5 py-2 rounded-xl border border-[#DFD6C7] dark:border-slate-700 text-xs font-semibold text-stone-700 dark:text-slate-300 cursor-pointer"
                           >
                             {produceModelRevealed
@@ -2622,7 +2659,11 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                           <button
                             type="button"
                             data-testid="dialogue-produce-skip"
+                            disabled={produceSubmitted}
                             onClick={() => {
+                              const advanceKey=scenarioSeed+':'+activeTurn.id;
+                              if(advancingDialogue.current===advanceKey)return;
+                              advancingDialogue.current=advanceKey;
                               const modelText = activeTurn.modelAnswerJa || activeTurn.japanese;
                               setScenarioLog((prev) => [
                                 ...prev,
@@ -2635,7 +2676,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                                 },
                               ]);
                               onRecordDialogueTurn?.({
-                                id: buildStableAttemptId('dlgt', activeScenario.id, `${activeTurn.id}-skip`, scenarioTurnIdx + 1),
+                                id: buildStableAttemptId('dlgt', scenarioSeed, `${activeTurn.id}-skip`, scenarioTurnIdx + 1),
                                 scenarioId: activeScenario.id,
                                 level: activeScenario.level,
                                 turnId: activeTurn.id,
@@ -2647,19 +2688,21 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                                 timestamp: new Date().toISOString(),
                               });
                               onRecordPracticeActivity?.({
-                                id: buildStableAttemptId('dlgp', activeScenario.id, `${activeTurn.id}-skip`, scenarioTurnIdx + 1),
+                                id: buildStableAttemptId('dlgp', scenarioSeed, `${activeTurn.id}-skip`, scenarioTurnIdx + 1),
                                 format: 'interactive_dialogue',
                                 completedAt: new Date().toISOString(),
                                 level: activeScenario.level,
                                 itemId: `${activeScenario.id}:${activeTurn.id}`,
                                 outcomes: { skipped: 1 },
-                                assistedCount: produceModelRevealed ? 1 : 0,
+                                assistedCount: produceAssisted || produceModelRevealed ? 1 : 0,
                                 totalItems: 1,
                               });
                               if (scenarioTurnIdx + 1 >= activeScenario.turns.length) {
                                 onCompleteInteractiveDialogue?.(activeScenario.id);
                               }
                               setScenarioTurnIdx((t) => t + 1);
+                              setProduceAssisted(false);
+                              setDialogueTranslationUsed(showDialogueTranslations);
                               setProduceInput('');
                               setProduceSubmitted(false);
                               setProduceSpokenDone(false);
@@ -2730,6 +2773,9 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                                       getMissingTranslationNotice('de', 'practice')
                                   )}
                                 </div>
+                                <ul className="list-disc pl-4 text-xs leading-relaxed">
+                                  {(lang==='ko'?activeTurn.rubricKo:lang==='de'?activeTurnDe?.rubricDe:activeTurn.rubricEn)?.map((criterion,i)=><li key={i}>{criterion}</li>)}
+                                </ul>
                               </div>
                               <button
                                 type="button"
@@ -2766,23 +2812,23 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                         type="button"
                         data-testid="dialogue-next-turn"
                         onClick={() => {
+                          const advanceKey=scenarioSeed+':'+activeTurn.id;
+                          if(advancingDialogue.current===advanceKey)return;
+                          advancingDialogue.current=advanceKey;
                           const modelText = activeTurn.modelAnswerJa || activeTurn.japanese;
                           let learnerResponse = '';
                           let turnOutcome: EvaluationOutcome = 'self_assessed';
-                          let partnerLine = `${activeTurn.speakerJa}: ${activeTurn.japanese}`;
+                          let partnerLine = activeTurn.role==='partner' ? `${activeTurn.speakerJa}: ${activeTurn.japanese}` : '';
+                          let replyLine: string | undefined;
 
                           if (activeTurn.role === 'partner') {
-                            learnerResponse = t3(
-                              lang,
-                              '(Partner turn acknowledged)',
-                              '(대화 듣기 완료)',
-                              '(Gesprächspartner gehört)'
-                            );
+                            learnerResponse = '';
                             turnOutcome = 'self_assessed';
                           } else if (activeTurn.role === 'learner_branch' && activeTurn.branches) {
                             const chosen = activeTurn.branches.find((o) => o.id === scenarioPickedOpt);
                             if (chosen) {
-                              learnerResponse = `${chosen.labelJa} → ${chosen.replyJa}`;
+                              learnerResponse = chosen.labelJa;
+                              replyLine = `${chosen.replySpeakerJa}: ${chosen.replyJa}`;
                               turnOutcome =
                                 chosen.appropriateness === 'natural'
                                   ? 'correct'
@@ -2810,6 +2856,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                             ...prev,
                             {
                               partner: partnerLine,
+                              reply: replyLine,
                               learnerResponse,
                               modelAnswer: activeTurn.role === 'learner_produce' ? modelText : undefined,
                               modelRevealed: produceModelRevealed || produceSubmitted,
@@ -2819,25 +2866,25 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
 
                           if (activeTurn.role !== 'partner') {
                             onRecordDialogueTurn?.({
-                              id: buildStableAttemptId('dlgt', activeScenario.id, activeTurn.id, scenarioTurnIdx),
+                              id: buildStableAttemptId('dlgt', scenarioSeed, activeTurn.id, scenarioTurnIdx),
                               scenarioId: activeScenario.id,
                               level: activeScenario.level,
                               turnId: activeTurn.id,
                               turnRole: activeTurn.role,
                               learnerInput: learnerResponse,
                               modelAnswerJa: modelText,
-                              modelRevealed: produceModelRevealed,
+                              modelRevealed: activeTurn.role==='learner_produce' && (produceModelRevealed || produceSubmitted),
                               outcome: turnOutcome,
                               timestamp: new Date().toISOString(),
                             });
                             onRecordPracticeActivity?.({
-                              id: buildStableAttemptId('dlgp', activeScenario.id, activeTurn.id, scenarioTurnIdx),
+                              id: buildStableAttemptId('dlgp', scenarioSeed, activeTurn.id, scenarioTurnIdx),
                               format: 'interactive_dialogue',
                               completedAt: new Date().toISOString(),
                               level: activeScenario.level,
                               itemId: `${activeScenario.id}:${activeTurn.id}`,
                               outcomes: { [turnOutcome]: 1 },
-                              assistedCount: produceModelRevealed ? 1 : 0,
+                              assistedCount: (produceAssisted || (activeTurn.role==='learner_branch' && dialogueTranslationUsed)) ? 1 : 0,
                               totalItems: 1,
                             });
                           }
@@ -2846,6 +2893,8 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                             onCompleteInteractiveDialogue?.(activeScenario.id);
                           }
                           setScenarioTurnIdx((t) => t + 1);
+                          setProduceAssisted(false);
+                          setDialogueTranslationUsed(showDialogueTranslations);
                           setScenarioPickedOpt(null);
                           setProduceInput('');
                           setProduceSubmitted(false);
@@ -2866,14 +2915,19 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                     <div className="text-xs font-semibold text-emerald-900 dark:text-emerald-200">
                       {t3(
                         lang,
-                        'Interactive dialogue scenario completed!',
-                        '대화 시나리오를 마쳤습니다!',
-                        'Interaktives Dialogszenario abgeschlossen!'
+                        'Guided conversation completed! Completion records practice, not fluency.',
+                        '가이드 대화를 마쳤습니다! 완료는 연습 기록이며 유창성 인증이 아닙니다.',
+                        'Geführter Dialog abgeschlossen! Der Abschluss dokumentiert Übung, keine Sprachkompetenz.'
                       )}
                     </div>
                     <button
                       type="button"
                       onClick={() => {
+                        setScenarioSeed(createAttemptSeed('dialogue'));
+                        setScenarioStarted(true);
+                        advancingDialogue.current='';
+                        setProduceAssisted(false);
+                        setDialogueTranslationUsed(showDialogueTranslations);
                         setScenarioTurnIdx(0);
                         setScenarioPickedOpt(null);
                         setProduceInput('');

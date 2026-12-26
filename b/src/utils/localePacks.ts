@@ -791,6 +791,7 @@ async function loadDomainPackInternal(
         dlgB1,
         dlgB2,
         dlgC1,
+        dlgR79,
         morph,
         prac30,
         prac31,
@@ -802,6 +803,7 @@ async function loadDomainPackInternal(
         import('../data/practiceGermanOverlayDialoguesB1'),
         import('../data/practiceGermanOverlayDialoguesB2'),
         import('../data/practiceGermanOverlayDialoguesC1'),
+        import('../data/interactiveDialogueR79'),
         import('../data/practiceGermanOverlayMorphological'),
         import('../data/practiceGermanOverlay30'),
         import('../data/practiceGermanOverlay31'),
@@ -813,6 +815,7 @@ async function loadDomainPackInternal(
       registerInteractiveDialogueDeOverlays(dlgB1.INTERACTIVE_DIALOGUES_GERMAN_B1);
       registerInteractiveDialogueDeOverlays(dlgB2.INTERACTIVE_DIALOGUES_GERMAN_B2);
       registerInteractiveDialogueDeOverlays(dlgC1.INTERACTIVE_DIALOGUES_GERMAN_C1);
+      registerInteractiveDialogueDeOverlays(dlgR79.R79_GUIDED_DIALOGUES_DE);
       registerPracticeDeOverlays(morph.PRACTICE_GERMAN_OVERLAY_MORPHOLOGICAL);
       registerPracticeDeOverlays(prac30.PRACTICE_GERMAN_OVERLAY_30);
       registerPracticeDeOverlays(prac31.buildPracticeGermanOverlay31());
