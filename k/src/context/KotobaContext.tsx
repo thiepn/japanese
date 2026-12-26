@@ -215,7 +215,7 @@ interface KotobaContextValue {
     reviewActionId?: string;
     sessionCheckpoint?: StudySessionCheckpoint;
   }) => Promise<{ committed: boolean; eventId?: string; staleConflict?: boolean }>;
-  recordNonScheduledAttempt: (attempt: ExerciseAttempt, confusedWithEntityId?: string) => Promise<void>;
+  recordNonScheduledAttempt: (attempt: ExerciseAttempt, confusedWithEntityId?: string, failOnError?:boolean) => Promise<void>;
   undoLastReview: (eventId: string) => Promise<{ undone: boolean; reason?: string }>;
   toggleTargetSuspend: (targetId: string) => Promise<void>;
   activateEntityForStudy: (entityType: 'lexeme' | 'kanji', entityId: string, senseIndex?: number) => Promise<void>;
@@ -767,7 +767,7 @@ export const KotobaProvider: React.FC<{
   );
 
   const recordNonScheduledAttempt = useCallback(
-    async (attempt: ExerciseAttempt, confusedWithEntityId?: string) => {
+    async (attempt: ExerciseAttempt, confusedWithEntityId?: string, failOnError=false) => {
       let confusion: ConfusionRecord | undefined;
       if (attempt.outcome === 'incorrect' && confusedWithEntityId) {
         const pairKey = [attempt.entityId, confusedWithEntityId].sort().join('|');
@@ -803,6 +803,7 @@ export const KotobaProvider: React.FC<{
         }
       } catch (err) {
         setStorageError(err instanceof Error ? err.message : 'Failed to save attempt.');
+        if(failOnError)throw err;
       }
     },
     [confusions, host, manifest?.contentVersion, repository]

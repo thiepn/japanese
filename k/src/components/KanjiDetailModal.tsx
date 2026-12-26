@@ -1,3 +1,4 @@
+import {contextReviewWords,kanjiSpecialReview} from '../engine/reviewExercises';
 import contextualWords from '../engine/kanjiR69Words.json';
 import expandedContextualWords from '../engine/kanjiR76Words.json';
 import completeContextualWords from '../engine/kanjiR78Words.json';
@@ -61,6 +62,7 @@ export const KanjiDetailModal: React.FC = () => {
     activateEntityForStudy,
     recordNonScheduledAttempt,
     launchStudy,
+    activeStudy,
   } = useKotoba();
 
   const [strokes, setStrokes] = useState<string[]>([]);
@@ -265,6 +267,15 @@ export const KanjiDetailModal: React.FC = () => {
         </div>
 
         {wordExamples.length > 0 && <ContextWordSection key={kanji.literal} words={wordExamples} language={preferences.uiLanguage} />}
+        {!activeStudy&&contextReviewWords(kanji,contentService.getAllLoadedVocab()).length>0&&<button type="button" className="r74-return mt-3" onClick={()=>{
+          const pool=contentService.getAllLoadedVocab();
+          const count=Math.min(4,contextReviewWords(kanji,pool).length);
+          const items=Array.from({length:count},(_,i)=>kanjiSpecialReview({ability:'kanji-context-reading',senseIndex:0},kanji,pool,preferences.uiLanguage,i))
+            .filter((x):x is NonNullable<typeof x>=>Boolean(x)).map(x=>({...x,scheduledEligible:false,targetId:undefined}));
+          if(!items.length)return;
+          setInspectedKanjiLiteral(null);
+          launchStudy({mode:'practice-no-schedule',practiceOnly:true,entityType:'kanji',titleEn:'Kanji word readings · '+kanji.literal,titleKo:'단어 속 한자 읽기 · '+kanji.literal,practiceItems:items});
+        }}>{isKo?'단어 읽기 연습 (일정 유지)':preferences.uiLanguage==='de'?'Wortlesungen üben (Plan unverändert)':'Practice word readings (no schedule)'}</button>}
         {/* Keisei Phonetic-Semantic Breakdown */}
         {keisei && (() => {
           const totalFamily = keisei.regularSiblings.length + keisei.exceptionSiblings.length;

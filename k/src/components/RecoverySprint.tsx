@@ -2,6 +2,7 @@ import React,{useMemo,useState} from 'react';
 import { ArrowRight, RotateCcw } from 'lucide-react';
 import { useKotoba } from '../context/KotobaContext';
 import { contentService } from '../services/contentLoader';
+import {contextReviewWords,kanjiSpecialReview} from '../engine/reviewExercises';
 import { generateVocabExercise,generateKanjiExercise } from '../engine/exerciseGenerator';
 import { recoverySignals, type RecoveryArea } from '../engine/recoverySignals';
 import type { ExerciseItem } from '../types/study';
@@ -45,9 +46,20 @@ export function RecoverySprint(){
      }else{
       const kanji=contentService.kanjiById.get(a.entityId)||contentService.kanjiByLiteral.get(a.entityId);
       if(!kanji)continue;
-      item=generateKanjiExercise({kanji,pool:[...contentService.kanjiById.values()],family:risk.family as Parameters<typeof generateKanjiExercise>[0]['family'],uiLang:lang,seed:Date.now()+queue.length*19});
+      if(risk.family==='kanji-context-reading'){
+        const expected=a.expectedAnswer;
+        if(!expected)continue;
+        if(!contextReviewWords(kanji,contentService.getAllLoadedVocab()).some(w=>w.reading===expected)){
+          for(const id of kanji.exampleVocabIds){
+            try{if(!contentService.vocabById.has(id))await window.japaneseLookup(id);}catch{}
+            if(location.href!==origin)return;
+            if(contextReviewWords(kanji,contentService.getAllLoadedVocab()).some(w=>w.reading===expected))break;
+          }
+        }
+        item=kanjiSpecialReview({ability:a.testedAbility,senseIndex:a.senseIndex},kanji,contentService.getAllLoadedVocab(),lang,Date.now()+queue.length*19,expected);
+      }else item=generateKanjiExercise({kanji,pool:[...contentService.kanjiById.values()],family:risk.family as Parameters<typeof generateKanjiExercise>[0]['family'],uiLang:lang,seed:Date.now()+queue.length*19});
      }
-     if(item.family!==risk.family||item.testedAbility!==a.testedAbility||!item.expectedAnswers.length)continue;
+     if(!item||item.family!==risk.family||item.testedAbility!==a.testedAbility||!item.expectedAnswers.length)continue;
      queue.push({...item,scheduledEligible:false,targetId:undefined,recoveryPractice:true});
      usedEntities.add(a.entityId);
     }catch{/* malformed or no longer accessible item is not silently substituted */}

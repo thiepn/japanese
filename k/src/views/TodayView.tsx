@@ -1,3 +1,6 @@
+import { ReviewStudio } from "../components/ReviewStudio";
+import { contextReviewWords } from "../engine/reviewExercises";
+import type { MemoryTarget } from "../types/learner";
 import { LessonStylePicker } from "../components/PracticeSprint";
 import type { LessonStyle } from "../engine/lessonMix";
 import React, { useMemo } from 'react';
@@ -126,82 +129,68 @@ export const TodayView: React.FC = () => {
     });
   }, [memoryTargets, confusions, loadedLevels.size]);
 
-  const startSmartDaily = async () => {
-    await ensureLevelLoaded(preferences.selectedLevel);
-    if (plan.unifiedDueTargets.length === 0 && plan.recommendedNextLessonId) {
-      await startRecommendedLesson();
-      return;
-    }
-
-    const dueVocabIds = Array.from(new Set(plan.dueVocabTargets.map((x) => x.entityId)));
-    const dueKanjiIds = Array.from(new Set(plan.dueKanjiTargets.map((x) => x.entityId)));
-
-    launchStudy({
-      mode: 'smart-daily',
-      titleEn: 'Smart Daily Session',
-      titleKo: '스마트 데일리 세션',
-      entityType: dueKanjiIds.length > 0 && dueVocabIds.length > 0 ? 'mixed' : dueKanjiIds.length > 0 ? 'kanji' : 'lexeme',
-      entryIds: dueVocabIds,
-      kanjiIds: dueKanjiIds,
-      targets: plan.unifiedDueTargets,
-    });
-  };
-
-  const [unavailable, setUnavailable] = React.useState(false)
-  const [loadingReview, setLoadingReview] = React.useState(false)
+  const [unavailable, setUnavailable] = React.useState(false);
+  const [loadingReview, setLoadingReview] = React.useState(false);
+  const reviewLock=React.useRef(false);
+  const [reviewNotice,setReviewNotice]=React.useState("");
   const [openingLesson,setOpeningLesson]=React.useState(false);
   const [lessonStyle,setLessonStyle]=React.useState<LessonStyle>("balanced");
   const [lessonError,setLessonError]=React.useState(false);
-  const startVocabReviews = async () => {
-    if (plan.dueVocabTargets.length === 0) return;
-    const ids = Array.from(new Set(plan.dueVocabTargets.map((x) => x.entityId)));
-    const origin=location.href
-    setLoadingReview(true)
-    setUnavailable(false)
+  const startReviewTargets=async(targets:MemoryTarget[])=>{
+    if(reviewLock.current||activeStudy||!targets.length)return;
+    reviewLock.current=true;setLoadingReview(true);setUnavailable(false);setReviewNotice("");
+    const origin=location.href,loaded:MemoryTarget[]=[];
     try{
-      // The selected academy level may differ from every due word's level.
-      for(const id of ids){
-        if(!getLexemeById(id))await window.japaneseLookup(id)
-        if(!getLexemeById(id))throw Error('Missing scheduled entry')
+      for(const target of targets){
+        if(location.href!==origin)return;
+        if(target.entityType==="lexeme"){
+          try{if(!getLexemeById(target.entityId))await window.japaneseLookup(target.entityId);}catch{}
+          const word=getLexemeById(target.entityId);
+          if(!word||!word.senses[target.senseIndex??0])continue;
+          if(target.ability==="vocab-listening"&&!audioAvailable)continue;
+        }else{
+          const k=contentService.kanjiById.get(target.entityId)||contentService.kanjiByLiteral.get(target.entityId);
+          if(!k)continue;
+          if(target.ability==="kanji-context-reading"&&!contextReviewWords(k,contentService.getAllLoadedVocab()).length){
+            for(const id of k.exampleVocabIds){
+              try{if(!getLexemeById(id))await window.japaneseLookup(id);}catch{}
+              if(location.href!==origin)return;
+              if(contextReviewWords(k,contentService.getAllLoadedVocab()).length)break;
+            }
+            if(!contextReviewWords(k,contentService.getAllLoadedVocab()).length)continue;
+          }
+        }
+        loaded.push(target);
       }
-    }catch{
-      setUnavailable(true)
-      return
-    }finally{
-      setLoadingReview(false)
-    }
-    if(location.href!==origin)return
-    launchStudy({
-      mode: 'vocab-review',
-      titleEn: 'Scheduled Vocabulary Reviews',
-      titleKo: '예정된 어휘 복습',
-      entityType: 'lexeme',
-      entryIds: ids,
-      targets: plan.dueVocabTargets,
-    });
+      if(location.href!==origin)return;
+      const missing=targets.length-loaded.length;
+      if(missing){
+        setUnavailable(true);
+        setReviewNotice(isKo?`${missing}개 항목 자료 없음 · 복습 일정 유지`:preferences.uiLanguage==='de'?`${missing} Ziele ohne Material · Wiederholungsplan bleibt erhalten`:`${missing} target(s) unavailable; their schedules remain unchanged.`);
+      }
+      if(!loaded.length)return;
+      const words=loaded.filter(t=>t.entityType==="lexeme"),kanji=loaded.filter(t=>t.entityType==="kanji");
+      launchStudy({mode:words.length&&kanji.length?"smart-daily":words.length?"vocab-review":"kanji-review",titleEn:words.length&&kanji.length?"Mixed scheduled reviews":words.length?"Scheduled vocabulary reviews":"Scheduled kanji reviews",titleKo:words.length&&kanji.length?"혼합 복습":words.length?"예정 어휘 복습":"예정 한자 복습",entityType:words.length&&kanji.length?"mixed":words.length?"lexeme":"kanji",entryIds:[...new Set(words.map(t=>t.entityId))],kanjiIds:[...new Set(kanji.map(t=>t.entityId))],targets:loaded});
+    }catch{setReviewNotice(isKo?"복습 자료를 불러올 수 없습니다. 다시 시도하세요.":preferences.uiLanguage==='de'?"Material konnte nicht geladen werden. Erneut versuchen.":"Could not load review material. Try again.");}
+    finally{reviewLock.current=false;setLoadingReview(false);}
   };
-
-  const startKanjiReviews = () => {
-    if (plan.dueKanjiTargets.length === 0) return;
-    const ids = Array.from(new Set(plan.dueKanjiTargets.map((x) => x.entityId)));
-    launchStudy({
-      mode: 'kanji-review',
-      titleEn: 'Scheduled Kanji Reviews',
-      titleKo: '예정된 한자 복습',
-      entityType: 'kanji',
-      kanjiIds: ids,
-      targets: plan.dueKanjiTargets,
-    });
+  const startSmartDaily=async()=>{
+    if(!plan.unifiedDueTargets.length){await startRecommendedLesson();return;}
+    await startReviewTargets(plan.unifiedDueTargets);
   };
+  const startVocabReviews=()=>startReviewTargets(plan.dueVocabTargets);
+  const startKanjiReviews=()=>startReviewTargets(plan.dueKanjiTargets);
 
-  const requestedReview = React.useRef((!history.state?.reviewLaunched || new URLSearchParams(location.search).has("round")) && new URLSearchParams(location.search).get('section')==='review');
+  // A unified scheduled round retains its automatic launch. Manual review routes
+  // now open the native review studio instead of launching a potentially huge queue.
+  const requestedReview=React.useRef(new URLSearchParams(location.search).has("round")&&new URLSearchParams(location.search).get("section")==="review");
   React.useEffect(()=>{
-    if(!requestedReview.current || !plan.unifiedDueTargets.length || interruptedSession)return;
+    if(!requestedReview.current||!plan.unifiedDueTargets.length||interruptedSession||activeStudy)return;
     requestedReview.current=false;
     history.replaceState({...history.state,reviewLaunched:true},'');
-    if((new URLSearchParams(location.search).get('kind')??plan.unifiedDueTargets[0].entityType)==='kanji')startKanjiReviews();
+    if((new URLSearchParams(location.search).get('kind')??plan.unifiedDueTargets[0].entityType)==='kanji')void startKanjiReviews();
     else void startVocabReviews();
-  },[plan,interruptedSession]);
+  },[plan,interruptedSession,activeStudy]);
 
   const startRecommendedLesson = async () => {
     if (!curriculum || !plan.recommendedNextLessonId) {
@@ -270,6 +259,7 @@ export const TodayView: React.FC = () => {
     resumeOpened.current=true;
     void resumeInterrupted().catch(()=>{setLessonError(true);resumeOpened.current=false;});
   },[interruptedSession,activeStudy]);
+  if(new URLSearchParams(location.search).get('section')==='review')return <ReviewStudio plan={plan} lang={preferences.uiLanguage} initialKind={new URLSearchParams(location.search).get("kind")} interrupted={interruptedSession} busy={loadingReview||openingLesson||Boolean(activeStudy)} notice={reviewNotice} audioAvailable={audioAvailable} onStart={targets=>void startReviewTargets(targets)} onResume={()=>{setOpeningLesson(true);void resumeInterrupted().catch(()=>setReviewNotice(isKo?"학습을 열 수 없습니다.":"Could not restore session.")).finally(()=>setOpeningLesson(false));}}/>;
   if(new URLSearchParams(location.search).get('section')!=='progress') {
     const l=(en:string,ko:string,de:string)=>isKo?ko:preferences.uiLanguage==='de'?de:en;
     if(new URLSearchParams(location.search).get("section")==="resume"&&!interruptedSession&&!activeStudy)return <div className="jp-page"><h2>{l("This session is no longer unfinished","중단된 학습 기록이 없습니다","Diese Sitzung ist nicht mehr offen")}</h2><button className="journey-main-action" onClick={()=>window.japaneseNavigate("/?view=today&unfinished=1")}>{l("View unfinished sessions","중단된 학습 보기","Offene Sitzungen ansehen")}</button></div>;
@@ -298,7 +288,7 @@ export const TodayView: React.FC = () => {
         {lessonError&&<p role="alert">{l("Could not open this lesson. Try again.","레슨을 열 수 없습니다. 다시 시도하세요.","Lektion konnte nicht geöffnet werden. Erneut versuchen.")}</p>}
         <div className="flex flex-wrap gap-2 mt-5">
           {(interruptedSession||lesson)?<button className="journey-main-action" type="button" disabled={openingLesson||loadingReview} onClick={()=>void open(Boolean(interruptedSession))}>{openingLesson?l("Opening…","여는 중…","Wird geöffnet…"):interruptedSession?l("Resume session","학습 이어가기","Sitzung fortsetzen"):l("Start lesson","레슨 시작","Lektion starten")}<ArrowRight size={17}/></button>:<button className="journey-main-action" type="button" onClick={()=>setActiveTab('academy')}>{l("Browse academy","어휘 아카데미","Akademie öffnen")}<ArrowRight size={17}/></button>}
-          <button className="r74-return" type="button" onClick={()=>window.japaneseNavigate('/?view=review')}>{l("Reviews","복습","Wiederholungen")} · {plan.unifiedDueTargets.length}</button>
+          <button className="r74-return" type="button" onClick={()=>window.japaneseNavigate('/?module=kotoba&section=review')}>{l("Reviews","복습","Wiederholungen")} · {plan.unifiedDueTargets.length}</button>
           <button className="r74-return" type="button" onClick={()=>window.japaneseNavigate('/')}>{l("Today’s plan","오늘 학습","Heutiger Lernplan")}</button>
         </div>
       </section>

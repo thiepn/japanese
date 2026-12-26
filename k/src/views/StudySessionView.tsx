@@ -1,3 +1,7 @@
+import { abilityLabel, contextReviewWords, kanjiSpecialReview } from "../engine/reviewExercises";
+import { ReviewAnswerDetails } from "../components/ReviewAnswerDetails";
+import { ReviewHandwritingPad } from "../components/ReviewHandwritingPad";
+import "../components/reviewStudio.css";
 import { buildLessonMix, buildPracticeMix } from "../engine/lessonMix";
 import {useDisclosure,AssistanceNotice} from '../../../disclosure';
 import {LessonMeter,ReturnToPlan} from "../../../Learning"
@@ -69,6 +73,7 @@ export const StudySessionView: React.FC = () => {
   } = useKotoba();
 
   const isKo = preferences.uiLanguage === 'ko';
+  const lang=preferences.uiLanguage,l=(en:string,ko:string,de:string)=>lang==='ko'?ko:lang==='de'?de:en;
   const [sessionId] = useState(
     () => activeStudy?.resumeSessionId || `sess-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`
   );
@@ -86,6 +91,17 @@ export const StudySessionView: React.FC = () => {
 
   // Per-card interactive & assistance-leakage state
   const [typedInput, setTypedInput] = useState('');
+  const [selectedOptionId,setSelectedOptionId]=useState<string|null>(null);
+  const [selfAssessmentUsed,setSelfAssessmentUsed]=useState(false);
+  const [handwritingPaths,setHandwritingPaths]=useState<string[]>([]);
+  const handwritingDrawn=handwritingPaths.length>0;
+  const restoredDraft=useRef<StudySessionCheckpoint["cardDraft"]>(undefined);
+  const [savingAnswer,setSavingAnswer]=useState(false);
+  const savingLock=useRef(false);
+  const [saveError,setSaveError]=useState("");
+  const completedCard=useRef("");
+  const undoState=useRef<{index:number;checkpoint:StudySessionCheckpoint;eventId:string}|null>(null);
+  const [omittedTargets,setOmittedTargets]=useState(0);
   const [kanaAssist, setKanaAssist] = useState(() => preferences.autoImeEnabled !== false);
   const [isComposing, setIsComposing] = useState(false);
   const [revealedHints, setRevealedHints] = useState<string[]>([]);
@@ -143,7 +159,12 @@ export const StudySessionView: React.FC = () => {
     if (activeStudy.resumeSessionId) {
       const saved = sessions.find((s) => s.sessionId === activeStudy.resumeSessionId);
       if (saved && Array.isArray(saved.persistedItems) && saved.persistedItems.length > 0) {
-        setItems(saved.persistedItems);
+        restoredDraft.current=saved.cardDraft;
+        setItems(saved.persistedItems.map(item=>{
+          const target=memoryTargets.find(t=>t.id===item.targetId);
+          const incompatible=target&&(target.ability!==item.testedAbility||target.entityId!==item.entityId||(target.senseIndex??0)!==(item.senseIndex??0));
+          return item.family==='hanja-bridge-mc'||incompatible?{...item,scheduledEligible:false}:item;
+        }));
         setCurrentIndex(Math.min(saved.currentIndex, saved.persistedItems.length - 1));
         setStartedAt(saved.startedAt);
         setStats(saved.stats);
@@ -176,7 +197,7 @@ export const StudySessionView: React.FC = () => {
         if (target.entityType === 'lexeme') {
           const entry = getLexemeById(target.entityId);
           if (!entry) return;
-          const family = selectExerciseFamilyForVocabTarget({
+          const family = target.ability==='vocab-production'?'production-typed':selectExerciseFamilyForVocabTarget({
             target,
             entry,
             profile: preferences.learningProfile,
@@ -194,26 +215,24 @@ export const StudySessionView: React.FC = () => {
             revision: target.revision,
             seed: seedBase + idx * 17,
           });
+          // A fallback family may not settle a different due skill or sense.
+          if(item.testedAbility!==target.ability||(item.senseIndex??0)!==(target.senseIndex??0)||buildMemoryTargetId(item.entityType,item.entityId,item.testedAbility,item.senseIndex??0)!==target.id)return;
           item.targetId = target.id;
           queue.push(item);
         } else {
           const k = contentService.kanjiById.get(target.entityId) || contentService.kanjiByLiteral.get(target.entityId);
           if (!k) return;
-          const family = selectExerciseFamilyForKanjiTarget({
-            target,
-            kanji: k,
-            profile: preferences.learningProfile,
-            hanjaEnabled: preferences.hanjaBridgeEnabled,
-            seed: seedBase + idx * 29,
+          const seed=seedBase+idx*29;
+          // Whole-word reading and freehand recall have their own native tasks;
+          // Korean Hanja sound must not settle a Japanese meaning-review target.
+          const special=target.ability==='kanji-context-reading'||target.ability==='kanji-handwriting';
+          const item=special?kanjiSpecialReview(target,k,pool,preferences.uiLanguage,seed):generateKanjiExercise({
+            kanji:k,pool:kanjiList,
+            family:target.ability==='kanji-meaning'?'kanji-meaning-mc':selectExerciseFamilyForKanjiTarget({target,kanji:k,profile:preferences.learningProfile,hanjaEnabled:false,seed}),
+            uiLang:preferences.uiLanguage,seed
           });
-          const item = generateKanjiExercise({
-            kanji: k,
-            pool: kanjiList,
-            family,
-            uiLang: preferences.uiLanguage,
-            seed: seedBase + idx * 29,
-          });
-          item.targetId = target.id;
+          if(!item||item.testedAbility!==target.ability||buildMemoryTargetId(item.entityType,item.entityId,item.testedAbility,item.senseIndex??0)!==target.id)return;
+          item.targetId=target.id;
           queue.push(item);
         }
       });
@@ -300,6 +319,7 @@ export const StudySessionView: React.FC = () => {
       });
     }
 
+    setOmittedTargets(Math.max(0,(activeStudy.targets?.length??0)-queue.length));
     setItems(queue);
     setQueueReady(true);
     setCurrentIndex(0);
@@ -330,10 +350,14 @@ export const StudySessionView: React.FC = () => {
   // Reset per-card state & autoplay audio ONLY when safe (never auto-play on reading cards!)
   useEffect(() => {
     const key = JSON.stringify([sessionId,currentIndex,current?.id])
-    if(lastQuestion.current===key)return
+    if(!current||lastQuestion.current===key)return
     lastQuestion.current=key
     audioService.stop();
     setTypedInput('');
+    setSelectedOptionId(null);
+    setSelfAssessmentUsed(false);
+    setHandwritingPaths([]);
+    setSaveError("");
     setRevealedHints([]);
     setHintDisclosed(false);
     setOpenedDictionaryOnCard(false);
@@ -349,6 +373,24 @@ export const StudySessionView: React.FC = () => {
       setRecordedAudioUrl(null);
     }
     cardStartRef.current = Date.now();
+    const draft=restoredDraft.current;
+    if(draft?.itemId===current.id){
+      restoredDraft.current=undefined;
+      setTypedInput(typeof draft.input==="string"?draft.input.slice(0,4000):"");
+      setSelectedOptionId(current.options?.some(x=>x.id===draft.optionId)?draft.optionId!:null);
+      setRevealedHints(Array.isArray(draft.revealedHints)?draft.revealedHints.filter(id=>current.hints.some(h=>h.id===id)):[]);
+      setHintDisclosed(Boolean(draft.hintDisclosed));
+      setOpenedDictionaryOnCard(Boolean(draft.openedDictionary));
+      setPlayedReadingAudioOnCard(Boolean(draft.playedReadingAudio));
+      setRevealedWithoutAnswerOnCard(Boolean(draft.revealedWithoutAnswer));
+      setSelfAssessmentUsed(Boolean(draft.selfAssessed));
+      const validResult=draft.result&&["correct","incorrect","uncertain","wrong-form-right-lexeme"].includes(draft.result.status)&&typeof draft.result.requiresSelfAssess==="boolean";
+      setRevealedAnswer(Boolean(draft.revealed&&validResult));
+      setEvalResult(draft.revealed&&validResult?draft.result!:null);
+      if(draft.revealed&&!validResult)setHintDisclosed(true);
+      setHandwritingPaths(Array.isArray(draft.handwritingPaths)?draft.handwritingPaths.filter(p=>typeof p==="string"&&p.length<=20100&&/^M[\d .L-]+l[\d .L-]+$/.test(p)).slice(0,60):[]);
+      return;
+    }
 
     const isReadingCard = audioDiscloses(current);
     if (
@@ -436,6 +478,11 @@ export const StudySessionView: React.FC = () => {
     activeTimeMs: Math.max(1000, Date.now() - new Date(startedAt).getTime()),
     queue: items.map((x) => x.entityId),
     persistedItems: items,
+    cardDraft: !isDone&&nextIdx===currentIndex&&current?{
+      itemId:current.id,input:typedInput,optionId:selectedOptionId??undefined,revealedHints,
+      hintDisclosed:hintDisclosed||aid.seen,openedDictionary:openedDictionaryOnCard,playedReadingAudio:playedReadingAudioOnCard,
+      revealedWithoutAnswer:revealedWithoutAnswerOnCard,revealed:revealedAnswer,selfAssessed:selfAssessmentUsed,result:evalResult??undefined,handwritingPaths
+    }:undefined,
     practiceOnly,
     lessonStyle: activeStudy.lessonStyle,
     lessonEntryIds: lessonEntryIds.current,
@@ -513,7 +560,7 @@ export const StudySessionView: React.FC = () => {
 
   const handleCheckTyped = (e?: React.FormEvent) => {
     e?.preventDefault();
-    if (!current || isComposing) return;
+    if (!current || isComposing || revealedAnswer || savingLock.current || !typedInput.trim()) return;
     const finalizedInput =
       kanaAssist && isJapaneseTypedMode
         ? finalizeAutoImeSubmission(typedInput, expectedUsesKatakana ? 'katakana' : 'hiragana')
@@ -545,7 +592,10 @@ export const StudySessionView: React.FC = () => {
   };
 
   const handleTypoRetry = () => {
-    if (!current || committedEventId) return;
+    if (!current || committedEventId || savingLock.current) return;
+    // The feedback has already shown the expected answer. Retyping cannot
+    // retroactively become unassisted recall.
+    setHintDisclosed(true);
     setEvalResult(null);
     setRevealedAnswer(false);
     setTypedInput('');
@@ -604,7 +654,8 @@ export const StudySessionView: React.FC = () => {
   };
 
   const handleBuryCard = async () => {
-    if (!current || committedEventId) return;
+    if (!current || committedEventId || savingLock.current || practiceOnly || !current.scheduledEligible || !existingTargetForCurrent) return;
+    undoState.current=null;setLastUndoableEventId(null);
     const tid =
       current.targetId ||
       buildMemoryTargetId(current.entityType, current.entityId, current.testedAbility, current.senseIndex ?? 0);
@@ -632,7 +683,8 @@ export const StudySessionView: React.FC = () => {
   };
 
   const handleSelectOption = (optionId: string) => {
-    if (!current || evalResult) return;
+    if (!current || evalResult || savingLock.current) return;
+    setSelectedOptionId(optionId);
     const res = evaluateAnswer(current, optionId, answerWasLeakedOnCard);
     setEvalResult(res);
     setRevealedAnswer(true);
@@ -652,7 +704,8 @@ export const StudySessionView: React.FC = () => {
   };
 
   const handleSelfAssessReveal = () => {
-    if (!current) return;
+    if (!current || savingLock.current || (current.family==='kanji-handwriting'&&!handwritingDrawn)) return;
+    setSelfAssessmentUsed(true);
     setRevealedAnswer(true);
     setEvalResult({
       status: 'uncertain',
@@ -663,28 +716,39 @@ export const StudySessionView: React.FC = () => {
     });
   };
 
-  const handleCommitOutcome = async (rating: FSRSRatingName) => {
-    if (!current || committedEventId) return;
-    const durationMs = Math.max(300, Date.now() - cardStartRef.current);
-    const outcome: 'correct' | 'assisted' | 'incorrect' | 'revealed' =
+  const responseOutcome=():'correct'|'assisted'|'incorrect'|'revealed' =>
       revealedWithoutAnswerOnCard
         ? 'revealed'
         : evalResult?.status === 'correct'
-          ? (revealedHints.length > 0 || answerWasLeakedOnCard)
+          ? (revealedHints.length > 0 || answerWasLeakedOnCard || aid.check() || selfAssessmentUsed || current?.evaluationMode==='self-assessment')
             ? 'assisted'
             : 'correct'
           : evalResult?.status === 'wrong-form-right-lexeme'
             ? 'assisted'
             : 'incorrect';
 
-    const assistanceFlags: AssistanceFlags = {
+  const responseAssistance=():AssistanceFlags=>({
       openedDictionary: openedDictionaryOnCard || undefined,
       playedReadingAudio: playedReadingAudioOnCard || undefined,
       usedHint: revealedHints.length > 0 || undefined,
       disclosedAnswer: aid.check() || hintDisclosed || undefined,
       revealedAnswer: revealedWithoutAnswerOnCard || undefined,
-    };
-
+    });
+  const policyFor=(rating:FSRSRatingName)=>classifyExerciseEvidence({
+      family:current!.family,testedAbility:current!.testedAbility,outcome:responseOutcome(),
+      hintDisclosedAnswer:aid.check()||hintDisclosed,recentRelatedExposure:isRecentLeakage,
+      practiceOnly:practiceOnly||!current!.scheduledEligible,requestedRating:rating,
+      assistance:responseAssistance(),isNewTargetEnrollment
+    });
+  const handleCommitOutcome = async (rating: FSRSRatingName) => {
+    if (!current || committedEventId || savingLock.current || !revealedAnswer || !evalResult || evalResult.requiresSelfAssess) return;
+    const cardKey=sessionId+":"+currentIndex+":"+current.id;
+    if(completedCard.current===cardKey)return;
+    savingLock.current=true;setSavingAnswer(true);setSaveError("");
+    try{
+    const durationMs = Math.max(300, Date.now() - cardStartRef.current);
+    const outcome=responseOutcome();
+    const assistanceFlags=responseAssistance();
     const policy = classifyExerciseEvidence({
       family: current.family,
       testedAbility: current.testedAbility,
@@ -707,15 +771,11 @@ export const StudySessionView: React.FC = () => {
       errors: stats.errors + (outcome === 'incorrect' || outcome === 'revealed' ? 1 : 0),
       scheduledReviews: stats.scheduledReviews + (policy.scheduledEligible ? 1 : 0),
     };
-    setStats(nextStats);
-    if ((outcome === 'incorrect' || outcome === 'revealed') && !difficultIds.includes(current.entityId)) {
-      missed.current=[...new Set([...missed.current,current.entityId])];
-      setDifficultIds(missed.current);
-    }
-
+    const nextMissed=(outcome==='incorrect'||outcome==='revealed')?[...new Set([...missed.current,current.entityId])]:missed.current;
     const nextExposed = new Set(exposedEntitiesInSession).add(current.entityId);
 
     if (policy.scheduledEligible && policy.eligibleRating) {
+      const before=buildCheckpoint(currentIndex,stats);
       const res = await commitScheduledReview({
         entityType: current.entityType,
         entityId: current.entityId,
@@ -728,6 +788,7 @@ export const StudySessionView: React.FC = () => {
         sessionId,
         exerciseFamily: current.family,
         evaluationMethod:
+          selfAssessmentUsed ? 'self-assessed' :
           current.evaluationMode === 'multiple-choice'
             ? 'multiple-choice'
             : current.evaluationMode === 'self-assessment'
@@ -737,22 +798,24 @@ export const StudySessionView: React.FC = () => {
         hintUsed: revealedHints.join(',') || undefined,
         hintDisclosedAnswer: aid.check() || answerWasLeakedOnCard,
         recentRelatedExposure: isRecentLeakage,
-        submittedAnswer: typedInput || undefined,
+        submittedAnswer: selectedOptionId?current.options?.find(x=>x.id===selectedOptionId)?.label:typedInput || undefined,
         expectedAnswer: current.expectedAnswers[0],
         confusedWithEntityId: evalResult?.confusedWithEntityId,
         durationMs,
-        sessionCheckpoint: buildCheckpoint(currentIndex + 1, nextStats, false, nextExposed),
+        sessionCheckpoint: {...buildCheckpoint(currentIndex + 1, nextStats, false, nextExposed),difficultEntityIds:nextMissed},
       });
-      if (!res.committed) return;
+      if (!res.committed) {setSaveError(l("Review not saved. Retry or reload if another tab changed progress.","복습 저장 실패. 다른 탭에서 진도가 변경되었다면 다시 불러오세요.","Wiederholung nicht gespeichert. Erneut versuchen oder bei Änderung in anderem Tab neu laden."));return;}
       if (res.eventId) {
+        undoState.current={index:currentIndex,checkpoint:before,eventId:res.eventId};
         setCommittedEventId(res.eventId);
         setLastUndoableEventId(res.eventId);
         completedEventIds.current = [...completedEventIds.current, res.eventId];
       }
     } else {
+      undoState.current=null;setLastUndoableEventId(null);
       await recordNonScheduledAttempt(
         {
-          id: `att-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          id: `att-practice-${sessionId}-${currentIndex}-${current.id}`,
           timestamp: new Date().toISOString(),
           localDate: toLocalDateString(),
           sessionId,
@@ -761,28 +824,35 @@ export const StudySessionView: React.FC = () => {
           exerciseFamily: current.family,
           senseIndex: current.senseIndex,
           recoveryPractice: current.recoveryPractice || undefined,
-          independentPractice: outcome==='correct'&&!isRecentLeakage&&!Object.values(assistanceFlags).some(Boolean)&&current.evaluationMode!=='self-assessment',
+          independentPractice: outcome==='correct'&&!isRecentLeakage&&!Object.values(assistanceFlags).some(Boolean)&&current.evaluationMode!=='self-assessment'&&!selfAssessmentUsed,
           testedAbility: current.testedAbility,
           evidenceKind: policy.evidenceKind,
           evidenceClass: policy.evidenceClass,
           scheduledEligible: false,
           outcome,
-          submittedAnswer: typedInput || undefined,
+          submittedAnswer: selectedOptionId?current.options?.find(x=>x.id===selectedOptionId)?.label:typedInput || undefined,
           expectedAnswer: current.expectedAnswers[0],
           hintUsed: revealedHints.join(',') || undefined,
           assistanceFlags,
           durationMs,
         },
-        evalResult?.confusedWithEntityId
+        evalResult?.confusedWithEntityId,true
       );
+      await window.japaneseHost?.flush();
     }
 
+    completedCard.current=cardKey;
+    setStats(nextStats);
+    missed.current=nextMissed;setDifficultIds(nextMissed);
     aid.finish();
     await advanceCard(nextStats, false);
+    }catch(e){setCheckpointFailed(true);setSaveError(l("Could not finish saving. Reload before retrying if progress changed.","저장 완료 실패. 진도가 변경된 경우 다시 불러오세요.","Speichern nicht abgeschlossen. Bei geändertem Fortschritt neu laden."));}
+    finally{savingLock.current=false;setSavingAnswer(false);}
   };
 
   const handleDiscoverNext = async () => {
-    if (!current) return;
+    if (!current || savingLock.current) return;
+    undoState.current=null;setLastUndoableEventId(null);
     const nextStats = {
       ...stats,
       completedActivities: stats.completedActivities + 1,
@@ -808,7 +878,8 @@ export const StudySessionView: React.FC = () => {
   };
 
   const handleSkip = async () => {
-    if (!current) return;
+    if (!current || savingLock.current) return;
+    undoState.current=null;setLastUndoableEventId(null);
     await recordNonScheduledAttempt({
       id: `att-skip-${Date.now()}`,
       timestamp: new Date().toISOString(),
@@ -828,15 +899,25 @@ export const StudySessionView: React.FC = () => {
   };
 
   const handleUndo = async () => {
-    if (!lastUndoableEventId) return;
-    const res = await undoLastReview(lastUndoableEventId);
-    if (res.undone) {
-      setUndoBanner(isKo ? '직전 FSRS 복습 기록을 안전하게 되돌렸습니다.' : 'Previous FSRS review safely undone.');
-      setLastUndoableEventId(null);
-      if (currentIndex > 0) setCurrentIndex((i) => i - 1);
-    } else {
-      setUndoBanner(res.reason || 'Unable to undo.');
-    }
+    const prior=undoState.current;
+    if (!lastUndoableEventId || savingLock.current || !prior || prior.eventId!==lastUndoableEventId || prior.index!==currentIndex-1) return;
+    savingLock.current=true;setSavingAnswer(true);
+    try{
+      const res = await undoLastReview(lastUndoableEventId);
+      if (res.undone) {
+        const cp={...prior.checkpoint,updatedAt:new Date().toISOString()};
+        completedCard.current="";undoState.current=null;setLastUndoableEventId(null);
+        restoredDraft.current=cp.cardDraft;setStats(cp.stats);
+        completedEventIds.current=[...cp.completedEventIds];
+        missed.current=[...(cp.difficultEntityIds??[])];setDifficultIds(missed.current);
+        setExposedEntitiesInSession(new Set(cp.exposedEntityIds??[]));
+        setDiscoveredEntitiesInSession(new Set(cp.discoveredEntityIds??[]));
+        setCurrentIndex(prior.index);
+        await saveSessionCheckpoint(cp);
+        setUndoBanner(l("Previous review undone. Re-rate the original response.","직전 복습 취소. 원래 응답을 다시 평가하세요.","Vorherige Wiederholung rückgängig. Bewerte die ursprüngliche Antwort erneut."));
+      } else setUndoBanner(res.reason || l("Unable to undo.","취소할 수 없습니다.","Rückgängig nicht möglich."));
+    }catch{setCheckpointFailed(true);}
+    finally{savingLock.current=false;setSavingAnswer(false);}
   };
 
   const toggleRecording = async () => {
@@ -869,6 +950,8 @@ export const StudySessionView: React.FC = () => {
     }
   };
 
+  // The keyboard must offer the same actual rating choices as the visible row.
+  const allowedRatings=current&&revealedAnswer&&evalResult&&!evalResult.requiresSelfAssess?[...new Set((['Again','Hard','Good','Easy'] as FSRSRatingName[]).flatMap(r=>{const p=policyFor(r);return p.scheduledEligible&&p.eligibleRating?[p.eligibleRating]:[]}))]:[];
   // Full Study-Session Keyboard Shortcuts
   const keyboardHandlersRef = useRef({
     current,
@@ -885,6 +968,7 @@ export const StudySessionView: React.FC = () => {
     handleSelfAssessReveal,
     handleSelectOption,
     handleCommitOutcome,
+    allowedRatings,
     handleBuryCard,
     handleUndo,
     cycleFuriganaMode,
@@ -906,6 +990,7 @@ export const StudySessionView: React.FC = () => {
     handleSelfAssessReveal,
     handleSelectOption,
     handleCommitOutcome,
+    allowedRatings,
     handleBuryCard,
     handleUndo,
     cycleFuriganaMode,
@@ -915,7 +1000,7 @@ export const StudySessionView: React.FC = () => {
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const h = keyboardHandlersRef.current;
-      if (!h.current || h.finished || h.isComposing) return;
+      if (!h.current || h.finished || h.isComposing || savingLock.current || e.repeat) return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.defaultPrevented || e.isComposing || document.querySelector('dialog[open],[role="dialog"]')) return;
 
@@ -931,6 +1016,8 @@ export const StudySessionView: React.FC = () => {
         return;
       }
 
+      // Let native focused buttons handle Enter/Space themselves.
+      if((e.key==='Enter'||e.key===' ')&&target?.closest('button,a,summary'))return;
       const key = e.key;
       const lower = key.toLowerCase();
 
@@ -953,11 +1040,7 @@ export const StudySessionView: React.FC = () => {
         }
         if (h.revealedAnswer && h.evalResult && !h.evalResult.requiresSelfAssess) {
           e.preventDefault();
-          if (h.evalResult.status === 'incorrect' || h.answerWasLeakedOnCard) {
-            void h.handleCommitOutcome('Again');
-          } else {
-            void h.handleCommitOutcome('Good');
-          }
+          void h.handleCommitOutcome(h.allowedRatings.includes('Good')?'Good':h.allowedRatings.includes('Hard')?'Hard':h.allowedRatings[0]??'Good');
           return;
         }
       }
@@ -971,12 +1054,9 @@ export const StudySessionView: React.FC = () => {
         }
         if (h.revealedAnswer && h.evalResult && !h.evalResult.requiresSelfAssess) {
           e.preventDefault();
-          if (h.evalResult.status === 'incorrect' || h.answerWasLeakedOnCard) {
-            if (idx === 0) void h.handleCommitOutcome('Again');
-          } else {
-            const ratings: FSRSRatingName[] = ['Again', 'Hard', 'Good', 'Easy'];
-            void h.handleCommitOutcome(ratings[idx]);
-          }
+          const rating=h.allowedRatings[idx];
+          if(rating)void h.handleCommitOutcome(rating);
+          else if(!h.allowedRatings.length&&idx===0)void h.handleCommitOutcome('Good');
           return;
         }
       }
@@ -1031,7 +1111,7 @@ export const StudySessionView: React.FC = () => {
   }, [currentIndex]);
 
   if(!queueReady)return <div className="jp-page" role="status">{isKo?"학습 준비 중…":preferences.uiLanguage==="de"?"Übung wird vorbereitet…":"Preparing your activities…"}</div>;
-  if(items.length===0)return <div className="jp-page"><p role="status">{isKo?"사용할 수 있는 문항이 없습니다.":preferences.uiLanguage==="de"?"Keine geeigneten Aufgaben verfügbar.":"No eligible activities available."}</p><button className="r74-return" type="button" onClick={closeStudy}>{t.study.returnToAcademy}</button></div>;
+  if(items.length===0)return <div className="jp-page">{omittedTargets>0&&<p role="status">{l("No compatible exercise material; due targets remain unchanged.","일치하는 복습 자료 없음 · 복습 일정 유지","Kein passendes Material · fällige Ziele bleiben unverändert")}</p>}<p role="status">{isKo?"사용할 수 있는 문항이 없습니다.":preferences.uiLanguage==="de"?"Keine geeigneten Aufgaben verfügbar.":"No eligible activities available."}</p><button className="r74-return" type="button" onClick={closeStudy}>{t.study.returnToAcademy}</button></div>;
   if (finished) {
     const minutesSpent = Math.max(1, Math.round((Date.now() - new Date(startedAt).getTime()) / 60000));
     return (
@@ -1051,6 +1131,7 @@ export const StudySessionView: React.FC = () => {
               [t.study.independentSuccess, stats.independentSuccesses],
               [t.study.assistedCount, stats.assistedResponses],
               [t.study.scheduledCount, stats.scheduledReviews],
+              [l("Missed / revealed","오답·정답 공개","Fehler / aufgedeckt"), stats.errors],
               [t.study.timeSpent, `${minutesSpent} ${t.common.minutes}`],
             ].map(([label, val]) => (
               <div key={String(label)} className="rounded-lg bg-[#F9F8F6] p-3.5 dark:bg-[#222630]">
@@ -1102,11 +1183,15 @@ export const StudySessionView: React.FC = () => {
   return (
     <div className={`study-task mx-auto px-4 py-6 ${zenMode ? 'max-w-2xl py-10' : 'max-w-3xl'}`}>
       {aid.seen && <AssistanceNotice/>}
+      {omittedTargets>0&&<p role="status" className="r84-note">{omittedTargets} {l("unavailable targets were omitted without changing their schedule.","자료 없는 항목은 일정 변경 없이 제외했습니다.","nicht verfügbare Lernziele ohne Planänderung ausgelassen.")}</p>}
+      {saveError&&<p role="alert" className="r84-note">{saveError}</p>}
       {checkpointFailed && <p role="alert">{isKo?'저장 실패. 페이지를 닫지 마세요.':preferences.uiLanguage==='de'?'Speichern fehlgeschlagen. Seite offen lassen.':'Checkpoint failed. Keep this page open.'}</p>}
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2.5">
         <button
           type="button"
+          disabled={savingAnswer}
           onClick={async () => {
+            if(savingLock.current)return;
             await saveSessionCheckpoint(buildCheckpoint(currentIndex, stats, false));
             closeStudy();
           }}
@@ -1135,6 +1220,7 @@ export const StudySessionView: React.FC = () => {
             <button
               type="button"
               onClick={handleUndo}
+              disabled={savingAnswer}
               title={isKo ? '직전 FSRS 복습 되돌리기 (Z)' : 'Undo previous FSRS review (Z)'}
               className="inline-flex items-center gap-1 rounded-lg border border-[#E5E1D9] px-2 py-1 text-xs font-medium text-[#1C1B19] hover:bg-[#F2EFEA] dark:border-[#2C313E] dark:text-[#F2F0EC]"
             >
@@ -1246,6 +1332,7 @@ export const StudySessionView: React.FC = () => {
         <div className="flex items-center justify-between gap-2 text-xs text-[#5C5952] dark:text-[#A4A9B4]">
           <span>
             {current.family==="vocab-discover"?t.study.discoverStage:current.family==="sentence-cloze-typed"?(isKo?"문맥 직접 완성":preferences.uiLanguage==="de"?"Lückentext eintippen":"Type in context"):current.family.includes("listening")?(isKo?"듣기":preferences.uiLanguage==="de"?"Hören":"Listen"):current.family.includes("reading")?(isKo?"독음 회상":preferences.uiLanguage==="de"?"Lesung abrufen":"Reading recall"):current.family.includes("production")?(isKo?"일본어 산출":preferences.uiLanguage==="de"?"Japanisch bilden":"Japanese production"):current.family.includes("cloze")?t.study.contextStage:t.study.recallStage}
+            {current.family!=="vocab-discover"&&<span className="ml-2 text-xs">· {abilityLabel(current.testedAbility,lang)}</span>}
             {!current.scheduledEligible&&current.family!=="vocab-discover"&&<span className="ml-2 text-xs">· {isKo?"보조 연습":preferences.uiLanguage==="de"?"Zusatzübung":"Supporting practice"}</span>}
           </span>
           <div className="flex items-center gap-2">
@@ -1377,7 +1464,7 @@ export const StudySessionView: React.FC = () => {
               <div className="grid gap-2.5 sm:grid-cols-2">
                 {current.options.map((opt, idx) => {
                   const isCorrect = opt.id === current.correctOptionId;
-                  const chosenWrong = evalResult && !isCorrect && evalResult.confusedWithEntityId === opt.entityId;
+                  const chosenWrong = evalResult && !isCorrect && selectedOptionId===opt.id;
                   let cls =
                     'border-[#E5E1D9] bg-white text-[#1C1B19] hover:border-[#27496D] dark:border-[#2C313E] dark:bg-[#222630] dark:text-[#F2F0EC]';
                   if (revealedAnswer) {
@@ -1411,16 +1498,16 @@ export const StudySessionView: React.FC = () => {
             )}
 
             {/* Spoken Self-Assessment Pre-Reveal Gate */}
+            {current.family==='kanji-handwriting'&&<ReviewHandwritingPad key={current.id} lang={lang} revealed={revealedAnswer} answer={current.expectedAnswers[0]} paths={handwritingPaths} onPaths={setHandwritingPaths}/>}
             {current.evaluationMode === 'self-assessment' && !revealedAnswer && (
               <div className="flex flex-col items-center gap-3 rounded-lg bg-[#F9F8F6] p-5 text-center dark:bg-[#222630]">
                 <p className="text-xs text-[#5C5952] dark:text-[#A4A9B4]">
-                  {isKo
-                    ? '일본어로 소리 내어 말한 뒤 정답을 확인하고 정직하게 자가 판정하세요.'
-                    : 'Say the Japanese word aloud first, then reveal the target form and self-assess honestly.'}
+                  {current.family==='kanji-handwriting'?l("Draw the character before revealing the model.","예시를 보기 전에 기억으로 한자를 쓰세요.","Schreibe das Zeichen, bevor du die Vorlage aufdeckst."):l("Say the Japanese word aloud before comparing with the answer.","정답 확인 전에 일본어로 말하세요.","Sprich das japanische Wort vor dem Vergleich laut aus.")}
                 </p>
                 <button
                   type="button"
                   onClick={handleSelfAssessReveal}
+                  disabled={current.family==='kanji-handwriting'&&!handwritingDrawn}
                   className="rounded-lg bg-[#C83E2B] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#AE3120]"
                 >
                   {isKo ? '정답 확인 및 자가 판정' : 'Reveal Target & Self-Assess'}
@@ -1568,6 +1655,7 @@ export const StudySessionView: React.FC = () => {
                     <button
                       type="button"
                       onClick={handleSkip}
+                      disabled={savingAnswer}
                       className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs text-[#5C5952] hover:text-[#1C1B19] dark:text-[#A4A9B4]"
                     >
                       <SkipForward className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1590,12 +1678,8 @@ export const StudySessionView: React.FC = () => {
                         : 'bg-[#C83E2B]/10 text-[#1C1B19] dark:text-[#F2F0EC]'
                   }`}
                 >
-                  <div className="text-sm font-semibold">
-                    {evalResult.status === 'correct' && !answerWasLeakedOnCard
-                      ? '✓ '
-                      : evalResult.status === 'incorrect' || answerWasLeakedOnCard
-                        ? '✕ '
-                        : '△ '}
+                  <div className="text-sm font-semibold" role="status">
+                    {evalResult.requiresSelfAssess?'△ ':responseOutcome()==='correct'?'✓ ':responseOutcome()==='assisted'?'△ ':'✕ '}
                     {isKo
                       ? evalResult.feedbackKo
                       : preferences.uiLanguage === 'de'
@@ -1643,7 +1727,7 @@ export const StudySessionView: React.FC = () => {
                           className="inline-flex items-center gap-1 rounded-lg border border-[#E5E1D9] bg-white px-2.5 py-1 text-xs font-medium text-[#1C1B19] hover:bg-[#F2EFEA] dark:border-[#2C313E] dark:bg-[#1A1D24] dark:text-[#F2F0EC]"
                         >
                           <RotateCcw className="h-3 w-3" aria-hidden="true" />
-                          {isKo ? '오타 — 다시 입력' : preferences.uiLanguage === 'de' ? 'Tippfehler — Neu eingeben' : 'Typo — Re-type'}
+                          {l("Re-type (assisted)","다시 입력 (보조)","Neu eingeben (unterstützt)")}
                         </button>
                         {current.evaluationMode === 'bilingual-meaning' &&
                           current.entityType === 'lexeme' &&
@@ -1669,6 +1753,7 @@ export const StudySessionView: React.FC = () => {
                     )}
                 </div>
 
+                <ReviewAnswerDetails item={current} answer={selectedOptionId?current.options?.find(o=>o.id===selectedOptionId)?.label||"":typedInput} lang={lang} entry={current.entityType==='lexeme'?getLexemeById(current.entityId):undefined} kanji={current.entityType==='kanji'?contentService.kanjiById.get(current.entityId)||contentService.kanjiByLiteral.get(current.entityId):undefined}/>
                 {/* Post-Reveal Rotating Example Context Switcher */}
                 {current.entityType === 'lexeme' && (() => {
                   const source = getLexemeById(current.entityId);
@@ -1755,18 +1840,11 @@ export const StudySessionView: React.FC = () => {
                 {/* Uncertain Meaning Self-Assessment Gate */}
                 {evalResult.requiresSelfAssess && (
                   <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#E5E1D9] p-3 dark:border-[#2C313E]">
-                    <span className="text-xs font-medium">{t.study.selfAssessPrompt}</span>
+                    <span className="text-xs font-medium">{t.study.selfAssessPrompt} · {l("Self-check does not count as independent recall.","자가 평가는 독립 회상으로 기록되지 않습니다.","Selbstbewertung zählt nicht als selbstständiger Abruf.")}</span>
                     <div className="flex gap-2">
                       <button
                         type="button"
-                        onClick={() =>
-                          setEvalResult({
-                            ...evalResult,
-                            status: 'correct',
-                            suggestedRating: 'Good',
-                            requiresSelfAssess: false,
-                          })
-                        }
+                        onClick={()=>{setSelfAssessmentUsed(true);setEvalResult({...evalResult,status:'correct',suggestedRating:'Hard',requiresSelfAssess:false});}}
                         className="inline-flex items-center gap-1 rounded bg-[#2E7D5B] px-3 py-1.5 text-xs font-semibold text-white"
                       >
                         <Check className="h-3.5 w-3.5" />
@@ -1791,69 +1869,19 @@ export const StudySessionView: React.FC = () => {
                   </div>
                 )}
 
-                {/* Genuine FSRS Rating Buttons with live ts-fsrs intervals */}
-                {!evalResult.requiresSelfAssess && (
-                  <div>
-                    <p className="mb-2 text-xs font-medium text-[#5C5952] dark:text-[#A4A9B4]">
-                      {practiceOnly || !current.scheduledEligible ? t.study.practiceNoSchedule : t.study.rateMemory}
-                    </p>
-                    {practiceOnly || !current.scheduledEligible ? (
-                      <button type="button" className="journey-main-action w-full" onClick={()=>void handleCommitOutcome(evalResult.status==="correct"&&!answerWasLeakedOnCard?"Good":"Again")}>{isKo?"다음 활동":preferences.uiLanguage==="de"?"Nächste Aufgabe":"Continue"}</button>
-                    ) : evalResult.status === 'incorrect' || answerWasLeakedOnCard ? (
-                      <button
-                        type="button"
-                        onClick={() => handleCommitOutcome('Again')}
-                        className="flex w-full items-center justify-between rounded-lg bg-[#C83E2B] px-4 py-3 text-sm font-semibold text-white hover:bg-[#AE3120]"
-                      >
-                        <span>
-                          {t.study.again} — {t.study.againDesc}
-                        </span>
-                        {intervalPreviews && !practiceOnly && (
-                          <span className="font-mono-nums text-xs opacity-90">
-                            {intervalPreviews.Again.intervalLabel}
-                          </span>
-                        )}
-                      </button>
-                    ) : (
-                      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                        {(
-                          [
-                            [
-                              'Again',
-                              t.study.again,
-                              'border-[#C83E2B]/50 hover:bg-[#C83E2B]/10 text-[#C83E2B] dark:text-[#E45A45]',
-                            ],
-                            [
-                              'Hard',
-                              t.study.hard,
-                              'border-[#B57A1A]/50 hover:bg-[#B57A1A]/10 text-[#B57A1A] dark:text-[#E2A946]',
-                            ],
-                            ['Good', t.study.good, 'border-[#2E7D5B] bg-[#2E7D5B] text-white hover:bg-[#246649]'],
-                            [
-                              'Easy',
-                              t.study.easy,
-                              'border-[#27496D]/50 hover:bg-[#27496D]/10 text-[#27496D] dark:text-[#6B9FD4]',
-                            ],
-                          ] as [FSRSRatingName, string, string][]
-                        ).map(([ratingKey, label, tone]) => (
-                          <button
-                            key={ratingKey}
-                            type="button"
-                            onClick={() => handleCommitOutcome(ratingKey)}
-                            className={`flex flex-col items-center rounded-lg border px-3 py-2.5 text-center transition-colors ${tone}`}
-                          >
-                            <span className="text-sm font-semibold">{label}</span>
-                            {intervalPreviews && !practiceOnly && (
-                              <span className="font-mono-nums mt-0.5 text-xs opacity-80">
-                                {intervalPreviews[ratingKey].intervalLabel}
-                              </span>
-                            )}
-                          </button>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                )}
+                {/* Preview only the ratings that the actual evidence policy will commit. */}
+                {!evalResult.requiresSelfAssess && (()=>{
+                  const policies=(['Again','Hard','Good','Easy'] as FSRSRatingName[]).map(r=>policyFor(r));
+                  const actual=[...new Set(policies.flatMap(p=>p.scheduledEligible&&p.eligibleRating?[p.eligibleRating]:[]))];
+                  const policy=policyFor('Good');
+                  const note=!actual.length?l("Practice recorded; review schedule unchanged.","연습 기록 · 복습 일정 유지","Übung erfasst; Wiederholungsplan unverändert."):actual.length===1&&actual[0]==='Again'?l("Incorrect or disclosed answer: Again.","오답 또는 정답 공개: Again","Falsch oder aufgedeckt: Again."):policy.countsAsIndependent?l("Choose how difficult the recall was.","회상 난이도를 선택하세요.","Wähle, wie schwierig der Abruf war."):l("Assisted or self-checked; no independent recall credit.","보조 또는 자가 평가 · 독립 회상으로 기록되지 않음","Unterstützt oder selbstbewertet; kein selbstständiger Abruf.");
+                  const labels={Again:t.study.again,Hard:t.study.hard,Good:t.study.good,Easy:t.study.easy};
+                  return <div className="space-y-2"><p className="r84-rating-note">{note}</p>
+                    {!actual.length?<button type="button" disabled={savingAnswer} className="journey-main-action w-full" onClick={()=>void handleCommitOutcome("Good")}>{savingAnswer?l("Saving…","저장 중…","Speichert…"):l("Continue","다음 활동","Weiter")}</button>:<div className="r84-rating-grid">
+                      {actual.map(r=><button key={r} type="button" data-rating={r} disabled={savingAnswer} onClick={()=>void handleCommitOutcome(r)}><span>{labels[r]}</span>{intervalPreviews&&<small>{intervalPreviews[r].intervalLabel}</small>}</button>)}
+                    </div>}
+                  </div>;
+                })()}
               </div>
             )}
           </div>

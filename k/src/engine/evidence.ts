@@ -34,7 +34,7 @@ export const EXERCISE_EVIDENCE_DESCRIPTORS: Record<ExerciseFamily, ExerciseEvide
   'collocation-mc': { evidenceClass: 'recognition', isMultipleChoice: true, canAdvanceProduction: false, defaultScheduledEligible: true },
   'contrast-mc': { evidenceClass: 'recognition', isMultipleChoice: true, canAdvanceProduction: false, defaultScheduledEligible: true },
   'homophone-mc': { evidenceClass: 'recognition', isMultipleChoice: true, canAdvanceProduction: false, defaultScheduledEligible: true },
-  'hanja-bridge-mc': { evidenceClass: 'recognition', isMultipleChoice: true, canAdvanceProduction: false, defaultScheduledEligible: true },
+  'hanja-bridge-mc': { evidenceClass: 'recognition', isMultipleChoice: true, canAdvanceProduction: false, defaultScheduledEligible: false },
   'kanji-meaning-mc': { evidenceClass: 'recognition', isMultipleChoice: true, canAdvanceProduction: false, defaultScheduledEligible: true },
   'kanji-recall-typed': { evidenceClass: 'active-recall', isMultipleChoice: false, canAdvanceProduction: true, defaultScheduledEligible: true },
   'kanji-component-mc': { evidenceClass: 'recognition', isMultipleChoice: true, canAdvanceProduction: false, defaultScheduledEligible: true },
@@ -126,6 +126,7 @@ export function classifyExerciseEvidence(params: {
 
   // Exact source-form context drills are supporting practice. A different
   // natural completion may also be valid, so never modify a due schedule.
+  if (family === 'hanja-bridge-mc') return {evidenceKind:outcome==='correct'?'supporting':'exposure',evidenceClass,scheduledEligible:false,eligibleRating:null,countsAsIndependent:false,reasonEn:'Korean Hanja sound is supporting practice, not Japanese meaning evidence.',reasonKo:'한국 한자음은 보조 연습이며 일본어 의미 회상 근거가 아닙니다.'};
   if (family === 'sentence-cloze-typed') return {
     evidenceKind: outcome === 'correct' ? 'supporting' : 'exposure',
     evidenceClass, scheduledEligible:false, eligibleRating:null, countsAsIndependent:false,

@@ -95,7 +95,7 @@ export function buildAdaptiveDailyPlan(params: {
   const now = params.now || new Date();
 
   const activeTargets = targets.filter((t) => {
-    if (t.suspended) return false;
+    if (t.suspended || t.archivedReason) return false;
     if (isTargetBuriedToday(t, now)) return false;
     if (t.ability === 'kanji-handwriting' && !preferences.handwritingEnabled) return false;
     if (t.ability === 'vocab-listening' && !audioAvailable) return false;

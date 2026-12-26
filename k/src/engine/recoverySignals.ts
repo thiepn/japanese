@@ -2,7 +2,7 @@ import type { ExerciseAttempt, MemoryTarget, ReviewEvent } from '../types/learne
 import type { ExerciseFamily } from '../types/study';
 
 const vocabFamilies = new Set<string>(['meaning-mc','meaning-typed','production-typed','production-mc','reading-typed','reading-mc','listening-mc','listening-dictation','sentence-cloze-typed']);
-const kanjiFamilies = new Set<string>(['kanji-meaning-mc','kanji-recall-typed','kanji-component-mc','kanji-visual-mc','hanja-bridge-mc']);
+const kanjiFamilies = new Set<string>(['kanji-meaning-mc','kanji-recall-typed','kanji-component-mc','kanji-visual-mc','hanja-bridge-mc','kanji-context-reading']);
 export type RecoveryArea = 'vocabulary'|'kanji'|'listening';
 export type RecoverySignal = {key:string; area:RecoveryArea; attempt:ExerciseAttempt; family:ExerciseFamily; failures:number; lastRecovery?:string};
 const normalized=(s?:string)=>(s||'').normalize('NFKC').trim();

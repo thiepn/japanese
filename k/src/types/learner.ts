@@ -1,5 +1,5 @@
 import type { CEFRLevel, LearningLanguageMode, UILanguage } from './content';
-import type { EvaluationMode, ExerciseItem } from './study';
+import type { EvaluationMode, ExerciseItem, EvaluationResult } from './study';
 
 export type LearningProfile =
   | 'conversation'
@@ -196,6 +196,8 @@ export interface StudySessionCheckpoint {
   lessonRequiredItems?: number;
   difficultEntityIds?: string[];
   persistedItems?: ExerciseItem[]; // Exact serialized ExerciseItem queue for faithful reload restoration
+  /** Optional paused-card response and assistance. Never applied to a different item. */
+  cardDraft?: {itemId:string;input:string;optionId?:string;revealedHints:string[];hintDisclosed:boolean;openedDictionary:boolean;playedReadingAudio:boolean;revealedWithoutAnswer:boolean;revealed:boolean;selfAssessed:boolean;result?:EvaluationResult;handwritingPaths?:string[]};
   exposedEntityIds?: string[]; // Entities already answered/revealed in this session
   discoveredEntityIds?: string[]; // Entities seen in vocab-discover (valid for initial FSRS enrollment!)
   completedEventIds: string[];
