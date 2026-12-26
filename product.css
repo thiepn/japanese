@@ -554,28 +554,28 @@ main progress {
 html.dark[data-unified] :where([class~="dark:bg-[#0B0F17]"]):not([data-theme="high-contrast"] *):not([data-theme="high-contrast"]),
 html.dark[data-unified] :where([class~="dark:bg-[#0D1118]"]):not([data-theme="high-contrast"] *):not([data-theme="high-contrast"]),
 html.dark[data-unified] :where([class~="dark:bg-[#111318]"]):not([data-theme="high-contrast"] *):not([data-theme="high-contrast"]) {
-  background-color: #000000;
+  background-color: var(--appearance-canvas,#000000);
 }
 html.dark[data-unified] :where([class~="dark:bg-[#0B0F17]/60"]):not([data-theme="high-contrast"] *):not([data-theme="high-contrast"]) {
-  background-color: color-mix(in srgb, #000000 60%, transparent);
+  background-color: color-mix(in srgb, var(--appearance-canvas,#000000) 60%, transparent);
 }
 html.dark[data-unified] :where([class~="dark:bg-[#0B0F17]/90"]):not([data-theme="high-contrast"] *):not([data-theme="high-contrast"]) {
-  background-color: color-mix(in srgb, #000000 90%, transparent);
+  background-color: color-mix(in srgb, var(--appearance-canvas,#000000) 90%, transparent);
 }
 html.dark[data-unified] :where([class~="dark:bg-[#0B0F17]/95"]):not([data-theme="high-contrast"] *):not([data-theme="high-contrast"]),
 html.dark[data-unified] :where([class~="dark:bg-[#0D1118]/95"]):not([data-theme="high-contrast"] *):not([data-theme="high-contrast"]),
 html.dark[data-unified] :where([class~="dark:bg-[#111318]/95"]):not([data-theme="high-contrast"] *):not([data-theme="high-contrast"]) {
-  background-color: color-mix(in srgb, #000000 95%, transparent);
+  background-color: color-mix(in srgb, var(--appearance-canvas,#000000) 95%, transparent);
 }
 html.dark[data-unified] :where([class~="dark:bg-[#0D1118]/98"]):not([data-theme="high-contrast"] *):not([data-theme="high-contrast"]) {
-  background-color: color-mix(in srgb, #000000 98%, transparent);
+  background-color: color-mix(in srgb, var(--appearance-canvas,#000000) 98%, transparent);
 }
 html.dark[data-unified] :where([class~="dark:bg-[#0F1520]"]):not([data-theme="high-contrast"] *):not([data-theme="high-contrast"]),
 html.dark[data-unified] :where([class~="dark:bg-[#0F1522]"]):not([data-theme="high-contrast"] *):not([data-theme="high-contrast"]) {
-  background-color: #080808;
+  background-color: var(--appearance-canvas,#080808);
 }
 html.dark[data-unified] :where([class~="dark:bg-[#111318]/40"]):not([data-theme="high-contrast"] *):not([data-theme="high-contrast"]) {
-  background-color: color-mix(in srgb, #000000 40%, transparent);
+  background-color: color-mix(in srgb, var(--appearance-canvas,#000000) 40%, transparent);
 }
 html.dark[data-unified] :where([class~="dark:bg-[#131924]"]):not([data-theme="high-contrast"] *):not([data-theme="high-contrast"]),
 html.dark[data-unified] :where([class~="dark:bg-[#14171E]"]):not([data-theme="high-contrast"] *):not([data-theme="high-contrast"]),
@@ -585,54 +585,54 @@ html.dark[data-unified] :where([class~="dark:bg-[#161B26]"]):not([data-theme="hi
 html.dark[data-unified] :where([class~="dark:bg-[#161F2E]"]):not([data-theme="high-contrast"] *):not([data-theme="high-contrast"]),
 html.dark[data-unified] :where([class~="dark:bg-[#1A1D24]"]):not([data-theme="high-contrast"] *):not([data-theme="high-contrast"]),
 html.dark[data-unified] :where([class~="dark:bg-[#1B1814]"]):not([data-theme="high-contrast"] *):not([data-theme="high-contrast"]) {
-  background-color: #101010;
+  background-color: var(--appearance-card,#101010);
 }
 html.dark[data-unified] :where([class~="dark:bg-[#141923]/98"]):not([data-theme="high-contrast"] *):not([data-theme="high-contrast"]) {
-  background-color: color-mix(in srgb, #101010 98%, transparent);
+  background-color: color-mix(in srgb, var(--appearance-card,#101010) 98%, transparent);
 }
 html.dark[data-unified] :where([class~="dark:bg-[#1A1D24]/70"]):not([data-theme="high-contrast"] *):not([data-theme="high-contrast"]) {
-  background-color: color-mix(in srgb, #101010 70%, transparent);
+  background-color: color-mix(in srgb, var(--appearance-card,#101010) 70%, transparent);
 }
 html.dark[data-unified] :where([class~="dark:bg-[#1A1D24]/95"]):not([data-theme="high-contrast"] *):not([data-theme="high-contrast"]) {
-  background-color: color-mix(in srgb, #101010 95%, transparent);
+  background-color: color-mix(in srgb, var(--appearance-card,#101010) 95%, transparent);
 }
 html.dark[data-unified] :where([class~="dark:bg-[#1A2232]"]):not([data-theme="high-contrast"] *):not([data-theme="high-contrast"]),
 html.dark[data-unified] :where([class~="dark:bg-[#222630]"]):not([data-theme="high-contrast"] *):not([data-theme="high-contrast"]) {
-  background-color: #1b1b1b;
+  background-color: var(--appearance-subtle,#1b1b1b);
 }
 html.dark[data-unified] :where([class~="dark:bg-[#1A2232]/50"]):not([data-theme="high-contrast"] *):not([data-theme="high-contrast"]) {
-  background-color: color-mix(in srgb, #1b1b1b 50%, transparent);
+  background-color: color-mix(in srgb, var(--appearance-subtle,#1b1b1b) 50%, transparent);
 }
 html.dark[data-unified] :where([class~="dark:bg-[#1A2232]/60"]):not([data-theme="high-contrast"] *):not([data-theme="high-contrast"]),
 html.dark[data-unified] :where([class~="dark:bg-[#222630]/60"]):not([data-theme="high-contrast"] *):not([data-theme="high-contrast"]) {
-  background-color: color-mix(in srgb, #1b1b1b 60%, transparent);
+  background-color: color-mix(in srgb, var(--appearance-subtle,#1b1b1b) 60%, transparent);
 }
 html.dark[data-unified] :where([class~="dark:bg-[#1A2232]/70"]):not([data-theme="high-contrast"] *):not([data-theme="high-contrast"]) {
-  background-color: color-mix(in srgb, #1b1b1b 70%, transparent);
+  background-color: color-mix(in srgb, var(--appearance-subtle,#1b1b1b) 70%, transparent);
 }
 html.dark[data-unified] :where([class~="dark:bg-[#1A2232]/75"]):not([data-theme="high-contrast"] *):not([data-theme="high-contrast"]) {
-  background-color: color-mix(in srgb, #1b1b1b 75%, transparent);
+  background-color: color-mix(in srgb, var(--appearance-subtle,#1b1b1b) 75%, transparent);
 }
 html.dark[data-unified] :where([class~="dark:bg-[#1A2232]/80"]):not([data-theme="high-contrast"] *):not([data-theme="high-contrast"]) {
-  background-color: color-mix(in srgb, #1b1b1b 80%, transparent);
+  background-color: color-mix(in srgb, var(--appearance-subtle,#1b1b1b) 80%, transparent);
 }
 html.dark[data-unified] :where([class~="dark:bg-[#2C313E]"]):not([data-theme="high-contrast"] *):not([data-theme="high-contrast"]) {
-  background-color: #303030;
+  background-color: var(--appearance-border,#303030);
 }
 html.dark[data-unified] :where([class~="dark:border-[#2C313E]"]):not([data-theme="high-contrast"] *):not([data-theme="high-contrast"]) {
-  border-color: #303030;
+  border-color: var(--appearance-border,#303030);
 }
 html.dark[data-unified] :where([class~="dark:focus:bg-[#131924]"]):not([data-theme="high-contrast"] *):not([data-theme="high-contrast"]):focus {
-  background-color: #101010;
+  background-color: var(--appearance-card,#101010);
 }
 html.dark[data-unified] :where([class~="dark:hover:bg-[#1A1D24]"]):not([data-theme="high-contrast"] *):not([data-theme="high-contrast"]):hover,
 html.dark[data-unified] :where([class~="dark:hover:bg-[#1A2232]"]):not([data-theme="high-contrast"] *):not([data-theme="high-contrast"]):hover,
 html.dark[data-unified] :where([class~="dark:hover:bg-[#222630]"]):not([data-theme="high-contrast"] *):not([data-theme="high-contrast"]):hover {
-  background-color: #242424;
+  background-color: var(--appearance-subtle,#242424);
 }
 html.dark[data-unified] :where([class~="dark:hover:bg-[#222630]/60"]):not([data-theme="high-contrast"] *):not([data-theme="high-contrast"]):hover {
-  background-color: color-mix(in srgb, #242424 60%, transparent);
+  background-color: color-mix(in srgb, var(--appearance-subtle,#242424) 60%, transparent);
 }
 html.dark[data-unified] :where([class~="dark:hover:border-[#2C313E]"]):not([data-theme="high-contrast"] *):not([data-theme="high-contrast"]):hover {
-  border-color: #303030;
+  border-color: var(--appearance-border,#303030);
 }

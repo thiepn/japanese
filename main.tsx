@@ -1,3 +1,4 @@
+import { applyAppearance, normalizeAppearance, resolvedMode, type Appearance } from "./Appearance";
 import { advanceAudioGeneration } from './b/src/utils/audio';
 import { Selection } from "./Selection";
 import { CompassPage, SharedBar } from "./Study";
@@ -52,6 +53,8 @@ async function boot() {
   let lastWordBudget = wordSettings.dailyStudyMinutes;
   let lang: UiLanguage = previously?.uiLanguage ?? settings.locale;
   let theme = previously?.theme ?? settings.theme;
+  let appearance = normalizeAppearance(previously?.appearance);
+  applyAppearance(appearance, resolvedMode(theme));
   const setTheme = (value: string) => {
     if (!["light", "dark", "system"].includes(value) || value === theme) return;
     theme = value;
@@ -61,6 +64,7 @@ async function boot() {
         (theme === "system" &&
           matchMedia("(prefers-color-scheme: dark)").matches),
     );
+    applyAppearance(appearance, resolvedMode(theme));
     void d.put("state", profile(), "profile").catch(failure);
   };
   function explanation() {
@@ -71,9 +75,10 @@ async function boot() {
     const v = store.B.load().settings.comparisonLanguage;
     return v && v !== "none" ? v : null;
   }
-  const profile = (): LocalizationProfile & { theme: string } => ({
+  const profile = (): LocalizationProfile & { theme: string; appearance: Appearance } => ({
     ...{ voiceURI, voiceSpeed, reduced },
     theme,
+    appearance,
     uiLanguage: lang,
     explanationLanguage: explanation(),
     answerLanguage: answer === "both" ? (lang === "ko" ? "ko" : "en") : answer,
@@ -103,6 +108,7 @@ async function boot() {
   window.studyOptions = {
     read: () => ({
       theme,
+      appearance,
       voiceURI,
       voiceSpeed,
       lang,
@@ -132,10 +138,14 @@ async function boot() {
       if (patch.voiceURI !== undefined) voiceURI = patch.voiceURI;
       if (patch.voiceSpeed !== undefined)
         voiceSpeed = patch.voiceSpeed || undefined;
+      if (patch.appearance) {
+        appearance = normalizeAppearance(patch.appearance);
+        applyAppearance(appearance, resolvedMode(theme));
+      }
       if (patch.theme) setTheme(patch.theme);
       if (patch.lang) updateLanguage(patch.lang);
       await d.put("state", profile(), "profile");
-      window.dispatchEvent(new Event("preferences"));
+      if (!patch.appearance || patch.theme || Object.keys(patch).some(k => k !== "appearance")) window.dispatchEvent(new Event("preferences"));
     },
     stop: () => audio.stop(),
     play: () => ta.speak({ text: "日本語を勉強しています。" }),
@@ -726,6 +736,7 @@ async function boot() {
     document.title = "THIEPN Japanese";
     document.documentElement.lang = lang;
     document.documentElement.classList.toggle("dark", visualTheme === "dark");
+    applyAppearance(appearance, visualTheme === "dark" ? "dark" : "light");
     document.documentElement.removeAttribute("data-theme");
     document.documentElement.removeAttribute("data-season");
     document.documentElement.style.removeProperty("--jp-scale");
@@ -759,6 +770,7 @@ async function boot() {
       }
     }
   }
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (theme === "system") { applyAppearance(appearance, resolvedMode(theme)); void activate().catch(failure); } });
   await activate();
   if (import.meta.env.PROD && "serviceWorker" in navigator)
     navigator.serviceWorker.register("/sw.js").catch(failure);

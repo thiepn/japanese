@@ -1,3 +1,4 @@
+import { AppearancePanel, type Appearance } from "./Appearance";
 import { searchRank } from "./searchRank";
 import { Reference } from "./Reference";
 import React, { useEffect, useRef, useState } from "react";
@@ -12,6 +13,7 @@ type Options = {
   reduced: boolean;
   explanation: UiLanguage | "hidden";
   theme: string;
+  appearance: Appearance;
   lang: UiLanguage;
   voiceURI: string;
   voiceSpeed?: number;
@@ -409,17 +411,7 @@ export function Preferences({ lang }: { lang: UiLanguage }) {
           <option value="hidden">{l("Hidden|숨김|Ausgeblendet")}</option>
         </select>
       </label>
-      <label>
-        {l("Appearance|화면 모드|Darstellung")}
-        <select
-          value={options.theme}
-          onChange={(e) => save({ theme: e.target.value })}
-        >
-          <option value="light">{l("Light|라이트|Hell")}</option>
-          <option value="dark">{l("Dark|다크|Dunkel")}</option>
-          <option value="system">{l("System|시스템|System")}</option>
-        </select>
-      </label>
+      <AppearancePanel lang={lang} theme={options.theme} appearance={options.appearance} onSave={save} />
       <label>
         {l("Reduce motion|동작 줄이기|Bewegungen reduzieren")}
         <input
