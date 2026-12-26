@@ -1185,7 +1185,7 @@ export function validateAndNormalizeStateObject(
       committedReviewEventIds: normalizedCommittedEventIds,
       conjugationStats: normalizedConjugationStats,
       readingFluencyLogs: normalizedReadingFluencyLogs.slice(0, 300),
-      practiceHistory: normalizedPracticeHistory.slice(0, 300),
+      practiceHistory: normalizedPracticeHistory.slice(0, 1200),
       grammarTargetProgress: normalizeGrammarTargetProgress(obj.grammarTargetProgress),
       listeningProgress: normalizeListeningProgress(obj.listeningProgress, normalizedPracticeHistory),
       completedInteractiveDialogues: normalizedCompletedInteractiveDialogues,

@@ -1,3 +1,4 @@
+import { ProgressInsights, ProgressPreview } from "./ProgressInsights";
 import { DailyJourney } from "./DailyJourney";
 import type { PathLane, PathKind } from './learningPath';
 import { ALL_LEVELS, getBandForLevel, type LevelId } from './b/src/types/curriculum';
@@ -231,9 +232,6 @@ const practice: Tile[] = [
     "Mixed practice & level tests|통합 연습과 레벨 평가|Gemischte Übungen und Einstufung",
     B + "practice&tab=mixed&assess=1",
   ],
-  ["作","Sentence Forge|문장 만들기|Satzwerkstatt","Build and transform sentences|문장 구성과 변환|Sätze bilden und umformen",B+"practice&tab=forge"],
-  ["話","Guided conversations|가이드 회화|Geführte Dialoge","Make choices and respond|선택하고 응답하기|Auswählen und antworten",B+"practice&tab=application&journeys=1"],
-  ["読","Read & Retell|읽고 다시 말하기|Lesen & Nacherzählen","Find evidence and recall|근거 찾기와 회상|Belege finden und abrufen",B+"reading&retell=1"],
 ];
 const library: Tile[] = [
   [
@@ -503,7 +501,7 @@ export function CompassPage({ page }: { page: string }) {
     l = text(lang),
     data = useReport();
   const item = PRIMARY_NAV_REGISTRY.find((x) => x.id === page);
-  const title = item
+  const title = page === "progress" ? l("Progress & goals|진도와 목표|Fortschritt & Ziele") : item
     ? getPrimaryNavLabel(item, lang)
     : l("Settings|설정|Einstellungen");
 
@@ -597,6 +595,7 @@ export function CompassPage({ page }: { page: string }) {
               <button type="button" className="r74-return" onClick={()=>go("/")}>{l("Back to today’s plan|오늘 학습으로|Zurück zum Tagesplan")}</button>
             </section>}
             {page === "today" && <DailyJourney report={data} lang={lang} resumes={resumes} paths={reviews}/>}
+            {page === "today" && <ProgressPreview report={data} lang={lang}/>}
             {page === "today" && <UnifiedPath report={data} lang={lang} />}
             {resumes.length > 0 && !new URLSearchParams(location.search).has("unfinished") && (
               <>
@@ -731,6 +730,12 @@ export function CompassPage({ page }: { page: string }) {
             )}
           </>
         ))}
+      {page === "progress" && (
+        <><button type="button" className="r74-return mb-4" onClick={()=>go("/")}>{l("Back to today’s plan|오늘 학습으로|Zurück zum Tagesplan")}</button>
+          {data?<ProgressInsights report={data} lang={lang}/>:<p role="status">{l("Checking progress…|진도 확인 중…|Fortschritt wird geladen…")}</p>}
+          <h2>{l("Detailed academy statistics|아카데미별 상세 통계|Detaillierte Akademiestatistiken")}</h2><Tiles list={settings.slice(3,6)}/>
+        </>
+      )}
       {page === "learn" && (
         <>
           {data?.path.next && <section className="r74-lesson-intro mb-5"><p className="journey-kicker">{l("PICK UP YOUR LEARNING PATH|학습 경로 이어가기|LERNPFAD FORTSETZEN")}</p><h2>{l(pathNames[data.path.next.kind])}{data.path.next.level?" · "+data.path.next.level:""}</h2><button className="journey-main-action" type="button" onClick={()=>go(data.path.next!.href)}>{l("Continue next activity|다음 활동 계속|Nächste Aktivität")}<ArrowRight size={16}/></button></section>}
@@ -782,8 +787,8 @@ export function CompassPage({ page }: { page: string }) {
           <Preferences lang={lang} />
           <Tiles list={settings.slice(0, 3)} />
           <h2>{l("Progress|진도|Fortschritt")}</h2>
-          <Tiles list={settings.slice(3)} />
-          <p className="jp-status">C05.1 R82 · {l("Release candidate|출시 후보|Freigabekandidat")}</p>
+          <Tiles list={[["歩","Progress & goals|진도와 목표|Fortschritt & Ziele","All academies · study history|전체 아카데미 · 학습 기록|Alle Akademien · Lernverlauf","/?view=progress"],...settings.slice(3)]} />
+          <p className="jp-status">C05.1 R83 · {l("Release candidate|출시 후보|Freigabekandidat")}</p>
           <p className="jp-status">
             {installed && <CheckCircle2 size={16} />}
             {installed

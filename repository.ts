@@ -1,3 +1,4 @@
+import { studyInsights, goalsKey, normalizeStudyGoals, type StudyGoals } from './studyInsights';
 import type { ResumableSessionCheckpoint } from './b/src/utils/navigation';
 import { learningPath } from './learningPath';
 import { parseBackup, sealBackup, recordings as blobs } from "./backupSafety";
@@ -300,7 +301,6 @@ export async function connect() {
     const date = today(),
       log = b.dailyLogs[date];
     const kanaToday = t.sessions.filter((x) => x.localDate === date);
-    const wordToday = k.exerciseAttempts.filter((x) => x.localDate === date);
     const newKana = new Set(kanaToday.flatMap((x) => x.introducedKanaIds)).size;
     const newWords = new Set(
       targets
@@ -309,22 +309,17 @@ export async function connect() {
         )
         .map((x) => x.entityId),
     ).size;
-    const knownMinutes = Math.floor(
-      (kanaToday.reduce((n, x) => n + x.activeMs, 0) +
-        wordToday.reduce((n, x) => n + (x.durationMs || 0), 0)) /
-        60000,
-    );
-    const completedToday =
-      t.reviewEvents.filter((x) => x.localDate === date && !x.undone).length +
-      k.reviewEvents.filter(
-        (x) => x.localDate === date && !x.undoneByEventId && !x.isUndoOfEventId,
-      ).length +
-      (log?.reviewsCompletedCount ?? 0);
+    const insights = studyInsights(t, k, b);
+    const todayInsight = insights.days[insights.days.length - 1];
+    const knownMinutes = Math.floor(todayInsight.recordedMs / 60000);
+    const completedToday = todayInsight.reviews.reduce((total,n)=>total+n,0);
     return {
       rows,
       all,
       plans,
       path: learningPath(t,k,b,audio),
+      insights,
+      studyGoals: normalizeStudyGoals(await d.get("state", goalsKey)),
       goal: t.settings.dailyGoalMinutes,
       focus: LEARNING_GOAL_PRESETS.find(
         (p) => p.id === k.preferences.activeGoalPreset,
@@ -395,6 +390,14 @@ export async function connect() {
     }
     return cached.data;
   }
+  async function saveStudyGoals(value: StudyGoals) {
+    await flush();
+    const goals = normalizeStudyGoals(value);
+    await d.put("state", goals, goalsKey);
+    cached = undefined;
+    changed();
+    return goals;
+  }
   async function workload(audio: boolean) {
     return (await summary(audio)).rows;
   }
@@ -444,6 +447,7 @@ export async function connect() {
     const snapshot = {
       bundles,
       profile: await states.get("profile"),
+      [goalsKey]: await states.get(goalsKey),
       "shared-texts/b": await states.get("shared-texts/b"),
       "shared-texts/k": await states.get("shared-texts/k"),
       "review-round-1": await states.get("review-round-1"),
@@ -564,6 +568,8 @@ export async function connect() {
       ])
         if (!skipped.length && raw[key] && !(await states.getKey(key)))
           await states.add(raw[key], key);
+      if (!skipped.length && raw[goalsKey] && !(await states.getKey(goalsKey)))
+        await states.add(normalizeStudyGoals(raw[goalsKey]), goalsKey);
       for (const e of raw.events ?? [])
         if (e?.eventId) {
           const owner =
@@ -692,6 +698,7 @@ export async function connect() {
     plan,
     evidence,
     summary,
+    saveStudyGoals,
     workload,
     exportWords,
     exportSentences,
