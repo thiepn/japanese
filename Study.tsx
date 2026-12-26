@@ -113,6 +113,12 @@ export function SharedBar({
         onChangeUiLanguage={change}
       />
       <ActivityLinks lang={lang} />
+      {new URLSearchParams(location.search).has("module") && !new URLSearchParams(location.search).has("round") && (
+        <nav className="r82-context-nav" aria-label={text(lang)("Activity navigation|학습 이동|Lernnavigation")}>
+          <button type="button" onClick={()=>go("/")}>{text(lang)("‹ Today|‹ 오늘|‹ Heute")}</button>
+          {s && s.resumable.length>0 && <button type="button" onClick={()=>go("/?view=today&unfinished=1")}>{text(lang)("Unfinished sessions|중단된 학습|Offene Sitzungen")} <strong>{s.resumable.length}</strong></button>}
+        </nav>
+      )}
       {page === "settings" && <SettingsLinks lang={lang} />}
       {page === "review" &&
         !new URLSearchParams(location.search).has("round") &&
@@ -225,6 +231,9 @@ const practice: Tile[] = [
     "Mixed practice & level tests|통합 연습과 레벨 평가|Gemischte Übungen und Einstufung",
     B + "practice&tab=mixed&assess=1",
   ],
+  ["作","Sentence Forge|문장 만들기|Satzwerkstatt","Build and transform sentences|문장 구성과 변환|Sätze bilden und umformen",B+"practice&tab=forge"],
+  ["話","Guided conversations|가이드 회화|Geführte Dialoge","Make choices and respond|선택하고 응답하기|Auswählen und antworten",B+"practice&tab=application&journeys=1"],
+  ["読","Read & Retell|읽고 다시 말하기|Lesen & Nacherzählen","Find evidence and recall|근거 찾기와 회상|Belege finden und abrufen",B+"reading&retell=1"],
 ];
 const library: Tile[] = [
   [
@@ -377,7 +386,10 @@ function ActivityLinks({ lang }: { lang: UiLanguage }) {
       aria-label={l("Activities|학습 활동|Lernbereiche")}
     >
       {items.map(([symbol, name, , url]) => {
-        const match = location.search === new URL(url, location.href).search;
+        const target = new URL(url, location.href).searchParams;
+        const sameSection = params.get("module") === target.get("module") && params.get("section") === target.get("section");
+        const match = sameSection && [...target].every(([k,v])=>params.get(k)===v) &&
+          !(target.get("section")==="reading" && !target.has("lab") && params.has("lab"));
         return (
           <a
             key={url}
@@ -512,28 +524,10 @@ export function CompassPage({ page }: { page: string }) {
       Math.max(0, budget - data.knownMinutes),
       data.dailyNew,
     );
-  const resumes: Tile[] = [];
-  if (data?.plans.checkpoint)
-    resumes.push([
-      "あ",
-      labels[0],
-      "Resume lesson|수업 재개|Lektion fortsetzen",
-      T + "resume#hub",
-    ]);
-  if (data?.plans.wordResume)
-    resumes.push([
-      "語",
-      labels[1],
-      "Resume study|학습 재개|Weiterlernen",
-      K + "today",
-    ]);
-  if (data?.bResume)
-    resumes.push([
-      "文",
-      labels[4],
-      "Resume course|코스 재개|Kurs fortsetzen",
-      B + "resume",
-    ]);
+  const resumes: Tile[] = (data?.resumable ?? []).map(x => [
+    x.glyph, [x.title.en,x.title.ko,x.title.de].map(t=>t.replaceAll("|"," ")).join("|"),
+    x.detail || "Resume session|학습 이어가기|Sitzung fortsetzen", x.href
+  ]);
   const dueTiles: Tile[] = labels.map((name, i) => [
     learn[i][0],
     name,
@@ -597,9 +591,14 @@ export function CompassPage({ page }: { page: string }) {
           </p>
         ) : (
           <>
+            {page === "today" && new URLSearchParams(location.search).has("unfinished") && <section className="r82-resumes">
+              <h2>{l("Unfinished sessions|중단된 학습|Offene Sitzungen")}</h2>
+              {resumes.length ? <Tiles list={resumes}/> : <p>{l("No unfinished sessions|중단된 학습 없음|Keine offenen Sitzungen")}</p>}
+              <button type="button" className="r74-return" onClick={()=>go("/")}>{l("Back to today’s plan|오늘 학습으로|Zurück zum Tagesplan")}</button>
+            </section>}
             {page === "today" && <DailyJourney report={data} lang={lang} resumes={resumes} paths={reviews}/>}
             {page === "today" && <UnifiedPath report={data} lang={lang} />}
-            {resumes.length > 0 && (
+            {resumes.length > 0 && !new URLSearchParams(location.search).has("unfinished") && (
               <>
                 <h2>{l("Continue studying|이어서 학습|Weiterlernen")}</h2>
                 <Tiles list={resumes} />
@@ -784,7 +783,7 @@ export function CompassPage({ page }: { page: string }) {
           <Tiles list={settings.slice(0, 3)} />
           <h2>{l("Progress|진도|Fortschritt")}</h2>
           <Tiles list={settings.slice(3)} />
-          <p className="jp-status">C05.1 R81 · {l("Release candidate|출시 후보|Freigabekandidat")}</p>
+          <p className="jp-status">C05.1 R82 · {l("Release candidate|출시 후보|Freigabekandidat")}</p>
           <p className="jp-status">
             {installed && <CheckCircle2 size={16} />}
             {installed

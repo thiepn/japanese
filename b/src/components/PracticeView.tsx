@@ -349,11 +349,20 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
     savedMixedCp?.mixedScore || { correct: 0, completed: 0 }
   );
 
+  // React Activity reconnects effects after a reference visit; only actual new
+  // launch props may reset the inner tab or runner.
+  const previousTabRequest=useRef<PracticeHubTab|undefined>(initialTab);
   useEffect(() => {
+    if(previousTabRequest.current===initialTab)return;
+    previousTabRequest.current=initialTab;
     if (initialTab) setActiveTab(initialTab);
   }, [initialTab]);
 
+  const previousAssessmentRequest=useRef<string|null>(null);
   useEffect(() => {
+    const request=JSON.stringify([initialAssessmentUnitId,initialAssessmentTab,initialTab]);
+    if(previousAssessmentRequest.current===request)return;
+    previousAssessmentRequest.current=request;
     if (initialAssessmentUnitId || initialAssessmentTab) {
       setActiveTab('mixed');
       setMixedSubView('assessments');

@@ -41,6 +41,7 @@ export const TodayView: React.FC = () => {
     savedTexts,
     loadedLevels,
     launchStudy,
+    activeStudy,
     setActiveTab,
     ensureLevelLoaded,
     audioAvailable,
@@ -57,7 +58,8 @@ export const TodayView: React.FC = () => {
     const open = sessions
       .filter((s) => !s.completedAt && s.currentIndex < s.queue.length)
       .sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime());
-    return open[0] || null;
+    const requested = new URLSearchParams(location.search).get("checkpoint");
+    return requested ? open.find(x=>x.sessionId===requested) || null : open[0] || null;
   }, [sessions]);
 
   const activeGoalMeta = useMemo(
@@ -244,13 +246,15 @@ export const TodayView: React.FC = () => {
   const resumeInterrupted = async () => {
     if (!interruptedSession) return;
     const origin=location.href;
-    await ensureLevelLoaded(preferences.selectedLevel);
+    const targetIds=new Set(interruptedSession.lessonEntryIds??interruptedSession.queue);
+    const levels=curriculum?.levels.filter(level=>level.units.some(unit=>unit.lessons.some(lesson=>lesson.id===interruptedSession.lessonId||lesson.entryIds.some(id=>targetIds.has(id))))).map(level=>level.level)??[];
+    await Promise.all([...new Set([preferences.selectedLevel,...levels])].map(ensureLevelLoaded));
     if(location.href!==origin)return;
     launchStudy({
       mode: interruptedSession.mode,
       lessonId: interruptedSession.lessonId,
-      titleEn: 'Resumed Session',
-      titleKo: '이어하는 학습 세션',
+      titleEn: interruptedSession.title || 'Resumed Session',
+      titleKo: interruptedSession.title || '이어하는 학습 세션',
       resumeSessionId: interruptedSession.sessionId,
       practiceOnly: interruptedSession.practiceOnly ?? interruptedSession.mode==="practice-no-schedule",
       lessonStyle: interruptedSession.lessonStyle,
@@ -259,8 +263,16 @@ export const TodayView: React.FC = () => {
     });
   };
 
+  const resumeOpened=React.useRef(false);
+  React.useEffect(()=>{
+    const params=new URLSearchParams(location.search);
+    if(params.get("section")!=="resume"||resumeOpened.current||!interruptedSession||activeStudy)return;
+    resumeOpened.current=true;
+    void resumeInterrupted().catch(()=>{setLessonError(true);resumeOpened.current=false;});
+  },[interruptedSession,activeStudy]);
   if(new URLSearchParams(location.search).get('section')!=='progress') {
     const l=(en:string,ko:string,de:string)=>isKo?ko:preferences.uiLanguage==='de'?de:en;
+    if(new URLSearchParams(location.search).get("section")==="resume"&&!interruptedSession&&!activeStudy)return <div className="jp-page"><h2>{l("This session is no longer unfinished","중단된 학습 기록이 없습니다","Diese Sitzung ist nicht mehr offen")}</h2><button className="journey-main-action" onClick={()=>window.japaneseNavigate("/?view=today&unfinished=1")}>{l("View unfinished sessions","중단된 학습 보기","Offene Sitzungen ansehen")}</button></div>;
     const lesson=curriculum?.levels.flatMap(level=>level.units.flatMap(unit=>unit.lessons)).find(x=>x.id===plan.recommendedNextLessonId);
     const open=async(resume=false)=>{
       if(openingLesson)return;

@@ -233,6 +233,11 @@ export interface ResumableSessionCheckpoint {
   /** Stable session identity for idempotent attempt IDs across reloads */
   sessionId?: string;
   attemptNumber?: number;
+  studyQuestionSeed?: string;
+  studyPromptLanguage?: UiLanguage;
+  studyTranscriptRevealed?: boolean;
+  studyHintUsed?: boolean;
+  studyVariationRevealed?: boolean;
   /** Exact target identity when launched for a specific sentence or grammar item */
   targetSentenceId?: string;
   targetGrammarId?: string;

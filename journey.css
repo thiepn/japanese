@@ -71,3 +71,12 @@ html[data-r74-focus] #root [data-testid="top-nav-header"],html[data-r74-focus] #
 .r81-recovery p{margin:12px 0 0;line-height:1.4}
 .r81-recovery details{margin-top:10px}
 @media(max-width:650px){.journey-steps,.r81-recovery-grid{grid-template-columns:1fr}}
+
+/* R82: compact, theme-aware activity navigation and exact resume list. */
+.r82-context-nav{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;max-width:80rem;margin:0 auto;padding:.35rem 1rem}
+.r82-context-nav button{display:inline-flex;align-items:center;gap:.45rem;min-height:40px;padding:.4rem .75rem;border:1px solid var(--stroke);border-radius:.75rem;background:var(--card);color:var(--ink);font-size:.875rem}
+.r82-context-nav button:hover{border-color:var(--appearance-accent,var(--vermilion))}
+.r82-context-nav button strong{border-radius:999px;background:var(--tint);padding:.1rem .45rem}
+.r82-resumes{border:1px solid var(--stroke);border-radius:var(--appearance-radius,1rem);background:var(--card);padding:1rem;margin-bottom:1rem}
+.r82-resumes h2{margin:0 0 .75rem}
+html[data-r74-focus] .r82-context-nav{display:none}

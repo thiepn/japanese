@@ -405,7 +405,12 @@ export const AppProvider: React.FC<{
   const [loading, setLoading] = useState(true);
 
   const initialParsed = useMemo(() => {
-    if (embeddedMode || hostBindings?.initialRoute || hostBindings?.initialAcademyTab || hostBindings?.initialProgressTab) {
+    if ((embeddedMode || (hostBindings?.repository && document.documentElement.dataset.unified==="true")) && !hostBindings?.initialRoute && !hostBindings?.initialAcademyTab && !hostBindings?.initialProgressTab) {
+      const section = new URLSearchParams(location.search).get("section");
+      const fallback = section==="games" ? "#games" : section==="practice" ? "#practice" : section==="progress" ? "#progress" : "#academy";
+      return parseHashRoute(location.hash || fallback);
+    }
+    if (hostBindings?.initialRoute || hostBindings?.initialAcademyTab || hostBindings?.initialProgressTab) {
       return {
         route: hostBindings?.initialRoute ?? 'academy',
         academyTab: hostBindings?.initialAcademyTab ?? 'curriculum',

@@ -95,6 +95,8 @@ export function BunshoWorkspace({repository,section,emit,createController}:{crea
 
   const [restoredRoute]=useState<AppHistorySnapshot|undefined>(()=>isValidAppHistorySnapshot(history.state)?history.state:undefined)
   const [activeScreen, setActiveScreen] = useState<AppScreen>(() => {
+    // Explicit resume requests must not be replaced by the history entry's old screen.
+    if(section==='resume')return 'today';
     if(restoredRoute&& !['study','workout'].includes(restoredRoute.screen))return restoredRoute.screen as AppScreen;
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search);
@@ -210,6 +212,11 @@ export function BunshoWorkspace({repository,section,emit,createController}:{crea
       highlightedSentenceId: libraryInitialFilter.highlightedSentenceId,
     };
 
+    if (section==='resume' && lastHistorySnapRef.current?.screen==='today' && snap.screen!=='today') {
+      lastHistorySnapRef.current=snap;
+      window.history.replaceState({...window.history.state,...snap},'');
+      return;
+    }
     if (isPoppingHistoryRef.current) {
       isPoppingHistoryRef.current = false;
       lastHistorySnapRef.current = snap;
@@ -246,11 +253,13 @@ export function BunshoWorkspace({repository,section,emit,createController}:{crea
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    const onPopState = (e: PopStateEvent) => {
-      if (!isValidAppHistorySnapshot(e.state)) return;
+    const restoreHistory = (snapshot: unknown) => {
+      if (!isValidAppHistorySnapshot(snapshot)) return;
+      // Study/workout are resumed from native checkpoints, never a bare history screen.
+      if (snapshot.screen==='study' || snapshot.screen==='workout') return;
       isPoppingHistoryRef.current = true;
       cancelSpeech();
-      const s = e.state;
+      const s = snapshot;
       if (s.learnSection === 'courses' || s.learnSection === 'sentences' || s.learnSection === 'grammar' || s.learnSection === 'reading') {
         setLearnSection(s.learnSection);
       }
@@ -264,8 +273,14 @@ export function BunshoWorkspace({repository,section,emit,createController}:{crea
       }));
       setActiveScreen(s.screen as AppScreen);
     };
+    const onPopState=(e:PopStateEvent)=>restoreHistory(e.state);
+    const onRestore=(e:Event)=>restoreHistory((e as CustomEvent).detail);
     window.addEventListener('popstate', onPopState);
-    return () => window.removeEventListener('popstate', onPopState);
+    window.addEventListener('study-history-restore', onRestore);
+    return () => {
+      window.removeEventListener('popstate', onPopState);
+      window.removeEventListener('study-history-restore', onRestore);
+    };
   }, []);
 
   // Search shortcuts belong to the shared navigation.
@@ -1505,6 +1520,15 @@ export function BunshoWorkspace({repository,section,emit,createController}:{crea
           resumeCompletedCount: cp.completedCount || 0,
           resumeDraftInput: cp.draftInput,
           resumeRevealed: cp.revealed,
+          resumeAssistedReasons:cp.assistedReasons,
+          resumeSessionId:cp.sessionId,
+          resumeAttemptNumber:cp.attemptNumber,
+          resumeQuestionSeed:cp.studyQuestionSeed,
+          resumePromptLanguage:cp.studyPromptLanguage,
+          resumeTranscriptRevealed:cp.studyTranscriptRevealed,
+          resumeHintUsed:cp.studyHintUsed,
+          resumeVariationRevealed:cp.studyVariationRevealed,
+          targetSentenceId:cp.targetSentenceId,
         });
         return;
       }
@@ -1580,11 +1604,16 @@ export function BunshoWorkspace({repository,section,emit,createController}:{crea
     update();window.addEventListener('learner',update);
     return ()=>{current=false;window.removeEventListener('learner',update)};
   },[]);
+  const resumeConsumed=useRef(false);
   useEffect(()=>{
     if(activeScreen!=='home'&&activeScreen!=='today')return;
     const cp=(Object.values(appState.sessionCheckpoints??{}) as ResumableSessionCheckpoint[]).sort((a,b)=>String(b.updatedAt).localeCompare(String(a.updatedAt)))[0]
-    if(section==='resume' && cp)handleResumeCheckpoint(cp)
-    else window.japaneseNavigate('/')
+    const requested=new URLSearchParams(location.search).get('checkpoint');
+    const selected=requested?appState.sessionCheckpoints?.[requested] as ResumableSessionCheckpoint|undefined:cp;
+    if(section==='resume' && selected && !resumeConsumed.current){
+      resumeConsumed.current=true;
+      handleResumeCheckpoint(selected);
+    } else window.japaneseNavigate(section==='resume'?'/?view=today&unfinished=1':'/')
   },[activeScreen])
   const focusedMode = isFocusedActivityScreen(activeScreen, mapPracticeTabToSubView(practiceTab));
 

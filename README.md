@@ -1,10 +1,10 @@
-# THIEPN Japanese · C05.1 R73 release candidate
+# THIEPN Japanese · C05.1 R82
 
 Use Node 24 and run npm ci, npm run build, then npm start. The ZIP includes dist. The Git baseline does not include installed dependencies. Use a disposable browser profile for evaluation. Preserve existing profiles and export backups before changing versions.
 
 ## Current continuation
 
-C05.1 R73 integrates the R66 vocabulary repairs, R68 grammar progression, R71 kanji/reading/listening material, and R72 unified learning path. See C05.1-R73-REPORT.md. The offline-build archive now includes a dependency-free Node launcher (RUN-R73.txt). This is a local release candidate, not a certified or deployed production release.
+C05.1 R82 continues the published R73 baseline with lesson variety, contextual kanji coverage, sentence production, guided dialogues, active reading, mistake recovery, and consistent navigation and checkpoint selection. See C05.1-R82-REPORT.md and the earlier phase reports. The dependency-free offline launcher is documented in RUN-R73.txt. Independent curriculum certification has not been performed.
 
 ## Verification
 
@@ -31,7 +31,7 @@ Entering Kotoba or Bunshō makes one local copy of eligible saved texts from the
 
 ## Screens and evidence
 
-See C05.1-R73-REPORT.md for this revision. Earlier verification folders and reports describe earlier builds only. Historical verification files and the editorial authoring archive remain with the separately delivered private source ZIP; they are intentionally not included in the public-source candidate.
+See C05.1-R82-REPORT.md for this revision. Earlier verification folders and reports describe earlier builds only. Historical verification files and the editorial authoring archive remain with the separately delivered private source ZIP; they are intentionally not included in the public-source candidate.
 
 ## Backups
 

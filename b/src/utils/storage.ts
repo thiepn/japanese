@@ -269,6 +269,15 @@ function sanitizeSessionCheckpoint(
         ? Math.floor(cp.currentIndex)
         : 0;
   }
+  if (cp.studyQuestionSeed!==undefined) {
+    if(typeof cp.studyQuestionSeed==="string")clean.studyQuestionSeed=cp.studyQuestionSeed.slice(0,200);
+    else delete clean.studyQuestionSeed;
+  }
+  if(cp.studyPromptLanguage!==undefined && !["en","ko","de"].includes(String(cp.studyPromptLanguage)))delete clean.studyPromptLanguage;
+  for(const flag of ["studyTranscriptRevealed","studyHintUsed","studyVariationRevealed"]) {
+    if(cp[flag]!==undefined && typeof cp[flag]!=="boolean")delete clean[flag];
+  }
+  if(cp.attemptNumber!==undefined)clean.attemptNumber=isFiniteNumber(cp.attemptNumber)?Math.max(1,Math.floor(cp.attemptNumber)):1;
   if (cp.completedCount !== undefined) {
     clean.completedCount =
       isFiniteNumber(cp.completedCount) && cp.completedCount >= 0

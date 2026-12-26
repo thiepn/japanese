@@ -231,7 +231,10 @@ async function boot() {
   let seq = 0;
   const navigation: NavigationPort = {
     dispatch(r) {
-      if (r.type === "return-origin") history.back();
+      if (r.type === "return-origin") {
+        if(history.state?.studyFrom)history.back();
+        else navigate("/");
+      }
       else if (r.type === "open-dictionary") {
         if (
           r.sourceRef?.domain === "assessment" ||
@@ -251,7 +254,7 @@ async function boot() {
               encodeURIComponent(e.id),
           );
         else if (e.domain === "foundations")
-          navigate("/?entity=" + encodeURIComponent(e.id));
+          navigate("/?module=foundations&section=course&entity=" + encodeURIComponent(e.id) + "#academy");
         else
           navigate(
             "/?module=bunshou&section=" +
@@ -368,6 +371,7 @@ async function boot() {
 
     top: number;
     path: string;
+    instance?: number;
   };
   const scenes = new Map<string, Scene>();
   let activeSlot = "",
@@ -396,7 +400,7 @@ async function boot() {
             key="primary"
             page={
               params.get("view") ??
-              (key === "home"
+              (key === "home" || section === "resume"
                 ? "today"
                 : section === "settings"
                   ? "settings"
@@ -420,7 +424,7 @@ async function boot() {
         )}
         {Array.from(entries, ([id, entry]) => (
           <React.Activity
-            key={id === "k" ? id : id + entry.path}
+            key={id === "k" ? id : id + entry.path + (entry.instance??"")}
             mode={id === slot ? "visible" : "hidden"}
           >
             <ErrorBoundary>{entry.node}</ErrorBoundary>
@@ -429,13 +433,20 @@ async function boot() {
       </>
     );
   }
+  // Keep anchors used by Foundations as part of its route identity.
+  // Ordinary in-document anchors do not remount a learning workspace.
+  function routePath() {
+    const params = new URLSearchParams(location.search);
+    const foundation = params.get("module")==="foundations" || (!params.has("module") && !params.has("view") && location.hash && location.hash!=="#main-content");
+    return location.pathname + location.search + (foundation && location.hash!=="#main-content" ? location.hash : "");
+  }
   function navigate(url: string) {
     const next = new URL(url, location.href);
     if (next.origin !== location.origin) return;
     if (next.href === location.href) return;
     history.replaceState({ ...history.state, studyScroll: scrollY }, "");
-    history.pushState(null, "", next);
-    void activate().catch(failure);
+    history.pushState({ studyScroll: 0, studyFrom: location.pathname + location.search + location.hash }, "", next);
+    void activate(true).catch(failure);
   }
   window.japaneseNavigate = navigate;
   window.addEventListener("unhandledrejection", (event) => {
@@ -470,16 +481,14 @@ async function boot() {
   window.addEventListener(
     "popstate",
     (e) => {
-      if (
-        scenes.get(activeSlot)?.path === location.pathname + location.search &&
-        !(
-          location.pathname + location.search === "/" &&
-          (active === "home") === Boolean(location.hash)
-        )
-      )
-        return;
+      if (scenes.get(activeSlot)?.path === routePath()) return;
       e.stopImmediatePropagation();
-      void activate().catch(failure);
+      const state = e.state, expected=routePath();
+      void activate().then(()=>{
+        // Restored retained course scenes must receive their own browser-history snapshot.
+        if (active==="b" && state && routePath()===expected && expected === scenes.get(activeSlot)?.path)
+          window.dispatchEvent(new CustomEvent("study-history-restore",{detail:state}));
+      }).catch(failure);
     },
     true,
   );
@@ -488,19 +497,19 @@ async function boot() {
         typeof import("./b/src/convergence/createBunshoModule").createBunshoModule
       >
     | undefined;
-  async function activate() {
+  async function activate(explicitNavigation=false) {
     const token = ++serial;
     progress.hidden = false;
-    const restoreTop = history.state?.studyScroll ?? 0;
+    const restoreTop = scenes.get(activeSlot)?.path === routePath() ? scrollY : typeof history.state?.studyScroll === "number" ? history.state.studyScroll : undefined;
     const restore = () => {
-      if (token === serial) window.scrollTo(0, restoreTop);
+      if (token === serial && restoreTop!==undefined) window.scrollTo(0, restoreTop);
     };
 
     const params = new URLSearchParams(location.search);
     const section = params.get("section") ?? "";
     const domain =
-      params.get("module") || (location.hash ? "foundations" : "study");
-    const path = location.pathname + location.search;
+      params.get("module") || (!params.has("view") && location.hash && location.hash!=="#main-content" ? "foundations" : "study");
+    const path = routePath();
     const key =
       domain === "study"
         ? "home"
@@ -590,7 +599,8 @@ async function boot() {
     }
     const previous = scenes.get(slot);
     if (token !== serial) return;
-    if (!previous || previous.path !== path) {
+    const reopenResume=explicitNavigation && key==="b" && section==="resume";
+    if (!previous || previous.path !== path || reopenResume) {
       let node: React.ReactNode;
       if (key === "home") {
         node = <CompassPage page={params.get("view") ?? "today"} />;
@@ -710,7 +720,7 @@ async function boot() {
         node = (
           <ErrorBoundary>
             <AppProvider hostBindings={bindings}>
-              <FoundationsWorkspace />
+              <FoundationsWorkspace section={section} />
             </AppProvider>
           </ErrorBoundary>
         );
@@ -722,7 +732,7 @@ async function boot() {
         );
         if (inactive.length >= 5) scenes.delete(inactive[0]);
       }
-      scenes.set(slot, { node, top: 0, path });
+      scenes.set(slot, { node, top: 0, path, instance:reopenResume?token:undefined });
     }
     const scene = scenes.get(slot)!;
     activeSlot = slot;
@@ -753,8 +763,8 @@ async function boot() {
       flushSync(() => root.render(<ProductShell initial={next} />));
       mounted = true;
     } else flushSync(() => showRoute(next));
-    window.scrollTo(0, restoreTop || scene.top);
-    if (restoreTop) requestAnimationFrame(restore);
+    window.scrollTo(0, restoreTop ?? scene.top);
+    if (restoreTop!==undefined) requestAnimationFrame(restore);
     if (
       old &&
       old !== scene &&

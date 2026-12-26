@@ -128,6 +128,13 @@ export interface StudyLaunchConfig {
   resumeCompletedCount?: number;
   resumeDraftInput?: string;
   resumeRevealed?: boolean;
+  resumeSessionId?: string;
+  resumeAttemptNumber?: number;
+  resumeQuestionSeed?: string;
+  resumePromptLanguage?: UiLanguage;
+  resumeTranscriptRevealed?: boolean;
+  resumeHintUsed?: boolean;
+  resumeVariationRevealed?: boolean;
   /** Active assistance reasons restored from checkpoint (§7) */
   resumeAssistedReasons?: string[];
 }
@@ -447,6 +454,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
   useEffect(() => {
     if(initializedLaunch.current===launchConfig)return
     initializedLaunch.current=launchConfig
+    sessionIdRef.current=launchConfig.resumeSessionId||createAttemptSeed('study-session');
     const nextMode = launchConfig.mode;
     const nextFormat =
       launchConfig.practiceFormat || appState.settings.preferredPracticeFormat || 'flashcard';
@@ -475,6 +483,13 @@ export const StudyView: React.FC<StudyViewProps> = ({
       setCompletedCount(launchConfig.resumeCompletedCount || 0);
       sessionHistoryRef.current = [];
       resetCardInteractiveStates();
+      if(launchConfig.resumeSessionId)sessionIdRef.current=launchConfig.resumeSessionId;
+      setAttemptNumber(Math.max(1,launchConfig.resumeAttemptNumber??1));
+      if(launchConfig.resumeQuestionSeed)setActiveFormatSeed(launchConfig.resumeQuestionSeed);
+      setLockedPromptLang(launchConfig.resumePromptLanguage??null);
+      setListeningScriptRevealed(Boolean(launchConfig.resumeTranscriptRevealed||launchConfig.resumeAssistedReasons?.includes("transcript-revealed")));
+      setActiveHintUsed(Boolean(launchConfig.resumeHintUsed));
+      setVariationRevealed(Boolean(launchConfig.resumeVariationRevealed));
       if (launchConfig.resumeDraftInput) {
         if (nextFormat === 'sentence_variation') {
           setVariationDraft(launchConfig.resumeDraftInput);
@@ -529,6 +544,11 @@ export const StudyView: React.FC<StudyViewProps> = ({
         completedCount,
         sessionId: sessionIdRef.current,
         attemptNumber,
+        studyQuestionSeed:activeFormatSeed,
+        studyPromptLanguage:lockedPromptLang??undefined,
+        studyTranscriptRevealed:listeningScriptRevealed||undefined,
+        studyHintUsed:activeHintUsed||undefined,
+        studyVariationRevealed:variationRevealed||undefined,
         targetSentenceId: launchConfig.targetSentenceId,
         assistedReasons: activeAssistanceReasons.length > 0 ? activeAssistanceReasons : undefined,
         draftInput: activeDraft || undefined,
@@ -544,6 +564,11 @@ export const StudyView: React.FC<StudyViewProps> = ({
     practiceFormat,
     completedCount,
     attemptNumber,
+    activeFormatSeed,
+    lockedPromptLang,
+    listeningScriptRevealed,
+    activeHintUsed,
+    variationRevealed,
     launchConfig.targetSentenceId,
     activeAssistanceReasons,
     typedInput,

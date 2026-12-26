@@ -1,3 +1,4 @@
+import type { ResumableSessionCheckpoint } from './b/src/utils/navigation';
 import { learningPath } from './learningPath';
 import { parseBackup, sealBackup, recordings as blobs } from "./backupSafety";
 import { LEARNING_GOAL_PRESETS } from "./k/src/engine/lexicalIntelligence";
@@ -336,6 +337,28 @@ export async function connect() {
       sentences: Object.keys(b.records).length,
       grammar: Object.keys(b.grammarRecords ?? {}).length,
       bResume: Object.keys(b.sessionCheckpoints ?? {}).length > 0,
+      // Exact checkpoint identities, not a boolean or a guessed activity.
+      resumable: [
+        ...(t.activeCheckpoint ? [{
+          glyph: "あ", title: {...t.activeCheckpoint.title,de:t.activeCheckpoint.title.de||t.activeCheckpoint.title.en},
+          detail: `${Math.min(t.activeCheckpoint.currentIndex + 1,t.activeCheckpoint.items.length)} / ${t.activeCheckpoint.items.length}`,
+          href: "/?module=foundations&section=resume#hub", updatedAt: t.activeCheckpoint.updatedAt
+        }] : []),
+        ...k.studySessions.filter(x => !x.completedAt && x.currentIndex < x.queue.length).map(x => ({
+          glyph: x.mode.startsWith("kanji") ? "字" : "語",
+          title: {en:x.title || "Vocabulary session",ko:x.title || "어휘 학습",de:x.title || "Wortschatztraining"},
+          detail: `${x.currentIndex + 1} / ${x.queue.length}`,
+          href: "/?module=kotoba&section=resume&checkpoint=" + encodeURIComponent(x.sessionId),
+          updatedAt: x.updatedAt
+        })),
+        ...(Object.values(b.sessionCheckpoints ?? {}) as ResumableSessionCheckpoint[]).filter(x=>x && typeof x.id==="string" && typeof x.titleEn==="string").map(x => ({
+          glyph: x.kind === "reading" ? "読" : x.kind === "dialogue" ? "話" : "文",
+          title: {en:x.titleEn,ko:x.titleKo,de:x.titleDe || x.titleEn},
+          detail: x.level || "",
+          href: "/?module=bunshou&section=resume&checkpoint=" + encodeURIComponent(x.id),
+          updatedAt:x.updatedAt
+        })),
+      ].sort((a,b) => String(b.updatedAt).localeCompare(String(a.updatedAt))),
       mistakes: (b.mistakes ?? []).filter(
         (x) => !x.resolved && !x.dismissed && x.academy !== "assessment",
       ).length,

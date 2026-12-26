@@ -15,14 +15,20 @@ import { HubCaptureInboxCard, HubQuickLookupCard } from './components/HubWorkben
 import { ProgressView } from './views/ProgressView';
 import { tr } from './i18n';
 
-export const FoundationsWorkspace: React.FC = () => {
+export const FoundationsWorkspace: React.FC<{section?:string}> = ({section}) => {
   const { state, loading, route, activeSession, lastSummary, audioNotice, clearAudioNotice } = useApp();
   const {startAdaptiveSession,resumeSavedCheckpoint,startLessonSession,dailyPlan}=useApp();
   const launched=React.useRef(false);
   React.useEffect(()=>{
     if(loading||launched.current||activeSession)return;
     launched.current=true;
-    const mode=new URLSearchParams(location.search).get('section');
+    const mode=section??new URLSearchParams(location.search).get('section');
+    // A live checkpoint always takes precedence over starting a replacement session.
+    if(state.activeCheckpoint&&['lesson','resume','review','weakness'].includes(mode??'')){
+      const round=new URLSearchParams(location.search).has("round");
+      if(!round||state.activeCheckpoint.purpose==="due_reviews")resumeSavedCheckpoint();
+      return;
+    }
     if(mode==='lesson'&&dailyPlan.recommendedNextLesson&&!state.activeCheckpoint)void startLessonSession(dailyPlan.recommendedNextLesson.id);
     else if(mode==='resume'&&state.activeCheckpoint)resumeSavedCheckpoint();
     else if(mode==='review'&&!state.activeCheckpoint)void startAdaptiveSession({purpose:'due_reviews'});

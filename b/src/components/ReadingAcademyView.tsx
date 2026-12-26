@@ -173,8 +173,17 @@ export const ReadingAcademyView: React.FC<ReadingAcademyViewProps> = ({
   const activeReadingCourse =
     appState.settings.academyFocus?.readingCourse || appState.settings.selectedLevel;
   const recallCheckpoint = appState.sessionCheckpoints?.['active-retell'] as ResumableSessionCheckpoint|undefined;
-  const [showRecallLab,setShowRecallLab] = useState(()=> (typeof window!=='undefined'&&new URLSearchParams(window.location.search).get('retell')==='1') || Boolean(initialReadingId && recallCheckpoint?.readingId===initialReadingId));
-  useEffect(()=>{if(initialReadingId && recallCheckpoint?.readingId===initialReadingId)setShowRecallLab(true);},[initialReadingId]);
+  const listeningRoute=useRef(new URLSearchParams(location.search).get("lab")==="1").current;
+  const [showRecallLab,setShowRecallLab] = useState(()=> {
+    const params=new URLSearchParams(location.search);
+    return params.get('retell')==='1'||params.get('checkpoint')==='active-retell'||(!params.has('checkpoint')&&Boolean(initialReadingId&&recallCheckpoint?.readingId===initialReadingId));
+  });
+  const lastReadingRequest=useRef(initialReadingId);
+  useEffect(()=>{
+    if(lastReadingRequest.current===initialReadingId)return;
+    lastReadingRequest.current=initialReadingId;
+    if(initialReadingId && recallCheckpoint?.readingId===initialReadingId && new URLSearchParams(location.search).get('checkpoint')!=='active-reading')setShowRecallLab(true);
+  },[initialReadingId]);
   const [showJapaneseQuizPrompts, setShowJapaneseQuizPrompts] = useState<boolean>(false);
   const [productionSavedNotice, setProductionSavedNotice] = useState<boolean>(false);
 
@@ -407,7 +416,7 @@ export const ReadingAcademyView: React.FC<ReadingAcademyViewProps> = ({
 
   // Persist reading session checkpoint for seamless continuity
   useEffect(() => {
-    if (showRecallLab || !onSaveCheckpoint || !activePassage) return;
+    if (listeningRoute || showRecallLab || !onSaveCheckpoint || !activePassage) return;
     if (
       lastInteractedBlockIdx > 0 ||
       Object.keys(selectedAnswers).length > 0 ||
@@ -680,7 +689,13 @@ export const ReadingAcademyView: React.FC<ReadingAcademyViewProps> = ({
     return set.size;
   }, [appState.completedDialogues, appState.readingAssessments]);
 
-  if(showRecallLab)return <ReadingRecallLab appState={appState} lang={lang} level={activeReadingCourse} onExit={()=>setShowRecallLab(false)} onRecord={onRecordPracticeActivity} onSave={onSaveCheckpoint} onClear={onClearCheckpoint}/>;
+  if(listeningRoute)return <div className="jp-page space-y-4"><div className="flex flex-wrap items-center justify-between gap-3"><h1 className="text-2xl font-bold">{t3(lang,"Listening Lab","듣기 연습","Hörlabor")}</h1><button type="button" className="r74-return" onClick={()=>window.japaneseNavigate("/?module=bunshou&section=reading")}>{t3(lang,"Reading Academy","독해 아카데미","Leseakademie")}</button></div><ListeningLab lang={lang} level={activeReadingCourse} rate={appState.settings.audioSpeed} voice={appState.settings.preferredVoiceURI} progress={normalizeListeningProgress(appState.listeningProgress,appState.practiceHistory)} onRecord={onRecordPracticeActivity}/><ReturnToPlan/></div>;
+  if(showRecallLab)return <ReadingRecallLab appState={appState} lang={lang} level={activeReadingCourse} onExit={()=>{
+    const params=new URLSearchParams(location.search);
+    if(params.get("section")==="resume")window.japaneseNavigate("/?view=today&unfinished=1");
+    else if(params.has("retell"))window.japaneseNavigate("/?module=bunshou&section=reading");
+    else setShowRecallLab(false);
+  }} onRecord={onRecordPracticeActivity} onSave={onSaveCheckpoint} onClear={onClearCheckpoint}/>;
 
   return (
     <div
