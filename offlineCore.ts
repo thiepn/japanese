@@ -1,7 +1,9 @@
 export type Asset={url:string;revision:string|null;size:number;sha256:string};
 export type PackedAsset={url:string;offset:number;size:number;sha256:string};
 export type OfflinePack={url:string;size:number;sha256:string;entries:PackedAsset[]};
-export type Index={schema:1|2;files:Asset[];shell?:string[];packs?:OfflinePack[]};
+export type TransportPart={url:string;size:number;sha256:string};
+export type ChunkedAsset={url:string;parts:TransportPart[]};
+export type Index={schema:1|2;files:Asset[];shell?:string[];packs?:OfflinePack[];chunked?:ChunkedAsset[]};
 export const cacheNameR128='thiepn-japanese-offline-content-v2';
 export const offlineIndexPath='/offline-index.json';
 export const legacyKey=(a:Asset)=>a.revision?'/'+a.url+'?__WB_REVISION__='+encodeURIComponent(a.revision):'/'+a.url;
@@ -11,14 +13,24 @@ export function parseOfflineIndex(input:unknown):Index{
  const x=input as Index;
  if(![1,2].includes(x?.schema)||!Array.isArray(x.files)||!x.files.length||x.files.some(a=>!a||typeof a.url!=='string'||!/^[-\w./]+$/.test(a.url)||a.url.startsWith('/')||a.url.split('/').some(s=>!s||s==='..'||s==='.')||!(a.revision===null||typeof a.revision==='string')||!Number.isSafeInteger(a.size)||a.size<0||!(/^[a-f0-9]{64}$/).test(a.sha256))||new Set(x.files.map(a=>a.url)).size!==x.files.length)throw Error('Invalid offline index');
  if(x.shell!==undefined&&(!Array.isArray(x.shell)||!x.shell.includes("index.html")||x.shell.some(url=>!x.files.some(a=>a.url===url))))throw Error("Invalid offline shell");
+ const packedUrls=new Set<string>();
  if(x.packs!==undefined){
   if(!Array.isArray(x.packs))throw Error("Invalid offline packs");
   const seen=new Set<string>(),assets=new Map(x.files.map(a=>[a.url,a]));
   for(const p of x.packs){
    if(!/^offline-packs\/[a-f0-9]{64}\.bin$/.test(p.url)||p.url!==('offline-packs/'+p.sha256+'.bin')||!Number.isSafeInteger(p.size)||p.size<1||p.size>5*1048576||!Array.isArray(p.entries)||!p.entries.length)throw Error("Invalid offline pack");
    let offset=0;
-   for(const e of p.entries){const a=assets.get(e.url);if(!a||seen.has(e.url)||e.offset!==offset||e.size!==a.size||e.sha256!==a.sha256)throw Error("Invalid packed asset");seen.add(e.url);offset+=e.size}
+   for(const e of p.entries){const a=assets.get(e.url);if(!a||seen.has(e.url)||e.offset!==offset||e.size!==a.size||e.sha256!==a.sha256)throw Error("Invalid packed asset");seen.add(e.url);packedUrls.add(e.url);offset+=e.size}
    if(offset!==p.size)throw Error("Invalid offline pack length");
+  }
+ }
+ if(x.chunked!==undefined){
+  if(!Array.isArray(x.chunked))throw Error('Invalid split assets');
+  const assets=new Map(x.files.map(a=>[a.url,a]));
+  for(const entry of x.chunked){
+   const a=assets.get(entry?.url);
+   if(!a||packedUrls.has(entry.url)||!Array.isArray(entry.parts)||entry.parts.length<2||entry.parts.some(p=>!p||!(/^[a-f0-9]{64}$/).test(p.sha256)||p.url!=='offline-packs/'+p.sha256+'.bin'||!Number.isSafeInteger(p.size)||p.size<1||p.size>5*1048576)||entry.parts.reduce((n,p)=>n+p.size,0)!==a.size)throw Error('Invalid split asset');
+   packedUrls.add(entry.url);
   }
  }
  return x;
@@ -61,4 +73,30 @@ export function packedResponse(asset:PackedAsset,bytes:ArrayBuffer){
  const ext=asset.url.split('.').pop();
  const mime=({woff2:'font/woff2',js:'text/javascript',css:'text/css',json:'application/json',svg:'image/svg+xml',png:'image/png',webp:'image/webp',jpg:'image/jpeg',jpeg:'image/jpeg',txt:'text/plain',webmanifest:'application/manifest+json',html:'text/html'} as Record<string,string>)[ext??'']??'application/octet-stream';
  return new Response(bytes.slice(asset.offset,asset.offset+asset.size),{headers:{'Content-Type':mime}});
+}
+
+// Fetch one immutable transport object without a query string, verify each
+// part before assembly and verify the complete file before any cache write.
+export async function acquireChunkedAsset(cache:Cache,a:Asset,entry:ChunkedAsset,legacy?:Cache,signal?:AbortSignal){
+ const key=assetKey(a);
+ const current=await cache.match(key);
+ if(await validAsset(current,a))return current!;
+ const old=await legacy?.match(legacyKey(a));
+ if(await validAsset(old,a)){
+  if(signal?.aborted)throw new DOMException('Cancelled','AbortError');
+  await cache.put(key,old!.clone());return old!;
+ }
+ const bytes=new Uint8Array(a.size);let offset=0;
+ for(const part of entry.parts){
+  if(signal?.aborted)throw new DOMException('Cancelled','AbortError');
+  const r=await fetch('/'+part.url,{cache:'no-store',signal});
+  if(!r.ok)throw Error('Split asset unavailable: '+a.url);
+  const data=await r.arrayBuffer();
+  if(data.byteLength!==part.size||await hex(data)!==part.sha256)throw Error('Split asset part integrity mismatch: '+a.url);
+  bytes.set(new Uint8Array(data),offset);offset+=data.byteLength;
+ }
+ const response=packedResponse({url:a.url,offset:0,size:a.size,sha256:a.sha256},bytes.buffer);
+ if(!await validAsset(response,a))throw Error('Split asset full integrity mismatch: '+a.url);
+ if(signal?.aborted)throw new DOMException('Cancelled','AbortError');
+ await cache.put(key,response.clone());return response;
 }

@@ -1,4 +1,4 @@
-import {assetKey,cacheNameR128,legacyKey,legacyCache,validAsset,acquireAsset,retrievePack,packedResponse,parseOfflineIndex,offlineIndexPath,type Index} from './offlineCore';
+import {assetKey,cacheNameR128,legacyKey,legacyCache,validAsset,acquireAsset,acquireChunkedAsset,retrievePack,packedResponse,parseOfflineIndex,offlineIndexPath,type Index} from './offlineCore';
 export {parseOfflineIndex,offlineIndexPath} from './offlineCore';
 let registration:Promise<ServiceWorkerRegistration|undefined>|undefined;
 export function registerOffline(){
@@ -49,6 +49,7 @@ export async function inspectOffline(verify=false,repair=false,onProgress?:(valu
  // Fetch small files in bounded, integrity-checked transport bundles instead of
  // hundreds of separate network requests. An interrupted bundle is resumable.
  const packed=new Set<string>();
+ const chunked=new Map(index.chunked?.map(a=>[a.url,a])??[]);
  if(modern&&repair&&index.packs){
   for(const pack of index.packs){
    if(signal?.aborted)break;
@@ -74,12 +75,12 @@ export async function inspectOffline(verify=false,repair=false,onProgress?:(valu
  }
 
  async function inspect(){
-  while(cursor<index.files.length&&!signal?.aborted&&consecutive<8){
+  while(cursor<index.files.length&&!signal?.aborted){
    const a=index.files[cursor++];let response=await cache?.match(key(a));
    let valid=await validAsset(response,a);
-   if(repair&&!valid&&!packed.has(a.url)){
+   if(repair&&!valid&&!packed.has(a.url)&&consecutive<8){
     try{
-     if(modern){response=await acquireAsset(cache!,a,legacy,signal);valid=true}
+     if(modern){const parts=chunked.get(a.url);response=parts?await acquireChunkedAsset(cache!,a,parts,legacy,signal):await acquireAsset(cache!,a,legacy,signal);valid=true}
      else{
       const fetched=await fetch('/'+a.url+'?repair='+Date.now(),{cache:'no-store'});
       if(!await validAsset(fetched,a))throw Error('Asset does not match current release');
@@ -97,7 +98,8 @@ export async function inspectOffline(verify=false,repair=false,onProgress?:(valu
  await Promise.all(Array.from({length:modern?3:1},inspect));
  recalc();
  if(signal?.aborted)state.cancelled=true;
- if(failed||cursor<index.files.length)state.failed=failed+index.files.length-cursor;
+ if(repair&&state.verified!==undefined&&state.verified<index.files.length&&!signal?.aborted)state.failed=index.files.length-state.verified;
+ else if(failed||cursor<index.files.length)state.failed=failed+index.files.length-cursor;
  // Recount actual saved keys after interruption; verification count reports this pass only.
  if(modern&&(state.failed||state.cancelled)){
   const keys=new Set((await cache!.keys()).map(r=>r.url));

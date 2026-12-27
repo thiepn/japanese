@@ -75,3 +75,44 @@ test('small asset bundle downloads once and stores verified individual files',as
  await inspectOffline(true,true);assert.equal(requests,1);
  }finally{globalThis.fetch=original}
 });
+
+test('split large assets are verified across every transport part and committed only after full assembly',async()=>{
+ const {acquireChunkedAsset,parseOfflineIndex}=await import('./offlineCore');
+ names.clear();const cache=await storage.open(cacheNameR128),original=globalThis.fetch;
+ const a={url:'data/large.json',size:12,sha256:digest('abcdef123456'),revision:'r2'};
+ const first={url:'offline-packs/'+digest('abcdef')+'.bin',size:6,sha256:digest('abcdef')};
+ const second={url:'offline-packs/'+digest('123456')+'.bin',size:6,sha256:digest('123456')};
+ const chunks={url:a.url,parts:[first,second]};
+ const manifest={...index,files:[...assets,a],chunked:[chunks]};
+ assert.deepEqual(parseOfflineIndex(manifest).chunked,[chunks]);
+ assert.throws(()=>parseOfflineIndex({...manifest,chunked:[{url:a.url,parts:[first]}]}),/Invalid split asset/);
+ try{
+  let calls=0;
+  globalThis.fetch=async input=>{calls++;return new Response(String(input).includes(first.sha256)?'abcdef':'badbad')};
+  await assert.rejects(acquireChunkedAsset(cache as unknown as Cache,a,chunks),/part integrity/);
+  assert.equal((await cache.keys()).length,0);
+  globalThis.fetch=async input=>{calls++;return new Response(String(input).includes(first.sha256)?'abcdef':'123456')};
+  const saved=await acquireChunkedAsset(cache as unknown as Cache,a,chunks);
+  assert.equal(await saved.text(),'abcdef123456');
+  assert.equal((await cache.keys()).length,1);
+  const before=calls;await acquireChunkedAsset(cache as unknown as Cache,a,chunks);assert.equal(calls,before);
+ }finally{globalThis.fetch=original}
+});
+
+test('resumable download uses immutable split-file paths rather than direct large file requests',async()=>{
+ names.clear();const cache=await storage.open(cacheNameR128),original=globalThis.fetch;
+ const a={url:'data/large.json',size:12,sha256:digest('abcdef123456'),revision:'r2'};
+ const values=['abcdef','123456'],parts=values.map(body=>({url:'offline-packs/'+digest(body)+'.bin',sha256:digest(body),size:body.length}));
+ const manifest={...index,files:[...assets,a],chunked:[{url:a.url,parts}]};let calls=0;
+ try {
+  globalThis.fetch=async input=>{
+   const url=String(input);
+   if(url.startsWith('/offline-index'))return new Response(JSON.stringify(manifest));
+   if(url.startsWith('/offline-packs/')){calls++;return new Response(values[parts.findIndex(p=>'/'+p.url===url)])}
+   const i=assets.findIndex(x=>url.startsWith('/'+x.url+'?'));assert.ok(i>=0,'Unexpected direct large-file request: '+url);
+   return new Response('body'+i);
+  };
+  const result=await inspectOffline(true,true);assert.equal(result.verified,31);assert.equal(result.present,31);assert.equal(calls,2);
+  assert.equal(await (await cache.match(assetKey(a)))!.text(),'abcdef123456');
+ }finally{globalThis.fetch=original}
+});
