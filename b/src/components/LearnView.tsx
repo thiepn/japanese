@@ -15,6 +15,7 @@ import { READING_ACADEMY_PASSAGES, ReadingPassage } from '../data/readings';
 import { ALL_SENTENCES, SENTENCES_BY_UNIT } from '../data/sentences';
 import { COURSE_CATALOG, CURRICULUM_UNITS } from '../data/units';
 import {
+  ALL_LEVELS,
   AcademyFocusState,
   LevelId,
   MinedSentenceItem,
@@ -117,11 +118,12 @@ export const LearnView: React.FC<LearnViewProps> = ({
   const intlLocale = getIntlLocale(lang);
   const todayStr = getLocalDateString();
 
+  const [requestedCourse]=useState(()=>ALL_LEVELS.find(level=>level===new URLSearchParams(location.search).get('level')));
   const [bandFilter, setBandFilter] = useState<'ALL' | ProficiencyBand>('ALL');
   const [selectedLevel, setSelectedLevel] = useState<LevelId>(
-    appState.settings.academyFocus?.sentenceCourse || appState.settings.selectedLevel || 'A1.1'
+    sentenceInitialLevel || requestedCourse || appState.settings.academyFocus?.sentenceCourse || appState.settings.selectedLevel || 'A1.1'
   );
-  useEffect(()=>setSelectedLevel(appState.settings.academyFocus?.sentenceCourse || appState.settings.selectedLevel),[appState.settings.academyFocus?.sentenceCourse,appState.settings.selectedLevel]);
+  useEffect(()=>{if(!requestedCourse&&!sentenceInitialLevel)setSelectedLevel(appState.settings.academyFocus?.sentenceCourse || appState.settings.selectedLevel)},[appState.settings.academyFocus?.sentenceCourse,appState.settings.selectedLevel,requestedCourse,sentenceInitialLevel]);
 
 
   useEffect(() => {

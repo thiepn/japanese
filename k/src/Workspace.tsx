@@ -229,7 +229,7 @@ export const KotobaWorkspace = ({
       activeTab === "today" ? (
         <TodayView />
       ) : activeTab === "academy" ? (
-        <AcademyView key={path} />
+        <AcademyView key={path} path={path} />
       ) : activeTab === "dictionary" ? (
         <DictionaryView />
       ) : activeTab === "immersion" ? (

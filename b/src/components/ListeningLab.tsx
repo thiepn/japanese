@@ -20,7 +20,7 @@ type Props={lang:UiLanguage; level:LevelId; rate:number; voice?:string; progress
 export const ListeningLab:React.FC<Props> = ({lang,level,rate,voice,progress,onRecord}) => {
   const l=(en:string,ko:string,de:string)=>t3(lang,en,ko,de);
   const [open,setOpen]=useState(()=>new URLSearchParams(location.search).get("lab")==="1");
-  const [course,setCourse]=useState<LevelId>(()=>bank.find(x=>x.id===new URLSearchParams(location.search).get("listen"))?.level||level);
+  const [course,setCourse]=useState<LevelId>(()=>bank.find(x=>x.id===new URLSearchParams(location.search).get("listen"))?.level||ALL_LEVELS.find(x=>x===new URLSearchParams(location.search).get("level"))||level);
   const firstUnfinished=(list:ListeningItem[])=>Math.max(0,list.findIndex(x=>!progress?.[x.id]?.independentCorrect));
   const [index,setIndex]=useState(()=>{
     const list=bank.filter(x=>x.level===course);

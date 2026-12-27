@@ -187,11 +187,12 @@ export const ReadingAcademyView: React.FC<ReadingAcademyViewProps> = ({
   const [showJapaneseQuizPrompts, setShowJapaneseQuizPrompts] = useState<boolean>(false);
   const [productionSavedNotice, setProductionSavedNotice] = useState<boolean>(false);
 
-  const [levelFilter, setLevelFilter] = useState<'ALL' | LevelId>('ALL');
+  const requestedLevel=READING_ACADEMY_PASSAGES.find(r=>r.level===new URLSearchParams(location.search).get('level'))?.level;
+  const [levelFilter, setLevelFilter] = useState<'ALL' | LevelId>(requestedLevel??'ALL');
   const [genreFilter, setGenreFilter] = useState<'ALL' | ReadingGenre>('ALL');
   const [collectionFilter, setCollectionFilter] = useState<'ALL' | ReadingCollection>('ALL');
   const [selectedReadingId, setSelectedReadingId] = useState<string>(() => {
-    if (!initialReadingId) return READING_ACADEMY_PASSAGES[0].id;
+    if (!initialReadingId) return READING_ACADEMY_PASSAGES.find(r=>r.level===requestedLevel)?.id??READING_ACADEMY_PASSAGES[0].id;
     const matched = READING_ACADEMY_PASSAGES.find(
       (r) => r.id === initialReadingId || r.unitId === initialReadingId
     );

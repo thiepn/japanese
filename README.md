@@ -1,10 +1,10 @@
-# THIEPN Japanese · C05.1 R87
+# THIEPN Japanese · C05.1 R88
 
 Use Node 24 and run npm ci, npm run build, then npm start. The ZIP includes dist. The Git baseline does not include installed dependencies. Use a disposable browser profile for evaluation. Preserve existing profiles and export backups before changing versions.
 
 ## Current continuation
 
-C05.1 R87 continues the published R73 baseline with lesson variety, contextual kanji coverage, sentence production, guided dialogues, active reading, mistake recovery, consistent navigation and checkpoint selection, evidence-backed study history and goals, skill-specific review batches, and focused grammar/sentence review sessions, personalized learning priorities, course-specific diagnostic placement, and expanded practical listening dialogues. See C05.1-R87-REPORT.md and the earlier phase reports. The dependency-free offline launcher is documented in RUN-R73.txt. Independent curriculum certification has not been performed.
+C05.1 R88 continues the published R73 baseline with lesson variety, contextual kanji coverage, sentence production, guided dialogues, active reading, mistake recovery, consistent navigation and checkpoint selection, evidence-backed study history and goals, skill-specific review batches, and focused grammar/sentence review sessions, personalized learning priorities, course-specific diagnostic placement, expanded practical listening dialogues, and searchable cross-academy curriculum discovery. See C05.1-R88-REPORT.md and the earlier phase reports. The dependency-free offline launcher is documented in RUN-R73.txt. Independent curriculum certification has not been performed.
 
 ## Verification
 
@@ -31,7 +31,7 @@ Entering Kotoba or Bunshō makes one local copy of eligible saved texts from the
 
 ## Screens and evidence
 
-See C05.1-R87-REPORT.md for this revision. Earlier verification folders and reports describe earlier builds only. Historical verification files and the editorial authoring archive remain with the separately delivered private source ZIP; they are intentionally not included in the public-source candidate.
+See C05.1-R88-REPORT.md for this revision. Earlier verification folders and reports describe earlier builds only. Historical verification files and the editorial authoring archive remain with the separately delivered private source ZIP; they are intentionally not included in the public-source candidate.
 
 ## Backups
 

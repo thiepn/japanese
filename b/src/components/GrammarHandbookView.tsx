@@ -122,7 +122,8 @@ export const GrammarHandbookView: React.FC<GrammarHandbookViewProps> = ({
     'explorer'
   );
   const [searchQuery, setSearchQuery] = useState<string>('');
-  const [levelFilter, setLevelFilter] = useState<'ALL' | LevelId>('ALL');
+  const requestedLevel = GRAMMAR_ACADEMY_LESSONS.find(g=>g.level===new URLSearchParams(location.search).get('level'))?.level;
+  const [levelFilter, setLevelFilter] = useState<'ALL' | LevelId>(requestedLevel??'ALL');
   const [selectedLessonId, setSelectedLessonId] = useState<string>(() => {
     if (initialUnitId) {
       const byUnit = GRAMMAR_ACADEMY_LESSONS.find(
@@ -130,7 +131,7 @@ export const GrammarHandbookView: React.FC<GrammarHandbookViewProps> = ({
       );
       if (byUnit) return byUnit.id;
     }
-    return GRAMMAR_ACADEMY_LESSONS[0].id;
+    return GRAMMAR_ACADEMY_LESSONS.find(g=>g.level===requestedLevel)?.id??GRAMMAR_ACADEMY_LESSONS[0].id;
   });
   const [selectedTargetId, setSelectedTargetId] = useState<string | null>(()=>new URLSearchParams(location.search).get('entity'));
   const [expandedComparisonIds, setExpandedComparisonIds] = useState<Record<string, boolean>>({

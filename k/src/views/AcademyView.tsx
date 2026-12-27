@@ -49,7 +49,7 @@ type AcademySubTab = 'vocab' | 'kanji' | 'counters' | 'mimetics' | 'affixes' | '
 type VocabViewMode = 'cefr' | 'domains' | 'jlpt' | 'frequency' | 'thematic' | 'personal';
 type KanjiFilterMode = 'band' | 'grade' | 'strokes' | 'phonetic' | 'twins' | 'stroke-quiz';
 
-export const AcademyView: React.FC = () => {
+export const AcademyView: React.FC<{path?:string}> = ({path=location.pathname+location.search}) => {
   const {
     t,
     preferences,
@@ -72,10 +72,15 @@ export const AcademyView: React.FC = () => {
     ensureV4Specialized,
   } = useKotoba();
 
+  const route = new URL(path, location.origin).searchParams;
+  const requestedLevel = LEVELS.find(level => level === route.get('level'));
+  const requestedLesson = route.get('lesson');
+  const lessonAnchor = React.useRef<HTMLDivElement|null>(null);
+  const scrolledLesson = React.useRef(false);
   const isKo = preferences.uiLanguage === 'ko';
-  const [subTab, setSubTab] = useState<AcademySubTab>(()=>['kanji','hanja'].includes(new URLSearchParams(location.search).get('section')??'')?'kanji':'vocab');
+  const [subTab, setSubTab] = useState<AcademySubTab>(()=>['kanji','hanja'].includes(route.get('section')??'')?'kanji':'vocab');
   const [vocabView, setVocabView] = useState<VocabViewMode>('cefr');
-  const [selectedLevel, setSelectedLevel] = useState<CEFRLevel>(preferences.selectedLevel);
+  const [selectedLevel, setSelectedLevel] = useState<CEFRLevel>(requestedLevel ?? preferences.selectedLevel);
   const [expandedUnitId, setExpandedUnitId] = useState<string | null>(null);
   const [selectedJlpt, setSelectedJlpt] = useState<JLPTLevel>('N5');
   const [selectedFreq, setSelectedFreq] = useState<LexicalEntry['frequencyTier']>('core-spoken');
@@ -99,14 +104,14 @@ export const AcademyView: React.FC = () => {
 
   // Kanji Academy filters
   const [kanjiMode, setKanjiMode] = useState<KanjiFilterMode>('band');
-  const [selectedKanjiBand, setSelectedKanjiBand] = useState<CEFRLevel>(preferences.selectedKanjiBand);
+  const [selectedKanjiBand, setSelectedKanjiBand] = useState<CEFRLevel>(requestedLevel ?? preferences.selectedKanjiBand);
   const [selectedGrade, setSelectedGrade] = useState<number>(1);
   const [kanjiQuery, setKanjiQuery] = useState('');
   const [strokeFilter, setStrokeFilter] = useState<'all' | '1-6' | '7-11' | '12-16' | '17+'>('all');
   const [kanjiPage, setKanjiPage] = useState(0);
   const KANJI_PAGE_SIZE = 72;
-  useEffect(()=>setSelectedLevel(preferences.selectedLevel),[preferences.selectedLevel]);
-  useEffect(()=>setSelectedKanjiBand(preferences.selectedKanjiBand),[preferences.selectedKanjiBand]);
+  useEffect(()=>{if(!requestedLevel)setSelectedLevel(preferences.selectedLevel)},[preferences.selectedLevel,requestedLevel]);
+  useEffect(()=>{if(!requestedLevel)setSelectedKanjiBand(preferences.selectedKanjiBand)},[preferences.selectedKanjiBand,requestedLevel]);
 
 
   // Jump straight to Word Families when triggered from WordDetailModal
@@ -181,10 +186,19 @@ export const AcademyView: React.FC = () => {
     if (currentLevelData && currentLevelData.units.length > 0) {
       setExpandedUnitId((prev) => {
         if (prev && currentLevelData.units.some((u) => u.id === prev)) return prev;
-        return currentLevelData.units[0].id;
+        return currentLevelData.units.find(u=>u.lessons.some(l=>l.id===requestedLesson))?.id ?? currentLevelData.units[0].id;
       });
     }
-  }, [currentLevelData]);
+  }, [currentLevelData,requestedLesson]);
+
+  useEffect(()=>{
+    if(!requestedLesson||loadingLevel||scrolledLesson.current||!lessonAnchor.current)return;
+    const frame=requestAnimationFrame(()=>{
+      const target=lessonAnchor.current;
+      if(target&&target.getClientRects().length){target.scrollIntoView({block:"center"});scrolledLesson.current=true;}
+    });
+    return ()=>cancelAnimationFrame(frame);
+  },[requestedLesson,expandedUnitId,loadingLevel]);
 
   const loadedVocabAll = useMemo(() => {
     void loadedLevels.size;
@@ -529,7 +543,8 @@ export const AcademyView: React.FC = () => {
                                 return (
                                   <div
                                     key={lesson.id}
-                                    className="flex flex-col justify-between rounded-lg border border-[#E5E1D9] bg-white p-4 dark:border-[#2C313E] dark:bg-[#1A1D24]"
+                                    ref={requestedLesson===lesson.id?lessonAnchor:undefined}
+                                    className={`flex flex-col justify-between rounded-lg border bg-white p-4 dark:bg-[#1A1D24] ${requestedLesson===lesson.id?"border-[var(--appearance-accent)] ring-2 ring-[var(--appearance-accent)]":"border-[#E5E1D9] dark:border-[#2C313E]"}`}
                                   >
                                     <div>
                                       <div className="flex items-center justify-between gap-2">

@@ -2,7 +2,7 @@ import type { StudyGoals,StudyPathway } from "./studyInsights";
 import { adaptiveRecovery } from './adaptiveRecovery';
 import { normalizeListeningProgress } from './b/src/utils/listeningProgress';
 import index from "./path-index.generated.json";
-import type { PersistedAppState, LevelId } from "./b/src/types/curriculum";
+import { ALL_LEVELS, PROFICIENCY_BANDS, type PersistedAppState, type LevelId } from "./b/src/types/curriculum";
 import type { FullLearnerSnapshot } from "./k/src/storage/db";
 import type { createInMemoryFoundationsRepository } from "./t/src/convergence/repository";
 import { isGrammarTargetPracticed, nextGrammarTarget } from "./b/src/utils/grammarTargetProgress";
@@ -112,5 +112,36 @@ export function learningPath(t:Foundations,k:FullLearnerSnapshot,b:PersistedAppS
   const recommendations=eligible.filter(x=>!x.today).sort((a,b)=>score(b)-score(a)||a.last.localeCompare(b.last)||goals.indexOf(a.kind)-goals.indexOf(b.kind)).map(lane=>({lane,reason:reason(lane)}));
   const next=recommendations[0]?.lane;
   const aligned=focus.sentenceCourse===focus.grammarCourse&&focus.sentenceCourse===focus.readingCourse&&focus.sentenceCourse.slice(0,2)===wordLevel&&wordLevel===kanjiLevel;
-  return {lanes,next,recommendations,recovery,aligned,focus:focus.sentenceCourse,academyFocus:focus,eligible:eligible.length,practiced:eligible.filter(x=>x.today>0).length};
+  // Browse all courses without changing the learner's independent focus settings.
+  const knownCharacters=new Set(k.memoryTargets.filter(x=>x.entityType==="kanji"&&!x.archivedReason&&x.directSuccessCount>0).map(x=>x.entityId));
+  const catalogBands=PROFICIENCY_BANDS.map(level=>{
+    const words=index.vocabulary.filter(x=>x.level===level);
+    const characters=index.kanji.filter(x=>x.level===level);
+    const nextWord=words.find(x=>!doneLesson(x));
+    return {level,vocabulary:{done:words.filter(doneLesson).length,total:words.length,
+      href:K+"vocabulary&level="+level,nextHref:nextWord?K+"vocabulary&level="+level+"&lesson="+encodeURIComponent(nextWord.id):undefined},
+      kanji:{done:characters.filter(x=>knownCharacters.has(x.id)).length,total:characters.length,href:K+"kanji&level="+level}};
+  });
+  const sentenceGroups=new Map<string,{done:number;total:number}>();
+  for(const x of Object.values(SENTENCES_BY_ID)){
+    const group=sentenceGroups.get(x.unitId)||{done:0,total:0};
+    group.total++;if((b.records[x.id]?.totalReviews||0)>0)group.done++;
+    sentenceGroups.set(x.unitId,group);
+  }
+  const catalogCourses=ALL_LEVELS.map(level=>{
+    const grammarItems=grammar.filter(x=>x.level===level), readingItems=index.reading.filter(x=>x.level===level);
+    const sentenceItems=Object.values(SENTENCES_BY_ID).filter(x=>x.level===level);
+    const listeningItems=index.listening.filter(x=>x.level===level);
+    const remainingGrammar=grammarItems.find(x=>!isGrammarTargetPracticed(x,x.expectation,b.grammarTargetProgress));
+    const remainingReading=readingItems.find(x=>!currentPass(x));
+    const remainingListening=listeningItems.find(x=>!heard.has(x.id));
+    return {level,
+      grammar:{done:grammarItems.filter(x=>isGrammarTargetPracticed(x,x.expectation,b.grammarTargetProgress)).length,total:grammarItems.length,href:B+"grammar&level="+level,nextHref:remainingGrammar?B+"grammar&entity="+encodeURIComponent(remainingGrammar.id):undefined},
+      sentences:{done:sentenceItems.filter(x=>(b.records[x.id]?.totalReviews||0)>0).length,total:sentenceItems.length,href:B+"courses&level="+level},
+      reading:{done:readingItems.filter(currentPass).length,total:readingItems.length,href:B+"reading&level="+level,nextHref:remainingReading?B+"reading&entity="+encodeURIComponent(remainingReading.id):undefined},
+      listening:{done:listeningItems.filter(x=>heard.has(x.id)).length,total:listeningItems.length,href:B+"reading&lab=1&level="+level,nextHref:remainingListening?B+"reading&lab=1&listen="+encodeURIComponent(remainingListening.id):undefined}
+    };
+  });
+  const catalog={bands:catalogBands,courses:catalogCourses,units:Object.fromEntries(sentenceGroups)};
+  return {lanes,next,recommendations,recovery,aligned,catalog,focus:focus.sentenceCourse,academyFocus:focus,eligible:eligible.length,practiced:eligible.filter(x=>x.today>0).length};
 }

@@ -1,3 +1,4 @@
+import { CurriculumCatalog } from "./CurriculumCatalog";
 import { ProgressInsights, ProgressPreview } from "./ProgressInsights";
 import { PathwaySettings,NextActivities } from "./PathwaySettings";
 import { DailyJourney } from "./DailyJourney";
@@ -118,6 +119,7 @@ export function SharedBar({
       {new URLSearchParams(location.search).has("module") && !new URLSearchParams(location.search).has("round") && (
         <nav className="r82-context-nav" aria-label={text(lang)("Activity navigation|학습 이동|Lernnavigation")}>
           <button type="button" onClick={()=>go("/")}>{text(lang)("‹ Today|‹ 오늘|‹ Heute")}</button>
+          {page==="learn"&&<button type="button" onClick={()=>go("/?view=learn")}>{text(lang)("Curriculum|교육 과정|Kursübersicht")}</button>}
           {s && s.resumable.length>0 && <button type="button" onClick={()=>go("/?view=today&unfinished=1")}>{text(lang)("Unfinished sessions|중단된 학습|Offene Sitzungen")} <strong>{s.resumable.length}</strong></button>}
         </nav>
       )}
@@ -740,8 +742,9 @@ export function CompassPage({ page }: { page: string }) {
       {page === "learn" && (
         <>
           {data&&<PathwaySettings report={data} lang={lang}/>}
-          {data?.path.next && <section className="r74-lesson-intro mb-5"><p className="journey-kicker">{l("PICK UP YOUR LEARNING PATH|학습 경로 이어가기|LERNPFAD FORTSETZEN")}</p><h2>{l(pathNames[data.path.next.kind])}{data.path.next.level?" · "+data.path.next.level:""}</h2><button className="journey-main-action" type="button" onClick={()=>go(data.path.next!.href)}>{l("Continue next activity|다음 활동 계속|Nächste Aktivität")}<ArrowRight size={16}/></button></section>}
-          <Tiles list={learn} />
+          {data?.path.next && <section className="r74-lesson-intro mb-5"><h2>{l(pathNames[data.path.next.kind])}{data.path.next.level?" · "+data.path.next.level:""}</h2><button className="journey-main-action" type="button" onClick={()=>go(data.path.next!.href)}>{l("Continue next activity|다음 활동 계속|Nächste Aktivität")}<ArrowRight size={16}/></button></section>}
+          {resumes.length>0&&<><h2>{l("Unfinished sessions|중단된 학습|Offene Sitzungen")}</h2><Tiles list={resumes}/></>}
+          {data?<CurriculumCatalog path={data.path} lang={lang}/>:<><p role="status">{l("Checking progress…|진도 확인 중…|Fortschritt wird geladen…")}</p><Tiles list={learn}/></>}
           <h2>{l("Study paths|학습 경로|Lernwege")}</h2>
           <Tiles
             list={[
@@ -790,7 +793,7 @@ export function CompassPage({ page }: { page: string }) {
           <Tiles list={settings.slice(0, 3)} />
           <h2>{l("Progress|진도|Fortschritt")}</h2>
           <Tiles list={[["歩","Progress & goals|진도와 목표|Fortschritt & Ziele","All academies · study history|전체 아카데미 · 학습 기록|Alle Akademien · Lernverlauf","/?view=progress"],...settings.slice(3)]} />
-          <p className="jp-status">C05.1 R87 · {l("Release candidate|출시 후보|Freigabekandidat")}</p>
+          <p className="jp-status">C05.1 R88 · {l("Release candidate|출시 후보|Freigabekandidat")}</p>
           <p className="jp-status">
             {installed && <CheckCircle2 size={16} />}
             {installed
