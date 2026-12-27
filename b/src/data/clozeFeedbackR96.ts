@@ -1,3 +1,4 @@
+import {clozeFeedbackR100} from './clozeFeedbackR100';
 import {clozeFeedbackR99} from './clozeFeedbackR99';
 import {clozeFeedbackR98} from './clozeFeedbackR98';
 import {clozeFeedbackR97} from './clozeFeedbackR97';
@@ -35,4 +36,4 @@ const notes:Record<string,[string,string,string]>={
  'gc31-g029':['いい has the irregular affirmative past よかった. The prompt supplies よ, so add かったです; くないです would give the negative instead.','いい의 긍정 과거형은 불규칙하게 よかった가 됩니다. 이미 よ가 있으므로 かったです를 붙입니다. くないです는 부정형을 만듭니다.','いい hat die unregelmäßige bejahende Vergangenheit よかった. よ steht bereits da; ergänzt wird かったです. くないです ergäbe eine Verneinung.'],
  'gc31-g030':['静か and きれい are na-adjectives. 静かで joins them and きれいでした gives polite past; かったです is an i-adjective ending, not for きれい.','静か와 きれい는 な형용사입니다. 静かで로 연결하고 きれいでした로 정중한 과거를 나타냅니다. かったです는 い형용사 어미로 きれい에 붙이지 않습니다.','静か und きれい sind na-Adjektive. 静かで verbindet sie, きれいでした bildet höfliche Vergangenheit. かったです ist eine i-Adjektivendung und passt nicht an きれい.'],
 };
-export const getClozeFeedbackR96=(id:string,lang:'en'|'ko'|'de')=>(notes[id]??clozeFeedbackR97[id]??clozeFeedbackR98[id]??clozeFeedbackR99[id])?.[lang==='ko'?1:lang==='de'?2:0];
+export const getClozeFeedbackR96=(id:string,lang:'en'|'ko'|'de')=>(notes[id]??clozeFeedbackR97[id]??clozeFeedbackR98[id]??clozeFeedbackR99[id]??clozeFeedbackR100[id])?.[lang==='ko'?1:lang==='de'?2:0];

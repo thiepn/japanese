@@ -5830,9 +5830,9 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     ],
     "options": [
       "とはいえ",
-      "といっても",
-      "ものの",
-      "ながらも"
+      "からこそ",
+      "ため",
+      "に伴い"
     ],
     "correctIndex": 0,
     "meaningEn": "Although online meeting technology has advanced greatly, the importance of face-to-face trust building remains unchanged.",
@@ -5855,8 +5855,8 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     "options": [
       "ながらも",
       "くなりました",
-      "ものの",
-      "とはいえ"
+      "からこそ",
+      "ため"
     ],
     "correctIndex": 0,
     "meaningEn": "Although small, this coffee shop has the warmth of wood and feels wonderfully cozy.",
@@ -5878,7 +5878,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     ],
     "options": [
       "とはいえ",
-      "にもかかわらず",
+      "をきっかけに",
       "ものの",
       "ながらも"
     ],
@@ -5952,7 +5952,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
       "のあまり",
       "ても、",
       "せいで",
-      "ことから"
+      "を問わず"
     ],
     "correctIndex": 0,
     "meaningEn": "Out of sheer nervousness on my first big stage, my opening greeting went completely blank in my mind.",
@@ -5998,8 +5998,8 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     ],
     "options": [
       "に伴い",
-      "ことから",
-      "の結果として",
+      "に反して",
+      "に先立ち",
       "をめぐる"
     ],
     "correctIndex": 0,
@@ -6022,7 +6022,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     ],
     "options": [
       "に限らず",
-      "ばかりか",
+      "を除いて",
       "を問わず",
       "における"
     ],
@@ -6047,7 +6047,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     "options": [
       "ばかりか",
       "に限らず",
-      "どころか",
+      "とは言い切れず",
       "に対する"
     ],
     "correctIndex": 0,
@@ -6094,8 +6094,8 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     ],
     "options": [
       "に限らず",
-      "ばかりか",
-      "のみならず",
+      "を除いて",
+      "に先立ち",
       "観点から"
     ],
     "correctIndex": 0,
@@ -6166,7 +6166,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     ],
     "options": [
       "に反して",
-      "にもかかわらず",
+      "に沿って",
       "観点から",
       "ないこともありません"
     ],
@@ -6238,7 +6238,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     ],
     "options": [
       "に反して",
-      "にもかかわらず",
+      "に応じて",
       "ばかりか",
       "甲斐がある"
     ],
@@ -6406,8 +6406,8 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     ],
     "options": [
       "ことです",
-      "べきだ",
-      "ものだ",
+      "つもりです",
+      "わけがない",
       "に比べると"
     ],
     "correctIndex": 0,
@@ -6454,7 +6454,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     ],
     "options": [
       "ものだ",
-      "ことです",
+      "つもりだ",
       "甲斐がある",
       "かねます"
     ],
@@ -6502,8 +6502,8 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     ],
     "options": [
       "における",
-      "に関する",
-      "をめぐる",
+      "を除く",
+      "に反する",
       "において"
     ],
     "correctIndex": 0,
@@ -6550,9 +6550,9 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     ],
     "options": [
       "をめぐる",
-      "に関する",
+      "に基づく",
       "における",
-      "に対する"
+      "に先立つ"
     ],
     "correctIndex": 0,
     "meaningEn": "The debate surrounding the introduction of a tourist tax is still continuing between local shopping streets and residents.",
@@ -6600,7 +6600,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
       "に対する",
       "について",
       "によって",
-      "における"
+      "に先立った"
     ],
     "correctIndex": 0,
     "meaningEn": "In today’s meeting, we will report on the recovery status of damage caused by last month’s heavy rain and residents’ requests toward the new evacuation system.",
@@ -6623,7 +6623,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     "options": [
       "を踏まえて",
       "観点から",
-      "に基づき",
+      "に反して",
       "わけにはいきません"
     ],
     "correctIndex": 0,
@@ -6694,7 +6694,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     ],
     "options": [
       "を踏まえて",
-      "に基づき",
+      "を問わず",
       "おそれがあります",
       "かねません"
     ],
@@ -7175,7 +7175,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     "options": [
       "といえる",
       "ない",
-      "にほかならない",
+      "とは限らない",
       "とは言い難い"
     ],
     "correctIndex": 0,
@@ -7223,7 +7223,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     "options": [
       "に基づき",
       "によると",
-      "に照らして",
+      "に反して",
       "次第で"
     ],
     "correctIndex": 0,
@@ -7247,7 +7247,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     "options": [
       "に応じ",
       "べきだ",
-      "に基づき",
+      "に反し",
       "につれて"
     ],
     "correctIndex": 0,
@@ -7319,7 +7319,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     "options": [
       "に応じて",
       "べきだ",
-      "に伴い",
+      "にかかわらず",
       "半面"
     ],
     "correctIndex": 0,
@@ -7343,8 +7343,8 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     "options": [
       "に際して",
       "飲んだ",
-      "にあたり",
-      "に先立ち"
+      "に反して",
+      "をめぐり"
     ],
     "correctIndex": 0,
     "meaningEn": "When applying, please be sure to read the application terms carefully in advance.",
@@ -7367,8 +7367,8 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     "options": [
       "を問わず",
       "てあります",
-      "いかんによらず",
-      "であれ"
+      "を制限して",
+      "に応じて"
     ],
     "correctIndex": 0,
     "meaningEn": "Anyone may participate in the community library workshop regardless of age.",
@@ -7390,7 +7390,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     ],
     "options": [
       "次第、",
-      "とき、",
+      "ない限り、",
       "次第で",
       "半面"
     ],
@@ -7414,8 +7414,8 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     ],
     "options": [
       "にあたり",
-      "に際して",
-      "に先立ち",
+      "に反して",
+      "どころか",
       "という見方もある"
     ],
     "correctIndex": 0,
@@ -7462,9 +7462,9 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     ],
     "options": [
       "につれて",
-      "にしたがって",
-      "とともに",
-      "に伴い"
+      "に反して",
+      "とはいえ",
+      "にもかかわらず"
     ],
     "correctIndex": 0,
     "meaningEn": "As the adoption of smartphones progresses, cashless payment is becoming commonplace.",
@@ -7486,9 +7486,9 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     ],
     "options": [
       "にしたがって",
-      "につれて",
-      "とともに",
-      "に伴い"
+      "にもかかわらず",
+      "とはいえ",
+      "どころか"
     ],
     "correctIndex": 0,
     "meaningEn": "As urbanization progresses, regional population disparities are widening further.",
@@ -7536,7 +7536,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
       "に伴い",
       "につれて",
       "にしたがって",
-      "とともに"
+      "に反して"
     ],
     "correctIndex": 0,
     "meaningEn": "Due to server maintenance, online reservations will be temporarily suspended.",
@@ -7631,7 +7631,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     "options": [
       "という見方もある",
       "ない",
-      "といえる",
+      "とは限らない",
       "つつも"
     ],
     "correctIndex": 0,
@@ -7726,9 +7726,9 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     ],
     "options": [
       "を中心に",
-      "をはじめ",
+      "を除いて",
       "をもとに",
-      "を軸に"
+      "に無関係に"
     ],
     "correctIndex": 0,
     "meaningEn": "A new traditional crafts festival is being planned centered around young local artisans.",
@@ -7798,7 +7798,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     ],
     "options": [
       "をもとに",
-      "に基づき",
+      "を問わず",
       "を中心に",
       "をはじめ"
     ],
@@ -7870,9 +7870,9 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     ],
     "options": [
       "を機に",
-      "をきっかけに",
-      "に際して",
-      "を皮切りに"
+      "とは無関係に",
+      "に先立ち",
+      "に反して"
     ],
     "correctIndex": 0,
     "meaningEn": "Taking our 30th anniversary as a turning point, our company comprehensively renewed its brand philosophy.",
@@ -7918,8 +7918,8 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     ],
     "options": [
       "をきっかけに",
-      "を機に",
-      "を皮切りに",
+      "を除いて",
+      "を根拠として",
       "よろしくお願い申し上げ"
     ],
     "correctIndex": 0,
@@ -7943,8 +7943,8 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     "options": [
       "にほかならない",
       "てくれました",
-      "といえる",
-      "である"
+      "ではない",
+      "とは限らない"
     ],
     "correctIndex": 0,
     "meaningEn": "The reason our company was able to overcome the crisis is none other than that we have earned customer trust over many years.",
@@ -7968,7 +7968,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
       "が求められている",
       "べきである",
       "不可欠",
-      "といえる"
+      "は不要である"
     ],
     "correctIndex": 0,
     "meaningEn": "Companies are urgently called upon to establish highly transparent data management rules.",
@@ -8016,7 +8016,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
       "にほかならない",
       "てくれました",
       "極めて",
-      "といえる"
+      "とは言えない"
     ],
     "correctIndex": 0,
     "meaningEn": "The new policy is sure to provoke initial opposition. However, this reform is nothing other than an investment in the future.",
@@ -8496,7 +8496,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
       "あるまじき",
       "べきである",
       "に堪えない",
-      "べからざる"
+      "にふさわしい"
     ],
     "correctIndex": 0,
     "meaningEn": "Intentional leakage of patient information is conduct utterly unbecoming of a healthcare professional.",
@@ -8567,7 +8567,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     "options": [
       "はもとより",
       "によると",
-      "のみならず",
+      "に限り",
       "に至っては"
     ],
     "correctIndex": 0,
@@ -8782,8 +8782,8 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     ],
     "options": [
       "に照らして",
-      "に基づき",
-      "に鑑み",
+      "に反して",
+      "を問わず",
       "であれ"
     ],
     "correctIndex": 0,
@@ -8831,8 +8831,8 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     "options": [
       "に先立ち",
       "どちらが",
-      "に際して",
-      "にあたり"
+      "を受けて",
+      "以降に"
     ],
     "correctIndex": 0,
     "meaningEn": "Prior to the opening of the new transit system, a trial-ride event for local residents will be held.",
@@ -8854,7 +8854,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     ],
     "options": [
       "に照らして",
-      "に基づき",
+      "に反して",
       "ものなら",
       "それゆえ"
     ],
@@ -8903,7 +8903,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     "options": [
       "かのように",
       "のなら",
-      "かのごとく",
+      "に違いなく",
       "をもって"
     ],
     "correctIndex": 0,
@@ -9023,7 +9023,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     "options": [
       "とは言えなくもない",
       "に限らず",
-      "といえる",
+      "とは言えない",
       "めいて"
     ],
     "correctIndex": 0,
@@ -9047,7 +9047,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     "options": [
       "に過ぎず",
       "たがっています",
-      "だけで",
+      "を上回り",
       "にほかならない"
     ],
     "correctIndex": 0,
@@ -9095,7 +9095,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     "options": [
       "とは言えなくもない",
       "に限らず",
-      "らしい",
+      "とは言えない",
       "早計"
     ],
     "correctIndex": 0,
@@ -9575,7 +9575,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     "options": [
       "に越したことはない",
       "あげました",
-      "べきである",
+      "必要はない",
       "をめぐって"
     ],
     "correctIndex": 0,
@@ -9718,7 +9718,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     ],
     "options": [
       "かのごとく",
-      "かのように",
+      "に違いなく",
       "と言わんばかり",
       "と指摘して"
     ],
@@ -9790,7 +9790,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     ],
     "options": [
       "かのごとく",
-      "かのように",
+      "はずなので",
       "お時間を頂戴",
       "に鑑み"
     ],
@@ -9960,7 +9960,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
       "と指摘して",
       "という見方もある",
       "という趣旨",
-      "と主張して"
+      "と否定して"
     ],
     "correctIndex": 0,
     "meaningEn": "The industry association points out that the new regulations could slow the growth of emerging firms. Meanwhile, the regulatory agency maintains that consumer protection ought to take top priority for healthy market development as well.",
@@ -9984,7 +9984,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
       "と主張して",
       "を要約すると",
       "という趣旨",
-      "と指摘して"
+      "と否定して"
     ],
     "correctIndex": 0,
     "meaningEn": "The developer claims that the new station-building plan will greatly revitalize the local economy. On the other hand, concerns that surrounding traffic congestion could worsen also remain deeply rooted.",
