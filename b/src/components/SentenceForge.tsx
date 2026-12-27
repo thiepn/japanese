@@ -9,6 +9,8 @@ import { createAttemptSeed, getOptionPermutation } from '../utils/optionPermutat
 import { t3 } from '../utils/i18n';
 import { speakJapaneseSentence } from '../utils/audio';
 import { JapaneseTextarea } from './JapaneseInput';
+import {writingAlternatives} from '../data/productionR125';
+import {comparisonParts,matchesProduction} from '../utils/productiveFeedback';
 
 type Mode = 'build' | 'rewrite' | 'respond' | 'write';
 type Result = 'correct' | 'unrecognized' | 'self_assessed' | 'skipped';
@@ -18,13 +20,13 @@ type Item = {
 };
 type ForgeSession = {
   id: string; ids: string[]; index: number; draft: string; selected: number[];
-  hint: boolean; revealed: boolean; results: Result[]; originalDraft?: string; plan?:string; reviewChecks?:number[];
+  hint: boolean; revealed: boolean; results: Result[]; originalDraft?: string; plan?:string; reviewChecks?:number[]; saveReflection?:boolean;
 };
 const ITEMS = ([...rawData,...writingData] as Item[]).filter(i => GRAMMAR_TARGETS_BY_ID[i.targetId]);
 const BY_ID = new Map(ITEMS.map(i => [i.id, i]));
 const allowedResults: Result[] = ['correct','unrecognized','self_assessed','skipped'];
 const checkpointId = 'active-forge';
-const normalize = (s: string) => s.normalize('NFKC').replace(/\s/g,'').replace(/[。！？!?]$/u,'').replace(/、/g,'');
+
 function restore(value: unknown): ForgeSession | null {
   if (!value || typeof value !== 'object') return null;
   const s = value as ForgeSession;
@@ -32,7 +34,7 @@ function restore(value: unknown): ForgeSession | null {
     !Number.isInteger(s.index) || s.index < 0 || s.index >= s.ids.length || !Array.isArray(s.results) || ![s.index, s.index+1].includes(s.results.length) || s.results.some(r => !allowedResults.includes(r))) return null;
   const item = BY_ID.get(s.ids[s.index])!;
   const selected = Array.isArray(s.selected) ? [...new Set(s.selected.filter(n => Number.isInteger(n) && n >= 0 && n < (item.tiles?.length ?? 0)))] : [];
-  return { ...s, draft: typeof s.draft === 'string' ? s.draft.slice(0,1500) : '', selected, originalDraft: typeof s.originalDraft === 'string' ? s.originalDraft.slice(0,1500) : undefined, plan:typeof s.plan==='string'?s.plan.slice(0,600):'',reviewChecks:Array.isArray(s.reviewChecks)?[...new Set(s.reviewChecks.filter(n=>Number.isInteger(n)&&n>=0&&n<(item.criteria?.length??0)))]:[],hint: !!s.hint, revealed: !!s.revealed && s.results.length === s.index };
+  return { ...s, draft: typeof s.draft === 'string' ? s.draft.slice(0,1500) : '', selected, originalDraft: typeof s.originalDraft === 'string' ? s.originalDraft.slice(0,1500) : undefined, plan:typeof s.plan==='string'?s.plan.slice(0,600):'',reviewChecks:Array.isArray(s.reviewChecks)?[...new Set(s.reviewChecks.filter(n=>Number.isInteger(n)&&n>=0&&n<(item.criteria?.length??(item.mode==='write'?3:0))))]:[],saveReflection:s.saveReflection===true,hint: !!s.hint, revealed: !!s.revealed && s.results.length === s.index };
 }
 
 interface Props {
@@ -50,6 +52,7 @@ export function SentenceForge({ appState, lang, level, onRecord, onSave, onClear
   const submitted = useRef('');
   const item = session ? BY_ID.get(session.ids[session.index])! : null;
   const currentResult = session?.results[session.index];
+  const reviewCriteria=item?.criteria??(item?.mode==='write'?[{en:'All requested facts and actions are included.',ko:'요청된 정보와 행동을 모두 포함했는지 확인합니다.',de:'Alle geforderten Informationen und Handlungen sind enthalten.'},item.tip,{en:'The tone suits the recipient and remains consistent.',ko:'상대에 맞는 말투를 일관되게 사용했는지 확인합니다.',de:'Das Register passt zum Adressaten und bleibt einheitlich.'}]:[]);
   const target = item ? GRAMMAR_TARGETS_BY_ID[item.targetId] : null;
   const scoped = ITEMS.filter(i => GRAMMAR_TARGETS_BY_ID[i.targetId].level === level);
   const candidates = filter==='mixed' ? [0,1].flatMap(n=>(['build','rewrite','respond'] as const).flatMap(m=>scoped.filter(i=>i.mode===m).slice(n,n+1))) : scoped.filter(i=>i.mode===filter);
@@ -83,14 +86,14 @@ export function SentenceForge({ appState, lang, level, onRecord, onSave, onClear
     submitted.current=id;
     onRecord?.({id,format:item.extended?'extended_writing':item.mode==='build'?'sentence_scramble':item.mode==='rewrite'?'sentence_transformation':'sentence_variation',
       completedAt:new Date().toISOString(),level:target.level,unitId:target.unitId,itemId:item.id,targetIds:[target.id],
-      outcomes:{[result]:1},assistedCount:assisted?1:0,totalItems:1});
+      outcomes:{[result]:1},assistedCount:assisted?1:0,totalItems:1,...(item.mode==='write'&&result==='self_assessed'&&session.saveReflection&&session.originalDraft?{writingReflection:{original:session.originalDraft,revision:session.draft,checked:session.reviewChecks??[]}}:{})});
     update({results:[...session.results,result],revealed:false});
   };
   const check = () => {
     if (!item || !session || currentResult || !answer.trim()) return;
     if (item.mode === 'build' && session.selected.length !== item.tiles!.length) return;
     if (item.mode === 'respond' || item.mode === 'write') { update({revealed:true,originalDraft:item.mode==='write'?answer:undefined}); return; }
-    const matched=[item.model,...(item.alternatives||[])].some(m=>normalize(m)===normalize(answer));
+    const matched=matchesProduction(item.id,answer,item.model,item.alternatives);
     record(matched?'correct':'unrecognized',session.hint);
   };
   const next = () => {
@@ -99,7 +102,7 @@ export function SentenceForge({ appState, lang, level, onRecord, onSave, onClear
       setSummary(session); setSession(null); onClear?.(checkpointId);
     } else {
       submitted.current='';
-      update({index:session.index+1,draft:'',selected:[],hint:false,revealed:false,originalDraft:undefined,plan:'',reviewChecks:[]});
+      update({index:session.index+1,draft:'',selected:[],hint:false,revealed:false,originalDraft:undefined,plan:'',reviewChecks:[],saveReflection:false});
     }
   };
   const abandon = () => {setSession(null);setSummary(null);onClear?.(checkpointId);};
@@ -168,10 +171,13 @@ export function SentenceForge({ appState, lang, level, onRecord, onSave, onClear
     {locked && <div className="rounded-xl border p-4 space-y-3" style={neutral} aria-live="polite">
       <p className="font-semibold flex items-center gap-2">{currentResult==='correct'?<><CheckCircle2 size={18}/>{l('Matches an accepted model','등록된 예시 답안과 일치합니다','Entspricht einem akzeptierten Modell')}</>:currentResult==='unrecognized'?l('Different from the stored model. Compare before deciding; your answer may still be valid.','등록된 예시와 다릅니다. 비교해 보세요. 다른 답도 맞을 수 있습니다.','Weicht vom hinterlegten Modell ab. Vergleiche die Antwort; sie kann dennoch richtig sein.'):currentResult==='skipped'?l('Skipped · model revealed','건너뜀 · 예시 공개','Übersprungen · Modell aufgedeckt'):l('Compare your meaning, grammar pattern and register. Open production is self-reviewed.','의미, 문형, 높임말을 비교해 스스로 검토하세요.','Vergleiche Bedeutung, Grammatik und Register. Freie Antworten werden selbst überprüft.')}</p>
       <p className="text-xs" style={{color:'var(--muted)'}}>{l('Model answer','예시 답안','Modellantwort')}</p><p lang="ja" className="font-jp text-xl font-semibold whitespace-pre-wrap">{item.model}</p>
+      {item.mode!=='build'&&answer.trim()&&currentResult!=='skipped'&&<div className="rounded-xl border p-3 space-y-2" style={cardStyle} data-testid="production-comparison"><h3 className="font-semibold">{l('Compare wording','표현 비교','Wortlaut vergleichen')}</h3><p className="text-sm">{l('Highlighted text differs from the model; differences are not necessarily mistakes.','강조된 부분은 예시와 다르지만 반드시 오류인 것은 아닙니다.','Markierter Text weicht vom Modell ab; Abweichungen sind nicht automatisch Fehler.')}</p>{Object.entries(comparisonParts(answer,item.model)).map(([key,parts])=><div key={key}><p className="text-sm">{key==='answer'?l('Your response','내 답안','Deine Antwort'):l('Model','예시','Modell')}</p><p lang="ja" className="font-jp whitespace-pre-wrap break-words">{parts[0]}<mark style={{background:'var(--appearance-accent)',color:'var(--appearance-button-ink)',borderRadius:3}}>{parts[1]}</mark>{parts[2]}</p></div>)}</div>}
+      {writingAlternatives[item.id]&&<details className="rounded-xl border p-3 space-y-2" style={cardStyle}><summary className="font-semibold cursor-pointer">{l('Another natural response','또 다른 자연스러운 답안','Weitere natürliche Antwort')}</summary><p lang="ja" className="font-jp text-lg">{writingAlternatives[item.id]}</p><p className="text-sm">{l('An alternative may convey the meaning with a different grammar pattern. Check the task’s required form separately.','다른 문형으로 같은 의미를 표현할 수 있습니다. 과제의 지정 문형은 별도로 확인하세요.','Eine Alternative kann denselben Inhalt mit einer anderen Struktur ausdrücken. Prüfe die geforderte Form gesondert.')}</p><button className={button} style={neutral} onClick={()=>speakJapaneseSentence(writingAlternatives[item.id])}><Volume2 size={16}/>{l('Listen','듣기','Anhören')}</button></details>}
       <p className="text-xs">{l('Target pattern','목표 문형','Zielstruktur')} · <span lang="ja">{target.canonicalForm}</span></p>{item.mode==='write' && <p className="text-sm font-semibold">{l('Review criteria','검토 기준','Prüfkriterien')}</p>}<p className="text-sm">{item.tip[lang]}</p>
       <button type="button" className={button} style={cardStyle} onClick={()=>speakJapaneseSentence(item.model)}><Volume2 size={16}/>{l('Listen to model (device voice)','예시 듣기 (기기 음성)','Modell hören (Gerätestimme)')}</button>
       {item.mode==='write' && session.revealed && !currentResult && <div className="space-y-2"><p className="text-sm">{l('Review the criteria above. You can revise your response in the writing field before finishing; this is a self-review, not automatic grading.','위 기준을 확인하세요. 완료 전에 위 입력란에서 답안을 수정할 수 있습니다. 자동 채점이 아닌 자기 검토입니다.','Prüfe die Kriterien oben. Du kannst deine Antwort im Schreibfeld überarbeiten; dies ist eine Selbstprüfung, keine automatische Bewertung.')}</p>{session.originalDraft!==undefined && session.originalDraft!==session.draft && <details className="text-sm"><summary className="cursor-pointer font-semibold">{l('Original draft','수정 전 답안','Ursprünglicher Entwurf')}</summary><p lang="ja" className="font-jp whitespace-pre-wrap break-words mt-2">{session.originalDraft}</p></details>}</div>}
-      {item.extended&&session.revealed&&!currentResult&&<div className="rounded-xl border p-3 space-y-3" style={cardStyle}><h3 className="font-semibold">{l('Review and revise','검토 및 수정','Prüfen und überarbeiten')}</h3>{item.criteria?.map((c,i)=><label key={i} className="flex items-start gap-2 text-sm"><input type="checkbox" checked={session.reviewChecks?.includes(i)??false} onChange={e=>update({reviewChecks:e.target.checked?[...new Set([...(session.reviewChecks??[]),i])]:session.reviewChecks?.filter(n=>n!==i)??[]})}/>{c[lang]}</label>)}<p className="text-sm">{session.reviewChecks?.length??0}/{item.criteria?.length??0} {l('self-checked criteria (not a score)','자기 검토 기준 (점수 아님)','selbst geprüfte Kriterien (keine Note)')} · {session.originalDraft!==session.draft?l('Draft revised','초안 수정됨','Entwurf überarbeitet'):l('Original draft unchanged','초안 변경 없음','Entwurf unverändert')}</p><p className="text-sm">{l('Revise in the writing field above if needed. Completion saves the practice record, not a permanent text portfolio.','필요하면 위 작문란에서 수정하세요. 완료 시 연습 기록만 저장되며 영구 글쓰기 보관함은 아닙니다.','Überarbeite bei Bedarf im Schreibfeld oben. Der Abschluss speichert die Übung, kein dauerhaftes Textportfolio.')}</p></div>}
+      {item.mode==='write'&&session.revealed&&!currentResult&&<div className="rounded-xl border p-3 space-y-3" style={cardStyle}><h3 className="font-semibold">{l('Review and revise','검토 및 수정','Prüfen und überarbeiten')}</h3>{reviewCriteria.map((c,i)=><label key={i} className="flex items-start gap-2 text-sm"><input type="checkbox" checked={session.reviewChecks?.includes(i)??false} onChange={e=>update({reviewChecks:e.target.checked?[...new Set([...(session.reviewChecks??[]),i])]:session.reviewChecks?.filter(n=>n!==i)??[]})}/>{c[lang]}</label>)}<p className="text-sm">{session.reviewChecks?.length??0}/{reviewCriteria.length} {l('self-checked criteria (not a score)','자기 검토 기준 (점수 아님)','selbst geprüfte Kriterien (keine Note)')} · {session.originalDraft!==session.draft?l('Draft revised','초안 수정됨','Entwurf überarbeitet'):l('Original draft unchanged','초안 변경 없음','Entwurf unverändert')}</p><p className="text-sm">{l('Revise your answer above if needed.','필요하면 위 답안을 수정하세요.','Überarbeite bei Bedarf die Antwort oben.')}</p><label className="flex items-start gap-2 text-sm"><input type="checkbox" checked={session.saveReflection??false} onChange={e=>update({saveReflection:e.target.checked})}/>{l('Keep original and revised text in practice history (included in progress exports).','초안과 수정본을 연습 기록에 보관 (진도 내보내기에 포함).','Entwurf und Überarbeitung im Übungsverlauf behalten (in Fortschrittsexporten enthalten).')}</label></div>}
+      {item.mode==='write'&&history.some(h=>h.itemId===item.id&&h.writingReflection)&&<details className="rounded-xl border p-3 space-y-3" style={cardStyle}><summary className="font-semibold cursor-pointer">{l('Previous saved revisions','이전에 저장한 수정본','Frühere gespeicherte Überarbeitungen')}</summary>{history.filter(h=>h.itemId===item.id&&h.writingReflection).slice(0,5).map(h=><article key={h.id} className="border-b py-2 space-y-1" style={{borderColor:'var(--stroke)'}}><p className="text-sm">{new Date(h.completedAt).toLocaleDateString(lang)}</p><p className="text-sm">{l('Original draft','초안','Entwurf')}</p><p lang="ja" className="font-jp whitespace-pre-wrap">{h.writingReflection!.original}</p><p className="text-sm">{l('Revised draft','수정본','Überarbeitung')}</p><p lang="ja" className="font-jp whitespace-pre-wrap">{h.writingReflection!.revision}</p></article>)}</details>}
       {session.revealed && !currentResult && <button type="button" className={button} style={strong} disabled={!answer.trim()} onClick={()=>record('self_assessed',true)}>{item.mode==='write'?l('Finish self-review','자기 검토 완료','Selbstprüfung abschließen'):l('I compared my response','답안을 비교했습니다','Ich habe meine Antwort verglichen')}</button>}
       {currentResult && <button type="button" className={button} style={strong} onClick={next}>{session.index+1===session.ids.length?l('See results','결과 보기','Ergebnisse ansehen'):l('Next challenge','다음 도전','Nächste Aufgabe')}<ArrowRight size={16}/></button>}
     </div>}

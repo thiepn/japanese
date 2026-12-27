@@ -748,7 +748,7 @@ export function createBunshoEmbeddedController(options: CreateBunshoEmbeddedCont
       if (currentState.practiceHistory?.some(p => p.id === record.id)) return { ok: true, persisted: true };
       return commit({
         ...currentState,
-        practiceHistory: [record, ...(currentState.practiceHistory || [])].slice(0, 500),
+        practiceHistory: [record, ...(currentState.practiceHistory || [])].slice(0, 1200),
         grammarTargetProgress: updateGrammarTargetProgress(currentState.grammarTargetProgress, record),
         listeningProgress: updateListeningProgress(normalizeListeningProgress(currentState.listeningProgress,currentState.practiceHistory), record),
       });

@@ -14,7 +14,7 @@
       "ko": "친구에게 짧은 문장 네 개로 일정 안내를 쓰세요. 10시 역에서 만남, 11~12시 박물관, 1시 점심, 4시 전철 귀가.",
       "de": "Schreibe vier kurze Sätze für einen Besucher: Treffen um 10 am Bahnhof, Museum 11–12, Mittagessen um 13, Rückfahrt um 16 mit dem Zug."
     },
-    "model": "十時に駅で会います。十一時から十二時まで博物館にいます。一時に昼ご飯を食べます。四時に電車で帰ります。",
+    "model": "十時に駅で会います。十一時から十二時まで博物館を見学します。午後一時に昼ご飯を食べます。午後四時に電車で帰ります。",
     "tip": {
       "en": "Use に for a time, から・まで for an interval and で for the means of transport.",
       "ko": "시각은 に, 시간 범위는 から・まで, 교통수단은 で를 쓰세요.",
@@ -234,7 +234,7 @@
       "ko": "지역 요리 수업에 참가하고 싶다는 메시지를 쓰세요. 자기소개, 초보자 참여 가능 여부, 도구 제공 여부, 시작 시간을 묻고 감사하세요.",
       "de": "Schreibe zur Teilnahme an einem Kochkurs: Vorstellung, Anfänger erlaubt?, Geräte vorhanden?, Beginn?, Dank."
     },
-    "model": "はじめまして。近くに住んでいるキムです。料理教室に参加したいのですが、初心者でも参加してもいいですか。道具は用意してありますか。教室は何時に始まりますか。お時間を取っていただき、ありがとうございます。",
+    "model": "はじめまして。近くに住んでいるキムです。料理教室に参加したいのですが、初心者でも参加できますか。道具は用意してありますか。教室は何時に始まりますか。お時間を取っていただき、ありがとうございます。",
     "tip": {
       "en": "Use てもいいですか for permission and separate the practical questions.",
       "ko": "허락에는 てもいいですか를 쓰고 실무 질문을 구분하세요.",

@@ -1,10 +1,11 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {Volume2,Square,ArrowRight} from 'lucide-react';
 import type {LevelId,PersistedAppState,PracticeActivityRecord,UiLanguage} from '../types/curriculum';
-import {checkpointBank,checkpointSkills,checkpointRecords,latestCheckpoint,type CheckpointItem,type CheckpointAnswer,type CheckpointSkill} from '../data/checkpointR110';
+import {checkpointBank,checkpointGrammarTarget,checkpointSkills,checkpointRecords,latestCheckpoint,type CheckpointItem,type CheckpointAnswer,type CheckpointSkill} from '../data/checkpointR110';
 import {createAttemptSeed,getOptionPermutation} from '../utils/optionPermutation';
 import {speakJapaneseSentence,cancelSpeech,isAudioGenerationCurrent} from '../utils/audio';
 import {t3} from '../utils/i18n';
+import {checkpointFeedback} from '../data/checkpointFeedbackR126';
 const card={background:'var(--card)',color:'var(--ink)',borderColor:'var(--stroke)'},paper={...card,background:'var(--paper)'},accent={background:'var(--appearance-accent)',color:'var(--appearance-button-ink)',borderColor:'var(--appearance-accent)'};
 const button='inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-3 min-h-11 text-sm font-semibold disabled:opacity-45';
 const names:Record<CheckpointSkill,[string,string,string]>={grammar:['Grammar','문법','Grammatik'],vocabulary:['Vocabulary','어휘','Wortschatz'],kanji:['Kanji','한자','Kanji'],reading:['Reading','독해','Lesen'],listening:['Listening','듣기','Hören']};
@@ -50,7 +51,7 @@ export function CheckpointStudio({appState,lang,level,onRecord}:{appState:Persis
   <h2 className="text-2xl font-bold">{focus?l('Checkpoint error recovery','체크포인트 오답 복구','Checkpoint-Fehlertraining'):l('Proficiency checkpoints','과정별 실력 점검','Kompetenz-Checkpoints')} · {level}</h2>
   {!started?<div className="space-y-4">
    <div className="grid grid-cols-5 gap-2" aria-label={l('Course checkpoints','과정별 점검','Kurs-Checkpoints')}>{levels.map(lvl=><button key={lvl} className="rounded-lg border py-3 min-h-11 text-sm font-semibold" style={lvl===level?accent:paper} aria-current={lvl===level?'step':undefined} onClick={()=>goLevel(lvl)}>{lvl}{latestCheckpoint(history,lvl)?' ✓':''}</button>)}</div>
-   <p>{l('Six new questions across five skills. Feedback appears after submission of the whole round. This is a small course sample, not CEFR certification or automatic placement.','5개 영역의 새 문제 6개입니다. 전체 응답 후 피드백을 확인합니다. 과정별 표본이며 CEFR 인증이나 자동 배치가 아닙니다.','Sechs neue Fragen aus fünf Bereichen. Feedback folgt nach der gesamten Runde. Eine kleine Kursstichprobe, kein CEFR-Zertifikat oder automatische Einstufung.')}</p>
+   <p>{l('Six questions across five skills. Feedback appears after submission of the whole round. This is a small course sample, not CEFR certification or automatic placement.','5개 영역의 문제 6개입니다. 전체 응답 후 피드백을 확인합니다. 과정별 표본이며 CEFR 인증이나 자동 배치가 아닙니다.','Sechs Fragen aus fünf Bereichen. Feedback folgt nach der gesamten Runde. Eine kleine Kursstichprobe, kein CEFR-Zertifikat oder automatische Einstufung.')}</p>
    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">{checkpointSkills.map(s=><div key={s} className="rounded-xl border p-3" style={paper}><strong>{name(s)}</strong><p>{all.filter(i=>i.skill===s).length} {l('questions','문항','Fragen')}</p></div>)}</div>
    {last&&<div className="rounded-xl border p-3" style={paper}><strong>{l('Latest completed checkpoint','최근 완료한 점검','Letzter abgeschlossener Checkpoint')}</strong><p>{[...last.values()].filter(r=>r.outcomes.correct===1&&!r.assistedCount).length}/6 {l('independent correct','독립 정답','selbstständig richtig')} · {[...last.values()].filter(r=>r.assistedCount).length} {l('supported','도움','unterstützt')} · {new Date([...last.values()][0].completedAt).toLocaleDateString(lang)}</p></div>}
    <button className={button} style={accent} onClick={()=>restart()}>{l('Start checkpoint','실력 점검 시작','Checkpoint starten')}</button>
@@ -64,9 +65,9 @@ export function CheckpointStudio({appState,lang,level,onRecord}:{appState:Persis
    {!focus&&<p>{l('Each skill has only one or two questions. Use the results to choose practice, not to infer mastery. Retaking the same questions measures recall of this sample.','영역별 한두 문제의 결과로 연습을 선택하세요. 숙달 수준을 단정할 수 없으며 같은 문제 재응시는 표본 회상을 측정합니다.','Ein bis zwei Fragen je Bereich dienen der Übungsauswahl, nicht als Kompetenznachweis. Wiederholungen messen den Abruf dieser Stichprobe.')}</p>}
    {items.map((i,n)=><article key={i.id} className="rounded-xl border p-4 space-y-2" style={paper}>
     <div className="flex justify-between flex-wrap gap-2"><strong>{name(i.skill)}</strong><span>{outcome(answers[n])}</span></div>
-    <p lang="ja" className="font-jp">{i.text}{i.question&&' · '+i.question}</p><p lang="ja">{l('Your answer','내 답','Deine Antwort')}: {i.options[answers[n].selected]}</p><p lang="ja" className="font-semibold">{l('Correct answer','정답','Richtige Antwort')}: {i.options[0]}</p>
+    <p lang="ja" className="font-jp">{i.text}{i.question&&' · '+i.question}</p><p lang="ja">{l('Your answer','내 답','Deine Antwort')}: {i.options[answers[n].selected]}</p><p lang="ja" className="font-semibold">{l('Correct answer','정답','Richtige Antwort')}: {i.options[0]}</p><p data-testid="checkpoint-feedback-r126">{checkpointFeedback[i.id]?.[lang]}</p>
     {!focus&&(answers[n].selected!==0||answers[n].assisted)&&<button className={button} style={paper} onClick={()=>window.japaneseNavigate('/?module=bunshou&section=practice&tab=checkpoint&level='+level+'&checkpointItem='+i.id)}>{l('Retry this item','이 항목 다시 풀기','Diese Aufgabe wiederholen')}</button>}
-    {(answers[n].selected!==0||answers[n].assisted)&&<button className={button} style={card} onClick={()=>window.japaneseNavigate(routes[i.skill]+(i.skill==='vocabulary'||i.skill==='kanji'?'':'&level='+level))}>{l('Practice this skill','해당 영역 연습','Bereich üben')}<ArrowRight size={16}/></button>}
+    {(answers[n].selected!==0||answers[n].assisted)&&<button className={button} style={card} onClick={()=>window.japaneseNavigate(i.skill==='grammar'&&checkpointGrammarTarget[i.id]?'/?module=bunshou&section=grammar&entity='+checkpointGrammarTarget[i.id]:routes[i.skill]+'&level='+level)}>{l('Practice this skill','해당 영역 연습','Bereich üben')}<ArrowRight size={16}/></button>}
    </article>)}
    {!focus&&nextLevel&&<button className={button} style={accent} onClick={()=>goLevel(nextLevel)}>{l('Open next course checkpoint','다음 과정 점검 열기','Nächsten Kurs-Checkpoint öffnen')} · {nextLevel}</button>}
    <button className={button} style={focus?accent:paper} onClick={()=>restart(focus)}>{focus?l('Retry item','항목 다시 풀기','Aufgabe wiederholen'):l('Retake checkpoint','점검 다시 풀기','Checkpoint wiederholen')}</button>

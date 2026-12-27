@@ -61,3 +61,11 @@ for(const pack of listeningPacks){
  }
 }
 console.log("Licensed recording packs:",listeningPacks.length);
+const {checkpointGrammarTarget}=await import("./b/src/data/checkpointR110.ts");
+const {checkpointFeedback}=await import("./b/src/data/checkpointFeedbackR126.ts");
+const {GRAMMAR_TARGETS_BY_ID}=await import("./b/src/data/grammarTargetMap.ts");
+const {ALL_LEVELS}=await import("./b/src/types/curriculum.ts");
+for(const item of checkpointBank){
+ localized(checkpointFeedback[item.id],item.id);
+ if(item.skill==="grammar"){const g=GRAMMAR_TARGETS_BY_ID[checkpointGrammarTarget[item.id]];assert.ok(g&&ALL_LEVELS.indexOf(g.level)<=ALL_LEVELS.indexOf(item.level),item.id);}
+}

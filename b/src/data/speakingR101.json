@@ -199,7 +199,7 @@
     },
     "chunks": [
       "タクシーよりバスのほうが安いです。",
-      "でも、タクシーのほうが早いです。"
+      "でも、タクシーのほうが速いです。"
     ],
     "focus": {
       "en": "Keep タクシー and ほう long; distinguish the comparison base より from the preferred side のほうが.",

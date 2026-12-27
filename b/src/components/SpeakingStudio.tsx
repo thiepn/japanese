@@ -6,6 +6,7 @@ import {cancelSpeech,isAudioGenerationCurrent,speakJapaneseSentence} from '../ut
 import {isMicrophoneRecordingSupported,startLocalMicRecording,type LocalRecordingController} from '../utils/recorder';
 import {createAttemptSeed} from '../utils/optionPermutation';
 import {t3} from '../utils/i18n';
+import {speakingAlternatives} from '../data/productionR125';
 
 type Contrast=(typeof CONTRASTS)[number];
 type Response=(typeof RESPONSES)[number];
@@ -25,6 +26,7 @@ function Rehearsal({contrast,response,lang,voice,onComplete,onNext}:{contrast?:C
  const [recording,setRecording]=useState<'idle'|'requesting'|'recording'|'finishing'>('idle');
  const [clip,setClip]=useState<{url:string;duration:number}|null>(null);
  const [complete,setComplete]=useState(false);
+ const [checked,setChecked]=useState<number[]>([]);
  const generation=useRef(0), controller=useRef<LocalRecordingController|null>(null), timer=useRef<ReturnType<typeof setTimeout>|null>(null);
  const speechTimer=useRef<ReturnType<typeof setTimeout>|null>(null),speechToken=useRef<number|null>(null);
  const clipUrl=useRef<string|null>(null),micBusy=useRef(false),saved=useRef(false),audio=useRef<HTMLAudioElement|null>(null);
@@ -74,6 +76,7 @@ function Rehearsal({contrast,response,lang,voice,onComplete,onNext}:{contrast?:C
   </div>)}</div>}
   {response&&!shown&&<div className="rounded-xl border p-3 space-y-2" style={neutral}><p className="text-sm">{l('Say your own response first. Reveal an example after your attempt.','먼저 자신의 답을 말하세요. 시도한 뒤 예시를 확인하세요.','Sprich zuerst deine eigene Antwort. Zeige das Modell erst nach dem Versuch.')}</p><button className={button} style={neutral} disabled={busy} onClick={()=>setShown(true)}>{l('Reveal example','예시 확인','Beispiel zeigen')}</button></div>}
   {response&&shown&&<div className="rounded-xl border p-3 space-y-3" style={neutral}><div className="flex flex-wrap justify-between items-center gap-2"><h4 className="font-semibold">{l('Model response','예시 답변','Modellantwort')}</h4>{speakBtn(response.chunks.join(''),l('Listen to full response','전체 답변 듣기','Ganze Antwort hören'))}</div>{response.chunks.map((chunk,i)=><div key={i} className="flex flex-wrap items-center gap-2 justify-between border-b pb-2" style={{borderColor:'var(--stroke)'}}><span lang="ja" className="font-jp text-lg flex-1 min-w-0">{chunk}</span>{speakBtn(chunk,l('Listen','듣기','Anhören'))}</div>)}</div>}
+  {response&&shown&&speakingAlternatives[response.id]&&<details className="rounded-xl border p-3 space-y-2" style={neutral}><summary className="font-semibold cursor-pointer">{l('Another natural response','또 다른 자연스러운 답변','Weitere natürliche Antwort')}</summary><p lang="ja" className="font-jp text-lg">{speakingAlternatives[response.id]}</p>{speakBtn(speakingAlternatives[response.id],l('Listen to alternative','다른 답안 듣기','Alternative anhören'))}</details>}
   {shown&&<div className="rounded-xl border p-3 space-y-1" style={neutral}><h4 className="font-semibold">{l('What to listen for','발음 점검 기준','Worauf achten')}</h4><p className="text-sm">{(contrast?.focus??response!.focus)[lang]}</p></div>}
   <div className="rounded-xl border p-3 space-y-3" style={neutral}>
    <h4 className="font-semibold">{l('Record yourself','내 발음 녹음','Eigene Aufnahme')}</h4>
@@ -85,6 +88,7 @@ function Rehearsal({contrast,response,lang,voice,onComplete,onNext}:{contrast?:C
     </button>{clip&&<button type="button" className={button} style={neutral} onClick={deleteClip} disabled={busy}><Trash2 size={16}/>{l('Delete','삭제','Löschen')}</button>}</div>:<p role="status" className="text-sm">{l('Microphone recording is unavailable. You can still speak aloud and compare with the model.','마이크 녹음을 사용할 수 없습니다. 직접 말하고 예시와 비교할 수 있습니다.','Keine Mikrofonaufnahme verfügbar. Du kannst laut sprechen und mit dem Modell vergleichen.')}</p>}
    {clip&&<div className="space-y-1"><p className="text-sm">{l('Your recording','내 녹음','Deine Aufnahme')} · {clip.duration}s</p><audio ref={audio} controls src={clip.url} onPlay={stopSpeech} className="w-full" /></div>}
   </div>
+  {shown&&<div className="rounded-xl border p-3 space-y-2" style={neutral}><h4 className="font-semibold">{l('Self-check after speaking','발화 후 자기 점검','Selbstprüfung nach dem Sprechen')}</h4>{(response?[l('I conveyed the required information.','요청된 내용을 모두 전달했습니다.','Ich habe die geforderten Informationen vermittelt.'),l('My wording and politeness suited the situation.','상황에 맞는 표현과 높임말을 사용했습니다.','Ausdruck und Höflichkeit passten zur Situation.'),response.focus[lang]]:[contrast!.focus[lang],l('I compared both word forms aloud.','두 발음을 소리 내어 비교했습니다.','Ich habe beide Wortformen laut verglichen.')]).map((label,i)=><label key={i} className="flex items-start gap-2 text-sm"><input type="checkbox" checked={checked.includes(i)} disabled={complete} onChange={e=>setChecked(v=>e.target.checked?[...v,i]:v.filter(n=>n!==i))}/>{label}</label>)}<p className="text-sm">{l('Compare your own spoken response; checkmarks are not pronunciation scores.','자신의 발화를 직접 비교하세요. 체크는 발음 점수가 아닙니다.','Vergleiche die eigene Antwort; Häkchen sind keine Aussprachebewertung.')}</p></div>}
   {error&&<p role="status" className="rounded-xl border p-3 text-sm" style={neutral}>{error}</p>}
   <div className="flex flex-wrap gap-2 items-center">
    <button type="button" className={button} style={strong} onClick={finishReview} disabled={complete||busy||!shown}><CheckCircle2 size={17}/>{complete?l('Self-review saved','자기 검토 기록됨','Selbstprüfung gespeichert'):l('Mark self-review complete','자기 검토 완료','Selbstprüfung abschließen')}</button>

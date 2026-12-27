@@ -26,7 +26,8 @@ export function ContextVocabularyStudio({kanji=false}:{kanji?:boolean}){
  const lang=preferences.uiLanguage,l=(en:string,ko:string,de:string)=>lang==='ko'?ko:lang==='de'?de:en;
  const [requested]=useState(()=>byId.get(new URLSearchParams(location.search).get(kanji?'kanjiItem':'contextItem')||''));
  const [naturalOnly,setNaturalOnly]=useState(!kanji&&new URLSearchParams(location.search).get('natural')==='1');
- const [level,setLevel]=useState<CEFRLevel>(requested?.level||(kanji?preferences.selectedKanjiBand:preferences.selectedLevel)),[mode,setMode]=useState<Mode>('mixed'),[length,setLength]=useState(kanji?4:5),[typed,setTyped]=useState('');
+ const requestedLevel=new URLSearchParams(location.search).get('level')?.split('.')[0] as CEFRLevel|undefined;
+ const [level,setLevel]=useState<CEFRLevel>(requested?.level||(requestedLevel&&levels.includes(requestedLevel)?requestedLevel:kanji?preferences.selectedKanjiBand:preferences.selectedLevel)),[mode,setMode]=useState<Mode>('mixed'),[length,setLength]=useState(kanji?4:5),[typed,setTyped]=useState('');
  const [round,setRound]=useState<Round|null>(null),[finished,setFinished]=useState(false),[saving,setSaving]=useState(false),[error,setError]=useState(''),[inspecting,setInspecting]=useState(false);
  const saveLock=useRef(false),pickingLock=useRef(false),startLock=useRef(false);
  const recent=useMemo(()=>{

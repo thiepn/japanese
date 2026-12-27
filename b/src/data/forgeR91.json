@@ -9,9 +9,9 @@
       "de": "Sich vorstellen"
     },
     "prompt": {
-      "en": "A new classmate asks your name and university. Introduce yourself in two polite sentences. Use の to connect your university and student status.",
-      "ko": "새 반 친구에게 이름과 대학교를 알려 주세요. の를 써서 소속을 나타내고 정중한 두 문장을 쓰세요.",
-      "de": "Ein neuer Mitschüler fragt nach Name und Hochschule. Stelle dich in zwei höflichen Sätzen vor und nutze の für die Zugehörigkeit."
+      "en": "A new classmate asks your name and university. Give your name and university in two polite sentences (an initial greeting is optional). Use の to connect your university and student status.",
+      "ko": "새 반 친구에게 이름과 대학교를 알려 주세요. の를 써서 소속을 나타내고 정중한 두 문장을 쓰세요(첫인사는 선택).",
+      "de": "Ein neuer Mitschüler fragt nach Name und Hochschule. Stelle dich in zwei höflichen Sätzen vor (ein einleitender Gruß ist optional) und nutze の für die Zugehörigkeit."
     },
     "model": "はじめまして。キムです。ケルン大学の学生です。",
     "tip": {
@@ -55,7 +55,7 @@
       "ko": "반 친구가 대학에 어떻게 가는지 물었어요. 자전거로 간다고 답하고 상대의 교통수단도 물어보세요.",
       "de": "Ein Mitschüler fragt nach deinem Weg zur Uni. Sag, dass du mit dem Fahrrad fährst, und frage nach seinem Verkehrsmittel."
     },
-    "model": "自転車で大学に行きます。何で大学に行きますか。",
+    "model": "自転車で大学に行きます。大学へは何で行きますか。",
     "tip": {
       "en": "Use で with a vehicle and に with the destination. End with a question rather than just a statement.",
       "ko": "교통수단에는 で, 목적지에는 に를 쓰세요. 상대에게 질문하는 문장도 넣으세요.",
@@ -181,7 +181,7 @@
       "ko": "친구가 다음 달 계획을 물었어요. 오사카에 가서 사흘 머물 계획이라고 말하고 추천할 곳을 물어보세요.",
       "de": "Antworte einem Freund: Du planst nächsten Monat Osaka zu besuchen und drei Tage zu bleiben. Frage nach einer Empfehlung."
     },
-    "model": "来月、大阪に行って三日間泊まるつもりです。おすすめの場所はありますか。",
+    "model": "来月、大阪に行って三日間滞在するつもりです。おすすめの場所はありますか。",
     "tip": {
       "en": "Include the timing, duration and one question. つもり expresses your intention, not a confirmed reservation.",
       "ko": "시기와 기간, 질문을 포함하세요. つもり는 확정된 예약이 아니라 자신의 의사를 나타냅니다.",

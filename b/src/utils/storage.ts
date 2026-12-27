@@ -1,3 +1,4 @@
+import {normalizeWritingReflection} from "./productiveFeedback";
 import { normalizeListeningProgress } from './listeningProgress';
 import { normalizeGrammarTargetProgress } from './grammarTargetProgress';
 import { SENTENCE_DIRECTORY_BY_ID } from '../data/sentenceDirectory';
@@ -1068,6 +1069,7 @@ export function validateAndNormalizeStateObject(
           targetIds: Array.isArray(p.targetIds)
             ? p.targetIds.filter((t): t is string => typeof t === 'string').slice(0, 12)
             : undefined,
+          writingReflection: (p.format === "extended_writing" || p.format === "sentence_variation") && outcomes.self_assessed ? normalizeWritingReflection(p.writingReflection) : undefined,
           itemId: typeof p.itemId === 'string' ? p.itemId : undefined,
           outcomes,
           assistedCount: isFiniteNumber(p.assistedCount) ? Math.max(0, Math.floor(p.assistedCount)) : 0,

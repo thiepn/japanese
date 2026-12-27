@@ -293,6 +293,7 @@ export interface PracticeActivityRecord {
   outcomes: Partial<Record<EvaluationOutcome, number>>;
   assistedCount: number;
   totalItems: number;
+  writingReflection?: import("../utils/productiveFeedback").WritingReflection;
 }
 
 export interface ListeningProgressRecord {
