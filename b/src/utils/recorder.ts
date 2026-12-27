@@ -38,11 +38,24 @@ export async function startLocalMicRecording(
     return null;
   }
 
+  let stream: MediaStream | null = null;
+  const release = () => stream?.getTracks().forEach(t => t.stop());
   try {
-    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    stream = await navigator.mediaDevices.getUserMedia({ audio: true });
     const chunks: BlobPart[] = [];
     const recorder = new MediaRecorder(stream);
     const startedAt = Date.now();
+    let settled = false;
+    const fail = () => {
+      release();
+      if (settled) return;
+      settled = true;
+      onError(t3(uiLanguage, {
+        en: 'Microphone recording encountered an unexpected browser error.',
+        ko: '마이크 녹음 중 예상치 못한 브라우저 오류가 발생했습니다.',
+        de: 'Bei der Mikrofonaufnahme ist ein unerwarteter Browserfehler aufgetreten.',
+      }));
+    };
 
     recorder.ondataavailable = (ev) => {
       if (ev.data && ev.data.size > 0) {
@@ -51,36 +64,30 @@ export async function startLocalMicRecording(
     };
 
     recorder.onstop = () => {
-      stream.getTracks().forEach((t) => t.stop());
+      release();
+      if (settled) return;
       const blob = new Blob(chunks, { type: recorder.mimeType || 'audio/webm' });
+      if (!blob.size) { fail(); return; }
+      settled = true;
       const url = URL.createObjectURL(blob);
       const durationSec = Math.max(1, Math.round((Date.now() - startedAt) / 1000));
       onComplete(url, durationSec);
     };
 
-    recorder.onerror = () => {
-      stream.getTracks().forEach((t) => t.stop());
-      onError(
-        t3(uiLanguage, {
-          en: 'Microphone recording encountered an unexpected browser error.',
-          ko: '마이크 녹음 중 예상치 못한 브라우저 오류가 발생했습니다.',
-          de: 'Bei der Mikrofonaufnahme ist ein unerwarteter Browserfehler aufgetreten.',
-        })
-      );
-    };
+    recorder.onerror = fail;
 
     recorder.start();
 
     return {
       stop: () => {
-        if (recorder.state !== 'inactive') {
-          recorder.stop();
-        } else {
-          stream.getTracks().forEach((t) => t.stop());
-        }
+        try {
+          if (recorder.state !== 'inactive') recorder.stop();
+          else release();
+        } catch { fail(); }
       },
     };
   } catch (err) {
+    release();
     const errName = err instanceof Error ? err.name : '';
     if (errName === 'NotAllowedError' || errName === 'PermissionDeniedError') {
       onError(
