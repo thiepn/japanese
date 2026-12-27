@@ -118,7 +118,7 @@ export function BunshoWorkspace({repository,section,emit,createController}:{crea
 
   const [learnSection, setLearnSection] = useState<LearnSectionId>(restoredRoute?.learnSection as LearnSectionId??(['grammar','reading','sentences'].includes(section)?section as LearnSectionId:'courses'));
   const [activeUnitId, setActiveUnitId] = useState<string>(restoredRoute?.activeUnitId??requestedUnit?.id??'a11-u01');
-  const [practiceTab, setPracticeTab] = useState<PracticeHubTab>(()=>{if(new URLSearchParams(location.search).get('assess')==='placement')return 'mixed';if(restoredRoute)return resolvePracticeTabFromHistory(restoredRoute);const tab=new URLSearchParams(location.search).get('tab');return tab&&['grammar','listening','application','mixed','forge','speaking','register','listenrespond','transfer','journey'].includes(tab)?tab as PracticeHubTab:'sentences'});
+  const [practiceTab, setPracticeTab] = useState<PracticeHubTab>(()=>{if(new URLSearchParams(location.search).get('assess')==='placement')return 'mixed';if(restoredRoute)return resolvePracticeTabFromHistory(restoredRoute);const tab=new URLSearchParams(location.search).get('tab');return tab&&['grammar','listening','application','mixed','forge','speaking','register','listenrespond','transfer','journey','checkpoint'].includes(tab)?tab as PracticeHubTab:'sentences'});
   const [assessmentInitTab, setAssessmentInitTab] = useState<AssessTab | undefined>(()=>new URLSearchParams(location.search).get('assess')==='placement'?'placement':new URLSearchParams(location.search).get('assess')==='1'?'units':undefined);
   const [assessmentInitUnitId, setAssessmentInitUnitId] = useState<string | undefined>(undefined);
   const [practiceInitLevel, setPracticeInitLevel] = useState<LevelId | undefined>(undefined);

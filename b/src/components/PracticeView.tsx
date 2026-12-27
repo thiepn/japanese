@@ -79,9 +79,10 @@ import { SentenceForge } from './SentenceForge';
 import { SpeakingStudio } from './SpeakingStudio';
 import { RegisterStudio } from './RegisterStudio';
 import { TransferJourneyStudio } from './TransferJourneyStudio';
+import { CheckpointStudio } from './CheckpointStudio';
 import { ListenRespondStudio } from './ListenRespondStudio';
 
-export type PracticeHubTab = 'sentences' | 'grammar' | 'listening' | 'application' | 'mixed' | 'forge' | 'speaking' | 'register' | 'listenrespond' | 'transfer' | 'journey';
+export type PracticeHubTab = 'sentences' | 'grammar' | 'listening' | 'application' | 'mixed' | 'forge' | 'speaking' | 'register' | 'listenrespond' | 'transfer' | 'journey' | 'checkpoint';
 
 interface PracticeViewProps {
   appState: PersistedAppState;
@@ -1110,7 +1111,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                 setVariationIdx(0);
                 setVariationInput('');
                 setVariationRevealed(false);
-                if (activeTab !== 'forge' && activeTab !== 'application' && activeTab !== 'speaking' && activeTab !== 'register' && activeTab !== 'listenrespond' && activeTab !== 'transfer' && activeTab !== 'journey') handleStartFreshMixed(lvl);
+                if (activeTab !== 'forge' && activeTab !== 'application' && activeTab !== 'speaking' && activeTab !== 'register' && activeTab !== 'listenrespond' && activeTab !== 'transfer' && activeTab !== 'journey' && activeTab !== 'checkpoint') handleStartFreshMixed(lvl);
               }}
               className="bg-[#FCFBF7] dark:bg-slate-900 border border-[#DFD6C7] dark:border-slate-700 text-stone-900 dark:text-white text-xs font-semibold rounded-xl px-3 py-2 cursor-pointer"
             >
@@ -1134,6 +1135,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               { id: 'sentences' as PracticeHubTab, icon: Keyboard, en: 'Sentences', ko: '문장 생산', de: 'Sätze' },
               { id: 'grammar' as PracticeHubTab, icon: FileText, en: 'Grammar', ko: '문법 응용', de: 'Grammatik' },
               { id: 'transfer' as PracticeHubTab, icon: FileText, en: 'Grammar transfer', ko: '문법 전이', de: 'Grammatiktransfer' },
+              { id: 'checkpoint' as PracticeHubTab, icon: ClipboardCheck, en: 'Checkpoints', ko: '실력 점검', de: 'Checkpoints' },
               { id: 'journey' as PracticeHubTab, icon: Puzzle, en: 'Integrated journeys', ko: '통합 상황', de: 'Integrierte Situationen' },
               { id: 'forge' as PracticeHubTab, icon: Puzzle, en: 'Sentence Forge', ko: '문장 제작소', de: 'Satzwerkstatt' },
               { id: 'listening' as PracticeHubTab, icon: Ear, en: 'Listening', ko: '듣기·받아쓰기', de: 'Hören & Diktat' },
@@ -1173,6 +1175,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
         <p className="text-sm">{t3(lang,'Practice the recorded sentence again without changing its review schedule.','기록된 문장을 복습 일정 변경 없이 다시 연습하세요.','Übe den protokollierten Satz erneut, ohne den Wiederholungsplan zu ändern.')}</p>
         {appState.sessionCheckpoints?.['active-study']?<button type="button" className="r74-return" onClick={()=>window.japaneseNavigate('/?view=today&unfinished=1')}>{t3(lang,'Resume the unfinished study session first','먼저 중단한 학습 이어가기','Zuerst offene Lernsitzung fortsetzen')}</button>:<button type="button" className="journey-main-action" onClick={()=>onStartStudy({mode:'free_practice',practiceFormat:targetedPractice.format as PracticeFormat,level:targetedPractice.sentence.level,customSet:[targetedPractice.sentence]})}>{t3(lang,'Start exact practice','해당 연습 시작','Gezielt üben')}</button>}
       </section>}
+      {activeTab==='checkpoint'&&<CheckpointStudio key={scopeLevel} appState={appState} lang={lang} level={scopeLevel} onRecord={onRecordPracticeActivity}/>}
       {(activeTab==='transfer'||activeTab==='journey')&&<TransferJourneyStudio key={activeTab+scopeLevel} mode={activeTab} appState={appState} lang={lang} level={scopeLevel} onRecord={onRecordPracticeActivity}/> }
       {activeTab === 'listenrespond' && <ListenRespondStudio key={scopeLevel} appState={appState} lang={lang} level={scopeLevel} onRecord={onRecordPracticeActivity} />}
       {activeTab === 'register' && <RegisterStudio key={scopeLevel} appState={appState} lang={lang} level={scopeLevel} onRecord={onRecordPracticeActivity} />}

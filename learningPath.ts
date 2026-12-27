@@ -51,9 +51,9 @@ export function learningPath(t:Foundations,k:FullLearnerSnapshot,b:PersistedAppS
   for(const [id,x] of Object.entries(b.readingAssessments||{}))if(x.attempts>0)add("reading",id,x.completedDate);
   for(const x of b.practiceHistory||[]) {
     if(!x.totalItems || !Object.entries(x.outcomes||{}).some(([key,value])=>key!=="skipped" && Number(value)>0))continue;
-    const group=(["dictation","listening_comprehension","listening_first","passage_listening","listen_response","journey_listening"].includes(x.format)?"listening":
-      ["grammar_target_guided","grammar_target_application","grammar_cloze","grammar_contrast","grammar_error_correction","grammar_transfer"].includes(x.format)?"grammar":
-      ["reading_production","reading_evidence","journey_reading"].includes(x.format)?"reading":x.format==="journey_vocabulary"?"vocabulary":"sentences") as PathKind;
+    const group=(["dictation","listening_comprehension","listening_first","passage_listening","listen_response","journey_listening","checkpoint_listening"].includes(x.format)?"listening":
+      ["grammar_target_guided","grammar_target_application","grammar_cloze","grammar_contrast","grammar_error_correction","grammar_transfer","checkpoint_grammar"].includes(x.format)?"grammar":
+      ["reading_production","reading_evidence","journey_reading","checkpoint_reading"].includes(x.format)?"reading":x.format==="checkpoint_kanji"?"kanji":x.format==="journey_vocabulary"||x.format==="checkpoint_vocabulary"?"vocabulary":"sentences") as PathKind;
     add(group,x.format==="passage_listening"&&x.itemId?x.itemId:x.id,x.completedAt);
   }
   const focus=b.settings.academyFocus||{sentenceCourse:b.settings.selectedLevel,grammarCourse:b.settings.selectedLevel,readingCourse:b.settings.selectedLevel};

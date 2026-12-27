@@ -11,6 +11,7 @@ import index from './path-index.generated.json';
 import {dateKey} from './daily';
 import {SENTENCES_BY_ID} from './b/src/data/sentences';
 import listeningBank from './b/src/data/listeningR71.json';
+import {exactDiagnosisRoute,diagnoseErrors} from './errorDiagnosis';
 import {registerById} from './b/src/data/registerBank';
 import type {MistakeCategory} from './b/src/types/curriculum';
 
@@ -29,6 +30,7 @@ const replayDetail='Retry the specific exercise without changing its review sche
 type Failure={record:PracticeActivityRecord;count:number;todayAttempts:number;kind:PathKind;href:string;group:string};
 function route(r:PracticeActivityRecord):Pick<Failure,'kind'|'href'|'group'>|undefined{
  const id=r.itemId||'';
+ const diagnosis=exactDiagnosisRoute(r);if(diagnosis)return r.assistedCount?undefined:{kind:diagnosis.kind,href:diagnosis.href,group:'diagnosis'};
  const reg=registerById.get(id);if(r.format==='register_choice'&&reg)return {kind:'sentences',href:B+'practice&tab=register&level='+reg.level+'&registerItem='+id,group:'register'};
  if(r.format==='passage_listening'&&listeningIds.has(id))return {kind:'listening',href:B+'reading&lab=1&listen='+encodeURIComponent(id),group:'listening-situation'};
  if(r.format==='reading_evidence'){
@@ -93,7 +95,7 @@ export function adaptiveRecovery(t:Foundations,k:FullLearnerSnapshot,b:Persisted
  const failures=new Map<string,Failure>(), dayCounts=new Map<string,number>();
  let exactRecoveryToday=false;
  for(const r of history){
-  const location=route(r);if(!location||location.kind==='listening'&&!audio)continue;
+  const location=route(r);if(!location||location.kind==='listening'&&!audio&&location.group!=='diagnosis')continue;
   const key=r.format+'|'+r.itemId, count=(dayCounts.get(key)||0)+(date(r.completedAt)===today?1:0);dayCounts.set(key,count);
   const old=failures.get(key);
   if(old && date(r.completedAt)===today)exactRecoveryToday=true;
@@ -116,6 +118,11 @@ export function adaptiveRecovery(t:Foundations,k:FullLearnerSnapshot,b:Persisted
    specific.push({id:group+':'+id,kind:row.kind,count:1,misses:row.count,level:r.level||grammar?.level||passage?.level||listing?.level,topic:grammar?.form||passage?.title||(group==='register'&&registerById.get(id)?Object.values(registerById.get(id)!.title).join('|'):undefined)||(listenTitle?[listenTitle.en,listenTitle.ko,listenTitle.de].join('|'):undefined),href:row.href,last:r.completedAt,priority:1+Math.min(row.count-1,12),ready:row.todayAttempts<2,title:listeningSkill&&listeningSkillNames[listeningSkill]||labels[group],detail:replayDetail,lessonHref:sentence?B+'courses&level='+sentence.level+'&unit='+encodeURIComponent(sentence.unitId):undefined});
   }
   groups.push({id:group,kind:chosen.kind,count:rows.length,href:chosen.href,last:chosen.record.completedAt,priority:Math.min(rows.length,8)+Math.min(rows.reduce((n,r)=>n+Math.max(0,r.count-1),0),12),ready:rows.some(r=>r.todayAttempts<2),title:labels[group],detail:'Retry the original activity; an assisted answer does not settle the earlier miss.|이전 오답 활동을 다시 시도합니다. 도움이 있는 정답만으로 오답이 해결되지 않습니다.|Ursprüngliche Aufgabe wiederholen; eine unterstützte Antwort löst den Fehler nicht.'});
+ }
+ for(const row of failures.values()){
+  if(row.group!=='diagnosis')continue;
+  const r=row.record,d=exactDiagnosisRoute(r)!;
+  specific.push({id:'diagnosis:'+r.itemId,kind:d.kind,count:1,misses:row.count,level:r.level,topic:d.topic,href:d.href,last:r.completedAt,priority:1+Math.min(row.count-1,12),ready:row.todayAttempts<2&&(d.kind!=='listening'||audio),title:d.title,detail:replayDetail});
  }
  const context=contextEvidence(k.gameResults,now);
  for(const e of context.values()){
@@ -149,6 +156,6 @@ export function adaptiveRecovery(t:Foundations,k:FullLearnerSnapshot,b:Persisted
  const covered=new Set(focused.map(s=>s.kind));
  const recommendations=[...focused,...groups.filter(g=>!covered.has(g.kind))].sort((a,b)=>Number(b.ready)-Number(a.ready)||b.priority-a.priority||b.last.localeCompare(a.last)||a.id.localeCompare(b.id));
  const next=recoveredToday?undefined:recommendations.find(g=>g.ready);
- return {groups,recommendations,next,recoveredToday};
+ return {groups,recommendations,next,recoveredToday,diagnosis:diagnoseErrors(b.practiceHistory??[],now,k.gameResults)};
 
 }

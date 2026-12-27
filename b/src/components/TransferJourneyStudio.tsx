@@ -68,7 +68,17 @@ function Objective({item,step,lang,seed,voice,onDone}:{item:Journey;step:'readin
   </div>}
  </div>;
 }
-export function TransferJourneyStudio({appState,lang,level,onRecord,mode}:Props){
+function JourneyRecovery({appState,lang,level,onRecord,item,step}:Omit<Props,'mode'>&{item:Journey;step:'reading'|'listening'|'vocabulary'}){
+ const l=(en:string,ko:string,de:string)=>t3(lang,en,ko,de),[seed,setSeed]=useState(()=>createAttemptSeed('journey-retry')),[result,setResult]=useState<JourneyOutcome|null>(null);
+ const finish=(r:JourneyOutcome)=>{onRecord?.({id:seed+':'+item.id+':'+step,itemId:item.id+':'+step,level,format:('journey_'+step) as PracticeActivityRecord['format'],completedAt:new Date().toISOString(),totalItems:1,outcomes:{[r.outcome]:1},assistedCount:Number(r.assisted)});setResult(r);};
+ return <section className={panel} style={card}><h2 className="text-xl font-bold">{l('Integrated journey · targeted retry','통합 상황 · 오답 다시 풀기','Integrierte Situation · gezielte Wiederholung')}</h2><p>{item.title[lang]}</p>{result?<div className="space-y-3"><p role="status">{result.outcome==='correct'&&!result.assisted?l('Independent correct · saved','독립 정답 · 저장됨','Selbstständig richtig · gespeichert'):result.assisted?l('Supported attempt · saved; does not clear an independent miss','도움 응답 · 저장됨; 독립 오답 유지','Unterstützter Versuch · gespeichert; selbstständiger Fehler bleibt'):l('Incorrect · saved','오답 · 저장됨','Falsch · gespeichert')}</p><button className={button} style={paper} onClick={()=>{setSeed(createAttemptSeed('journey-retry'));setResult(null)}}>{l('Retry','다시 풀기','Wiederholen')}</button></div>:<Objective key={seed} item={item} step={step} lang={lang} seed={seed} voice={appState.settings.preferredVoiceURI} onDone={finish}/>}<button className={button} style={paper} onClick={()=>window.japaneseNavigate('/?module=bunshou&section=practice&tab=journey&level='+level+'&journeyItem='+item.id)}>{l('Open full journey','전체 상황 열기','Ganze Situation öffnen')}</button></section>;
+}
+export function TransferJourneyStudio(props:Props){
+ const q=new URLSearchParams(location.search),step=q.get('journeyStep'),item=journeyBank.find(i=>i.id===q.get('journeyItem')&&i.level===props.level);
+ if(props.mode==='journey'&&item&&(step==='reading'||step==='listening'||step==='vocabulary'))return <JourneyRecovery {...props} item={item} step={step}/>;
+ return <FullTransferJourneyStudio {...props}/>;
+}
+function FullTransferJourneyStudio({appState,lang,level,onRecord,mode}:Props){
  const l=(en:string,ko:string,de:string)=>t3(lang,en,ko,de),history=appState.practiceHistory??[];
  const transferItems=transferBank.filter(x=>x.level===level),journeyItems=journeyBank.filter(x=>x.level===level);
  const historyFor=(id:string)=>history.filter(r=>r.format==='grammar_transfer'&&r.itemId===id&&r.outcomes.self_assessed===1).sort((a,b)=>b.completedAt.localeCompare(a.completedAt));

@@ -687,7 +687,7 @@ export function CompassPage({ page }: { page: string }) {
           {data?.path.next && <section className="r74-lesson-intro mb-5"><h2>{l(pathNames[data.path.next.kind])}{data.path.next.level?" · "+data.path.next.level:""}</h2><button className="journey-main-action" type="button" onClick={()=>go(data.path.next!.href)}>{l("Continue next activity|다음 활동 계속|Nächste Aktivität")}<ArrowRight size={16}/></button></section>}
           {resumes.length>0&&<div className="r95-quick-actions"><button type="button" className="r74-return" onClick={()=>go("/?view=today&unfinished=1")}>{l("Unfinished sessions|중단된 학습|Offene Sitzungen")} ({resumes.length})<ArrowRight size={16}/></button></div>}
           {data?<CurriculumCatalog path={data.path} lang={lang}/>:<><p role="status">{l("Checking progress…|진도 확인 중…|Fortschritt wird geladen…")}</p><Tiles list={learn}/></>}
-          {data&&<details className="r95-disclosure"><summary>{l("Optional practice recommendations|선택 연습 추천|Freiwillige Übungsempfehlungen")}</summary><WeaknessRecommendations items={data.path.recovery.recommendations} lang={lang} completedToday={data.path.recovery.recoveredToday}/><PracticeRecommendations items={data.path.practice} lang={lang}/></details>}
+          {data&&<details className="r95-disclosure"><summary>{l("Optional practice recommendations|선택 연습 추천|Freiwillige Übungsempfehlungen")}</summary><WeaknessRecommendations items={data.path.recovery.recommendations} lang={lang} completedToday={data.path.recovery.recoveredToday} diagnosis={data.path.recovery.diagnosis}/><PracticeRecommendations items={data.path.practice} lang={lang}/></details>}
           <h2>{l("Study paths|학습 경로|Lernwege")}</h2>
           <Tiles
             list={[
@@ -707,7 +707,7 @@ export function CompassPage({ page }: { page: string }) {
         <>
           {resumes.length>0&&<div className="r95-quick-actions"><button type="button" className="journey-main-action" onClick={()=>go(resumes[0][3])}>{l("Resume session|학습 이어가기|Sitzung fortsetzen")}<ArrowRight size={16}/></button><button type="button" className="r74-return" onClick={()=>go("/?view=today&unfinished=1")}>{l("All unfinished sessions|모든 중단된 학습|Alle offenen Sitzungen")} ({resumes.length})</button></div>}
           {data&&<PracticeRecommendations items={data.path.practice} lang={lang}/>}
-          {data&&data.path.recovery.recommendations.length>0&&<details className="r95-disclosure"><summary>{l("Mistake recovery|오답 복구|Fehlertraining")}<span>{data.path.recovery.recommendations.length}</span></summary><WeaknessRecommendations items={data.path.recovery.recommendations} lang={lang} completedToday={data.path.recovery.recoveredToday}/></details>}
+          {data&&(data.path.recovery.recommendations.length>0||data.path.recovery.diagnosis.length>0)&&<details className="r95-disclosure"><summary>{l("Mistake recovery|오답 복구|Fehlertraining")}<span>{data.path.recovery.recommendations.length}</span></summary><WeaknessRecommendations items={data.path.recovery.recommendations} lang={lang} completedToday={data.path.recovery.recoveredToday} diagnosis={data.path.recovery.diagnosis}/></details>}
           <PracticeCatalog lang={lang}/>
         </>
       )}
@@ -718,7 +718,7 @@ export function CompassPage({ page }: { page: string }) {
           <Tiles list={settings.slice(0, 3)} />
           <h2>{l("Progress|진도|Fortschritt")}</h2>
           <Tiles list={[["歩","Progress & goals|진도와 목표|Fortschritt & Ziele","All academies · study history|전체 아카데미 · 학습 기록|Alle Akademien · Lernverlauf","/?view=progress"],...settings.slice(3)]} />
-          <p className="jp-status">C05.1 R108 · {l("Release candidate|출시 후보|Freigabekandidat")}</p>
+          <p className="jp-status">C05.1 R110 · {l("Release candidate|출시 후보|Freigabekandidat")}</p>
           <p className="jp-status">
             {installed && <CheckCircle2 size={16} />}
             {installed

@@ -373,7 +373,7 @@ export function trapFocusInContainer(container: HTMLElement | null, event: Keybo
 /**
  * Serializable browser history state for coherent Back/Forward navigation across Bunshō views.
  */
-export type HistoryPracticeTab = 'sentences' | 'grammar' | 'application' | 'mixed' | 'listening' | 'forge' | 'speaking' | 'register' | 'listenrespond' | 'transfer' | 'journey';
+export type HistoryPracticeTab = 'sentences' | 'grammar' | 'application' | 'mixed' | 'listening' | 'forge' | 'speaking' | 'register' | 'listenrespond' | 'transfer' | 'journey' | 'checkpoint';
 
 export interface AppHistorySnapshot {
   screen: AppScreenId;
@@ -406,7 +406,8 @@ export function resolvePracticeTabFromHistory(snap: AppHistorySnapshot): History
     snap.practiceTab === 'register' ||
     snap.practiceTab === 'listenrespond' ||
     snap.practiceTab === 'transfer' ||
-    snap.practiceTab === 'journey'
+    snap.practiceTab === 'journey' ||
+    snap.practiceTab === 'checkpoint'
   ) {
     return snap.practiceTab;
   }
