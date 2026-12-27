@@ -1416,7 +1416,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
       "し、",
       "ですから",
       "たり",
-      "ので、"
+      "のに、"
     ],
     "correctIndex": 0,
     "meaningEn": "That restaurant is inexpensive and the food is delicious too, so I go there often.",
@@ -1631,7 +1631,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     "options": [
       "ことにしています",
       "働いています",
-      "ようにしています",
+      "つもりでした",
       "たことがありません"
     ],
     "correctIndex": 0,
@@ -2064,7 +2064,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
       "ので、",
       "ですから",
       "んです",
-      "から、"
+      "のに、"
     ],
     "correctIndex": 0,
     "meaningEn": "Because I have a headache, may I go home a little early today?",
@@ -4367,7 +4367,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     "options": [
       "たまま",
       "くなりました",
-      "っぱなし",
+      "たあとで",
       "ことになっています"
     ],
     "correctIndex": 0,
@@ -9238,7 +9238,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     ],
     "options": [
       "と相まって",
-      "とともに",
+      "とは対照的に",
       "を軸に",
       "を前提とすれ"
     ],
