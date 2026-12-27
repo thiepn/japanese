@@ -1,5 +1,6 @@
 /// <reference lib="webworker" />
 import {assetKey,cacheNameR128,offlineIndexPath,legacyCache,shellAssets,acquireAsset,type Index} from './offlineCore';
+import {mayActivateWaitingWorker} from './offlineUpdate';
 declare const __OFFLINE_INDEX__:Index;
 // Bundled by the post-build step, with an immutable index for this exact deployment.
 const index=__OFFLINE_INDEX__,byPath=new Map(index.files.map(a=>['/'+a.url,a]));
@@ -13,6 +14,17 @@ worker.addEventListener('install',event=>{
  })());
 });
 worker.addEventListener('activate',event=>event.waitUntil(worker.clients.claim()));
+worker.addEventListener('message',event=>{
+ if(event.data?.type!=='THIEPN_ACTIVATE_WHEN_ALONE'||!event.ports[0])return;
+ const reply=event.ports[0];
+ event.waitUntil((async()=>{
+  const clients=await worker.clients.matchAll({type:'window',includeUncontrolled:true});
+  const source=event.source;
+  if(!mayActivateWaitingWorker(source&&'id' in source?source.id:undefined,clients)){reply.postMessage('other-tabs');return;}
+  reply.postMessage('activating');
+  await worker.skipWaiting();
+ })().catch(()=>reply.postMessage('unsupported')));
+});
 worker.addEventListener('fetch',event=>{
  const request=event.request,url=new URL(request.url);
  if(request.method!=='GET'||url.origin!==location.origin||url.searchParams.has('offline-fetch')||url.searchParams.has('repair'))return;

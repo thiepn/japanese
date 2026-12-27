@@ -11,7 +11,7 @@ import { getMilestoneBadges } from './srs';
 import { createInitialAppState, validateAndNormalizeStateObject } from './storage';
 
 const readSrc = (relPath: string) =>
-  fs.readFileSync(path.resolve(process.cwd(), relPath), 'utf8');
+  fs.readFileSync(path.resolve(process.cwd(), relPath), 'utf8').replace(/\r\n/g,'\n');
 
 test('Storage preserves position-only reading records (attempts: 0) and does not falsely unlock Story Explorer', () => {
   const base = createInitialAppState();
@@ -89,7 +89,7 @@ test('Storage keeps the NEWEST entries when capping newest-first history arrays'
     rereadNumber: 1,
   }));
 
-  const practiceHistory: PracticeActivityRecord[] = Array.from({ length: 320 }, (_, i) => ({
+  const practiceHistory: PracticeActivityRecord[] = Array.from({ length: 1220 }, (_, i) => ({
     id: `pr-${i}`,
     format: 'mixed_retrieval',
     completedAt: `2026-12-05T01:00:00.000Z`,
@@ -125,9 +125,9 @@ test('Storage keeps the NEWEST entries when capping newest-first history arrays'
   assert.equal(validated.state?.readingFluencyLogs?.[0]?.id, 'fl-0');
   assert.equal(validated.state?.readingFluencyLogs?.[299]?.id, 'fl-299');
 
-  assert.equal(validated.state?.practiceHistory?.length, 300);
+  assert.equal(validated.state?.practiceHistory?.length, 1200);
   assert.equal(validated.state?.practiceHistory?.[0]?.id, 'pr-0');
-  assert.equal(validated.state?.practiceHistory?.[299]?.id, 'pr-299');
+  assert.equal(validated.state?.practiceHistory?.[1199]?.id, 'pr-1199');
 
   assert.equal(validated.state?.dialogueHistory?.length, 500);
   assert.equal(validated.state?.dialogueHistory?.[0]?.id, 'dh-0');

@@ -83,7 +83,7 @@ html[data-unified][data-appearance-accent] #root :where(.jp-search button) {colo
 .appearance-panel .appearance-layout label {min-width:0;}
 .appearance-panel :focus-visible {outline:2px solid var(--ink)!important;outline-offset:3px;}
 @media(max-width:520px) {
-  .appearance-panel .appearance-accents {grid-template-columns:repeat(5,minmax(0,1fr));}
+  .appearance-panel .appearance-accents {grid-template-columns:repeat(auto-fit,minmax(44px,1fr));}
   .appearance-panel .appearance-accents button {min-width:0;}
   .appearance-panel .appearance-mode button {padding:6px 2px;}
   .appearance-panel .appearance-grid {gap:8px;}

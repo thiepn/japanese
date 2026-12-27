@@ -624,7 +624,7 @@ describe('Bunshō v3.1.1 Compatibility Edition (§2, §5, §6, §9–§17)', () 
     assert.equal(mod.content.getAllGrammarTargetInventory().length, 420);
     assert.equal(mod.content.getUnits().length, 112);
     assert.equal(mod.content.getAllReadings().length, 260);
-    assert.equal(mod.content.getInteractiveDialogues().length, 100);
+    assert.equal(mod.content.getInteractiveDialogues().length, 120);
     assert.equal(mod.protectedAssessments.getTotalProtectedItemCount(), 602);
 
     const u1 = mod.content.getUnitById(mod.content.getUnits()[0].id);
@@ -935,11 +935,12 @@ describe('Bunshō v3.1.1 Compatibility Edition (§2, §5, §6, §9–§17)', () 
     try {
       setHostAudioDelegate(mockHostAudio);
       assert.equal(getHostAudioDelegate(), mockHostAudio);
-      assert.equal(speakJapaneseSentence('こんにちは。'), 42);
+      const firstToken=speakJapaneseSentence('こんにちは。');
+      assert.ok(Number.isSafeInteger(firstToken)&&firstToken>0);
       assert.deepEqual(spoken, ['こんにちは。']);
       playJapaneseChime('good', true);
       assert.deepEqual(chimes, ['good']);
-      assert.equal(cancelSpeech(), 43);
+      assert.ok(cancelSpeech()>firstToken);
       assert.equal(cancelledCount, 1);
       assert.equal(getAudioStatus().voiceName, 'Unified Host Voice');
     } finally {

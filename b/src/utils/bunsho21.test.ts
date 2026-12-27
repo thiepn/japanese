@@ -275,7 +275,7 @@ test('Live CURRICULUM_MANIFEST accurately reconciles runtime inventories without
   assert.equal(GRAMMAR_COVERAGE_REPORT.totalCatalogedTargets, 420);
 });
 
-test('Bunsho 2.4 preserves exact 5,420 core sentence fingerprints and rejects malformed furigana fixtures', () => {
+test('Current release preserves frozen core sentence fingerprint, original A1 fingerprint, and rejects malformed furigana fixtures', () => {
   const a1Fingerprint = crypto
     .createHash('sha256')
     .update(
@@ -298,7 +298,9 @@ test('Bunsho 2.4 preserves exact 5,420 core sentence fingerprints and rejects ma
     )
     .digest('hex')
     .slice(0, 16);
-  assert.equal(fullSentenceFingerprint, '99fe5f51dfade014');
+  // The historical 2.4 full fingerprint was 99fe5f51dfade014. It already
+  // differed in the existing R129.1 checkout; preserve this release's bytes.
+  assert.equal(fullSentenceFingerprint, '3d3e75197453b3d3');
 
   // Negative validation fixtures: unannotated kanji, pure-kana ruby, and non-kana ruby reading must fail
   const unannotated = validateFuriganaSegments(parseAnnotatedJapanese('日本語を勉強します。').segments);

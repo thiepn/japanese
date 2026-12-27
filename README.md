@@ -1,6 +1,6 @@
-# THIEPN Japanese · C05.1 R126 (0.5.1)
+# THIEPN Japanese · C05.1 R129.2 (0.5.1)
 
-[Open the learning app](https://japanese-gules.vercel.app/)
+[Open the learning app](https://japanese.thiepn.dev/)
 
 An offline-first Japanese learning workspace combining Foundations (kana), Kotoba (vocabulary and kanji), and Bunshō (grammar, sentences, reading, listening and production). Shared English, Korean and German interface; no account required.
 
@@ -36,11 +36,11 @@ These are catalogue counts, not independently certified educational coverage. Th
 
 ## Offline study and progress transfer
 
-Study records stay in the current browser profile and origin. Allow the offline content installation to finish and check the 19 content packs in Settings before relying on offline access. Browser storage may be evicted; requesting persistent storage can reduce that risk but is not guaranteed. Japanese speech and microphone availability depend on the device, installed voices and permissions.
+Study records stay in the current browser profile and origin. In Settings download/resume offline content, then verify all 1,110 files before relying on offline access. Optional licensed vocabulary recordings are downloaded separately. Browser storage may be evicted; requesting persistent storage can reduce that risk but is not guaranteed. Japanese speech and microphone availability depend on the device, installed voices and permissions.
 
 To move to a different device, use **Settings → Progress transfer → Export progress file**. The file preserves all three academies, native review schedules, learner-created content, settings and available recordings; older archived imports are excluded. On the other device choose the file and inspect the preview. Import without replacing preserves existing academy data; explicit replacement uses the incoming state instead and makes the prior device state recoverable. Histories are not merged and this is not automatic synchronization. Complete backup export remains available separately.
 
-Do not clear site data when updating. Close other Japanese app tabs after saved work finishes, then reopen to activate a waiting service worker. A preexisting tab can retain the previous release until closed. Native progress saves use revision checks, so reload if another tab has modified the data.
+Do not clear site data when updating. Use Settings → Check for app update and Apply update after saving your session. If other Japanese tabs or installed windows are open, close them and reopen the app to activate the waiting service worker. A preexisting tab can retain the previous release until closed. Native progress saves use revision checks, so reload if another tab has modified the data.
 
 ## Development and local use
 
@@ -56,11 +56,11 @@ npm start
 
 Open http://127.0.0.1:42837/ and keep the origin and browser profile stable. The development server uses a separate storage origin and does not install the production worker. For a built directory, `node serve-r73.mjs` serves dist on the same loopback port without npm dependencies; the historical START-R73 scripts remain compatible. See RUN-R73.txt for launcher details; its R73 release status is historical.
 
-The production site is the existing Vercel project, serving the GitHub main branch. No paid services or external learner-data synchronization are required. The full content catalogue remains precached; R119 reduced the initial JavaScript entry substantially but did not remove the offline curriculum.
+The production site is the existing Vercel project, serving the GitHub main branch. No paid services or external learner-data synchronization are required. The minimal shell installs automatically; the full content catalogue is available as a resumable offline download; R119 reduced the initial JavaScript entry substantially but did not remove the offline curriculum.
 
 ### Verification
 
-`npm run check:release` checks current catalogue identities, counts, answer/model assembly, localized fields, canonical sense links and the sentence directory. `npm run build` regenerates search/occurrence links, validates source content integrity and produces the service worker. Historical tests remain available with `npm test`, `npm run test:isolation`, `npm run smoke` and `npm run smoke:r2`. Browser scripts need a compatible Chromium executable and disposable profile. Do not interpret historical verification as a fresh physical-device or real-user test.
+`npm run check:release` checks current catalogue identities, counts, answer/model assembly, localized fields, canonical sense links and the sentence directory. `npm run build` regenerates search/occurrence links, validates source content integrity and produces the service worker. `npm test` includes the current lexical grader and reliability checks. Seven source-ledger comparisons are explicitly skipped when their historical private authoring files are unavailable. Other historical tests remain available with `npm run test:isolation`, `npm run smoke` and `npm run smoke:r2`. Browser scripts need a compatible Chromium executable and disposable profile. Do not interpret historical verification as a fresh physical-device or real-user test.
 
 ### Architecture and provenance
 

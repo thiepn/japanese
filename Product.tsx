@@ -1,4 +1,5 @@
 import {inspectOffline, registerOffline, type OfflineInventory} from "./offlineInstall";
+import {requestWaitingActivation} from "./offlineUpdate";
 import {NativeWordSettings} from "./NativeWordSettings";
 import {AudioPackSettings} from "./AudioPackSettings";
 import {ProgressPortability} from "./ProgressPortability";
@@ -299,6 +300,7 @@ function Offline({ lang }: { lang: UiLanguage }) {
   const [inventory,setInventory]=useState<OfflineInventory>();
   const [retrying,setRetrying]=useState(false);
   const scanning=useRef(false);
+  const scanEpoch=useRef(0);
   const downloading=useRef<AbortController|null>(null);
   const readStorage=async()=>{
     try{const estimate=await navigator.storage?.estimate();const persistent=await navigator.storage?.persisted();setStorage({used:estimate?.usage,quota:estimate?.quota,persistent});}catch{}
@@ -308,7 +310,7 @@ function Offline({ lang }: { lang: UiLanguage }) {
     const observe=()=>{if(!active)return;setWaiting(Boolean(reg?.waiting&&reg.active));setInstall(navigator.serviceWorker?.controller?"controlled":document.documentElement.dataset.offlineInstallError?"failed":reg?.active?"prepared":reg?.installing||reg?.waiting?"installing":"unavailable");};
     const worker=navigator.serviceWorker;
     const bind=async()=>{try{reg=await worker?.getRegistration();if(!active)return;observe();}catch{if(active)setInstall("unavailable")}};
-    const scan=async()=>{if(scanning.current)return;scanning.current=true;try{const value=await inspectOffline();if(active)setInventory(old=>old?.verified!==undefined&&old.release===value.release&&old.present===value.present&&old.total===value.total&&old.totalBytes===value.totalBytes?{...value,verified:old.verified}:value);}catch{}finally{scanning.current=false}};
+    const scan=async()=>{if(scanning.current)return;scanning.current=true;const id=++scanEpoch.current;try{const value=await inspectOffline();if(active&&id===scanEpoch.current)setInventory(old=>old?.verified!==undefined&&old.release===value.release&&old.present===value.present&&old.total===value.total&&old.totalBytes===value.totalBytes?{...value,verified:old.verified}:value);}catch{}finally{if(id===scanEpoch.current)scanning.current=false}};
     void bind();void readStorage();void scan();
     const timer=setInterval(()=>{if(active){void bind();void scan()}},3000);
     worker?.addEventListener("controllerchange",observe);
@@ -322,20 +324,50 @@ function Offline({ lang }: { lang: UiLanguage }) {
   async function check(repair=false) {
     if(downloading.current)return;
     const controller=new AbortController();downloading.current=controller;
-    start(true);scanning.current=true;set("");
+    start(true);scanEpoch.current++;scanning.current=true;set("");
     try {
       const value=await inspectOffline(true,repair,setInventory,controller.signal);
       setInventory(value);
       set(value.cancelled?l("Paused. Saved files are retained.|일시 중지됨. 저장된 파일은 유지됩니다.|Pausiert. Gespeicherte Dateien bleiben erhalten."):value.failed?l("Some files could not be retrieved. Resume when connected.|일부 파일을 가져오지 못했습니다. 연결 후 계속하세요.|Einige Dateien konnten nicht geladen werden. Bei Verbindung fortsetzen."):value.verified===value.total?l("All offline files verified.|모든 오프라인 파일 확인 완료.|Alle Offline-Dateien geprüft."):value.verified+" / "+value.total+" "+l("offline files verified|오프라인 파일 확인 완료|Offline-Dateien geprüft"));
-    } catch {
-      set(l("Installation incomplete or release changed. Reconnect; finish your session and reopen to retry.|설치 미완료 또는 버전 변경. 연결 후 학습을 마치고 다시 열어 시도하세요.|Installation unvollständig oder Version geändert. Verbinde dich, beende die Sitzung und öffne erneut."));
+    } catch (error) {
+      if(String(error).includes("Release changed")){
+        set(l("A new release is available. Check for updates before resuming the download.|새 버전을 사용할 수 있습니다. 다운로드를 계속하기 전에 업데이트를 확인하세요.|Eine neue Version ist verfügbar. Prüfe auf Updates, bevor du weiterlädst."));
+        void navigator.serviceWorker?.getRegistration().then(reg=>reg?.update()).catch(()=>{});
+      }else set(l("Offline files unavailable. Reconnect and retry.|오프라인 파일을 사용할 수 없습니다. 연결 후 다시 시도하세요.|Offline-Dateien nicht verfügbar. Verbinde dich und versuche es erneut."));
     } finally {downloading.current=null;scanning.current=false;start(false);void readStorage();}
   }
   async function retry(){
-    setRetrying(true);
-    try{const reg=await registerOffline();if(!reg)throw Error();await reg.update();set(l("Offline installation requested.|오프라인 설치 요청됨.|Offline-Installation angefordert."));}
-    catch{set(l("Unable to retry offline installation.|오프라인 설치를 다시 시도할 수 없습니다.|Offline-Installation konnte nicht erneut gestartet werden."));}
+    if(retrying||busy)return;setRetrying(true);
+    try{
+      const reg=await registerOffline();if(!reg)throw Error();await reg.update();
+      setWaiting(Boolean(reg.waiting&&reg.active));
+      set(reg.waiting?l("Update ready.|업데이트 준비 완료.|Update bereit."):reg.installing?l("Downloading update…|업데이트 다운로드 중…|Update wird geladen…"):l("Update check finished.|업데이트 확인 완료.|Update-Prüfung abgeschlossen."));
+    }
+    catch{set(l("Unable to check for updates. Check your connection.|업데이트를 확인할 수 없습니다. 연결을 확인하세요.|Updates konnten nicht geprüft werden. Prüfe deine Verbindung."));}
     finally{setRetrying(false)}
+  }
+  async function applyUpdate(){
+    if(retrying||busy)return;setRetrying(true);
+    const sw=navigator.serviceWorker;
+    let timer:ReturnType<typeof setTimeout>|undefined;
+    let reloading=false;
+    const cleanup=()=>{clearTimeout(timer);sw.removeEventListener("controllerchange",reload);};
+    const reload=()=>{if(reloading)return;reloading=true;cleanup();location.reload();};
+    try{
+      const reg=await sw.getRegistration();const target=reg?.waiting;
+      if(!target){setWaiting(false);set(l("No waiting update. Check for updates.|대기 중인 업데이트가 없습니다. 업데이트를 확인하세요.|Kein ausstehendes Update. Prüfe auf Updates."));return;}
+      await window.japaneseHost!.flush();
+      sw.addEventListener("controllerchange",reload);
+      const outcome=await requestWaitingActivation(target);
+      if(outcome==="activating"){
+        // Don't reload until the new worker owns this page.
+        if(!reloading)timer=setTimeout(()=>{cleanup();setRetrying(false);set(l("Close all Japanese app tabs and reopen to finish updating.|일본어 앱 탭을 모두 닫았다가 다시 열어 업데이트를 완료하세요.|Schließe alle Japanisch-App-Tabs und öffne die App erneut."));},10000);
+        return;
+      }
+      cleanup();
+      set(l("Close all other Japanese app tabs or installed windows, then reopen this app to update.|다른 일본어 앱 탭이나 설치된 앱 창을 모두 닫고 다시 여세요.|Schließe alle anderen Japanisch-App-Tabs oder App-Fenster und öffne die App erneut."));
+    }catch(e){cleanup();set(String(e))}
+    finally{if(!timer&&!reloading)setRetrying(false)}
   }
   return (
     <>
@@ -343,7 +375,7 @@ function Offline({ lang }: { lang: UiLanguage }) {
       <p role="status">{l(install==="controlled"?"Offline app shell active. Download the remaining files for full offline study.|오프라인 앱 셸 활성화. 완전한 오프라인 학습을 위해 나머지 파일을 다운로드하세요.|Offline-App-Shell aktiv. Lade die übrigen Dateien für vollständiges Offline-Lernen.":install==="prepared"?"Offline worker installed. Reload to activate.|오프라인 워커 설치됨. 새로고침하여 활성화하세요.|Offline-Worker installiert. Zum Aktivieren neu laden.":install==="installing"?"Offline content installation in progress.|오프라인 콘텐츠 설치 중.|Offline-Inhalte werden installiert.":install==="checking"?"Checking offline status…|오프라인 상태 확인 중…|Offline-Status wird geprüft…":install==="failed"?"Offline installation failed. Reconnect and reload to retry.|오프라인 설치 실패. 연결 후 새로고침하여 다시 시도하세요.|Offline-Installation fehlgeschlagen. Verbinde dich und lade neu.":"Offline installation not confirmed.|오프라인 설치 미확인.|Offline-Installation nicht bestätigt.")}</p>
       {inventory&&<div aria-live="polite"><progress aria-label={l("Cached offline files|저장된 오프라인 파일|Gespeicherte Offline-Dateien")} max={inventory.total} value={inventory.present}/><p>{inventory.present}/{inventory.total} {l("cached files|저장된 파일|gespeicherte Dateien")} · {Math.round(inventory.presentBytes/1048576)}/{Math.round(inventory.totalBytes/1048576)} MiB</p>{inventory.verified!==undefined&&<p>{inventory.verified}/{inventory.total} {l("last integrity check|최근 무결성 확인|Letzte Integritätsprüfung")}</p>}</div>}
       {storage.quota!==undefined&&storage.used!==undefined&&inventory&&storage.quota-storage.used<inventory.totalBytes-inventory.presentBytes+20*1048576&&<p role="alert">{l("Low browser storage. Export progress before freeing device space; do not clear this site's data.|브라우저 저장 공간 부족. 기기 공간을 확보하기 전에 진도를 내보내고 사이트 데이터는 삭제하지 마세요.|Wenig Browserspeicher. Exportiere den Fortschritt vor dem Freigeben von Gerätespeicher; lösche keine Website-Daten.")}</p>}
-      {waiting&&<p>{l("An update is downloaded. Finish your session, then close all Japanese app tabs and reopen the app to activate it.|업데이트 다운로드 완료. 학습을 마친 후 일본어 앱 탭을 모두 닫았다가 다시 여세요.|Ein Update ist heruntergeladen. Beende deine Sitzung, schließe alle Japanisch-App-Tabs und öffne die App erneut.")}</p>}
+      {waiting&&<p>{l("An update is ready. Save and finish open sessions before applying it.|업데이트 준비 완료. 진행 중인 학습을 저장하고 마친 후 적용하세요.|Ein Update ist bereit. Speichere und beende offene Sitzungen vor dem Anwenden.")}</p>}
       {storage.used!==undefined&&<p>{Math.round(storage.used/1048576)} MiB {l("browser storage used on this site|이 사이트의 브라우저 저장소 사용량|Browserspeicher für diese Website belegt")}{storage.persistent?" · "+l("Persistent|영구 저장|Dauerhaft"):""}</p>}
       {storage.persistent===false&&typeof navigator.storage?.persist==="function"&&<button type="button" disabled={requesting} onClick={()=>void preserveStorage()}>{l("Request persistent storage|영구 저장소 요청|Dauerhaften Speicher anfragen")}</button>}
       <button data-testid="check-installed" disabled={busy} onClick={()=>void check()}>
@@ -351,7 +383,8 @@ function Offline({ lang }: { lang: UiLanguage }) {
           ? l("Checking…|확인 중…|Wird geprüft…")
           : l("Verify offline files|오프라인 파일 확인|Offline-Dateien prüfen")}
       </button>
-      {install!=="controlled"&&<button disabled={retrying||install==="installing"} onClick={()=>void retry()}>{l("Retry installation|설치 다시 시도|Installation erneut versuchen")}</button>}
+      {typeof navigator.serviceWorker!=="undefined"&&<button disabled={retrying||busy||install==="installing"} onClick={()=>void retry()}>{install==="controlled"?l("Check for app update|앱 업데이트 확인|App-Update prüfen"):l("Retry installation|설치 다시 시도|Installation erneut versuchen")}</button>}
+      {waiting&&<button disabled={retrying||busy} onClick={()=>void applyUpdate()}>{l("Apply update|업데이트 적용|Update anwenden")}</button>}
       {install==="controlled"&&inventory?.cachedIndex&&!waiting&&<button data-testid="resume-offline-download" disabled={busy} onClick={()=>void check(true)}>{inventory.resumable&&inventory.present<inventory.total?l("Download / resume offline content|오프라인 콘텐츠 다운로드 / 계속|Offline-Inhalte laden / fortsetzen"):l("Repair missing or damaged files|누락 또는 손상 파일 복구|Fehlende oder beschädigte Dateien reparieren")}</button>}
       {busy&&<button onClick={()=>downloading.current?.abort()}>{l("Pause|일시 중지|Pausieren")}</button>}
       {inventory&&inventory.present===inventory.total&&inventory.verified===inventory.total&&install==="controlled"&&<p role="status">{l("Complete offline content verified.|전체 오프라인 콘텐츠 확인 완료.|Vollständige Offline-Inhalte geprüft.")}</p>}

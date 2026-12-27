@@ -263,7 +263,8 @@ test('Every grammar target explicitly classifies sentence/reading verification s
   }
 
   assert.ok(verifiedCount > 200, `Expected substantial verified links, got ${verifiedCount}`);
-  assert.equal(localExampleTargets, 420, 'All 420 grammar targets should provide dedicated grammar-local examples');
+  // R67 removed implied/generated examples; count only genuinely authored local examples.
+  assert.equal(localExampleTargets,32,'32 targets have authored local examples; remaining targets use linked material');
   assert.ok(contextualCount >= 0);
 });
 
@@ -359,7 +360,8 @@ test('Typed recall, Japanese dictation diffing, flexible scramble, and mixed ret
   ]) {
     assert.ok(
       item.provenance === 'bunsho_30_supplementary' ||
-        item.provenance === 'bunsho_31_supplementary',
+        item.provenance === 'bunsho_31_supplementary' ||
+        item.provenance === 'bunsho_r79_supplementary',
       `Unexpected provenance ${item.provenance}`
     );
   }

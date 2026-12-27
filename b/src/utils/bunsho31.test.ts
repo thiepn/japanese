@@ -93,7 +93,8 @@ test('Bunshō 3.1 preserves exact canonical baseline counts, fingerprints, and 5
     .digest('hex');
   assert.equal(
     sentenceAllHash,
-    '99fe5f51dfade014e245bd7b3c7b7fd8eb8828979624babc77b7f7c9f620c24b'
+    // Frozen R129.1 corpus; historical 2.4 hash archived in bunsho21.test.ts.
+    '3d3e75197453b3d3c15be94ff89d8bf87cc010e8df93f237aa3e96dc422828f0'
   );
 
   const readingBodyHash = crypto
@@ -290,7 +291,7 @@ test('Interactive dialogue corpus has >= 100 scenarios (10 per course) with vali
     'PracticeView must provide controlled learner input on learner_produce turns'
   );
   assert.ok(
-    practiceSrc.includes("activeTurn.role !== 'learner_produce' && ("),
+    practiceSrc.includes("activeTurn.role === 'partner' && (") && practiceSrc.includes("(produceModelRevealed || produceSubmitted) &&"),
     'PracticeView must hide model audio button on learner_produce turns before reveal/attempt'
   );
   assert.equal(

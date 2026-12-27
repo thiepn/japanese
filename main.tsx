@@ -3,6 +3,8 @@ import {registerOffline} from "./offlineInstall";
 import { applyAppearance, normalizeAppearance, resolvedMode, type Appearance } from "./Appearance";
 import { advanceAudioGeneration } from './b/src/utils/audio';
 import { Selection } from "./Selection";
+import {ErrorNotice,reportStudyError} from "./ErrorNotice";
+import {mergeProfile} from "./profileSafety";
 import { CompassPage, SharedBar, StudyReportProvider } from "./Study";
 import { MobileViewport, SkipToLearning } from "./MobileViewport";
 import "./b/src/workspace.css";
@@ -36,9 +38,7 @@ declare global {
 }
 const root = createRoot(document.getElementById("root")!);
 document.documentElement.dataset.unified = "true";
-window.addEventListener("storageError", (e) =>
-  window.alert((e as CustomEvent).detail),
-);
+window.addEventListener("storageError", (e) => reportStudyError((e as CustomEvent).detail));
 async function boot() {
   const store = await connect(),
     d = await db;
@@ -55,6 +55,7 @@ async function boot() {
   let budget = settings.dailyGoalMinutes;
   let lastWordBudget = wordSettings.dailyStudyMinutes;
   let lang: UiLanguage = previously?.uiLanguage ?? settings.locale;
+  if(!["en","ko","de"].includes(lang))lang="en";
   let theme = previously?.theme ?? settings.theme;
   if (!["light","dark","system"].includes(theme)) theme = "system";
   let appearance = normalizeAppearance(previously?.appearance);
@@ -87,13 +88,20 @@ async function boot() {
       };
     },
   };
-  const updateLanguage = (next: UiLanguage) => {
-    if (next === lang) return;
+  // Do not store a full stale profile every time a single preference changes.
+  async function persistProfile(patch:Partial<ReturnType<typeof profile>>,before?:Appearance){
+    const defaults=profile();
+    const tx=d.transaction("state","readwrite");
+    const saved=mergeProfile(await tx.store.get("profile"),defaults,patch,before);
+    await tx.store.put(saved,"profile");await tx.done;
+  }
+  const updateLanguage = (next: UiLanguage, persist=true) => {
+    if (!["en","ko","de"].includes(next)||next === lang) return;
     lang = next;
     document.documentElement.lang = lang;
     window.dispatchEvent(new Event("profilechange"));
     listeners.forEach((f) => f(profile()));
-    void d.put("state", profile(), "profile").catch(failure);
+    if(persist)void persistProfile({uiLanguage:lang,answerLanguage:profile().answerLanguage}).catch(failure);
   };
   let reduced = Boolean(previously?.reduced ?? settings.reducedMotion);
   document.documentElement.toggleAttribute("data-reduced", reduced);
@@ -111,6 +119,8 @@ async function boot() {
           : explanation(),
     }),
     async save(patch) {
+      const changes:Partial<ReturnType<typeof profile>>={};
+      let before:Appearance|undefined;
       if (patch.explanation) {
         const snap = store.B.load();
         store.B.save({
@@ -121,20 +131,25 @@ async function boot() {
           },
         });
         await store.flush();
+        changes.explanationLanguage=explanation();
+        changes.translationHidden=patch.explanation==="hidden";
         listeners.forEach((fn) => fn(profile()));
       }
       if (patch.reduced !== undefined) {
         reduced = patch.reduced;
+        Object.assign(changes,{reduced});
         document.documentElement.toggleAttribute("data-reduced", reduced);
       }
-      if (patch.voiceURI !== undefined) voiceURI = patch.voiceURI;
-      if (patch.voiceSpeed !== undefined)
-        voiceSpeed = patch.voiceSpeed || undefined;
-      if (patch.appearance) appearance = normalizeAppearance(patch.appearance);
-      if (patch.theme && ["light","dark","system"].includes(patch.theme)) theme=patch.theme;
+      if (patch.voiceURI !== undefined) {voiceURI=patch.voiceURI;Object.assign(changes,{voiceURI});}
+      if (patch.voiceSpeed !== undefined){voiceSpeed=patch.voiceSpeed||undefined;Object.assign(changes,{voiceSpeed});}
+      if (patch.appearance){
+        before=patch.theme==="system"?undefined:appearance;
+        appearance=normalizeAppearance(patch.appearance);changes.appearance=appearance;
+      }
+      if (patch.theme && ["light","dark","system"].includes(patch.theme)){theme=patch.theme;changes.theme=theme;}
       if (patch.appearance || patch.theme) applyAppearance(appearance, resolvedMode(theme));
-      if (patch.lang) updateLanguage(patch.lang);
-      await d.put("state", profile(), "profile");
+      if (patch.lang){updateLanguage(patch.lang,false);changes.uiLanguage=lang;changes.answerLanguage=profile().answerLanguage;}
+      if(Object.keys(changes).length)await persistProfile(changes,before);
       if (Object.keys(patch).some(k => k !== "appearance" && k !== "theme")) window.dispatchEvent(new Event("preferences"));
     },
     stop: () => audio.stop(),
@@ -170,7 +185,7 @@ async function boot() {
       budget = next;
       // Specialized preferences never replace the global interface choices.
       if (isWord && value.learningLanguage)
-        await d.put("state", profile(), "profile");
+        await persistProfile({answerLanguage:profile().answerLanguage});
       return result;
     };
   };
@@ -178,9 +193,8 @@ async function boot() {
   wrap(store.K, "savePreferences", "uiLanguage");
   const bSave = store.B.save;
   store.B.save = (state) => {
-    if (active === "b") updateLanguage(state.settings.uiLanguage ?? lang);
-    // Retained academy snapshots may be older than the global appearance.
-    return bSave({...state,settings:{...state.settings,theme:resolvedMode(theme)}});
+    // Retained academy snapshots may be older than the global profile.
+    return bSave({...state,settings:{...state.settings,theme:resolvedMode(theme),uiLanguage:lang}});
   };
   let voiceURI: string = previously?.voiceURI ?? "",
     voiceSpeed: number | undefined = previously?.voiceSpeed;
@@ -383,6 +397,7 @@ async function boot() {
     return (
       <StudyReportProvider>
         <MobileViewport/>
+        <ErrorNotice lang={lang}/>
         <SkipToLearning lang={lang}/>
         {
           <SharedBar
@@ -784,5 +799,5 @@ async function boot() {
 }
 boot().catch((error) => {
   console.error(error);
-  root.render(<pre>{String(error)}</pre>);
+  root.render(<main role="alert" style={{maxWidth:560,margin:"3rem auto",padding:"1rem"}}><h1>THIEPN Japanese</h1><p>Could not open the learning app. Reconnect and retry; do not clear your site data.</p><button type="button" style={{border:"1px solid currentColor",padding:"12px",borderRadius:8}} onClick={()=>location.reload()}>Reload app</button><details><summary>Technical details</summary><pre style={{whiteSpace:"pre-wrap",overflowWrap:"anywhere"}}>{String(error)}</pre></details></main>);
 });

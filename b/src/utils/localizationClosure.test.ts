@@ -82,15 +82,15 @@ test('All 10 on-demand KO and DE locale packs load cleanly to ready with 0 missi
     ko: {
       sentences: 5420,
       grammar: 532,
-      readings: 2288,
-      practice: 1232,
+      readings: 2309,
+      practice: 1252,
       assessments: 602,
     },
     de: {
       sentences: 5420,
       grammar: 532,
-      readings: 2288,
-      practice: 1232,
+      readings: 2309,
+      practice: 1252,
       assessments: 627,
     },
   };
@@ -153,7 +153,7 @@ test('Canonical 5,420 sentences and 420 grammar targets are completely localized
   }
 });
 
-test('All 260 readings, 1,140 blocks, 628 quiz questions, and 260 writing prompts have complete KO/DE localization with zero leakage', async () => {
+test('All 260 readings, 1,140 blocks, 649 quiz questions, and 260 writing prompts have complete KO/DE localization with zero leakage', async () => {
   await Promise.all([
     ensureLocalePackLoaded('ko', 'readings'),
     ensureLocalePackLoaded('de', 'readings'),
@@ -219,7 +219,7 @@ test('All 260 readings, 1,140 blocks, 628 quiz questions, and 260 writing prompt
   }
 
   assert.equal(blockCount, 1140);
-  assert.equal(questionCount, 628);
+  assert.equal(questionCount, 649);
 
   assert.equal(READING_PRODUCTION_LIST.length, 260);
   for (const rp of READING_PRODUCTION_LIST) {
@@ -248,7 +248,7 @@ test('All practice banks and 602 held-out assessment items are completely locali
     assert.equal(ov.optionsDe.length, d.comprehensionQuestion.options.length);
   }
 
-  assert.equal(INTERACTIVE_DIALOGUE_SCENARIOS.length, 100);
+  assert.equal(INTERACTIVE_DIALOGUE_SCENARIOS.length, 120);
   for (const sc of INTERACTIVE_DIALOGUE_SCENARIOS) {
     const ov = getInteractiveDialogueDeOverlay(sc.id);
     assert.ok(ov && ov.titleDe.trim().length > 0 && ov.settingDe.trim().length > 0, `Missing DE interactive dialogue ${sc.id}`);

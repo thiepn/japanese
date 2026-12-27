@@ -339,6 +339,7 @@ describe('Full-App Bug Audit Regression Suite', () => {
     speakJapaneseSentence('こんにちは', 1.0, undefined, undefined, (msg) => {
       audioErrKo = msg;
     });
+    await Promise.resolve(); // Audio generation wrapper delivers callbacks asynchronously.
     assert.match(audioErrKo, /음성 합성/);
 
     let audioErrDe = '';
@@ -353,6 +354,7 @@ describe('Full-App Bug Audit Regression Suite', () => {
       undefined,
       'de'
     );
+    await Promise.resolve();
     assert.match(audioErrDe, /Sprachsynthese/);
     setAudioUiLanguage('en');
 

@@ -3,7 +3,7 @@ export {parseOfflineIndex,offlineIndexPath} from './offlineCore';
 let registration:Promise<ServiceWorkerRegistration|undefined>|undefined;
 export function registerOffline(){
  if(!import.meta.env.PROD||!('serviceWorker' in navigator))return Promise.resolve(undefined);
- return registration??=navigator.serviceWorker.register('/sw.js').then(reg=>{
+ return registration??=navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(reg=>{
   delete document.documentElement.dataset.offlineInstallError;
   const watch=(worker:ServiceWorker|null)=>worker?.addEventListener('statechange',()=>{if(worker.state==='redundant'&&!reg.active)document.documentElement.dataset.offlineInstallError='true'});
   watch(reg.installing);reg.addEventListener('updatefound',()=>watch(reg.installing),{once:true});return reg;
