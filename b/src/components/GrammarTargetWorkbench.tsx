@@ -1,3 +1,5 @@
+import {AnswerComparison,FeedbackNote} from '../../../LessonFeedback';
+import {getClozeFeedbackR96} from '../data/clozeFeedbackR96';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   AlertTriangle,
@@ -992,7 +994,7 @@ export const GrammarTargetWorkbench: React.FC<GrammarTargetWorkbenchProps> = ({
               {isAnswered && (
                 <div
                   data-testid="gp-feedback"
-                  className={`p-3.5 rounded-xl border text-xs space-y-1 ${
+                  className={`p-3.5 rounded-xl border text-sm space-y-2 ${
                     isCorrect
                       ? 'bg-emerald-50/80 dark:bg-emerald-950/35 border-emerald-300 dark:border-emerald-800 text-emerald-950 dark:text-emerald-200'
                       : 'bg-rose-50/80 dark:bg-rose-950/35 border-rose-300 dark:border-rose-800 text-rose-950 dark:text-rose-200'
@@ -1011,6 +1013,8 @@ export const GrammarTargetWorkbench: React.FC<GrammarTargetWorkbenchProps> = ({
                           de: 'Nicht ganz — prüfe den Grammatikhinweis:',
                         })}
                   </div>
+                  <AnswerComparison lang={lang} response={gpOptions[picked]} model={gpOptions[gp.correctIndex]}/>
+                  {hintsUsed.current.has(gp.id)&&<p>{t3(lang,{en:'Hint used — assisted practice',ko:'힌트 사용 — 보조 연습',de:'Hinweis genutzt — unterstützte Übung'})}</p>}
                   {renderDualText(
                     gp.explanationEn,
                     gp.explanationKo,
@@ -1018,6 +1022,7 @@ export const GrammarTargetWorkbench: React.FC<GrammarTargetWorkbenchProps> = ({
                     'leading-relaxed',
                     'leading-relaxed opacity-90'
                   )}
+                  {!isCorrect&&<details className="r96-feedback-note"><summary>{t3(lang,{en:'Related common mistake',ko:'관련된 흔한 실수',de:'Verwandter häufiger Fehler'})}</summary><p lang="ja">{detail.commonMistake.incorrectJa} → {detail.commonMistake.correctedJa}</p>{renderDualText(detail.commonMistake.explanationEn,detail.commonMistake.explanationKo,deOverlay?.commonMistakeDe,'leading-relaxed','leading-relaxed')}</details>}
                 </div>
               )}
             </div>
@@ -1093,7 +1098,9 @@ export const GrammarTargetWorkbench: React.FC<GrammarTargetWorkbenchProps> = ({
                     })}
                   </div>
                   {answered && (
-                    <div className="text-xs text-stone-700 dark:text-slate-300">
+                    <div className="text-sm text-stone-700 dark:text-slate-300 space-y-2">
+                      <AnswerComparison lang={lang} japanese response={cloze.beforeBlank+cloze.options[picked]+cloze.afterBlank} model={cloze.beforeBlank+cloze.options[cloze.correctIndex]+cloze.afterBlank}/>
+                      {getClozeFeedbackR96(cloze.id,lang)&&<FeedbackNote lang={lang} title={["Why this fits","이 답이 알맞은 이유","Warum diese Lösung passt"]}>{getClozeFeedbackR96(cloze.id,lang)}</FeedbackNote>}
                       <strong
                         className={
                           isRight

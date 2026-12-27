@@ -1682,9 +1682,9 @@ export const StudySessionView: React.FC = () => {
               <div className="space-y-4 border-t border-[#E5E1D9] pt-4 dark:border-[#2C313E]">
                 <div
                   className={`rounded-lg p-4 ${
-                    evalResult.status === 'correct' && !answerWasLeakedOnCard
+                    responseOutcome() === 'correct' && !evalResult.requiresSelfAssess
                       ? 'bg-[#2E7D5B]/10 text-[#1C1B19] dark:text-[#F2F0EC]'
-                      : evalResult.status === 'uncertain' || evalResult.status === 'wrong-form-right-lexeme'
+                      : evalResult.requiresSelfAssess || responseOutcome() === 'assisted'
                         ? 'bg-[#B57A1A]/12 text-[#1C1B19] dark:text-[#F2F0EC]'
                         : 'bg-[#C83E2B]/10 text-[#1C1B19] dark:text-[#F2F0EC]'
                   }`}
@@ -1697,9 +1697,11 @@ export const StudySessionView: React.FC = () => {
                         ? evalResult.feedbackDe || evalResult.feedbackEn
                         : evalResult.feedbackEn}
                   </div>
-                  <p className="mt-1.5 text-xs text-[#5C5952] dark:text-[#A4A9B4]">
-                    {isKo ? current.explanationKo : current.explanationEn}
-                  </p>
+                  {responseOutcome()==='assisted'&&<p className="mt-1.5 text-sm">{l('Assisted response · not independent recall','보조 응답 · 독립 회상 아님','Unterstützte Antwort · kein unabhängiger Abruf')}</p>}
+                  {evalResult.requiresSelfAssess&&<p className="mt-1.5 text-sm">{l('Compare with the reference before rating; automatic grading is inconclusive.','평가하기 전에 기준 답안과 비교하세요. 자동 채점으로 확정할 수 없습니다.','Vergleiche vor der Bewertung mit der Lösung; die automatische Prüfung ist nicht eindeutig.')}</p>}
+                  {(current.entityType!=='lexeme'||current.family==='sentence-cloze-typed')&&<p className="mt-1.5 text-sm text-[#5C5952] dark:text-[#A4A9B4]">
+                    {isKo ? current.explanationKo : lang==='de'?'EN · '+current.explanationEn:current.explanationEn}
+                  </p>}
                   {isRecentLeakage && (
                     <p className="mt-1.5 text-xs font-medium text-[#27496D] dark:text-[#6B9FD4]">
                       {t.study.leakageNotice}
@@ -1764,7 +1766,7 @@ export const StudySessionView: React.FC = () => {
                     )}
                 </div>
 
-                <ReviewAnswerDetails item={current} answer={selectedOptionId?current.options?.find(o=>o.id===selectedOptionId)?.label||"":typedInput} lang={lang} entry={current.entityType==='lexeme'?getLexemeById(current.entityId):undefined} kanji={current.entityType==='kanji'?contentService.kanjiById.get(current.entityId)||contentService.kanjiByLiteral.get(current.entityId):undefined}/>
+                <ReviewAnswerDetails item={current} matched={evalResult.status==='correct'?evalResult.matchedAnswer:undefined} confused={evalResult.confusedWithEntityId?getLexemeById(evalResult.confusedWithEntityId):undefined} answer={selectedOptionId?current.options?.find(o=>o.id===selectedOptionId)?.label||"":typedInput} lang={lang} entry={current.entityType==='lexeme'?getLexemeById(current.entityId):undefined} kanji={current.entityType==='kanji'?contentService.kanjiById.get(current.entityId)||contentService.kanjiByLiteral.get(current.entityId):undefined}/>
                 {/* Post-Reveal Rotating Example Context Switcher */}
                 {current.entityType === 'lexeme' && (() => {
                   const source = getLexemeById(current.entityId);

@@ -1,3 +1,5 @@
+import {AnswerComparison,FeedbackNote} from '../../../LessonFeedback';
+import {getClozeFeedbackR96} from '../data/clozeFeedbackR96';
 import {useDisclosure,AssistanceNotice} from '../../../disclosure';
 import {LessonMeter,ReturnToPlan} from "../../../Learning"
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -486,7 +488,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
       sessionHistoryRef.current = [];
       resetCardInteractiveStates();
       if(launchConfig.resumeSessionId)sessionIdRef.current=launchConfig.resumeSessionId;
-      setAttemptNumber(Math.max(1,launchConfig.resumeAttemptNumber??1));
+      setAttemptNumber(Math.max(1,launchConfig.resumeAttemptNumber??1)+(launchConfig.resumeAssistedReasons?.includes("model-shown")?1:0));
       if(launchConfig.resumeQuestionSeed)setActiveFormatSeed(launchConfig.resumeQuestionSeed);
       setLockedPromptLang(launchConfig.resumePromptLanguage??null);
       setListeningScriptRevealed(Boolean(launchConfig.resumeTranscriptRevealed||launchConfig.resumeAssistedReasons?.includes("transcript-revealed")));
@@ -2447,13 +2449,14 @@ export const StudyView: React.FC<StudyViewProps> = ({
                     value={typedInput}
                     onValueChange={(nextVal) => {
                       setTypedInput(nextVal);
-                      if (typedResult) setTypedResult(null);
+                      if (typedResult) {setTypedResult(null);setAttemptNumber(n=>n+1);}
                     }}
                     onKeyDown={(e) => {
-                      if (e.key === 'Enter' && isSafeToSubmitOnEnter(e) && e.currentTarget.value.trim()) {
+                      if (e.key === 'Enter' && isSafeToSubmitOnEnter(e) && e.currentTarget.value.trim() && !typedResult) {
                         if(productionReview){setTypedInput(e.currentTarget.value);handleRevealAnswer();return;}
                         const res = evaluateTypedRecall(e.currentTarget.value, currentSentence, lang);
                         setTypedResult(res);
+                        setActiveAssistanceReasons(prev=>prev.includes("model-shown")?prev:[...prev,"model-shown"]);
                         playJapaneseChime(res.outcome === 'correct' ? 'good' : 'again', appState.settings.soundEffectsEnabled);
                         onRecordPracticeActivity?.({
                           id: buildStableAttemptId('tr', sessionIdRef.current, `${currentIndex}-${currentSentence.id}`, attemptNumber),
@@ -2463,7 +2466,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
                           unitId: currentSentence.unitId,
                           itemId: currentSentence.id,
                           outcomes: { [res.outcome]: 1 },
-                          assistedCount: activeHintUsed ? 1 : 0,
+                          assistedCount: activeHintUsed || attemptNumber > 1 || activeAssistanceReasons.includes("model-shown") ? 1 : 0,
                           totalItems: 1,
                         });
                       }
@@ -2480,11 +2483,12 @@ export const StudyView: React.FC<StudyViewProps> = ({
                     <button
                       type="button"
                       data-testid="typed-recall-check"
-                      disabled={!typedInput.trim()}
+                      disabled={!typedInput.trim()||Boolean(typedResult)}
                       onClick={() => {
                         if(productionReview){handleRevealAnswer();return;}
                         const res = evaluateTypedRecall(typedInput, currentSentence, lang);
                         setTypedResult(res);
+                        setActiveAssistanceReasons(prev=>prev.includes("model-shown")?prev:[...prev,"model-shown"]);
                         playJapaneseChime(res.outcome === 'correct' ? 'good' : 'again', appState.settings.soundEffectsEnabled);
                         onRecordPracticeActivity?.({
                           id: buildStableAttemptId('tr', sessionIdRef.current, `${currentIndex}-${currentSentence.id}`, attemptNumber),
@@ -2494,7 +2498,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
                           unitId: currentSentence.unitId,
                           itemId: currentSentence.id,
                           outcomes: { [res.outcome]: 1 },
-                          assistedCount: activeHintUsed ? 1 : 0,
+                          assistedCount: activeHintUsed || attemptNumber > 1 || activeAssistanceReasons.includes("model-shown") ? 1 : 0,
                           totalItems: 1,
                         });
                       }}
@@ -2532,16 +2536,14 @@ export const StudyView: React.FC<StudyViewProps> = ({
                         <span className={`px-2 py-0.5 rounded font-semibold ${getOutcomeBadgeStyle(typedResult.outcome)}`}>
                           {getOutcomeLabel(typedResult.outcome, lang)}
                         </span>
-                        {activeHintUsed && (
+                        {(activeHintUsed || attemptNumber > 1) && (
                           <span className="text-amber-700 dark:text-amber-400 font-semibold">
-                            {t3(lang, 'Assisted', '힌트 사용됨', 'Mit Hilfe')}
+                            {t3(lang, 'Assisted', '보조 연습', 'Mit Hilfe')}
                           </span>
                         )}
                       </div>
-                      <div className="font-jp font-bold text-stone-900 dark:text-white">
-                        {currentSentence.japanese} ({currentSentence.readingKana})
-                      </div>
-                      <p className="text-stone-600 dark:text-slate-300">{typedResult.feedback}</p>
+                      <AnswerComparison lang={lang} response={typedInput} model={currentSentence.japanese} reading={currentSentence.readingKana} matched={typedResult.matchedAnswer} japanese/>
+                      <p className="text-sm text-stone-600 dark:text-slate-300">{typedResult.feedback}</p>
                     </div>
                   )}
                 </div>
@@ -2593,9 +2595,10 @@ export const StudyView: React.FC<StudyViewProps> = ({
                         const res = evaluateJapaneseDictation(e.currentTarget.value, currentSentence, {
                           uiLanguage: lang,
                           strictKanji: dictationStrictKanji,
-                          transcriptRevealed: listeningScriptRevealed || attemptNumber > 1,
+                          transcriptRevealed: listeningScriptRevealed || attemptNumber > 1 || activeAssistanceReasons.includes("model-shown"),
                         });
                         setDictationResult(res);
+                        setActiveAssistanceReasons(prev=>prev.includes("model-shown")?prev:[...prev,"model-shown"]);
                         playJapaneseChime(res.outcome === 'correct' ? 'good' : 'again', appState.settings.soundEffectsEnabled);
                         onRecordPracticeActivity?.({
                           id: buildStableAttemptId('dict', sessionIdRef.current, `${currentIndex}-${currentSentence.id}`, attemptNumber),
@@ -2605,7 +2608,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
                           unitId: currentSentence.unitId,
                           itemId: currentSentence.id,
                           outcomes: { [res.outcome]: 1 },
-                          assistedCount: listeningScriptRevealed || attemptNumber > 1 ? 1 : 0,
+                          assistedCount: listeningScriptRevealed || attemptNumber > 1 || activeAssistanceReasons.includes("model-shown") ? 1 : 0,
                           totalItems: 1,
                         });
                       }
@@ -2629,9 +2632,10 @@ export const StudyView: React.FC<StudyViewProps> = ({
                         const res = evaluateJapaneseDictation(typedInput, currentSentence, {
                           uiLanguage: lang,
                           strictKanji: dictationStrictKanji,
-                          transcriptRevealed: listeningScriptRevealed || attemptNumber > 1,
+                          transcriptRevealed: listeningScriptRevealed || attemptNumber > 1 || activeAssistanceReasons.includes("model-shown"),
                         });
                         setDictationResult(res);
+                        setActiveAssistanceReasons(prev=>prev.includes("model-shown")?prev:[...prev,"model-shown"]);
                         playJapaneseChime(res.outcome === 'correct' ? 'good' : 'again', appState.settings.soundEffectsEnabled);
                         onRecordPracticeActivity?.({
                           id: buildStableAttemptId('dict', sessionIdRef.current, `${currentIndex}-${currentSentence.id}`, attemptNumber),
@@ -2641,7 +2645,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
                           unitId: currentSentence.unitId,
                           itemId: currentSentence.id,
                           outcomes: { [res.outcome]: 1 },
-                          assistedCount: listeningScriptRevealed || attemptNumber > 1 ? 1 : 0,
+                          assistedCount: listeningScriptRevealed || attemptNumber > 1 || activeAssistanceReasons.includes("model-shown") ? 1 : 0,
                           totalItems: 1,
                         });
                       }}
@@ -2705,9 +2709,8 @@ export const StudyView: React.FC<StudyViewProps> = ({
                           </span>
                         ))}
                       </div>
-                      <div className="text-stone-600 dark:text-slate-300">
-                        {currentSentence.japanese} ({currentSentence.readingKana})
-                      </div>
+                      <AnswerComparison lang={lang} response={typedInput} model={currentSentence.japanese} reading={currentSentence.readingKana} matched={dictationResult.matchedAnswer} japanese/>
+                      <p className="text-sm">{dictationResult.feedback}</p>
                     </div>
                   )}
                 </div>
@@ -2747,7 +2750,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
                               unitId: currentSentence.unitId,
                               itemId: currentSentence.id,
                               outcomes: { [isCorrect ? 'correct' : 'incorrect']: 1 },
-                              assistedCount: listeningScriptRevealed || attemptNumber > 1 ? 1 : 0,
+                              assistedCount: listeningScriptRevealed || attemptNumber > 1 || activeAssistanceReasons.includes("model-shown") ? 1 : 0,
                               totalItems: 1,
                             });
                           }}
@@ -2844,6 +2847,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
                                   onClick={() => {
                                     setLockedPromptLang(null);
                                     setTypedInput('');
+                                    if(typedResult)setAttemptNumber(n=>n+1);
                                     setTypedResult(null);
                                   }}
                                   className="px-2 py-0.5 rounded-md bg-amber-200/80 dark:bg-amber-900 text-amber-950 dark:text-amber-100 font-semibold cursor-pointer"
@@ -2861,10 +2865,10 @@ export const StudyView: React.FC<StudyViewProps> = ({
                                   setLockedPromptLang(lang);
                                 }
                                 setTypedInput(nextVal);
-                                if (typedResult) setTypedResult(null);
+                                if (typedResult) {setTypedResult(null);setAttemptNumber(n=>n+1);}
                               }}
                               onKeyDown={(e) => {
-                                if (e.key === 'Enter' && isSafeToSubmitOnEnter(e)) {
+                                if (e.key === 'Enter' && isSafeToSubmitOnEnter(e) && !typedResult && e.currentTarget.value.trim()) {
                                   const res = evaluateTypedRecall(
                                     e.currentTarget.value,
                                     currentSentence,
@@ -2872,6 +2876,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
                                   );
                                   setLockedPromptLang(effectivePromptLang);
                                   setTypedResult(res);
+                        setActiveAssistanceReasons(prev=>prev.includes("model-shown")?prev:[...prev,"model-shown"]);
                                   onRecordPracticeActivity?.({
                                     id: buildStableAttemptId('bidir-ja', sessionIdRef.current, `${currentIndex}-${currentSentence.id}`, attemptNumber),
                                     format: 'bidirectional_translation',
@@ -2880,7 +2885,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
                                     unitId: currentSentence.unitId,
                                     itemId: currentSentence.id,
                                     outcomes: { [res.outcome]: 1 },
-                                    assistedCount: 0,
+                                    assistedCount: attemptNumber > 1 || activeAssistanceReasons.includes("model-shown") ? 1 : 0,
                                     totalItems: 1,
                                   });
                                 }
@@ -2895,6 +2900,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
                             />
                             <button
                               type="button"
+                              disabled={!typedInput.trim()||Boolean(typedResult)}
                               onClick={() => {
                                 const res = evaluateTypedRecall(
                                   typedInput,
@@ -2903,6 +2909,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
                                 );
                                 setLockedPromptLang(effectivePromptLang);
                                 setTypedResult(res);
+                        setActiveAssistanceReasons(prev=>prev.includes("model-shown")?prev:[...prev,"model-shown"]);
                                 onRecordPracticeActivity?.({
                                   id: buildStableAttemptId('bidir-ja', sessionIdRef.current, `${currentIndex}-${currentSentence.id}`, attemptNumber),
                                   format: 'bidirectional_translation',
@@ -2911,7 +2918,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
                                   unitId: currentSentence.unitId,
                                   itemId: currentSentence.id,
                                   outcomes: { [res.outcome]: 1 },
-                                  assistedCount: 0,
+                                  assistedCount: attemptNumber > 1 || activeAssistanceReasons.includes("model-shown") ? 1 : 0,
                                   totalItems: 1,
                                 });
                               }}
@@ -2924,8 +2931,8 @@ export const StudyView: React.FC<StudyViewProps> = ({
                                 <span className={`px-2 py-0.5 rounded font-semibold ${getOutcomeBadgeStyle(typedResult.outcome)}`}>
                                   {getOutcomeLabel(typedResult.outcome, lang)}
                                 </span>
-                                <div className="font-jp font-bold">{currentSentence.japanese}</div>
-                                <div className="text-stone-600 dark:text-slate-300">{typedResult.feedback}</div>
+                                <AnswerComparison lang={lang} response={typedInput} model={currentSentence.japanese} reading={currentSentence.readingKana} matched={typedResult.matchedAnswer} japanese/>
+                                <div className="text-sm text-stone-600 dark:text-slate-300">{typedResult.feedback}</div>
                               </div>
                             )}
                           </>
@@ -2957,7 +2964,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
                                   unitId: currentSentence.unitId,
                                   itemId: currentSentence.id,
                                   outcomes: { [isCorrect ? 'correct' : 'incorrect']: 1 },
-                                  assistedCount: 0,
+                                  assistedCount: attemptNumber > 1 || activeAssistanceReasons.includes("model-shown") ? 1 : 0,
                                   totalItems: 1,
                                 });
                               }}
@@ -3041,7 +3048,10 @@ export const StudyView: React.FC<StudyViewProps> = ({
                     })}
                   </div>
                   {grammarClozeChoice !== null && (
-                    <div lang={lang} className="p-3 rounded-xl bg-[#F6F1E6] dark:bg-slate-900 text-xs text-stone-700 dark:text-slate-300">
+                    <div lang={lang} className="w-full p-3 rounded-xl bg-[#F6F1E6] dark:bg-slate-900 text-sm text-left text-stone-700 dark:text-slate-300 space-y-2">
+                      <strong role="status">{grammarClozeChoice===activeGrammarClozeItem.correctIndex?t3(lang,'Correct for this context','이 문맥에 맞는 답안','Für diesen Kontext richtig'):t3(lang,'Compare the expected completion','기대 답안과 비교','Vergleiche die erwartete Ergänzung')}</strong>
+                      <AnswerComparison lang={lang} japanese response={activeGrammarClozeItem.beforeBlank+activeGrammarClozeItem.options[grammarClozeChoice]+activeGrammarClozeItem.afterBlank} model={activeGrammarClozeItem.beforeBlank+activeGrammarClozeItem.options[activeGrammarClozeItem.correctIndex]+activeGrammarClozeItem.afterBlank}/>
+                      {getClozeFeedbackR96(activeGrammarClozeItem.id,lang)&&<FeedbackNote lang={lang} title={["Why this fits","이 답이 알맞은 이유","Warum diese Lösung passt"]}>{getClozeFeedbackR96(activeGrammarClozeItem.id,lang)}</FeedbackNote>}
                       {t3(
                         lang,
                         activeGrammarClozeItem.explanationEn,
@@ -3076,10 +3086,10 @@ export const StudyView: React.FC<StudyViewProps> = ({
                     value={typedInput}
                     onValueChange={(nextVal) => {
                       setTypedInput(nextVal);
-                      if (typedResult) setTypedResult(null);
+                      if (typedResult) {setTypedResult(null);setAttemptNumber(n=>n+1);}
                     }}
                     onKeyDown={(e) => {
-                      if (e.key === 'Enter' && isSafeToSubmitOnEnter(e)) {
+                      if (e.key === 'Enter' && isSafeToSubmitOnEnter(e) && !typedResult && e.currentTarget.value.trim()) {
                         const res = evaluateJapaneseResponse({
                           userInput: e.currentTarget.value,
                           expectedAnswers: activeTransformItem.expectedAnswers,
@@ -3087,6 +3097,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
                           uiLanguage: lang,
                         });
                         setTypedResult(res);
+                        setActiveAssistanceReasons(prev=>prev.includes("model-shown")?prev:[...prev,"model-shown"]);
                         onRecordPracticeActivity?.({
                           id: buildStableAttemptId('trans', sessionIdRef.current, `${currentIndex}-${activeTransformItem.id}`, attemptNumber),
                           format: 'sentence_transformation',
@@ -3094,7 +3105,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
                           level: activeTransformItem.level,
                           itemId: activeTransformItem.id,
                           outcomes: { [res.outcome]: 1 },
-                          assistedCount: 0,
+                          assistedCount: attemptNumber > 1 || activeAssistanceReasons.includes("model-shown") ? 1 : 0,
                           totalItems: 1,
                         });
                       }
@@ -3109,6 +3120,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
                   />
                   <button
                     type="button"
+                    disabled={!typedInput.trim()||Boolean(typedResult)}
                     onClick={() => {
                       const res = evaluateJapaneseResponse({
                         userInput: typedInput,
@@ -3117,6 +3129,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
                         uiLanguage: lang,
                       });
                       setTypedResult(res);
+                        setActiveAssistanceReasons(prev=>prev.includes("model-shown")?prev:[...prev,"model-shown"]);
                       onRecordPracticeActivity?.({
                         id: buildStableAttemptId('trans', sessionIdRef.current, `${currentIndex}-${activeTransformItem.id}`, attemptNumber),
                         format: 'sentence_transformation',
@@ -3124,7 +3137,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
                         level: activeTransformItem.level,
                         itemId: activeTransformItem.id,
                         outcomes: { [res.outcome]: 1 },
-                        assistedCount: 0,
+                        assistedCount: attemptNumber > 1 || activeAssistanceReasons.includes("model-shown") ? 1 : 0,
                         totalItems: 1,
                       });
                     }}
@@ -3137,7 +3150,8 @@ export const StudyView: React.FC<StudyViewProps> = ({
                       <span className={`px-2 py-0.5 rounded font-semibold ${getOutcomeBadgeStyle(typedResult.outcome)}`}>
                         {getOutcomeLabel(typedResult.outcome, lang)}
                       </span>
-                      <div className="font-jp font-bold">{activeTransformItem.expectedAnswers[0]}</div>
+                      <AnswerComparison lang={lang} response={typedInput} model={activeTransformItem.expectedAnswers[0]} matched={typedResult.matchedAnswer} japanese/>
+                      <p className="text-sm">{typedResult.feedback}</p>
                       <div lang={lang} className="text-stone-600 dark:text-slate-300">
                         {t3(
                           lang,

@@ -1,0 +1,9 @@
+.r96-answer-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;text-align:left;color:var(--ink);font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.r96-answer-comparison>div{display:grid;align-content:start;gap:5px;padding:10px;border-radius:10px;border:1px solid var(--stroke);background:var(--card);min-width:0}
+.r96-answer-comparison>div:nth-child(2){border-color:var(--appearance-accent,var(--vermilion))}
+.r96-answer-comparison span,.r96-answer-comparison small{color:var(--muted);font-size:14px}
+.r96-answer-comparison strong{font-size:16px;white-space:pre-wrap}
+.r96-feedback-wide{grid-column:1/-1;margin:0}
+.r96-feedback-note{display:grid;gap:5px;text-align:left;border-left:3px solid var(--appearance-accent,var(--vermilion));padding:8px 10px;margin-top:8px;background:var(--paper);color:var(--ink);border-radius:0 8px 8px 0;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+.r96-feedback-note>strong{font-size:14px}
+@media(max-width:520px){.r96-answer-comparison{grid-template-columns:1fr}}

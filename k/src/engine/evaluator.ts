@@ -189,6 +189,7 @@ export function evaluateAnswer(
           status: 'incorrect',
           feedbackEn: 'Please write the reading in Hiragana.',
           feedbackKo: '읽기를 히라가나로 입력해 주세요.',
+        feedbackDe: 'Schreibe die Lesung in Hiragana.',
           suggestedRating: 'Again',
           requiresSelfAssess: false,
         };
@@ -198,6 +199,7 @@ export function evaluateAnswer(
           status: 'incorrect',
           feedbackEn: 'Please write the reading in Katakana.',
           feedbackKo: '읽기를 가타카나로 입력해 주세요.',
+        feedbackDe: 'Schreibe die Lesung in Katakana.',
           suggestedRating: 'Again',
           requiresSelfAssess: false,
         };
@@ -207,6 +209,7 @@ export function evaluateAnswer(
         matchedAnswer: cleanSub,
         feedbackEn: hintDisclosedAnswer ? 'Reading matched (hint disclosed answer).' : 'Accurate Japanese reading!',
         feedbackKo: hintDisclosedAnswer ? '독음이 일치합니다 (정답 공개 힌트 사용).' : '정확한 일본어 독음입니다!',
+        feedbackDe: hintDisclosedAnswer ? 'Lesung stimmt (Lösungshinweis genutzt).' : 'Lesung stimmt!',
         suggestedRating: hintDisclosedAnswer ? 'Again' : 'Good',
         requiresSelfAssess: false,
       };
@@ -218,6 +221,7 @@ export function evaluateAnswer(
         status: 'incorrect',
         feedbackEn: `Check kana script (Hiragana vs Katakana). Expected: ${accepted[0]}`,
         feedbackKo: `가나 문자 종류(히라가나/가타카나)를 확인하세요. 정답: ${accepted[0]}`,
+        feedbackDe: `Prüfe Hiragana und Katakana. Erwartet: ${accepted[0]}`,
         suggestedRating: 'Again',
         requiresSelfAssess: false,
       };
@@ -227,6 +231,7 @@ export function evaluateAnswer(
         status: 'incorrect',
         feedbackEn: `Watch dakuten/handakuten voicing marks (゛/゜). Expected: ${accepted[0]}`,
         feedbackKo: `탁음·반탁음(゛/゜) 표기를 확인하세요. 정답: ${accepted[0]}`,
+        feedbackDe: `Prüfe die Stimmhaftigkeit (゛/゜). Erwartet: ${accepted[0]}`,
         suggestedRating: 'Again',
         requiresSelfAssess: false,
       };
@@ -236,6 +241,7 @@ export function evaluateAnswer(
         status: 'incorrect',
         feedbackEn: `Watch small kana (ゃ/ゅ/ょ/っ). Expected: ${accepted[0]}`,
         feedbackKo: `작은 가나(요음·촉음) 표기를 확인하세요. 정답: ${accepted[0]}`,
+        feedbackDe: `Prüfe kleine Kana (ゃ/ゅ/ょ/っ). Erwartet: ${accepted[0]}`,
         suggestedRating: 'Again',
         requiresSelfAssess: false,
       };
@@ -245,6 +251,7 @@ export function evaluateAnswer(
         status: 'incorrect',
         feedbackEn: `Check long vowel or double-consonant length. Expected: ${accepted[0]}`,
         feedbackKo: `장모음 또는 촉음 길이를 확인하세요. 정답: ${accepted[0]}`,
+        feedbackDe: `Prüfe lange Vokale und Doppelkonsonanten. Erwartet: ${accepted[0]}`,
         suggestedRating: 'Again',
         requiresSelfAssess: false,
       };
@@ -254,6 +261,7 @@ export function evaluateAnswer(
       status: 'incorrect',
       feedbackEn: `Expected reading: ${accepted.join(' / ')}`,
       feedbackKo: `정답 독음: ${accepted.join(' / ')}`,
+        feedbackDe: `Erwartete Lesung: ${accepted.join(' / ')}`,
       suggestedRating: 'Again',
       requiresSelfAssess: false,
     };
@@ -277,6 +285,7 @@ export function evaluateAnswer(
         matchedAnswer: cleanSub,
         feedbackEn: hintDisclosedAnswer ? 'Matched expected form (answer disclosed by hint).' : 'Accurate Japanese recall!',
         feedbackKo: hintDisclosedAnswer ? '정답과 일치합니다 (힌트 공개).' : '정확한 일본어 회상입니다!',
+        feedbackDe: hintDisclosedAnswer ? 'Form stimmt (Lösungshinweis genutzt).' : 'Japanische Form stimmt!',
         suggestedRating: hintDisclosedAnswer ? 'Again' : 'Good',
         requiresSelfAssess: false,
       };
@@ -292,6 +301,7 @@ export function evaluateAnswer(
           matchedAnswer: matchedLemma.lemma,
           feedbackEn: `Right lexeme (${matchedLemma.lemma}), but this prompt asked for the dictionary form rather than an inflected form (${matchedLemma.reasons[0]}).`,
           feedbackKo: `맞는 어휘(${matchedLemma.lemma})이지만 활용형이 아닌 기본형(사전형)을 입력해야 합니다.`,
+        feedbackDe: `Richtiges Wort (${matchedLemma.lemma}), aber gefragt ist die Wörterbuchform statt einer flektierten Form.`,
           suggestedRating: 'Hard',
           requiresSelfAssess: false,
         };
@@ -307,6 +317,7 @@ export function evaluateAnswer(
           status: 'incorrect',
           feedbackEn: `Close kana spelling, but check ${diag.replace(/-/g, ' ')}. Expected: ${exercise.expectedAnswers[0]}`,
           feedbackKo: `가나 표기가 미세하게 다릅니다(${diag}). 정답: ${exercise.expectedAnswers[0]}`,
+        feedbackDe: `Ähnliche Kana-Schreibweise. Prüfe ${diag==='dakuten-handakuten'?'Stimmhaftigkeit (゛/゜)':diag==='small-kana'?'kleine Kana (ゃ/ゅ/ょ/っ)':'Vokal- und Konsonantenlänge'}. Erwartet: ${exercise.expectedAnswers[0]}`,
           suggestedRating: 'Again',
           requiresSelfAssess: false,
         };
@@ -317,6 +328,7 @@ export function evaluateAnswer(
       status: 'incorrect',
       feedbackEn: `Expected: ${exercise.expectedAnswers[0]}${primaryRead && primaryRead !== exercise.expectedAnswers[0] ? ` (${primaryRead})` : ''}`,
       feedbackKo: `정답: ${exercise.expectedAnswers[0]}${primaryRead && primaryRead !== exercise.expectedAnswers[0] ? ` (${primaryRead})` : ''}`,
+        feedbackDe: `Erwartet: ${exercise.expectedAnswers[0]}${primaryRead && primaryRead !== exercise.expectedAnswers[0] ? ` (${primaryRead})` : ''}`,
       suggestedRating: 'Again',
       requiresSelfAssess: false,
     };
