@@ -299,6 +299,7 @@ function Offline({ lang }: { lang: UiLanguage }) {
   const [inventory,setInventory]=useState<OfflineInventory>();
   const [retrying,setRetrying]=useState(false);
   const scanning=useRef(false);
+  const downloading=useRef<AbortController|null>(null);
   const readStorage=async()=>{
     try{const estimate=await navigator.storage?.estimate();const persistent=await navigator.storage?.persisted();setStorage({used:estimate?.usage,quota:estimate?.quota,persistent});}catch{}
   };
@@ -307,11 +308,11 @@ function Offline({ lang }: { lang: UiLanguage }) {
     const observe=()=>{if(!active)return;setWaiting(Boolean(reg?.waiting&&reg.active));setInstall(navigator.serviceWorker?.controller?"controlled":document.documentElement.dataset.offlineInstallError?"failed":reg?.active?"prepared":reg?.installing||reg?.waiting?"installing":"unavailable");};
     const worker=navigator.serviceWorker;
     const bind=async()=>{try{reg=await worker?.getRegistration();if(!active)return;observe();}catch{if(active)setInstall("unavailable")}};
-    const scan=async()=>{if(scanning.current)return;scanning.current=true;try{const value=await inspectOffline();if(active)setInventory(old=>old?.verified!==undefined&&old.present===value.present&&old.total===value.total&&old.totalBytes===value.totalBytes?{...value,verified:old.verified}:value);}catch{}finally{scanning.current=false}};
+    const scan=async()=>{if(scanning.current)return;scanning.current=true;try{const value=await inspectOffline();if(active)setInventory(old=>old?.verified!==undefined&&old.release===value.release&&old.present===value.present&&old.total===value.total&&old.totalBytes===value.totalBytes?{...value,verified:old.verified}:value);}catch{}finally{scanning.current=false}};
     void bind();void readStorage();void scan();
     const timer=setInterval(()=>{if(active){void bind();void scan()}},3000);
     worker?.addEventListener("controllerchange",observe);
-    return()=>{active=false;clearInterval(timer);worker?.removeEventListener("controllerchange",observe)};
+    return()=>{active=false;downloading.current?.abort();clearInterval(timer);worker?.removeEventListener("controllerchange",observe)};
   },[]);
   async function preserveStorage(){
     if(requesting)return;setRequesting(true);
@@ -319,14 +320,16 @@ function Offline({ lang }: { lang: UiLanguage }) {
     finally{setRequesting(false)}
   }
   async function check(repair=false) {
-    start(true);scanning.current=true;
+    if(downloading.current)return;
+    const controller=new AbortController();downloading.current=controller;
+    start(true);scanning.current=true;set("");
     try {
-      const value=await inspectOffline(true,repair,setInventory);
+      const value=await inspectOffline(true,repair,setInventory,controller.signal);
       setInventory(value);
-      set(value.verified+" / "+value.total+" "+l("offline files verified|오프라인 파일 확인 완료|Offline-Dateien geprüft"));
+      set(value.cancelled?l("Paused. Saved files are retained.|일시 중지됨. 저장된 파일은 유지됩니다.|Pausiert. Gespeicherte Dateien bleiben erhalten."):value.failed?l("Some files could not be retrieved. Resume when connected.|일부 파일을 가져오지 못했습니다. 연결 후 계속하세요.|Einige Dateien konnten nicht geladen werden. Bei Verbindung fortsetzen."):value.verified===value.total?l("All offline files verified.|모든 오프라인 파일 확인 완료.|Alle Offline-Dateien geprüft."):value.verified+" / "+value.total+" "+l("offline files verified|오프라인 파일 확인 완료|Offline-Dateien geprüft"));
     } catch {
       set(l("Installation incomplete or release changed. Reconnect; finish your session and reopen to retry.|설치 미완료 또는 버전 변경. 연결 후 학습을 마치고 다시 열어 시도하세요.|Installation unvollständig oder Version geändert. Verbinde dich, beende die Sitzung und öffne erneut."));
-    } finally {scanning.current=false;start(false);void readStorage();}
+    } finally {downloading.current=null;scanning.current=false;start(false);void readStorage();}
   }
   async function retry(){
     setRetrying(true);
@@ -337,7 +340,7 @@ function Offline({ lang }: { lang: UiLanguage }) {
   return (
     <>
       <h2>{l("Offline content|오프라인 콘텐츠|Offline-Inhalte")}</h2>
-      <p role="status">{l(install==="controlled"?"Offline worker active. Verify content below.|오프라인 워커 활성화. 아래에서 콘텐츠를 확인하세요.|Offline-Worker aktiv. Inhalte unten prüfen.":install==="prepared"?"Offline worker installed. Reload to activate.|오프라인 워커 설치됨. 새로고침하여 활성화하세요.|Offline-Worker installiert. Zum Aktivieren neu laden.":install==="installing"?"Offline content installation in progress.|오프라인 콘텐츠 설치 중.|Offline-Inhalte werden installiert.":install==="checking"?"Checking offline status…|오프라인 상태 확인 중…|Offline-Status wird geprüft…":install==="failed"?"Offline installation failed. Reconnect and reload to retry.|오프라인 설치 실패. 연결 후 새로고침하여 다시 시도하세요.|Offline-Installation fehlgeschlagen. Verbinde dich und lade neu.":"Offline installation not confirmed.|오프라인 설치 미확인.|Offline-Installation nicht bestätigt.")}</p>
+      <p role="status">{l(install==="controlled"?"Offline app shell active. Download the remaining files for full offline study.|오프라인 앱 셸 활성화. 완전한 오프라인 학습을 위해 나머지 파일을 다운로드하세요.|Offline-App-Shell aktiv. Lade die übrigen Dateien für vollständiges Offline-Lernen.":install==="prepared"?"Offline worker installed. Reload to activate.|오프라인 워커 설치됨. 새로고침하여 활성화하세요.|Offline-Worker installiert. Zum Aktivieren neu laden.":install==="installing"?"Offline content installation in progress.|오프라인 콘텐츠 설치 중.|Offline-Inhalte werden installiert.":install==="checking"?"Checking offline status…|오프라인 상태 확인 중…|Offline-Status wird geprüft…":install==="failed"?"Offline installation failed. Reconnect and reload to retry.|오프라인 설치 실패. 연결 후 새로고침하여 다시 시도하세요.|Offline-Installation fehlgeschlagen. Verbinde dich und lade neu.":"Offline installation not confirmed.|오프라인 설치 미확인.|Offline-Installation nicht bestätigt.")}</p>
       {inventory&&<div aria-live="polite"><progress aria-label={l("Cached offline files|저장된 오프라인 파일|Gespeicherte Offline-Dateien")} max={inventory.total} value={inventory.present}/><p>{inventory.present}/{inventory.total} {l("cached files|저장된 파일|gespeicherte Dateien")} · {Math.round(inventory.presentBytes/1048576)}/{Math.round(inventory.totalBytes/1048576)} MiB</p>{inventory.verified!==undefined&&<p>{inventory.verified}/{inventory.total} {l("last integrity check|최근 무결성 확인|Letzte Integritätsprüfung")}</p>}</div>}
       {storage.quota!==undefined&&storage.used!==undefined&&inventory&&storage.quota-storage.used<inventory.totalBytes-inventory.presentBytes+20*1048576&&<p role="alert">{l("Low browser storage. Export progress before freeing device space; do not clear this site's data.|브라우저 저장 공간 부족. 기기 공간을 확보하기 전에 진도를 내보내고 사이트 데이터는 삭제하지 마세요.|Wenig Browserspeicher. Exportiere den Fortschritt vor dem Freigeben von Gerätespeicher; lösche keine Website-Daten.")}</p>}
       {waiting&&<p>{l("An update is downloaded. Finish your session, then close all Japanese app tabs and reopen the app to activate it.|업데이트 다운로드 완료. 학습을 마친 후 일본어 앱 탭을 모두 닫았다가 다시 여세요.|Ein Update ist heruntergeladen. Beende deine Sitzung, schließe alle Japanisch-App-Tabs und öffne die App erneut.")}</p>}
@@ -345,11 +348,13 @@ function Offline({ lang }: { lang: UiLanguage }) {
       {storage.persistent===false&&typeof navigator.storage?.persist==="function"&&<button type="button" disabled={requesting} onClick={()=>void preserveStorage()}>{l("Request persistent storage|영구 저장소 요청|Dauerhaften Speicher anfragen")}</button>}
       <button data-testid="check-installed" disabled={busy} onClick={()=>void check()}>
         {busy
-          ? "…"
+          ? l("Checking…|확인 중…|Wird geprüft…")
           : l("Verify offline files|오프라인 파일 확인|Offline-Dateien prüfen")}
       </button>
       {install!=="controlled"&&<button disabled={retrying||install==="installing"} onClick={()=>void retry()}>{l("Retry installation|설치 다시 시도|Installation erneut versuchen")}</button>}
-      {install==="controlled"&&inventory?.cachedIndex&&!waiting&&<button disabled={busy} onClick={()=>void check(true)}>{l("Repair missing or damaged files|누락 또는 손상 파일 복구|Fehlende oder beschädigte Dateien reparieren")}</button>}
+      {install==="controlled"&&inventory?.cachedIndex&&!waiting&&<button data-testid="resume-offline-download" disabled={busy} onClick={()=>void check(true)}>{inventory.resumable&&inventory.present<inventory.total?l("Download / resume offline content|오프라인 콘텐츠 다운로드 / 계속|Offline-Inhalte laden / fortsetzen"):l("Repair missing or damaged files|누락 또는 손상 파일 복구|Fehlende oder beschädigte Dateien reparieren")}</button>}
+      {busy&&<button onClick={()=>downloading.current?.abort()}>{l("Pause|일시 중지|Pausieren")}</button>}
+      {inventory&&inventory.present===inventory.total&&inventory.verified===inventory.total&&install==="controlled"&&<p role="status">{l("Complete offline content verified.|전체 오프라인 콘텐츠 확인 완료.|Vollständige Offline-Inhalte geprüft.")}</p>}
       <span role="status">{result}</span>
     </>
   );

@@ -1,0 +1,62 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {assetKey,cacheNameR128,legacyKey,shellAssets,acquireAsset,type Asset} from './offlineCore';
+import {inspectOffline} from './offlineInstall';
+const origin='https://japanese.example';
+const absolute=(p:string)=>new URL(p,origin).href;
+const digest=(v:string)=>createHash('sha256').update(v).digest('hex');
+class MemoryCache {
+ data=new Map<string,Response>();
+ async put(k:string,r:Response){this.data.set(absolute(k),r.clone())}
+ async match(k:string,o?:{ignoreSearch:boolean}){const find=o?.ignoreSearch?[...this.data.keys()].find(x=>x.split('?')[0]===absolute(k).split('?')[0]):absolute(k);return find?this.data.get(find)?.clone():undefined}
+ async keys(){return [...this.data.keys()].map(url=>new Request(url))}
+}
+const names=new Map<string,MemoryCache>();
+const storage={keys:async()=>[...names.keys()],open:async(n:string)=>{if(!names.has(n))names.set(n,new MemoryCache());return names.get(n)!}};
+Object.defineProperty(globalThis,'caches',{value:storage,configurable:true});
+Object.defineProperty(globalThis,'location',{value:{origin},configurable:true});
+Object.defineProperty(globalThis,'navigator',{value:{serviceWorker:{controller:{}}},configurable:true});
+const assets=Array.from({length:30},(_,i):Asset=>({url:i===0?'index.html':i===1?'assets/app.js':'data/'+i+'.json',revision:'r1',size:('body'+i).length,sha256:digest('body'+i)}));
+const index={schema:2 as const,files:assets,shell:['index.html','assets/app.js']};
+test('shell activation excludes large data, fonts and optional recordings',()=>assert.deepEqual(shellAssets(index).map(a=>a.url),['index.html','assets/app.js']));
+test('partial install survives interruption, resumes and verifies content without refetching valid bytes',async()=>{
+ names.clear();const cache=await storage.open(cacheNameR128);
+ const legacy=await storage.open('workbox-precache-v2-'+origin+'/');
+ await legacy.put(legacyKey(assets[3]),new Response('body3'));
+ await cache.put(assetKey(assets[2]),new Response('bad!!'));
+ const original=globalThis.fetch;let calls=0;
+ const controller=new AbortController();
+ try{
+ globalThis.fetch=async input=>{
+  const url=String(input);if(url.startsWith('/offline-index'))return new Response(JSON.stringify(index));
+  const i=assets.findIndex(a=>url.startsWith('/'+a.url+'?'));assert.ok(i>=0);calls++;
+  if(calls===5)controller.abort();
+  return new Response('body'+i);
+ };
+ const partial=await inspectOffline(true,true,undefined,controller.signal);
+ assert.equal(partial.cancelled,true);assert.ok(partial.present>0&&partial.present<30);
+ const before=calls;
+ globalThis.fetch=async input=>{
+  const url=String(input);if(url.startsWith('/offline-index'))return new Response(JSON.stringify(index));
+  const i=assets.findIndex(a=>url.startsWith('/'+a.url+'?'));assert.ok(i>=0);calls++;return new Response('body'+i);
+ };
+ const finished=await inspectOffline(true,true);
+ assert.equal(finished.verified,30);assert.equal(finished.present,30);assert.ok(calls-before<30);
+ assert.equal(await (await cache.match(assetKey(assets[2])))!.text(),'body2');
+ assert.equal(await (await legacy.match(legacyKey(assets[3])))!.text(),'body3');
+ const cachedCalls=calls;await inspectOffline(true,true);assert.equal(calls,cachedCalls);
+ }finally{globalThis.fetch=original}
+});
+test('wrong release and mismatched bytes are not installed, distinct native and learner storage stay untouched',async()=>{
+ names.clear();const cache=await storage.open(cacheNameR128);await storage.open('thiepn-japanese-native-words-r127-v1');await storage.open('unrelated');
+ const original=globalThis.fetch;
+ try{
+ globalThis.fetch=async input=>new Response(String(input).includes('?repair=')?JSON.stringify({...index,files:assets.slice(1),shell:['assets/app.js']}):JSON.stringify(index));
+ await assert.rejects(inspectOffline(true,true),/Release changed/);
+ globalThis.fetch=async()=>new Response('not expected');
+ await assert.rejects(acquireAsset(cache as unknown as Cache,assets[0]),/integrity/);
+ assert.equal((await cache.keys()).length,0);
+ assert.equal(names.size,3);
+ }finally{globalThis.fetch=original}
+});

@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node fonts.mjs && node crosswalk.mjs && node --import tsx prepare.mjs && vite build",
+    "build": "node fonts.mjs && node crosswalk.mjs && node --import tsx prepare.mjs && vite build && node build-offline.mjs",
     "check": "tsc --noEmit",
     "check:release": "node --import tsx release-check.mjs",
     "preview": "vite preview",

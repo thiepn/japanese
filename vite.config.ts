@@ -37,7 +37,9 @@ export default defineConfig({
               entry.integrity = "sha256-" + Buffer.from(sha256, "hex").toString("base64");
               files.push({url:entry.url,revision:entry.revision ?? null,size:bytes.length,sha256});
             }
-            const index = JSON.stringify({schema:1,files});
+            const html=await readFile("dist/index.html","utf8");
+            const shell=["index.html",...Array.from(html.matchAll(/(?:src|href)="\/([^"]+)"/g),m=>m[1]),"pwa-192x192.png","pwa-512x512.png"].filter(url=>files.some(a=>a.url===url));
+            const index = JSON.stringify({schema:2,files,shell:[...new Set(shell)]});
             await writeFile("dist/offline-index.json", index);
             const digest=createHash("sha256").update(index).digest();
             return { manifest: [...manifest.filter(e=>e.url!=="offline-index.json"), {url:"offline-index.json",size:Buffer.byteLength(index),revision:digest.toString("hex"),integrity:"sha256-"+digest.toString("base64")}], warnings: [] };

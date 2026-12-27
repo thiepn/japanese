@@ -1,34 +1,35 @@
-type Asset = {url:string;revision:string|null;size:number;sha256:string};
-type Index = {schema:1;files:Asset[]};
-export const offlineIndexPath='/offline-index.json';
-const indexKey=(a:Asset)=>a.revision?'/'+a.url+'?__WB_REVISION__='+encodeURIComponent(a.revision):'/'+a.url;
-const hex=async(bytes:ArrayBuffer)=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
-export function parseOfflineIndex(input:unknown):Index {
- const x=input as Index;
- if(x?.schema!==1||!Array.isArray(x.files)||!x.files.length||x.files.some(a=>!a||typeof a.url!=='string'||!/^[-\w./]+$/.test(a.url)||a.url.startsWith('/')||a.url.split('/').includes('..')||!(a.revision===null||typeof a.revision==='string')||!Number.isSafeInteger(a.size)||a.size<0||!(/^[a-f0-9]{64}$/).test(a.sha256))||new Set(x.files.map(a=>a.url)).size!==x.files.length)throw Error('Invalid offline index');
- return x;
-}
+import {assetKey,cacheNameR128,legacyKey,legacyCache,validAsset,acquireAsset,parseOfflineIndex,offlineIndexPath,type Index} from './offlineCore';
+export {parseOfflineIndex,offlineIndexPath} from './offlineCore';
 let registration:Promise<ServiceWorkerRegistration|undefined>|undefined;
 export function registerOffline(){
  if(!import.meta.env.PROD||!('serviceWorker' in navigator))return Promise.resolve(undefined);
- return registration??=navigator.serviceWorker.register('/sw.js').then(reg=>{delete document.documentElement.dataset.offlineInstallError;return reg;}).catch(error=>{document.documentElement.dataset.offlineInstallError='true';console.warn('Offline registration failed',error);return undefined;}).finally(()=>{registration=undefined;});
+ return registration??=navigator.serviceWorker.register('/sw.js').then(reg=>{
+  delete document.documentElement.dataset.offlineInstallError;
+  const watch=(worker:ServiceWorker|null)=>worker?.addEventListener('statechange',()=>{if(worker.state==='redundant'&&!reg.active)document.documentElement.dataset.offlineInstallError='true'});
+  watch(reg.installing);reg.addEventListener('updatefound',()=>watch(reg.installing),{once:true});return reg;
+ }).catch(error=>{document.documentElement.dataset.offlineInstallError='true';console.warn('Offline registration failed',error);return undefined;}).finally(()=>{registration=undefined;});
 }
-async function cacheName(){
- return (await caches.keys()).find(n=>n.startsWith('workbox-precache')&&n.endsWith(location.origin+'/'));
-}
-async function loadIndex(cache:Cache|undefined){
- // Prefer the active worker's exact cached index, including revisions.
- const current=await cache?.match(offlineIndexPath,{ignoreSearch:true});
- if(current){const raw=await current.text();return {index:parseOfflineIndex(JSON.parse(raw)),raw,cached:true};}
+async function loadIndex(legacy:Cache|undefined){
+ // R128 returns the immutable index from its active worker. Keep old-worker
+ // inspection safe while an update is waiting; never write a mixed release.
+ const current=await legacy?.match(offlineIndexPath,{ignoreSearch:true});
+ if(current){
+  try{
+   const response=await fetch(offlineIndexPath,{cache:'no-store'});
+   if(response.ok){const raw=await response.text();const index=parseOfflineIndex(JSON.parse(raw));if(index.schema===2)return {index,raw,cached:!!navigator.serviceWorker.controller}}
+  }catch{}
+  const raw=await current.text();return {index:parseOfflineIndex(JSON.parse(raw)),raw,cached:true};
+ }
  const response=await fetch(offlineIndexPath,{cache:'no-store'});
  if(!response.ok)throw Error('Offline manifest unavailable');
- const raw=await response.text();return {index:parseOfflineIndex(JSON.parse(raw)),raw,cached:false};
+ const raw=await response.text();return {index:parseOfflineIndex(JSON.parse(raw)),raw,cached:!!navigator.serviceWorker.controller};
 }
-export type OfflineInventory={total:number;present:number;totalBytes:number;presentBytes:number;verified?:number;cachedIndex:boolean};
-export async function inspectOffline(verify=false,repair=false,onProgress?:(value:OfflineInventory)=>void):Promise<OfflineInventory>{
- const name=await cacheName(),cache=name?await caches.open(name):undefined;
- const {index,raw,cached}=await loadIndex(cache);
- const state:OfflineInventory={total:index.files.length,present:0,totalBytes:index.files.reduce((n,a)=>n+a.size,0),presentBytes:0,cachedIndex:cached,...(verify?{verified:0}:{})};
+export type OfflineInventory={total:number;present:number;totalBytes:number;presentBytes:number;verified?:number;cachedIndex:boolean;resumable?:boolean;failed?:number;cancelled?:boolean;release?:string};
+export async function inspectOffline(verify=false,repair=false,onProgress?:(value:OfflineInventory)=>void,signal?:AbortSignal):Promise<OfflineInventory>{
+ const legacy=await legacyCache(),{index,raw,cached}=await loadIndex(legacy),modern=index.schema===2;
+ const cache=modern?await caches.open(cacheNameR128):legacy;
+ const key=modern?assetKey:legacyKey;
+ const state:OfflineInventory={total:index.files.length,present:0,totalBytes:index.files.reduce((n,a)=>n+a.size,0),presentBytes:0,cachedIndex:cached,resumable:modern,release:index.files.find(a=>a.url==='index.html')?.sha256,...(verify?{verified:0}:{})};
  if(repair){
   if(!cache||!cached||!navigator.serviceWorker.controller)throw Error('No active cache to repair');
   const latest=await fetch(offlineIndexPath+'?repair='+Date.now(),{cache:'no-store'});
@@ -36,25 +37,38 @@ export async function inspectOffline(verify=false,repair=false,onProgress?:(valu
  }
  if(!verify&&!repair){
   const keys=new Set((await cache?.keys()??[]).map(r=>r.url));
-  for(const a of index.files)if(keys.has(new URL(indexKey(a),location.origin).href)){state.present++;state.presentBytes+=a.size;}
+  for(const a of index.files)if(keys.has(new URL(key(a),location.origin).href)){state.present++;state.presentBytes+=a.size;}
   return state;
  }
- let inspected=0;
- for(const a of index.files){
-  const key=indexKey(a);
-  let response=await cache?.match(key);
-  let valid=false;
-  if(response&&verify){const data=await response.arrayBuffer();valid=data.byteLength===a.size&&await hex(data)===a.sha256;}
-  if(repair&&!valid){
-   const fetched=await fetch('/'+a.url+'?repair='+Date.now(),{cache:'no-store'});
-   if(!fetched.ok)throw Error('Unable to retrieve '+a.url);
-   const data=await fetched.clone().arrayBuffer();
-   if(data.byteLength!==a.size||await hex(data)!==a.sha256)throw Error('Asset does not match current release');
-   await cache!.put(key,fetched);response=fetched;valid=true;
+ let inspected=0,cursor=0,failed=0,consecutive=0;
+ async function inspect(){
+  while(cursor<index.files.length&&!signal?.aborted&&consecutive<8){
+   const a=index.files[cursor++];let response=await cache?.match(key(a));
+   let valid=await validAsset(response,a);
+   if(repair&&!valid){
+    try{
+     if(modern){response=await acquireAsset(cache!,a,legacy,signal);valid=true}
+     else{
+      const fetched=await fetch('/'+a.url+'?repair='+Date.now(),{cache:'no-store'});
+      if(!await validAsset(fetched,a))throw Error('Asset does not match current release');
+      await cache!.put(key(a),fetched.clone());response=fetched;valid=true;
+     }
+     consecutive=0;
+    }catch(e){if(!modern)throw e;if(!signal?.aborted){failed++;consecutive++}}
+   }
+   if(response){state.present++;state.presentBytes+=a.size;}
+   if(valid&&state.verified!==undefined)state.verified++;
+   if(++inspected%10===0)onProgress?.({...state});
   }
-  if(response){state.present++;state.presentBytes+=a.size;}
-  if(valid&&state.verified!==undefined)state.verified++;
-  if(verify&&++inspected%10===0)onProgress?.({...state});
+ }
+ await Promise.all(Array.from({length:modern?3:1},inspect));
+ if(signal?.aborted)state.cancelled=true;
+ if(failed||cursor<index.files.length)state.failed=failed+index.files.length-cursor;
+ // Recount actual saved keys after interruption; verification count reports this pass only.
+ if(modern&&(state.failed||state.cancelled)){
+  const keys=new Set((await cache!.keys()).map(r=>r.url));
+  const present=index.files.filter(a=>keys.has(new URL(key(a),location.origin).href));
+  state.present=present.length;state.presentBytes=present.reduce((n,a)=>n+a.size,0);
  }
  return state;
 }
