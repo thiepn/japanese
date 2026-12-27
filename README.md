@@ -1,4 +1,4 @@
-# THIEPN Japanese · C05.1 R129.3 (0.5.1)
+# THIEPN Japanese · C05.1 R129.4 (0.5.1)
 
 [Open the learning app](https://japanese.thiepn.dev/)
 
@@ -36,7 +36,7 @@ These are catalogue counts, not independently certified educational coverage. Th
 
 ## Offline study and progress transfer
 
-Study records stay in the current browser profile and origin. In Settings download/resume offline content, then verify all 1,110 files before relying on offline access. Optional licensed vocabulary recordings are downloaded separately. Browser storage may be evicted; requesting persistent storage can reduce that risk but is not guaranteed. Japanese speech and microphone availability depend on the device, installed voices and permissions.
+Study records stay in the current browser profile and origin. In Settings download/resume offline content, then verify all 1,110 files before relying on offline access. Text assets are losslessly compressed in browser storage where supported; the full logical content remains available. Optional licensed vocabulary recordings are downloaded separately. Browser storage may be evicted; requesting persistent storage can reduce that risk but is not guaranteed. Japanese speech and microphone availability depend on the device, installed voices and permissions.
 
 To move to a different device, use **Settings → Progress transfer → Export progress file**. The file preserves all three academies, native review schedules, learner-created content, settings and available recordings; older archived imports are excluded. On the other device choose the file and inspect the preview. Import without replacing preserves existing academy data; explicit replacement uses the incoming state instead and makes the prior device state recoverable. Histories are not merged and this is not automatic synchronization. Complete backup export remains available separately.
 

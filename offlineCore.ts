@@ -3,7 +3,7 @@ export type PackedAsset={url:string;offset:number;size:number;sha256:string};
 export type OfflinePack={url:string;size:number;sha256:string;entries:PackedAsset[]};
 export type TransportPart={url:string;size:number;sha256:string};
 export type ChunkedAsset={url:string;parts:TransportPart[]};
-export type Index={schema:1|2;files:Asset[];shell?:string[];packs?:OfflinePack[];chunked?:ChunkedAsset[]};
+export type Index={schema:1|2;files:Asset[];shell?:string[];packs?:OfflinePack[];chunked?:ChunkedAsset[];codec?:"gzip-v1"};
 export const cacheNameR128='thiepn-japanese-offline-content-v2';
 export const offlineIndexPath='/offline-index.json';
 export const legacyKey=(a:Asset)=>a.revision?'/'+a.url+'?__WB_REVISION__='+encodeURIComponent(a.revision):'/'+a.url;
@@ -11,6 +11,7 @@ export const assetKey=(a:Asset)=>'/__thiepn_offline_v2__/'+a.sha256;
 export const hex=async(bytes:ArrayBuffer)=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
 export function parseOfflineIndex(input:unknown):Index{
  const x=input as Index;
+ if(x?.codec!==undefined&&x.codec!=='gzip-v1')throw Error('Unsupported offline codec');
  if(![1,2].includes(x?.schema)||!Array.isArray(x.files)||!x.files.length||x.files.some(a=>!a||typeof a.url!=='string'||!/^[-\w./]+$/.test(a.url)||a.url.startsWith('/')||a.url.split('/').some(s=>!s||s==='..'||s==='.')||!(a.revision===null||typeof a.revision==='string')||!Number.isSafeInteger(a.size)||a.size<0||!(/^[a-f0-9]{64}$/).test(a.sha256))||new Set(x.files.map(a=>a.url)).size!==x.files.length)throw Error('Invalid offline index');
  if(x.shell!==undefined&&(!Array.isArray(x.shell)||!x.shell.includes("index.html")||x.shell.some(url=>!x.files.some(a=>a.url===url))))throw Error("Invalid offline shell");
  const packedUrls=new Set<string>();
@@ -35,22 +36,47 @@ export function parseOfflineIndex(input:unknown):Index{
  }
  return x;
 }
+// Cache Storage holds decoded HTTP response bodies, which makes large JSON/JS
+// substantially larger than their transfer size. Store an internal gzip body
+// with a private marker and reconstruct the original response before serving.
+export const codecHeader='x-thiepn-offline-codec';
+export function canCompact(a:Asset){return a.size>=4096&&/\.(json|js|css|html|svg|txt|webmanifest)$/.test(a.url)&&typeof CompressionStream!=='undefined'&&typeof DecompressionStream!=='undefined'}
+export function decodedAsset(response:Response):Response{
+ if(response.headers.get(codecHeader)!=='gzip-v1')return response;
+ if(!response.body||typeof DecompressionStream==='undefined')throw Error('Cached compression unavailable');
+ const headers=new Headers(response.headers);headers.delete(codecHeader);headers.delete('content-length');headers.delete('content-encoding');
+ return new Response(response.body.pipeThrough(new DecompressionStream('gzip')),{headers,status:response.status,statusText:response.statusText});
+}
+export async function cacheVerifiedAsset(cache:Cache,a:Asset,response:Response,compact=false){
+ if(compact&&canCompact(a)&&response.headers.get(codecHeader)!=='gzip-v1'){
+  const source=response.clone(),gzip=await new Response(source.body!.pipeThrough(new CompressionStream('gzip'))).arrayBuffer();
+  if(gzip.byteLength<a.size*.95){
+   const headers=new Headers(response.headers);headers.delete('content-length');headers.delete('content-encoding');headers.set(codecHeader,'gzip-v1');
+   await cache.put(assetKey(a),new Response(gzip,{headers,status:response.status,statusText:response.statusText}));return;
+  }
+ }
+ await cache.put(assetKey(a),response.clone());
+}
+export async function compactCachedAsset(cache:Cache,a:Asset,response:Response){
+ if(!canCompact(a)||response.headers.has(codecHeader)||!await validAsset(response,a))return;
+ await cacheVerifiedAsset(cache,a,response,true);
+}
 export async function validAsset(response:Response|undefined,a:Asset){
  if(!response?.ok||response.type==='opaque')return false;
- try{const data=await response.clone().arrayBuffer();return data.byteLength===a.size&&await hex(data)===a.sha256}catch{return false}
+ try{const data=await decodedAsset(response.clone()).arrayBuffer();return data.byteLength===a.size&&await hex(data)===a.sha256}catch{return false}
 }
 export async function legacyCache(){
  const name=(await caches.keys()).find(n=>n.startsWith('workbox-precache')&&n.endsWith(location.origin+'/'));
  return name?await caches.open(name):undefined;
 }
-export async function acquireAsset(cache:Cache,a:Asset,legacy?:Cache,signal?:AbortSignal){
+export async function acquireAsset(cache:Cache,a:Asset,legacy?:Cache,signal?:AbortSignal,compact=false){
  const key=assetKey(a);
  const existing=await cache.match(key);
- if(await validAsset(existing,a))return existing!;
+ if(await validAsset(existing,a))return decodedAsset(existing!);
  const previous=await legacy?.match(legacyKey(a));
  if(await validAsset(previous,a)){
   if(signal?.aborted)throw new DOMException('Cancelled','AbortError');
-  await cache.put(key,previous!.clone());return previous!;
+  await cacheVerifiedAsset(cache,a,previous!,compact);return decodedAsset(previous!);
  }
  if(signal?.aborted)throw new DOMException('Cancelled','AbortError');
  // Explicit query bypasses both legacy Workbox routing and the new worker.
@@ -58,7 +84,7 @@ export async function acquireAsset(cache:Cache,a:Asset,legacy?:Cache,signal?:Abo
  if(!await validAsset(fetched,a))throw Error('Asset integrity or download failed: '+a.url);
  if(signal?.aborted)throw new DOMException('Cancelled','AbortError');
  // A verified response is committed independently, never as an all-or-nothing pack.
- await cache.put(key,fetched.clone());return fetched;
+ await cacheVerifiedAsset(cache,a,fetched,compact);return fetched;
 }
 export function shellAssets(index:Index){return index.shell?index.files.filter(a=>index.shell!.includes(a.url)):index.files.filter(a=>a.url==='index.html'||/\.(js|css|webmanifest)$/.test(a.url)||/^pwa-\d+x\d+\.png$/.test(a.url))}
 
@@ -77,14 +103,14 @@ export function packedResponse(asset:PackedAsset,bytes:ArrayBuffer){
 
 // Fetch one immutable transport object without a query string, verify each
 // part before assembly and verify the complete file before any cache write.
-export async function acquireChunkedAsset(cache:Cache,a:Asset,entry:ChunkedAsset,legacy?:Cache,signal?:AbortSignal){
+export async function acquireChunkedAsset(cache:Cache,a:Asset,entry:ChunkedAsset,legacy?:Cache,signal?:AbortSignal,compact=false){
  const key=assetKey(a);
  const current=await cache.match(key);
- if(await validAsset(current,a))return current!;
+ if(await validAsset(current,a))return decodedAsset(current!);
  const old=await legacy?.match(legacyKey(a));
  if(await validAsset(old,a)){
   if(signal?.aborted)throw new DOMException('Cancelled','AbortError');
-  await cache.put(key,old!.clone());return old!;
+  await cacheVerifiedAsset(cache,a,old!,compact);return decodedAsset(old!);
  }
  const bytes=new Uint8Array(a.size);let offset=0;
  for(const part of entry.parts){
@@ -98,5 +124,5 @@ export async function acquireChunkedAsset(cache:Cache,a:Asset,entry:ChunkedAsset
  const response=packedResponse({url:a.url,offset:0,size:a.size,sha256:a.sha256},bytes.buffer);
  if(!await validAsset(response,a))throw Error('Split asset full integrity mismatch: '+a.url);
  if(signal?.aborted)throw new DOMException('Cancelled','AbortError');
- await cache.put(key,response.clone());return response;
+ await cacheVerifiedAsset(cache,a,response,compact);return response;
 }

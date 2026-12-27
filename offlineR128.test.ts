@@ -116,3 +116,45 @@ test('resumable download uses immutable split-file paths rather than direct larg
   assert.equal(await (await cache.match(assetKey(a)))!.text(),'abcdef123456');
  }finally{globalThis.fetch=original}
 });
+
+test('cache compression preserves the exact original response, integrity and readable MIME type',async()=>{
+ const {cacheVerifiedAsset,decodedAsset,validAsset,codecHeader,compactCachedAsset}=await import('./offlineCore');
+ names.clear();const cache=await storage.open(cacheNameR128);
+ const text='{"message":"Japanese language"}\n'.repeat(1000);
+ const a={url:'data/large-text.json',size:new TextEncoder().encode(text).length,sha256:digest(text),revision:'r4'};
+ const original=new Response(text,{headers:{'Content-Type':'application/json','Content-Encoding':'br'}});
+ await cacheVerifiedAsset(cache as unknown as Cache,a,original,true);
+ const compressed=(await cache.match(assetKey(a)))!;
+ assert.equal(compressed.headers.get(codecHeader),'gzip-v1');
+ assert.ok((await compressed.clone().arrayBuffer()).byteLength<a.size/5);
+ assert.equal(await validAsset(compressed,a),true);
+ const decoded=decodedAsset(compressed);
+ assert.equal(decoded.headers.get('Content-Type'),'application/json');
+ assert.equal(decoded.headers.get('Content-Encoding'),null);
+ assert.equal(await decoded.text(),text);
+ await cache.put(assetKey(a),original);
+ await compactCachedAsset(cache as unknown as Cache,a,(await cache.match(assetKey(a)))!);
+ assert.equal((await cache.match(assetKey(a)))!.headers.get(codecHeader),'gzip-v1');
+});
+
+test('offline installation compacts old verified text and fits compressed content under a simulated storage budget',async()=>{
+ names.clear();const cache=await storage.open(cacheNameR128),original=globalThis.fetch;
+ const texts=['a'.repeat(16000),'b'.repeat(16000)];
+ const rows=texts.map((body,i)=>({url:'data/text-'+i+'.json',size:body.length,sha256:digest(body),revision:'r4'}));
+ const manifest={schema:2 as const,codec:'gzip-v1' as const,files:rows,shell:[]};
+ await cache.put(assetKey(rows[0]),new Response(texts[0]));
+ const put=cache.put.bind(cache);
+ cache.put=async(k,r)=>{
+  let used=0;
+  for(const [key,value] of cache.data)if(key!==absolute(k))used+=(await value.clone().arrayBuffer()).byteLength;
+  if(used+(await r.clone().arrayBuffer()).byteLength>18000)throw new DOMException('Quota exceeded','QuotaExceededError');
+  await put(k,r);
+ };
+ try{
+  globalThis.fetch=async input=>String(input).startsWith('/offline-index')?new Response(JSON.stringify({...manifest,shell:undefined})):new Response(texts[String(input).includes('text-0')?0:1]);
+  const done=await inspectOffline(true,true);
+  assert.equal(done.verified,2);assert.equal(done.present,2);assert.equal(done.failed,undefined);
+  const bytes=await Promise.all([...cache.data.values()].map(async r=>(await r.clone().arrayBuffer()).byteLength));
+  assert.ok(bytes.reduce((n,v)=>n+v,0)<1000);
+ }finally{globalThis.fetch=original}
+});

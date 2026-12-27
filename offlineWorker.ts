@@ -1,5 +1,5 @@
 /// <reference lib="webworker" />
-import {assetKey,cacheNameR128,offlineIndexPath,legacyCache,shellAssets,acquireAsset,acquireChunkedAsset,type Index} from './offlineCore';
+import {assetKey,cacheNameR128,offlineIndexPath,legacyCache,shellAssets,acquireAsset,acquireChunkedAsset,decodedAsset,type Index} from './offlineCore';
 import {mayActivateWaitingWorker} from './offlineUpdate';
 declare const __OFFLINE_INDEX__:Index;
 // Bundled by the post-build step, with an immutable index for this exact deployment.
@@ -40,10 +40,10 @@ worker.addEventListener('fetch',event=>{
    const hit=await cache.match(assetKey(asset));
    // Only verified data are written under content-addressed keys. Explicit
    // repair rechecks all bytes; avoid hashing every font request at runtime.
-   if(hit)return hit;
+   if(hit)return decodedAsset(hit);
    const legacy=await legacyCache();
    const parts=chunked.get(asset.url);
-   return parts?await acquireChunkedAsset(cache,asset,parts,legacy):await acquireAsset(cache,asset,legacy);
+   return parts?await acquireChunkedAsset(cache,asset,parts,legacy,undefined,true):await acquireAsset(cache,asset,legacy,undefined,true);
   }catch{return new Response('Offline asset unavailable. Reconnect and resume offline download.',{status:503,headers:{'Content-Type':'text/plain'}})}
  })());
 });

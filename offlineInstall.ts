@@ -1,4 +1,4 @@
-import {assetKey,cacheNameR128,legacyKey,legacyCache,validAsset,acquireAsset,acquireChunkedAsset,retrievePack,packedResponse,parseOfflineIndex,offlineIndexPath,type Index} from './offlineCore';
+import {assetKey,cacheNameR128,legacyKey,legacyCache,validAsset,acquireAsset,acquireChunkedAsset,cacheVerifiedAsset,compactCachedAsset,canCompact,codecHeader,retrievePack,packedResponse,parseOfflineIndex,offlineIndexPath,type Index} from './offlineCore';
 export {parseOfflineIndex,offlineIndexPath} from './offlineCore';
 let registration:Promise<ServiceWorkerRegistration|undefined>|undefined;
 export function registerOffline(){
@@ -24,9 +24,9 @@ async function loadIndex(legacy:Cache|undefined){
  if(!response.ok)throw Error('Offline manifest unavailable');
  const raw=await response.text();return {index:parseOfflineIndex(JSON.parse(raw)),raw,cached:!!navigator.serviceWorker.controller};
 }
-export type OfflineInventory={total:number;present:number;totalBytes:number;presentBytes:number;verified?:number;cachedIndex:boolean;resumable?:boolean;failed?:number;cancelled?:boolean;release?:string};
+export type OfflineInventory={total:number;present:number;totalBytes:number;presentBytes:number;verified?:number;cachedIndex:boolean;resumable?:boolean;failed?:number;cancelled?:boolean;release?:string;failureReason?:"quota"|"download";failureDetail?:string};
 export async function inspectOffline(verify=false,repair=false,onProgress?:(value:OfflineInventory)=>void,signal?:AbortSignal):Promise<OfflineInventory>{
- const legacy=await legacyCache(),{index,raw,cached}=await loadIndex(legacy),modern=index.schema===2;
+ const legacy=await legacyCache(),{index,raw,cached}=await loadIndex(legacy),modern=index.schema===2,compact=modern&&index.codec==="gzip-v1";
  const cache=modern?await caches.open(cacheNameR128):legacy;
  const key=modern?assetKey:legacyKey;
  const state:OfflineInventory={total:index.files.length,present:0,totalBytes:index.files.reduce((n,a)=>n+a.size,0),presentBytes:0,cachedIndex:cached,resumable:modern,release:index.files.find(a=>a.url==='index.html')?.sha256,...(verify?{verified:0}:{})};
@@ -41,11 +41,27 @@ export async function inspectOffline(verify=false,repair=false,onProgress?:(valu
   return state;
  }
  let inspected=0,cursor=0,failed=0,consecutive=0;
+ const recordFailure=(error:unknown)=>{
+  const detail=String(error);
+  const quota=/quota|storage.*(full|limit)|disk.*full/i.test(detail);
+  if(quota||!state.failureReason){state.failureReason=quota?"quota":"download";state.failureDetail=detail.slice(0,350);}
+ };
+
  // Keep saved counts distinct from verification progress, including on resume.
  const initial=new Set((await cache?.keys()??[]).map(r=>r.url));
  const keys=new Set(index.files.filter(a=>initial.has(new URL(key(a),location.origin).href)).map(a=>a.url));
  const recalc=()=>{state.present=keys.size;state.presentBytes=index.files.filter(a=>keys.has(a.url)).reduce((n,a)=>n+a.size,0)};
  recalc();
+ // Compress existing verified text first. This frees space for the rest of
+ // an interrupted uncompressed install. Never delete verified cached data.
+ if(repair&&compact&&cache){
+  const candidates=index.files.filter(a=>keys.has(a.url)&&canCompact(a)).sort((a,b)=>b.size-a.size);
+  for(const a of candidates){
+   if(signal?.aborted)break;
+   try{const response=await cache.match(key(a));if(response&&!response.headers.has(codecHeader))await compactCachedAsset(cache,a,response)}
+   catch(error){recordFailure(error)}
+  }
+ }
  // Fetch small files in bounded, integrity-checked transport bundles instead of
  // hundreds of separate network requests. An interrupted bundle is resumable.
  const packed=new Set<string>();
@@ -61,14 +77,14 @@ export async function inspectOffline(verify=false,repair=false,onProgress?:(valu
      if(await validAsset(await cache!.match(key(a)),a))continue;
      // Reuse verified legacy data before downloading the bundle when possible.
      const old=await legacy?.match(legacyKey(a));
-     if(await validAsset(old,a)){await cache!.put(key(a),old!.clone());keys.add(a.url);continue}
+     if(await validAsset(old,a)){await cacheVerifiedAsset(cache!,a,old!,compact);keys.add(a.url);continue}
      if(packFailed)throw Error("Pack unavailable");
      try{bytes??=await retrievePack(pack,signal)}catch(e){packFailed=true;throw e}
      const response=packedResponse(e,bytes);
      if(!await validAsset(response,a))throw Error('Packed file integrity mismatch');
      if(signal?.aborted)break;
-     await cache!.put(key(a),response);keys.add(a.url);
-    }catch{if(signal?.aborted)break;failed++;packed.add(a.url);continue}
+     await cacheVerifiedAsset(cache!,a,response,compact);keys.add(a.url);
+    }catch(error){if(signal?.aborted)break;recordFailure(error);failed++;packed.add(a.url);continue}
    }
    recalc();onProgress?.({...state});
   }
@@ -80,14 +96,14 @@ export async function inspectOffline(verify=false,repair=false,onProgress?:(valu
    let valid=await validAsset(response,a);
    if(repair&&!valid&&!packed.has(a.url)&&consecutive<8){
     try{
-     if(modern){const parts=chunked.get(a.url);response=parts?await acquireChunkedAsset(cache!,a,parts,legacy,signal):await acquireAsset(cache!,a,legacy,signal);valid=true}
+     if(modern){const parts=chunked.get(a.url);response=parts?await acquireChunkedAsset(cache!,a,parts,legacy,signal,compact):await acquireAsset(cache!,a,legacy,signal,compact);valid=true}
      else{
       const fetched=await fetch('/'+a.url+'?repair='+Date.now(),{cache:'no-store'});
       if(!await validAsset(fetched,a))throw Error('Asset does not match current release');
       await cache!.put(key(a),fetched.clone());response=fetched;valid=true;
      }
      consecutive=0;
-    }catch(e){if(!modern)throw e;if(!signal?.aborted){failed++;consecutive++}}
+    }catch(e){if(!modern)throw e;if(!signal?.aborted){recordFailure(e);failed++;consecutive++}}
    }
    if(response)keys.add(a.url);
    if(++inspected%10===0){recalc();onProgress?.({...state});}

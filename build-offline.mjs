@@ -25,7 +25,7 @@ for(const a of index.files.filter(a=>a.size>limit&&!index.shell.includes(a.url))
  }
  chunked.push({url:a.url,parts});
 }
-index.packs=packs;index.chunked=chunked;await writeFile('dist/offline-index.json',JSON.stringify(index));
+index.packs=packs;index.chunked=chunked;index.codec="gzip-v1";await writeFile('dist/offline-index.json',JSON.stringify(index));
 console.log('Offline transport bundles:',packs.length,'for',small.length,'assets;',chunked.length,'large assets split into',chunked.reduce((n,a)=>n+a.parts.length,0),'parts');
 await build({entryPoints:['offlineWorker.ts'],bundle:true,format:'iife',platform:'browser',target:'es2022',minify:true,outfile:'dist/sw.js',define:{__OFFLINE_INDEX__:JSON.stringify(index)}});
 console.log('Resumable offline worker:',(await stat('dist/sw.js')).size,'bytes;',index.files.length,'assets');
