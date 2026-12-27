@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, CheckCircle2, Lightbulb, RotateCcw, Volume2 } from 'lucide-react';
 import rawData from '../data/forgeR77.json';
-import writingData from '../data/forgeR91.json';
+import {writingBank as writingData} from '../data/writingBank';
 import { GRAMMAR_TARGETS_BY_ID } from '../data/grammarTargetMap';
 import { ALL_LEVELS, type LevelId, type PersistedAppState, type PracticeActivityRecord, type UiLanguage } from '../types/curriculum';
 import type { ResumableSessionCheckpoint } from '../utils/navigation';
@@ -56,7 +56,9 @@ export function SentenceForge({ appState, lang, level, onRecord, onSave, onClear
   const recordedIds = new Set(history.filter(h => h.itemId && BY_ID.has(h.itemId) && !h.outcomes?.skipped).map(h=>h.itemId));
   const studied = scoped.filter(i=>recordedIds.has(i.id)).length;
   const requested=writingData.find(i=>i.id===new URLSearchParams(location.search).get('forgeItem'));
-  const writing = scoped.filter(i=>i.mode==='write').sort((a,b)=>Number(b.id===requested?.id)-Number(a.id===requested?.id));
+  const lastReviewed = (id:string) => history.filter(h=>h.itemId===id && !h.outcomes?.skipped).map(h=>h.completedAt).sort().at(-1) ?? '';
+  const writing = scoped.filter(i=>i.mode==='write').sort((a,b)=>Number(b.id===requested?.id)-Number(a.id===requested?.id)||Number(recordedIds.has(a.id))-Number(recordedIds.has(b.id))||lastReviewed(a.id).localeCompare(lastReviewed(b.id))||a.id.localeCompare(b.id));
+  const writingRound = writing.slice(0,3);
   const modeName = (mode: Mode) => mode === 'build' ? l('Build a sentence','문장 조립','Satzbau') : mode === 'rewrite' ? l('Change the form','문장 변환','Umformen') : mode==='write' ? l('Real-world writing','실전 작문','Alltagsschreiben') : l('Respond yourself','직접 답하기','Selbst antworten');
 
   useEffect(() => {
@@ -124,13 +126,13 @@ export function SentenceForge({ appState, lang, level, onRecord, onSave, onClear
   if (!session || !item || !target) {
     return <section className={card} style={cardStyle}>
       <div><p className="text-xs uppercase tracking-wider font-bold" style={{color:'var(--muted)'}}>文法 · {level}</p><h2 className="text-2xl font-bold">{l('Sentence Forge','문장 제작소','Satzwerkstatt')}</h2></div>
-      <p className="text-sm">{l('Build and transform sentences, or write authentic messages. Each course has six grammar challenges and three real-world writing tasks.','문장을 조립·변환하거나 실제 상황에서 메시지를 써 보세요. 각 과정에 문법 연습 6개와 실전 작문 3개가 있습니다.','Bilde und verändere Sätze oder verfasse alltagsnahe Texte. Pro Kurs gibt es sechs Grammatikaufgaben und drei Schreibaufgaben.')}</p>
+      <p className="text-sm">{l('Build and transform sentences, or write real-world messages.','문장을 조립·변환하거나 실제 상황에서 메시지를 써 보세요.','Bilde und verändere Sätze oder verfasse alltagsnahe Texte.')}</p>
       <p className="text-xs" style={{color:'var(--muted)'}}>{studied}/{scoped.length} {l('seen in recent practice','최근 연습에서 시도함','in letzter Zeit bearbeitet')}</p>
       <div className="grid sm:grid-cols-2 gap-2">
         {(['mixed','build','rewrite','respond','write'] as const).map(m=><button key={m} type="button" aria-pressed={filter===m} onClick={()=>setFilter(m)} className={button+' justify-between'} style={filter===m?strong:neutral}>{m==='mixed'?l('Mixed challenge','혼합 도전','Gemischtes Training'):modeName(m)}<span>{scoped.filter(i=>m==='mixed'?i.mode!=='write':i.mode===m).length}</span></button>)}
       </div>
       {filter==='write' && <div className="grid gap-2" data-testid="writing-r91-catalog">{writing.map(i=><button key={i.id} type="button" onClick={()=>start([i.id])} className="rounded-xl border p-3 text-left flex items-center justify-between gap-3" style={neutral}><span><span className="block text-base font-semibold">{i.title?.[lang]}{i.id===requested?.id?' · '+l('Recommended','추천','Empfohlen'):''}</span><span className="block text-sm mt-1" style={{color:'var(--muted)'}}>{recordedIds.has(i.id)?l('Practiced recently','최근 연습함','Kürzlich geübt'):l('Not practiced recently','최근 연습 기록 없음','Nicht kürzlich geübt')}</span></span><ArrowRight size={18}/></button>)}</div>}
-      <button type="button" onClick={()=>start(candidates.map(i=>i.id))} disabled={!candidates.length} className={button} style={strong}>{filter==='write'?l('Practice all three','세 문항 모두 연습','Alle drei üben'):l('Start challenge','도전 시작','Training starten')} <ArrowRight size={16}/></button>
+      <button type="button" onClick={()=>start((filter==='write'?writingRound:candidates).map(i=>i.id))} disabled={!candidates.length} className={button} style={strong}>{filter==='write'?l('Practice next '+writingRound.length,'다음 '+writingRound.length+'문항 연습','Nächste '+writingRound.length+' üben'):l('Start challenge','도전 시작','Training starten')} <ArrowRight size={16}/></button>
       <p className="text-xs" style={{color:'var(--muted)'}}>{l('Practice is saved separately from spaced repetition and assessments.','복습 일정이나 평가와 별도로 연습이 저장됩니다.','Übungen werden getrennt von Wiederholungsplänen und Prüfungen gespeichert.')}</p>
     </section>;
   }

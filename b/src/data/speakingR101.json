@@ -1,0 +1,697 @@
+[
+  {
+    "id": "speak-r101-01",
+    "level": "A1.1",
+    "title": {
+      "en": "Ask the price",
+      "ko": "가격 묻기",
+      "de": "Preis erfragen"
+    },
+    "prompt": {
+      "en": "Ask a shop clerk how much this bag costs.",
+      "ko": "점원에게 이 가방이 얼마인지 물어보세요.",
+      "de": "Frage im Laden, wie viel diese Tasche kostet."
+    },
+    "chunks": [
+      "すみません。",
+      "このかばんはいくらですか。"
+    ],
+    "focus": {
+      "en": "Keep かばん's final ん as a mora; use この before the object.",
+      "ko": "かばん의 마지막 ん을 한 모라로 발음하고 물건 앞에는 この를 쓰세요.",
+      "de": "Das letzte ん in かばん als Mora sprechen; この steht vor dem Gegenstand."
+    }
+  },
+  {
+    "id": "speak-r101-02",
+    "level": "A1.1",
+    "title": {
+      "en": "Book a table",
+      "ko": "식당 자리 요청",
+      "de": "Nach einem Tisch fragen"
+    },
+    "prompt": {
+      "en": "At a restaurant ask for a table for two people.",
+      "ko": "식당에서 두 명이라고 말하고 자리를 요청하세요.",
+      "de": "Bitte im Restaurant um einen Tisch für zwei Personen."
+    },
+    "chunks": [
+      "すみません。",
+      "二人です。",
+      "席はありますか。"
+    ],
+    "focus": {
+      "en": "二人 is ふたり, not ににん. Make the number clear before asking about seats.",
+      "ko": "二人는 ににん이 아니라 ふたり입니다. 자리 질문 전에 인원을 분명히 말하세요.",
+      "de": "二人 heißt ふたり, nicht ににん. Personenzahl vor der Frage deutlich nennen."
+    }
+  },
+  {
+    "id": "speak-r101-03",
+    "level": "A1.1",
+    "title": {
+      "en": "Ask about opening time",
+      "ko": "운영 시간 묻기",
+      "de": "Öffnungszeit erfragen"
+    },
+    "prompt": {
+      "en": "Ask staff what time the museum opens.",
+      "ko": "직원에게 박물관이 몇 시에 여는지 물어보세요.",
+      "de": "Frage das Personal, wann das Museum öffnet."
+    },
+    "chunks": [
+      "すみません。",
+      "博物館は何時からですか。"
+    ],
+    "focus": {
+      "en": "何時 is なんじ and 博物館 ends in かん. Give each ん its own mora.",
+      "ko": "何時는 なんじ, 博物館은 かん으로 끝납니다. 각각 ん의 박자를 유지하세요.",
+      "de": "何時 heißt なんじ; 博物館 endet auf かん. Jedes ん hat eine eigene Mora."
+    }
+  },
+  {
+    "id": "speak-r101-04",
+    "level": "A1.2",
+    "title": {
+      "en": "Ask to repeat",
+      "ko": "다시 말해 달라고 하기",
+      "de": "Um Wiederholung bitten"
+    },
+    "prompt": {
+      "en": "You did not understand what someone said. Ask them to repeat it slowly.",
+      "ko": "상대의 말을 알아듣지 못했어요. 천천히 한 번 더 말해 달라고 하세요.",
+      "de": "Du hast jemanden nicht verstanden. Bitte darum, es noch einmal langsam zu sagen."
+    },
+    "chunks": [
+      "すみません。",
+      "もう一度ゆっくり言ってください。"
+    ],
+    "focus": {
+      "en": "Keep the small っ closures in ゆっくり and 言って. The request should sound polite.",
+      "ko": "ゆっくり와 言って의 촉음을 살리고 정중하게 요청하세요.",
+      "de": "Die Verschlussmoren in ゆっくり und 言って erhalten; höflich bitten."
+    }
+  },
+  {
+    "id": "speak-r101-05",
+    "level": "A1.2",
+    "title": {
+      "en": "Describe yesterday",
+      "ko": "어제 일 말하기",
+      "de": "Von gestern erzählen"
+    },
+    "prompt": {
+      "en": "Tell a friend you watched a movie yesterday and it was interesting.",
+      "ko": "친구에게 어제 영화를 봤고 재미있었다고 말하세요.",
+      "de": "Erzähle einem Freund, dass du gestern einen interessanten Film gesehen hast."
+    },
+    "chunks": [
+      "昨日、映画を見ました。",
+      "とてもおもしろかったです。"
+    ],
+    "focus": {
+      "en": "Keep 映画's long え sound and the closure before た in かった.",
+      "ko": "映画의 え 장음과 かった의 た 앞 촉음을 유지하세요.",
+      "de": "Das lange え in 映画 und den Verschluss vor た in かった erhalten."
+    }
+  },
+  {
+    "id": "speak-r101-06",
+    "level": "A1.2",
+    "title": {
+      "en": "Order two tickets",
+      "ko": "표 두 장 요청",
+      "de": "Zwei Fahrkarten kaufen"
+    },
+    "prompt": {
+      "en": "Ask for two tickets to Osaka at the station.",
+      "ko": "역에서 오사카행 표 두 장을 요청하세요.",
+      "de": "Bitte am Bahnhof um zwei Fahrkarten nach Osaka."
+    },
+    "chunks": [
+      "大阪までの切符を",
+      "二枚ください。"
+    ],
+    "focus": {
+      "en": "大阪 begins with long お; 切符 contains small っ. 二枚 counts flat tickets.",
+      "ko": "大阪는 お 장음으로 시작하며 切符에는 촉음이 있습니다. 표는 二枚로 셉니다.",
+      "de": "大阪 beginnt mit langem お; 切符 enthält kleines っ. Zweidimensionale Karten mit 二枚 zählen."
+    }
+  },
+  {
+    "id": "speak-r101-07",
+    "level": "A2.1",
+    "title": {
+      "en": "Offer to carry a bag",
+      "ko": "짐 들어주기",
+      "de": "Tragehilfe anbieten"
+    },
+    "prompt": {
+      "en": "Someone is carrying a heavy bag. Offer to carry it for them.",
+      "ko": "누군가 무거운 가방을 들고 있어요. 대신 들어드리겠다고 제안하세요.",
+      "de": "Jemand trägt eine schwere Tasche. Biete an, sie zu tragen."
+    },
+    "chunks": [
+      "重そうですね。",
+      "そのかばん、持ちましょうか。"
+    ],
+    "focus": {
+      "en": "Use ましょうか as an offer, not a command. Keep そう and しょう long.",
+      "ko": "ましょうか는 명령이 아닌 제안입니다. そう와 しょう의 장음을 유지하세요.",
+      "de": "ましょうか als Angebot, nicht als Befehl verwenden; そう und しょう lang sprechen."
+    }
+  },
+  {
+    "id": "speak-r101-08",
+    "level": "A2.1",
+    "title": {
+      "en": "Explain a hobby",
+      "ko": "취미 이야기",
+      "de": "Hobby beschreiben"
+    },
+    "prompt": {
+      "en": "Tell a classmate you like cooking and sometimes make bread on weekends.",
+      "ko": "반 친구에게 요리하기를 좋아하고 주말에 가끔 빵을 만든다고 말하세요.",
+      "de": "Erzähle einem Mitschüler, dass du gerne kochst und am Wochenende gelegentlich Brot backst."
+    },
+    "chunks": [
+      "料理をするのが好きです。",
+      "週末は時々パンを作ります。"
+    ],
+    "focus": {
+      "en": "Keep long りょう and しゅう. Use のが好き to express liking an activity.",
+      "ko": "りょう와 しゅう의 장음을 유지하고 활동을 좋아한다는 뜻으로 のが好きを 쓰세요.",
+      "de": "りょう und しゅう lang sprechen; のが好き bezeichnet die Vorliebe für eine Tätigkeit."
+    }
+  },
+  {
+    "id": "speak-r101-09",
+    "level": "A2.1",
+    "title": {
+      "en": "Compare two routes",
+      "ko": "두 이동 경로 비교",
+      "de": "Zwei Wege vergleichen"
+    },
+    "prompt": {
+      "en": "Say the bus is cheaper than the taxi, but the taxi is faster.",
+      "ko": "버스가 택시보다 싸지만 택시가 더 빠르다고 말하세요.",
+      "de": "Sag, dass der Bus günstiger als das Taxi ist, das Taxi aber schneller."
+    },
+    "chunks": [
+      "タクシーよりバスのほうが安いです。",
+      "でも、タクシーのほうが早いです。"
+    ],
+    "focus": {
+      "en": "Keep タクシー and ほう long; distinguish the comparison base より from the preferred side のほうが.",
+      "ko": "タクシー와 ほう의 장음을 유지하고 비교 기준 より와 비교 대상 のほうが를 구분하세요.",
+      "de": "タクシー und ほう lang sprechen; Vergleichsbasis より von der bevorzugten Seite のほうが unterscheiden."
+    }
+  },
+  {
+    "id": "speak-r101-10",
+    "level": "A2.2",
+    "title": {
+      "en": "Request a smaller size",
+      "ko": "작은 사이즈 요청",
+      "de": "Kleinere Größe erfragen"
+    },
+    "prompt": {
+      "en": "At a clothing shop say the jacket is too large and ask if there is a smaller one.",
+      "ko": "옷 가게에서 재킷이 너무 크다고 말하고 더 작은 것이 있는지 물어보세요.",
+      "de": "Sag im Bekleidungsgeschäft, dass die Jacke zu groß ist, und frage nach einer kleineren."
+    },
+    "chunks": [
+      "このジャケットは少し大きすぎます。",
+      "もう少し小さいサイズはありますか。"
+    ],
+    "focus": {
+      "en": "Use 大きすぎる for excess; keep the closure in ジャケット and long vowel of もう.",
+      "ko": "지나침에는 大きすぎる를 쓰고 ジャケット의 촉음과 もう의 장음을 유지하세요.",
+      "de": "大きすぎる bezeichnet Übermaß; Verschluss in ジャケット und Langvokal in もう beibehalten."
+    }
+  },
+  {
+    "id": "speak-r101-11",
+    "level": "A2.2",
+    "title": {
+      "en": "Warn about delay",
+      "ko": "지각 예상 알리기",
+      "de": "Verspätung ankündigen"
+    },
+    "prompt": {
+      "en": "Call a friend: traffic is heavy, so you might be ten minutes late.",
+      "ko": "친구에게 전화해 길이 막혀서 10분 정도 늦을 수도 있다고 말하세요.",
+      "de": "Ruf einen Freund an: Wegen Stau kommst du vielleicht zehn Minuten später."
+    },
+    "chunks": [
+      "道が混んでいるので、",
+      "十分くらい遅れるかもしれません。"
+    ],
+    "focus": {
+      "en": "Use かもしれません for uncertainty. 十分 here is じゅっぷん; distinguish っ and ん.",
+      "ko": "불확실성에는 かもしれません을 쓰세요. 여기서 十分은 じゅっぷん으로 っ와 ん을 구분합니다.",
+      "de": "かもしれません für Unsicherheit. 十分 heißt hier じゅっぷん; っ und ん unterscheiden."
+    }
+  },
+  {
+    "id": "speak-r101-12",
+    "level": "A2.2",
+    "title": {
+      "en": "Ask for advice",
+      "ko": "조언 구하기",
+      "de": "Um Rat bitten"
+    },
+    "prompt": {
+      "en": "Tell a classmate you want to improve your kanji reading. Ask what you should do.",
+      "ko": "반 친구에게 한자 읽기를 더 잘하고 싶다고 말하고 무엇을 하면 좋을지 물어보세요.",
+      "de": "Sag einem Mitschüler, dass du Kanji besser lesen möchtest, und frage nach einem Rat."
+    },
+    "chunks": [
+      "漢字がもっと読めるようになりたいです。",
+      "何をしたらいいですか。"
+    ],
+    "focus": {
+      "en": "Use 読めるようになる for change in ability; keep the closure in もっと.",
+      "ko": "능력 변화에는 読めるようになる를 쓰고 もっと의 촉음을 유지하세요.",
+      "de": "読めるようになる für veränderte Fähigkeit; den Verschluss in もっと erhalten."
+    }
+  },
+  {
+    "id": "speak-r101-13",
+    "level": "B1.1",
+    "title": {
+      "en": "Ask for time to decide",
+      "ko": "결정할 시간 요청",
+      "de": "Zeit zum Entscheiden erbitten"
+    },
+    "prompt": {
+      "en": "A colleague asks for an immediate answer. Explain the matter is important and ask to think until tomorrow.",
+      "ko": "동료가 즉시 답을 요구해요. 중요한 일이므로 내일까지 생각할 시간을 달라고 하세요.",
+      "de": "Ein Kollege möchte sofort eine Antwort. Erkläre, dass es wichtig ist, und bitte um Bedenkzeit bis morgen."
+    },
+    "chunks": [
+      "大事なことなので、",
+      "明日まで考えさせてください。"
+    ],
+    "focus": {
+      "en": "Use the causative request 考えさせてください; group the long ending rather than stressing each syllable.",
+      "ko": "사역 요청 考えさせてください를 쓰고 긴 어미를 의미 단위로 이어 말하세요.",
+      "de": "Kausative Bitte 考えさせてください verwenden; lange Endung als Sinneinheit sprechen."
+    }
+  },
+  {
+    "id": "speak-r101-14",
+    "level": "B1.1",
+    "title": {
+      "en": "Describe a frustrating wait",
+      "ko": "기다린 경험 이야기",
+      "de": "Frustrierendes Warten schildern"
+    },
+    "prompt": {
+      "en": "Tell a friend you were made to wait one hour even though you had a reservation.",
+      "ko": "예약했는데도 한 시간이나 기다려야 했다고 친구에게 말하세요.",
+      "de": "Erzähle einem Freund, dass du trotz Reservierung eine ganze Stunde warten musstest."
+    },
+    "chunks": [
+      "予約していたのに、",
+      "一時間も待たされました。"
+    ],
+    "focus": {
+      "en": "待たされました expresses being made to wait; contrast it with voluntary 待ちました.",
+      "ko": "待たされました는 기다림을 강요받았음을 나타냅니다. 자발적인 待ちました와 구분하세요.",
+      "de": "待たされました drückt erzwungenes Warten aus; von freiwilligem 待ちました unterscheiden."
+    }
+  },
+  {
+    "id": "speak-r101-15",
+    "level": "B1.1",
+    "title": {
+      "en": "Relay a message",
+      "ko": "전해 들은 메시지 전달",
+      "de": "Nachricht weitergeben"
+    },
+    "prompt": {
+      "en": "Tell your group that the teacher said tomorrow's class will start thirty minutes late.",
+      "ko": "조원들에게 선생님이 내일 수업을 30분 늦게 시작한다고 말했다고 전하세요.",
+      "de": "Teile deiner Gruppe mit, dass die Lehrkraft morgen 30 Minuten später beginnen will."
+    },
+    "chunks": [
+      "先生は、",
+      "明日の授業は三十分遅れて始まると言っていました。"
+    ],
+    "focus": {
+      "en": "Use と言っていました to name the source. Keep the long vowels in 授業 and clarity of 三十分.",
+      "ko": "출처를 밝히려면 と言っていました를 쓰고 授業의 장음과 三十分의 발음을 분명히 하세요.",
+      "de": "Mit と言っていました die Quelle nennen; Langvokale in 授業 und 三十分 klar sprechen."
+    }
+  },
+  {
+    "id": "speak-r101-16",
+    "level": "B1.2",
+    "title": {
+      "en": "Explain a room rule",
+      "ko": "방 사용 규칙 설명",
+      "de": "Raumregel erklären"
+    },
+    "prompt": {
+      "en": "Tell a new dorm resident that quiet is required after ten, but the kitchen may still be used.",
+      "ko": "새 기숙사 거주자에게 밤 10시 이후 조용히 해야 하지만 부엌은 사용할 수 있다고 설명하세요.",
+      "de": "Erkläre einem neuen Wohnheimbewohner, dass es nach zehn ruhig sein muss, die Küche aber benutzt werden darf."
+    },
+    "chunks": [
+      "夜十時以降は静かにすることになっています。",
+      "ただ、台所は使ってもいいですよ。"
+    ],
+    "focus": {
+      "en": "Use ことになっています for an established rule; distinguish it from personal choice ことにしています.",
+      "ko": "정해진 규칙에는 ことになっています를 사용하고 개인 선택 ことにしています와 구분하세요.",
+      "de": "ことになっています für eine bestehende Regel von persönlicher Entscheidung ことにしています unterscheiden."
+    }
+  },
+  {
+    "id": "speak-r101-17",
+    "level": "B1.2",
+    "title": {
+      "en": "Correct a misunderstanding",
+      "ko": "오해 바로잡기",
+      "de": "Missverständnis korrigieren"
+    },
+    "prompt": {
+      "en": "Someone thinks expensive food is always good. Politely say a high price does not necessarily mean good quality.",
+      "ko": "비싼 음식은 항상 좋다고 생각하는 사람에게 가격이 높다고 꼭 품질이 좋은 것은 아니라고 말하세요.",
+      "de": "Jemand hält teures Essen immer für gut. Sag höflich, dass ein hoher Preis nicht zwingend gute Qualität bedeutet."
+    },
+    "chunks": [
+      "値段が高いからといって、",
+      "必ずしも品質がいいとは限りません。"
+    ],
+    "focus": {
+      "en": "Use からといって with とは限りません to reject automatic inference; do not rush the negative ending.",
+      "ko": "자동적인 추론을 부정하는 からといって와 とは限りません을 쓰고 부정 어미를 서두르지 마세요.",
+      "de": "からといって mit とは限りません weist den automatischen Schluss zurück; negative Endung nicht hastig sprechen."
+    }
+  },
+  {
+    "id": "speak-r101-18",
+    "level": "B1.2",
+    "title": {
+      "en": "Balance two study styles",
+      "ko": "두 학습 방식 균형",
+      "de": "Lernformen abwägen"
+    },
+    "prompt": {
+      "en": "Explain that self-study is flexible but studying with others makes it easier to ask questions.",
+      "ko": "혼자 공부하면 자유롭지만 함께 공부하면 질문하기 쉽다고 설명하세요.",
+      "de": "Erkläre, dass Selbstlernen flexibel ist, gemeinsames Lernen aber Fragen erleichtert."
+    },
+    "chunks": [
+      "一人で勉強すると時間を自由に使える一方で、",
+      "誰かと勉強すると質問しやすいです。"
+    ],
+    "focus": {
+      "en": "Use 一方で for contrast; make both sides equally clear.",
+      "ko": "一方で로 대조하고 두 방식의 특징을 각각 분명히 말하세요.",
+      "de": "一方で für den Kontrast; beide Seiten gleich deutlich aussprechen."
+    }
+  },
+  {
+    "id": "speak-r101-19",
+    "level": "B2.1",
+    "title": {
+      "en": "Explain membership scope",
+      "ko": "회원 대상 범위 설명",
+      "de": "Teilnehmerkreis erklären"
+    },
+    "prompt": {
+      "en": "At an event say that membership is not limited to students; working adults can also participate.",
+      "ko": "행사에서 회원을 학생으로 제한하지 않으며 직장인도 참가할 수 있다고 말하세요.",
+      "de": "Sag bei einer Veranstaltung, dass nicht nur Studierende, sondern auch Berufstätige teilnehmen können."
+    },
+    "chunks": [
+      "学生に限らず、",
+      "社会人の方もご参加いただけます。"
+    ],
+    "focus": {
+      "en": "Use に限らず to broaden a group; pause before 社会人 and maintain polite register.",
+      "ko": "に限らず로 대상 범위를 넓히고 社会人 앞에서 쉬며 정중체를 유지하세요.",
+      "de": "に限らず erweitert die Gruppe; vor 社会人 pausieren und höflich bleiben."
+    }
+  },
+  {
+    "id": "speak-r101-20",
+    "level": "B2.1",
+    "title": {
+      "en": "Report unexpected success",
+      "ko": "예상 밖의 성공 보고",
+      "de": "Unerwarteten Erfolg berichten"
+    },
+    "prompt": {
+      "en": "Report that, contrary to worries about low attendance, the venue filled before the event started.",
+      "ko": "참석률이 낮을 것이라는 우려와 달리 행사 시작 전 자리가 찼다고 보고하세요.",
+      "de": "Berichte, dass der Saal entgegen den Sorgen über geringe Teilnahme schon vor Beginn voll war."
+    },
+    "chunks": [
+      "参加者が少ないのではないかという懸念に反して、",
+      "開始前に会場は満席になりました。"
+    ],
+    "focus": {
+      "en": "に反して marks a reversed expectation. Keep the long phrase before it intelligible and pause after it.",
+      "ko": "に反して는 기대의 역전을 나타냅니다. 긴 앞 구절을 명확히 말하고 뒤에서 쉬세요.",
+      "de": "に反して markiert die umgekehrte Erwartung; die lange vorangehende Phrase verständlich gliedern."
+    }
+  },
+  {
+    "id": "speak-r101-21",
+    "level": "B2.1",
+    "title": {
+      "en": "Explain competing priorities",
+      "ko": "서로 다른 우선순위 설명",
+      "de": "Prioritäten abwägen"
+    },
+    "prompt": {
+      "en": "Explain that cost matters, but from the standpoint of accessibility you favor keeping both online and in-person options.",
+      "ko": "비용도 중요하지만 접근성 관점에서는 온라인과 대면 방식을 모두 유지하는 편을 지지한다고 말하세요.",
+      "de": "Erkläre, dass Kosten wichtig sind, aus Sicht der Zugänglichkeit aber beide Angebote erhalten bleiben sollten."
+    },
+    "chunks": [
+      "費用も重要ですが、",
+      "利用しやすさという観点からは、",
+      "オンラインと対面の両方を維持したほうがいいと思います。"
+    ],
+    "focus": {
+      "en": "Use 観点からは to introduce a specific criterion; separate concession, criterion and proposal.",
+      "ko": "観点からは로 기준을 제시하고 양보·기준·제안을 구분하세요.",
+      "de": "観点からは leitet ein konkretes Kriterium ein; Zugeständnis, Kriterium und Vorschlag trennen."
+    }
+  },
+  {
+    "id": "speak-r101-22",
+    "level": "B2.2",
+    "title": {
+      "en": "Announce planned downtime",
+      "ko": "예정된 서비스 중단 안내",
+      "de": "Geplante Unterbrechung ankündigen"
+    },
+    "prompt": {
+      "en": "Announce to users that reservations will be unavailable from 1 to 3 a.m. due to scheduled maintenance.",
+      "ko": "예정된 유지보수에 따라 오전 1시부터 3시까지 예약을 이용할 수 없다고 안내하세요.",
+      "de": "Kündige an, dass Buchungen wegen geplanter Wartung von 1 bis 3 Uhr nicht möglich sind."
+    },
+    "chunks": [
+      "システムのメンテナンスに伴い、",
+      "午前一時から三時まで予約サービスを休止いたします。"
+    ],
+    "focus": {
+      "en": "に伴い links the operational consequence to maintenance; pronounce the two endpoints distinctly.",
+      "ko": "に伴い로 유지보수에 수반되는 운영 변화를 연결하고 시작 시간과 끝 시간을 구분하세요.",
+      "de": "に伴い verbindet die betriebliche Folge mit der Wartung; Zeitgrenzen deutlich unterscheiden."
+    }
+  },
+  {
+    "id": "speak-r101-23",
+    "level": "B2.2",
+    "title": {
+      "en": "Explain a source-based conclusion",
+      "ko": "출처 기반 결론 설명",
+      "de": "Quellengestützten Schluss erklären"
+    },
+    "prompt": {
+      "en": "Say that according to a questionnaire most participants wanted more conversation time, so next month's course will increase speaking practice.",
+      "ko": "설문에 따르면 대부분 회화 시간을 원했으므로 다음 달 말하기 연습을 늘린다고 설명하세요.",
+      "de": "Erkläre, dass laut Umfrage die Mehrheit mehr Gesprächszeit wollte und deshalb im nächsten Monat mehr Sprechübungen stattfinden."
+    },
+    "chunks": [
+      "アンケートによると、多くの参加者が会話の時間を増やしてほしいと回答しました。",
+      "この結果に基づき、",
+      "来月から発話練習の時間を増やします。"
+    ],
+    "focus": {
+      "en": "Separate the attributed result from your decision; pause after に基づき.",
+      "ko": "출처가 있는 결과와 결정을 나누고 に基づき 뒤에서 쉬세요.",
+      "de": "Das zugeschriebene Ergebnis von der Entscheidung trennen; nach に基づき pausieren."
+    }
+  },
+  {
+    "id": "speak-r101-24",
+    "level": "B2.2",
+    "title": {
+      "en": "Present two institutional roles",
+      "ko": "기관의 두 역할 설명",
+      "de": "Zwei Aufgaben einer Einrichtung darstellen"
+    },
+    "prompt": {
+      "en": "Explain that a community library is a place to learn and at the same time a place for residents to meet.",
+      "ko": "지역 도서관은 학습 장소이자 주민이 만나는 장소라고 설명하세요.",
+      "de": "Erkläre, dass eine Stadtteilbibliothek zugleich Lernort und Begegnungsstätte ist."
+    },
+    "chunks": [
+      "地域の図書館は学びの場であるとともに、",
+      "住民同士が交流する場でもあります。"
+    ],
+    "focus": {
+      "en": "であるとともに joins two simultaneous roles; maintain the same register in both.",
+      "ko": "であるとともに는 두 역할의 공존을 나타냅니다. 두 부분의 문체를 일치시키세요.",
+      "de": "であるとともに verbindet zwei gleichzeitige Rollen; in beiden Teilen dieselbe Stilebene halten."
+    }
+  },
+  {
+    "id": "speak-r101-25",
+    "level": "C1.1",
+    "title": {
+      "en": "Explain a reluctant decision",
+      "ko": "마지못한 결정 설명",
+      "de": "Unfreiwillige Entscheidung erläutern"
+    },
+    "prompt": {
+      "en": "Tell a committee that the safety inspection could not be completed, so you had no choice but to postpone the opening.",
+      "ko": "안전 점검이 끝나지 않아 개장을 연기할 수밖에 없었다고 위원회에 설명하세요.",
+      "de": "Erkläre einem Ausschuss, dass die Sicherheitsprüfung nicht abgeschlossen werden konnte und deshalb die Eröffnung verschoben werden musste."
+    },
+    "chunks": [
+      "安全点検が完了しなかったため、",
+      "開業を延期せざるを得ませんでした。"
+    ],
+    "focus": {
+      "en": "Use せざるを得ませんでした for lack of an acceptable alternative; pause after the cause.",
+      "ko": "대안이 없었음을 せざるを得ませんでした로 나타내고 원인 뒤에서 쉬세요.",
+      "de": "せざるを得ませんでした drückt fehlende Alternativen aus; nach der Ursache pausieren."
+    }
+  },
+  {
+    "id": "speak-r101-26",
+    "level": "C1.1",
+    "title": {
+      "en": "Identify a premature claim",
+      "ko": "성급한 주장 지적",
+      "de": "Voreiligen Schluss kritisieren"
+    },
+    "prompt": {
+      "en": "Explain that a single successful pilot project is promising, but it is premature to conclude the method works everywhere.",
+      "ko": "한 번의 시범 사업 성공은 유망하지만 모든 곳에서 통한다고 단정하는 것은 성급하다고 설명하세요.",
+      "de": "Erkläre, dass ein einzelnes erfolgreiches Pilotprojekt vielversprechend ist, ein allgemeiner Schluss aber voreilig wäre."
+    },
+    "chunks": [
+      "今回の試みが成功したことは評価できます。",
+      "しかし、これだけでどの地域でも有効だと断定するのは早計です。"
+    ],
+    "focus": {
+      "en": "Use 早計 to criticize the inference while respecting the positive result; pause at しかし.",
+      "ko": "긍정적 결과를 인정하되 早計로 추론을 비판하고 しかし에서 쉬세요.",
+      "de": "早計 kritisiert den Schluss bei Anerkennung des positiven Ergebnisses; bei しかし pausieren."
+    }
+  },
+  {
+    "id": "speak-r101-27",
+    "level": "C1.1",
+    "title": {
+      "en": "Convey an effective date",
+      "ko": "효력 발생일 알리기",
+      "de": "Stichtag mitteilen"
+    },
+    "prompt": {
+      "en": "Formally announce that applications close on March 31 and applicants will receive notice by email in April.",
+      "ko": "3월 31일부로 신청 접수를 마감하고 4월에 이메일로 통지한다고 공식 발표하세요.",
+      "de": "Kündige formell an, dass Bewerbungen am 31. März enden und im April per E-Mail benachrichtigt wird."
+    },
+    "chunks": [
+      "三月三十一日をもって応募受付を締め切ります。",
+      "選考結果は四月中にメールでお知らせいたします。"
+    ],
+    "focus": {
+      "en": "をもって specifies the effective cutoff; pronounce 三十一日 as さんじゅういちにち.",
+      "ko": "をもって로 마감 효력 발생일을 명시하고 三十一日は さんじゅういちにち로 분명히 발음하세요.",
+      "de": "をもって setzt den Stichtag; 三十一日 klar als さんじゅういちにち aussprechen."
+    }
+  },
+  {
+    "id": "speak-r101-28",
+    "level": "C1.2",
+    "title": {
+      "en": "Negotiate a revised deadline",
+      "ko": "변경 마감일 협의",
+      "de": "Neue Frist aushandeln"
+    },
+    "prompt": {
+      "en": "Explain that the requested addition requires more review; politely ask whether delivery may be moved to next Tuesday.",
+      "ko": "요청된 추가 사항에 검토가 더 필요하다고 설명하고 납품을 다음 화요일로 미룰 수 있는지 정중하게 물으세요.",
+      "de": "Erkläre, dass der Zusatz weitere Prüfung erfordert, und bitte höflich um Verschiebung auf nächsten Dienstag."
+    },
+    "chunks": [
+      "ご要望の追加事項につきましては、",
+      "さらなる確認が必要でございます。",
+      "差し支えなければ、納品を来週の火曜日に延期させていただけないでしょうか。"
+    ],
+    "focus": {
+      "en": "Separate reason from request; keep 差し支えなければ and the long humble ending clear.",
+      "ko": "이유와 요청을 나누고 差し支えなければ와 긴 겸양 어미를 명확히 말하세요.",
+      "de": "Grund und Bitte trennen; 差し支えなければ und lange bescheidene Endung deutlich sprechen."
+    }
+  },
+  {
+    "id": "speak-r101-29",
+    "level": "C1.2",
+    "title": {
+      "en": "Summarize competing claims",
+      "ko": "상반된 주장 요약",
+      "de": "Gegensätzliche Positionen zusammenfassen"
+    },
+    "prompt": {
+      "en": "Summarize both sides of a proposal: the developer argues it creates jobs, while residents point to traffic risks. Do not endorse either as a fact.",
+      "ko": "개발사는 일자리가 늘어난다고 주장하고 주민들은 교통 위험을 지적한다는 양쪽 입장을 사실로 단정하지 않고 요약하세요.",
+      "de": "Fasse beide Positionen zusammen: Der Bauträger verspricht Arbeitsplätze, Einwohner weisen auf Verkehrsrisiken hin. Keine als Tatsache übernehmen."
+    },
+    "chunks": [
+      "事業者は雇用の創出につながると主張しています。",
+      "一方、住民側は交通量の増加に伴う問題を指摘しています。"
+    ],
+    "focus": {
+      "en": "Attribute each statement with と主張する or 指摘する; pause clearly before 一方.",
+      "ko": "と主張する 또는 指摘する로 각 입장의 출처를 밝히고 一方 전에 분명히 쉬세요.",
+      "de": "Jede Position mit と主張する oder 指摘する zuordnen; vor 一方 deutlich pausieren."
+    }
+  },
+  {
+    "id": "speak-r101-30",
+    "level": "C1.2",
+    "title": {
+      "en": "Express a necessary condition",
+      "ko": "필수 조건 제시",
+      "de": "Notwendige Bedingung formulieren"
+    },
+    "prompt": {
+      "en": "Argue that accessible information is essential for public participation; recommend publishing explanations in plain language.",
+      "ko": "시민 참여에 접근 가능한 정보가 필수임을 주장하고 쉬운 말로 설명을 공개하자고 제안하세요.",
+      "de": "Argumentiere, dass zugängliche Informationen für Bürgerbeteiligung unerlässlich sind; schlage verständliche Erläuterungen vor."
+    },
+    "chunks": [
+      "誰もが理解できる情報提供なくして、",
+      "十分な市民参加は実現できません。",
+      "専門用語を避けた説明を公開することが必要です。"
+    ],
+    "focus": {
+      "en": "なくして states a necessary condition, not just a preference; distinguish the argument from the action proposed.",
+      "ko": "なくして는 단순한 선호가 아니라 필수 조건을 나타냅니다. 주장과 제안할 행동을 구분하세요.",
+      "de": "なくして formuliert eine notwendige Bedingung statt einer Vorliebe; Argument und Maßnahme trennen."
+    }
+  }
+]

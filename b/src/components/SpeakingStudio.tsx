@@ -96,8 +96,11 @@ function Rehearsal({contrast,response,lang,voice,onComplete,onNext}:{contrast?:C
 export function SpeakingStudio({appState,lang,level,onRecord}:Props){
  const l=(en:string,ko:string,de:string)=>t3(lang,en,ko,de);
  const [requested]=useState(()=>new URLSearchParams(location.search).get('speakingItem'));
- const [mode,setMode]=useState<'sounds'|'responses'>(()=>RESPONSES.some(i=>i.id===requested&&i.level===level)?'responses':'sounds');
- const [selection,setSelection]=useState(()=>{const rs=RESPONSES.filter(i=>i.level===level),r=rs.findIndex(i=>i.id===requested);return r>=0?r:Math.max(0,CONTRASTS.findIndex(i=>i.id===requested));});
+ const [mode,setMode]=useState<'sounds'|'responses'>(()=>RESPONSES.some(i=>i.id===requested&&i.level===level)||(!requested&&!level.startsWith('A1'))?'responses':'sounds');
+ const [selection,setSelection]=useState(()=>{const rs=RESPONSES.filter(i=>i.level===level),r=rs.findIndex(i=>i.id===requested),c=CONTRASTS.findIndex(i=>i.id===requested);
+  if(r>=0)return r;if(c>=0)return c;
+  if(!requested&&!level.startsWith('A1')){const done=new Set((appState.practiceHistory??[]).filter(h=>h.format==='speaking_rehearsal'&&h.outcomes.self_assessed).map(h=>h.itemId));return Math.max(0,rs.findIndex(i=>!done.has(i.id)));}
+  return 0;});
  const [seed,setSeed]=useState(()=>createAttemptSeed('speaking-r92'));
  const items=mode==='sounds'?CONTRASTS:RESPONSES.filter(x=>x.level===level);
  const index=Math.min(selection,Math.max(0,items.length-1)),item=items[index];
@@ -105,10 +108,10 @@ export function SpeakingStudio({appState,lang,level,onRecord}:Props){
  const choose=(n:number)=>{setSelection(n);setSeed(createAttemptSeed('speaking-r92'));};
  return <section className="space-y-4" data-testid="speaking-r92-studio">
  <div className={panel} style={surface}><h2 className="text-2xl font-bold">{l('Pronunciation & speaking','발음과 말하기','Aussprache & Sprechen')}</h2>
- <div className="flex flex-wrap gap-2"><button type="button" className={button} style={mode==='sounds'?strong:neutral} aria-pressed={mode==='sounds'} onClick={()=>{setMode('sounds');choose(0);}}>{l('Sound contrasts','소리 대조','Lautkontraste')} · {CONTRASTS.length}</button><button type="button" className={button} style={mode==='responses'?strong:neutral} aria-pressed={mode==='responses'} onClick={()=>{setMode('responses');choose(0);}}>{l('Spoken responses','상황 발화','Mündliche Antworten')} · {level}</button></div>
+ <div className="flex flex-wrap gap-2"><button type="button" className={button} style={mode==='sounds'?strong:neutral} aria-pressed={mode==='sounds'} onClick={()=>{setMode('sounds');choose(0);}}>{l('Sound contrasts','소리 대조','Lautkontraste')} · {CONTRASTS.length}</button><button type="button" className={button} style={mode==='responses'?strong:neutral} aria-pressed={mode==='responses'} onClick={()=>{setMode('responses');choose(Math.max(0,RESPONSES.filter(x=>x.level===level).findIndex(x=>!done.has(x.id))));}}>{l('Spoken responses','상황 발화','Mündliche Antworten')} · {level} · {RESPONSES.filter(x=>x.level===level).length}</button></div>
  <p className="text-sm">{l('Examples use your device’s Japanese voice, not recorded native speech. Mora timing is a guide; pitch accent varies and is not scored.','예시는 원어민 녹음이 아닌 기기의 일본어 음성을 사용합니다. 모라 박자는 참고용이며 다양한 피치 악센트는 채점하지 않습니다.','Die Modelle nutzen die japanische Gerätestimme, keine Muttersprachleraufnahme. Moren zeigen die Rhythmusstruktur; Tonhöhenakzent variiert und wird nicht bewertet.')}</p>
  <label className="block text-sm font-semibold">{l('Choose exercise','연습 선택','Übung auswählen')} · {items.filter(x=>done.has(x.id)).length}/{items.length} {l('recently reviewed','최근 검토','kürzlich geprüft')}<select value={index} onChange={e=>choose(Number(e.target.value))} className="mt-2 w-full min-h-11 border rounded-xl px-3 py-2" style={neutral}>{items.map((x,i)=><option key={x.id} value={i}>{i+1}. {'words' in x?x.topic[lang]+' · '+x.words.map(w=>w.text).join(' / '):x.title[lang]}{done.has(x.id)?' ✓':''}</option>)}</select></label>
  </div>
- {item&&<Rehearsal key={seed+':'+item.id} contrast={'words' in item?item:undefined} response={'chunks' in item?item:undefined} lang={lang} voice={appState.settings.preferredVoiceURI} onComplete={()=>onRecord?.({id:seed+':'+item.id,format:'speaking_rehearsal',completedAt:new Date().toISOString(),level:'level' in item?item.level:undefined,itemId:item.id,outcomes:{self_assessed:1},assistedCount:1,totalItems:1})} onNext={()=>choose((index+1)%items.length)}/>}
+ {item&&<Rehearsal key={seed+':'+item.id} contrast={'words' in item?item:undefined} response={'chunks' in item?item:undefined} lang={lang} voice={appState.settings.preferredVoiceURI} onComplete={()=>onRecord?.({id:seed+':'+item.id,format:'speaking_rehearsal',completedAt:new Date().toISOString(),level:'level' in item?item.level:undefined,itemId:item.id,outcomes:{self_assessed:1},assistedCount:1,totalItems:1})} onNext={()=>{const steps=Array.from({length:items.length-1},(_,n)=>(index+n+1)%items.length);choose(steps.find(n=>!done.has(items[n].id))??(index+1)%items.length);}}/>}
  </section>;
 }

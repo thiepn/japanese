@@ -1,0 +1,422 @@
+[
+  {
+    "id": "forge-r101-001",
+    "targetId": "G014",
+    "mode": "write",
+    "title": {
+      "en": "Where are the keys?",
+      "ko": "열쇠 위치 알려주기",
+      "de": "Wo sind die Schlüssel?"
+    },
+    "prompt": {
+      "en": "A housemate asks where their keys are. Reply that they are on the desk next to the window. Use にあります.",
+      "ko": "같이 사는 사람이 열쇠 위치를 물었어요. 창문 옆 책상 위에 있다고 にあります를 써서 답하세요.",
+      "de": "Dein Mitbewohner sucht die Schlüssel. Sag mit にあります, dass sie auf dem Schreibtisch am Fenster liegen."
+    },
+    "model": "鍵は窓のそばの机の上にあります。",
+    "tip": {
+      "en": "Use に for location of an object, not で; distinguish 窓のそば and 机の上.",
+      "ko": "물건이 있는 장소에는 で가 아니라 に를 씁니다. 窓のそば와 机の上를 구분하세요.",
+      "de": "Für den Existenzort に statt で verwenden; 窓のそば und 机の上 unterscheiden."
+    }
+  },
+  {
+    "id": "forge-r101-002",
+    "targetId": "G011",
+    "mode": "write",
+    "title": {
+      "en": "Opening hours",
+      "ko": "영업시간 안내",
+      "de": "Öffnungszeiten"
+    },
+    "prompt": {
+      "en": "A visitor asks when the library is open. Write that it is open from 9 a.m. to 6 p.m. and closed on Mondays.",
+      "ko": "방문자가 도서관 운영 시간을 물었어요. 오전 9시부터 오후 6시까지 운영하고 월요일은 휴관이라고 쓰세요.",
+      "de": "Jemand fragt nach den Bibliothekszeiten. Schreibe, dass sie von 9 bis 18 Uhr geöffnet und montags geschlossen ist."
+    },
+    "model": "図書館は午前九時から午後六時までです。月曜日は休みです。",
+    "tip": {
+      "en": "Include both endpoints using から and まで, plus the separate closing day.",
+      "ko": "から와 まで로 시작과 끝을 표시하고 휴관일도 따로 쓰세요.",
+      "de": "Beide Zeitgrenzen mit から und まで sowie den Ruhetag nennen."
+    }
+  },
+  {
+    "id": "forge-r101-003",
+    "targetId": "G044",
+    "mode": "write",
+    "title": {
+      "en": "Unfinished homework",
+      "ko": "아직 못 끝낸 숙제",
+      "de": "Hausaufgaben noch offen"
+    },
+    "prompt": {
+      "en": "A classmate asks whether you finished the homework. Say not yet; you are doing it now.",
+      "ko": "반 친구가 숙제를 끝냈는지 물었어요. 아직 못 끝냈고 지금 하고 있다고 답하세요.",
+      "de": "Ein Mitschüler fragt, ob die Hausaufgaben fertig sind. Sag: noch nicht, du machst sie gerade."
+    },
+    "model": "宿題はまだ終わっていません。今、宿題をしています。",
+    "tip": {
+      "en": "Combine まだ with the negative result state; 今 + ています describes the ongoing action.",
+      "ko": "まだ와 부정 상태를 결합하고 今 + ています로 진행 중인 행동을 표현하세요.",
+      "de": "まだ mit dem verneinten Ergebniszustand verbinden; 今 + ています beschreibt den laufenden Vorgang."
+    }
+  },
+  {
+    "id": "forge-r101-004",
+    "targetId": "G040",
+    "mode": "write",
+    "title": {
+      "en": "Buy stationery",
+      "ko": "문구류 구입",
+      "de": "Schreibwaren kaufen"
+    },
+    "prompt": {
+      "en": "Write a short message to a shop clerk asking for three postcards and two pens. Use appropriate counters.",
+      "ko": "점원에게 엽서 세 장과 펜 두 자루를 달라고 짧게 쓰세요. 알맞은 수량사를 사용하세요.",
+      "de": "Bitte einen Verkäufer schriftlich kurz um drei Postkarten und zwei Stifte. Verwende passende Zählwörter."
+    },
+    "model": "はがきを三枚とペンを二本ください。",
+    "tip": {
+      "en": "Use 枚 for flat cards and 本 for long slender objects; end with ください.",
+      "ko": "납작한 엽서에는 枚, 길쭉한 물건에는 本을 쓰고 ください로 마무리하세요.",
+      "de": "枚 für flache Karten und 本 für längliche Gegenstände; mit ください abschließen."
+    }
+  },
+  {
+    "id": "forge-r101-005",
+    "targetId": "G069",
+    "mode": "write",
+    "title": {
+      "en": "Travel experience",
+      "ko": "여행 경험",
+      "de": "Reiseerfahrung"
+    },
+    "prompt": {
+      "en": "A friend is planning a trip to Japan. Say you have been to Nara and saw deer there.",
+      "ko": "일본 여행을 계획하는 친구에게 나라에 가 본 적이 있고 거기서 사슴을 봤다고 쓰세요.",
+      "de": "Ein Freund plant eine Japanreise. Sag, dass du schon in Nara warst und dort Rehe gesehen hast."
+    },
+    "model": "奈良に行ったことがあります。そこで鹿を見ました。",
+    "tip": {
+      "en": "Use the past plain form + ことがあります for experience; use simple past for the specific event.",
+      "ko": "경험에는 보통형 과거 + ことがあります, 구체적 사건에는 단순 과거를 쓰세요.",
+      "de": "Erfahrung mit Vergangenheitsform + ことがあります, das konkrete Erlebnis mit einfacher Vergangenheit ausdrücken."
+    }
+  },
+  {
+    "id": "forge-r101-006",
+    "targetId": "G060",
+    "mode": "write",
+    "title": {
+      "en": "Quiet room sign",
+      "ko": "조용한 방 안내",
+      "de": "Ruheraum-Schild"
+    },
+    "prompt": {
+      "en": "Write a polite sign for a study room asking people not to talk on the phone inside.",
+      "ko": "열람실 안에서 통화하지 말아 달라는 정중한 안내문을 쓰세요.",
+      "de": "Verfasse ein höfliches Schild für einen Lernraum, das darum bittet, drinnen nicht zu telefonieren."
+    },
+    "model": "この部屋では電話で話さないでください。",
+    "tip": {
+      "en": "Use the negative plain form before でください; make the location clear.",
+      "ko": "보통형 부정 뒤에 でください를 붙이고 장소를 명확히 하세요.",
+      "de": "Verneinte Grundform vor でください; den Ort klar nennen."
+    }
+  },
+  {
+    "id": "forge-r101-007",
+    "targetId": "G109",
+    "mode": "write",
+    "title": {
+      "en": "Uncertain attendance",
+      "ko": "참석 여부 미정",
+      "de": "Teilnahme noch unklar"
+    },
+    "prompt": {
+      "en": "A friend invites you on Sunday. Say you do not yet know whether you can go, and will contact them tomorrow.",
+      "ko": "친구가 일요일에 초대했어요. 갈 수 있을지 아직 모르며 내일 연락하겠다고 쓰세요.",
+      "de": "Ein Freund lädt dich für Sonntag ein. Sag, dass du noch nicht weißt, ob du kommen kannst, und dich morgen meldest."
+    },
+    "model": "日曜日に行けるかどうか、まだ分かりません。明日連絡します。",
+    "tip": {
+      "en": "Use かどうか for the embedded yes/no question; give a concrete follow-up time.",
+      "ko": "예·아니오의 간접 의문에는 かどうか를 쓰고 연락 시점을 구체적으로 말하세요.",
+      "de": "かどうか für die eingebettete Ja-Nein-Frage; konkreten Zeitpunkt für die Rückmeldung nennen."
+    }
+  },
+  {
+    "id": "forge-r101-008",
+    "targetId": "G111",
+    "mode": "write",
+    "title": {
+      "en": "Language milestone",
+      "ko": "언어 학습 성과",
+      "de": "Sprachlicher Meilenstein"
+    },
+    "prompt": {
+      "en": "Write to a former teacher: after practicing every day, you can now read short Japanese articles.",
+      "ko": "예전 선생님께 매일 연습한 뒤 짧은 일본어 기사를 읽을 수 있게 되었다고 쓰세요.",
+      "de": "Schreibe deiner früheren Lehrkraft, dass du nach täglichem Üben jetzt kurze japanische Artikel lesen kannst."
+    },
+    "model": "毎日練習して、短い日本語の記事が読めるようになりました。",
+    "tip": {
+      "en": "Use potential 読める + ようになりました for a newly acquired ability, not a single completed reading.",
+      "ko": "새로 생긴 능력에는 가능형 読める + ようになりました를 쓰세요. 한 번 읽었다는 의미가 아닙니다.",
+      "de": "読める + ようになりました bezeichnet die neu erworbene Fähigkeit, nicht einmaliges Lesen."
+    }
+  },
+  {
+    "id": "forge-r101-009",
+    "targetId": "G130",
+    "mode": "write",
+    "title": {
+      "en": "Save a useful link",
+      "ko": "유용한 링크 저장",
+      "de": "Nützlichen Link sichern"
+    },
+    "prompt": {
+      "en": "Tell your project partner you will save the link before you forget it, and share it later.",
+      "ko": "프로젝트 동료에게 잊기 전에 링크를 저장하고 나중에 공유하겠다고 쓰세요.",
+      "de": "Sag deinem Projektpartner, dass du den Link speicherst, bevor du ihn vergisst, und ihn später teilst."
+    },
+    "model": "忘れないうちにリンクを保存しておきます。あとで共有します。",
+    "tip": {
+      "en": "Use negative 忘れないうちに for action within a limited opportunity; ておく marks preparation.",
+      "ko": "忘れないうちに는 기회가 지나기 전 행동을 뜻하고 ておく는 준비를 나타냅니다.",
+      "de": "忘れないうちに bezeichnet das begrenzte Zeitfenster; ておく markiert Vorbereitung."
+    }
+  },
+  {
+    "id": "forge-r101-010",
+    "targetId": "G160",
+    "mode": "write",
+    "title": {
+      "en": "Decline a club outing",
+      "ko": "동아리 모임 거절",
+      "de": "Vereinsausflug absagen"
+    },
+    "prompt": {
+      "en": "Decline a hiking invitation: you do not dislike hiking, but cannot join this month because of exams.",
+      "ko": "등산 초대를 거절하세요. 등산이 싫은 것은 아니지만 이번 달은 시험 때문에 참가할 수 없다고 쓰세요.",
+      "de": "Lehne eine Wanderung ab: Du magst Wandern durchaus, kannst aber wegen Prüfungen diesen Monat nicht teilnehmen."
+    },
+    "model": "山登りが嫌いなわけではありませんが、今月は試験があるので参加できません。",
+    "tip": {
+      "en": "Use なわけではありません after 嫌い to reject an inference; give the actual reason politely.",
+      "ko": "嫌い 뒤에 なわけではありません을 써서 추측을 부정하고 실제 이유를 정중하게 밝히세요.",
+      "de": "なわけではありません nach 嫌い weist die Vermutung zurück; den tatsächlichen Grund höflich nennen."
+    }
+  },
+  {
+    "id": "forge-r101-011",
+    "targetId": "G186",
+    "mode": "write",
+    "title": {
+      "en": "Wrong size order",
+      "ko": "사이즈 주문 실수",
+      "de": "Falsche Größe bestellt"
+    },
+    "prompt": {
+      "en": "Write a short review: you ordered the wrong size, and wish you had checked the measurements first.",
+      "ko": "사이즈를 잘못 주문했고 먼저 치수를 확인했더라면 좋았을 것이라고 짧은 후기를 쓰세요.",
+      "de": "Schreibe eine kurze Bewertung: Du hast die falsche Größe bestellt und hättest vorher die Maße prüfen sollen."
+    },
+    "model": "サイズを間違えて注文してしまいました。先に寸法を確認すればよかったです。",
+    "tip": {
+      "en": "Use すればよかった for regret about an unrealized past action, not future advice.",
+      "ko": "과거에 하지 않은 행동에 대한 후회에는 すればよかった를 씁니다. 미래의 조언이 아닙니다.",
+      "de": "すればよかった drückt Bedauern über eine unterlassene Handlung aus, keinen zukünftigen Rat."
+    }
+  },
+  {
+    "id": "forge-r101-012",
+    "targetId": "G201",
+    "mode": "write",
+    "title": {
+      "en": "Confirm submission rules",
+      "ko": "제출 규정 확인",
+      "de": "Abgaberegeln bestätigen"
+    },
+    "prompt": {
+      "en": "A teacher explained the deadline orally. Write a polite confirmation: is submitting a PDF by Friday at noon enough?",
+      "ko": "선생님이 구두로 마감 규정을 설명했어요. 금요일 정오까지 PDF를 내면 되는지 정중하게 확인하세요.",
+      "de": "Die Lehrkraft hat die Frist mündlich erklärt. Frage höflich nach, ob die PDF-Abgabe bis Freitagmittag genügt."
+    },
+    "model": "つまり、金曜日の正午までにPDFで提出すればよいということでしょうか。",
+    "tip": {
+      "en": "Restate your understanding using ということでしょうか; include exact time and file format.",
+      "ko": "ということでしょうか로 이해한 내용을 확인하고 정확한 시간과 파일 형식을 포함하세요.",
+      "de": "Mit ということでしょうか das eigene Verständnis prüfen; genaue Frist und Dateiformat nennen."
+    }
+  },
+  {
+    "id": "forge-r101-013",
+    "targetId": "G253",
+    "mode": "write",
+    "title": {
+      "en": "Budget setback",
+      "ko": "예산 차질",
+      "de": "Rückschlag beim Budget"
+    },
+    "prompt": {
+      "en": "Tell your team that instead of saving on printing, an urgent repair caused even higher spending.",
+      "ko": "팀에 인쇄 비용을 절감하기는커녕 긴급 수리로 지출이 더 늘었다고 알리세요.",
+      "de": "Teile deinem Team mit, dass statt Einsparungen beim Druck eine dringende Reparatur die Ausgaben erhöhte."
+    },
+    "model": "印刷費を節約するどころか、急な修理が必要になり、出費はかえって増えてしまいました。",
+    "tip": {
+      "en": "Use どころか to reverse the expected saving; かえって emphasizes the opposite result.",
+      "ko": "절감 기대가 뒤집혔음을 どころか로 표현하고 かえって로 반대 결과를 강조하세요.",
+      "de": "どころか kehrt die erhoffte Einsparung um; かえって hebt das gegenteilige Ergebnis hervor."
+    }
+  },
+  {
+    "id": "forge-r101-014",
+    "targetId": "G278",
+    "mode": "write",
+    "title": {
+      "en": "Compare commute choices",
+      "ko": "통근 수단 비교",
+      "de": "Pendeloptionen vergleichen"
+    },
+    "prompt": {
+      "en": "Write two balanced comparisons for a discussion: cycling is better for exercise, but the train is better in terms of arriving on time without relying on the weather.",
+      "ko": "토론에 쓸 두 가지 비교를 쓰세요. 운동 면에서는 자전거가 좋지만 날씨에 크게 좌우되지 않고 정시 도착하는 면에서는 전철이 낫다고 하세요.",
+      "de": "Formuliere einen ausgewogenen Vergleich: Radfahren ist besser für Bewegung, der Zug besser hinsichtlich wetterunabhängiger Pünktlichkeit."
+    },
+    "model": "運動になるという点では自転車が優れています。一方、天候に左右されにくく定刻に着けるという点では電車のほうが便利です。",
+    "tip": {
+      "en": "Repeat という点では to specify distinct criteria rather than claim one choice is universally superior.",
+      "ko": "という点では를 반복해 서로 다른 비교 기준을 제시하고 한쪽이 무조건 낫다는 주장을 피하세요.",
+      "de": "という点では für unterschiedliche Kriterien wiederholen, statt eine Option allgemein als überlegen darzustellen."
+    }
+  },
+  {
+    "id": "forge-r101-015",
+    "targetId": "G302",
+    "mode": "write",
+    "title": {
+      "en": "Personalized workshop",
+      "ko": "맞춤 워크숍 안내",
+      "de": "Angepasster Workshop"
+    },
+    "prompt": {
+      "en": "Write an announcement: assignments will be tailored to participants' Japanese levels, so beginners can join too.",
+      "ko": "참가자의 일본어 수준에 맞춰 과제를 조정하므로 초보자도 참가할 수 있다는 안내문을 쓰세요.",
+      "de": "Kündige an, dass Aufgaben an die Japanischkenntnisse angepasst werden und deshalb auch Anfänger teilnehmen können."
+    },
+    "model": "参加者の日本語レベルに応じて課題を調整しますので、初めての方でもご参加いただけます。",
+    "tip": {
+      "en": "Use に応じて for adjustment to a varying factor; ので links this to accessibility.",
+      "ko": "변하는 기준에 맞춘 조정에는 に応じて를 쓰고 ので로 참가 가능 이유를 연결하세요.",
+      "de": "に応じて für Anpassung an einen variablen Faktor; ので verbindet dies mit der Teilnahmemöglichkeit."
+    }
+  },
+  {
+    "id": "forge-r101-016",
+    "targetId": "G317",
+    "mode": "write",
+    "title": {
+      "en": "Remote study critique",
+      "ko": "온라인 학습 평가",
+      "de": "Online-Lernen bewerten"
+    },
+    "prompt": {
+      "en": "Write a review of online study: it removes travel time, but it is harder to ask spontaneous questions.",
+      "ko": "온라인 학습은 이동 시간이 필요 없지만 즉석에서 질문하기 어렵다는 후기를 쓰세요.",
+      "de": "Beurteile Online-Lernen: Die Fahrtzeit entfällt, spontane Fragen sind aber schwieriger."
+    },
+    "model": "オンライン学習は移動時間がなくなる半面、その場で気軽に質問しにくいという欠点もあります。",
+    "tip": {
+      "en": "Use 半面 to show two sides of the same arrangement; describe a concrete drawback, not just a generic opinion.",
+      "ko": "半面으로 같은 방식의 양면을 보여 주고 막연한 평가 대신 구체적 단점을 제시하세요.",
+      "de": "半面 stellt zwei Seiten derselben Lernform dar; einen konkreten Nachteil nennen."
+    }
+  },
+  {
+    "id": "forge-r101-017",
+    "targetId": "G361",
+    "mode": "write",
+    "title": {
+      "en": "Respond to a policy change",
+      "ko": "정책 변경에 의견 보내기",
+      "de": "Auf Regeländerung reagieren"
+    },
+    "prompt": {
+      "en": "Write a formal objection: a sudden fee increase without explanation is difficult to accept; request the reasoning and a transition period.",
+      "ko": "설명 없는 갑작스러운 요금 인상은 받아들이기 어렵다고 공식적으로 이의를 제기하고 이유와 유예 기간을 요청하세요.",
+      "de": "Formuliere einen formellen Einwand: Eine plötzliche Gebührenerhöhung ohne Erklärung ist schwer akzeptabel; fordere Gründe und eine Übergangsfrist."
+    },
+    "model": "十分な説明のない突然の値上げは受け入れがたいものです。改定の根拠を明示し、移行期間を設けていただきたいと存じます。",
+    "tip": {
+      "en": "Use the stem + がたい for strong difficulty accepting something; follow the objection with concrete requests.",
+      "ko": "받아들이기 매우 어려움은 어간 + がたい로 표현하고 이의 뒤에 구체적 요청을 제시하세요.",
+      "de": "Verbstamm + がたい für starke Schwierigkeit bei der Akzeptanz; konkrete Forderungen anschließen."
+    }
+  },
+  {
+    "id": "forge-r101-018",
+    "targetId": "G375",
+    "mode": "write",
+    "title": {
+      "en": "Literary impression",
+      "ko": "문학적 감상 쓰기",
+      "de": "Literarischer Eindruck"
+    },
+    "prompt": {
+      "en": "Write two sentences in a review: a character responded calmly to an accident, showing qualities typical of a leader; this impressed you.",
+      "ko": "사고에 침착하게 대응한 등장인물이 리더다운 모습을 보였고 인상 깊었다는 감상 두 문장을 쓰세요.",
+      "de": "Schreibe zwei Sätze einer Rezension: Eine Figur reagierte ruhig auf einen Unfall und zeigte typische Führungsqualitäten; das beeindruckte dich."
+    },
+    "model": "事故の際、彼は落ち着いて周囲に指示を出すという、実にリーダーらしい対応を見せた。その姿が強く印象に残った。",
+    "tip": {
+      "en": "Use らしい as an attributive expression of characteristic behavior, not hearsay; point to the concrete action.",
+      "ko": "らしい를 전언이 아니라 전형적 특성을 나타내는 수식 표현으로 쓰고 구체적 행동을 제시하세요.",
+      "de": "らしい als attributive typische Eigenschaft, nicht als Hörensagen verwenden; konkrete Handlung nennen."
+    }
+  },
+  {
+    "id": "forge-r101-019",
+    "targetId": "G414",
+    "mode": "write",
+    "title": {
+      "en": "Restate a negotiation",
+      "ko": "협상 취지 정리",
+      "de": "Verhandlungsabsicht zusammenfassen"
+    },
+    "prompt": {
+      "en": "Write a note to a colleague: the supplier's message was broadly that they can reduce the price if you increase the order quantity. Avoid presenting this as a direct quote.",
+      "ko": "동료에게 공급업체 메일의 취지는 주문 수량을 늘리면 가격을 낮출 수 있다는 것이었다고 보고하세요. 직접 인용처럼 쓰지 마세요.",
+      "de": "Berichte einem Kollegen sinngemäß: Der Lieferant kann den Preis senken, wenn ihr die Bestellmenge erhöht. Kein direktes Zitat."
+    },
+    "model": "先方のメールは、発注数量を増やすことができれば価格の引き下げに応じられるという趣旨でした。",
+    "tip": {
+      "en": "Use という趣旨 to report the gist, not claim exact wording. Preserve the price reduction's condition.",
+      "ko": "という趣旨로 정확한 문구가 아닌 취지를 전달하고 가격 인하 조건을 빠뜨리지 마세요.",
+      "de": "という趣旨 gibt den Sinn statt des genauen Wortlauts wieder. Die Bedingung für den Preisnachlass erhalten."
+    }
+  },
+  {
+    "id": "forge-r101-020",
+    "targetId": "G417",
+    "mode": "write",
+    "title": {
+      "en": "Public-service proposal",
+      "ko": "공공 서비스 제안서",
+      "de": "Vorschlag für öffentliche Dienste"
+    },
+    "prompt": {
+      "en": "Draft a short formal paragraph on replacing paper applications: acknowledge speed, address people without internet access, and propose keeping in-person support.",
+      "ko": "종이 신청서의 디지털 전환에 대해 짧은 공식 문단을 쓰세요. 속도 향상을 인정하고 인터넷이 없는 사람을 고려해 대면 지원 유지를 제안하세요.",
+      "de": "Verfasse einen kurzen formellen Absatz zu digitalen Anträgen: Erkenne den Zeitgewinn an, berücksichtige Menschen ohne Internet und schlage persönliche Hilfe vor."
+    },
+    "model": "申請手続きのデジタル化をめぐっては、処理の迅速化が期待される一方で、インターネットを利用できない人への配慮も欠かせない。オンライン申請に加え、対面での支援を継続することが望ましい。",
+    "tip": {
+      "en": "Use をめぐっては to frame the issue, 一方で to balance effects, and a clear practical proposal.",
+      "ko": "をめぐっては로 쟁점을 제시하고 一方で로 양면을 비교한 뒤 구체적 제안을 작성하세요.",
+      "de": "をめぐっては rahmt das Thema, 一方で wägt Folgen ab; mit einem konkreten Vorschlag schließen."
+    }
+  }
+]

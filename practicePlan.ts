@@ -5,7 +5,7 @@ import type {StudyGoals} from './studyInsights';
 import type {PathKind} from './learningPath';
 import {dateKey} from './daily';
 import {contextBank,contextEvidence} from './contextualPracticeEvidence';
-import writing from './b/src/data/forgeR91.json';
+import {writingBank as writing} from './b/src/data/writingBank';
 import {CONTRASTS,RESPONSES} from './b/src/data/speakingR92';
 import retell from './b/src/data/readingRecallR80.json';
 import listening from './b/src/data/listeningR71.json';
