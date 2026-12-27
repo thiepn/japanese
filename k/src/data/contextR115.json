@@ -168,12 +168,12 @@
     "translation": {
       "en": "The sun is strong, so I put on a hat.",
       "ko": "햇빛이 강해서 모자를 씁니다.",
-      "de": "Die Sonne ist stark, deshalb setze ich eine Mütze auf."
+      "de": "Die Sonne scheint stark, deshalb setze ich einen Hut auf."
     },
     "explanation": {
       "en": "かぶる is used for headwear; 履く for shoes and many lower-body garments, 着る for upper-body clothing.",
       "ko": "머리에는 かぶる, 신발과 하의에는 履く, 상의에는 着る를 씁니다.",
-      "de": "かぶる für Kopfbedeckungen, 履く für Schuhe und viele Unterkörperkleider, 着る für Oberbekleidung."
+      "de": "かぶる für Kopfbedeckungen; 履く für Schuhe und viele Kleidungsstücke am Unterkörper; 着る für Oberbekleidung."
     },
     "lexemeId": "lex:jmdict:1519170",
     "lexemeLevel": "A1",
@@ -183,7 +183,7 @@
     "collocationMeaning": {
       "en": "Wear a hat",
       "ko": "모자를 쓰다",
-      "de": "Eine Mütze tragen"
+      "de": "Eine Kopfbedeckung tragen"
     },
     "register": "neutral"
   },
@@ -475,7 +475,7 @@
     "kind": "cloze",
     "lemma": "理由",
     "reading": "りゆう",
-    "stem": "申請書に欠席した理由を［　］てください。",
+    "stem": "会議では、計画に反対する理由を［　］てください。",
     "options": [
       {
         "en": "述べ",
@@ -493,11 +493,11 @@
         "de": "浴び"
       }
     ],
-    "model": "申請書に欠席した理由を述べてください。",
+    "model": "会議では、計画に反対する理由を述べてください。",
     "translation": {
-      "en": "Please state the reason for your absence on the form.",
-      "ko": "신청서에 결석한 이유를 적어 주세요.",
-      "de": "Bitte lege den Grund deiner Abwesenheit im Formular dar."
+      "en": "At the meeting, please state why you oppose the plan.",
+      "ko": "회의에서 계획에 반대하는 이유를 밝혀 주세요.",
+      "de": "Bitte lege in der Besprechung dar, warum du gegen den Plan bist."
     },
     "explanation": {
       "en": "理由を述べる is a somewhat formal way of stating a reason; 理由を言う is everyday.",
@@ -569,7 +569,7 @@
     "kind": "cloze",
     "lemma": "相談",
     "reading": "そうだん",
-    "stem": "友達が仕事の悩みを話すので、相談に［　］ました。",
+    "stem": "友達が仕事の悩みを話してくれたので、相談に［　］ました。",
     "options": [
       {
         "en": "乗り",
@@ -587,15 +587,15 @@
         "de": "降り"
       }
     ],
-    "model": "友達が仕事の悩みを話すので、相談に乗りました。",
+    "model": "友達が仕事の悩みを話してくれたので、相談に乗りました。",
     "translation": {
-      "en": "My friend talked about work problems, so I listened and advised them.",
-      "ko": "친구가 직장 고민을 이야기해서 상담을 들어 주었습니다.",
-      "de": "Mein Freund erzählte von Arbeitsproblemen, daher hörte ich zu und beriet ihn."
+      "en": "My friend told me about their worries at work, so I listened and offered advice.",
+      "ko": "친구가 직장 고민을 이야기해 줘서 고민을 들어 주고 조언했습니다.",
+      "de": "Ein Freund erzählte mir von seinen Sorgen bei der Arbeit; ich hörte ihm zu und beriet ihn."
     },
     "explanation": {
       "en": "相談に乗る is listening/advising; 相談する is asking or discussing. The collocation uses に, not を.",
-      "ko": "相談に乗る는 상담을 들어 주는 것, 相談する는 상담하는 것입니다. に를 씁니다.",
+      "ko": "相談に乗る는 상대의 고민을 들어 주거나 조언해 준다는 뜻입니다. 相談する는 상의하거나 상담한다는 뜻이며, 相談に乗る에는 に를 씁니다.",
       "de": "相談に乗る heißt zuhören/beraten; 相談する heißt sich beraten. Die Wendung nimmt に."
     },
     "lexemeId": "lex:jmdict:1401210",
@@ -605,7 +605,7 @@
     "collocationReading": "そうだんにのる",
     "collocationMeaning": {
       "en": "Listen to someone’s concerns / advise",
-      "ko": "상담에 응하다",
+      "ko": "고민을 들어 주다 / 상담에 응하다",
       "de": "Jemanden beraten"
     },
     "register": "neutral"
@@ -804,7 +804,7 @@
     "kind": "cloze",
     "lemma": "休み",
     "reading": "やすみ",
-    "stem": "来週は家族と旅行するので、会社で休みを［　］。",
+    "stem": "来週は家族と旅行するので、休みを［　］。",
     "options": [
       {
         "en": "取ります",
@@ -822,16 +822,16 @@
         "de": "流します"
       }
     ],
-    "model": "来週は家族と旅行するので、会社で休みを取ります。",
+    "model": "来週は家族と旅行するので、休みを取ります。",
     "translation": {
       "en": "I am taking time off work next week to travel with my family.",
       "ko": "다음 주 가족 여행 때문에 회사에 휴가를 냅니다.",
       "de": "Nächste Woche nehme ich für eine Familienreise frei."
     },
     "explanation": {
-      "en": "休みを取る means arrange approved time off; 休む simply means rest or be absent.",
-      "ko": "休みを取る는 휴가를 내는 것, 休む는 쉬거나 결석하는 것입니다.",
-      "de": "休みを取る heißt sich freinehmen; 休む bedeutet ruhen oder fehlen."
+      "en": "休みを取る means to take or arrange time off; it does not by itself mean formal approval has already been obtained. 休む can simply mean rest or be absent.",
+      "ko": "休みを取る는 휴가를 내거나 쉬는 날을 확보한다는 뜻이며 반드시 승인이 났다는 뜻은 아닙니다. 休む는 단순히 쉬거나 결석할 때도 씁니다.",
+      "de": "休みを取る heißt sich freinehmen; die Genehmigung muss nicht bereits erteilt sein. 休む kann einfach ruhen oder fehlen bedeuten."
     },
     "lexemeId": "lex:jmdict:1227500",
     "lexemeLevel": "A2",
@@ -1274,7 +1274,7 @@
     "kind": "cloze",
     "lemma": "原因",
     "reading": "げんいん",
-    "stem": "専門家が調査を終え、原因は部品の故障だと確認して、故障の原因を［　］した。",
+    "stem": "専門家は調査で部品の故障を確認し、機械が停止した原因を［　］した。",
     "options": [
       {
         "en": "特定",
@@ -1292,11 +1292,11 @@
         "de": "否定"
       }
     ],
-    "model": "専門家が調査を終え、原因は部品の故障だと確認して、故障の原因を特定した。",
+    "model": "専門家は調査で部品の故障を確認し、機械が停止した原因を特定した。",
     "translation": {
-      "en": "The expert completed the investigation, confirmed a defective part, and identified the cause of the malfunction.",
-      "ko": "전문가가 조사를 마치고 부품 고장을 확인하여 고장의 원인을 특정했습니다.",
-      "de": "Der Experte schloss die Untersuchung ab, bestätigte ein defektes Teil und identifizierte die Störungsursache."
+      "en": "The expert confirmed a defective component during the investigation and identified the cause of the machine stopping.",
+      "ko": "전문가는 조사에서 부품 고장을 확인하고 기계가 멈춘 원인을 특정했습니다.",
+      "de": "Die Fachperson bestätigte bei der Untersuchung einen Bauteildefekt und stellte die Ursache für den Maschinenstillstand fest."
     },
     "explanation": {
       "en": "特定する is establishing which cause is responsible; 調べる describes the investigation process.",
@@ -1389,7 +1389,7 @@
     "model": "目標を途中で断念せず、当初の目的を達成するため計画を見直した。",
     "translation": {
       "en": "Rather than giving up the goal partway through, we revised the plan to achieve the original objective.",
-      "ko": "목표를 도중에 포기하지 않고 당초 목적 달성을 위해 계획을 검토했습니다.",
+      "ko": "목표를 도중에 포기하지 않고 당초 목적을 달성하기 위해 계획을 재검토했습니다.",
       "de": "Statt das Ziel aufzugeben, überarbeiteten wir den Plan, um das ursprüngliche Ziel zu erreichen."
     },
     "explanation": {
@@ -1529,9 +1529,9 @@
     ],
     "model": "必要な予算が確保でき、工事完了の見通しが立った。",
     "translation": {
-      "en": "The necessary budget was secured, and we could see a prospect of finishing construction.",
-      "ko": "필요한 예산을 확보해 공사 완료 전망이 섰습니다.",
-      "de": "Das nötige Budget war gesichert und eine Aussicht auf Fertigstellung zeichnete sich ab."
+      "en": "We secured the necessary budget, which gave us a reasonable prospect of completing construction.",
+      "ko": "필요한 예산을 확보해 공사를 마칠 수 있을 것이라는 전망이 생겼습니다.",
+      "de": "Das nötige Budget wurde gesichert; damit ist ein Abschluss der Bauarbeiten absehbar."
     },
     "explanation": {
       "en": "見通しが立つ is gaining a reasonable outlook, not a guarantee of success.",
@@ -1650,7 +1650,7 @@
     "kind": "cloze",
     "lemma": "損失",
     "reading": "そんしつ",
-    "stem": "予想外の価格下落によって、黒字ではなく大きな損失を［　］。",
+    "stem": "予想外の価格下落によって、利益が出るどころか大きな損失を［　］。",
     "options": [
       {
         "en": "被った",
@@ -1668,11 +1668,11 @@
         "de": "補填した"
       }
     ],
-    "model": "予想外の価格下落によって、黒字ではなく大きな損失を被った。",
+    "model": "予想外の価格下落によって、利益が出るどころか大きな損失を被った。",
     "translation": {
-      "en": "The unexpected price decline caused a major loss rather than a profit.",
-      "ko": "예상 밖의 가격 하락으로 흑자가 아닌 큰 손실을 입었습니다.",
-      "de": "Der unerwartete Preisrückgang führte zu einem großen Verlust statt Gewinn."
+      "en": "Far from making a profit, we suffered a large loss due to the unexpected price decline.",
+      "ko": "예상치 못한 가격 하락으로 이익은커녕 큰 손실을 입었습니다.",
+      "de": "Durch den unerwarteten Preisrückgang erzielten wir keinen Gewinn, sondern erlitten einen großen Verlust."
     },
     "explanation": {
       "en": "被る (こうむる) collocates with damage or loss; distinguish かぶる for wearing a hat.",
@@ -1885,7 +1885,7 @@
     "kind": "cloze",
     "lemma": "見解",
     "reading": "けんかい",
-    "stem": "委員会は意見を公式に発表することにし、調査結果について公式の見解を［　］。",
+    "stem": "委員会は記者会見で初めて調査結果に対する評価を明らかにし、公式の見解を［　］。",
     "options": [
       {
         "en": "示した",
@@ -1903,16 +1903,16 @@
         "de": "撤回した"
       }
     ],
-    "model": "委員会は意見を公式に発表することにし、調査結果について公式の見解を示した。",
+    "model": "委員会は記者会見で初めて調査結果に対する評価を明らかにし、公式の見解を示した。",
     "translation": {
-      "en": "The committee decided to publish its opinion and stated its official view on the results.",
-      "ko": "위원회는 의견을 공식 발표하기로 하여 결과에 대한 공식 견해를 제시했습니다.",
-      "de": "Der Ausschuss beschloss, seine Meinung zu veröffentlichen, und legte seine offizielle Auffassung dar."
+      "en": "At the press conference, the committee made its assessment of the findings clear for the first time and stated its official view.",
+      "ko": "위원회는 기자회견에서 처음으로 조사 결과에 대한 평가를 밝히고 공식 견해를 제시했습니다.",
+      "de": "Auf der Pressekonferenz machte der Ausschuss seine Einschätzung der Untersuchungsergebnisse erstmals deutlich und legte seine offizielle Position dar."
     },
     "explanation": {
-      "en": "見解を示す is a formal statement of an interpretation or position, not casual opinion sharing.",
-      "ko": "見解を示す는 해석·입장을 공식적으로 제시하는 표현입니다.",
-      "de": "見解を示す bezeichnet eine formelle Darlegung einer Einschätzung oder Position."
+      "en": "見解を示す is a way to state an interpretation or position, often in a formal context.",
+      "ko": "見解を示す는 해석이나 입장을 밝힌다는 표현으로, 격식 있는 상황에서 자주 사용됩니다.",
+      "de": "見解を示す heißt eine Einschätzung oder Position darlegen, häufig in formellen Situationen."
     },
     "lexemeId": "lex:jmdict:1259390",
     "lexemeLevel": "C1",
@@ -2094,7 +2094,7 @@
     "model": "現状の理解が関係者ごとに異なるため、認識を共有する必要がある。",
     "translation": {
       "en": "Because stakeholders understand the situation differently, they need to share a common understanding.",
-      "ko": "현상에 관한 이해가 관계자마다 달라 인식을 공유할 필요가 있습니다.",
+      "ko": "현재 상황에 대한 이해가 관계자마다 달라 공통된 인식을 공유할 필요가 있습니다.",
       "de": "Da die Beteiligten die Lage unterschiedlich verstehen, brauchen sie ein gemeinsames Verständnis."
     },
     "explanation": {
@@ -2140,7 +2140,7 @@
     ],
     "model": "従来の方法では成果が得られず、全く異なる方向へ運営方針を転換した。",
     "translation": {
-      "en": "The existing approach did not produce results, so we changed the management policy to a completely different direction.",
+      "en": "The previous approach produced no results, so we shifted our operating policy in a completely different direction.",
       "ko": "기존 방식으로 성과가 없어 운영 방침을 전혀 다른 방향으로 전환했습니다.",
       "de": "Die bisherige Methode blieb erfolglos, daher änderten wir den Kurs grundlegend."
     },
@@ -2329,7 +2329,7 @@
     "model": "その案内は利用者の事情への配慮に欠けるという指摘があった。",
     "translation": {
       "en": "It was pointed out that the notice lacked consideration for users’ circumstances.",
-      "ko": "그 안내가 이용자 사정에 대한 배려가 부족하다는 지적이 있었습니다.",
+      "ko": "그 안내문이 이용자 사정에 대한 배려가 부족하다는 지적을 받았습니다.",
       "de": "Es wurde darauf hingewiesen, dass der Hinweis die Umstände der Nutzer nicht ausreichend berücksichtigte."
     },
     "explanation": {
@@ -2345,7 +2345,7 @@
     "collocationMeaning": {
       "en": "Lack consideration",
       "ko": "배려가 부족하다",
-      "de": "An Rücksicht mangeln"
+      "de": "Nicht genügend Rücksicht nehmen"
     },
     "register": "formal"
   }

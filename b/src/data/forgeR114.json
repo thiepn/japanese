@@ -234,7 +234,7 @@
       "ko": "지역 요리 수업에 참가하고 싶다는 메시지를 쓰세요. 자기소개, 초보자 참여 가능 여부, 도구 제공 여부, 시작 시간을 묻고 감사하세요.",
       "de": "Schreibe zur Teilnahme an einem Kochkurs: Vorstellung, Anfänger erlaubt?, Geräte vorhanden?, Beginn?, Dank."
     },
-    "model": "はじめまして。近くに住んでいるキムです。料理教室に参加したいです。初心者でも参加してもいいですか。道具は用意してありますか。教室は何時に始まりますか。教えていただけるとうれしいです。",
+    "model": "はじめまして。近くに住んでいるキムです。料理教室に参加したいのですが、初心者でも参加してもいいですか。道具は用意してありますか。教室は何時に始まりますか。お時間を取っていただき、ありがとうございます。",
     "tip": {
       "en": "Use てもいいですか for permission and separate the practical questions.",
       "ko": "허락에는 てもいいですか를 쓰고 실무 질문을 구분하세요.",
@@ -366,7 +366,7 @@
       "ko": "한 달 학습 계획을 쓰세요. 구체적 목표, 매일 활동 두 가지, 주간 진도 확인, 너무 어려울 경우 조정을 포함하세요.",
       "de": "Schreibe einen Monatslernplan mit konkretem Ziel, zwei täglichen Handlungen, wöchentlicher Fortschrittsmessung und Anpassung bei Überforderung."
     },
-    "model": "一か月後に短いニュースの内容を説明できるようになるために、毎日十五分日本語を聞き、知らない単語を五つ復習します。週末には同じ長さのニュースを聞いて要約を書きます。分からない部分が減ったかを確認します。難しすぎる場合は、聞く時間を短くして、同じ音声を繰り返すことにします。",
+    "model": "一か月後に短いニュースの内容を説明できるようになるために、毎日十五分日本語を聞き、新しい単語を五つ覚えます。週末には同じ長さのニュースを聞いて要約を書きます。分からない部分が減ったかを確認します。難しすぎる場合は、聞く時間を短くして、同じ音声を繰り返すことにします。",
     "tip": {
       "en": "Use ために for the goal and distinguish actions, measurement and contingency.",
       "ko": "목표에 ために를 쓰고 행동, 측정, 대안을 구분하세요.",
@@ -630,7 +630,7 @@
       "ko": "가상 연구 메모: 도구 도입 후 자원자 40명이 과제 완료 향상을 보고, 대조군 없음, 한 주 관찰. 관찰과 인과를 구분하고 후속 연구 제안.",
       "de": "Formuliere Forschungsnotiz: 40 Freiwillige berichteten bessere Aufgabenerledigung nach neuem Tool; keine Kontrollgruppe, eine Woche. Beobachtung und Kausalität trennen; Folgestudie vorschlagen."
     },
-    "model": "四十人の希望者を対象とした調査に基づくと、新しいツールを利用した後、課題をより完了しやすくなったとの自己申告が得られた。ただし、対照群を設けておらず、観察期間も一週間に限られる。そのため、この結果からツールの効果を因果的に判断することはできない。\n\n今後は参加者を幅広く募り、比較可能な群を設けた上で、より長期間にわたって実際の課題完了率と自己申告を別々に測定する必要がある。",
+    "model": "四十人のボランティアを対象とした調査に基づくと、新しいツールを利用した後、課題を以前よりも終えやすくなったとの回答が得られた。ただし、対照群を設けておらず、観察期間も一週間に限られる。そのため、この結果からツールの効果を因果的に判断することはできない。\n\n今後は参加者を幅広く募り、比較可能な群を設けた上で、より長期間にわたって実際の課題完了率と自己申告を別々に測定する必要がある。",
     "tip": {
       "en": "Use に基づく and formal である-style consistency, preserving the difference between self-report and observed measurement.",
       "ko": "に基づく와 보고체 일관성을 유지하며 자기 보고와 실제 측정을 구분하세요.",
@@ -718,7 +718,7 @@
       "ko": "장학금 100개, 현 기준 성적만, 제안은 경제적 필요 추가. 장점과 투명한 확인 우려를 설명하고 조건부 설계를 제시하는 정책 문단을 쓰세요.",
       "de": "Bewerte Stipendienvorschlag: 100 Plätze, bisher nur Noten, Bedürftigkeit soll hinzukommen. Vorteil, transparente Prüfung und bedingten Entwurf darlegen."
     },
-    "model": "学業成績だけを基準とする現行制度に対し、経済的困難を考慮するという提案には意義がある。百件という限られた採用枠を、学習継続の必要性に照らして配分することが可能になるからである。ただし、困窮度の判断が不透明であれば、選考への信頼を損ねかねない。\n\nそのため、成績と経済状況の評価基準を事前に公表し、必要最小限の資料で確認できる手続きを整えるべきである。採用後も制度の目的に照らして結果を検証することが望ましい。",
+    "model": "学業成績だけを基準とする現行制度に対し、経済的困難を考慮するという提案には意義がある。百人という限られた採用枠でも、経済的な理由で学業の継続が難しい学生に支援を届けやすくなるからである。ただし、困窮度の判断が不透明であれば、選考への信頼を損ねかねない。\n\nそのため、成績と経済状況の評価基準を事前に公表し、必要最小限の資料で確認できる手続きを整えるべきである。採用後も制度の目的に照らして結果を検証することが望ましい。",
     "tip": {
       "en": "Use に照らして with an explicit standard; keep benefit, concern, and conditional recommendation distinct.",
       "ko": "に照らして를 명확한 기준과 함께 사용하고 이점·우려·조건부 제안을 구분하세요.",

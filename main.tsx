@@ -790,7 +790,14 @@ async function boot() {
   if (import.meta.env.PROD && "serviceWorker" in navigator) {
     // Let the first route and its recommendations initiate their own requests
     // before the full offline catalogue begins background precaching.
-    const register=()=>navigator.serviceWorker.register("/sw.js").catch(failure);
+    const register=()=>navigator.serviceWorker.register("/sw.js").then(()=>{
+      delete document.documentElement.dataset.offlineInstallError;
+    }).catch(error=>{
+      // Installing a cache is independent of saving learning records. Keep online
+      // study usable and report the failure in the offline settings, not a storage alert.
+      document.documentElement.dataset.offlineInstallError="true";
+      console.warn("Offline registration failed",error);
+    });
     if ("requestIdleCallback" in window) window.requestIdleCallback(register,{timeout:3000});
     else setTimeout(register,500);
   }

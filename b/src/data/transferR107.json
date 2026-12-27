@@ -223,7 +223,7 @@
       "ko": "여행 전에 오프라인 사용을 위해 지도를 미리 내려받겠다고 말하세요.",
       "de": "Sage, dass du die Karte vor der Reise für die Offline-Nutzung herunterlädst."
     },
-    "model": "旅行の前に地図をダウンロードしておきます。",
+    "model": "オフラインでも使えるように、旅行の前に地図をダウンロードしておきます。",
     "criteria": {
       "en": "ておく describes preparation with a later purpose.",
       "ko": "ておく는 나중을 위한 준비를 나타냅니다.",
@@ -307,7 +307,7 @@
       "ko": "직장 동료가 내 문서를 확인해 줬다고 감사하는 마음으로 말하세요.",
       "de": "Sage dankbar, dass ein Kollege dein Dokument für dich geprüft hat."
     },
-    "model": "同僚に書類を確認してもらいました。",
+    "model": "同僚に書類を確認してもらって、助かりました。",
     "criteria": {
       "en": "Person に + てもらう presents the recipient's perspective.",
       "ko": "사람 に + てもらう는 도움을 받는 사람의 관점을 나타냅니다.",

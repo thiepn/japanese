@@ -81,7 +81,7 @@
     "kind": "cloze",
     "lemma": "借りる",
     "reading": "かりる",
-    "stem": "図書館で本を［　］、家で読みます。",
+    "stem": "図書館で本を［　］、その本を家で読みます。",
     "options": [
       {
         "en": "借りて",
@@ -99,7 +99,7 @@
         "de": "閉めて"
       }
     ],
-    "model": "図書館で本を借りて、家で読みます。",
+    "model": "図書館で本を借りて、その本を家で読みます。",
     "translation": {
       "en": "I borrow a book at the library and read it at home.",
       "ko": "도서관에서 책을 빌려 집에서 읽습니다.",
@@ -157,7 +157,7 @@
     "kind": "cloze",
     "lemma": "雨",
     "reading": "あめ",
-    "stem": "空から水が落ちてきました。［　］が降っています。",
+    "stem": "空が暗くなりました。［　］が降っています。",
     "options": [
       {
         "en": "雨",
@@ -175,11 +175,11 @@
         "de": "駅"
       }
     ],
-    "model": "空から水が落ちてきました。雨が降っています。",
+    "model": "空が暗くなりました。雨が降っています。",
     "translation": {
-      "en": "Water fell from the sky. It is raining.",
-      "ko": "하늘에서 물이 떨어졌습니다. 비가 옵니다.",
-      "de": "Wasser fällt vom Himmel. Es regnet."
+      "en": "The sky has grown dark. It is raining.",
+      "ko": "하늘이 어두워졌습니다. 비가 옵니다.",
+      "de": "Der Himmel ist dunkel geworden. Es regnet."
     },
     "explanation": {
       "en": "雨が降る describes rain falling; 机 is a desk, 駅 a station.",
@@ -1403,7 +1403,7 @@
     "kind": "meaning",
     "lemma": "見当",
     "reading": "けんとう",
-    "stem": "出口がどちらか、全く【見当】がつかない。",
+    "stem": "出口がどちらか、全く【見当がつかない】。",
     "options": [
       {
         "en": "no idea / clue",

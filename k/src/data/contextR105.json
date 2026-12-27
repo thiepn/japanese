@@ -5,7 +5,7 @@
     "kind": "cloze",
     "lemma": "起きる",
     "reading": "おきる",
-    "stem": "毎朝七時に目が覚めて、ベッドから［　］。",
+    "stem": "毎朝七時に目が覚めて、すぐに［　］。",
     "options": [
       {
         "en": "起きます",
@@ -23,11 +23,11 @@
         "de": "閉めます"
       }
     ],
-    "model": "毎朝七時に目が覚めて、ベッドから起きます。",
+    "model": "毎朝七時に目が覚めて、すぐに起きます。",
     "translation": {
-      "en": "I wake up at seven every morning and get out of bed.",
-      "ko": "매일 아침 7시에 눈을 떠서 침대에서 일어납니다.",
-      "de": "Ich wache jeden Morgen um sieben auf und stehe auf."
+      "en": "I wake up at seven every morning and get up right away.",
+      "ko": "매일 아침 7시에 눈을 떠서 바로 일어납니다.",
+      "de": "Ich wache jeden Morgen um sieben auf und stehe sofort auf."
     },
     "explanation": {
       "en": "起きる means get up; 寝る means go to bed, 閉める means close.",
@@ -246,9 +246,9 @@
       "de": "Heute bin ich früher als sonst in der Schule angekommen."
     },
     "explanation": {
-      "en": "早い concerns timing; 速い concerns speed.",
-      "ko": "早い는 시각, 速い는 속도에 관한 말입니다.",
-      "de": "早い betrifft den Zeitpunkt, 速い die Geschwindigkeit."
+      "en": "Here 早く means earlier in time. 速く usually describes speed; 早い can also describe how quickly something happens, so the spelling depends on context.",
+      "ko": "여기서 早く는 시간상 더 일찍이라는 뜻입니다. 速く는 주로 속도를 나타냅니다. 早い도 일이 빠르게 진행된다는 뜻으로 쓰이므로 문맥에 따라 표기를 구분하세요.",
+      "de": "Hier bedeutet 早く zeitlich früher. 速く beschreibt meist Geschwindigkeit; 早い kann auch einen raschen Ablauf bezeichnen. Der Kontext bestimmt die Schreibung."
     }
   },
   {
@@ -653,7 +653,7 @@
     "kind": "meaning",
     "lemma": "取る",
     "reading": "とる",
-    "stem": "明日は仕事がないので、一日【休みを取る】。",
+    "stem": "家族と旅行に行くので、金曜日は一日【休みを取る】。",
     "options": [
       {
         "en": "take a day off",
@@ -671,11 +671,11 @@
         "de": "Urlaub absagen"
       }
     ],
-    "model": "明日は仕事がないので、一日休みを取る。",
+    "model": "家族と旅行に行くので、金曜日は一日休みを取る。",
     "translation": {
-      "en": "I have no work tomorrow, so I'll take the day off.",
-      "ko": "내일 일이 없어서 하루 쉴 예정이다.",
-      "de": "Morgen habe ich keine Arbeit, deshalb nehme ich mir einen Tag frei."
+      "en": "I'm going on a family trip, so I'll take Friday off.",
+      "ko": "가족과 여행을 가기 때문에 금요일에는 하루 휴가를 낼 예정이다.",
+      "de": "Da ich mit meiner Familie verreise, nehme ich mir am Freitag frei."
     },
     "explanation": {
       "en": "休みを取る means take time off; it does not mean physically pick something up.",
@@ -1157,7 +1157,7 @@
     "kind": "cloze",
     "lemma": "問う",
     "reading": "とう",
-    "stem": "事故の原因だけでなく、管理者の責任も［　］必要がある。",
+    "stem": "調査委員会は、事故の原因を調べるだけでなく、管理者の責任も［　］必要がある。",
     "options": [
       {
         "en": "問う",
@@ -1175,11 +1175,11 @@
         "de": "果たす"
       }
     ],
-    "model": "事故の原因だけでなく、管理者の責任も問う必要がある。",
+    "model": "調査委員会は、事故の原因を調べるだけでなく、管理者の責任も問う必要がある。",
     "translation": {
-      "en": "We need to examine not just the cause of the accident but also the manager's responsibility.",
-      "ko": "사고 원인뿐 아니라 관리자의 책임도 물을 필요가 있다.",
-      "de": "Wir müssen nicht nur die Unfallursache, sondern auch die Verantwortung der Leitung hinterfragen."
+      "en": "The investigation committee must not only investigate the cause of the accident but also hold the manager accountable.",
+      "ko": "조사위원회는 사고 원인을 조사할 뿐만 아니라 관리자의 책임도 물어야 한다.",
+      "de": "Der Untersuchungsausschuss muss nicht nur die Unfallursache untersuchen, sondern auch die Leitung zur Verantwortung ziehen."
     },
     "explanation": {
       "en": "責任を問う means hold someone accountable; 負う means bear responsibility, 果たす fulfill it.",
@@ -1445,7 +1445,7 @@
     "kind": "cloze",
     "lemma": "呈する",
     "reading": "ていする",
-    "stem": "専門家はその説明の妥当性に疑問を［　］。",
+    "stem": "専門家はその説明に根拠がないと指摘し、妥当性に疑問を［　］。",
     "options": [
       {
         "en": "呈した",
@@ -1463,16 +1463,16 @@
         "de": "解消した"
       }
     ],
-    "model": "専門家はその説明の妥当性に疑問を呈した。",
+    "model": "専門家はその説明に根拠がないと指摘し、妥当性に疑問を呈した。",
     "translation": {
-      "en": "The expert raised doubts about the validity of the explanation.",
-      "ko": "전문가는 그 설명의 타당성에 의문을 제기했다.",
-      "de": "Die Fachperson äußerte Zweifel an der Stichhaltigkeit der Erklärung."
+      "en": "The expert pointed out that the explanation lacked evidence and questioned its validity.",
+      "ko": "전문가는 그 설명에 근거가 없다고 지적하며 타당성에 의문을 제기했다.",
+      "de": "Die Fachperson wies auf die fehlenden Belege hin und stellte die Stichhaltigkeit der Erklärung infrage."
     },
     "explanation": {
-      "en": "疑問を呈する is a formal way to raise a question or doubt; 晴らす dispels doubt.",
-      "ko": "疑問を呈する는 격식 있게 의문을 제기하다, 晴らす는 의문을 해소하다입니다.",
-      "de": "疑問を呈する ist formell für Zweifel äußern; 晴らす räumt Zweifel aus."
+      "en": "疑問を呈する formally raises a doubt. 晴らす and 解消する remove a doubt; the expert instead criticizes the lack of evidence.",
+      "ko": "疑問を呈する는 격식 있게 의문을 제기한다는 뜻입니다. 晴らす와 解消する는 의문을 해소하는데, 여기서는 근거 부족을 지적합니다.",
+      "de": "疑問を呈する bedeutet formell Zweifel äußern. 晴らす und 解消する räumen Zweifel aus; hier wird jedoch die fehlende Grundlage kritisiert."
     }
   },
   {
@@ -1517,7 +1517,7 @@
     "kind": "cloze",
     "lemma": "講じる",
     "reading": "こうじる",
-    "stem": "再発を防ぐため、抜本的な対策を［　］必要がある。",
+    "stem": "議論だけでは足りない。再発を防ぐため、抜本的な対策を［　］必要がある。",
     "options": [
       {
         "en": "講じる",
@@ -1535,11 +1535,11 @@
         "de": "案じる"
       }
     ],
-    "model": "再発を防ぐため、抜本的な対策を講じる必要がある。",
+    "model": "議論だけでは足りない。再発を防ぐため、抜本的な対策を講じる必要がある。",
     "translation": {
-      "en": "Fundamental measures are needed to prevent recurrence.",
-      "ko": "재발 방지를 위해 근본적인 대책을 강구해야 한다.",
-      "de": "Zur Vermeidung einer Wiederholung müssen grundlegende Maßnahmen ergriffen werden."
+      "en": "Discussion alone is not enough. Fundamental measures must be taken to prevent recurrence.",
+      "ko": "논의만으로는 부족하다. 재발을 막기 위해 근본적인 대책을 마련하고 실행해야 한다.",
+      "de": "Diskussionen allein reichen nicht. Zur Vermeidung einer Wiederholung müssen grundlegende Maßnahmen ergriffen werden."
     },
     "explanation": {
       "en": "対策を講じる means take measures, not merely discuss them (論じる).",
@@ -1733,7 +1733,7 @@
     "kind": "meaning",
     "lemma": "含み",
     "reading": "ふくみ",
-    "stem": "大臣は今後の変更に【含みを持たせた】発言をした。",
+    "stem": "大臣は制度が今後変更される可能性を否定せず、【含みを持たせた】発言をした。",
     "options": [
       {
         "en": "left open the possibility",
@@ -1751,11 +1751,11 @@
         "de": "nannte genaue Zahlen"
       }
     ],
-    "model": "大臣は今後の変更に含みを持たせた発言をした。",
+    "model": "大臣は制度が今後変更される可能性を否定せず、含みを持たせた発言をした。",
     "translation": {
-      "en": "The minister made remarks that left open the possibility of future changes.",
-      "ko": "장관은 향후 변경 가능성을 열어 둔 발언을 했다.",
-      "de": "Der Minister äußerte sich so, dass spätere Änderungen möglich blieben."
+      "en": "The minister did not rule out future changes to the system and made remarks leaving that possibility open.",
+      "ko": "장관은 향후 제도 변경 가능성을 부정하지 않고 여지를 남긴 발언을 했다.",
+      "de": "Der Minister schloss spätere Änderungen des Systems nicht aus und äußerte sich entsprechend offen."
     },
     "explanation": {
       "en": "含みを持たせる leaves an implication or possibility unstated.",

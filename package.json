@@ -1,12 +1,13 @@
 {
   "name": "thiepn-japanese",
   "private": true,
-  "version": "0.5.1-rc.73",
+  "version": "0.5.1",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "node fonts.mjs && node crosswalk.mjs && node --import tsx prepare.mjs && vite build",
     "check": "tsc --noEmit",
+    "check:release": "node --import tsx release-check.mjs",
     "preview": "vite preview",
     "test": "node --import tsx --test t/src/convergence/convergence.test.ts b/src/utils/p05ContractAlignment.test.ts b/src/utils/p05GrammarCoreAlignment.test.ts k/src/convergence/convergence.test.ts k/src/engine/engine.test.ts daily.test.ts round.test.ts backupSafety.test.ts reading.test.mjs lexical51.test.mjs a2-r1.test.mjs a2-r2.test.mjs a2-r3.test.mjs a2-r4.test.mjs b1-r5.test.mjs b1-r6.test.mjs b1-r7.test.mjs",
     "smoke": "node restored-smoke.mjs && node shared-smoke.mjs && node entity-smoke.mjs",

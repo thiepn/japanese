@@ -289,7 +289,8 @@ function Offline({ lang }: { lang: UiLanguage }) {
   const l = local(lang),
     [result, set] = useState(""),
     [busy, start] = useState(false);
-  const [install,setInstall]=useState<"checking"|"controlled"|"installing"|"prepared"|"unavailable">("checking");
+  const [install,setInstall]=useState<"checking"|"controlled"|"installing"|"prepared"|"unavailable"|"failed">("checking");
+  const [waiting,setWaiting]=useState(false);
   const [storage,setStorage]=useState<{used?:number;quota?:number;persistent?:boolean}>({});
   const [requesting,setRequesting]=useState(false);
   const readStorage=async()=>{
@@ -297,7 +298,7 @@ function Offline({ lang }: { lang: UiLanguage }) {
   };
   useEffect(()=>{
     let active=true,reg:ServiceWorkerRegistration|undefined;
-    const observe=()=>{if(!active)return;setInstall(navigator.serviceWorker?.controller?"controlled":reg?.active?"prepared":reg?.installing||reg?.waiting?"installing":"unavailable");};
+    const observe=()=>{if(!active)return;setWaiting(Boolean(reg?.waiting&&reg.active));setInstall(navigator.serviceWorker?.controller?"controlled":document.documentElement.dataset.offlineInstallError?"failed":reg?.active?"prepared":reg?.installing||reg?.waiting?"installing":"unavailable");};
     const worker=navigator.serviceWorker;
     const bind=async()=>{try{reg=await worker?.getRegistration();if(!active)return;observe();}catch{if(active)setInstall("unavailable")}};
     void bind();void readStorage();
@@ -356,7 +357,8 @@ function Offline({ lang }: { lang: UiLanguage }) {
   return (
     <>
       <h2>{l("Offline content|오프라인 콘텐츠|Offline-Inhalte")}</h2>
-      <p role="status">{l(install==="controlled"?"Offline worker active. Verify content below.|오프라인 워커 활성화. 아래에서 콘텐츠를 확인하세요.|Offline-Worker aktiv. Inhalte unten prüfen.":install==="prepared"?"Offline worker installed. Reload to activate.|오프라인 워커 설치됨. 새로고침하여 활성화하세요.|Offline-Worker installiert. Zum Aktivieren neu laden.":install==="installing"?"Offline content installation in progress.|오프라인 콘텐츠 설치 중.|Offline-Inhalte werden installiert.":install==="checking"?"Checking offline status…|오프라인 상태 확인 중…|Offline-Status wird geprüft…":"Offline installation not confirmed.|오프라인 설치 미확인.|Offline-Installation nicht bestätigt.")}</p>
+      <p role="status">{l(install==="controlled"?"Offline worker active. Verify content below.|오프라인 워커 활성화. 아래에서 콘텐츠를 확인하세요.|Offline-Worker aktiv. Inhalte unten prüfen.":install==="prepared"?"Offline worker installed. Reload to activate.|오프라인 워커 설치됨. 새로고침하여 활성화하세요.|Offline-Worker installiert. Zum Aktivieren neu laden.":install==="installing"?"Offline content installation in progress.|오프라인 콘텐츠 설치 중.|Offline-Inhalte werden installiert.":install==="checking"?"Checking offline status…|오프라인 상태 확인 중…|Offline-Status wird geprüft…":install==="failed"?"Offline installation failed. Reconnect and reload to retry.|오프라인 설치 실패. 연결 후 새로고침하여 다시 시도하세요.|Offline-Installation fehlgeschlagen. Verbinde dich und lade neu.":"Offline installation not confirmed.|오프라인 설치 미확인.|Offline-Installation nicht bestätigt.")}</p>
+      {waiting&&<p>{l("An update is downloaded. Finish your session, then close all Japanese app tabs and reopen the app to activate it.|업데이트 다운로드 완료. 학습을 마친 후 일본어 앱 탭을 모두 닫았다가 다시 여세요.|Ein Update ist heruntergeladen. Beende deine Sitzung, schließe alle Japanisch-App-Tabs und öffne die App erneut.")}</p>}
       {storage.used!==undefined&&<p>{Math.round(storage.used/1048576)} MiB {l("browser storage used on this site|이 사이트의 브라우저 저장소 사용량|Browserspeicher für diese Website belegt")}{storage.persistent?" · "+l("Persistent|영구 저장|Dauerhaft"):""}</p>}
       {storage.persistent===false&&typeof navigator.storage?.persist==="function"&&<button type="button" disabled={requesting} onClick={()=>void preserveStorage()}>{l("Request persistent storage|영구 저장소 요청|Dauerhaften Speicher anfragen")}</button>}
       <button data-testid="check-installed" disabled={busy} onClick={check}>
