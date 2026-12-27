@@ -1566,11 +1566,14 @@ export const KotobaProvider: React.FC<{
   );
 
   if (disableDocumentSideEffects) {
+    // The unified app's root is authoritative even when this retained subtree
+    // holds old or standalone-specific theme preferences.
+    const unified = host?.originalWorkspace && typeof document !== 'undefined' && document.documentElement.hasAttribute('data-unified');
     return (
       <div
-        className={`kotoba-module-root ${resolvedIsDark ? 'dark' : ''}`}
+        className={`kotoba-module-root ${!unified && resolvedIsDark ? 'dark' : ''}`}
         data-kotoba-embedded="true"
-        data-theme={resolvedTheme}
+        data-theme={unified ? undefined : resolvedTheme}
         style={
           {
             '--jp-scale': String(effectiveJpScale),

@@ -1,9 +1,8 @@
-import React, { useEffect, useState } from "react";
+import React, { useSyncExternalStore } from "react";
 import type { UiLanguage } from "./t/src/convergence/sharedContract";
-import "./appearance.css";
 
-type Mode = "light" | "dark";
-type Color = "canvas" | "card" | "subtle" | "ink" | "muted" | "border" | "accent";
+export type Mode = "light" | "dark";
+export type Color = "canvas" | "card" | "subtle" | "ink" | "muted" | "border" | "accent";
 type Palette = Record<Color, string>;
 type Preset = { id: string; name: string; palette: Palette };
 type Choice = { preset: string; colors: Partial<Palette> };
@@ -57,7 +56,7 @@ export function normalizeAppearance(raw:unknown): Appearance {
 export function resolvedMode(theme:string):Mode {
   return theme === "dark" || (theme === "system" && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
 }
-function getPalette(a:Appearance, mode:Mode):Palette {
+export function getPalette(a:Appearance, mode:Mode):Palette {
   return {...(presets[mode].find(x=>x.id===a[mode].preset)??presets[mode][0]).palette,...a[mode].colors};
 }
 function rgb(hex:string) { return [1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)); }
@@ -72,14 +71,18 @@ function readable(accent:string, bg:string) {
 }
 export function applyAppearance(a:Appearance, mode:Mode) {
   const root=document.documentElement, p=getPalette(a,mode), custom=a[mode].preset!==presets[mode][0].id||Object.keys(a[mode].colors).some(x=>x!=="accent");
-  const accent=readable(p.accent,p.canvas), buttonInk=contrast("#ffffff",p.accent)>contrast("#000000",p.accent)?"#ffffff":"#000000";
+  const accent=readable(p.accent,p.card), buttonInk=contrast("#ffffff",p.accent)>contrast("#000000",p.accent)?"#ffffff":"#000000";
+  root.classList.toggle("dark",mode==="dark");
+  root.dataset.appearanceMode=mode;
+  root.style.colorScheme=mode;
   root.toggleAttribute("data-appearance-surface",custom);
   root.toggleAttribute("data-appearance-accent",!!a[mode].colors.accent||a[mode].preset!==presets[mode][0].id);
   root.dataset.appearanceDensity=a.density;
   root.toggleAttribute("data-appearance-roundness",a.radius!==1);
   root.toggleAttribute("data-appearance-scale",a.scale!==1);
   root.style.setProperty("--appearance-scale",String(a.scale));
-  root.style.setProperty("--appearance-radius",String(a.radius));
+  root.style.setProperty("--appearance-radius-factor",String(a.radius));
+  root.style.setProperty("--appearance-radius",String(16*a.radius)+"px");
   const set=(key:string,value:string)=>root.style.setProperty(key,value);
   for(const [k,v] of Object.entries(p))set("--appearance-"+k,v);
   set("--appearance-accent-text",accent);
@@ -91,42 +94,66 @@ export function applyAppearance(a:Appearance, mode:Mode) {
     "--surface-canvas":p.canvas,"--surface-card":p.card,"--surface-subtle":p.subtle,"--border-hairline":p.border,"--ink-primary":p.ink,"--ink-secondary":p.muted,"--ink-muted":p.muted,
     "--thiepn-canvas":p.canvas,"--thiepn-surface":p.card,"--thiepn-surface-muted":p.subtle,"--thiepn-border":p.border,"--thiepn-ink":p.ink,"--thiepn-ink-muted":p.muted};
   for(const [k,v] of Object.entries(surfaces)){if(lightDefault)root.style.removeProperty(k);else set(k,v);}
-  if(root.hasAttribute("data-appearance-accent")){set("--vermilion",accent);set("--tint",mix(p.card,p.accent,.14));set("--thiepn-accent-primary",accent);set("--accent-indigo",accent);}
-  else for(const key of ["--vermilion","--tint","--thiepn-accent-primary","--accent-indigo"]) root.style.removeProperty(key);
+  if(root.hasAttribute("data-appearance-accent")){set("--vermilion",accent);set("--tint",mix(p.card,p.accent,.14));set("--thiepn-accent-primary",accent);set("--thiepn-accent-primary-hover",readable(mix(accent,p.ink,.15),p.canvas));set("--thiepn-accent-secondary",accent);set("--accent-indigo",accent);set("--accent-indigo-hover",readable(mix(accent,p.ink,.15),p.canvas));}
+  else for(const key of ["--vermilion","--tint","--thiepn-accent-primary","--thiepn-accent-primary-hover","--thiepn-accent-secondary","--accent-indigo","--accent-indigo-hover"]) root.style.removeProperty(key);
   const shades:Record<number,string>=mode==="dark"?{950:p.canvas,900:p.card,800:p.subtle,700:p.border,600:mix(p.border,p.muted,.45),500:mix(p.border,p.muted,.75),400:p.muted,300:mix(p.muted,p.ink,.5),200:mix(p.muted,p.ink,.75),100:p.ink,50:p.ink}:{50:p.canvas,100:p.subtle,200:p.border,300:mix(p.border,p.muted,.25),400:mix(p.border,p.muted,.65),500:p.muted,600:p.muted,700:mix(p.muted,p.ink,.5),800:p.ink,900:p.ink,950:p.ink};
-  for(const prefix of ["slate","stone","gray","zinc","neutral"]) for(const [n,v] of Object.entries(shades)){const key="--color-"+prefix+"-"+n;if(custom)set(key,v);else root.style.removeProperty(key);}
+  for(const prefix of ["slate","stone","gray","zinc","neutral"]) for(const [n,v] of Object.entries(shades)){const key="--color-"+prefix+"-"+n;if(custom||mode==="dark")set(key,v);else root.style.removeProperty(key);}
 }
 const names:Record<Color,string>={canvas:"Background|배경|Hintergrund",card:"Cards|카드|Karten",subtle:"Elevated surfaces|보조 배경|Sekundäre Flächen",ink:"Main text|본문|Haupttext",muted:"Secondary text|보조 텍스트|Sekundärtext",border:"Borders|테두리|Rahmen",accent:"Accent|강조색|Akzent"};
+// Each button changes the active device appearance directly. System follows
+// the current OS palette; the two explicit modes retain independent settings.
+export function selectPreset(a:Appearance, mode:Mode, id:string):Appearance {
+  if(!presets[mode].some(p=>p.id===id))return a;
+  if(a[mode].preset===id)return a;
+  const accent=a[mode].colors.accent;
+  return {...a,[mode]:{preset:id,colors:accent?{accent}:{}}};
+}
+export function setPaletteColor(a:Appearance,mode:Mode,key:Color,value?:string):Appearance {
+  const colors={...a[mode].colors};
+  if(value===undefined)delete colors[key];
+  else if(isHex(value))colors[key]=value.toLowerCase();
+  else return a;
+  return {...a,[mode]:{...a[mode],colors}};
+}
+const subscribeSystem=(notify:()=>void)=>{
+  const mq=matchMedia("(prefers-color-scheme: dark)");
+  mq.addEventListener("change",notify);
+  return ()=>mq.removeEventListener("change",notify);
+};
+const systemDark=()=>matchMedia("(prefers-color-scheme: dark)").matches;
 export function AppearancePanel({lang,theme,appearance,onSave}:{lang:UiLanguage;theme:string;appearance:Appearance;onSave:(p:{theme?:string;appearance?:Appearance})=>Promise<void>}) {
   const l=(s:string)=>s.split("|")[lang==="ko"?1:lang==="de"?2:0]??s.split("|")[0];
-  const [edit,setEdit]=useState<Mode>(()=>resolvedMode(theme));
-  const [draft,setDraft]=useState(appearance);
-  useEffect(()=>setDraft(appearance),[appearance]);
-  const active=getPalette(draft,edit), actual=resolvedMode(theme);
-  const change=(next:Appearance, mode?:string)=>{setDraft(next);void onSave({appearance:next,...(mode?{theme:mode}:{})});};
-  const choose=(id:string)=>change({...draft,[edit]:{preset:id,colors:{}}},theme==="system"?undefined:edit);
-  const color=(key:Color,value:string)=>change({...draft,[edit]:{...draft[edit],colors:{...draft[edit].colors,[key]:value}}});
-  const mode=(v:string)=>{setEdit(resolvedMode(v));void onSave({theme:v});};
-  return <section className="appearance-panel" aria-label={l("Appearance Studio|테마 설정|Design-Studio")}>
-    <div className="appearance-heading"><div><h2>{l("Appearance Studio|테마 설정|Design-Studio")}</h2><p>{l("Make Japanese feel like your own. Changes are saved on this device.|나만의 테마를 설정하세요. 이 기기에 저장됩니다.|Gestalte dein Design. Änderungen bleiben auf diesem Gerät gespeichert.")}</p></div><button type="button" className="appearance-reset" onClick={()=>change(normalizeAppearance(null),"system")}>{l("Reset all|모두 초기화|Alles zurücksetzen")}</button></div>
+  const prefersDark=useSyncExternalStore(subscribeSystem,systemDark);
+  const edit:Mode=theme==="dark"||(theme==="system"&&prefersDark)?"dark":"light";
+  // Read canonical state at the moment of each input rather than an old render
+  // or a previous asynchronous save's snapshot (especially native color drags).
+  const current=()=>window.studyOptions.read().appearance;
+  const change=(next:Appearance)=>void onSave({appearance:next});
+  const active=getPalette(appearance,edit);
+  const selected=presets[edit].find(p=>p.id===appearance[edit].preset)??presets[edit][0];
+  const color=(key:Color,value:string)=>change(setPaletteColor(current(),edit,key,value));
+  const displayLabel=(v:string)=>l(v==="light"?"Light|라이트|Hell":v==="dark"?"Dark|다크|Dunkel":"System|시스템|System");
+  const override=appearance[edit].colors.accent;
+  return <section className="appearance-panel" data-testid="appearance-studio" aria-label={l("Appearance Studio|테마 설정|Design-Studio")}>
+    <div className="appearance-heading"><h2>{l("Appearance Studio|테마 설정|Design-Studio")}</h2><button type="button" className="appearance-reset" onClick={()=>void onSave({appearance:normalizeAppearance(null),theme:"system"})}>{l("Reset all|모두 초기화|Alles zurücksetzen")}</button></div>
     <div className="appearance-mode" role="group" aria-label={l("Display mode|화면 모드|Anzeigemodus")}>
-      {(["light","dark","system"] as const).map(v=><button type="button" key={v} aria-pressed={theme===v} onClick={()=>mode(v)}>{l(v==="light"?"Light|라이트|Hell":v==="dark"?"Dark|다크|Dunkel":"System|시스템|System")}</button>)}
+      {(["light","dark","system"] as const).map(v=><button type="button" key={v} aria-pressed={theme===v} onClick={()=>void onSave({theme:v})}>{displayLabel(v)}</button>)}
     </div>
-    <div className="appearance-subheading"><h3>{l("Theme library|테마 모음|Themenbibliothek")}</h3><div className="appearance-mode" role="group" aria-label={l("Edit palette|편집할 테마|Palette bearbeiten")}>{(["light","dark"] as const).map(v=><button type="button" key={v} aria-pressed={edit===v} onClick={()=>setEdit(v)}>{l(v==="light"?"Light|라이트|Hell":"Dark|다크|Dunkel")}</button>)}</div></div>
-    <div className="appearance-grid">{presets[edit].map(p=><button type="button" key={p.id} className="appearance-preset" aria-pressed={draft[edit].preset===p.id} onClick={()=>choose(p.id)}>
-        <span className="appearance-swatch" style={{background:p.palette.canvas,borderColor:p.palette.border,color:p.palette.ink}}><span style={{background:p.palette.card,borderColor:p.palette.border}}>日本語<i style={{background:p.palette.accent}} /></span><span style={{background:p.palette.subtle}}/></span><span>{p.name}</span>
+    <div className="appearance-subheading"><h3>{l("Theme|테마|Thema")}</h3><span className="appearance-current">{selected.name}{theme==="system"?" · "+displayLabel(edit):""}</span></div>
+    <div className="appearance-grid" role="group" aria-label={l("Theme library|테마 모음|Themenbibliothek")}>{presets[edit].map(p=><button type="button" key={p.id} className="appearance-preset" aria-pressed={appearance[edit].preset===p.id} onClick={()=>change(selectPreset(current(),edit,p.id))}>
+        <span className="appearance-swatch" aria-hidden="true" style={{background:p.palette.canvas,borderColor:p.palette.border,color:p.palette.ink}}><span style={{background:p.palette.card,borderColor:p.palette.border}}>日本語<i style={{background:override??p.palette.accent}} /></span><span style={{background:p.palette.subtle}}/></span><span className="appearance-preset-name">{p.name}{appearance[edit].preset===p.id&&<span aria-hidden="true">✓</span>}</span>
       </button>)}</div>
-    {actual!==edit&&<button type="button" onClick={()=>mode(edit)}>{l("Apply this palette now|이 테마를 적용|Diese Palette jetzt anwenden")}</button>}
-    <h3>{l("Accent color|강조색|Akzentfarbe")}</h3>
-    <div className="appearance-accents">{accents.map(([name,value])=><button type="button" key={name} title={name} aria-label={name} aria-pressed={active.accent.toLowerCase()===value} style={{background:value}} onClick={()=>color("accent",value)} />)}</div>
+    <div className="appearance-subheading"><h3>{l("Accent color|강조색|Akzentfarbe")}</h3><button type="button" className="appearance-reset" disabled={!override} onClick={()=>change(setPaletteColor(current(),edit,"accent"))}>{l("Theme default|테마 기본색|Themenstandard")}</button></div>
+    <div className="appearance-accents" role="group" aria-label={l("Accent colors|강조색|Akzentfarben")}>{accents.map(([name,value])=><button type="button" key={name} title={name} aria-label={name} aria-pressed={active.accent.toLowerCase()===value} onClick={()=>color("accent",value)}><span aria-hidden="true" style={{background:value,color:contrast("#ffffff",value)>contrast("#000000",value)?"#ffffff":"#000000"}}>{active.accent.toLowerCase()===value?"✓":""}</span></button>)}</div>
+    <label className="appearance-accent-custom"><span>{l("Custom accent|직접 선택|Eigener Akzent")} <small>{active.accent.toUpperCase()}</small></span><input type="color" aria-label={l("Custom accent|직접 선택|Eigener Akzent")} value={active.accent} onChange={e=>color("accent",e.target.value)}/></label>
     <div className="appearance-preview" style={{background:active.canvas,color:active.ink,borderColor:active.border}}><span style={{color:active.muted}}>{l("Live preview|미리보기|Vorschau")}</span><div style={{background:active.card,borderColor:active.border}}><strong>日本語 · Japanese</strong><small style={{color:active.muted}}>{l("Today's lesson|오늘의 학습|Heutige Lektion")}</small><span style={{background:active.accent,color:contrast("#ffffff",active.accent)>contrast("#000000",active.accent)?"#ffffff":"#000000"}}>{l("Continue|계속|Weiter")}</span></div></div>
     <details className="appearance-custom"><summary>{l("Custom colors & layout|직접 색상 및 배치 설정|Eigene Farben & Layout")}</summary>
-      <div className="appearance-colors">{fields.map(key=><label key={key}><span>{l(names[key])}<small>{active[key].toUpperCase()}</small></span><input type="color" aria-label={l(names[key])} value={active[key]} onChange={e=>color(key,e.target.value)}/></label>)}</div>
+      <div className="appearance-colors">{fields.filter(key=>key!=="accent").map(key=><label key={key}><span>{l(names[key])}<small>{active[key].toUpperCase()}</small></span><input type="color" aria-label={l(names[key])} value={active[key]} onChange={e=>color(key,e.target.value)}/></label>)}</div>
       {(contrast(active.ink,active.canvas)<4.5||contrast(active.ink,active.card)<4.5||contrast(active.muted,active.card)<4.5)&&<p role="status">{l("Low text contrast. Choose a more readable text color.|글자 대비가 낮습니다. 더 읽기 쉬운 색상을 선택하세요.|Geringer Textkontrast. Wähle eine besser lesbare Farbe.")}</p>}
-      <button type="button" className="appearance-reset" onClick={()=>change({...draft,[edit]:{...draft[edit],colors:{}}})}>{l("Reset palette colors|색상 초기화|Palettenfarben zurücksetzen")}</button>
-      <div className="appearance-layout"><label>{l("Text size|글자 크기|Textgröße")} <output>{Math.round(draft.scale*100)}%</output><input type="range" min=".85" max="1.3" step=".05" value={draft.scale} onChange={e=>change({...draft,scale:Number(e.target.value)})}/></label>
-      <label>{l("Corner roundness|모서리 둥글기|Eckenradius")} <output>{Math.round(draft.radius*100)}%</output><input type="range" min="0" max="2" step=".25" value={draft.radius} onChange={e=>change({...draft,radius:Number(e.target.value)})}/></label>
-      <label>{l("Layout density|배치 밀도|Layoutdichte")}<select value={draft.density} onChange={e=>change({...draft,density:e.target.value as Appearance["density"]})}><option value="compact">{l("Compact|좁게|Kompakt")}</option><option value="comfortable">{l("Comfortable|기본|Komfortabel")}</option><option value="spacious">{l("Spacious|넓게|Großzügig")}</option></select></label></div>
+      <button type="button" className="appearance-reset" onClick={()=>{const a=current();change({...a,[edit]:{...a[edit],colors:{}}})}}>{l("Reset palette colors|색상 초기화|Palettenfarben zurücksetzen")}</button>
+      <div className="appearance-layout"><label>{l("Text size|글자 크기|Textgröße")} <output>{Math.round(appearance.scale*100)}%</output><input type="range" min=".85" max="1.3" step=".05" value={appearance.scale} onChange={e=>change({...current(),scale:Number(e.target.value)})}/></label>
+      <label>{l("Corner roundness|모서리 둥글기|Eckenradius")} <output>{Math.round(appearance.radius*100)}%</output><input type="range" min="0" max="2" step=".25" value={appearance.radius} onChange={e=>change({...current(),radius:Number(e.target.value)})}/></label>
+      <label>{l("Layout density|배치 밀도|Layoutdichte")}<select value={appearance.density} onChange={e=>change({...current(),density:e.target.value as Appearance["density"]})}><option value="compact">{l("Compact|좁게|Kompakt")}</option><option value="comfortable">{l("Comfortable|기본|Komfortabel")}</option><option value="spacious">{l("Spacious|넓게|Großzügig")}</option></select></label></div>
     </details>
   </section>;
 }

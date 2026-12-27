@@ -378,7 +378,10 @@ export function Preferences({ lang }: { lang: UiLanguage }) {
   }, []);
   async function save(p: Partial<Options>) {
     try {
-      await api.save(p);
+      const pending = api.save(p);
+      // Theme changes are applied synchronously; don't wait for IndexedDB.
+      set(api.read());
+      await pending;
       set(api.read());
     } catch (e) {
       failure(e);

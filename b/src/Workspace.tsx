@@ -292,7 +292,7 @@ export function BunshoWorkspace({repository,section,emit,createController}:{crea
 
   // Sync light/dark theme class, seasonal atmosphere, and document language on <html>
   useEffect(() => {
-    if (typeof document !== 'undefined') {
+    if (typeof document !== 'undefined' && !document.documentElement.hasAttribute('data-unified')) {
       const root = document.documentElement;
       if (appState.settings.theme === 'dark') {
         root.classList.add('dark');

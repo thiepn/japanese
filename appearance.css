@@ -3,7 +3,7 @@ html[data-unified][data-appearance-scale] {font-size:calc(16px * var(--appearanc
 html[data-unified][data-appearance-scale] #root .jp-page {font-size:calc(15px * var(--appearance-scale,1));}
 html[data-unified][data-appearance-scale] #root .jp-page p {font-size:calc(14px * var(--appearance-scale,1));}
 html[data-unified][data-appearance-roundness] #root :is(.jp-tile,.jp-hero,.jp-counts,.jp-path-card,.app-card,.round,.finder,.prefs select,.prefs input,.jp-primary,.rounded-xl,.rounded-2xl,.rounded-3xl) {
-  border-radius:calc(16px * var(--appearance-radius,1));
+  border-radius:calc(16px * var(--appearance-radius-factor,1));
 }
 html[data-unified][data-appearance-density="compact"] #root :is(.jp-grid,.jp-counts) {gap:8px;}
 html[data-unified][data-appearance-density="compact"] #root :is(.jp-tile,.jp-path-card) {padding:10px;}
@@ -57,3 +57,35 @@ html[data-unified][data-appearance-accent] #root :where(.jp-search button) {colo
 .appearance-colors input[type="color"] {width:45px;height:36px;padding:3px;border-radius:6px;background:var(--card);cursor:pointer;}
 .appearance-layout input[type="range"] {width:100%;accent-color:var(--vermilion);}
 @media(max-width:520px){.appearance-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.appearance-panel{padding:12px;}.appearance-colors,.appearance-layout{grid-template-columns:1fr;}.appearance-preview>div>span{padding:7px;}.appearance-panel .appearance-mode button{padding:6px 10px;}}
+
+
+/* Always show which palette is active, independent of its chosen accent. */
+.appearance-panel {min-width:0; color:var(--ink);}
+.appearance-panel .appearance-heading h2 {margin:0;}
+.appearance-panel .appearance-heading {margin-bottom:14px;}
+.appearance-panel .appearance-mode {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;}
+.appearance-panel .appearance-mode button {min-height:44px;padding:6px;white-space:normal;color:var(--ink);border:1px solid transparent;}
+.appearance-panel .appearance-mode button[aria-pressed="true"] {background:var(--appearance-subtle);color:var(--ink);border-color:var(--ink);}
+.appearance-panel .appearance-subheading {margin-top:18px;margin-bottom:8px;gap:8px;}
+.appearance-panel .appearance-subheading h3 {margin:0;}
+.appearance-current {color:var(--ink);font-size:14px;font-weight:650;}
+.appearance-panel .appearance-reset {min-height:44px;white-space:normal;}
+.appearance-panel .appearance-reset:disabled {opacity:.5;cursor:default;}
+.appearance-panel .appearance-preset[aria-pressed="true"] {outline:2px solid var(--ink);outline-offset:0;}
+.appearance-preset-name {display:flex;justify-content:space-between;align-items:center;gap:4px;}
+.appearance-panel .appearance-accents {display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:6px;}
+.appearance-panel .appearance-accents button {width:100%;height:44px;min-height:44px;display:grid;place-items:center;background:transparent;border:1px solid var(--stroke);border-radius:10px;}
+.appearance-panel .appearance-accents button>span {width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:17px;line-height:1;border:1px solid #8887;}
+.appearance-panel .appearance-accents button[aria-pressed="true"] {outline:2px solid var(--ink);outline-offset:0;}
+.prefs .appearance-accent-custom {margin-top:10px;padding:8px 10px;border:1px solid var(--stroke);border-radius:10px;}
+.appearance-accent-custom small {color:var(--muted);font-size:12px;margin-inline-start:6px;font-variant-numeric:tabular-nums;}
+.appearance-panel input[type="color"] {width:52px;height:44px;padding:4px;border:1px solid var(--stroke);border-radius:8px;background:var(--card);cursor:pointer;}
+.appearance-panel .appearance-layout label {min-width:0;}
+.appearance-panel :focus-visible {outline:2px solid var(--ink)!important;outline-offset:3px;}
+@media(max-width:520px) {
+  .appearance-panel .appearance-accents {grid-template-columns:repeat(5,minmax(0,1fr));}
+  .appearance-panel .appearance-accents button {min-width:0;}
+  .appearance-panel .appearance-mode button {padding:6px 2px;}
+  .appearance-panel .appearance-grid {gap:8px;}
+  .appearance-panel .appearance-preview>div {grid-template-columns:minmax(0,1fr) auto;}
+}

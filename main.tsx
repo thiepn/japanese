@@ -8,6 +8,7 @@ import { MobileViewport, SkipToLearning } from "./MobileViewport";
 import "./b/src/workspace.css";
 import "./study.css";
 import "./product.css";
+import "./appearance.css";
 import { flushSync } from "react-dom";
 import React from "react";
 import { createRoot } from "react-dom/client";
@@ -55,20 +56,9 @@ async function boot() {
   let lastWordBudget = wordSettings.dailyStudyMinutes;
   let lang: UiLanguage = previously?.uiLanguage ?? settings.locale;
   let theme = previously?.theme ?? settings.theme;
+  if (!["light","dark","system"].includes(theme)) theme = "system";
   let appearance = normalizeAppearance(previously?.appearance);
   applyAppearance(appearance, resolvedMode(theme));
-  const setTheme = (value: string) => {
-    if (!["light", "dark", "system"].includes(value) || value === theme) return;
-    theme = value;
-    document.documentElement.classList.toggle(
-      "dark",
-      theme === "dark" ||
-        (theme === "system" &&
-          matchMedia("(prefers-color-scheme: dark)").matches),
-    );
-    applyAppearance(appearance, resolvedMode(theme));
-    void d.put("state", profile(), "profile").catch(failure);
-  };
   function explanation() {
     const v = store.B.load().settings.translationLanguage;
     return v === "ko" || v === "en" || v === "de" ? v : lang;
@@ -140,14 +130,12 @@ async function boot() {
       if (patch.voiceURI !== undefined) voiceURI = patch.voiceURI;
       if (patch.voiceSpeed !== undefined)
         voiceSpeed = patch.voiceSpeed || undefined;
-      if (patch.appearance) {
-        appearance = normalizeAppearance(patch.appearance);
-        applyAppearance(appearance, resolvedMode(theme));
-      }
-      if (patch.theme) setTheme(patch.theme);
+      if (patch.appearance) appearance = normalizeAppearance(patch.appearance);
+      if (patch.theme && ["light","dark","system"].includes(patch.theme)) theme=patch.theme;
+      if (patch.appearance || patch.theme) applyAppearance(appearance, resolvedMode(theme));
       if (patch.lang) updateLanguage(patch.lang);
       await d.put("state", profile(), "profile");
-      if (!patch.appearance || patch.theme || Object.keys(patch).some(k => k !== "appearance")) window.dispatchEvent(new Event("preferences"));
+      if (Object.keys(patch).some(k => k !== "appearance" && k !== "theme")) window.dispatchEvent(new Event("preferences"));
     },
     stop: () => audio.stop(),
     play: () => ta.speak({ text: "日本語を勉強しています。" }),
@@ -190,13 +178,9 @@ async function boot() {
   wrap(store.K, "savePreferences", "uiLanguage");
   const bSave = store.B.save;
   store.B.save = (state) => {
-    if (
-      active === "b" &&
-      state.settings.theme !== store.B.load().settings.theme
-    )
-      setTheme(state.settings.theme);
     if (active === "b") updateLanguage(state.settings.uiLanguage ?? lang);
-    return bSave(state);
+    // Retained academy snapshots may be older than the global appearance.
+    return bSave({...state,settings:{...state.settings,theme:resolvedMode(theme)}});
   };
   let voiceURI: string = previously?.voiceURI ?? "",
     voiceSpeed: number | undefined = previously?.voiceSpeed;
@@ -754,8 +738,7 @@ async function boot() {
     document.body.className = "study-body";
     document.title = "THIEPN Japanese";
     document.documentElement.lang = lang;
-    document.documentElement.classList.toggle("dark", visualTheme === "dark");
-    applyAppearance(appearance, visualTheme === "dark" ? "dark" : "light");
+    applyAppearance(appearance, resolvedMode(theme));
     document.documentElement.removeAttribute("data-theme");
     document.documentElement.removeAttribute("data-season");
     document.documentElement.style.removeProperty("--jp-scale");
@@ -789,7 +772,7 @@ async function boot() {
       }
     }
   }
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (theme === "system") { applyAppearance(appearance, resolvedMode(theme)); void activate().catch(failure); } });
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (theme === "system") applyAppearance(appearance, resolvedMode(theme)); });
   await activate();
   if (import.meta.env.PROD && "serviceWorker" in navigator) {
     // Let the first route and its recommendations initiate their own requests
