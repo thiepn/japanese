@@ -249,6 +249,9 @@ export interface GameResultRecord {
   correctCount: number;
   totalCount: number;
   durationMs: number;
+  /** Context Studio stores exact item outcomes in the existing game record. */
+  contextLevel?: CEFRLevel;
+  contextItemResults?: {itemId: string; correct: boolean}[];
 }
 
 export interface PersonalDeck {

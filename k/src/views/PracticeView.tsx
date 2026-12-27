@@ -1,3 +1,4 @@
+import { ContextVocabularyStudio } from "../components/ContextVocabularyStudio";
 import { PracticeSprint } from "../components/PracticeSprint";
 import { RecoverySprint } from "../components/RecoverySprint";
 import React, { useEffect, useMemo, useState } from 'react';
@@ -51,6 +52,7 @@ import {
 
 type PracticeSubTab =
   | 'sprint'
+  | 'context'
   | 'collocations'
   | 'scramble'
   | 'transitivity'
@@ -103,7 +105,7 @@ const GAMES_CATALOG: GameSpec[] = [
   { id: 'sound-detective', titleEn: 'Sound Detective', titleKo: '청해 사운드 탐정', descEn: 'Listen to spoken Japanese and identify the right word.', descKo: '일본어 발음을 듣고 알맞은 어휘를 찾아냅니다.', focus: 'Listening' },
   { id: 'confusion-challenge', titleEn: 'Nuance & Confusion Duel', titleKo: '유의어·혼동 대결', descEn: 'Distinguish close synonyms, transitivity pairs, and near-twins.', descKo: '비슷한 유의어와 자동사·타동사 짝을 정확히 구별합니다.', focus: 'Nuance' },
   { id: 'compound-builder', titleEn: 'Compound Builder', titleKo: '한자 복합어 조합', descEn: 'Infer compound meanings from constituent Jōyō kanji.', descKo: '구성 한자의 뜻을 조합해 복합어 의미를 맞춥니다.', focus: 'Kanji Compounds' },
-  { id: 'context-puzzle', titleEn: 'Context Cloze Puzzle', titleKo: '문맥 빈칸 퍼즐', descEn: 'Select the word that fits naturally inside a real Japanese sentence.', descKo: '실제 일본어 예문 문맥에 자연스럽게 들어갈 어휘를 고릅니다.', focus: 'Context' },
+  { id: 'context-puzzle', titleEn: 'Context Cloze Puzzle', titleKo: '문맥 빈칸 퍼즐', descEn: 'Choose the right word or sense in a curated Japanese context.', descKo: '문장에 알맞은 어휘와 문맥상 의미를 고릅니다.', focus: 'Context' },
   { id: 'collocation-challenge', titleEn: 'Collocation Match', titleKo: '연어(콜로케이션) 챌린지', descEn: 'Match natural Japanese verb-noun pairings and set phrases.', descKo: '자연스러운 일본어 연어 및 관용 결합을 익힙니다.', focus: 'Collocations' },
   { id: 'hanja-bridge-game', titleEn: 'Hanja Bridge Duel', titleKo: '한자 브리지 챌린지', descEn: 'Connect Japanese kanji with Korean Hanja readings and watch for false friends.', descKo: '일본 한자와 한국 한자음을 연결하고 가짜 동계어를 분별합니다.', focus: 'Hanja Bridge' },
   { id: 'kanji-detective', titleEn: 'Kanji Detective', titleKo: '상용한자 탐정', descEn: 'Identify Jōyō kanji from English/Korean meanings and radical hints.', descKo: '의미와 부수 힌트를 보고 알맞은 상용한자를 찾아냅니다.', focus: 'Jōyō Kanji' },
@@ -226,9 +228,9 @@ export const PracticeView: React.FC = () => {
   } = useKotoba();
 
   const isKo = preferences.uiLanguage === 'ko';
-  const [subTab, setSubTab] = useState<PracticeSubTab>(()=>{const tab=new URLSearchParams(location.search).get('tab');return tab&&['sprint','collocations','scramble','transitivity','leech','scenarios','fluency','listening','hanja','games','assessments','analytics'].includes(tab)?tab as PracticeSubTab:'sprint'});
+  const [subTab, setSubTab] = useState<PracticeSubTab>(()=>{const tab=new URLSearchParams(location.search).get('tab');return tab&&['sprint','context','collocations','scramble','transitivity','leech','scenarios','fluency','listening','hanja','games','assessments','analytics'].includes(tab)?tab as PracticeSubTab:'sprint'});
   useEffect(()=>{ const tab=new URLSearchParams(location.search).get("tab");
-    if(tab && ['sprint','collocations','scramble','transitivity','leech','scenarios','fluency','listening','hanja','games','assessments','analytics'].includes(tab))setSubTab(tab as PracticeSubTab);
+    if(tab && ['sprint','context','collocations','scramble','transitivity','leech','scenarios','fluency','listening','hanja','games','assessments','analytics'].includes(tab))setSubTab(tab as PracticeSubTab);
   },[location.search]);
   const [scrambleFocusId, setScrambleFocusId] = useState<string | undefined>(undefined);
 
@@ -619,23 +621,6 @@ export const PracticeView: React.FC = () => {
           explanation: `${v.primaryForm} (${v.primaryReading})`,
         };
       }
-      if (spec.id === 'context-puzzle' && v.examples.length > 0) {
-        const ex = v.examples[0];
-        const blanked = ex.ja.includes(v.primaryForm)
-          ? ex.ja.replace(v.primaryForm, '＿＿＿')
-          : `${ex.ja} [?]`;
-        const opts = shuffle([
-          { label: v.primaryForm, ok: true },
-          ...distractors.map((d) => ({ label: d.primaryForm, ok: false })),
-        ]);
-        return {
-          prompt: blanked,
-          subPrompt: isKo ? ex.ko || ex.en : ex.en,
-          options: opts.map((o) => o.label),
-          correctIndex: opts.findIndex((o) => o.ok),
-          explanation: `${ex.ja} (${v.primaryForm}: ${pickMeaning(v)})`,
-        };
-      }
       const opts = shuffle([
         { label: pickMeaning(v), ok: true },
         ...distractors.map((d) => ({ label: pickMeaning(d), ok: false })),
@@ -653,6 +638,7 @@ export const PracticeView: React.FC = () => {
   };
 
   const launchGame = async (spec: GameSpec) => {
+    if(spec.id==='context-puzzle'){setSubTab('context');return;}
     const qs = await buildGameQuestions(spec);
     setSubTab('games');
     setActiveGame(spec);
@@ -845,6 +831,7 @@ export const PracticeView: React.FC = () => {
         {(
           [
             ['sprint', isKo?'집중 연습':preferences.uiLanguage==='de'?'Übungssprint':'Practice Sprint'],
+            ['context', isKo?'문맥 어휘':preferences.uiLanguage==='de'?'Wortschatz im Kontext':'Contextual vocabulary'],
             ['collocations', isKo ? '연어 (3,307)' : 'Collocations (3,307)'],
             ['scramble', isKo ? '문장 조립' : 'Sentence Scramble'],
             ['transitivity', isKo ? '자·타동사 짝' : 'Transitivity Pairs'],
@@ -878,6 +865,7 @@ export const PracticeView: React.FC = () => {
       </div>
 
       {subTab === 'sprint' && <><RecoverySprint/><PracticeSprint/></>}
+      {subTab === 'context' && <ContextVocabularyStudio/>}
       {subTab === 'scramble' && (
         <SentenceScrambleLab
           focusLexemeId={scrambleFocusId}
@@ -1721,7 +1709,7 @@ export const PracticeView: React.FC = () => {
                             <Gamepad2 className="h-3.5 w-3.5" aria-hidden="true" />
                             {g.focus}
                           </span>
-                          {best && <span className="font-mono-nums">Best: {best.score}</span>}
+                          {best && g.id!=='context-puzzle' && <span className="font-mono-nums">Best: {best.score}</span>}
                         </div>
                         <h3 className="mt-2 font-display text-base font-semibold text-[#1C1B19] dark:text-[#F2F0EC]">
                           {isKo ? g.titleKo : g.titleEn}
