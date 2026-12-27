@@ -1,0 +1,1122 @@
+[
+  {
+    "id": "response-r104-01",
+    "level": "A1.1",
+    "title": {
+      "en": "Café order",
+      "ko": "카페 주문",
+      "de": "Bestellung im Café"
+    },
+    "context": {
+      "en": "You are ordering at a café.",
+      "ko": "카페에서 주문하는 상황입니다.",
+      "de": "Du bestellst in einem Café."
+    },
+    "turns": {
+      "opening": {
+        "prompt": "ご注文はお決まりですか。",
+        "rephrase": "何にしますか。",
+        "model": "コーヒーを一杯お願いします。",
+        "criteria": {
+          "en": "Choose a drink and request it politely.",
+          "ko": "음료를 정해 정중히 주문하세요.",
+          "de": "Wähle ein Getränk und bestelle höflich."
+        }
+      },
+      "a": {
+        "prompt": "ホットですか、アイスですか。",
+        "rephrase": "温かいのと冷たいの、どちらですか。",
+        "model": "ホットでお願いします。",
+        "criteria": {
+          "en": "Choose hot or cold and keep the order polite.",
+          "ko": "따뜻한 것과 차가운 것 중 선택하고 정중하게 말하세요.",
+          "de": "Wähle heiß oder kalt und bleibe höflich."
+        }
+      },
+      "b": {
+        "prompt": "砂糖はお付けしますか。",
+        "rephrase": "砂糖は要りますか。",
+        "model": "砂糖は要りません。",
+        "criteria": {
+          "en": "Accept or decline sugar.",
+          "ko": "설탕이 필요한지 답하세요.",
+          "de": "Nimm Zucker an oder lehne ihn ab."
+        }
+      },
+      "closing": {
+        "prompt": "店内でお召し上がりですか。",
+        "rephrase": "ここで飲みますか。",
+        "model": "はい、ここで飲みます。",
+        "criteria": {
+          "en": "Say whether you will stay or take it away.",
+          "ko": "매장에서 마실지 포장할지 답하세요.",
+          "de": "Sag, ob du hier trinkst oder mitnimmst."
+        }
+      }
+    }
+  },
+  {
+    "id": "response-r104-02",
+    "level": "A1.1",
+    "title": {
+      "en": "First introduction",
+      "ko": "첫 자기소개",
+      "de": "Erste Vorstellung"
+    },
+    "context": {
+      "en": "You are meeting a new classmate.",
+      "ko": "새 반 친구를 만났습니다.",
+      "de": "Du lernst einen neuen Mitschüler kennen."
+    },
+    "turns": {
+      "opening": {
+        "prompt": "はじめまして。お名前は何ですか。",
+        "rephrase": "何という名前ですか。",
+        "model": "はじめまして。ミナです。",
+        "criteria": {
+          "en": "Greet and give your own name without さん.",
+          "ko": "인사하고 자신의 이름에 さん을 붙이지 마세요.",
+          "de": "Grüße und nenne deinen Namen ohne さん."
+        }
+      },
+      "a": {
+        "prompt": "どこの出身ですか。",
+        "rephrase": "どこから来ましたか。",
+        "model": "韓国から来ました。",
+        "criteria": {
+          "en": "State your origin; any truthful place works.",
+          "ko": "출신을 말하세요. 실제 출신지라면 무엇이든 됩니다.",
+          "de": "Nenne deine Herkunft; jeder zutreffende Ort passt."
+        }
+      },
+      "b": {
+        "prompt": "学生ですか。",
+        "rephrase": "大学生ですか。",
+        "model": "はい、大学生です。",
+        "criteria": {
+          "en": "Answer the yes/no question with your status.",
+          "ko": "학생 여부에 자신의 상황대로 답하세요.",
+          "de": "Beantworte die Ja-Nein-Frage zu deinem Status."
+        }
+      },
+      "closing": {
+        "prompt": "よろしくお願いします。",
+        "rephrase": "これからよろしくお願いします。",
+        "model": "こちらこそ、よろしくお願いします。",
+        "criteria": {
+          "en": "Respond to the greeting politely.",
+          "ko": "인사에 정중하게 응답하세요.",
+          "de": "Erwidere die Begrüßung höflich."
+        }
+      }
+    }
+  },
+  {
+    "id": "response-r104-03",
+    "level": "A1.2",
+    "title": {
+      "en": "At the station",
+      "ko": "역에서",
+      "de": "Am Bahnhof"
+    },
+    "context": {
+      "en": "You need help at a railway station.",
+      "ko": "역에서 도움을 받으려 합니다.",
+      "de": "Du brauchst Hilfe am Bahnhof."
+    },
+    "turns": {
+      "opening": {
+        "prompt": "どちらまで行きますか。",
+        "rephrase": "どこへ行きますか。",
+        "model": "京都までお願いします。",
+        "criteria": {
+          "en": "Give your destination.",
+          "ko": "목적지를 말하세요.",
+          "de": "Nenne dein Ziel."
+        }
+      },
+      "a": {
+        "prompt": "片道ですか、往復ですか。",
+        "rephrase": "行きだけですか。帰りもですか。",
+        "model": "片道でお願いします。",
+        "criteria": {
+          "en": "Choose one-way or return.",
+          "ko": "편도 또는 왕복을 선택하세요.",
+          "de": "Wähle einfache Fahrt oder Rückfahrt."
+        }
+      },
+      "b": {
+        "prompt": "切符は何枚ですか。",
+        "rephrase": "何人分ですか。",
+        "model": "二枚お願いします。",
+        "criteria": {
+          "en": "Say how many tickets you need, using 枚.",
+          "ko": "枚를 사용해 필요한 표 수를 말하세요.",
+          "de": "Nenne die Fahrkartenzahl mit 枚."
+        }
+      },
+      "closing": {
+        "prompt": "現金ですか、カードですか。",
+        "rephrase": "どうやって払いますか。",
+        "model": "カードでお願いします。",
+        "criteria": {
+          "en": "State the method of payment.",
+          "ko": "결제 수단을 말하세요.",
+          "de": "Nenne die Zahlungsart."
+        }
+      }
+    }
+  },
+  {
+    "id": "response-r104-04",
+    "level": "A1.2",
+    "title": {
+      "en": "Weekend invitation",
+      "ko": "주말 초대",
+      "de": "Wochenendeinladung"
+    },
+    "context": {
+      "en": "A classmate is arranging a day out with you.",
+      "ko": "반 친구가 함께 외출할 계획을 세웁니다.",
+      "de": "Ein Mitschüler plant einen Ausflug mit dir."
+    },
+    "turns": {
+      "opening": {
+        "prompt": "今度の日曜日、空いていますか。",
+        "rephrase": "日曜日は時間がありますか。",
+        "model": "はい、日曜日は大丈夫です。",
+        "criteria": {
+          "en": "Say whether Sunday works.",
+          "ko": "일요일이 가능한지 답하세요.",
+          "de": "Sag, ob Sonntag passt."
+        }
+      },
+      "a": {
+        "prompt": "どこへ行きたいですか。",
+        "rephrase": "行きたいところはありますか。",
+        "model": "美術館に行きたいです。",
+        "criteria": {
+          "en": "State a place you want to visit.",
+          "ko": "가고 싶은 장소를 말하세요.",
+          "de": "Nenne einen Ort, den du besuchen möchtest."
+        }
+      },
+      "b": {
+        "prompt": "何時に会いましょうか。",
+        "rephrase": "何時に会いますか。",
+        "model": "十時に会いましょう。",
+        "criteria": {
+          "en": "Suggest a meeting time with に.",
+          "ko": "に를 사용해 만날 시간을 제안하세요.",
+          "de": "Schlage eine Uhrzeit mit に vor."
+        }
+      },
+      "closing": {
+        "prompt": "じゃあ、駅の前で会いましょう。",
+        "rephrase": "駅の前で待ち合わせしませんか。",
+        "model": "いいですね。日曜日に会いましょう。",
+        "criteria": {
+          "en": "Confirm the meeting place or propose a change.",
+          "ko": "장소를 확인하거나 변경을 제안하세요.",
+          "de": "Bestätige den Treffpunkt oder schlage eine Änderung vor."
+        }
+      }
+    }
+  },
+  {
+    "id": "response-r104-05",
+    "level": "A2.1",
+    "title": {
+      "en": "Shopping for a jacket",
+      "ko": "재킷 쇼핑",
+      "de": "Jacke kaufen"
+    },
+    "context": {
+      "en": "You are trying on clothes in a store.",
+      "ko": "가게에서 옷을 입어 봅니다.",
+      "de": "Du probierst Kleidung in einem Geschäft an."
+    },
+    "turns": {
+      "opening": {
+        "prompt": "サイズはいかがですか。",
+        "rephrase": "大きさはちょうどいいですか。",
+        "model": "少し大きいです。もう少し小さいのはありますか。",
+        "criteria": {
+          "en": "Comment on size and ask for an alternative.",
+          "ko": "크기를 평가하고 다른 사이즈를 물어보세요.",
+          "de": "Bewerte die Größe und frage nach einer Alternative."
+        }
+      },
+      "a": {
+        "prompt": "こちらの色はいかがですか。",
+        "rephrase": "この色はどうですか。",
+        "model": "この色もいいですね。",
+        "criteria": {
+          "en": "Express your preference politely.",
+          "ko": "선호를 정중하게 표현하세요.",
+          "de": "Äußere deine Vorliebe höflich."
+        }
+      },
+      "b": {
+        "prompt": "試着してみますか。",
+        "rephrase": "着てみたいですか。",
+        "model": "はい、試着してもいいですか。",
+        "criteria": {
+          "en": "Accept or decline trying the garment on.",
+          "ko": "옷을 입어 볼지 정중하게 답하세요.",
+          "de": "Nimm die Anprobe an oder lehne sie ab."
+        }
+      },
+      "closing": {
+        "prompt": "どうなさいますか。",
+        "rephrase": "これにしますか。",
+        "model": "これにします。ありがとうございます。",
+        "criteria": {
+          "en": "State whether you will buy it or keep looking.",
+          "ko": "구매할지 더 찾아볼지 답하세요.",
+          "de": "Sag, ob du es kaufst oder weitersuchst."
+        }
+      }
+    }
+  },
+  {
+    "id": "response-r104-06",
+    "level": "A2.1",
+    "title": {
+      "en": "Travel plans",
+      "ko": "여행 계획",
+      "de": "Reisepläne"
+    },
+    "context": {
+      "en": "You are discussing a trip with a friend.",
+      "ko": "친구와 여행 계획을 이야기합니다.",
+      "de": "Du besprichst eine Reise mit einem Freund."
+    },
+    "turns": {
+      "opening": {
+        "prompt": "次の休みは何をするつもり？",
+        "rephrase": "休みに何をしたいの？",
+        "model": "奈良へ旅行に行くつもりだよ。",
+        "criteria": {
+          "en": "Use a plan or intention naturally.",
+          "ko": "계획이나 의도를 자연스럽게 표현하세요.",
+          "de": "Drücke eine Absicht oder einen Plan natürlich aus."
+        }
+      },
+      "a": {
+        "prompt": "もう宿は予約した？",
+        "rephrase": "泊まるところは決まった？",
+        "model": "まだだよ。明日予約するつもり。",
+        "criteria": {
+          "en": "Answer whether accommodation is arranged.",
+          "ko": "숙소 예약 여부에 답하세요.",
+          "de": "Sag, ob die Unterkunft schon gebucht ist."
+        }
+      },
+      "b": {
+        "prompt": "一人で行くの？",
+        "rephrase": "誰かと一緒に行くの？",
+        "model": "友達と二人で行くよ。",
+        "criteria": {
+          "en": "State who will accompany you.",
+          "ko": "누구와 함께 갈지 말하세요.",
+          "de": "Sag, wer mitkommt."
+        }
+      },
+      "closing": {
+        "prompt": "着いたら写真を送ってね。",
+        "rephrase": "向こうに着いたとき、写真を送ってくれる？",
+        "model": "うん、着いたら送るね。",
+        "criteria": {
+          "en": "Respond to a request for a message after arrival.",
+          "ko": "도착 후 사진 요청에 답하세요.",
+          "de": "Reagiere auf die Bitte um ein Foto nach Ankunft."
+        }
+      }
+    }
+  },
+  {
+    "id": "response-r104-07",
+    "level": "A2.2",
+    "title": {
+      "en": "Late to a meeting",
+      "ko": "약속 지각",
+      "de": "Verspätung beim Treffen"
+    },
+    "context": {
+      "en": "You are calling a friend about a delay.",
+      "ko": "친구에게 지각에 대해 전화합니다.",
+      "de": "Du rufst wegen einer Verspätung an."
+    },
+    "turns": {
+      "opening": {
+        "prompt": "今どこ？もう駅に着いた？",
+        "rephrase": "駅にはもう着いている？",
+        "model": "まだ電車の中だよ。少し遅れるかもしれない。",
+        "criteria": {
+          "en": "Explain where you are and possible lateness.",
+          "ko": "현재 위치와 지각 가능성을 말하세요.",
+          "de": "Erkläre deinen Standort und mögliche Verspätung."
+        }
+      },
+      "a": {
+        "prompt": "あとどのくらいかかりそう？",
+        "rephrase": "何分ぐらいで着く？",
+        "model": "十分ぐらいかかりそう。",
+        "criteria": {
+          "en": "Estimate arrival time rather than claim certainty.",
+          "ko": "도착까지 걸릴 시간을 추정하세요.",
+          "de": "Schätze die Ankunftszeit statt Gewissheit zu behaupten."
+        }
+      },
+      "b": {
+        "prompt": "じゃあ、カフェで待っててもいい？",
+        "rephrase": "先にカフェに入ってもいい？",
+        "model": "うん、先に入ってて。",
+        "criteria": {
+          "en": "Agree or suggest another waiting place.",
+          "ko": "동의하거나 다른 대기 장소를 제안하세요.",
+          "de": "Stimme zu oder schlage einen anderen Warteort vor."
+        }
+      },
+      "closing": {
+        "prompt": "着いたら連絡してくれる？",
+        "rephrase": "駅に着いたとき、知らせてね。",
+        "model": "分かった。着いたら連絡するね。",
+        "criteria": {
+          "en": "Confirm how you will follow up.",
+          "ko": "연락할 것을 확인하세요.",
+          "de": "Bestätige, wie du dich meldest."
+        }
+      }
+    }
+  },
+  {
+    "id": "response-r104-08",
+    "level": "A2.2",
+    "title": {
+      "en": "Lost umbrella",
+      "ko": "우산 분실",
+      "de": "Verlorener Regenschirm"
+    },
+    "context": {
+      "en": "You are speaking with railway lost-property staff.",
+      "ko": "역의 분실물 담당자와 대화합니다.",
+      "de": "Du sprichst mit dem Fundbüro am Bahnhof."
+    },
+    "turns": {
+      "opening": {
+        "prompt": "どこで何をなくされましたか。",
+        "rephrase": "何をどこに忘れましたか。",
+        "model": "電車の中に傘を忘れてしまいました。",
+        "criteria": {
+          "en": "Identify the object and likely location.",
+          "ko": "물건과 잃어버린 장소를 말하세요.",
+          "de": "Nenne Gegenstand und vermuteten Ort."
+        }
+      },
+      "a": {
+        "prompt": "何色の傘ですか。",
+        "rephrase": "傘の色は何色ですか。",
+        "model": "黒い傘です。",
+        "criteria": {
+          "en": "Describe the color clearly.",
+          "ko": "색을 분명하게 말하세요.",
+          "de": "Beschreibe die Farbe deutlich."
+        }
+      },
+      "b": {
+        "prompt": "何時ごろの電車でしたか。",
+        "rephrase": "いつ電車に乗りましたか。",
+        "model": "今朝の九時ごろです。",
+        "criteria": {
+          "en": "Give an approximate time and distinguish morning/evening.",
+          "ko": "대략적인 시각을 오전·오후와 함께 말하세요.",
+          "de": "Nenne die ungefähre Tageszeit mit Morgen oder Abend."
+        }
+      },
+      "closing": {
+        "prompt": "見つかったら連絡しますね。",
+        "rephrase": "傘が見つかればお知らせします。",
+        "model": "ありがとうございます。よろしくお願いします。",
+        "criteria": {
+          "en": "Acknowledge the next step politely.",
+          "ko": "다음 조치를 정중히 확인하세요.",
+          "de": "Bedanke dich höflich für den nächsten Schritt."
+        }
+      }
+    }
+  },
+  {
+    "id": "response-r104-09",
+    "level": "B1.1",
+    "title": {
+      "en": "University assignment",
+      "ko": "대학 과제",
+      "de": "Universitätsaufgabe"
+    },
+    "context": {
+      "en": "You are clarifying a class assignment with your teacher.",
+      "ko": "선생님께 과제 조건을 확인합니다.",
+      "de": "Du klärst eine Studienaufgabe mit deiner Lehrkraft."
+    },
+    "turns": {
+      "opening": {
+        "prompt": "レポートはもう書き終わりましたか。",
+        "rephrase": "レポートはできましたか。",
+        "model": "まだです。半分ほど書いたところです。",
+        "criteria": {
+          "en": "Describe actual progress rather than claim completion.",
+          "ko": "완료를 주장하지 말고 실제 진척을 말하세요.",
+          "de": "Beschreibe den tatsächlichen Fortschritt."
+        }
+      },
+      "a": {
+        "prompt": "金曜日までに提出できそうですか。",
+        "rephrase": "金曜日の締切に間に合いそうですか。",
+        "model": "金曜日までには提出できると思います。",
+        "criteria": {
+          "en": "Give an estimate or respectfully ask for more time.",
+          "ko": "예상 가능 여부를 말하거나 추가 시간을 정중히 요청하세요.",
+          "de": "Gib eine Einschätzung oder bitte höflich um mehr Zeit."
+        }
+      },
+      "b": {
+        "prompt": "資料について分からない点はありますか。",
+        "rephrase": "資料で困っていることはありますか。",
+        "model": "参考文献の書き方をもう少し教えていただけますか。",
+        "criteria": {
+          "en": "Ask a specific clarification politely.",
+          "ko": "구체적인 사항을 정중하게 물어보세요.",
+          "de": "Bitte höflich um eine konkrete Erläuterung."
+        }
+      },
+      "closing": {
+        "prompt": "必要ならメールしてくださいね。",
+        "rephrase": "質問があればメールで聞いてください。",
+        "model": "ありがとうございます。必要なときはご連絡します。",
+        "criteria": {
+          "en": "Acknowledge the offered support and use an appropriate register.",
+          "ko": "도움 제안에 감사하고 알맞은 문체를 사용하세요.",
+          "de": "Bedanke dich für die Hilfe in passendem Register."
+        }
+      }
+    }
+  },
+  {
+    "id": "response-r104-10",
+    "level": "B1.1",
+    "title": {
+      "en": "Returning an item",
+      "ko": "상품 반품",
+      "de": "Artikel zurückgeben"
+    },
+    "context": {
+      "en": "You are returning a defective item at a store.",
+      "ko": "가게에서 불량 상품을 반품하려 합니다.",
+      "de": "Du möchtest einen defekten Artikel zurückgeben."
+    },
+    "turns": {
+      "opening": {
+        "prompt": "どういった不具合がございましたか。",
+        "rephrase": "商品はどのような状態ですか。",
+        "model": "昨日購入したイヤホンですが、片方から音が出ないんです。",
+        "criteria": {
+          "en": "Explain purchase and specific malfunction.",
+          "ko": "구매 사실과 구체적인 불량을 설명하세요.",
+          "de": "Erkläre Kauf und konkreten Defekt."
+        }
+      },
+      "a": {
+        "prompt": "交換と返金、どちらをご希望ですか。",
+        "rephrase": "取り替えますか、それともお金をお返ししますか。",
+        "model": "交換していただけると助かります。",
+        "criteria": {
+          "en": "State your preferred solution politely.",
+          "ko": "원하는 해결책을 정중하게 말하세요.",
+          "de": "Nenne die gewünschte Lösung höflich."
+        }
+      },
+      "b": {
+        "prompt": "レシートはお持ちでしょうか。",
+        "rephrase": "購入したときのレシートはありますか。",
+        "model": "はい、こちらです。",
+        "criteria": {
+          "en": "Confirm whether you have the receipt; if not, explain.",
+          "ko": "영수증이 있는지 말하고 없으면 설명하세요.",
+          "de": "Bestätige, ob du den Beleg hast."
+        }
+      },
+      "closing": {
+        "prompt": "少々お待ちいただけますか。",
+        "rephrase": "確認しますので、少し待っていただけますか。",
+        "model": "はい、大丈夫です。よろしくお願いします。",
+        "criteria": {
+          "en": "Accept or ask approximately how long it will take.",
+          "ko": "동의하거나 예상 대기 시간을 물어보세요.",
+          "de": "Stimme zu oder frage nach der ungefähren Wartezeit."
+        }
+      }
+    }
+  },
+  {
+    "id": "response-r104-11",
+    "level": "B1.2",
+    "title": {
+      "en": "Team meeting materials",
+      "ko": "팀 회의 자료",
+      "de": "Unterlagen fürs Teammeeting"
+    },
+    "context": {
+      "en": "You are giving a progress update to a colleague.",
+      "ko": "동료에게 준비 상황을 보고합니다.",
+      "de": "Du meldest einem Kollegen den Fortschritt."
+    },
+    "turns": {
+      "opening": {
+        "prompt": "明日の会議の準備はどうなっていますか。",
+        "rephrase": "明日の会議の資料は準備できましたか。",
+        "model": "資料は用意してありますが、数字の確認がまだ終わっていません。",
+        "criteria": {
+          "en": "Distinguish what is prepared from what remains.",
+          "ko": "준비된 것과 남은 것을 구분하세요.",
+          "de": "Unterscheide erledigte und ausstehende Arbeit."
+        }
+      },
+      "a": {
+        "prompt": "確認は今日中に終わりそうですか。",
+        "rephrase": "今日のうちに数字を確認できますか。",
+        "model": "はい、夕方までには終わらせるつもりです。",
+        "criteria": {
+          "en": "Give a realistic completion estimate.",
+          "ko": "현실적인 완료 시점을 제시하세요.",
+          "de": "Gib eine realistische Fertigstellungszeit an."
+        }
+      },
+      "b": {
+        "prompt": "何か手伝えることはありますか。",
+        "rephrase": "手伝ったほうがいい作業はありますか。",
+        "model": "図表も確認していただけると助かります。",
+        "criteria": {
+          "en": "Request a specific contribution.",
+          "ko": "구체적인 도움을 요청하세요.",
+          "de": "Bitte um einen konkreten Beitrag."
+        }
+      },
+      "closing": {
+        "prompt": "では、終わったら共有してください。",
+        "rephrase": "準備ができたら資料を送ってくださいね。",
+        "model": "分かりました。確認が済み次第共有します。",
+        "criteria": {
+          "en": "Confirm the expected follow-up.",
+          "ko": "예정된 후속 조치를 확인하세요.",
+          "de": "Bestätige die vereinbarte Rückmeldung."
+        }
+      }
+    }
+  },
+  {
+    "id": "response-r104-12",
+    "level": "B1.2",
+    "title": {
+      "en": "Apartment complaint",
+      "ko": "아파트 문제 상담",
+      "de": "Wohnungsproblem"
+    },
+    "context": {
+      "en": "You are speaking to your building manager about noise.",
+      "ko": "건물 관리자에게 소음 문제를 이야기합니다.",
+      "de": "Du sprichst mit der Hausverwaltung über Lärm."
+    },
+    "turns": {
+      "opening": {
+        "prompt": "どのようなことでお困りですか。",
+        "rephrase": "どんな問題がありますか。",
+        "model": "最近、夜遅くまで上の階から大きな音が聞こえて困っています。",
+        "criteria": {
+          "en": "Explain the problem, time and effect without assuming intent.",
+          "ko": "문제·시간·영향을 설명하고 고의를 단정하지 마세요.",
+          "de": "Erkläre Problem, Zeit und Auswirkung ohne Absicht zu unterstellen."
+        }
+      },
+      "a": {
+        "prompt": "特に何時ごろがひどいですか。",
+        "rephrase": "音が一番大きいのは何時ごろですか。",
+        "model": "夜十一時から十二時の間が特にひどいです。",
+        "criteria": {
+          "en": "Give a concrete time range.",
+          "ko": "구체적인 시간대를 말하세요.",
+          "de": "Nenne eine konkrete Zeitspanne."
+        }
+      },
+      "b": {
+        "prompt": "毎日起きていることでしょうか。",
+        "rephrase": "毎晩同じように音がしますか。",
+        "model": "毎日ではありませんが、週に何度かあります。",
+        "criteria": {
+          "en": "Distinguish frequency from an absolute claim.",
+          "ko": "빈도를 말하고 절대적인 단정을 피하세요.",
+          "de": "Unterscheide Häufigkeit von absoluter Aussage."
+        }
+      },
+      "closing": {
+        "prompt": "状況を確認してからご連絡します。",
+        "rephrase": "まず調べて、また連絡しますね。",
+        "model": "ありがとうございます。ご対応よろしくお願いします。",
+        "criteria": {
+          "en": "Thank the manager and confirm that you expect a response.",
+          "ko": "관리자에게 감사하고 답변을 기다린다고 말하세요.",
+          "de": "Bedanke dich und bestätige die erwartete Rückmeldung."
+        }
+      }
+    }
+  },
+  {
+    "id": "response-r104-13",
+    "level": "B2.1",
+    "title": {
+      "en": "Schedule conflict",
+      "ko": "일정 충돌",
+      "de": "Terminkonflikt"
+    },
+    "context": {
+      "en": "You are discussing a meeting date in a professional setting.",
+      "ko": "업무상 회의 일정을 조율합니다.",
+      "de": "Du besprichst einen Sitzungstermin beruflich."
+    },
+    "turns": {
+      "opening": {
+        "prompt": "来週火曜日の午後、打ち合わせは可能でしょうか。",
+        "rephrase": "来週の火曜日の午後にお会いできますか。",
+        "model": "申し訳ありません。その日は別の予定があるため、水曜日でしたら可能です。",
+        "criteria": {
+          "en": "Decline the date and suggest a specific alternative.",
+          "ko": "일정을 정중히 거절하고 구체적인 대안을 제시하세요.",
+          "de": "Lehne den Termin ab und schlage eine konkrete Alternative vor."
+        }
+      },
+      "a": {
+        "prompt": "水曜日も午前中しか空いていないのですが、いかがでしょう。",
+        "rephrase": "水曜日の午前中ならどうでしょうか。",
+        "model": "午前中でしたら十時から参加できます。",
+        "criteria": {
+          "en": "Adjust to a new time constraint.",
+          "ko": "새로운 시간 제약에 맞춰 조율하세요.",
+          "de": "Passe dich der neuen Zeitbedingung an."
+        }
+      },
+      "b": {
+        "prompt": "オンラインでしたら火曜日でもご参加いただけますか。",
+        "rephrase": "火曜日にオンラインで参加することは可能ですか。",
+        "model": "オンラインであれば午後三時から参加できると思います。",
+        "criteria": {
+          "en": "Consider the alternative format, not just the date.",
+          "ko": "날짜뿐 아니라 참여 방식의 대안도 검토하세요.",
+          "de": "Berücksichtige das alternative Format, nicht nur das Datum."
+        }
+      },
+      "closing": {
+        "prompt": "それでは候補を確認して改めてご連絡いたします。",
+        "rephrase": "日程を確認し、またご連絡します。",
+        "model": "承知しました。ご連絡をお待ちしております。",
+        "criteria": {
+          "en": "Acknowledge that the arrangement is not final yet.",
+          "ko": "일정이 아직 확정되지 않았음을 고려해 답하세요.",
+          "de": "Bestätige, dass der Termin noch nicht endgültig feststeht."
+        }
+      }
+    }
+  },
+  {
+    "id": "response-r104-14",
+    "level": "B2.1",
+    "title": {
+      "en": "Service interruption",
+      "ko": "서비스 장애 상담",
+      "de": "Dienstunterbrechung"
+    },
+    "context": {
+      "en": "You work at a reservation desk responding to a customer.",
+      "ko": "예약 데스크에서 고객을 응대합니다.",
+      "de": "Du arbeitest am Reservierungsschalter und antwortest einem Kunden."
+    },
+    "turns": {
+      "opening": {
+        "prompt": "予約したはずなのに確認メールが届いていないんですが。",
+        "rephrase": "予約の確認メールが来ていません。",
+        "model": "ご不便をおかけして申し訳ありません。予約番号をお伺いしてもよろしいでしょうか。",
+        "criteria": {
+          "en": "Acknowledge the issue and request identification politely.",
+          "ko": "문제를 인정하고 확인에 필요한 정보를 정중히 요청하세요.",
+          "de": "Erkenne das Problem an und bitte höflich um die Buchungsnummer."
+        }
+      },
+      "a": {
+        "prompt": "予約番号も分からないのですが、どうしたらいいですか。",
+        "rephrase": "番号がない場合はどうすればいいですか。",
+        "model": "お名前とご予約の日時をお伺いできれば、お調べいたします。",
+        "criteria": {
+          "en": "Offer another way to look up the reservation.",
+          "ko": "예약을 찾을 다른 방법을 안내하세요.",
+          "de": "Biete eine alternative Suchmöglichkeit an."
+        }
+      },
+      "b": {
+        "prompt": "今日中に確認していただけますか。",
+        "rephrase": "今日中に予約が確認できますか。",
+        "model": "確認が取れ次第ご連絡いたします。現時点では完了時刻を確約できません。",
+        "criteria": {
+          "en": "Avoid guaranteeing an unconfirmed outcome.",
+          "ko": "확인되지 않은 완료 시점을 보장하지 마세요.",
+          "de": "Garantiere keinen unbestätigten Abschlusszeitpunkt."
+        }
+      },
+      "closing": {
+        "prompt": "分かりました。よろしくお願いします。",
+        "rephrase": "では、確認をお願いします。",
+        "model": "承知いたしました。確認でき次第、ご連絡いたします。",
+        "criteria": {
+          "en": "Confirm the next action in a consistent professional register.",
+          "ko": "일관된 업무 말투로 다음 조치를 확인하세요.",
+          "de": "Bestätige den nächsten Schritt im beruflichen Register."
+        }
+      }
+    }
+  },
+  {
+    "id": "response-r104-15",
+    "level": "B2.2",
+    "title": {
+      "en": "Community workshop",
+      "ko": "지역 워크숍",
+      "de": "Stadtteil-Workshop"
+    },
+    "context": {
+      "en": "You are organizing a community workshop.",
+      "ko": "지역 워크숍을 기획합니다.",
+      "de": "Du organisierst einen Stadtteil-Workshop."
+    },
+    "turns": {
+      "opening": {
+        "prompt": "参加者の日本語レベルに差がある場合、どう対応する予定ですか。",
+        "rephrase": "初心者から上級者までいるとき、課題をどう調整しますか。",
+        "model": "参加者のレベルに応じて課題を調整し、必要に応じてグループを分ける予定です。",
+        "criteria": {
+          "en": "Explain how you adapt to differing levels.",
+          "ko": "수준 차이에 어떻게 맞출지 설명하세요.",
+          "de": "Erkläre die Anpassung an unterschiedliche Niveaus."
+        }
+      },
+      "a": {
+        "prompt": "初めての方でも参加しやすい工夫はありますか。",
+        "rephrase": "初心者の参加にはどんな支援をしますか。",
+        "model": "最初に短い説明と見本を用意し、取り組みやすい課題から始めます。",
+        "criteria": {
+          "en": "Describe a concrete beginner support, not just a slogan.",
+          "ko": "막연한 구호 대신 구체적인 초보자 지원을 설명하세요.",
+          "de": "Nenne eine konkrete Anfängerhilfe statt einer Floskel."
+        }
+      },
+      "b": {
+        "prompt": "参加者から難しすぎるという意見が出たら、どうしますか。",
+        "rephrase": "課題が難しいという声があったら、どう変えますか。",
+        "model": "参加者の意見を踏まえて、課題の量や難易度を見直します。",
+        "criteria": {
+          "en": "Explain how feedback changes the plan.",
+          "ko": "의견을 어떻게 계획에 반영할지 설명하세요.",
+          "de": "Erkläre, wie Rückmeldungen den Plan ändern."
+        }
+      },
+      "closing": {
+        "prompt": "次回に向けてどんな情報を集めますか。",
+        "rephrase": "今後の改善のため何を確認しますか。",
+        "model": "アンケートに加え、実際の課題の取り組み状況も確認します。",
+        "criteria": {
+          "en": "Specify concrete evidence for improvement.",
+          "ko": "개선을 위한 구체적인 근거를 제시하세요.",
+          "de": "Nenne konkrete Anhaltspunkte zur Verbesserung."
+        }
+      }
+    }
+  },
+  {
+    "id": "response-r104-16",
+    "level": "B2.2",
+    "title": {
+      "en": "Transport proposal",
+      "ko": "교통 정책 제안",
+      "de": "Verkehrsvorschlag"
+    },
+    "context": {
+      "en": "You are discussing a proposed local transport change.",
+      "ko": "지역 교통 변경안을 논의합니다.",
+      "de": "Du diskutierst eine geplante Verkehrsänderung."
+    },
+    "turns": {
+      "opening": {
+        "prompt": "バスの本数を増やす案について、どうお考えですか。",
+        "rephrase": "バスを増便することに賛成ですか。",
+        "model": "利便性が高まるという点では賛成ですが、費用も検討すべきだと思います。",
+        "criteria": {
+          "en": "Express a qualified opinion with a concrete criterion.",
+          "ko": "구체적 기준을 들어 제한적으로 의견을 제시하세요.",
+          "de": "Äußere eine abgewogene Meinung mit einem konkreten Kriterium."
+        }
+      },
+      "a": {
+        "prompt": "費用を抑えるには、どの時間帯を優先すべきでしょうか。",
+        "rephrase": "どの時間にバスを増やすのがよいですか。",
+        "model": "混雑する朝夕の時間帯を優先してはどうでしょうか。",
+        "criteria": {
+          "en": "Suggest a priority rather than a universal solution.",
+          "ko": "보편적 해결책 대신 우선 시간대를 제안하세요.",
+          "de": "Schlage eine Priorität statt einer universellen Lösung vor."
+        }
+      },
+      "b": {
+        "prompt": "利用者の少ない地域はどうしたらよいでしょうか。",
+        "rephrase": "乗客が少ない地域にも対応できますか。",
+        "model": "予約制の小型バスなど、地域の需要に応じた方法も検討したいです。",
+        "criteria": {
+          "en": "Propose a tailored alternative.",
+          "ko": "지역에 맞춘 대안을 제시하세요.",
+          "de": "Schlage eine angepasste Alternative vor."
+        }
+      },
+      "closing": {
+        "prompt": "判断するために、どのようなデータが必要だと思いますか。",
+        "rephrase": "決めるには何を調べればよいですか。",
+        "model": "時間帯別の利用者数と運行費用を比較する必要があると思います。",
+        "criteria": {
+          "en": "Name evidence needed before deciding.",
+          "ko": "결정 전에 필요한 근거를 제시하세요.",
+          "de": "Nenne die vor der Entscheidung nötigen Daten."
+        }
+      }
+    }
+  },
+  {
+    "id": "response-r104-17",
+    "level": "C1.1",
+    "title": {
+      "en": "Research discussion",
+      "ko": "연구 토론",
+      "de": "Forschungsdiskussion"
+    },
+    "context": {
+      "en": "You are discussing the interpretation of a small academic study.",
+      "ko": "소규모 학술 연구의 해석을 논의합니다.",
+      "de": "Du diskutierst die Interpretation einer kleinen Studie."
+    },
+    "turns": {
+      "opening": {
+        "prompt": "今回の結果を全国に一般化できるとお考えですか。",
+        "rephrase": "この研究だけで全国にも同じ傾向があると言えますか。",
+        "model": "一地域の分析に過ぎないため、現段階で全国に一般化するのは早計だと考えます。",
+        "criteria": {
+          "en": "Qualify the inference based on the limited sample.",
+          "ko": "제한된 표본을 근거로 추론의 범위를 제한하세요.",
+          "de": "Schränke den Schluss anhand der begrenzten Stichprobe ein."
+        }
+      },
+      "a": {
+        "prompt": "では、追加調査では何を優先すべきでしょうか。",
+        "rephrase": "次の研究でまず何を調べる必要がありますか。",
+        "model": "異なる地域から対象者を募り、条件の違いを比較することが不可欠です。",
+        "criteria": {
+          "en": "Propose a concrete way to improve external validity.",
+          "ko": "일반화 가능성을 높이는 구체적 조사를 제안하세요.",
+          "de": "Schlage eine konkrete Verbesserung der Generalisierbarkeit vor."
+        }
+      },
+      "b": {
+        "prompt": "限界があるとしても、何らかの示唆は得られませんか。",
+        "rephrase": "結果が限定的でも役立つ知見はありますか。",
+        "model": "特定の条件下で見られた傾向としては、今後の仮説を立てる手掛かりになります。",
+        "criteria": {
+          "en": "Acknowledge narrow value without overstating conclusions.",
+          "ko": "결론을 과장하지 않고 제한적인 가치를 인정하세요.",
+          "de": "Erkenne den begrenzten Wert an, ohne Schlüsse zu übertreiben."
+        }
+      },
+      "closing": {
+        "prompt": "報告書ではどのように表現するのが適切でしょうか。",
+        "rephrase": "結論はどう書けば誤解を防げますか。",
+        "model": "調査対象と条件を明記し、一般化には追加の検証が必要であると記述します。",
+        "criteria": {
+          "en": "Describe careful reporting of limits.",
+          "ko": "한계를 신중하게 보고하는 방법을 설명하세요.",
+          "de": "Beschreibe die sorgfältige Darstellung der Grenzen."
+        }
+      }
+    }
+  },
+  {
+    "id": "response-r104-18",
+    "level": "C1.1",
+    "title": {
+      "en": "Unexpected project delay",
+      "ko": "예상 밖 프로젝트 지연",
+      "de": "Unerwarteter Projektverzug"
+    },
+    "context": {
+      "en": "You are briefing a project committee about a delay.",
+      "ko": "프로젝트 지연을 위원회에 보고합니다.",
+      "de": "Du berichtest einem Projektausschuss über eine Verzögerung."
+    },
+    "turns": {
+      "opening": {
+        "prompt": "公開日程の延期を検討しているとのことですが、その理由を説明していただけますか。",
+        "rephrase": "なぜ公開を延期する必要があるのですか。",
+        "model": "必要な安全性の確認が完了しておらず、現行の日程では十分な検証ができないためです。",
+        "criteria": {
+          "en": "Explain the specific cause without claiming an unverified result.",
+          "ko": "확인되지 않은 결과를 단정하지 말고 구체적 원인을 설명하세요.",
+          "de": "Erkläre die konkrete Ursache ohne unbelegte Behauptungen."
+        }
+      },
+      "a": {
+        "prompt": "一部の機能を先に公開することはできないでしょうか。",
+        "rephrase": "準備できた部分だけ先に出せますか。",
+        "model": "影響範囲を精査した上で、切り離せる機能に限って段階的な公開を検討します。",
+        "criteria": {
+          "en": "Offer conditional scope separation without promising availability.",
+          "ko": "가능 여부를 단정하지 말고 조건에 따른 범위 분리를 제안하세요.",
+          "de": "Biete eine bedingte Teillösung an, ohne Verfügbarkeit zu versprechen."
+        }
+      },
+      "b": {
+        "prompt": "延期による利用者への影響はどう抑えますか。",
+        "rephrase": "延期で困る利用者にはどう対応しますか。",
+        "model": "早めに代替手段と見通しをご案内し、変更が生じた場合は速やかにお知らせします。",
+        "criteria": {
+          "en": "Provide a concrete customer communication plan.",
+          "ko": "구체적인 고객 안내 방안을 제시하세요.",
+          "de": "Nenne einen konkreten Kommunikationsplan."
+        }
+      },
+      "closing": {
+        "prompt": "次の報告では何を示していただけますか。",
+        "rephrase": "次回、どんな進捗が分かりますか。",
+        "model": "残る確認項目と完了見込み、日程を見直す根拠を整理して報告いたします。",
+        "criteria": {
+          "en": "Commit to reporting evidence and remaining uncertainty.",
+          "ko": "근거와 남은 불확실성을 정리해 보고하겠다고 하세요.",
+          "de": "Sage einen Bericht über Belege und verbleibende Unsicherheit zu."
+        }
+      }
+    }
+  },
+  {
+    "id": "response-r104-19",
+    "level": "C1.2",
+    "title": {
+      "en": "Contract negotiation",
+      "ko": "계약 협의",
+      "de": "Vertragsverhandlung"
+    },
+    "context": {
+      "en": "You are negotiating delivery conditions with a business partner.",
+      "ko": "협력 업체와 납품 조건을 협상합니다.",
+      "de": "Du verhandelst Lieferbedingungen mit einem Geschäftspartner."
+    },
+    "turns": {
+      "opening": {
+        "prompt": "納品日程を一週間前倒しすることは可能でしょうか。",
+        "rephrase": "予定より一週間早く納品していただけますか。",
+        "model": "現時点では前倒しの確約はいたしかねますが、工程を再確認した上でご回答いたします。",
+        "criteria": {
+          "en": "Decline a premature commitment while offering a clear next step.",
+          "ko": "성급한 확약을 피하고 명확한 후속 조치를 제시하세요.",
+          "de": "Vermeide eine voreilige Zusage und biete einen klaren nächsten Schritt."
+        }
+      },
+      "a": {
+        "prompt": "数量を減らせば、先に一部を納品できますか。",
+        "rephrase": "初回の数量を少なくすれば早く出荷できますか。",
+        "model": "初回納品分を限定する形であれば、対応可能かどうか確認いたします。",
+        "criteria": {
+          "en": "Address the changed condition without turning it into a confirmed promise.",
+          "ko": "변경된 조건에 답하되 확정 약속으로 바꾸지 마세요.",
+          "de": "Beantworte die geänderte Bedingung ohne bestätigte Zusage."
+        }
+      },
+      "b": {
+        "prompt": "前倒しが難しい場合、代替案をご提示いただけますか。",
+        "rephrase": "早められないなら、別の方法はありますか。",
+        "model": "現行日程を維持しつつ、中間成果物を先に共有する案をご提案いたします。",
+        "criteria": {
+          "en": "Suggest a workable alternative that addresses the underlying need.",
+          "ko": "근본적인 요구를 해결할 수 있는 대안을 제안하세요.",
+          "de": "Schlage eine praktikable Alternative für das zugrunde liegende Anliegen vor."
+        }
+      },
+      "closing": {
+        "prompt": "それでは、明日の正午までにお返事いただけますか。",
+        "rephrase": "明日のお昼までに回答していただけますか。",
+        "model": "承知いたしました。明日の正午までに確認結果をご連絡いたします。",
+        "criteria": {
+          "en": "Confirm the requested decision deadline accurately.",
+          "ko": "요청된 답변 마감을 정확히 확인하세요.",
+          "de": "Bestätige die erbetene Antwortfrist präzise."
+        }
+      }
+    }
+  },
+  {
+    "id": "response-r104-20",
+    "level": "C1.2",
+    "title": {
+      "en": "Public services debate",
+      "ko": "공공 서비스 토론",
+      "de": "Debatte über öffentliche Dienste"
+    },
+    "context": {
+      "en": "You participate in a formal discussion about digital public services.",
+      "ko": "디지털 공공 서비스에 관한 공식 토론에 참여합니다.",
+      "de": "Du nimmst an einer formellen Debatte über digitale öffentliche Dienste teil."
+    },
+    "turns": {
+      "opening": {
+        "prompt": "行政手続きの全面的なオンライン化について、どう評価されますか。",
+        "rephrase": "行政手続きのすべてをオンラインにする案をどう考えますか。",
+        "model": "利便性の向上は評価できますが、情報格差が広がる懸念も否めず、対面窓口を残すべきだと考えます。",
+        "criteria": {
+          "en": "Concede benefits, identify a risk and make a defensible recommendation.",
+          "ko": "장점을 인정하고 위험과 타당한 권고를 제시하세요.",
+          "de": "Erkenne Vorteile an, benenne ein Risiko und empfehle eine begründete Lösung."
+        }
+      },
+      "a": {
+        "prompt": "対面窓口を維持する費用については、どのようにお考えですか。",
+        "rephrase": "対面サービスの費用がかかる点はどうしますか。",
+        "model": "費用は重要ですが、利用機会の公平性という観点から、需要に応じて配置を見直すことが望ましいと考えます。",
+        "criteria": {
+          "en": "Address the cost objection while preserving accessibility.",
+          "ko": "접근성을 지키면서 비용 반론에 대응하세요.",
+          "de": "Beantworte den Kosteneinwand unter Erhalt der Zugänglichkeit."
+        }
+      },
+      "b": {
+        "prompt": "支援が必要な方に情報を届けるには何が必要でしょうか。",
+        "rephrase": "オンラインが苦手な人にどう知らせればよいですか。",
+        "model": "紙媒体や電話による案内も継続し、地域の相談窓口と連携した支援体制を整えることが不可欠です。",
+        "criteria": {
+          "en": "Offer a concrete inclusive communication plan.",
+          "ko": "포용적인 구체적 정보 전달 방안을 제시하세요.",
+          "de": "Nenne einen konkreten inklusiven Kommunikationsplan."
+        }
+      },
+      "closing": {
+        "prompt": "施策の効果はどのように評価すべきでしょうか。",
+        "rephrase": "導入後に何を調べれば効果が分かりますか。",
+        "model": "利用件数に加え、手続きを完了できなかった人の理由も把握し、年代や利用環境ごとに検証すべきです。",
+        "criteria": {
+          "en": "Choose measures that capture exclusion as well as participation.",
+          "ko": "참여뿐 아니라 배제도 파악할 지표를 제안하세요.",
+          "de": "Wähle Kennzahlen, die Ausschluss ebenso wie Teilnahme erfassen."
+        }
+      }
+    }
+  }
+]

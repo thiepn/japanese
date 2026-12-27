@@ -373,7 +373,7 @@ export function trapFocusInContainer(container: HTMLElement | null, event: Keybo
 /**
  * Serializable browser history state for coherent Back/Forward navigation across Bunshō views.
  */
-export type HistoryPracticeTab = 'sentences' | 'grammar' | 'application' | 'mixed' | 'listening' | 'forge' | 'speaking' | 'register';
+export type HistoryPracticeTab = 'sentences' | 'grammar' | 'application' | 'mixed' | 'listening' | 'forge' | 'speaking' | 'register' | 'listenrespond';
 
 export interface AppHistorySnapshot {
   screen: AppScreenId;
@@ -389,7 +389,7 @@ export interface AppHistorySnapshot {
 
 export function mapPracticeTabToSubView(tab: HistoryPracticeTab): PracticeSubView {
   if (tab === 'mixed') return 'mixed';
-  if (tab === 'application' || tab === 'speaking' || tab === 'register') return 'dialogue_speaking';
+  if (tab === 'application' || tab === 'speaking' || tab === 'register' || tab === 'listenrespond') return 'dialogue_speaking';
   if (tab === 'grammar' || tab === 'forge') return 'grammar_app';
   return 'hub';
 }
@@ -403,7 +403,8 @@ export function resolvePracticeTabFromHistory(snap: AppHistorySnapshot): History
     snap.practiceTab === 'listening' ||
     snap.practiceTab === 'forge' ||
     snap.practiceTab === 'speaking' ||
-    snap.practiceTab === 'register'
+    snap.practiceTab === 'register' ||
+    snap.practiceTab === 'listenrespond'
   ) {
     return snap.practiceTab;
   }

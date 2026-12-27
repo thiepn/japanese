@@ -261,6 +261,8 @@ export interface PracticeActivityRecord {
     | 'interactive_dialogue'
     | 'speaking_rehearsal'
     | 'register_choice'
+    | 'listen_response'
+    | 'spontaneous_rehearsal'
     | 'mixed_retrieval'
     | 'reading_production'
     | 'reading_evidence'
