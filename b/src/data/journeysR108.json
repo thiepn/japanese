@@ -1,0 +1,1152 @@
+[
+  {
+    "id": "journey-r108-01",
+    "level": "A1.1",
+    "title": {
+      "en": "At the café",
+      "ko": "카페에서",
+      "de": "Im Café"
+    },
+    "context": {
+      "en": "Read the menu, listen to the clerk, then order.",
+      "ko": "메뉴를 읽고 점원의 말을 들은 뒤 주문하세요.",
+      "de": "Lies die Speisekarte, höre dem Personal zu und bestelle."
+    },
+    "reading": {
+      "text": "メニュー：コーヒー 三百円／紅茶 二百五十円／水 無料。",
+      "question": {
+        "en": "How much is tea?",
+        "ko": "홍차는 얼마인가요?",
+        "de": "Wie viel kostet Tee?"
+      },
+      "options": [
+        {
+          "en": "250 yen",
+          "ko": "250엔",
+          "de": "250 Yen"
+        },
+        {
+          "en": "300 yen",
+          "ko": "300엔",
+          "de": "300 Yen"
+        },
+        {
+          "en": "Free",
+          "ko": "무료",
+          "de": "Kostenlos"
+        }
+      ]
+    },
+    "listening": {
+      "text": "いらっしゃいませ。今日はコーヒーがありません。紅茶と水があります。",
+      "question": {
+        "en": "What is unavailable today?",
+        "ko": "오늘 없는 것은 무엇인가요?",
+        "de": "Was gibt es heute nicht?"
+      },
+      "options": [
+        {
+          "en": "Coffee",
+          "ko": "커피",
+          "de": "Kaffee"
+        },
+        {
+          "en": "Tea",
+          "ko": "홍차",
+          "de": "Tee"
+        },
+        {
+          "en": "Water",
+          "ko": "물",
+          "de": "Wasser"
+        }
+      ]
+    },
+    "vocabulary": {
+      "text": "水は［　］です。",
+      "options": [
+        {
+          "en": "無料",
+          "ko": "無料",
+          "de": "無料"
+        },
+        {
+          "en": "有名",
+          "ko": "有名",
+          "de": "有名"
+        },
+        {
+          "en": "遠い",
+          "ko": "遠い",
+          "de": "遠い"
+        }
+      ],
+      "explanation": {
+        "en": "無料 means free of charge.",
+        "ko": "無料는 무료입니다.",
+        "de": "無料 bedeutet kostenlos."
+      }
+    },
+    "writing": {
+      "prompt": {
+        "en": "Write a short order for tea and water.",
+        "ko": "홍차와 물을 주문하는 짧은 문장을 쓰세요.",
+        "de": "Schreibe eine kurze Bestellung für Tee und Wasser."
+      },
+      "model": "紅茶と水をください。",
+      "criteria": {
+        "en": "Name both available items; use a polite request.",
+        "ko": "가능한 두 메뉴를 말하고 정중하게 요청하세요.",
+        "de": "Nenne beide verfügbaren Getränke und bitte höflich."
+      }
+    },
+    "speaking": {
+      "prompt": {
+        "en": "The clerk asks what you would like. Answer aloud, requesting tea only.",
+        "ko": "점원이 무엇을 드릴지 묻습니다. 홍차만 말로 주문하세요.",
+        "de": "Das Personal fragt nach deiner Bestellung. Bitte mündlich nur um Tee."
+      },
+      "model": "紅茶をください。",
+      "criteria": {
+        "en": "Request tea, not unavailable coffee.",
+        "ko": "홍차를 요청하고 없는 커피는 주문하지 마세요.",
+        "de": "Bitte um Tee, nicht um den nicht verfügbaren Kaffee."
+      }
+    }
+  },
+  {
+    "id": "journey-r108-02",
+    "level": "A1.2",
+    "title": {
+      "en": "Weekend plans",
+      "ko": "주말 약속",
+      "de": "Wochenendpläne"
+    },
+    "context": {
+      "en": "Read a museum notice, listen to a friend and arrange a visit.",
+      "ko": "박물관 안내문을 읽고 친구의 말을 들어 방문 약속을 잡으세요.",
+      "de": "Lies einen Museumshinweis, höre einem Freund zu und verabrede einen Besuch."
+    },
+    "reading": {
+      "text": "市立博物館：土曜日は午前十時から午後五時まで。日曜日は休みです。",
+      "question": {
+        "en": "Which day can you visit?",
+        "ko": "어느 날에 방문할 수 있나요?",
+        "de": "An welchem Tag kannst du das Museum besuchen?"
+      },
+      "options": [
+        {
+          "en": "Saturday",
+          "ko": "토요일",
+          "de": "Samstag"
+        },
+        {
+          "en": "Sunday",
+          "ko": "일요일",
+          "de": "Sonntag"
+        },
+        {
+          "en": "Both days",
+          "ko": "두 날 모두",
+          "de": "Beide Tage"
+        }
+      ]
+    },
+    "listening": {
+      "text": "土曜日の朝は仕事があります。午後二時なら大丈夫です。",
+      "question": {
+        "en": "When is your friend free?",
+        "ko": "친구는 언제 시간이 있나요?",
+        "de": "Wann hat dein Freund Zeit?"
+      },
+      "options": [
+        {
+          "en": "Saturday at two in the afternoon",
+          "ko": "토요일 오후 2시",
+          "de": "Samstag um 14 Uhr"
+        },
+        {
+          "en": "Saturday morning",
+          "ko": "토요일 오전",
+          "de": "Samstagvormittag"
+        },
+        {
+          "en": "Sunday evening",
+          "ko": "일요일 저녁",
+          "de": "Sonntagabend"
+        }
+      ]
+    },
+    "vocabulary": {
+      "text": "午後二時に博物館の前で［　］ましょう。",
+      "options": [
+        {
+          "en": "会い",
+          "ko": "会い",
+          "de": "会い"
+        },
+        {
+          "en": "帰り",
+          "ko": "帰り",
+          "de": "帰り"
+        },
+        {
+          "en": "閉まり",
+          "ko": "閉まり",
+          "de": "閉まり"
+        }
+      ],
+      "explanation": {
+        "en": "会いましょう invites someone to meet.",
+        "ko": "会いましょう는 만나자는 제안입니다.",
+        "de": "会いましょう ist eine Einladung, sich zu treffen."
+      }
+    },
+    "writing": {
+      "prompt": {
+        "en": "Text your friend to suggest Saturday at 2 pm in front of the museum.",
+        "ko": "친구에게 토요일 오후 2시에 박물관 앞에서 만나자고 메시지를 쓰세요.",
+        "de": "Schlage per Nachricht Samstag um 14 Uhr vor dem Museum vor."
+      },
+      "model": "土曜日の午後二時に博物館の前で会いましょう。",
+      "criteria": {
+        "en": "Include day, time and place.",
+        "ko": "요일·시간·장소를 포함하세요.",
+        "de": "Nenne Tag, Uhrzeit und Ort."
+      }
+    },
+    "speaking": {
+      "prompt": {
+        "en": "Say why Sunday does not work, and suggest Saturday instead.",
+        "ko": "일요일이 왜 안 되는지 말하고 토요일을 제안하세요.",
+        "de": "Sage, warum Sonntag nicht geht, und schlage Samstag vor."
+      },
+      "model": "日曜日は博物館が休みですから、土曜日に行きましょう。",
+      "criteria": {
+        "en": "Give a reason and an alternative.",
+        "ko": "이유와 대안을 말하세요.",
+        "de": "Nenne einen Grund und eine Alternative."
+      }
+    }
+  },
+  {
+    "id": "journey-r108-03",
+    "level": "A2.1",
+    "title": {
+      "en": "Library equipment",
+      "ko": "도서관 이용",
+      "de": "Bibliotheksausstattung"
+    },
+    "context": {
+      "en": "You want to use a laptop at the library.",
+      "ko": "도서관에서 노트북을 사용하려 합니다.",
+      "de": "Du möchtest in der Bibliothek einen Laptop benutzen."
+    },
+    "reading": {
+      "text": "二階の自習室ではパソコンが使えます。一階の読書室ではパソコンを使わないでください。",
+      "question": {
+        "en": "Where may you use the computer?",
+        "ko": "어디에서 컴퓨터를 사용할 수 있나요?",
+        "de": "Wo darfst du einen Computer benutzen?"
+      },
+      "options": [
+        {
+          "en": "Second-floor study room",
+          "ko": "2층 자습실",
+          "de": "Lernraum im zweiten Stock"
+        },
+        {
+          "en": "First-floor reading room",
+          "ko": "1층 열람실",
+          "de": "Lesesaal im ersten Stock"
+        },
+        {
+          "en": "Everywhere",
+          "ko": "어디서나",
+          "de": "Überall"
+        }
+      ]
+    },
+    "listening": {
+      "text": "自習室は今、満席です。三十分後に席が空く予定です。",
+      "question": {
+        "en": "What did the staff member say?",
+        "ko": "직원이 뭐라고 했나요?",
+        "de": "Was sagte das Personal?"
+      },
+      "options": [
+        {
+          "en": "A seat should become available in 30 minutes",
+          "ko": "30분 후 자리가 날 예정",
+          "de": "In 30 Minuten soll ein Platz frei werden"
+        },
+        {
+          "en": "The room closes in 30 minutes",
+          "ko": "30분 후 방이 닫힘",
+          "de": "Der Raum schließt in 30 Minuten"
+        },
+        {
+          "en": "There are many empty seats now",
+          "ko": "현재 빈자리가 많음",
+          "de": "Jetzt sind viele Plätze frei"
+        }
+      ]
+    },
+    "vocabulary": {
+      "text": "今は［　］なので、少し待ちます。",
+      "options": [
+        {
+          "en": "満席",
+          "ko": "満席",
+          "de": "満席"
+        },
+        {
+          "en": "予約",
+          "ko": "予約",
+          "de": "予約"
+        },
+        {
+          "en": "無料",
+          "ko": "無料",
+          "de": "無料"
+        }
+      ],
+      "explanation": {
+        "en": "満席 means all seats are occupied.",
+        "ko": "満席은 자리가 모두 찼다는 뜻입니다.",
+        "de": "満席 bedeutet vollständig besetzt."
+      }
+    },
+    "writing": {
+      "prompt": {
+        "en": "Write a message saying you will wait 30 minutes and study upstairs.",
+        "ko": "30분 기다렸다가 2층에서 공부할 거라고 메시지를 쓰세요.",
+        "de": "Schreibe, dass du 30 Minuten wartest und oben lernst."
+      },
+      "model": "三十分待ってから、二階の自習室で勉強するつもりです。",
+      "criteria": {
+        "en": "Mention both waiting and the study plan.",
+        "ko": "기다림과 공부 계획을 함께 표현하세요.",
+        "de": "Nenne sowohl Wartezeit als auch Lernplan."
+      }
+    },
+    "speaking": {
+      "prompt": {
+        "en": "Ask the staff politely whether you may wait here.",
+        "ko": "직원에게 여기서 기다려도 되는지 정중하게 물으세요.",
+        "de": "Frage höflich, ob du hier warten darfst."
+      },
+      "model": "ここで待ってもいいですか。",
+      "criteria": {
+        "en": "Ask permission, not whether the staff will wait.",
+        "ko": "자신이 기다려도 되는지 허락을 구하세요.",
+        "de": "Bitte um die eigene Erlaubnis, nicht darum, dass das Personal wartet."
+      }
+    }
+  },
+  {
+    "id": "journey-r108-04",
+    "level": "A2.2",
+    "title": {
+      "en": "Train disruption",
+      "ko": "전철 운행 장애",
+      "de": "Zugstörung"
+    },
+    "context": {
+      "en": "You need to get to a station despite a disruption.",
+      "ko": "운행 장애에도 역에 도착해야 합니다.",
+      "de": "Du musst trotz einer Störung zum Bahnhof gelangen."
+    },
+    "reading": {
+      "text": "お知らせ：工事のため、駅行きのバスは午後一時まで運休します。駅へは地下鉄をご利用ください。",
+      "question": {
+        "en": "What alternative is recommended?",
+        "ko": "어떤 대체 교통수단을 권하나요?",
+        "de": "Welche Alternative wird empfohlen?"
+      },
+      "options": [
+        {
+          "en": "Subway",
+          "ko": "지하철",
+          "de": "U-Bahn"
+        },
+        {
+          "en": "Taxi only",
+          "ko": "택시만",
+          "de": "Nur Taxi"
+        },
+        {
+          "en": "The suspended bus",
+          "ko": "운휴 버스",
+          "de": "Der ausgesetzte Bus"
+        }
+      ]
+    },
+    "listening": {
+      "text": "地下鉄の入口は次の交差点を右に曲がるとあります。地下鉄なら駅まで十分ぐらいです。",
+      "question": {
+        "en": "How long does it take to the station by subway according to the speaker?",
+        "ko": "말한 사람에 따르면 역까지 약 얼마나 걸리나요?",
+        "de": "Wie lange dauert es laut Sprecher ungefähr zum Bahnhof?"
+      },
+      "options": [
+        {
+          "en": "Ten minutes",
+          "ko": "10분",
+          "de": "Zehn Minuten"
+        },
+        {
+          "en": "Thirty minutes",
+          "ko": "30분",
+          "de": "Dreißig Minuten"
+        },
+        {
+          "en": "One hour",
+          "ko": "한 시간",
+          "de": "Eine Stunde"
+        }
+      ]
+    },
+    "vocabulary": {
+      "text": "工事のため、バスが［　］しています。",
+      "options": [
+        {
+          "en": "運休",
+          "ko": "運休",
+          "de": "運休"
+        },
+        {
+          "en": "到着",
+          "ko": "到着",
+          "de": "到着"
+        },
+        {
+          "en": "予約",
+          "ko": "予約",
+          "de": "予約"
+        }
+      ],
+      "explanation": {
+        "en": "運休 means a service is suspended.",
+        "ko": "運休는 운행 중단입니다.",
+        "de": "運休 bedeutet Ausfall des Verkehrs."
+      }
+    },
+    "writing": {
+      "prompt": {
+        "en": "Tell a friend why you will use the subway instead of the bus.",
+        "ko": "왜 버스 대신 지하철을 탈지 친구에게 설명하세요.",
+        "de": "Erkläre einem Freund, warum du die U-Bahn statt des Busses nimmst."
+      },
+      "model": "バスが運休しているので、地下鉄で駅に行きます。",
+      "criteria": {
+        "en": "Explain the cause and the new route.",
+        "ko": "이유와 새 경로를 설명하세요.",
+        "de": "Erkläre Ursache und neue Route."
+      }
+    },
+    "speaking": {
+      "prompt": {
+        "en": "Ask someone to confirm whether the subway entrance is on the right.",
+        "ko": "지하철 입구가 오른쪽에 있는지 확인해 달라고 물으세요.",
+        "de": "Frage nach, ob der U-Bahn-Eingang rechts liegt."
+      },
+      "model": "すみません、地下鉄の入口は右にありますか。",
+      "criteria": {
+        "en": "Confirm direction politely.",
+        "ko": "정중하게 방향을 확인하세요.",
+        "de": "Bestätige höflich die Richtung."
+      }
+    }
+  },
+  {
+    "id": "journey-r108-05",
+    "level": "B1.1",
+    "title": {
+      "en": "Borrowed projector",
+      "ko": "프로젝터 대여",
+      "de": "Geliehener Projektor"
+    },
+    "context": {
+      "en": "Arrange equipment for a university presentation.",
+      "ko": "대학 발표에 필요한 장비를 준비하세요.",
+      "de": "Organisiere Geräte für eine Universitätspräsentation."
+    },
+    "reading": {
+      "text": "機材貸出：プロジェクターの貸出は予約制です。使用日の前日までに申し込んでください。返却は当日の十七時までです。",
+      "question": {
+        "en": "When must the application be made?",
+        "ko": "언제까지 신청해야 하나요?",
+        "de": "Bis wann muss die Anfrage gestellt werden?"
+      },
+      "options": [
+        {
+          "en": "The day before use",
+          "ko": "사용 전날까지",
+          "de": "Bis zum Vortag"
+        },
+        {
+          "en": "By 17:00 on the day",
+          "ko": "당일 17시까지",
+          "de": "Bis 17 Uhr am selben Tag"
+        },
+        {
+          "en": "After the presentation",
+          "ko": "발표 후",
+          "de": "Nach der Präsentation"
+        }
+      ]
+    },
+    "listening": {
+      "text": "明日の午後は空いています。ただ、返却が遅れそうなら、早めに連絡してください。",
+      "question": {
+        "en": "What should you do if return may be late?",
+        "ko": "반납이 늦을 것 같으면 어떻게 해야 하나요?",
+        "de": "Was sollst du tun, wenn die Rückgabe verspätet sein könnte?"
+      },
+      "options": [
+        {
+          "en": "Contact staff early",
+          "ko": "미리 연락",
+          "de": "Frühzeitig Bescheid geben"
+        },
+        {
+          "en": "Keep it overnight automatically",
+          "ko": "자동으로 밤새 보관",
+          "de": "Automatisch über Nacht behalten"
+        },
+        {
+          "en": "Cancel the presentation",
+          "ko": "발표 취소",
+          "de": "Präsentation absagen"
+        }
+      ]
+    },
+    "vocabulary": {
+      "text": "機材は当日の十七時までに［　］してください。",
+      "options": [
+        {
+          "en": "返却",
+          "ko": "返却",
+          "de": "返却"
+        },
+        {
+          "en": "提出",
+          "ko": "提出",
+          "de": "提出"
+        },
+        {
+          "en": "延期",
+          "ko": "延期",
+          "de": "延期"
+        }
+      ],
+      "explanation": {
+        "en": "返却 means returning a borrowed object.",
+        "ko": "返却는 빌린 물건을 반납하는 것입니다.",
+        "de": "返却 bedeutet eine geliehene Sache zurückzugeben."
+      }
+    },
+    "writing": {
+      "prompt": {
+        "en": "Write a reservation request for tomorrow afternoon and promise to return it before 5 pm.",
+        "ko": "내일 오후 대여를 요청하고 17시 전에 반납하겠다는 글을 쓰세요.",
+        "de": "Bitte schriftlich um Ausleihe morgen Nachmittag und sage die Rückgabe vor 17 Uhr zu."
+      },
+      "model": "明日の午後、プロジェクターをお借りしたいです。十七時までに返却します。",
+      "criteria": {
+        "en": "Give the time, equipment and return commitment.",
+        "ko": "시간·장비·반납 약속을 포함하세요.",
+        "de": "Nenne Zeit, Gerät und Rückgabezusage."
+      }
+    },
+    "speaking": {
+      "prompt": {
+        "en": "Say you will contact them in advance if your presentation runs over.",
+        "ko": "발표가 길어지면 미리 연락하겠다고 말하세요.",
+        "de": "Sage, dass du vorab Bescheid gibst, wenn die Präsentation länger dauert."
+      },
+      "model": "発表が長引きそうなら、早めに連絡します。",
+      "criteria": {
+        "en": "Use a conditional and a concrete action.",
+        "ko": "조건과 구체적인 행동을 포함하세요.",
+        "de": "Verwende eine Bedingung und eine konkrete Handlung."
+      }
+    }
+  },
+  {
+    "id": "journey-r108-06",
+    "level": "B1.2",
+    "title": {
+      "en": "Apartment repair",
+      "ko": "아파트 수리",
+      "de": "Wohnungsreparatur"
+    },
+    "context": {
+      "en": "Coordinate a repair without confusing the problem and the arrangement.",
+      "ko": "문제와 수리 일정을 구분해 조정하세요.",
+      "de": "Koordiniere eine Reparatur und unterscheide Problem und Vereinbarung."
+    },
+    "reading": {
+      "text": "管理会社からのお知らせ：水漏れの修理は平日の午前中に行います。立ち会いが難しい場合は、事前に管理会社へ連絡してください。",
+      "question": {
+        "en": "When are repairs carried out?",
+        "ko": "수리는 언제 이루어지나요?",
+        "de": "Wann finden Reparaturen statt?"
+      },
+      "options": [
+        {
+          "en": "Weekday mornings",
+          "ko": "평일 오전",
+          "de": "Werktags vormittags"
+        },
+        {
+          "en": "Weekend evenings",
+          "ko": "주말 저녁",
+          "de": "Wochenendabends"
+        },
+        {
+          "en": "Every night",
+          "ko": "매일 밤",
+          "de": "Jede Nacht"
+        }
+      ]
+    },
+    "listening": {
+      "text": "水曜日の午前十時なら担当者が伺えます。作業には一時間ほどかかる見込みです。",
+      "question": {
+        "en": "When can the repair person come?",
+        "ko": "수리 담당자가 언제 올 수 있나요?",
+        "de": "Wann kann die zuständige Person kommen?"
+      },
+      "options": [
+        {
+          "en": "Wednesday at 10 am",
+          "ko": "수요일 오전 10시",
+          "de": "Mittwoch um 10 Uhr"
+        },
+        {
+          "en": "Wednesday at 1 pm",
+          "ko": "수요일 오후 1시",
+          "de": "Mittwoch um 13 Uhr"
+        },
+        {
+          "en": "Thursday morning",
+          "ko": "목요일 오전",
+          "de": "Donnerstagvormittag"
+        }
+      ]
+    },
+    "vocabulary": {
+      "text": "水漏れの修理には［　］一時間かかるそうです。",
+      "options": [
+        {
+          "en": "およそ",
+          "ko": "およそ",
+          "de": "およそ"
+        },
+        {
+          "en": "たとえ",
+          "ko": "たとえ",
+          "de": "たとえ"
+        },
+        {
+          "en": "せっかく",
+          "ko": "せっかく",
+          "de": "せっかく"
+        }
+      ],
+      "explanation": {
+        "en": "およそ marks an approximate amount.",
+        "ko": "およそ는 대략적인 양을 나타냅니다.",
+        "de": "およそ kennzeichnet einen ungefähren Wert."
+      }
+    },
+    "writing": {
+      "prompt": {
+        "en": "Confirm the Wednesday appointment but explain that you must leave at 11:30.",
+        "ko": "수요일 약속을 확인하고 11시 30분에는 나가야 한다고 설명하세요.",
+        "de": "Bestätige den Mittwochstermin und erkläre, dass du um 11:30 Uhr gehen musst."
+      },
+      "model": "水曜日の十時でお願いします。ただ、十一時半には出かけなければなりません。",
+      "criteria": {
+        "en": "Confirm time and state the constraint clearly.",
+        "ko": "시간을 확인하고 제약을 명확히 말하세요.",
+        "de": "Bestätige den Zeitpunkt und erläutere die Einschränkung."
+      }
+    },
+    "speaking": {
+      "prompt": {
+        "en": "Explain the repair arrangement to a roommate, including estimated duration.",
+        "ko": "동거인에게 수리 일정과 예상 시간을 설명하세요.",
+        "de": "Erkläre deiner Mitbewohnerin den Reparaturtermin einschließlich der erwarteten Dauer."
+      },
+      "model": "水曜日の十時に修理に来ることになっていて、一時間ほどかかるそうです。",
+      "criteria": {
+        "en": "Report the arrangement and approximate duration.",
+        "ko": "정해진 일정과 대략적인 소요 시간을 전달하세요.",
+        "de": "Berichte die Vereinbarung und die ungefähre Dauer."
+      }
+    }
+  },
+  {
+    "id": "journey-r108-07",
+    "level": "B2.1",
+    "title": {
+      "en": "Event cancellation",
+      "ko": "행사 취소",
+      "de": "Veranstaltungsausfall"
+    },
+    "context": {
+      "en": "Communicate a decision under uncertain weather conditions.",
+      "ko": "불확실한 날씨 속에서 결정 내용을 전달하세요.",
+      "de": "Kommuniziere eine Entscheidung bei unsicherer Wetterlage."
+    },
+    "reading": {
+      "text": "主催者通知：荒天が予想されるため、屋外会場の使用は中止します。代替の屋内会場は定員が半分となります。参加者には明日正午までにご案内します。",
+      "question": {
+        "en": "What has definitely been cancelled?",
+        "ko": "확실히 취소된 것은 무엇인가요?",
+        "de": "Was wurde definitiv abgesagt?"
+      },
+      "options": [
+        {
+          "en": "Use of the outdoor venue",
+          "ko": "야외 장소 사용",
+          "de": "Nutzung des Außenbereichs"
+        },
+        {
+          "en": "The entire event",
+          "ko": "행사 전체",
+          "de": "Die gesamte Veranstaltung"
+        },
+        {
+          "en": "All future events",
+          "ko": "앞으로의 모든 행사",
+          "de": "Alle künftigen Veranstaltungen"
+        }
+      ]
+    },
+    "listening": {
+      "text": "屋内で実施する場合は、事前登録者を優先しましょう。ただし、参加費の返金方法も用意する必要があります。",
+      "question": {
+        "en": "Who should be prioritized if the event moves indoors?",
+        "ko": "실내 개최 시 누구를 우선해야 하나요?",
+        "de": "Wer soll bei Durchführung innen Vorrang haben?"
+      },
+      "options": [
+        {
+          "en": "Pre-registered participants",
+          "ko": "사전 등록자",
+          "de": "Vorab angemeldete Teilnehmende"
+        },
+        {
+          "en": "Walk-in visitors",
+          "ko": "현장 방문객",
+          "de": "Spontane Besucher"
+        },
+        {
+          "en": "Staff family members",
+          "ko": "직원 가족",
+          "de": "Familien der Mitarbeitenden"
+        }
+      ]
+    },
+    "vocabulary": {
+      "text": "屋内会場は定員が少ないため、人数を［　］せざるを得ない。",
+      "options": [
+        {
+          "en": "制限",
+          "ko": "制限",
+          "de": "制限"
+        },
+        {
+          "en": "拡大",
+          "ko": "拡大",
+          "de": "拡大"
+        },
+        {
+          "en": "撤回",
+          "ko": "撤回",
+          "de": "撤回"
+        }
+      ],
+      "explanation": {
+        "en": "制限する means impose a limit.",
+        "ko": "制限する는 제한하다입니다.",
+        "de": "制限する bedeutet begrenzen."
+      }
+    },
+    "writing": {
+      "prompt": {
+        "en": "Draft a participant notice: outdoor venue cancelled, indoor option limited, final information by noon tomorrow.",
+        "ko": "야외 취소, 제한된 실내 대안, 내일 정오까지 안내한다는 공지를 쓰세요.",
+        "de": "Verfasse eine Mitteilung: Außenbereich abgesagt, Innenoption begrenzt, endgültige Information morgen Mittag."
+      },
+      "model": "荒天が予想されるため、屋外会場の使用を中止いたします。屋内会場は定員が限られており、詳細は明日の正午までにご案内します。",
+      "criteria": {
+        "en": "Distinguish confirmed facts from provisional plans.",
+        "ko": "확정 사실과 잠정 계획을 구별하세요.",
+        "de": "Trenne bestätigte Fakten von vorläufigen Plänen."
+      }
+    },
+    "speaking": {
+      "prompt": {
+        "en": "Tell the organizers why simply admitting everyone indoors is not possible.",
+        "ko": "모두를 실내에 입장시키기 어려운 이유를 주최자에게 말하세요.",
+        "de": "Erkläre, warum nicht alle nach innen eingelassen werden können."
+      },
+      "model": "屋内会場の定員は半分なので、参加者数を制限せざるを得ないと思います。",
+      "criteria": {
+        "en": "State the capacity constraint and unavoidable consequence.",
+        "ko": "정원 제약과 불가피한 결과를 말하세요.",
+        "de": "Nenne Kapazitätsgrenze und unvermeidbare Folge."
+      }
+    }
+  },
+  {
+    "id": "journey-r108-08",
+    "level": "B2.2",
+    "title": {
+      "en": "Client delivery delay",
+      "ko": "고객 납품 지연",
+      "de": "Lieferverzögerung"
+    },
+    "context": {
+      "en": "Read an internal update and communicate professionally with a customer.",
+      "ko": "내부 공지를 읽고 고객에게 정중하게 전달하세요.",
+      "de": "Lies eine interne Meldung und kommuniziere professionell mit dem Kunden."
+    },
+    "reading": {
+      "text": "生産部連絡：部品の入荷が遅れています。納品は予定より二日遅れる見込みです。正確な発送日は明日確定します。",
+      "question": {
+        "en": "What is known about shipping?",
+        "ko": "배송에 대해 무엇이 확인되었나요?",
+        "de": "Was ist über den Versand bekannt?"
+      },
+      "options": [
+        {
+          "en": "Two-day estimated delay; exact day tomorrow",
+          "ko": "예상 2일 지연, 정확한 날짜는 내일",
+          "de": "Etwa zwei Tage später; genauer Termin morgen"
+        },
+        {
+          "en": "No delay",
+          "ko": "지연 없음",
+          "de": "Keine Verzögerung"
+        },
+        {
+          "en": "Exact date already fixed",
+          "ko": "정확한 날짜 확정됨",
+          "de": "Genauer Termin steht fest"
+        }
+      ]
+    },
+    "listening": {
+      "text": "お客様から連絡が入りました。急ぎの分だけ先に送れないか、確認してほしいそうです。",
+      "question": {
+        "en": "What is the customer asking?",
+        "ko": "고객이 요청하는 것은 무엇인가요?",
+        "de": "Was bittet der Kunde?"
+      },
+      "options": [
+        {
+          "en": "Check whether the urgent portion can ship first",
+          "ko": "급한 물량만 먼저 보낼 수 있는지 확인",
+          "de": "Prüfen, ob der dringende Teil zuerst versandt werden kann"
+        },
+        {
+          "en": "Cancel the order",
+          "ko": "주문 취소",
+          "de": "Bestellung stornieren"
+        },
+        {
+          "en": "Increase the quantity",
+          "ko": "수량 증가",
+          "de": "Menge erhöhen"
+        }
+      ]
+    },
+    "vocabulary": {
+      "text": "発送日が［　］し次第、ご連絡いたします。",
+      "options": [
+        {
+          "en": "確定",
+          "ko": "確定",
+          "de": "確定"
+        },
+        {
+          "en": "否定",
+          "ko": "否定",
+          "de": "否定"
+        },
+        {
+          "en": "廃止",
+          "ko": "廃止",
+          "de": "廃止"
+        }
+      ],
+      "explanation": {
+        "en": "確定 means become definitive.",
+        "ko": "確定은 확정되다입니다.",
+        "de": "確定 bedeutet verbindlich festlegen."
+      }
+    },
+    "writing": {
+      "prompt": {
+        "en": "Draft a courteous message acknowledging the request and promising to check partial shipment and confirm tomorrow.",
+        "ko": "요청을 확인하고 일부 선배송 가능 여부 및 내일 일정 확정을 안내하는 정중한 메시지를 쓰세요.",
+        "de": "Bestätige die Anfrage höflich, versprich die Prüfung einer Teillieferung und eine Rückmeldung morgen."
+      },
+      "model": "ご連絡ありがとうございます。お急ぎの分を先に発送できるか確認いたします。明日、発送日が確定し次第、ご連絡いたします。",
+      "criteria": {
+        "en": "Acknowledge the request without promising an unconfirmed shipment.",
+        "ko": "미확정 배송을 약속하지 않고 요청을 확인하세요.",
+        "de": "Bestätige die Anfrage, ohne unbestätigten Versand zu versprechen."
+      }
+    },
+    "speaking": {
+      "prompt": {
+        "en": "Brief your colleague: what is delayed, and what needs checking?",
+        "ko": "동료에게 지연 사항과 확인할 일을 전달하세요.",
+        "de": "Informiere einen Kollegen über die Verzögerung und die nötige Prüfung."
+      },
+      "model": "部品の入荷が遅れて納品が二日ほど遅れる見込みです。急ぎの分を先に送れるか確認する必要があります。",
+      "criteria": {
+        "en": "Report estimate and requested action, not a guarantee.",
+        "ko": "예상과 확인할 사항을 전달하고 보장하지 마세요.",
+        "de": "Nenne Schätzung und Prüfauftrag, keine Garantie."
+      }
+    }
+  },
+  {
+    "id": "journey-r108-09",
+    "level": "C1.1",
+    "title": {
+      "en": "Research announcement",
+      "ko": "연구 결과 공지",
+      "de": "Forschungsmeldung"
+    },
+    "context": {
+      "en": "Communicate evidence without overstating causation.",
+      "ko": "인과관계를 과장하지 않고 근거를 전달하세요.",
+      "de": "Kommuniziere Evidenz, ohne Kausalität zu übertreiben."
+    },
+    "reading": {
+      "text": "調査概要：新しい学習支援を利用した学生は、利用しなかった学生より平均成績が高かった。ただし、希望者のみが参加しており、開始時点の学力差は統制されていない。",
+      "question": {
+        "en": "What limits a causal conclusion?",
+        "ko": "인과적 결론을 제한하는 것은 무엇인가요?",
+        "de": "Was begrenzt eine kausale Schlussfolgerung?"
+      },
+      "options": [
+        {
+          "en": "Self-selection and uncontrolled initial ability",
+          "ko": "자기 선택과 통제되지 않은 초기 능력",
+          "de": "Selbstselektion und nicht kontrollierte Ausgangsleistung"
+        },
+        {
+          "en": "No difference was found",
+          "ko": "차이가 없었음",
+          "de": "Kein Unterschied gefunden"
+        },
+        {
+          "en": "All students were assigned randomly",
+          "ko": "무작위 배정",
+          "de": "Alle zufällig zugeteilt"
+        }
+      ]
+    },
+    "listening": {
+      "text": "次回は参加者の事前成績を把握した上で、比較条件を整えましょう。今回の結果は予備的な知見として報告するのが妥当です。",
+      "question": {
+        "en": "How should the current result be presented?",
+        "ko": "현재 결과를 어떻게 제시해야 하나요?",
+        "de": "Wie soll das aktuelle Ergebnis dargestellt werden?"
+      },
+      "options": [
+        {
+          "en": "As preliminary findings",
+          "ko": "예비적 소견",
+          "de": "Als vorläufiger Befund"
+        },
+        {
+          "en": "As a definitive causal effect",
+          "ko": "확정적 인과 효과",
+          "de": "Als endgültiger Kausaleffekt"
+        },
+        {
+          "en": "As evidence that support does not work",
+          "ko": "지원이 효과 없다는 증거",
+          "de": "Als Beleg gegen die Unterstützung"
+        }
+      ]
+    },
+    "vocabulary": {
+      "text": "開始時点の学力差を［　］していない。",
+      "options": [
+        {
+          "en": "統制",
+          "ko": "統制",
+          "de": "統制"
+        },
+        {
+          "en": "促進",
+          "ko": "促進",
+          "de": "促進"
+        },
+        {
+          "en": "喚起",
+          "ko": "喚起",
+          "de": "喚起"
+        }
+      ],
+      "explanation": {
+        "en": "統制する means control variables or conditions.",
+        "ko": "統制する는 변수나 조건을 통제하다입니다.",
+        "de": "統制する bedeutet Variablen oder Bedingungen kontrollieren."
+      }
+    },
+    "writing": {
+      "prompt": {
+        "en": "Write a report sentence giving the finding and its limitation.",
+        "ko": "연구 결과와 한계를 함께 제시하는 보고문을 쓰세요.",
+        "de": "Formuliere einen Berichtssatz mit Befund und Einschränkung."
+      },
+      "model": "利用者の平均成績は高かったものの、参加者の自己選択や事前の学力差を考慮すると、支援による因果的効果が確認されたとは言えない。",
+      "criteria": {
+        "en": "Report association, acknowledge selection and baseline, avoid causal certainty.",
+        "ko": "연관성·자기 선택·초기 차이를 언급하고 인과성 단정을 피하세요.",
+        "de": "Nenne Zusammenhang, Selektion und Ausgangsunterschiede; vermeide Kausalgewissheit."
+      }
+    },
+    "speaking": {
+      "prompt": {
+        "en": "Explain the next methodological improvement to the team orally.",
+        "ko": "팀에게 다음 방법론적 개선을 말로 설명하세요.",
+        "de": "Erkläre dem Team mündlich die nächste methodische Verbesserung."
+      },
+      "model": "事前成績を把握し、比較条件を整えた上で、支援の効果を改めて検討すべきだと思います。",
+      "criteria": {
+        "en": "Propose baseline measurement and a fairer comparison.",
+        "ko": "초기 성적 측정과 더 공정한 비교를 제안하세요.",
+        "de": "Schlage Ausgangsmessung und einen faireren Vergleich vor."
+      }
+    }
+  },
+  {
+    "id": "journey-r108-10",
+    "level": "C1.2",
+    "title": {
+      "en": "Municipal policy proposal",
+      "ko": "지자체 정책 제안",
+      "de": "Kommunaler Politikvorschlag"
+    },
+    "context": {
+      "en": "Synthesize competing priorities for a public consultation.",
+      "ko": "공청회를 위해 상충하는 우선순위를 종합하세요.",
+      "de": "Führe konkurrierende Prioritäten für eine öffentliche Anhörung zusammen."
+    },
+    "reading": {
+      "text": "政策案：中心街の自動車流入を制限し、歩行者の安全性を高める。商店からは配送への影響を懸念する声が上がっている。なお、緊急車両は規制対象外とする。",
+      "question": {
+        "en": "Which concern did merchants raise?",
+        "ko": "상점들은 어떤 우려를 제기했나요?",
+        "de": "Welche Sorge äußerten die Geschäfte?"
+      },
+      "options": [
+        {
+          "en": "Impact on deliveries",
+          "ko": "배송에 미치는 영향",
+          "de": "Auswirkungen auf Lieferungen"
+        },
+        {
+          "en": "Restriction of emergency vehicles",
+          "ko": "긴급 차량 규제",
+          "de": "Beschränkung von Einsatzfahrzeugen"
+        },
+        {
+          "en": "Lack of pedestrian space",
+          "ko": "보행 공간 부족",
+          "de": "Fehlender Fußgängerraum"
+        }
+      ]
+    },
+    "listening": {
+      "text": "安全性の向上という目的は支持されています。ただ、配送時間帯を限定する案を試行し、事故件数と事業者への影響を検証してほしいという意見がありました。",
+      "question": {
+        "en": "What compromise is proposed?",
+        "ko": "어떤 절충안을 제안하나요?",
+        "de": "Welcher Kompromiss wird vorgeschlagen?"
+      },
+      "options": [
+        {
+          "en": "Pilot limited delivery windows and evaluate both safety and businesses",
+          "ko": "배송 시간대 제한을 시범 시행하고 안전·사업자 영향 검증",
+          "de": "Begrenzte Lieferzeiten erproben und Sicherheit sowie Betriebe bewerten"
+        },
+        {
+          "en": "Ban all deliveries permanently",
+          "ko": "모든 배송 영구 금지",
+          "de": "Alle Lieferungen dauerhaft verbieten"
+        },
+        {
+          "en": "Abandon the safety goal",
+          "ko": "안전 목표 포기",
+          "de": "Sicherheitsziel aufgeben"
+        }
+      ]
+    },
+    "vocabulary": {
+      "text": "試行の結果を［　］、本格導入の可否を判断する。",
+      "options": [
+        {
+          "en": "踏まえて",
+          "ko": "踏まえて",
+          "de": "踏まえて"
+        },
+        {
+          "en": "避けて",
+          "ko": "避けて",
+          "de": "避けて"
+        },
+        {
+          "en": "顧みず",
+          "ko": "顧みず",
+          "de": "顧みず"
+        }
+      ],
+      "explanation": {
+        "en": "踏まえて means taking the results as a basis.",
+        "ko": "踏まえて는 결과를 근거로 삼는다는 뜻입니다.",
+        "de": "踏まえて bedeutet unter Berücksichtigung der Ergebnisse."
+      }
+    },
+    "writing": {
+      "prompt": {
+        "en": "Draft a balanced recommendation supporting safety while proposing a trial and evaluation of delivery impact.",
+        "ko": "안전을 지지하면서 배송 영향 평가와 시범 시행을 제안하는 균형 잡힌 권고문을 쓰세요.",
+        "de": "Formuliere eine ausgewogene Empfehlung: Sicherheit befürworten, einen Versuch und die Bewertung der Lieferfolgen vorschlagen."
+      },
+      "model": "歩行者の安全確保という目的には賛同する。ただし、事業者への影響も看過できない。まず配送時間帯を限定する措置を試行し、安全性と経済的影響の双方を検証した上で、本格導入を判断すべきである。",
+      "criteria": {
+        "en": "Acknowledge both interests, distinguish trial from permanent adoption, specify evaluation.",
+        "ko": "두 이해관계를 인정하고 시범과 본 시행을 구분하며 평가 대상을 명시하세요.",
+        "de": "Berücksichtige beide Interessen, trenne Pilot und dauerhafte Einführung und nenne die Bewertungskriterien."
+      }
+    },
+    "speaking": {
+      "prompt": {
+        "en": "Summarize the consultation outcome for a chairperson in one or two sentences.",
+        "ko": "회의 의장에게 공청회 결과를 한두 문장으로 요약하세요.",
+        "de": "Fasse das Anhörungsergebnis für den Vorsitz in ein bis zwei Sätzen zusammen."
+      },
+      "model": "意見を要約すると、安全性向上の目的は支持されている一方、配送への影響を検証するための段階的な導入が求められているということです。",
+      "criteria": {
+        "en": "Report the shared goal and conditional implementation, without inventing unanimous agreement.",
+        "ko": "공통 목표와 조건부 시행을 전달하되 만장일치를 꾸며내지 마세요.",
+        "de": "Berichte das gemeinsame Ziel und die bedingte Umsetzung, ohne Einstimmigkeit zu erfinden."
+      }
+    }
+  }
+]

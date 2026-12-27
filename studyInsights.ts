@@ -35,9 +35,10 @@ const date=(stamp?:string)=>{
 };
 function offset(now:Date,delta:number){const d=new Date(now);d.setHours(12,0,0,0);d.setDate(d.getDate()+delta);return dateKey(d);}
 function practiceArea(r:PracticeActivityRecord):PathKind{
-  if(["dictation","listening_comprehension","listening_first","passage_listening","listen_response"].includes(r.format))return "listening";
-  if(["grammar_target_guided","grammar_target_application","grammar_cloze","grammar_contrast","grammar_error_correction","sentence_transformation"].includes(r.format))return "grammar";
-  if(["reading_production","reading_evidence"].includes(r.format))return "reading";
+  if(["dictation","listening_comprehension","listening_first","passage_listening","listen_response","journey_listening"].includes(r.format))return "listening";
+  if(["grammar_target_guided","grammar_target_application","grammar_cloze","grammar_contrast","grammar_error_correction","sentence_transformation","grammar_transfer"].includes(r.format))return "grammar";
+  if(r.format==="journey_vocabulary")return "vocabulary";
+  if(["reading_production","reading_evidence","journey_reading"].includes(r.format))return "reading";
   return "sentences";
 }
 export function studyInsights(t:LearnerStateSnapshot,k:FullLearnerSnapshot,b:PersistedAppState,now=new Date()){

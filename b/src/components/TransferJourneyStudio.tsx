@@ -1,0 +1,106 @@
+import React,{useEffect,useRef,useState} from 'react';
+import {ArrowRight,Eye,Volume2,Square} from 'lucide-react';
+import type {LevelId,PersistedAppState,PracticeActivityRecord,UiLanguage} from '../types/curriculum';
+import {transferBank,journeyBank,journeyCompletion,journeyRecords,journeySteps,recentTransferTarget,transferTargetById,type Production,type JourneyOutcome,type JourneyStep,type Journey,type Local} from '../data/transferJourneyBank';
+import {createAttemptSeed,getOptionPermutation} from '../utils/optionPermutation';
+import {speakJapaneseSentence,cancelSpeech,isAudioGenerationCurrent} from '../utils/audio';
+import {t3} from '../utils/i18n';
+import {JapaneseTextarea} from './JapaneseInput';
+const panel='rounded-2xl border p-4 sm:p-6 space-y-4',button='inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold disabled:opacity-45';
+const paper={background:'var(--paper)',color:'var(--ink)',borderColor:'var(--stroke)'},card={background:'var(--card)',color:'var(--ink)',borderColor:'var(--stroke)'},accent={background:'var(--appearance-accent)',color:'var(--appearance-button-ink)',borderColor:'var(--appearance-accent)'};
+type Props={appState:PersistedAppState;lang:UiLanguage;level:LevelId;onRecord?:(r:PracticeActivityRecord)=>void;mode:'transfer'|'journey'};
+type ProdProps={task:Production;lang:UiLanguage;speaking?:boolean;hint?:string;onDone:(assisted:boolean)=>void};
+function Produce({task,lang,speaking=false,hint,onDone}:ProdProps){
+ const l=(en:string,ko:string,de:string)=>t3(lang,en,ko,de);
+ const [draft,setDraft]=useState(''),[showHint,setShowHint]=useState(false),[revealed,setRevealed]=useState(false),[spoken,setSpoken]=useState(false);
+ const lock=useRef(false);
+ return <div className="space-y-4" data-testid="transfer-production">
+  <p className="text-base font-semibold">{task.prompt[lang]}</p>
+  {!revealed&&hint&&<div>{!showHint?<button className={button} style={paper} onClick={()=>setShowHint(true)}><Eye size={16}/>{l('Grammar hint (supported)','문법 힌트 (도움)','Grammatikhilfe (unterstützt)')}</button>:<p className="rounded-xl border p-3" style={paper} lang="ja">{hint}</p>}</div>}
+  {!revealed?<div className="space-y-3">
+   {speaking&&<button className={button} style={accent} onClick={()=>{setSpoken(true);setRevealed(true);}}>{l('I answered aloud · compare','말로 답함 · 비교','Laut geantwortet · vergleichen')}</button>}
+   <label className="block font-semibold text-sm">{speaking?l('Or type your answer','또는 답변 입력','Oder Antwort eintippen'):l('Your Japanese response','일본어 응답','Deine japanische Antwort')}
+    <JapaneseTextarea value={draft} onValueChange={setDraft} className="mt-2 w-full min-h-28 rounded-xl border p-3 font-jp text-base" style={paper} maxLength={2000}/></label>
+   <button className={button} style={accent} disabled={!draft.trim()} onClick={()=>setRevealed(true)}>{l('Compare with model','예시와 비교','Mit Modell vergleichen')}</button>
+  </div>:<div className="rounded-xl border p-4 space-y-3" style={paper} aria-live="polite">
+   {!spoken&&<div><h4 className="font-semibold">{l('Your response','내 응답','Deine Antwort')}</h4><p lang="ja" className="font-jp whitespace-pre-wrap">{draft}</p></div>}
+   <h4 className="font-semibold">{l('Model response','예시 응답','Beispielantwort')}</h4><p lang="ja" className="font-jp text-xl">{task.model}</p>
+   {hint&&<p lang="ja" className="font-jp font-semibold">{hint}</p>}
+   <h4 className="font-semibold">{l('Self-review criteria','자기 검토 기준','Kriterien zur Selbstprüfung')}</h4><p>{task.criteria[lang]}</p>
+   <p className="text-sm">{l('Other natural answers may be valid. This is self-review, not automatic language assessment.','다른 자연스러운 답도 가능합니다. 자동 채점이 아닌 자기 검토입니다.','Andere natürliche Antworten können passen. Dies ist Selbstprüfung, keine automatische Bewertung.')}</p>
+   <button className={button} style={accent} onClick={()=>{if(lock.current)return;lock.current=true;onDone(showHint);}}>{l('Finish self-review','자기 검토 완료','Selbstprüfung abschließen')}<ArrowRight size={16}/></button>
+  </div>}
+ </div>;
+}
+function Objective({item,step,lang,seed,voice,onDone}:{item:Journey;step:'reading'|'listening'|'vocabulary';lang:UiLanguage;seed:string;voice?:string;onDone:(r:JourneyOutcome)=>void}){
+ const l=(en:string,ko:string,de:string)=>t3(lang,en,ko,de);
+ const task=step==='reading'?item.reading:step==='listening'?item.listening:item.vocabulary;
+ const [picked,setPicked]=useState<number|null>(null),[heard,setHeard]=useState(false),[transcript,setTranscript]=useState(false),[playing,setPlaying]=useState(false),[error,setError]=useState(''),[rate,setRate]=useState(.9);
+ const token=useRef<number|null>(null),timer=useRef<ReturnType<typeof setTimeout>|null>(null),lock=useRef(false);
+ const clear=()=>{if(timer.current!==null)clearTimeout(timer.current);timer.current=null;};
+ const stop=()=>{clear();if(token.current!==null&&isAudioGenerationCurrent(token.current))cancelSpeech();token.current=null;};
+ useEffect(()=>()=>stop(),[]);
+ const cancel=()=>{stop();setPlaying(false);};
+ const play=()=>{
+  cancel();setPlaying(true);setError('');let started=false;
+  const finish=()=>{clear();setPlaying(false);token.current=null;};
+  token.current=speakJapaneseSentence(task.text,rate,()=>{started=true;},()=>{finish();if(started)setHeard(true);else setError(l('Playback did not start.','재생이 시작되지 않았습니다.','Wiedergabe nicht gestartet.'));},msg=>{finish();setError(msg);},voice,lang);
+  timer.current=setTimeout(()=>{cancel();setError(l('Playback timed out.','재생 시간 초과.','Zeitüberschreitung.'));},45000);
+ };
+ const ready=step!=='listening'||heard||transcript;
+ const order=getOptionPermutation(seed,item.id+':'+step,task.options.length);
+ return <div className="space-y-3" data-testid={'journey-'+step}>
+  {step==='listening'&&<div className="flex flex-wrap gap-2">
+   <button style={accent} className={button} disabled={playing} onClick={play}><Volume2 size={17}/>{l('Listen','듣기','Anhören')}</button>
+   {playing&&<button style={paper} className={button} onClick={cancel}><Square size={16}/>{l('Stop','중지','Stopp')}</button>}
+   {[.7,.9,1].map(n=><button key={n} style={rate===n?accent:paper} className={button} aria-pressed={rate===n} disabled={playing} onClick={()=>setRate(n)}>{n.toFixed(1)}×</button>)}
+   {!transcript&&picked===null&&<button style={paper} className={button} disabled={playing} onClick={()=>setTranscript(true)}>{l('Show transcript (supported)','대본 보기 (도움)','Transkript zeigen (unterstützt)')}</button>}
+  </div>}
+  {error&&<p role="status">{error} {l('Use the transcript if Japanese audio is unavailable.','일본어 음성이 없다면 대본을 사용하세요.','Nutze das Transkript, wenn kein japanisches Audio verfügbar ist.')}</p>}
+  {(step!=='listening'||transcript||picked!==null)&&<p lang="ja" className="font-jp text-xl leading-relaxed rounded-xl border p-4" style={paper}>{step==='vocabulary'&&picked!==null?task.text.replace('［　］',task.options[0].en):task.text}</p>}
+  <p className="font-semibold">{step==='vocabulary'?l('Choose the word that fits.','빈칸에 알맞은 단어를 고르세요.','Wähle das passende Wort.'):'question' in task?task.question[lang]:''}</p>
+  {!ready&&<p className="text-sm">{l('Finish listening or use the supported transcript first.','듣기를 완료하거나 도움 대본을 먼저 사용하세요.','Höre zuerst vollständig zu oder nutze das Transkript.')}</p>}
+  {ready&&<div className="grid gap-2">{order.map(n=><button key={n} className="min-h-12 text-left rounded-xl border p-3 disabled:opacity-100" style={picked!==null&&n===0?{...paper,borderColor:'#16a34a'}:picked===n?{...paper,borderColor:'#dc2626'}:paper} disabled={playing||picked!==null} lang={step==='vocabulary'?'ja':lang} onClick={()=>setPicked(old=>old===null?n:old)}>{task.options[n][lang]}</button>)}</div>}
+  {picked!==null&&<div className="rounded-xl border p-4 space-y-2" style={paper} aria-live="polite">
+    <h4 className="font-semibold">{picked===0?l('Correct','정답','Richtig'):l('Correct answer','정답 확인','Richtige Antwort')}</h4><p>{task.options[0][lang]}</p>
+    {'explanation' in task&&<p>{task.explanation[lang]}</p>}
+    <button className={button} style={accent} disabled={playing} onClick={()=>{if(lock.current)return;lock.current=true;onDone({step,outcome:picked===0?'correct':'incorrect',assisted:step==='listening'&&(transcript||!heard)});}}>{l('Continue','계속','Weiter')}<ArrowRight size={16}/></button>
+  </div>}
+ </div>;
+}
+export function TransferJourneyStudio({appState,lang,level,onRecord,mode}:Props){
+ const l=(en:string,ko:string,de:string)=>t3(lang,en,ko,de),history=appState.practiceHistory??[];
+ const transferItems=transferBank.filter(x=>x.level===level),journeyItems=journeyBank.filter(x=>x.level===level);
+ const historyFor=(id:string)=>history.filter(r=>r.format==='grammar_transfer'&&r.itemId===id&&r.outcomes.self_assessed===1).sort((a,b)=>b.completedAt.localeCompare(a.completedAt));
+ const recent=recentTransferTarget(history);
+ const ordered=()=>[...transferItems].sort((a,b)=>Number(!!historyFor(a.id).length)-Number(!!historyFor(b.id).length)||(recent.get(b.targetId)??'').localeCompare(recent.get(a.targetId)??'')||(historyFor(a.id)[0]?.completedAt??'').localeCompare(historyFor(b.id)[0]?.completedAt??'')||a.id.localeCompare(b.id));
+ const q=new URLSearchParams(location.search);
+ const [selected,setSelected]=useState(()=>mode==='transfer'?(transferItems.find(i=>i.id===q.get('transferItem'))??ordered()[0]).id:(journeyItems.find(i=>i.id===q.get('journeyItem'))??journeyItems[0]).id);
+ const [seed,setSeed]=useState(()=>createAttemptSeed(mode)),[results,setResults]=useState<JourneyOutcome[]>([]),[done,setDone]=useState(false);
+ const [savedAssisted,setSavedAssisted]=useState(false);
+ const lock=useRef(false);
+ const reset=(id=selected)=>{setSelected(id);setSeed(createAttemptSeed(mode));setResults([]);setDone(false);setSavedAssisted(false);lock.current=false;};
+ const tf=transferItems.find(i=>i.id===selected)??ordered()[0],journey=journeyItems.find(i=>i.id===selected)??journeyItems[0];
+ const activeStep=journeySteps[results.length];
+ const stepNames:Record<JourneyStep,string>={reading:l('Reading','읽기','Lesen'),listening:l('Listening','듣기','Hören'),vocabulary:l('Vocabulary','어휘','Wortschatz'),writing:l('Writing','쓰기','Schreiben'),speaking:l('Speaking','말하기','Sprechen')};
+ const finishTransfer=(assisted:boolean)=>{if(lock.current)return;lock.current=true;onRecord?.({id:seed+':'+tf.id,format:'grammar_transfer',completedAt:new Date().toISOString(),level,itemId:tf.id,targetIds:[tf.targetId],totalItems:1,outcomes:{self_assessed:1},assistedCount:Number(assisted)});setSavedAssisted(assisted);setDone(true);};
+ const advance=(result:JourneyOutcome)=>{if(result.step!==activeStep||lock.current)return;const next=[...results,result];setResults(next);if(next.length===journeySteps.length){lock.current=true;for(const record of journeyRecords(journey.id,seed,level,next,new Date().toISOString()))onRecord?.(record);setDone(true);}};
+ const items=mode==='transfer'?transferItems:journeyItems;
+ const completed=items.filter(i=>mode==='transfer'?historyFor(i.id).length:journeyCompletion(history,i.id)).length;
+ return <section className={panel} style={card} data-testid={mode==='transfer'?'grammar-transfer-r107':'integrated-journey-r108'}>
+  <h2 className="text-2xl font-bold">{mode==='transfer'?l('Grammar transfer','문법 전이 연습','Grammatiktransfer'):l('Integrated journeys','통합 상황 연습','Integrierte Situationen')}</h2>
+  <p className="text-sm">{level} · {completed}/{items.length} {l('completed','완료','abgeschlossen')}</p>
+  <label className="block font-semibold text-sm">{l('Situation','상황','Situation')}<select className="mt-2 w-full min-h-11 rounded-xl border px-3" style={paper} value={selected} onChange={e=>reset(e.target.value)}>{items.map(i=><option key={i.id} value={i.id}>{i.title[lang]}</option>)}</select></label>
+  {done?<div className="rounded-xl border p-4 space-y-3" style={paper} data-testid="transfer-journey-summary">
+   <h3 className="text-lg font-semibold">{l('Practice saved','연습 저장됨','Übung gespeichert')}</h3>
+   {mode==='transfer'?<p>{savedAssisted?l('Self-reviewed with grammar hint','문법 힌트 사용 후 자기 검토','Selbstprüfung mit Grammatikhilfe'):l('Self-reviewed without a grammar hint','문법 힌트 없이 자기 검토','Selbstprüfung ohne Grammatikhilfe')}</p>:<><p>{results.filter(x=>x.outcome==='correct').length}/3 {l('objective answers correct','객관식 정답','objektive Antworten richtig')} · 2 {l('responses self-reviewed','응답 자기 검토','Antworten selbst geprüft')}</p><p>{results.filter(x=>x.assisted).length} {l('supported activities','도움 받은 활동','unterstützte Aktivitäten')}</p></>}
+   <button className={button} style={accent} onClick={()=>reset(mode==='transfer'?(ordered().find(x=>x.id!==tf.id)??tf).id:journey.id)}>{mode==='transfer'?l('Next situation','다음 상황','Nächste Situation'):l('Repeat journey','상황 다시 연습','Situation wiederholen')}</button>
+  </div>:mode==='transfer'?<Produce key={seed} task={tf} lang={lang} hint={transferTargetById.get(tf.targetId)?.form} onDone={finishTransfer}/>:<div className="space-y-4">
+   <p>{journey.context[lang]}</p>
+   <ol className="flex flex-wrap gap-2 text-sm" aria-label={l('Journey stages','상황 단계','Situationsschritte')}>{journeySteps.map((s,i)=><li key={s} className="rounded-lg border px-3 py-2" style={s===activeStep?accent:paper} aria-current={s===activeStep?'step':undefined}>{i+1}. {stepNames[s]}{i<results.length?' ✓':''}</li>)}</ol>
+   {results.length>0&&<details className="rounded-xl border p-3" style={paper}><summary>{l('Revisit written notice','안내문 다시 보기','Hinweis erneut lesen')}</summary><p lang="ja" className="font-jp mt-2">{journey.reading.text}</p></details>}
+   {activeStep==='reading'||activeStep==='listening'||activeStep==='vocabulary'?<Objective key={seed+':'+activeStep} item={journey} step={activeStep} lang={lang} seed={seed} voice={appState.settings.preferredVoiceURI} onDone={advance}/>:activeStep&&<Produce key={seed+':'+activeStep} task={journey[activeStep]} lang={lang} speaking={activeStep==='speaking'} onDone={assisted=>advance({step:activeStep,outcome:'self_assessed',assisted})}/>}
+  </div>}
+  {!done&&<details className="text-sm"><summary>{l('Restart activity','연습 다시 시작','Übung neu starten')}</summary><p className="my-2">{l('Incomplete attempts are not saved.','완료하지 않은 시도는 저장되지 않습니다.','Unvollständige Versuche werden nicht gespeichert.')}</p><button className={button} style={paper} onClick={()=>reset()}>{l('Restart','다시 시작','Neu starten')}</button></details>}
+ </section>
+}

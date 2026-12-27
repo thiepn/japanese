@@ -1,0 +1,632 @@
+[
+  {
+    "id": "transfer-r107-01",
+    "level": "A1.1",
+    "targetId": "G014",
+    "title": {
+      "en": "Lost keys",
+      "ko": "잃어버린 열쇠",
+      "de": "Verlorene Schlüssel"
+    },
+    "prompt": {
+      "en": "Tell a friend that the keys are on the table.",
+      "ko": "친구에게 열쇠가 탁자 위에 있다고 말하세요.",
+      "de": "Sage einem Freund, dass die Schlüssel auf dem Tisch liegen."
+    },
+    "model": "鍵はテーブルの上にあります。",
+    "criteria": {
+      "en": "Use に for a location of existence; keys are inanimate, so あります fits.",
+      "ko": "존재 장소에는 に, 무생물인 열쇠에는 あります를 씁니다.",
+      "de": "Für den Ort der Existenz に; für unbelebte Schlüssel あります."
+    }
+  },
+  {
+    "id": "transfer-r107-02",
+    "level": "A1.1",
+    "targetId": "G019",
+    "title": {
+      "en": "Getting to class",
+      "ko": "등교",
+      "de": "Zur Vorlesung"
+    },
+    "prompt": {
+      "en": "Tell a classmate you go to university by bicycle.",
+      "ko": "동급생에게 자전거로 대학에 간다고 말하세요.",
+      "de": "Sage einem Kommilitonen, dass du mit dem Fahrrad zur Universität fährst."
+    },
+    "model": "自転車で大学に行きます。",
+    "criteria": {
+      "en": "Mark the means of transport with で; the destination can take に or へ.",
+      "ko": "교통수단에는 で, 목적지에는 に 또는 へ를 씁니다.",
+      "de": "Verkehrsmittel mit で; Ziel mit に oder へ."
+    }
+  },
+  {
+    "id": "transfer-r107-03",
+    "level": "A1.1",
+    "targetId": "G011",
+    "title": {
+      "en": "Library hours",
+      "ko": "도서관 시간",
+      "de": "Bibliothekszeiten"
+    },
+    "prompt": {
+      "en": "Say the library is open from 9 until 6.",
+      "ko": "도서관이 9시부터 6시까지라고 설명하세요.",
+      "de": "Sage, dass die Bibliothek von neun bis sechs geöffnet ist."
+    },
+    "model": "図書館は九時から六時までです。",
+    "criteria": {
+      "en": "Express the start and end with から and まで.",
+      "ko": "시작과 끝을 から와 まで로 나타냅니다.",
+      "de": "Beginn und Ende mit から und まで ausdrücken."
+    }
+  },
+  {
+    "id": "transfer-r107-04",
+    "level": "A1.2",
+    "targetId": "G035",
+    "title": {
+      "en": "Repeat please",
+      "ko": "다시 말해 주세요",
+      "de": "Bitte wiederholen"
+    },
+    "prompt": {
+      "en": "You didn't hear the clerk. Politely ask them to say it once more.",
+      "ko": "점원의 말을 못 들었습니다. 정중하게 다시 말해 달라고 하세요.",
+      "de": "Du hast den Verkäufer nicht verstanden. Bitte höflich um Wiederholung."
+    },
+    "model": "すみません、もう一度言ってください。",
+    "criteria": {
+      "en": "A て-form plus ください makes a direct polite request.",
+      "ko": "て형과 ください를 결합하면 정중한 요청이 됩니다.",
+      "de": "Die て-Form mit ください bildet eine direkte höfliche Bitte."
+    }
+  },
+  {
+    "id": "transfer-r107-05",
+    "level": "A1.2",
+    "targetId": "G047",
+    "title": {
+      "en": "Staying home",
+      "ko": "집에 있기",
+      "de": "Zu Hause bleiben"
+    },
+    "prompt": {
+      "en": "Explain that you're staying home today because it's raining.",
+      "ko": "비가 와서 오늘은 집에 있다고 설명하세요.",
+      "de": "Erkläre, dass du heute wegen des Regens zu Hause bleibst."
+    },
+    "model": "雨が降っていますから、今日は家にいます。",
+    "criteria": {
+      "en": "Put the reason before から, then the result.",
+      "ko": "이유 뒤에 から를 쓰고 결과를 말합니다.",
+      "de": "Der Grund steht vor から, danach die Folge."
+    }
+  },
+  {
+    "id": "transfer-r107-06",
+    "level": "A1.2",
+    "targetId": "G050",
+    "title": {
+      "en": "Choosing transport",
+      "ko": "교통수단 선택",
+      "de": "Verkehrsmittel wählen"
+    },
+    "prompt": {
+      "en": "Your friend asks about the bus and train. Say the train is faster.",
+      "ko": "친구가 버스와 전철을 비교합니다. 전철이 더 빠르다고 말하세요.",
+      "de": "Ein Freund vergleicht Bus und Bahn. Sage, dass die Bahn schneller ist."
+    },
+    "model": "電車のほうが速いです。",
+    "criteria": {
+      "en": "のほうが identifies the preferred side of a comparison.",
+      "ko": "のほうが는 비교에서 더 해당하는 쪽을 나타냅니다.",
+      "de": "のほうが markiert die im Vergleich stärker ausgeprägte Seite."
+    }
+  },
+  {
+    "id": "transfer-r107-07",
+    "level": "A2.1",
+    "targetId": "G063",
+    "title": {
+      "en": "A seat",
+      "ko": "자리",
+      "de": "Ein Sitzplatz"
+    },
+    "prompt": {
+      "en": "Ask a stranger if you may sit here.",
+      "ko": "낯선 사람에게 여기 앉아도 되는지 물으세요.",
+      "de": "Frage eine fremde Person, ob du hier sitzen darfst."
+    },
+    "model": "ここに座ってもいいですか。",
+    "criteria": {
+      "en": "て-form + もいいですか requests permission; not a request for them to sit.",
+      "ko": "て형 + もいいですか는 자신이 해도 되는지 허락을 구합니다.",
+      "de": "て-Form + もいいですか bittet um Erlaubnis, nicht darum, dass die andere Person sitzt."
+    }
+  },
+  {
+    "id": "transfer-r107-08",
+    "level": "A2.1",
+    "targetId": "G069",
+    "title": {
+      "en": "Past travel",
+      "ko": "여행 경험",
+      "de": "Reiseerfahrung"
+    },
+    "prompt": {
+      "en": "Tell a friend you have visited Kyoto before, without saying when.",
+      "ko": "친구에게 언제인지는 말하지 않고 교토에 가 본 적이 있다고 말하세요.",
+      "de": "Sage einem Freund, dass du schon einmal in Kyoto warst, ohne einen Zeitpunkt zu nennen."
+    },
+    "model": "京都に行ったことがあります。",
+    "criteria": {
+      "en": "Past form + ことがある expresses experience, rather than a dated past event.",
+      "ko": "た형 + ことがある는 시점이 정해진 사건보다 경험을 나타냅니다.",
+      "de": "Vergangenheitsform + ことがある drückt Erfahrung statt eines datierten Ereignisses aus."
+    }
+  },
+  {
+    "id": "transfer-r107-09",
+    "level": "A2.1",
+    "targetId": "G065",
+    "title": {
+      "en": "No need to bring it",
+      "ko": "가져올 필요 없음",
+      "de": "Mitbringen nicht nötig"
+    },
+    "prompt": {
+      "en": "Tell your classmate they do not have to bring a laptop tomorrow.",
+      "ko": "동급생에게 내일 노트북을 가져올 필요가 없다고 말하세요.",
+      "de": "Sage, dass dein Kommilitone morgen keinen Laptop mitbringen muss."
+    },
+    "model": "明日はノートパソコンを持ってこなくてもいいです。",
+    "criteria": {
+      "en": "なくてもいい expresses absence of obligation, not prohibition.",
+      "ko": "なくてもいい는 금지가 아니라 의무가 없음을 나타냅니다.",
+      "de": "なくてもいい drückt fehlende Pflicht, kein Verbot aus."
+    }
+  },
+  {
+    "id": "transfer-r107-10",
+    "level": "A2.2",
+    "targetId": "G109",
+    "title": {
+      "en": "Uncertain availability",
+      "ko": "재고 확인",
+      "de": "Unklare Verfügbarkeit"
+    },
+    "prompt": {
+      "en": "Ask a friend to check whether the shop is open today.",
+      "ko": "친구에게 오늘 가게가 열려 있는지 확인해 달라고 부탁하세요.",
+      "de": "Bitte einen Freund zu prüfen, ob das Geschäft heute offen ist."
+    },
+    "model": "今日お店が開いているかどうか、確認してくれる？",
+    "criteria": {
+      "en": "かどうか embeds a yes/no question inside another sentence.",
+      "ko": "かどうか는 예·아니오 의문을 문장 안에 넣습니다.",
+      "de": "かどうか bettet eine Ja-Nein-Frage in einen Satz ein."
+    }
+  },
+  {
+    "id": "transfer-r107-11",
+    "level": "A2.2",
+    "targetId": "G119",
+    "title": {
+      "en": "Prepare in advance",
+      "ko": "미리 준비",
+      "de": "Vorbereiten"
+    },
+    "prompt": {
+      "en": "Say you will download the map before the trip so you can use it offline.",
+      "ko": "여행 전에 오프라인 사용을 위해 지도를 미리 내려받겠다고 말하세요.",
+      "de": "Sage, dass du die Karte vor der Reise für die Offline-Nutzung herunterlädst."
+    },
+    "model": "旅行の前に地図をダウンロードしておきます。",
+    "criteria": {
+      "en": "ておく describes preparation with a later purpose.",
+      "ko": "ておく는 나중을 위한 준비를 나타냅니다.",
+      "de": "ておく beschreibt eine vorbereitende Handlung für später."
+    }
+  },
+  {
+    "id": "transfer-r107-12",
+    "level": "A2.2",
+    "targetId": "G111",
+    "title": {
+      "en": "New habit",
+      "ko": "새로운 습관",
+      "de": "Neue Gewohnheit"
+    },
+    "prompt": {
+      "en": "Explain that you have recently become able to read simple Japanese emails.",
+      "ko": "최근 간단한 일본어 이메일을 읽을 수 있게 되었다고 설명하세요.",
+      "de": "Erkläre, dass du neuerdings einfache japanische E-Mails lesen kannst."
+    },
+    "model": "最近、簡単な日本語のメールが読めるようになりました。",
+    "criteria": {
+      "en": "Potential form + ようになる reports a change in ability.",
+      "ko": "가능형 + ようになる는 능력의 변화를 나타냅니다.",
+      "de": "Potentialform + ようになる beschreibt eine Veränderung der Fähigkeit."
+    }
+  },
+  {
+    "id": "transfer-r107-13",
+    "level": "B1.1",
+    "targetId": "G130",
+    "title": {
+      "en": "Before the food cools",
+      "ko": "음식이 식기 전에",
+      "de": "Bevor das Essen kalt wird"
+    },
+    "prompt": {
+      "en": "Invite a guest to eat while the food is still hot.",
+      "ko": "손님에게 음식이 아직 뜨거울 때 드시라고 권하세요.",
+      "de": "Bitte einen Gast zu essen, solange das Essen noch warm ist."
+    },
+    "model": "温かいうちに食べてください。",
+    "criteria": {
+      "en": "うちに emphasizes acting before the current condition changes.",
+      "ko": "うちに는 현재 상태가 바뀌기 전에 행동함을 강조합니다.",
+      "de": "うちに betont das Handeln, bevor sich der Zustand ändert."
+    }
+  },
+  {
+    "id": "transfer-r107-14",
+    "level": "B1.1",
+    "targetId": "G172",
+    "title": {
+      "en": "Workplace announcement",
+      "ko": "직장 공지",
+      "de": "Mitteilung am Arbeitsplatz"
+    },
+    "prompt": {
+      "en": "Report that your team has been assigned to work from home next week, not that you personally chose it.",
+      "ko": "개인적 결정이 아니라 다음 주 재택근무가 정해졌다고 알리세요.",
+      "de": "Berichte, dass Heimarbeit nächste Woche beschlossen wurde, nicht deine persönliche Entscheidung."
+    },
+    "model": "来週は在宅勤務をすることになりました。",
+    "criteria": {
+      "en": "ことになる presents a resulting arrangement; ことにする emphasizes one's decision.",
+      "ko": "ことになる는 정해진 결과, ことにする는 자신의 결정을 강조합니다.",
+      "de": "ことになる stellt eine entstandene Regelung dar; ことにする betont den eigenen Entschluss."
+    }
+  },
+  {
+    "id": "transfer-r107-15",
+    "level": "B1.1",
+    "targetId": "G152",
+    "title": {
+      "en": "Help with a document",
+      "ko": "문서 도움",
+      "de": "Hilfe mit einem Dokument"
+    },
+    "prompt": {
+      "en": "Say someone in your office checked your document for you and show gratitude.",
+      "ko": "직장 동료가 내 문서를 확인해 줬다고 감사하는 마음으로 말하세요.",
+      "de": "Sage dankbar, dass ein Kollege dein Dokument für dich geprüft hat."
+    },
+    "model": "同僚に書類を確認してもらいました。",
+    "criteria": {
+      "en": "Person に + てもらう presents the recipient's perspective.",
+      "ko": "사람 に + てもらう는 도움을 받는 사람의 관점을 나타냅니다.",
+      "de": "Person に + てもらう stellt die Empfängerperspektive dar."
+    }
+  },
+  {
+    "id": "transfer-r107-16",
+    "level": "B1.2",
+    "targetId": "G180",
+    "title": {
+      "en": "Meeting preparation",
+      "ko": "회의 준비",
+      "de": "Sitzungsvorbereitung"
+    },
+    "prompt": {
+      "en": "Explain that the room's chairs have already been deliberately set out for the meeting.",
+      "ko": "회의를 위해 의자가 이미 의도적으로 배치되어 있다고 설명하세요.",
+      "de": "Erkläre, dass die Stühle bereits absichtlich für die Sitzung aufgestellt wurden."
+    },
+    "model": "会議のために椅子が並べてあります。",
+    "criteria": {
+      "en": "Transitive verb + てある expresses the resulting state of deliberate preparation.",
+      "ko": "타동사 + てある는 의도적인 준비의 결과 상태를 나타냅니다.",
+      "de": "Transitives Verb + てある beschreibt den Ergebniszustand bewusster Vorbereitung."
+    }
+  },
+  {
+    "id": "transfer-r107-17",
+    "level": "B1.2",
+    "targetId": "G186",
+    "title": {
+      "en": "Missed deadline",
+      "ko": "마감일 실수",
+      "de": "Verpasste Frist"
+    },
+    "prompt": {
+      "en": "You missed an application deadline. Express regret that you didn't apply earlier.",
+      "ko": "신청 마감일을 놓쳤습니다. 더 일찍 신청하지 않은 것을 후회하세요.",
+      "de": "Du hast eine Frist verpasst. Bedauere, dich nicht früher beworben zu haben."
+    },
+    "model": "もっと早く申し込めばよかったです。",
+    "criteria": {
+      "en": "Conditional ば + よかった expresses retrospective regret.",
+      "ko": "ば + よかった는 지나간 일에 대한 후회를 나타냅니다.",
+      "de": "Konditional ば + よかった drückt rückblickendes Bedauern aus."
+    }
+  },
+  {
+    "id": "transfer-r107-18",
+    "level": "B1.2",
+    "targetId": "G204",
+    "title": {
+      "en": "Study routine",
+      "ko": "공부 습관",
+      "de": "Lerngewohnheit"
+    },
+    "prompt": {
+      "en": "Explain that when you're busy you tend to forget reviewing vocabulary.",
+      "ko": "바쁠 때 어휘 복습을 잊기 쉽다고 설명하세요.",
+      "de": "Erkläre, dass du bei Stress zum Vergessen der Vokabelwiederholung neigst."
+    },
+    "model": "忙しいと、単語の復習を忘れがちです。",
+    "criteria": {
+      "en": "Verb stem + がち expresses a recurring, often undesirable tendency.",
+      "ko": "동사 연용형 + がち는 반복되는 부정적 경향을 나타냅니다.",
+      "de": "Verbstamm + がち bezeichnet eine wiederkehrende, oft unerwünschte Tendenz."
+    }
+  },
+  {
+    "id": "transfer-r107-19",
+    "level": "B2.1",
+    "targetId": "G227",
+    "title": {
+      "en": "Expensive products",
+      "ko": "고가 제품",
+      "de": "Teure Produkte"
+    },
+    "prompt": {
+      "en": "Challenge the belief that a more expensive product is necessarily better.",
+      "ko": "비싼 제품이 반드시 더 좋다는 생각에 반박하세요.",
+      "de": "Widersprich der Annahme, ein teureres Produkt sei zwangsläufig besser."
+    },
+    "model": "値段が高ければ品質が良いとは限りません。",
+    "criteria": {
+      "en": "とは限らない disputes an automatic inference, without claiming all expensive products are bad.",
+      "ko": "とは限らない는 자동적인 추론을 부정하며 전부 나쁘다고 주장하지 않습니다.",
+      "de": "とは限らない widerspricht einem Automatismus, ohne alle teuren Produkte abzuwerten."
+    }
+  },
+  {
+    "id": "transfer-r107-20",
+    "level": "B2.1",
+    "targetId": "G230",
+    "title": {
+      "en": "Unavoidable cancellation",
+      "ko": "불가피한 취소",
+      "de": "Unausweichliche Absage"
+    },
+    "prompt": {
+      "en": "Explain formally that the event must be cancelled due to the approaching typhoon.",
+      "ko": "태풍 접근 때문에 행사를 취소할 수밖에 없다고 격식 있게 설명하세요.",
+      "de": "Erkläre formell, dass die Veranstaltung wegen des nahenden Taifuns abgesagt werden muss."
+    },
+    "model": "台風の接近により、イベントを中止せざるを得ません。",
+    "criteria": {
+      "en": "ざるを得ない signals lack of viable alternatives; する becomes せざるを得ない.",
+      "ko": "ざるを得ない는 다른 선택이 없음을 나타내며 する는 せざるを得ない가 됩니다.",
+      "de": "ざるを得ない signalisiert fehlende Alternativen; する wird zu せざるを得ない."
+    }
+  },
+  {
+    "id": "transfer-r107-21",
+    "level": "B2.1",
+    "targetId": "G242",
+    "title": {
+      "en": "Partial success",
+      "ko": "부분적 성공",
+      "de": "Teilerfolg"
+    },
+    "prompt": {
+      "en": "Say that a new system was introduced but it has not produced the expected results.",
+      "ko": "새 시스템을 도입했지만 예상한 성과는 나오지 않았다고 말하세요.",
+      "de": "Sage, dass ein neues System eingeführt wurde, aber die erwarteten Ergebnisse ausblieben."
+    },
+    "model": "新しい制度を導入したものの、期待された成果は出ていません。",
+    "criteria": {
+      "en": "ものの acknowledges the first fact and contrasts an unexpected result.",
+      "ko": "ものの는 앞 사실을 인정하면서 기대와 다른 결과를 대조합니다.",
+      "de": "ものの räumt den ersten Sachverhalt ein und stellt ein unerwartetes Ergebnis gegenüber."
+    }
+  },
+  {
+    "id": "transfer-r107-22",
+    "level": "B2.2",
+    "targetId": "G286",
+    "title": {
+      "en": "Client document",
+      "ko": "고객 자료",
+      "de": "Kundenunterlagen"
+    },
+    "prompt": {
+      "en": "Tell a client you have reviewed their attached document, using humble language about your own action.",
+      "ko": "고객에게 첨부 문서를 확인했다고 자신의 행동을 낮추어 말하세요.",
+      "de": "Teile einem Kunden mit, dass du seinen Anhang geprüft hast, mit bescheidener Sprache für deine Handlung."
+    },
+    "model": "添付の資料を拝見いたしました。",
+    "criteria": {
+      "en": "拝見する humbly describes your seeing/reading, not the client's action.",
+      "ko": "拝見する는 상대가 아니라 자신이 보는 행동을 낮춥니다.",
+      "de": "拝見する bezeichnet bescheiden das eigene Sehen, nicht die Handlung des Kunden."
+    }
+  },
+  {
+    "id": "transfer-r107-23",
+    "level": "B2.2",
+    "targetId": "G308",
+    "title": {
+      "en": "Once confirmed",
+      "ko": "확인하는 즉시",
+      "de": "Sobald bestätigt"
+    },
+    "prompt": {
+      "en": "Write a short business message promising to contact the recipient as soon as the schedule is confirmed.",
+      "ko": "일정이 확정되는 즉시 연락하겠다는 짧은 업무 메시지를 작성하세요.",
+      "de": "Schreibe eine kurze Geschäftsnachricht; du meldest dich, sobald der Termin feststeht."
+    },
+    "model": "日程が確定し次第、ご連絡いたします。",
+    "criteria": {
+      "en": "Verb stem + 次第 indicates immediately after the condition is fulfilled.",
+      "ko": "동사 연용형 + 次第는 조건이 충족되는 즉시를 나타냅니다.",
+      "de": "Verbstamm + 次第 bezeichnet unmittelbar nach Eintreten der Bedingung."
+    }
+  },
+  {
+    "id": "transfer-r107-24",
+    "level": "B2.2",
+    "targetId": "G301",
+    "title": {
+      "en": "Evidence-based decision",
+      "ko": "근거에 따른 결정",
+      "de": "Evidenzbasierte Entscheidung"
+    },
+    "prompt": {
+      "en": "Explain that a proposal was revised using the survey results as its basis.",
+      "ko": "설문 결과를 근거로 제안서를 수정했다고 설명하세요.",
+      "de": "Erkläre, dass ein Vorschlag anhand der Umfrageergebnisse überarbeitet wurde."
+    },
+    "model": "アンケートの結果に基づいて、提案を修正しました。",
+    "criteria": {
+      "en": "に基づいて introduces the evidential basis of a decision.",
+      "ko": "に基づいて는 결정의 근거를 나타냅니다.",
+      "de": "に基づいて führt die Grundlage einer Entscheidung ein."
+    }
+  },
+  {
+    "id": "transfer-r107-25",
+    "level": "C1.1",
+    "targetId": "G340",
+    "title": {
+      "en": "Too late to appeal",
+      "ko": "뒤늦은 이의 제기",
+      "de": "Zu später Einspruch"
+    },
+    "prompt": {
+      "en": "Argue that complaining now is unlikely to change the outcome because the deadline has passed.",
+      "ko": "기한이 지났으므로 지금 항의해도 결과가 바뀌기 어렵다고 주장하세요.",
+      "de": "Argumentiere, dass eine Beschwerde jetzt das Ergebnis kaum ändern wird, da die Frist abgelaufen ist."
+    },
+    "model": "期限が過ぎている以上、今さら抗議したところで結果は変わらないだろう。",
+    "criteria": {
+      "en": "たところで introduces a hypothetical action whose desired effect is unlikely.",
+      "ko": "たところで는 원하는 효과를 기대하기 어려운 가정적 행동을 제시합니다.",
+      "de": "たところで führt eine hypothetische Handlung mit unwahrscheinlicher erhoffter Wirkung ein."
+    }
+  },
+  {
+    "id": "transfer-r107-26",
+    "level": "C1.1",
+    "targetId": "G366",
+    "title": {
+      "en": "Policy assessment",
+      "ko": "정책 평가",
+      "de": "Politikbewertung"
+    },
+    "prompt": {
+      "en": "Evaluate a policy against its stated objectives and say it needs revision.",
+      "ko": "정책의 명시된 목표에 비추어 수정이 필요하다고 평가하세요.",
+      "de": "Bewerte eine Richtlinie anhand ihrer erklärten Ziele und fordere eine Überarbeitung."
+    },
+    "model": "当初の目標に照らして、この政策は見直す必要がある。",
+    "criteria": {
+      "en": "に照らして introduces a reference standard for evaluation.",
+      "ko": "に照らして는 평가 기준을 제시합니다.",
+      "de": "に照らして führt einen Bewertungsmaßstab ein."
+    }
+  },
+  {
+    "id": "transfer-r107-27",
+    "level": "C1.1",
+    "targetId": "G352",
+    "title": {
+      "en": "Overgeneralization",
+      "ko": "지나친 일반화",
+      "de": "Übergeneralisierung"
+    },
+    "prompt": {
+      "en": "Criticize an analysis for tending to generalize from limited data, in measured formal language.",
+      "ko": "제한된 자료를 지나치게 일반화하는 분석의 경향을 절제된 문어체로 비판하세요.",
+      "de": "Kritisiere sachlich-formell die Neigung einer Analyse, aus begrenzten Daten zu verallgemeinern."
+    },
+    "model": "この分析は限られたデータから過度に一般化するきらいがある。",
+    "criteria": {
+      "en": "きらいがある is a formal critical observation about a tendency, not a claim of inevitability.",
+      "ko": "きらいがある는 필연성이 아닌 경향을 비판하는 격식 표현입니다.",
+      "de": "きらいがある bezeichnet eine kritisch betrachtete Tendenz, keine Unvermeidbarkeit."
+    }
+  },
+  {
+    "id": "transfer-r107-28",
+    "level": "C1.2",
+    "targetId": "G381",
+    "title": {
+      "en": "Safety recommendation",
+      "ko": "안전 권고",
+      "de": "Sicherheitsempfehlung"
+    },
+    "prompt": {
+      "en": "Recommend revising safety measures in light of recent accidents, in formal prose.",
+      "ko": "최근 사고를 고려해 안전 대책의 재검토를 권고하는 문장을 작성하세요.",
+      "de": "Empfiehl in formeller Schriftsprache eine Überarbeitung der Sicherheitsmaßnahmen angesichts jüngster Unfälle."
+    },
+    "model": "最近の事故の状況に鑑み、安全対策を見直すべきである。",
+    "criteria": {
+      "en": "に鑑み signals formal consideration of relevant circumstances.",
+      "ko": "に鑑み는 관련 상황을 고려한다는 격식 표현입니다.",
+      "de": "に鑑み bezeichnet die formelle Berücksichtigung relevanter Umstände."
+    }
+  },
+  {
+    "id": "transfer-r107-29",
+    "level": "C1.2",
+    "targetId": "G391",
+    "title": {
+      "en": "Cautious evaluation",
+      "ko": "신중한 평가",
+      "de": "Vorsichtige Bewertung"
+    },
+    "prompt": {
+      "en": "Say that the evidence is insufficient to call the program a success; avoid an absolute rejection.",
+      "ko": "근거가 부족해 프로그램을 성공이라 하기는 어렵다고 단정하지 않고 말하세요.",
+      "de": "Sage, dass die Belege nicht ausreichen, um das Programm als Erfolg zu bezeichnen; vermeide ein absolutes Urteil."
+    },
+    "model": "現時点の証拠だけでは、この事業が成功したとは言い難い。",
+    "criteria": {
+      "en": "とは言い難い avoids asserting the positive judgment, rather than proving the opposite.",
+      "ko": "とは言い難い는 반대를 입증하기보다 긍정 판단을 유보합니다.",
+      "de": "とは言い難い verweigert das positive Urteil, ohne das Gegenteil zu beweisen."
+    }
+  },
+  {
+    "id": "transfer-r107-30",
+    "level": "C1.2",
+    "targetId": "G413",
+    "title": {
+      "en": "Meeting mediation",
+      "ko": "회의 내용 전달",
+      "de": "Vermittlung eines Sitzungsergebnisses"
+    },
+    "prompt": {
+      "en": "Summarize a long discussion in one sentence: the committee supports the goal, but wants a smaller initial rollout.",
+      "ko": "긴 논의를 한 문장으로 요약하세요. 위원회는 목표를 지지하지만 첫 시행은 소규모로 원합니다.",
+      "de": "Fasse eine lange Diskussion zusammen: Der Ausschuss unterstützt das Ziel, möchte aber eine kleinere Einführung."
+    },
+    "model": "議論を要約すると、委員会は目標には賛同しているが、まずは小規模な導入を望んでいるということだ。",
+    "criteria": {
+      "en": "を要約すると introduces the compressed conclusion; retain both support and the condition.",
+      "ko": "を要約すると는 압축한 결론을 도입하며 찬성과 조건을 모두 유지합니다.",
+      "de": "を要約すると leitet die komprimierte Schlussfolgerung ein; Zustimmung und Bedingung bleiben erhalten."
+    }
+  }
+]
