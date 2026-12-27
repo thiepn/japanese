@@ -1,14 +1,16 @@
+import { PracticeCatalog } from './PracticeCatalog';
+import {practiceEntries} from './practiceCatalogData';
 import { PracticeRecommendations } from './PracticeRecommendations';
 import { WeaknessRecommendations } from "./WeaknessRecommendations";
 import { CurriculumCatalog } from "./CurriculumCatalog";
 import { ProgressInsights, ProgressPreview } from "./ProgressInsights";
 import { PathwaySettings,NextActivities } from "./PathwaySettings";
 import { DailyJourney } from "./DailyJourney";
-import type { PathLane, PathKind } from './learningPath';
+import type { PathKind } from './learningPath';
 import { ALL_LEVELS, getBandForLevel, type LevelId } from './b/src/types/curriculum';
 import { Finder, Preferences } from "./Product";
 import { RoundBar } from "./RoundBar";
-import React, { useEffect, useState } from "react";
+import React, { createContext, useContext, useEffect, useState } from "react";
 import { TopNav, type AppScreen } from "./b/src/components/TopNav";
 import {
   PRIMARY_NAV_REGISTRY,
@@ -55,37 +57,29 @@ const labels = [
 const voice = () =>
   window.speechSynthesis?.getVoices().some((v) => v.lang.startsWith("ja")) ??
   false;
-function useReport() {
-  const [data, set] = useState<Report>();
-  useEffect(() => {
-    let n = 0;
-    async function load() {
-      const id = ++n;
-      try {
-        const next = await window.japaneseHost!.summary(voice());
-        if (id === n) set(next);
-      } catch (e) {
-        if (id === n) failure(e);
-      }
+const StudyReportContext=createContext<Report|undefined>(undefined);
+export function StudyReportProvider({children}:React.PropsWithChildren){
+  const [data,set]=useState<Report>();
+  useEffect(()=>{
+    let disposed=false,running=false,pending=false,timer:ReturnType<typeof setTimeout>|undefined;
+    async function load(){
+      if(disposed)return;
+      if(running){pending=true;return;}
+      running=true;pending=false;
+      try{const next=await window.japaneseHost!.summary(voice());if(!disposed)set(next);}
+      catch(e){if(!disposed)failure(e);}
+      finally{running=false;if(pending&&!disposed)schedule();}
     }
-    const timer = setInterval(load, 60000);
-    const on = () => {
-      void load();
-    };
-    on();
-    window.addEventListener("learner", on);
-    window.addEventListener("focus", on);
-    window.speechSynthesis?.addEventListener("voiceschanged", on);
-    return () => {
-      ++n;
-      clearInterval(timer);
-      window.removeEventListener("learner", on);
-      window.removeEventListener("focus", on);
-      window.speechSynthesis?.removeEventListener("voiceschanged", on);
-    };
-  }, []);
-  return data;
+    function schedule(){if(disposed)return;clearTimeout(timer);timer=setTimeout(()=>void load(),80);}
+    void load();
+    const interval=setInterval(schedule,60000);
+    window.addEventListener("learner",schedule);window.addEventListener("focus",schedule);window.addEventListener("profilechange",schedule);
+    window.speechSynthesis?.addEventListener("voiceschanged",schedule);
+    return()=>{disposed=true;clearTimeout(timer);clearInterval(interval);window.removeEventListener("learner",schedule);window.removeEventListener("focus",schedule);window.removeEventListener("profilechange",schedule);window.speechSynthesis?.removeEventListener("voiceschanged",schedule);};
+  },[]);
+  return <StudyReportContext.Provider value={data}>{children}</StudyReportContext.Provider>;
 }
+function useReport(){return useContext(StudyReportContext);}
 function useLanguage() {
   const [lang, set] = useState(document.documentElement.lang as UiLanguage);
   useEffect(() => {
@@ -117,11 +111,11 @@ export function SharedBar({
         uiLanguage={lang}
         onChangeUiLanguage={change}
       />
-      <ActivityLinks lang={lang} />
+      {new URLSearchParams(location.search).has("module")&&<ActivityLinks lang={lang} />}
       {new URLSearchParams(location.search).has("module") && !new URLSearchParams(location.search).has("round") && (
         <nav className="r82-context-nav" aria-label={text(lang)("Activity navigation|학습 이동|Lernnavigation")}>
           <button type="button" onClick={()=>go("/")}>{text(lang)("‹ Today|‹ 오늘|‹ Heute")}</button>
-          {page==="learn"&&<button type="button" onClick={()=>go("/?view=learn")}>{text(lang)("Curriculum|교육 과정|Kursübersicht")}</button>}
+          {["learn","practice","review","library","settings"].includes(page)&&<button type="button" onClick={()=>{const restore=history.state?.studyFromPractice;if(page==="practice"&&restore){const params=new URLSearchParams({view:"practice"});if(typeof restore.group==="string"&&restore.group!=="all")params.set("skill",restore.group);if(typeof restore.query==="string"&&restore.query)params.set("search",restore.query.slice(0,150));go("/?"+params.toString());}else go(destination(page));}}>{text(lang)(page==="learn"?"Curriculum|교육 과정|Kursübersicht":page==="practice"?"Practice catalog|연습 목록|Übungskatalog":page==="review"?"Review overview|복습 개요|Wiederholungsübersicht":page==="library"?"Library overview|보관함 개요|Bibliotheksübersicht":"Settings overview|설정 개요|Einstellungsübersicht")}</button>}
           {s && s.resumable.length>0 && <button type="button" onClick={()=>go("/?view=today&unfinished=1")}>{text(lang)("Unfinished sessions|중단된 학습|Offene Sitzungen")} <strong>{s.resumable.length}</strong></button>}
         </nav>
       )}
@@ -182,62 +176,10 @@ const learn: Tile[] = [
     B + "reading&lab=1",
   ],
 ];
-const practice: Tile[] = [
-  [
-    "書",
-    "Kana studio|가나 연습|Kana üben",
-    "Writing, recall & listening|쓰기, 회상과 듣기|Schreiben, Abruf und Hören",
-    T + "practice#practice",
-  ],
-  [
-    "遊",
-    "Kana games|가나 게임|Kana-Spiele",
-    "Speed, recognition & recall|속도와 문자 인식|Tempo und Erkennung",
-    T + "games#games",
-  ],
-  [
-    "語",
-    "Vocabulary lab|어휘 실습|Wortschatztraining",
-    "Production, nuance, counters & collocations|산출, 뉘앙스, 조수사와 연어|Abruf, Nuancen, Zählwörter und Kollokationen",
-    K + "practice",
-  ],
-  [
-    "漢",
-    "Kanji & Hanja|한자와 한자어|Kanji und Hanja",
-    "Writing and inference|쓰기와 추론|Schreiben und Herleiten",
-    K + "practice&tab=hanja",
-  ],
-  [
-    "文",
-    "Sentence production|문장 산출|Satzproduktion",
-    "Recall & transformation|회상과 변환|Abruf und Umformung",
-    B + "practice&tab=sentences",
-  ],
-  [
-    "活",
-    "Grammar in use|문법 응용|Grammatik anwenden",
-    "Conjugation & patterns|활용과 문형|Konjugation und Satzmuster",
-    B + "practice&tab=grammar",
-  ],
-  [
-    "耳",
-    "Listening|듣기|Hören",
-    "Dictation & recognition|받아쓰기와 듣기|Diktat und Erkennen",
-    B + "practice&tab=listening",
-  ],
-  [
-    "声",
-    "Conversation|회화|Konversation",
-    "Dialogue & pronunciation|대화와 발음|Dialog und Aussprache",
-    B + "practice&tab=application",
-  ],
-  [
-    "試",
-    "Assessments|평가|Tests",
-    "Mixed practice & level tests|통합 연습과 레벨 평가|Gemischte Übungen und Einstufung",
-    B + "practice&tab=mixed&assess=1",
-  ],
-];
+const practiceTile=(id:string):Tile=>{
+  const e=practiceEntries.find(x=>x.id===id)!;
+  return [e.glyph,e.title,e.detail,e.href];
+};
 const library: Tile[] = [
   [
     "辞",
@@ -382,7 +324,7 @@ function SettingsLinks({ lang }: { lang: UiLanguage }) {
 function ActivityLinks({ lang }: { lang: UiLanguage }) {
   const l = text(lang),
     params = new URLSearchParams(location.search);
-  const items = [...learn, library[0], library[1], practice[4]];
+  const items = [...learn, library[0], library[1], practiceTile("sentence")];
   const [open,setOpen]=useState(false);
   useEffect(()=>setOpen(false),[location.search]);
   const links=items.map(([symbol, name, , url]) => {
@@ -452,10 +394,6 @@ const pathMetric:Record<PathKind,string>={
   reading:"Latest quiz passed|최근 퀴즈 통과|Letzter Quiz bestanden",
   listening:"Correct without transcript|원문 없이 정답|Richtig ohne Text",
 };
-function laneTile(lane:PathLane):Tile {
-  const glyph:Record<PathKind,string>={kana:"あ",vocabulary:"語",kanji:"漢",grammar:"文",sentences:"話",reading:"読",listening:"耳"};
-  return [glyph[lane.kind],pathNames[lane.kind],(lane.next??lane.level??"") ,lane.href];
-}
 function UnifiedPath({report,lang}: {report:Report;lang:UiLanguage}) {
   const l=text(lang);
   const [chosen,setChosen]=useState<LevelId>(report.path.focus);
@@ -543,6 +481,8 @@ export function CompassPage({ page }: { page: string }) {
     reviews[i],
   ]);
   const showDay = page === "today" || page === "review";
+  const unfinished=page==="today"&&new URLSearchParams(location.search).has("unfinished");
+  if(unfinished)return <main className="jp-page" id="main-content"><div className="jp-title"><h1>{l("Unfinished sessions|중단된 학습|Offene Sitzungen")}</h1></div><div className="r95-quick-actions"><button className="r74-return" type="button" onClick={()=>go("/")}>{l("Back to today’s plan|오늘 학습으로|Zurück zum Tagesplan")}</button></div><section className="r95-resume-only">{!data?<p role="status">{l("Checking progress…|진도 확인 중…|Fortschritt wird geladen…")}</p>:resumes.length?<Tiles list={resumes}/>:<p>{l("No unfinished sessions|중단된 학습 없음|Keine offenen Sitzungen")}</p>}</section></main>;
   return (
     <main className="jp-page" id="main-content">
       <div className="jp-title">
@@ -599,15 +539,10 @@ export function CompassPage({ page }: { page: string }) {
           </p>
         ) : (
           <>
-            {page === "today" && new URLSearchParams(location.search).has("unfinished") && <section className="r82-resumes">
-              <h2>{l("Unfinished sessions|중단된 학습|Offene Sitzungen")}</h2>
-              {resumes.length ? <Tiles list={resumes}/> : <p>{l("No unfinished sessions|중단된 학습 없음|Keine offenen Sitzungen")}</p>}
-              <button type="button" className="r74-return" onClick={()=>go("/")}>{l("Back to today’s plan|오늘 학습으로|Zurück zum Tagesplan")}</button>
-            </section>}
             {page === "today" && <DailyJourney report={data} lang={lang} resumes={resumes} paths={reviews}/>}
             {page === "today" && <ProgressPreview report={data} lang={lang}/>}
-            {page === "today" && <UnifiedPath report={data} lang={lang} />}
-            {resumes.length > 0 && !new URLSearchParams(location.search).has("unfinished") && (
+            {page === "today" && <details className="r95-disclosure"><summary>{l("Course levels & progress|과정 레벨과 진도|Kursniveaus & Fortschritt")}<span>{data.path.practiced}/{data.path.eligible}</span></summary><UnifiedPath report={data} lang={lang}/></details>}
+            {page==="review"&&resumes.length > 0 && (
               <>
                 <h2>{l("Continue studying|이어서 학습|Weiterlernen")}</h2>
                 <Tiles list={resumes} />
@@ -702,7 +637,7 @@ export function CompassPage({ page }: { page: string }) {
                   data.plans.kana.topConfusionIds.length > 0 ||
                   data.plans.words.remediationEntityIds.length > 0) && (
                   <>
-                    <h2>{l("Needs attention|집중 연습|Gezielt üben")}</h2>
+                    <details className="r95-disclosure"><summary>{l("Recovery workspaces|오답 복구 도구|Fehlertrainingsbereiche")}</summary>
                     <Tiles
                       list={[
                         ...(data.plans.words.remediationEntityIds.length
@@ -728,14 +663,14 @@ export function CompassPage({ page }: { page: string }) {
                             ]
                           : []),
                         ...(data.plans.kana.topConfusionIds.length
-                          ? [practice[0]]
+                          ? [practiceTile("kana")]
                           : []),
                       ]}
                     />
+                    </details>
                   </>
                 )}
-                <h2>{l("Explore|둘러보기|Entdecken")}</h2>
-                <Tiles list={[learn[1], learn[2], learn[5]]} />
+                <div className="r95-quick-actions"><button className="r74-return" type="button" onClick={()=>go("/?view=learn")}>{l("Browse curriculum|교육 과정 탐색|Kursübersicht")}</button><button className="r74-return" type="button" onClick={()=>go("/?view=practice")}>{l("Browse practice|연습 목록|Übungskatalog")}</button><button className="r74-return" type="button" onClick={()=>go("/?view=library")}>{l("Open library|보관함 열기|Bibliothek öffnen")}</button></div>
               </>
             )}
           </>
@@ -748,10 +683,11 @@ export function CompassPage({ page }: { page: string }) {
       )}
       {page === "learn" && (
         <>
-          {data&&<><PathwaySettings report={data} lang={lang}/><WeaknessRecommendations items={data.path.recovery.recommendations} lang={lang} completedToday={data.path.recovery.recoveredToday}/><PracticeRecommendations items={data.path.practice} lang={lang}/></>}
+          {data&&<PathwaySettings report={data} lang={lang}/>}
           {data?.path.next && <section className="r74-lesson-intro mb-5"><h2>{l(pathNames[data.path.next.kind])}{data.path.next.level?" · "+data.path.next.level:""}</h2><button className="journey-main-action" type="button" onClick={()=>go(data.path.next!.href)}>{l("Continue next activity|다음 활동 계속|Nächste Aktivität")}<ArrowRight size={16}/></button></section>}
-          {resumes.length>0&&<><h2>{l("Unfinished sessions|중단된 학습|Offene Sitzungen")}</h2><Tiles list={resumes}/></>}
+          {resumes.length>0&&<div className="r95-quick-actions"><button type="button" className="r74-return" onClick={()=>go("/?view=today&unfinished=1")}>{l("Unfinished sessions|중단된 학습|Offene Sitzungen")} ({resumes.length})<ArrowRight size={16}/></button></div>}
           {data?<CurriculumCatalog path={data.path} lang={lang}/>:<><p role="status">{l("Checking progress…|진도 확인 중…|Fortschritt wird geladen…")}</p><Tiles list={learn}/></>}
+          {data&&<details className="r95-disclosure"><summary>{l("Optional practice recommendations|선택 연습 추천|Freiwillige Übungsempfehlungen")}</summary><WeaknessRecommendations items={data.path.recovery.recommendations} lang={lang} completedToday={data.path.recovery.recoveredToday}/><PracticeRecommendations items={data.path.practice} lang={lang}/></details>}
           <h2>{l("Study paths|학습 경로|Lernwege")}</h2>
           <Tiles
             list={[
@@ -769,32 +705,10 @@ export function CompassPage({ page }: { page: string }) {
       )}
       {page === "practice" && (
         <>
-          <section className="r74-lesson-intro mb-5"><p className="journey-kicker">{l("ACTIVE PRACTICE|능동 연습|AKTIVES TRAINING")}</p><h2>{l("Practice Sprint|집중 연습|Übungssprint")}</h2><p>{l("Mix active recall, context reconstruction and listening in a short native practice session. Review dates stay unchanged.|짧은 세션에서 회상·문맥·듣기를 연습하세요. 복습 일정은 바뀌지 않습니다.|Kurze Übungen mit Abruf, Kontext und Hörtraining. Wiederholungsdaten bleiben unverändert.")}</p><button type="button" className="journey-main-action mt-4" onClick={()=>go(K+"practice&tab=sprint")}>{l("Choose a challenge|연습 방식 선택|Übung wählen")}<ArrowRight size={17}/></button></section>
+          {resumes.length>0&&<div className="r95-quick-actions"><button type="button" className="journey-main-action" onClick={()=>go(resumes[0][3])}>{l("Resume session|학습 이어가기|Sitzung fortsetzen")}<ArrowRight size={16}/></button><button type="button" className="r74-return" onClick={()=>go("/?view=today&unfinished=1")}>{l("All unfinished sessions|모든 중단된 학습|Alle offenen Sitzungen")} ({resumes.length})</button></div>}
           {data&&<PracticeRecommendations items={data.path.practice} lang={lang}/>}
-          <h2>{l("Try something different|다양한 연습|Abwechslungsreich üben")}</h2>
-          <Tiles list={[
-            ["文","Sentence Forge|문장 제작소|Satzwerkstatt","60 grammar challenges · build, rewrite, respond|60문항 · 조립·변환·응답|60 Aufgaben · Satzbau, Umformung, Antwort",B+"practice&tab=forge"],
-            ["書","Real-world writing|실전 작문|Alltagsschreiben","30 messages, requests and longer responses|메시지·요청·긴 답안 30개|30 Nachrichten, Anfragen und längere Antworten",B+"practice&tab=forge&writing=1"],
-            ["語","Contextual vocabulary|문맥 어휘|Wortschatz im Kontext","50 context and meaning challenges|문맥·의미 문제 50개|50 Kontext- und Bedeutungsaufgaben",K+"practice&tab=context"],
-            ["句","Sentence scramble|문장 조립|Satzpuzzle","Reconstruct real sentences|실제 문장 재구성|Echte Sätze zusammensetzen",K+"practice&tab=scramble"],
-            ["読","Read & Retell|읽고 다시 말하기|Lesen & Nacherzählen","Find evidence, then retell from memory|근거 찾고 기억으로 회상|Belege finden, dann nacherzählen",B+"reading&retell=1"],
-            ["会","Guided conversations|가이드 회화|Geführte Gespräche","20 new multi-turn journeys across A1–C1|A1–C1 새 다중 턴 여정 20개|20 neue mehrstufige Dialoge A1–C1",B+"practice&tab=application&journeys=1"],
-            ["話","Branching dialogues|분기 대화|Verzweigte Dialoge","Choose responses in situations|상황에서 응답 선택|In Situationen antworten",K+"practice&tab=scenarios"],
-            ["復","Mistake rescue|오답 집중|Fehlertraining","Practice difficult items again|어려운 항목 재연습|Schwierige Wörter erneut üben",K+"practice&tab=sprint&source=recovery"],
-            ["声","Pronunciation & speaking|발음과 말하기|Aussprache & Sprechen","12 sound contrasts · 20 spoken responses|소리 대조 12개 · 상황 발화 20개|12 Lautkontraste · 20 mündliche Antworten",B+"practice&tab=speaking"],
-            ["音","Sound and pitch|음성·피치|Laut und Tonhöhe","Mora, rhythm and sound|모라·리듬·소리|Moren, Rhythmus und Laute",K+"practice&tab=listening"]
-          ]}/>
-          <h2>{l("All practice areas|모든 연습 영역|Alle Übungsbereiche")}</h2>
-          <Tiles list={practice} />
-          <h2>{l("Guided workout|가이드 훈련|Geführtes Training")}</h2>
-          <Tiles
-            list={[5, 10, 20].map((n) => [
-              "時",
-              n + " " + l("minutes|분|Minuten"),
-              "Sentence training|문장 연습|Satztraining",
-              B + "workout&minutes=" + n,
-            ])}
-          />
+          {data&&data.path.recovery.recommendations.length>0&&<details className="r95-disclosure"><summary>{l("Mistake recovery|오답 복구|Fehlertraining")}<span>{data.path.recovery.recommendations.length}</span></summary><WeaknessRecommendations items={data.path.recovery.recommendations} lang={lang} completedToday={data.path.recovery.recoveredToday}/></details>}
+          <PracticeCatalog lang={lang}/>
         </>
       )}
       {page === "library" && <Tiles list={library} />}
@@ -804,7 +718,7 @@ export function CompassPage({ page }: { page: string }) {
           <Tiles list={settings.slice(0, 3)} />
           <h2>{l("Progress|진도|Fortschritt")}</h2>
           <Tiles list={[["歩","Progress & goals|진도와 목표|Fortschritt & Ziele","All academies · study history|전체 아카데미 · 학습 기록|Alle Akademien · Lernverlauf","/?view=progress"],...settings.slice(3)]} />
-          <p className="jp-status">C05.1 R94 · {l("Release candidate|출시 후보|Freigabekandidat")}</p>
+          <p className="jp-status">C05.1 R95 · {l("Release candidate|출시 후보|Freigabekandidat")}</p>
           <p className="jp-status">
             {installed && <CheckCircle2 size={16} />}
             {installed

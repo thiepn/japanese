@@ -1,0 +1,51 @@
+export const practiceGroups=[
+ {id:'script',title:'Kana & kanji|가나와 한자|Kana & Kanji'},
+ {id:'words',title:'Vocabulary & usage|어휘와 용법|Wortschatz & Gebrauch'},
+ {id:'grammar',title:'Grammar & writing|문법과 작문|Grammatik & Schreiben'},
+ {id:'reading',title:'Reading & listening|독해와 듣기|Lesen & Hören'},
+ {id:'speaking',title:'Speaking & conversation|말하기와 회화|Sprechen & Dialoge'},
+ {id:'mixed',title:'Mixed practice & assessment|통합 연습과 평가|Gemischtes Training & Tests'},
+ {id:'recovery',title:'Mistake recovery|오답 복구|Fehlertraining'}
+] as const;
+export type PracticeGroup=typeof practiceGroups[number]['id'];
+export type PracticeEntry={id:string;group:PracticeGroup;glyph:string;title:string;detail:string;href:string;keywords?:string;academy:'foundations'|'kotoba'|'bunshou'};
+const K='/?module=kotoba&section=',B='/?module=bunshou&section=',T='/?module=foundations&section=';
+export const practiceEntries:PracticeEntry[]=[
+ {id:'kana',group:'script',glyph:'あ',title:'Kana studio|가나 연습|Kana üben',detail:'Writing, recall & listening|쓰기·회상·듣기|Schreiben, Abruf und Hören',href:T+'practice#practice',academy:'foundations',keywords:'hiragana katakana ひらがな カタカナ'},
+ {id:'kana-games',group:'script',glyph:'遊',title:'Kana games|가나 게임|Kana-Spiele',detail:'Speed and character recognition|속도와 문자 인식|Tempo und Zeichenerkennung',href:T+'games#games',academy:'foundations'},
+ {id:'hanja',group:'script',glyph:'漢',title:'Kanji & Hanja lab|한자와 한자어|Kanji- und Hanja-Labor',detail:'Character connections and inference|한자 연결과 추론|Zeichenverbindungen und Herleiten',href:K+'practice&tab=hanja',academy:'kotoba'},
+ {id:'context',group:'words',glyph:'語',title:'Contextual vocabulary|문맥 어휘|Wortschatz im Kontext',detail:'50 word-choice and meaning challenges|문맥·의미 문제 50개|50 Kontext- und Bedeutungsaufgaben',href:K+'practice&tab=context',academy:'kotoba',keywords:'cloze collocation 문맥 連語 Lückentext'},
+ {id:'sprint',group:'words',glyph:'速',title:'Vocabulary practice sprint|어휘 집중 연습|Wortschatz-Sprint',detail:'Choose level, source and recall format|레벨·어휘 범위·회상 방식 선택|Niveau, Wörter und Abrufformat wählen',href:K+'practice&tab=sprint',academy:'kotoba'},
+ {id:'collocation',group:'words',glyph:'連',title:'Collocation explorer|연어 탐색|Kollokationen',detail:'Natural word combinations in context|문맥 속 자연스러운 단어 조합|Natürliche Wortverbindungen im Kontext',href:K+'practice&tab=collocations',academy:'kotoba'},
+ {id:'transitivity',group:'words',glyph:'対',title:'Transitivity pairs|자·타동사 짝|Transitivitätspaare',detail:'Distinguish intransitive and transitive verbs|자동사와 타동사 구별|Transitive und intransitive Verben unterscheiden',href:K+'practice&tab=transitivity',academy:'kotoba'},
+ {id:'forge',group:'grammar',glyph:'文',title:'Sentence Forge|문장 제작소|Satzwerkstatt',detail:'60 build, rewrite and respond challenges|조립·변환·응답 60문항|60 Satzbau-, Umformungs- und Antwortaufgaben',href:B+'practice&tab=forge',academy:'bunshou'},
+ {id:'writing',group:'grammar',glyph:'書',title:'Real-world writing|실전 작문|Alltagsschreiben',detail:'30 messages, requests and longer responses|메시지·요청·긴 답안 30개|30 Nachrichten, Anfragen und längere Antworten',href:B+'practice&tab=forge&writing=1',academy:'bunshou'},
+ {id:'sentence',group:'grammar',glyph:'句',title:'Sentence production|문장 산출|Satzproduktion',detail:'Recall and transform course sentences|과정 문장 회상과 변환|Kurssätze abrufen und umformen',href:B+'practice&tab=sentences',academy:'bunshou'},
+ {id:'scramble',group:'grammar',glyph:'組',title:'Sentence scramble|문장 조립|Satzpuzzle',detail:'Reconstruct Japanese sentences|일본어 문장 재구성|Japanische Sätze zusammensetzen',href:K+'practice&tab=scramble',academy:'kotoba'},
+ {id:'grammar',group:'grammar',glyph:'活',title:'Grammar in use|문법 응용|Grammatik anwenden',detail:'Conjugation, patterns and error correction|활용·문형·오류 교정|Konjugation, Muster und Fehlerkorrektur',href:B+'practice&tab=grammar',academy:'bunshou'},
+ {id:'retell',group:'reading',glyph:'読',title:'Read & Retell|읽고 다시 말하기|Lesen & Nacherzählen',detail:'Find evidence, then retell from memory|근거 찾고 기억으로 회상|Belege finden und aus dem Gedächtnis erzählen',href:B+'reading&retell=1',academy:'bunshou'},
+ {id:'listening',group:'reading',glyph:'聴',title:'Listening Lab|듣기 실습|Hörlabor',detail:'50 situations and comprehension questions|상황별 듣기와 이해 문제 50개|50 Situationen und Verständnisfragen',href:B+'reading&lab=1',academy:'bunshou'},
+ {id:'dictation',group:'reading',glyph:'耳',title:'Dictation & recognition|받아쓰기와 듣기|Diktat & Erkennen',detail:'Listen to and reconstruct sentences|문장을 듣고 복원|Sätze hören und rekonstruieren',href:B+'practice&tab=listening',academy:'bunshou'},
+ {id:'word-audio',group:'reading',glyph:'音',title:'Word audio & pitch|어휘 음성·피치|Wortklang & Tonhöhe',detail:'Audio loops, mora and sound awareness|반복 듣기·모라·소리 인식|Audioschleifen, Moren und Lautbewusstsein',href:K+'practice&tab=listening',academy:'kotoba'},
+ {id:'speaking',group:'speaking',glyph:'声',title:'Pronunciation & speaking|발음과 말하기|Aussprache & Sprechen',detail:'12 sound contrasts and 20 spoken responses|소리 대조 12개·상황 발화 20개|12 Lautkontraste und 20 mündliche Antworten',href:B+'practice&tab=speaking',academy:'bunshou'},
+ {id:'guided-dialogue',group:'speaking',glyph:'会',title:'Guided conversations|가이드 회화|Geführte Gespräche',detail:'20 multi-turn journeys across A1–C1|A1–C1 다중 턴 대화 20개|20 mehrstufige Dialoge auf A1–C1',href:B+'practice&tab=application&journeys=1',academy:'bunshou'},
+ {id:'conversation',group:'speaking',glyph:'話',title:'Conversation library|회화 보관함|Dialogbibliothek',detail:'Full scenario catalog and speaking rehearsal|전체 대화 상황과 발화 연습|Alle Dialogsituationen und Sprechproben',href:B+'practice&tab=application',academy:'bunshou'},
+ {id:'branching',group:'speaking',glyph:'分',title:'Branching dialogues|분기 대화|Verzweigte Dialoge',detail:'Choose responses in situations|상황에서 응답 선택|In Situationen antworten',href:K+'practice&tab=scenarios',academy:'kotoba'},
+ {id:'fluency',group:'speaking',glyph:'流',title:'Fluency Studio|능동 유창성 연습|Flüssiges Sprechen',detail:'Situational expression rehearsal|상황별 표현 리허설|Situationsbezogene Ausdrücke üben',href:K+'practice&tab=fluency',academy:'kotoba'},
+ {id:'workout5',group:'mixed',glyph:'5',title:'5-minute sentence workout|5분 문장 훈련|5-Minuten-Satztraining',detail:'Short guided sentence session|짧은 가이드 문장 세션|Kurze geführte Satzübung',href:B+'workout&minutes=5',academy:'bunshou'},
+ {id:'workout10',group:'mixed',glyph:'10',title:'10-minute sentence workout|10분 문장 훈련|10-Minuten-Satztraining',detail:'Guided sentence session|가이드 문장 세션|Geführte Satzübung',href:B+'workout&minutes=10',academy:'bunshou'},
+ {id:'workout20',group:'mixed',glyph:'20',title:'20-minute sentence workout|20분 문장 훈련|20-Minuten-Satztraining',detail:'Longer guided sentence session|긴 가이드 문장 세션|Längere geführte Satzübung',href:B+'workout&minutes=20',academy:'bunshou'},
+ {id:'mixed',group:'mixed',glyph:'混',title:'Mixed sentence practice|통합 문장 연습|Gemischte Satzübungen',detail:'Varied retrieval and grammar|다양한 회상과 문법|Abwechslungsreicher Abruf und Grammatik',href:B+'practice&tab=mixed',academy:'bunshou'},
+ {id:'assessments',group:'mixed',glyph:'試',title:'Assessments|평가|Tests',detail:'Unit and course tests|단원 및 과정 평가|Einheiten- und Kurstests',href:B+'practice&tab=mixed&assess=1',academy:'bunshou'},
+ {id:'placement',group:'mixed',glyph:'級',title:'Placement diagnostic|레벨 진단|Einstufungsdiagnose',detail:'Grammar and reading probes|문법·독해 진단|Grammatik- und Leseaufgaben',href:B+'practice&tab=mixed&assess=placement',academy:'bunshou'},
+ {id:'games',group:'mixed',glyph:'遊',title:'Vocabulary games|어휘 게임|Wortschatzspiele',detail:'Meaning, kanji and recall challenges|뜻·한자·회상 문제|Bedeutung, Kanji und Abruf',href:K+'practice&tab=games',academy:'kotoba'},
+ {id:'word-recovery',group:'recovery',glyph:'復',title:'Vocabulary mistake rescue|어휘 오답 복구|Wortschatzfehler üben',detail:'Retry recorded word and kanji mistakes|기록된 단어·한자 오답 다시 풀기|Erfasste Wort- und Kanjifehler erneut üben',href:K+'practice&tab=sprint&source=recovery',academy:'kotoba'},
+ {id:'leech',group:'recovery',glyph:'難',title:'Difficult-word workshop|취약 어휘 연습|Schwierige Wörter',detail:'Repeatedly confused vocabulary|반복 혼동 어휘|Wiederholt verwechselte Wörter',href:K+'practice&tab=leech',academy:'kotoba'},
+ {id:'mistake-clinic',group:'recovery',glyph:'誤',title:'Sentence & grammar mistake clinic|문장·문법 오답 클리닉|Satz- und Grammatikfehler',detail:'Retry logged course mistakes|기록된 과정 오답 복습|Protokollierte Kursfehler wiederholen',href:B+'review&rescue=1',academy:'bunshou'},
+ {id:'kana-recovery',group:'recovery',glyph:'仮',title:'Kana confusion practice|혼동 가나 연습|Kana-Verwechslungen',detail:'Distinguish confused characters|혼동 문자 구분|Verwechselte Zeichen unterscheiden',href:T+'weakness',academy:'foundations'},
+];
+const normalize=(s:string)=>s.normalize('NFKC').toLocaleLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'').trim();
+export function filterPractice(group:PracticeGroup|'all',query:string){
+ const tokens=normalize(query).split(/\s+/).filter(Boolean);
+ return practiceEntries.filter(e=>(group==='all'||e.group===group)&&tokens.every(token=>normalize([e.title,e.detail,e.keywords,e.glyph,e.academy,practiceGroups.find(g=>g.id===e.group)?.title].join(' ')).includes(token)));
+}

@@ -1,7 +1,7 @@
 import { applyAppearance, normalizeAppearance, resolvedMode, type Appearance } from "./Appearance";
 import { advanceAudioGeneration } from './b/src/utils/audio';
 import { Selection } from "./Selection";
-import { CompassPage, SharedBar } from "./Study";
+import { CompassPage, SharedBar, StudyReportProvider } from "./Study";
 import { MobileViewport, SkipToLearning } from "./MobileViewport";
 import "./b/src/workspace.css";
 import "./study.css";
@@ -395,7 +395,7 @@ async function boot() {
       showRoute = setRoute;
     }, []);
     return (
-      <>
+      <StudyReportProvider>
         <MobileViewport/>
         <SkipToLearning lang={lang}/>
         {
@@ -409,7 +409,7 @@ async function boot() {
                   ? "settings"
                   : section === "review"
                     ? "review"
-                    : ["practice", "workout", "games"].includes(section)
+                    : (["practice", "workout", "games"].includes(section) || (section==="reading"&&(params.has("retell")||params.has("lab"))))
                       ? "practice"
                       : ["dictionary", "immersion"].includes(section)
                         ? "library"
@@ -435,7 +435,7 @@ async function boot() {
           </React.Activity>
         ))}
         </div>
-      </>
+      </StudyReportProvider>
     );
   }
   // Keep anchors used by Foundations as part of its route identity.
@@ -450,7 +450,9 @@ async function boot() {
     if (next.origin !== location.origin) return;
     if (next.href === location.href) return;
     history.replaceState({ ...history.state, studyScroll: scrollY }, "");
-    history.pushState({ studyScroll: 0, studyFrom: location.pathname + location.search + location.hash }, "", next);
+    const previous=new URLSearchParams(location.search);
+    const studyFromPractice=previous.get("view")==="practice"&&!previous.has("module")?history.state?.practiceBrowse:undefined;
+    history.pushState({ studyScroll: 0, studyFrom: location.pathname + location.search + location.hash, ...(studyFromPractice?{studyFromPractice}: {}) }, "", next);
     void activate(true).catch(failure);
   }
   window.japaneseNavigate = navigate;
