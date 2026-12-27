@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowLeftRight, Bookmark, EyeOff, Flag, GitBranch, Plus, Shuffle, X } from 'lucide-react';
 import { useKotoba } from '../context/KotobaContext';
+import {usageForLexeme} from '../data/collocationR115';
 import { AudioButton } from './AudioButton';
 import { contentService } from '../services/contentLoader';
 import { getKnowledgeState } from '../engine/fsrsEngine';
@@ -558,16 +559,17 @@ export const WordDetailModal: React.FC = () => {
                     <AudioButton text={col.ja} reading={col.reading} compact />
                   </div>
                   <p className="mt-1 text-xs text-[#5C5952] dark:text-[#A4A9B4]">
-                    {isKo ? col.ko || col.en : col.en}
+                    {isKo ? col.ko || col.en : preferences.uiLanguage==='de'?col.de||col.en:col.en}
                   </p>
                   {col.exampleJa && (
                     <p lang="ja" className="font-jp mt-1 text-[11px] text-[#1C1B19]/85 dark:text-[#F2F0EC]/85">
                       {col.exampleJa}
                     </p>
                   )}
+                  {col.category==='contextual-usage'&&<><p className="text-sm">{preferences.uiLanguage==='ko'?'의미':preferences.uiLanguage==='de'?'Bedeutung':'Sense'} {(col.senseIndex??0)+1} · {preferences.uiLanguage==='ko'?entry.senses.find(s=>s.index===col.senseIndex)?.ko?.[0]:entry.senses.find(s=>s.index===col.senseIndex)?.en?.[0]}</p>{col.exampleJa&&<p className="text-sm">{preferences.uiLanguage==='ko'?col.exampleKo:preferences.uiLanguage==='de'?col.exampleDe:col.exampleEn}</p>}{usageForLexeme(entry.id).find(u=>u.collocation===col.ja)&&<button type="button" className="text-sm font-semibold underline" onClick={()=>{const u=usageForLexeme(entry.id).find(u=>u.collocation===col.ja)!;setInspectedWordId(null);window.japaneseNavigate('/?module=kotoba&section=practice&tab=context&natural=1&contextItem='+u.id)}}>{preferences.uiLanguage==='ko'?'이 표현 연습':preferences.uiLanguage==='de'?'Ausdruck üben':'Practice this expression'}</button>}</>}
                   {(col.naturalnessNoteKo || col.naturalnessNoteEn) && (
                     <p className="mt-1 text-[11px] leading-relaxed text-[#27496D] dark:text-[#6B9FD4]">
-                      {isKo ? col.naturalnessNoteKo || col.naturalnessNoteEn : col.naturalnessNoteEn || col.naturalnessNoteKo}
+                      {isKo ? col.naturalnessNoteKo || col.naturalnessNoteEn : preferences.uiLanguage==='de'?col.naturalnessNoteDe||col.naturalnessNoteEn:col.naturalnessNoteEn || col.naturalnessNoteKo}
                     </p>
                   )}
                 </div>

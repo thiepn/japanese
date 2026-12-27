@@ -1,8 +1,9 @@
 import type {FullLearnerSnapshot} from './k/src/storage/db';
 import r93 from './k/src/data/contextR93.json';
 import r105 from './k/src/data/contextR105.json';
+import r115 from './k/src/data/contextR115.json';
 import activeKanji from './k/src/data/kanjiR106.json';
-const bank=[...r93,...r105];
+const bank=[...r93,...r105,...r115];
 export const kanjiBank=activeKanji;
 export const kanjiById=new Map(kanjiBank.map(i=>[i.id,i]));
 import {dateKey} from './daily';

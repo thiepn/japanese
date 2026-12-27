@@ -13,6 +13,7 @@ import type {
   V4ScenarioPack,
   V4SpecializedPack,
 } from '../types/content';
+import {applyNaturalCollocations,enrichCollocationPack,enrichIntelligence} from '../data/collocationR115';
 import { normalizeForSearch } from '../engine/normalize';
 
 const PACK_CACHE_PREFIX = 'kotoba-content-packs-';
@@ -263,7 +264,7 @@ class KotobaContentService {
         : this.fetchJsonCached<ComparisonGroup[]>('data/relations.json'),
       this.intelligence
         ? Promise.resolve(this.intelligence)
-        : this.fetchJsonCached<IntelligencePack>('data/intelligence.json'),
+        : this.fetchJsonCached<IntelligencePack>('data/intelligence.json').then(enrichIntelligence),
     ]);
 
     this.curriculum = curriculum;
@@ -282,7 +283,7 @@ class KotobaContentService {
   async loadVocabLevel(level: CEFRLevel): Promise<LexicalEntry[]> {
     const existing = this.vocabByLevel.get(level);
     if (existing) return existing;
-    const entries = await this.fetchJsonCached<LexicalEntry[]>(`data/vocab-${level.toLowerCase()}.json`);
+    const entries = (await this.fetchJsonCached<LexicalEntry[]>(`data/vocab-${level.toLowerCase()}.json`)).map(applyNaturalCollocations);
     this.vocabByLevel.set(level, entries);
     for (const e of entries) {
       this.vocabById.set(e.id, e);
@@ -318,7 +319,7 @@ class KotobaContentService {
 
   async loadV4Collocations(): Promise<V4CollocationPack> {
     if (this.v4Collocations) return this.v4Collocations;
-    this.v4Collocations = await this.fetchJsonCached<V4CollocationPack>('data/v4-collocations.json');
+    this.v4Collocations = enrichCollocationPack(await this.fetchJsonCached<V4CollocationPack>('data/v4-collocations.json'));
     return this.v4Collocations;
   }
 

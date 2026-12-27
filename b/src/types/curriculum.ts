@@ -283,7 +283,8 @@ export interface PracticeActivityRecord {
     | 'passage_listening'
     | 'listening_depth'
     | 'shadowing_rehearsal'
-    | 'extended_writing';
+    | 'extended_writing'
+    | 'pragmatics_choice';
   completedAt: string;
   level?: LevelId;
   unitId?: string;

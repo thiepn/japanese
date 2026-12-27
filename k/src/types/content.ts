@@ -138,6 +138,10 @@ export type SituationScenarioId =
   | 'daily-routines';
 
 export interface CollocationItem {
+  de?:string;
+  exampleKo?:string;
+  exampleDe?:string;
+  naturalnessNoteDe?:string | null;
   ja: string;
   reading?: string;
   en: string;
@@ -406,6 +410,11 @@ export interface SemanticDomainSummary {
 }
 
 export interface CollocationCatalogItem {
+  de?:string;
+  senseIndex?:number;
+  exampleKo?:string;
+  exampleDe?:string;
+  naturalnessNoteDe?:string | null;
   id: string;
   headword: string;
   headwordId: string;

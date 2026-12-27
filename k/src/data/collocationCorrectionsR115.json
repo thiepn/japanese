@@ -1,0 +1,268 @@
+{
+  "exclusions": [
+    {
+      "lexemeId": "lex:jmdict:1512670",
+      "phrases": [
+        "勉強に運ぶ"
+      ]
+    },
+    {
+      "lexemeId": "lex:jmdict:1304970",
+      "phrases": [
+        "仕事を引く"
+      ]
+    },
+    {
+      "lexemeId": "lex:jmdict:1543240",
+      "phrases": [
+        "予定で散る"
+      ]
+    },
+    {
+      "lexemeId": "lex:jmdict:1183720",
+      "phrases": [
+        "音楽が苦い"
+      ]
+    },
+    {
+      "lexemeId": "lex:jmdict:1553170",
+      "phrases": [
+        "旅行に当たる"
+      ]
+    },
+    {
+      "lexemeId": "lex:jmdict:1543750",
+      "phrases": [
+        "予約を解く",
+        "予約を確か"
+      ]
+    },
+    {
+      "lexemeId": "lex:jmdict:1443840",
+      "phrases": [
+        "電話が鳴く"
+      ]
+    },
+    {
+      "lexemeId": "lex:jmdict:1426650",
+      "phrases": [
+        "注文が殺す",
+        "注文を下る"
+      ]
+    },
+    {
+      "lexemeId": "lex:jmdict:1443000",
+      "phrases": [
+        "電気を多め"
+      ]
+    },
+    {
+      "lexemeId": "lex:jmdict:1550140",
+      "phrases": [
+        "理由で解く",
+        "理由で計る"
+      ]
+    },
+    {
+      "lexemeId": "lex:jmdict:1512220",
+      "phrases": [
+        "返事を下る",
+        "返事を引く"
+      ]
+    },
+    {
+      "lexemeId": "lex:jmdict:1156530",
+      "phrases": [
+        "意見が合わす"
+      ]
+    },
+    {
+      "lexemeId": "lex:jmdict:1551710",
+      "phrases": [
+        "立場を明らか",
+        "立場で付き合う"
+      ]
+    },
+    {
+      "lexemeId": "lex:jmdict:1436320",
+      "phrases": [
+        "提案に同じ",
+        "提案に負う"
+      ]
+    },
+    {
+      "lexemeId": "lex:jmdict:1359730",
+      "phrases": [
+        "信頼を食う",
+        "信頼を回す"
+      ]
+    },
+    {
+      "lexemeId": "lex:jmdict:1271310",
+      "phrases": [
+        "誤解を引く"
+      ]
+    },
+    {
+      "lexemeId": "lex:jmdict:1320140",
+      "phrases": [
+        "失敗を運ぶ"
+      ]
+    },
+    {
+      "lexemeId": "lex:jmdict:1215810",
+      "phrases": [
+        "関係で揺れる",
+        "関係を構う"
+      ]
+    },
+    {
+      "lexemeId": "lex:jmdict:1429120",
+      "phrases": [
+        "調査を行く",
+        "調査で新た"
+      ]
+    },
+    {
+      "lexemeId": "lex:jmdict:1254690",
+      "phrases": [
+        "結果に失う"
+      ]
+    },
+    {
+      "lexemeId": "lex:jmdict:1477840",
+      "phrases": [
+        "発表を余る"
+      ]
+    },
+    {
+      "lexemeId": "lex:jmdict:1599120",
+      "phrases": [
+        "取引に当たる",
+        "取引を包む"
+      ]
+    },
+    {
+      "lexemeId": "lex:jmdict:1261190",
+      "phrases": [
+        "原因を取る"
+      ]
+    },
+    {
+      "lexemeId": "lex:jmdict:1484620",
+      "phrases": [
+        "費用を顧みる"
+      ]
+    },
+    {
+      "lexemeId": "lex:jmdict:1535560",
+      "phrases": [
+        "目的を成す"
+      ]
+    },
+    {
+      "lexemeId": "lex:jmdict:1478620",
+      "phrases": [
+        "判断を尊い"
+      ]
+    },
+    {
+      "lexemeId": "lex:jmdict:1356510",
+      "phrases": [
+        "条件が結ぶ"
+      ]
+    },
+    {
+      "lexemeId": "lex:jmdict:1223440",
+      "phrases": [
+        "記録を出る"
+      ]
+    },
+    {
+      "lexemeId": "lex:jmdict:1535650",
+      "phrases": [
+        "目標を実る"
+      ]
+    },
+    {
+      "lexemeId": "lex:jmdict:1198960",
+      "phrases": [
+        "解決に苦い"
+      ]
+    },
+    {
+      "lexemeId": "lex:jmdict:1259390",
+      "phrases": [
+        "見解に引く"
+      ]
+    },
+    {
+      "lexemeId": "lex:jmdict:1517040",
+      "phrases": [
+        "方針を踏む"
+      ]
+    },
+    {
+      "lexemeId": "lex:jmdict:1383180",
+      "phrases": [
+        "責任を引く"
+      ]
+    },
+    {
+      "lexemeId": "lex:jmdict:1272110",
+      "phrases": [
+        "交渉を取る"
+      ]
+    },
+    {
+      "lexemeId": "lex:jmdict:1173660",
+      "phrases": [
+        "影響を待つ"
+      ]
+    }
+  ],
+  "corrections": [
+    {
+      "lexemeId": "lex:jmdict:1443840",
+      "ja": "電話が通じる",
+      "en": "The call goes through",
+      "ko": "전화가 연결되다",
+      "senseIndex": 0
+    },
+    {
+      "lexemeId": "lex:jmdict:1443840",
+      "ja": "電話を使う",
+      "en": "Use the telephone",
+      "ko": "전화를 사용하다",
+      "senseIndex": 1
+    },
+    {
+      "lexemeId": "lex:jmdict:1215810",
+      "ja": "関係を持つ",
+      "en": "Have a relationship",
+      "ko": "관계를 맺다",
+      "senseIndex": 0
+    },
+    {
+      "lexemeId": "lex:jmdict:1535650",
+      "ja": "目標を持つ",
+      "en": "Have a goal",
+      "ko": "목표를 가지다",
+      "senseIndex": 0
+    },
+    {
+      "lexemeId": "lex:jmdict:1443000",
+      "ja": "電気をつける",
+      "en": "Turn on the light",
+      "ko": "불을 켜다",
+      "senseIndex": 1
+    },
+    {
+      "lexemeId": "lex:jmdict:1443000",
+      "ja": "電気を消す",
+      "en": "Turn off the light",
+      "ko": "불을 끄다",
+      "senseIndex": 1
+    }
+  ]
+}

@@ -886,9 +886,10 @@ export const PracticeView: React.FC = () => {
           {v4Collocations && (
             <V4CollocationExplorer
               isKo={isKo}
+              lang={preferences.uiLanguage}
               pack={v4Collocations}
-              onInspectWord={(lid) => {
-                ensureLevelLoaded(preferences.selectedLevel).then(() => setInspectedWordId(lid));
+              onInspectWord={(lid,level) => {
+                ensureLevelLoaded(level).then(() => setInspectedWordId(lid));
               }}
             />
           )}

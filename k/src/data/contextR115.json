@@ -1,0 +1,2352 @@
+[
+  {
+    "id": "context-r115-01",
+    "level": "A1",
+    "kind": "cloze",
+    "lemma": "電話",
+    "reading": "でんわ",
+    "stem": "夜中に突然電話が［　］。",
+    "options": [
+      {
+        "en": "鳴りました",
+        "ko": "鳴りました",
+        "de": "鳴りました"
+      },
+      {
+        "en": "鳴きました",
+        "ko": "鳴きました",
+        "de": "鳴きました"
+      },
+      {
+        "en": "泣きました",
+        "ko": "泣きました",
+        "de": "泣きました"
+      }
+    ],
+    "model": "夜中に突然電話が鳴りました。",
+    "translation": {
+      "en": "The phone suddenly rang in the middle of the night.",
+      "ko": "한밤중에 갑자기 전화벨이 울렸습니다.",
+      "de": "Mitten in der Nacht klingelte plötzlich das Telefon."
+    },
+    "explanation": {
+      "en": "鳴る is for a ringing phone; 鳴く is an animal’s call and 泣く is crying. Here 電話 refers to the device.",
+      "ko": "전화벨에는 鳴る, 동물 소리에는 鳴く, 울음에는 泣く를 씁니다. 여기서 電話는 기기입니다.",
+      "de": "鳴る für ein klingelndes Telefon; 鳴く für Tierlaute und 泣く für Weinen. 電話 bezeichnet hier das Gerät."
+    },
+    "lexemeId": "lex:jmdict:1443840",
+    "lexemeLevel": "A1",
+    "senseIndex": 1,
+    "collocation": "電話が鳴る",
+    "collocationReading": "でんわがなる",
+    "collocationMeaning": {
+      "en": "The phone rings",
+      "ko": "전화벨이 울리다",
+      "de": "Das Telefon klingelt"
+    },
+    "register": "neutral"
+  },
+  {
+    "id": "context-r115-02",
+    "level": "A1",
+    "kind": "cloze",
+    "lemma": "宿題",
+    "reading": "しゅくだい",
+    "stem": "授業が始まる前に先生に宿題を［　］。",
+    "options": [
+      {
+        "en": "出します",
+        "ko": "出します",
+        "de": "出します"
+      },
+      {
+        "en": "着ます",
+        "ko": "着ます",
+        "de": "着ます"
+      },
+      {
+        "en": "払います",
+        "ko": "払います",
+        "de": "払います"
+      }
+    ],
+    "model": "授業が始まる前に先生に宿題を出します。",
+    "translation": {
+      "en": "I submit my homework to the teacher before class starts.",
+      "ko": "수업 시작 전에 선생님께 숙제를 제출합니다.",
+      "de": "Vor Unterrichtsbeginn gebe ich der Lehrkraft meine Hausaufgaben ab."
+    },
+    "explanation": {
+      "en": "出す can mean submit; with the teacher as recipient it is handing in, not assigning homework.",
+      "ko": "出す는 제출하다를 뜻할 수 있습니다. 교사가 받는 사람이면 숙제를 내는 것이지 숙제를 내주는 것이 아닙니다.",
+      "de": "出す kann abgeben heißen; mit der Lehrkraft als Empfänger ist es das Einreichen, nicht das Aufgeben."
+    },
+    "lexemeId": "lex:jmdict:1337270",
+    "lexemeLevel": "A1",
+    "senseIndex": 0,
+    "collocation": "宿題を出す",
+    "collocationReading": "しゅくだいをだす",
+    "collocationMeaning": {
+      "en": "Submit homework",
+      "ko": "숙제를 제출하다",
+      "de": "Hausaufgaben abgeben"
+    },
+    "register": "neutral"
+  },
+  {
+    "id": "context-r115-03",
+    "level": "A1",
+    "kind": "cloze",
+    "lemma": "風呂",
+    "reading": "ふろ",
+    "stem": "夜、家でゆっくりお風呂に［　］。",
+    "options": [
+      {
+        "en": "入ります",
+        "ko": "入ります",
+        "de": "入ります"
+      },
+      {
+        "en": "飲みます",
+        "ko": "飲みます",
+        "de": "飲みます"
+      },
+      {
+        "en": "履きます",
+        "ko": "履きます",
+        "de": "履きます"
+      }
+    ],
+    "model": "夜、家でゆっくりお風呂に入ります。",
+    "translation": {
+      "en": "In the evening I take a relaxing bath at home.",
+      "ko": "저녁에 집에서 느긋하게 목욕합니다.",
+      "de": "Abends nehme ich zu Hause ein entspannendes Bad."
+    },
+    "explanation": {
+      "en": "風呂に入る is take a bath; for a shower use シャワーを浴びる.",
+      "ko": "風呂に入る는 목욕하다이며 샤워는 シャワーを浴びる입니다.",
+      "de": "風呂に入る heißt baden; duschen ist シャワーを浴びる."
+    },
+    "lexemeId": "lex:jmdict:1500100",
+    "lexemeLevel": "A1",
+    "senseIndex": 1,
+    "collocation": "風呂に入る",
+    "collocationReading": "ふろにはいる",
+    "collocationMeaning": {
+      "en": "Take a bath",
+      "ko": "목욕하다",
+      "de": "Baden"
+    },
+    "register": "neutral"
+  },
+  {
+    "id": "context-r115-04",
+    "level": "A1",
+    "kind": "cloze",
+    "lemma": "帽子",
+    "reading": "ぼうし",
+    "stem": "日差しが強いので帽子を［　］。",
+    "options": [
+      {
+        "en": "かぶります",
+        "ko": "かぶります",
+        "de": "かぶります"
+      },
+      {
+        "en": "履きます",
+        "ko": "履きます",
+        "de": "履きます"
+      },
+      {
+        "en": "着ます",
+        "ko": "着ます",
+        "de": "着ます"
+      }
+    ],
+    "model": "日差しが強いので帽子をかぶります。",
+    "translation": {
+      "en": "The sun is strong, so I put on a hat.",
+      "ko": "햇빛이 강해서 모자를 씁니다.",
+      "de": "Die Sonne ist stark, deshalb setze ich eine Mütze auf."
+    },
+    "explanation": {
+      "en": "かぶる is used for headwear; 履く for shoes and many lower-body garments, 着る for upper-body clothing.",
+      "ko": "머리에는 かぶる, 신발과 하의에는 履く, 상의에는 着る를 씁니다.",
+      "de": "かぶる für Kopfbedeckungen, 履く für Schuhe und viele Unterkörperkleider, 着る für Oberbekleidung."
+    },
+    "lexemeId": "lex:jmdict:1519170",
+    "lexemeLevel": "A1",
+    "senseIndex": 1,
+    "collocation": "帽子をかぶる",
+    "collocationReading": "ぼうしをかぶる",
+    "collocationMeaning": {
+      "en": "Wear a hat",
+      "ko": "모자를 쓰다",
+      "de": "Eine Mütze tragen"
+    },
+    "register": "neutral"
+  },
+  {
+    "id": "context-r115-05",
+    "level": "A1",
+    "kind": "cloze",
+    "lemma": "連絡",
+    "reading": "れんらく",
+    "stem": "旅行の前に友達と連絡を［　］。",
+    "options": [
+      {
+        "en": "取ります",
+        "ko": "取ります",
+        "de": "取ります"
+      },
+      {
+        "en": "読みます",
+        "ko": "読みます",
+        "de": "読みます"
+      },
+      {
+        "en": "飲みます",
+        "ko": "飲みます",
+        "de": "飲みます"
+      }
+    ],
+    "model": "旅行の前に友達と連絡を取ります。",
+    "translation": {
+      "en": "I get in touch with my friend before the trip.",
+      "ko": "여행 전에 친구와 연락을 취합니다.",
+      "de": "Vor der Reise nehme ich Kontakt mit meinem Freund auf."
+    },
+    "explanation": {
+      "en": "連絡を取る emphasizes establishing contact; 連絡する is simply to contact someone.",
+      "ko": "連絡を取る는 연락을 취하는 것, 連絡する는 연락하는 것을 뜻합니다.",
+      "de": "連絡を取る betont Kontaktaufnahme; 連絡する heißt allgemein kontaktieren."
+    },
+    "lexemeId": "lex:jmdict:1559900",
+    "lexemeLevel": "A1",
+    "senseIndex": 1,
+    "collocation": "連絡を取る",
+    "collocationReading": "れんらくをとる",
+    "collocationMeaning": {
+      "en": "Get in touch",
+      "ko": "연락을 취하다",
+      "de": "Kontakt aufnehmen"
+    },
+    "register": "neutral"
+  },
+  {
+    "id": "context-r115-06",
+    "level": "A1",
+    "kind": "cloze",
+    "lemma": "ご飯",
+    "reading": "ごはん",
+    "stem": "炊飯器でご飯を［　］。",
+    "options": [
+      {
+        "en": "炊きます",
+        "ko": "炊きます",
+        "de": "炊きます"
+      },
+      {
+        "en": "焼きます",
+        "ko": "焼きます",
+        "de": "焼きます"
+      },
+      {
+        "en": "沸かします",
+        "ko": "沸かします",
+        "de": "沸かします"
+      }
+    ],
+    "model": "炊飯器でご飯を炊きます。",
+    "translation": {
+      "en": "I cook rice in a rice cooker.",
+      "ko": "전기밥솥으로 밥을 짓습니다.",
+      "de": "Ich koche Reis im Reiskocher."
+    },
+    "explanation": {
+      "en": "炊く is the conventional verb for cooking rice; 沸かす is boiling water and 焼く is baking/grilling.",
+      "ko": "쌀을 익힐 때 炊く, 물을 끓일 때 沸かす, 굽는 것은 焼く입니다.",
+      "de": "炊く ist das übliche Verb für Reis; 沸かす für Wasser, 焼く für Backen/Grillen."
+    },
+    "lexemeId": "lex:jmdict:1270590",
+    "lexemeLevel": "A1",
+    "senseIndex": 0,
+    "collocation": "ご飯を炊く",
+    "collocationReading": "ごはんをたく",
+    "collocationMeaning": {
+      "en": "Cook rice",
+      "ko": "밥을 짓다",
+      "de": "Reis kochen"
+    },
+    "register": "neutral"
+  },
+  {
+    "id": "context-r115-07",
+    "level": "A1",
+    "kind": "cloze",
+    "lemma": "ご飯",
+    "reading": "ごはん",
+    "stem": "友達とレストランでご飯を［　］。",
+    "options": [
+      {
+        "en": "食べます",
+        "ko": "食べます",
+        "de": "食べます"
+      },
+      {
+        "en": "かぶります",
+        "ko": "かぶります",
+        "de": "かぶります"
+      },
+      {
+        "en": "切ります",
+        "ko": "切ります",
+        "de": "切ります"
+      }
+    ],
+    "model": "友達とレストランでご飯を食べます。",
+    "translation": {
+      "en": "I have a meal with a friend at a restaurant.",
+      "ko": "친구와 식당에서 식사합니다.",
+      "de": "Ich esse mit einem Freund im Restaurant."
+    },
+    "explanation": {
+      "en": "Here ご飯 can be a meal, not necessarily cooked rice. ご飯を炊く specifically concerns rice.",
+      "ko": "여기서 ご飯은 꼭 쌀밥이 아니라 식사입니다. ご飯を炊く는 밥을 짓는 뜻입니다.",
+      "de": "ご飯 bedeutet hier eine Mahlzeit, nicht unbedingt gekochten Reis; ご飯を炊く bezieht sich auf Reis."
+    },
+    "lexemeId": "lex:jmdict:1270590",
+    "lexemeLevel": "A1",
+    "senseIndex": 1,
+    "collocation": "ご飯を食べる",
+    "collocationReading": "ごはんをたべる",
+    "collocationMeaning": {
+      "en": "Have a meal",
+      "ko": "밥을 먹다·식사하다",
+      "de": "Eine Mahlzeit essen"
+    },
+    "register": "neutral"
+  },
+  {
+    "id": "context-r115-08",
+    "level": "A1",
+    "kind": "cloze",
+    "lemma": "風邪",
+    "reading": "かぜ",
+    "stem": "昨日からのどが痛いです。風邪を［　］かもしれません。",
+    "options": [
+      {
+        "en": "ひいた",
+        "ko": "ひいた",
+        "de": "ひいた"
+      },
+      {
+        "en": "履いた",
+        "ko": "履いた",
+        "de": "履いた"
+      },
+      {
+        "en": "着た",
+        "ko": "着た",
+        "de": "着た"
+      }
+    ],
+    "model": "昨日からのどが痛いです。風邪をひいたかもしれません。",
+    "translation": {
+      "en": "My throat has hurt since yesterday. I may have caught a cold.",
+      "ko": "어제부터 목이 아픕니다. 감기에 걸렸을지도 모릅니다.",
+      "de": "Seit gestern tut mein Hals weh. Vielleicht habe ich mich erkältet."
+    },
+    "explanation": {
+      "en": "風邪をひく is a fixed expression for catching a cold; it does not mean physically pulling something.",
+      "ko": "風邪をひく는 감기에 걸리다라는 결합 표현이지 실제로 무언가를 당긴다는 뜻이 아닙니다.",
+      "de": "風邪をひく ist die feste Wendung für sich erkälten, nicht etwas physisch ziehen."
+    },
+    "lexemeId": "lex:jmdict:1583720",
+    "lexemeLevel": "A1",
+    "senseIndex": 1,
+    "collocation": "風邪をひく",
+    "collocationReading": "かぜをひく",
+    "collocationMeaning": {
+      "en": "Catch a cold",
+      "ko": "감기에 걸리다",
+      "de": "Sich erkälten"
+    },
+    "register": "neutral"
+  },
+  {
+    "id": "context-r115-09",
+    "level": "A1",
+    "kind": "cloze",
+    "lemma": "髪",
+    "reading": "かみ",
+    "stem": "朝、くしで髪を［　］。",
+    "options": [
+      {
+        "en": "とかします",
+        "ko": "とかします",
+        "de": "とかします"
+      },
+      {
+        "en": "たたきます",
+        "ko": "たたきます",
+        "de": "たたきます"
+      },
+      {
+        "en": "沸かします",
+        "ko": "沸かします",
+        "de": "沸かします"
+      }
+    ],
+    "model": "朝、くしで髪をとかします。",
+    "translation": {
+      "en": "In the morning I comb my hair.",
+      "ko": "아침에 빗으로 머리를 빗습니다.",
+      "de": "Morgens kämme ich mir die Haare."
+    },
+    "explanation": {
+      "en": "くし and とかす form a natural grooming context; 髪を切る would mean cutting hair.",
+      "ko": "くし와 とかす는 자연스러운 빗질 표현입니다. 髪を切る는 머리를 자르다입니다.",
+      "de": "くし und とかす bilden den natürlichen Kämm-Kontext; 髪を切る heißt Haare schneiden."
+    },
+    "lexemeId": "lex:jmdict:1477950",
+    "lexemeLevel": "A1",
+    "senseIndex": 1,
+    "collocation": "髪をとかす",
+    "collocationReading": "かみをとかす",
+    "collocationMeaning": {
+      "en": "Comb one’s hair",
+      "ko": "머리를 빗다",
+      "de": "Sich die Haare kämmen"
+    },
+    "register": "neutral"
+  },
+  {
+    "id": "context-r115-10",
+    "level": "A1",
+    "kind": "cloze",
+    "lemma": "鍵",
+    "reading": "かぎ",
+    "stem": "どこを探してもありません。家の鍵を［　］。",
+    "options": [
+      {
+        "en": "なくしました",
+        "ko": "なくしました",
+        "de": "なくしました"
+      },
+      {
+        "en": "かけました",
+        "ko": "かけました",
+        "de": "かけました"
+      },
+      {
+        "en": "開けました",
+        "ko": "開けました",
+        "de": "開けました"
+      }
+    ],
+    "model": "どこを探してもありません。家の鍵をなくしました。",
+    "translation": {
+      "en": "I cannot find it anywhere. I have lost my house key.",
+      "ko": "아무리 찾아도 없습니다. 집 열쇠를 잃어버렸습니다.",
+      "de": "Ich finde ihn nirgends. Ich habe meinen Hausschlüssel verloren."
+    },
+    "explanation": {
+      "en": "鍵をなくす refers to losing the physical key; 鍵をかける refers to locking something.",
+      "ko": "鍵をなくす는 열쇠를 분실, 鍵をかける는 잠그는 뜻입니다.",
+      "de": "鍵をなくす bedeutet Schlüsselverlust; 鍵をかける bedeutet abschließen."
+    },
+    "lexemeId": "lex:jmdict:1260490",
+    "lexemeLevel": "A1",
+    "senseIndex": 0,
+    "collocation": "鍵をなくす",
+    "collocationReading": "かぎをなくす",
+    "collocationMeaning": {
+      "en": "Lose a key",
+      "ko": "열쇠를 잃어버리다",
+      "de": "Einen Schlüssel verlieren"
+    },
+    "register": "neutral"
+  },
+  {
+    "id": "context-r115-11",
+    "level": "A2",
+    "kind": "cloze",
+    "lemma": "理由",
+    "reading": "りゆう",
+    "stem": "申請書に欠席した理由を［　］てください。",
+    "options": [
+      {
+        "en": "述べ",
+        "ko": "述べ",
+        "de": "述べ"
+      },
+      {
+        "en": "履い",
+        "ko": "履い",
+        "de": "履い"
+      },
+      {
+        "en": "浴び",
+        "ko": "浴び",
+        "de": "浴び"
+      }
+    ],
+    "model": "申請書に欠席した理由を述べてください。",
+    "translation": {
+      "en": "Please state the reason for your absence on the form.",
+      "ko": "신청서에 결석한 이유를 적어 주세요.",
+      "de": "Bitte lege den Grund deiner Abwesenheit im Formular dar."
+    },
+    "explanation": {
+      "en": "理由を述べる is a somewhat formal way of stating a reason; 理由を言う is everyday.",
+      "ko": "理由を述べる는 비교적 격식 있는 표현이고 理由を言う는 일상적입니다.",
+      "de": "理由を述べる ist etwas formeller; 理由を言う ist alltäglich."
+    },
+    "lexemeId": "lex:jmdict:1550140",
+    "lexemeLevel": "A2",
+    "senseIndex": 0,
+    "collocation": "理由を述べる",
+    "collocationReading": "りゆうをのべる",
+    "collocationMeaning": {
+      "en": "State the reason",
+      "ko": "이유를 말하다",
+      "de": "Den Grund darlegen"
+    },
+    "register": "formal"
+  },
+  {
+    "id": "context-r115-12",
+    "level": "A2",
+    "kind": "cloze",
+    "lemma": "返事",
+    "reading": "へんじ",
+    "stem": "昨日メールを送りましたが、まだ返事が［　］。",
+    "options": [
+      {
+        "en": "来ていません",
+        "ko": "来ていません",
+        "de": "来ていません"
+      },
+      {
+        "en": "読んでいません",
+        "ko": "読んでいません",
+        "de": "読んでいません"
+      },
+      {
+        "en": "書いていません",
+        "ko": "書いていません",
+        "de": "書いていません"
+      }
+    ],
+    "model": "昨日メールを送りましたが、まだ返事が来ていません。",
+    "translation": {
+      "en": "I sent an email yesterday, but no reply has arrived yet.",
+      "ko": "어제 메일을 보냈지만 아직 답장이 오지 않았습니다.",
+      "de": "Ich habe gestern eine Mail geschickt, aber noch keine Antwort erhalten."
+    },
+    "explanation": {
+      "en": "返事が来る is from the recipient’s perspective; 返事をする is replying oneself.",
+      "ko": "返事が来る는 답변을 받는 쪽이고 返事をする는 직접 답하는 쪽입니다.",
+      "de": "返事が来る ist die Sicht des Empfängers; 返事をする ist selbst antworten."
+    },
+    "lexemeId": "lex:jmdict:1512220",
+    "lexemeLevel": "A2",
+    "senseIndex": 0,
+    "collocation": "返事が来る",
+    "collocationReading": "へんじがくる",
+    "collocationMeaning": {
+      "en": "A reply arrives",
+      "ko": "답장이 오다",
+      "de": "Eine Antwort kommt"
+    },
+    "register": "neutral"
+  },
+  {
+    "id": "context-r115-13",
+    "level": "A2",
+    "kind": "cloze",
+    "lemma": "相談",
+    "reading": "そうだん",
+    "stem": "友達が仕事の悩みを話すので、相談に［　］ました。",
+    "options": [
+      {
+        "en": "乗り",
+        "ko": "乗り",
+        "de": "乗り"
+      },
+      {
+        "en": "入り",
+        "ko": "入り",
+        "de": "入り"
+      },
+      {
+        "en": "降り",
+        "ko": "降り",
+        "de": "降り"
+      }
+    ],
+    "model": "友達が仕事の悩みを話すので、相談に乗りました。",
+    "translation": {
+      "en": "My friend talked about work problems, so I listened and advised them.",
+      "ko": "친구가 직장 고민을 이야기해서 상담을 들어 주었습니다.",
+      "de": "Mein Freund erzählte von Arbeitsproblemen, daher hörte ich zu und beriet ihn."
+    },
+    "explanation": {
+      "en": "相談に乗る is listening/advising; 相談する is asking or discussing. The collocation uses に, not を.",
+      "ko": "相談に乗る는 상담을 들어 주는 것, 相談する는 상담하는 것입니다. に를 씁니다.",
+      "de": "相談に乗る heißt zuhören/beraten; 相談する heißt sich beraten. Die Wendung nimmt に."
+    },
+    "lexemeId": "lex:jmdict:1401210",
+    "lexemeLevel": "A2",
+    "senseIndex": 0,
+    "collocation": "相談に乗る",
+    "collocationReading": "そうだんにのる",
+    "collocationMeaning": {
+      "en": "Listen to someone’s concerns / advise",
+      "ko": "상담에 응하다",
+      "de": "Jemanden beraten"
+    },
+    "register": "neutral"
+  },
+  {
+    "id": "context-r115-14",
+    "level": "A2",
+    "kind": "cloze",
+    "lemma": "説明",
+    "reading": "せつめい",
+    "stem": "料金が急に変わったので、店に説明を［　］ました。",
+    "options": [
+      {
+        "en": "求め",
+        "ko": "求め",
+        "de": "求め"
+      },
+      {
+        "en": "読み",
+        "ko": "読み",
+        "de": "読み"
+      },
+      {
+        "en": "浴び",
+        "ko": "浴び",
+        "de": "浴び"
+      }
+    ],
+    "model": "料金が急に変わったので、店に説明を求めました。",
+    "translation": {
+      "en": "The fee changed suddenly, so I asked the shop for an explanation.",
+      "ko": "요금이 갑자기 바뀌어 가게에 설명을 요구했습니다.",
+      "de": "Der Preis änderte sich plötzlich, deshalb bat ich den Laden um eine Erklärung."
+    },
+    "explanation": {
+      "en": "求める is to request; 説明を受ける describes actually receiving an explanation.",
+      "ko": "求める는 요구하는 것, 説明を受ける는 실제 설명을 받는 것입니다.",
+      "de": "求める heißt verlangen; 説明を受ける heißt eine Erklärung erhalten."
+    },
+    "lexemeId": "lex:jmdict:1386460",
+    "lexemeLevel": "A2",
+    "senseIndex": 0,
+    "collocation": "説明を求める",
+    "collocationReading": "せつめいをもとめる",
+    "collocationMeaning": {
+      "en": "Request an explanation",
+      "ko": "설명을 요구하다",
+      "de": "Eine Erklärung verlangen"
+    },
+    "register": "formal"
+  },
+  {
+    "id": "context-r115-15",
+    "level": "A2",
+    "kind": "cloze",
+    "lemma": "説明",
+    "reading": "せつめい",
+    "stem": "初めて使う機械なので、担当者から使い方の説明を［　］ました。",
+    "options": [
+      {
+        "en": "受け",
+        "ko": "受け",
+        "de": "受け"
+      },
+      {
+        "en": "帰り",
+        "ko": "帰り",
+        "de": "帰り"
+      },
+      {
+        "en": "履き",
+        "ko": "履き",
+        "de": "履き"
+      }
+    ],
+    "model": "初めて使う機械なので、担当者から使い方の説明を受けました。",
+    "translation": {
+      "en": "Because I had never used this machine, I received instructions from the person in charge.",
+      "ko": "처음 쓰는 기계라 담당자에게 사용법 설명을 들었습니다.",
+      "de": "Da ich die Maschine noch nie benutzt hatte, erhielt ich eine Erklärung vom Verantwortlichen."
+    },
+    "explanation": {
+      "en": "説明を受ける is the receiving side; 説明する is the explaining side.",
+      "ko": "説明を受ける는 설명받는 쪽, 説明する는 설명하는 쪽입니다.",
+      "de": "説明を受ける ist die empfangende Seite; 説明する die erklärende."
+    },
+    "lexemeId": "lex:jmdict:1386460",
+    "lexemeLevel": "A2",
+    "senseIndex": 0,
+    "collocation": "説明を受ける",
+    "collocationReading": "せつめいをうける",
+    "collocationMeaning": {
+      "en": "Receive an explanation",
+      "ko": "설명을 듣다·받다",
+      "de": "Eine Erklärung erhalten"
+    },
+    "register": "neutral"
+  },
+  {
+    "id": "context-r115-16",
+    "level": "A2",
+    "kind": "cloze",
+    "lemma": "意見",
+    "reading": "いけん",
+    "stem": "会議では、みんなで方法について意見を［　］しました。",
+    "options": [
+      {
+        "en": "交換",
+        "ko": "交換",
+        "de": "交換"
+      },
+      {
+        "en": "乾燥",
+        "ko": "乾燥",
+        "de": "乾燥"
+      },
+      {
+        "en": "閉店",
+        "ko": "閉店",
+        "de": "閉店"
+      }
+    ],
+    "model": "会議では、みんなで方法について意見を交換しました。",
+    "translation": {
+      "en": "At the meeting we exchanged views about the method.",
+      "ko": "회의에서 모두 방법에 대해 의견을 교환했습니다.",
+      "de": "In der Besprechung tauschten wir Meinungen zur Methode aus."
+    },
+    "explanation": {
+      "en": "交換 expresses a mutual exchange; 意見を述べる is stating a personal view.",
+      "ko": "交換은 상호 교환, 意見を述べる는 자신의 의견을 말하는 것입니다.",
+      "de": "交換 bezeichnet gegenseitigen Austausch; 意見を述べる die Äußerung einer eigenen Meinung."
+    },
+    "lexemeId": "lex:jmdict:1156530",
+    "lexemeLevel": "A2",
+    "senseIndex": 0,
+    "collocation": "意見を交換する",
+    "collocationReading": "いけんをこうかんする",
+    "collocationMeaning": {
+      "en": "Exchange views",
+      "ko": "의견을 교환하다",
+      "de": "Meinungen austauschen"
+    },
+    "register": "neutral"
+  },
+  {
+    "id": "context-r115-17",
+    "level": "A2",
+    "kind": "cloze",
+    "lemma": "意見",
+    "reading": "いけん",
+    "stem": "決める前に、参加する人たちの意見を［　］。",
+    "options": [
+      {
+        "en": "聞きましょう",
+        "ko": "聞きましょう",
+        "de": "聞きましょう"
+      },
+      {
+        "en": "履きましょう",
+        "ko": "履きましょう",
+        "de": "履きましょう"
+      },
+      {
+        "en": "冷やしましょう",
+        "ko": "冷やしましょう",
+        "de": "冷やしましょう"
+      }
+    ],
+    "model": "決める前に、参加する人たちの意見を聞きましょう。",
+    "translation": {
+      "en": "Let’s listen to participants’ opinions before deciding.",
+      "ko": "결정하기 전에 참가자들의 의견을 들어 봅시다.",
+      "de": "Hören wir vor der Entscheidung die Meinungen der Teilnehmer an."
+    },
+    "explanation": {
+      "en": "意見を聞く invites input; it does not imply agreeing with every opinion.",
+      "ko": "意見を聞く는 의견을 듣는 것이지 모두 동의한다는 뜻은 아닙니다.",
+      "de": "意見を聞く holt Einschätzungen ein, verlangt aber keine Zustimmung."
+    },
+    "lexemeId": "lex:jmdict:1156530",
+    "lexemeLevel": "A2",
+    "senseIndex": 0,
+    "collocation": "意見を聞く",
+    "collocationReading": "いけんをきく",
+    "collocationMeaning": {
+      "en": "Ask for / listen to someone’s opinion",
+      "ko": "의견을 듣다",
+      "de": "Jemandes Meinung anhören"
+    },
+    "register": "neutral"
+  },
+  {
+    "id": "context-r115-18",
+    "level": "A2",
+    "kind": "cloze",
+    "lemma": "休み",
+    "reading": "やすみ",
+    "stem": "来週は家族と旅行するので、会社で休みを［　］。",
+    "options": [
+      {
+        "en": "取ります",
+        "ko": "取ります",
+        "de": "取ります"
+      },
+      {
+        "en": "着ます",
+        "ko": "着ます",
+        "de": "着ます"
+      },
+      {
+        "en": "流します",
+        "ko": "流します",
+        "de": "流します"
+      }
+    ],
+    "model": "来週は家族と旅行するので、会社で休みを取ります。",
+    "translation": {
+      "en": "I am taking time off work next week to travel with my family.",
+      "ko": "다음 주 가족 여행 때문에 회사에 휴가를 냅니다.",
+      "de": "Nächste Woche nehme ich für eine Familienreise frei."
+    },
+    "explanation": {
+      "en": "休みを取る means arrange approved time off; 休む simply means rest or be absent.",
+      "ko": "休みを取る는 휴가를 내는 것, 休む는 쉬거나 결석하는 것입니다.",
+      "de": "休みを取る heißt sich freinehmen; 休む bedeutet ruhen oder fehlen."
+    },
+    "lexemeId": "lex:jmdict:1227500",
+    "lexemeLevel": "A2",
+    "senseIndex": 1,
+    "collocation": "休みを取る",
+    "collocationReading": "やすみをとる",
+    "collocationMeaning": {
+      "en": "Take time off",
+      "ko": "휴가를 내다",
+      "de": "Sich freinehmen"
+    },
+    "register": "neutral"
+  },
+  {
+    "id": "context-r115-19",
+    "level": "A2",
+    "kind": "cloze",
+    "lemma": "準備",
+    "reading": "じゅんび",
+    "stem": "まだ何も用意していないので、今から準備に［　］。",
+    "options": [
+      {
+        "en": "取りかかります",
+        "ko": "取りかかります",
+        "de": "取りかかります"
+      },
+      {
+        "en": "終わります",
+        "ko": "終わります",
+        "de": "終わります"
+      },
+      {
+        "en": "乗ります",
+        "ko": "乗ります",
+        "de": "乗ります"
+      }
+    ],
+    "model": "まだ何も用意していないので、今から準備に取りかかります。",
+    "translation": {
+      "en": "Nothing is ready yet, so I will start preparing now.",
+      "ko": "아직 아무것도 준비하지 않아 지금부터 준비에 착수합니다.",
+      "de": "Noch ist nichts fertig, daher beginne ich jetzt mit der Vorbereitung."
+    },
+    "explanation": {
+      "en": "取りかかる marks the beginning of a task and takes に; 準備が整う means it is ready.",
+      "ko": "取りかかる는 작업 시작이며 に를 씁니다. 準備が整う는 준비 완료입니다.",
+      "de": "取りかかる bezeichnet den Beginn und nimmt に; 準備が整う bedeutet bereit sein."
+    },
+    "lexemeId": "lex:jmdict:1341670",
+    "lexemeLevel": "A2",
+    "senseIndex": 0,
+    "collocation": "準備に取りかかる",
+    "collocationReading": "じゅんびにとりかかる",
+    "collocationMeaning": {
+      "en": "Start preparing",
+      "ko": "준비에 착수하다",
+      "de": "Mit der Vorbereitung beginnen"
+    },
+    "register": "neutral"
+  },
+  {
+    "id": "context-r115-20",
+    "level": "A2",
+    "kind": "cloze",
+    "lemma": "立場",
+    "reading": "たちば",
+    "stem": "賛成か反対か、まず自分の立場を［　］。",
+    "options": [
+      {
+        "en": "明らかにしてください",
+        "ko": "明らかにしてください",
+        "de": "明らかにしてください"
+      },
+      {
+        "en": "暖かくしてください",
+        "ko": "暖かくしてください",
+        "de": "暖かくしてください"
+      },
+      {
+        "en": "静かにしてください",
+        "ko": "静かにしてください",
+        "de": "静かにしてください"
+      }
+    ],
+    "model": "賛成か反対か、まず自分の立場を明らかにしてください。",
+    "translation": {
+      "en": "First make your position clear: for or against.",
+      "ko": "찬성인지 반대인지 먼저 자신의 입장을 명확히 해 주세요.",
+      "de": "Stelle zuerst deinen Standpunkt klar: dafür oder dagegen."
+    },
+    "explanation": {
+      "en": "Use the complete construction 明らかにする, not the fragment 明らか. 立場 here means standpoint.",
+      "ko": "明らか만 쓰지 말고 明らかにする를 완성하세요. 여기서 立場는 견해입니다.",
+      "de": "Die vollständige Konstruktion 明らかにする verwenden; 立場 bedeutet hier Standpunkt."
+    },
+    "lexemeId": "lex:jmdict:1551710",
+    "lexemeLevel": "A2",
+    "senseIndex": 0,
+    "collocation": "立場を明らかにする",
+    "collocationReading": "たちばをあきらかにする",
+    "collocationMeaning": {
+      "en": "Make one’s position clear",
+      "ko": "입장을 명확히 하다",
+      "de": "Seinen Standpunkt klarstellen"
+    },
+    "register": "formal"
+  },
+  {
+    "id": "context-r115-21",
+    "level": "B1",
+    "kind": "cloze",
+    "lemma": "提案",
+    "reading": "ていあん",
+    "stem": "案を検討した結果、それで進めると決め、相手の提案を［　］ことにした。",
+    "options": [
+      {
+        "en": "受け入れる",
+        "ko": "受け入れる",
+        "de": "受け入れる"
+      },
+      {
+        "en": "退ける",
+        "ko": "退ける",
+        "de": "退ける"
+      },
+      {
+        "en": "保留する",
+        "ko": "保留する",
+        "de": "保留する"
+      }
+    ],
+    "model": "案を検討した結果、それで進めると決め、相手の提案を受け入れることにした。",
+    "translation": {
+      "en": "After considering the proposal, we decided to proceed with it and accept the other party’s suggestion.",
+      "ko": "안을 검토한 결과 그 방향으로 진행하기로 하여 상대의 제안을 받아들였습니다.",
+      "de": "Nach der Prüfung beschlossen wir, so vorzugehen und den Vorschlag anzunehmen."
+    },
+    "explanation": {
+      "en": "受け入れる means accept, rather than merely receive or hear a proposal.",
+      "ko": "受け入れる는 단순히 제안을 받거나 듣는 것이 아닌 수용입니다.",
+      "de": "受け入れる bedeutet annehmen, nicht nur einen Vorschlag empfangen."
+    },
+    "lexemeId": "lex:jmdict:1436320",
+    "lexemeLevel": "B1",
+    "senseIndex": 0,
+    "collocation": "提案を受け入れる",
+    "collocationReading": "ていあんをうけいれる",
+    "collocationMeaning": {
+      "en": "Accept a proposal",
+      "ko": "제안을 받아들이다",
+      "de": "Einen Vorschlag annehmen"
+    },
+    "register": "neutral"
+  },
+  {
+    "id": "context-r115-22",
+    "level": "B1",
+    "kind": "cloze",
+    "lemma": "信頼",
+    "reading": "しんらい",
+    "stem": "一度失った信頼を［　］には、誠実な対応が必要だ。",
+    "options": [
+      {
+        "en": "取り戻す",
+        "ko": "取り戻す",
+        "de": "取り戻す"
+      },
+      {
+        "en": "着替える",
+        "ko": "着替える",
+        "de": "着替える"
+      },
+      {
+        "en": "取り消す",
+        "ko": "取り消す",
+        "de": "取り消す"
+      }
+    ],
+    "model": "一度失った信頼を取り戻すには、誠実な対応が必要だ。",
+    "translation": {
+      "en": "Regaining lost trust requires honest conduct.",
+      "ko": "한번 잃은 신뢰를 되찾으려면 성실한 대응이 필요합니다.",
+      "de": "Um verlorenes Vertrauen zurückzugewinnen, ist ehrliches Handeln nötig."
+    },
+    "explanation": {
+      "en": "取り戻す means recover something once lost; 信頼を築く is building trust in the first place.",
+      "ko": "取り戻す는 잃은 것을 되찾다, 信頼を築く는 처음부터 신뢰를 쌓다입니다.",
+      "de": "取り戻す heißt Verlorenes zurückgewinnen; 信頼を築く baut Vertrauen auf."
+    },
+    "lexemeId": "lex:jmdict:1359730",
+    "lexemeLevel": "B1",
+    "senseIndex": 0,
+    "collocation": "信頼を取り戻す",
+    "collocationReading": "しんらいをとりもどす",
+    "collocationMeaning": {
+      "en": "Regain trust",
+      "ko": "신뢰를 되찾다",
+      "de": "Vertrauen zurückgewinnen"
+    },
+    "register": "neutral"
+  },
+  {
+    "id": "context-r115-23",
+    "level": "B1",
+    "kind": "cloze",
+    "lemma": "誤解",
+    "reading": "ごかい",
+    "stem": "まだ誰にも伝えていない。誤解を［　］ため、条件を文書で説明することにした。",
+    "options": [
+      {
+        "en": "避ける",
+        "ko": "避ける",
+        "de": "避ける"
+      },
+      {
+        "en": "解く",
+        "ko": "解く",
+        "de": "解く"
+      },
+      {
+        "en": "招く",
+        "ko": "招く",
+        "de": "招く"
+      }
+    ],
+    "model": "まだ誰にも伝えていない。誤解を避けるため、条件を文書で説明することにした。",
+    "translation": {
+      "en": "We have not told anyone yet. We decided to explain the conditions in writing to avoid misunderstandings.",
+      "ko": "아직 누구에게도 전하지 않았습니다. 오해를 피하기 위해 조건을 문서로 설명하기로 했습니다.",
+      "de": "Wir haben es noch niemandem mitgeteilt. Um Missverständnisse zu vermeiden, erklären wir die Bedingungen schriftlich."
+    },
+    "explanation": {
+      "en": "誤解を避ける prevents misunderstandings; 誤解を解く resolves an existing one.",
+      "ko": "誤解を避ける는 예방, 誤解を解く는 이미 생긴 오해를 푸는 것입니다.",
+      "de": "誤解を避ける beugt vor; 誤解を解く klärt ein bereits bestehendes Missverständnis."
+    },
+    "lexemeId": "lex:jmdict:1271310",
+    "lexemeLevel": "B1",
+    "senseIndex": 0,
+    "collocation": "誤解を避ける",
+    "collocationReading": "ごかいをさける",
+    "collocationMeaning": {
+      "en": "Avoid misunderstanding",
+      "ko": "오해를 피하다",
+      "de": "Missverständnisse vermeiden"
+    },
+    "register": "neutral"
+  },
+  {
+    "id": "context-r115-24",
+    "level": "B1",
+    "kind": "cloze",
+    "lemma": "失敗",
+    "reading": "しっぱい",
+    "stem": "同じ失敗を［　］ないように、原因を調べた。",
+    "options": [
+      {
+        "en": "繰り返さ",
+        "ko": "繰り返さ",
+        "de": "繰り返さ"
+      },
+      {
+        "en": "運ば",
+        "ko": "運ば",
+        "de": "運ば"
+      },
+      {
+        "en": "翻さ",
+        "ko": "翻さ",
+        "de": "翻さ"
+      }
+    ],
+    "model": "同じ失敗を繰り返さないように、原因を調べた。",
+    "translation": {
+      "en": "I investigated the cause so as not to repeat the same mistake.",
+      "ko": "같은 실패를 반복하지 않도록 원인을 조사했습니다.",
+      "de": "Ich untersuchte die Ursache, um denselben Fehler nicht zu wiederholen."
+    },
+    "explanation": {
+      "en": "繰り返す is repeating; 失敗から学ぶ means learning from a failure.",
+      "ko": "繰り返す는 반복하다, 失敗から学ぶ는 실패에서 배우다입니다.",
+      "de": "繰り返す heißt wiederholen; 失敗から学ぶ aus Fehlern lernen."
+    },
+    "lexemeId": "lex:jmdict:1320140",
+    "lexemeLevel": "B1",
+    "senseIndex": 0,
+    "collocation": "失敗を繰り返す",
+    "collocationReading": "しっぱいをくりかえす",
+    "collocationMeaning": {
+      "en": "Repeat a mistake",
+      "ko": "실패를 반복하다",
+      "de": "Einen Fehler wiederholen"
+    },
+    "register": "neutral"
+  },
+  {
+    "id": "context-r115-25",
+    "level": "B1",
+    "kind": "cloze",
+    "lemma": "調査",
+    "reading": "ちょうさ",
+    "stem": "利用状況を詳しく調べるため、予定どおり来月調査を［　］する。",
+    "options": [
+      {
+        "en": "実施",
+        "ko": "実施",
+        "de": "実施"
+      },
+      {
+        "en": "中止",
+        "ko": "中止",
+        "de": "中止"
+      },
+      {
+        "en": "延期",
+        "ko": "延期",
+        "de": "延期"
+      }
+    ],
+    "model": "利用状況を詳しく調べるため、予定どおり来月調査を実施する。",
+    "translation": {
+      "en": "To investigate usage in detail, we will conduct the study as planned next month.",
+      "ko": "이용 상황을 자세히 조사하기 위해 예정대로 다음 달 조사를 실시합니다.",
+      "de": "Zur eingehenden Untersuchung der Nutzung führen wir die Studie wie geplant nächsten Monat durch."
+    },
+    "explanation": {
+      "en": "調査を実施する or 調査を行う is natural. 調査を行く is not the standard construction.",
+      "ko": "調査を実施する 또는 調査を行う가 자연스럽고 調査を行く는 일반적인 결합이 아닙니다.",
+      "de": "調査を実施する oder 調査を行う ist natürlich, nicht 調査を行く."
+    },
+    "lexemeId": "lex:jmdict:1429120",
+    "lexemeLevel": "B1",
+    "senseIndex": 0,
+    "collocation": "調査を実施する",
+    "collocationReading": "ちょうさをじっしする",
+    "collocationMeaning": {
+      "en": "Conduct an investigation",
+      "ko": "조사를 실시하다",
+      "de": "Eine Untersuchung durchführen"
+    },
+    "register": "formal"
+  },
+  {
+    "id": "context-r115-26",
+    "level": "B1",
+    "kind": "cloze",
+    "lemma": "発表",
+    "reading": "はっぴょう",
+    "stem": "資料がまだ完成していないため、今週の発表を来週に［　］した。",
+    "options": [
+      {
+        "en": "延期",
+        "ko": "延期",
+        "de": "延期"
+      },
+      {
+        "en": "前倒し",
+        "ko": "前倒し",
+        "de": "前倒し"
+      },
+      {
+        "en": "中止",
+        "ko": "中止",
+        "de": "中止"
+      }
+    ],
+    "model": "資料がまだ完成していないため、今週の発表を来週に延期した。",
+    "translation": {
+      "en": "Because the materials are not complete, we postponed this week’s presentation until next week.",
+      "ko": "자료가 미완성이어서 이번 주 발표를 다음 주로 연기했습니다.",
+      "de": "Da das Material noch nicht fertig ist, verschoben wir den Vortrag von dieser auf nächste Woche."
+    },
+    "explanation": {
+      "en": "延期 indicates a move to a later time; 中止 would mean cancellation, not postponement.",
+      "ko": "延期는 나중으로 미루는 것, 中止는 취소입니다.",
+      "de": "延期 bedeutet auf später verschieben; 中止 bedeutet absagen."
+    },
+    "lexemeId": "lex:jmdict:1477840",
+    "lexemeLevel": "B1",
+    "senseIndex": 0,
+    "collocation": "発表を延期する",
+    "collocationReading": "はっぴょうをえんきする",
+    "collocationMeaning": {
+      "en": "Postpone a presentation / announcement",
+      "ko": "발표를 연기하다",
+      "de": "Eine Präsentation verschieben"
+    },
+    "register": "neutral"
+  },
+  {
+    "id": "context-r115-27",
+    "level": "B1",
+    "kind": "cloze",
+    "lemma": "取引",
+    "reading": "とりひき",
+    "stem": "双方が価格に同意し、取引を［　］させた。",
+    "options": [
+      {
+        "en": "成立",
+        "ko": "成立",
+        "de": "成立"
+      },
+      {
+        "en": "発熱",
+        "ko": "発熱",
+        "de": "発熱"
+      },
+      {
+        "en": "通学",
+        "ko": "通学",
+        "de": "通学"
+      }
+    ],
+    "model": "双方が価格に同意し、取引を成立させた。",
+    "translation": {
+      "en": "Both sides agreed on the price and concluded the deal.",
+      "ko": "양측이 가격에 동의하여 거래를 성사시켰습니다.",
+      "de": "Beide Seiten einigten sich auf den Preis und schlossen das Geschäft ab."
+    },
+    "explanation": {
+      "en": "成立させる stresses bringing the deal to completion; 取引する simply means transact.",
+      "ko": "成立させる는 성사를 강조하며 取引する는 일반적인 거래 행위입니다.",
+      "de": "成立させる betont den Abschluss; 取引する bedeutet allgemein Geschäfte tätigen."
+    },
+    "lexemeId": "lex:jmdict:1599120",
+    "lexemeLevel": "B1",
+    "senseIndex": 0,
+    "collocation": "取引を成立させる",
+    "collocationReading": "とりひきをせいりつさせる",
+    "collocationMeaning": {
+      "en": "Conclude a transaction",
+      "ko": "거래를 성사시키다",
+      "de": "Ein Geschäft zum Abschluss bringen"
+    },
+    "register": "formal"
+  },
+  {
+    "id": "context-r115-28",
+    "level": "B1",
+    "kind": "cloze",
+    "lemma": "原因",
+    "reading": "げんいん",
+    "stem": "専門家が調査を終え、原因は部品の故障だと確認して、故障の原因を［　］した。",
+    "options": [
+      {
+        "en": "特定",
+        "ko": "特定",
+        "de": "特定"
+      },
+      {
+        "en": "推測",
+        "ko": "推測",
+        "de": "推測"
+      },
+      {
+        "en": "否定",
+        "ko": "否定",
+        "de": "否定"
+      }
+    ],
+    "model": "専門家が調査を終え、原因は部品の故障だと確認して、故障の原因を特定した。",
+    "translation": {
+      "en": "The expert completed the investigation, confirmed a defective part, and identified the cause of the malfunction.",
+      "ko": "전문가가 조사를 마치고 부품 고장을 확인하여 고장의 원인을 특정했습니다.",
+      "de": "Der Experte schloss die Untersuchung ab, bestätigte ein defektes Teil und identifizierte die Störungsursache."
+    },
+    "explanation": {
+      "en": "特定する is establishing which cause is responsible; 調べる describes the investigation process.",
+      "ko": "特定する는 어떤 원인인지 확정, 調べる는 조사 과정입니다.",
+      "de": "特定する bestimmt die Ursache; 調べる beschreibt den Untersuchungsvorgang."
+    },
+    "lexemeId": "lex:jmdict:1261190",
+    "lexemeLevel": "B1",
+    "senseIndex": 0,
+    "collocation": "原因を特定する",
+    "collocationReading": "げんいんをとくていする",
+    "collocationMeaning": {
+      "en": "Identify the cause",
+      "ko": "원인을 특정하다",
+      "de": "Die Ursache identifizieren"
+    },
+    "register": "formal"
+  },
+  {
+    "id": "context-r115-29",
+    "level": "B1",
+    "kind": "cloze",
+    "lemma": "費用",
+    "reading": "ひよう",
+    "stem": "出張費は社員が払う必要はありません。会社が全額［　］する。",
+    "options": [
+      {
+        "en": "負担",
+        "ko": "負担",
+        "de": "負担"
+      },
+      {
+        "en": "請求",
+        "ko": "請求",
+        "de": "請求"
+      },
+      {
+        "en": "返還",
+        "ko": "返還",
+        "de": "返還"
+      }
+    ],
+    "model": "出張費は社員が払う必要はありません。会社が全額負担する。",
+    "translation": {
+      "en": "Employees do not have to pay business-trip expenses. The company covers the full amount.",
+      "ko": "직원은 출장비를 낼 필요가 없습니다. 회사가 전액 부담합니다.",
+      "de": "Beschäftigte müssen die Dienstreisekosten nicht zahlen. Die Firma trägt den gesamten Betrag."
+    },
+    "explanation": {
+      "en": "費用を負担する identifies who is financially responsible; 費用がかかる describes the cost incurred.",
+      "ko": "費用を負担する는 비용 부담 주체, 費用がかかる는 비용 발생입니다.",
+      "de": "費用を負担する bezeichnet den Kostenträger; 費用がかかる das Entstehen von Kosten."
+    },
+    "lexemeId": "lex:jmdict:1484620",
+    "lexemeLevel": "B1",
+    "senseIndex": 0,
+    "collocation": "費用を負担する",
+    "collocationReading": "ひようをふたんする",
+    "collocationMeaning": {
+      "en": "Bear the expense",
+      "ko": "비용을 부담하다",
+      "de": "Die Kosten tragen"
+    },
+    "register": "neutral"
+  },
+  {
+    "id": "context-r115-30",
+    "level": "B1",
+    "kind": "cloze",
+    "lemma": "目的",
+    "reading": "もくてき",
+    "stem": "目標を途中で断念せず、当初の目的を［　］するため計画を見直した。",
+    "options": [
+      {
+        "en": "達成",
+        "ko": "達成",
+        "de": "達成"
+      },
+      {
+        "en": "撤回",
+        "ko": "撤回",
+        "de": "撤回"
+      },
+      {
+        "en": "放棄",
+        "ko": "放棄",
+        "de": "放棄"
+      }
+    ],
+    "model": "目標を途中で断念せず、当初の目的を達成するため計画を見直した。",
+    "translation": {
+      "en": "Rather than giving up the goal partway through, we revised the plan to achieve the original objective.",
+      "ko": "목표를 도중에 포기하지 않고 당초 목적 달성을 위해 계획을 검토했습니다.",
+      "de": "Statt das Ziel aufzugeben, überarbeiteten wir den Plan, um das ursprüngliche Ziel zu erreichen."
+    },
+    "explanation": {
+      "en": "達成する collocates with a goal or objective; 目的を持つ means have a purpose.",
+      "ko": "達成する는 목표·목적 달성, 目的を持つ는 목적을 가지다입니다.",
+      "de": "達成する passt zu angestrebten Zielen; 目的を持つ heißt einen Zweck haben."
+    },
+    "lexemeId": "lex:jmdict:1535560",
+    "lexemeLevel": "B1",
+    "senseIndex": 0,
+    "collocation": "目的を達成する",
+    "collocationReading": "もくてきをたっせいする",
+    "collocationMeaning": {
+      "en": "Achieve the objective",
+      "ko": "목적을 달성하다",
+      "de": "Das Ziel erreichen"
+    },
+    "register": "neutral"
+  },
+  {
+    "id": "context-r115-31",
+    "level": "B2",
+    "kind": "cloze",
+    "lemma": "判断",
+    "reading": "はんだん",
+    "stem": "追加資料を判断材料にしたいので、届くまで最終的な判断を［　］する。",
+    "options": [
+      {
+        "en": "保留",
+        "ko": "保留",
+        "de": "保留"
+      },
+      {
+        "en": "確定",
+        "ko": "確定",
+        "de": "確定"
+      },
+      {
+        "en": "撤回",
+        "ko": "撤回",
+        "de": "撤回"
+      }
+    ],
+    "model": "追加資料を判断材料にしたいので、届くまで最終的な判断を保留する。",
+    "translation": {
+      "en": "We want to consider the additional materials, so we will reserve final judgment until they arrive.",
+      "ko": "추가 자료를 판단 근거로 삼고 싶으므로 도착할 때까지 최종 판단을 유보합니다.",
+      "de": "Wir möchten die zusätzlichen Unterlagen berücksichtigen und stellen das Urteil bis dahin zurück."
+    },
+    "explanation": {
+      "en": "保留する postpones a decision without rejecting it; 判断を下す means make the decision.",
+      "ko": "保留する는 거절 아닌 유보, 判断を下す는 판단을 내리는 것입니다.",
+      "de": "保留する stellt die Entscheidung zurück, ohne abzulehnen; 判断を下す trifft sie."
+    },
+    "lexemeId": "lex:jmdict:1478620",
+    "lexemeLevel": "B2",
+    "senseIndex": 0,
+    "collocation": "判断を保留する",
+    "collocationReading": "はんだんをほりゅうする",
+    "collocationMeaning": {
+      "en": "Reserve judgment",
+      "ko": "판단을 유보하다",
+      "de": "Ein Urteil zurückstellen"
+    },
+    "register": "formal"
+  },
+  {
+    "id": "context-r115-32",
+    "level": "B2",
+    "kind": "cloze",
+    "lemma": "余地",
+    "reading": "よち",
+    "stem": "現行の制度はまだ改善できる。改善の［　］がある。",
+    "options": [
+      {
+        "en": "余地",
+        "ko": "余地",
+        "de": "余地"
+      },
+      {
+        "en": "余暇",
+        "ko": "余暇",
+        "de": "余暇"
+      },
+      {
+        "en": "余震",
+        "ko": "余震",
+        "de": "余震"
+      }
+    ],
+    "model": "現行の制度はまだ改善できる。改善の余地がある。",
+    "translation": {
+      "en": "The existing system can still be improved. There is room for improvement.",
+      "ko": "현행 제도는 아직 개선할 수 있습니다. 개선의 여지가 있습니다.",
+      "de": "Das bestehende System kann noch verbessert werden. Es gibt Verbesserungsspielraum."
+    },
+    "explanation": {
+      "en": "余地 is figurative room for a change or reconsideration, not leisure (余暇) or an aftershock (余震).",
+      "ko": "余地는 변화·재고의 가능성, 余暇는 여가, 余震은 여진입니다.",
+      "de": "余地 ist übertragener Spielraum, nicht Freizeit (余暇) oder Nachbeben (余震)."
+    },
+    "lexemeId": "lex:jmdict:1544380",
+    "lexemeLevel": "B2",
+    "senseIndex": 0,
+    "collocation": "改善の余地がある",
+    "collocationReading": "かいぜんのよちがある",
+    "collocationMeaning": {
+      "en": "There is room for improvement",
+      "ko": "개선의 여지가 있다",
+      "de": "Es gibt Verbesserungsspielraum"
+    },
+    "register": "neutral"
+  },
+  {
+    "id": "context-r115-33",
+    "level": "B2",
+    "kind": "cloze",
+    "lemma": "見通し",
+    "reading": "みとおし",
+    "stem": "必要な予算が確保でき、工事完了の見通しが［　］。",
+    "options": [
+      {
+        "en": "立った",
+        "ko": "立った",
+        "de": "立った"
+      },
+      {
+        "en": "履いた",
+        "ko": "履いた",
+        "de": "履いた"
+      },
+      {
+        "en": "食べた",
+        "ko": "食べた",
+        "de": "食べた"
+      }
+    ],
+    "model": "必要な予算が確保でき、工事完了の見通しが立った。",
+    "translation": {
+      "en": "The necessary budget was secured, and we could see a prospect of finishing construction.",
+      "ko": "필요한 예산을 확보해 공사 완료 전망이 섰습니다.",
+      "de": "Das nötige Budget war gesichert und eine Aussicht auf Fertigstellung zeichnete sich ab."
+    },
+    "explanation": {
+      "en": "見通しが立つ is gaining a reasonable outlook, not a guarantee of success.",
+      "ko": "見通しが立つ는 합리적인 전망이 서는 것이지 성공 보장이 아닙니다.",
+      "de": "見通しが立つ heißt eine begründete Aussicht, keine Erfolgsgarantie."
+    },
+    "lexemeId": "lex:jmdict:1604610",
+    "lexemeLevel": "B2",
+    "senseIndex": 1,
+    "collocation": "見通しが立つ",
+    "collocationReading": "みとおしがたつ",
+    "collocationMeaning": {
+      "en": "Gain a clear prospect",
+      "ko": "전망이 서다",
+      "de": "Eine klare Aussicht gewinnen"
+    },
+    "register": "neutral"
+  },
+  {
+    "id": "context-r115-34",
+    "level": "B2",
+    "kind": "cloze",
+    "lemma": "損なう",
+    "reading": "そこなう",
+    "stem": "事実を隠すことは利用者の信頼を［　］おそれがある。",
+    "options": [
+      {
+        "en": "損なう",
+        "ko": "損なう",
+        "de": "損なう"
+      },
+      {
+        "en": "築く",
+        "ko": "築く",
+        "de": "築く"
+      },
+      {
+        "en": "取り戻す",
+        "ko": "取り戻す",
+        "de": "取り戻す"
+      }
+    ],
+    "model": "事実を隠すことは利用者の信頼を損なうおそれがある。",
+    "translation": {
+      "en": "Concealing facts risks damaging users’ trust.",
+      "ko": "사실 은폐는 이용자의 신뢰를 해칠 우려가 있습니다.",
+      "de": "Das Verschweigen von Tatsachen kann das Vertrauen der Nutzer beeinträchtigen."
+    },
+    "explanation": {
+      "en": "損なう is damage or impair; 伴う means involve/accompany and 担う means take on a role.",
+      "ko": "損なう는 훼손, 伴う는 동반, 担う는 역할을 맡는 것입니다.",
+      "de": "損なう beeinträchtigt; 伴う begleitet, 担う übernimmt eine Aufgabe."
+    },
+    "lexemeId": "lex:jmdict:1596510",
+    "lexemeLevel": "B2",
+    "senseIndex": 0,
+    "collocation": "信頼を損なう",
+    "collocationReading": "しんらいをそこなう",
+    "collocationMeaning": {
+      "en": "Damage trust",
+      "ko": "신뢰를 해치다",
+      "de": "Vertrauen beeinträchtigen"
+    },
+    "register": "formal"
+  },
+  {
+    "id": "context-r115-35",
+    "level": "B2",
+    "kind": "cloze",
+    "lemma": "対応",
+    "reading": "たいおう",
+    "stem": "障害発生後、担当者は問い合わせへの対応に［　］。",
+    "options": [
+      {
+        "en": "追われた",
+        "ko": "追われた",
+        "de": "追われた"
+      },
+      {
+        "en": "抱えた",
+        "ko": "抱えた",
+        "de": "抱えた"
+      },
+      {
+        "en": "飾った",
+        "ko": "飾った",
+        "de": "飾った"
+      }
+    ],
+    "model": "障害発生後、担当者は問い合わせへの対応に追われた。",
+    "translation": {
+      "en": "After the outage, staff were busy handling inquiries.",
+      "ko": "장애 발생 후 담당자들은 문의 대응에 쫓겼습니다.",
+      "de": "Nach der Störung waren die Mitarbeiter mit Anfragen ausgelastet."
+    },
+    "explanation": {
+      "en": "対応 here means handling a situation. ～に追われる indicates being kept very busy with it.",
+      "ko": "여기 대응은 상황 처리이며 ～に追われる는 그 일로 몹시 바쁘다는 뜻입니다.",
+      "de": "対応 bedeutet hier Bearbeitung; ～に追われる heißt damit stark ausgelastet sein."
+    },
+    "lexemeId": "lex:jmdict:1409840",
+    "lexemeLevel": "B2",
+    "senseIndex": 2,
+    "collocation": "対応に追われる",
+    "collocationReading": "たいおうにおわれる",
+    "collocationMeaning": {
+      "en": "Be overwhelmed with handling matters",
+      "ko": "대응에 쫓기다",
+      "de": "Mit der Bearbeitung ausgelastet sein"
+    },
+    "register": "neutral"
+  },
+  {
+    "id": "context-r115-36",
+    "level": "B2",
+    "kind": "cloze",
+    "lemma": "損失",
+    "reading": "そんしつ",
+    "stem": "予想外の価格下落によって、黒字ではなく大きな損失を［　］。",
+    "options": [
+      {
+        "en": "被った",
+        "ko": "被った",
+        "de": "被った"
+      },
+      {
+        "en": "回避した",
+        "ko": "回避した",
+        "de": "回避した"
+      },
+      {
+        "en": "補填した",
+        "ko": "補填した",
+        "de": "補填した"
+      }
+    ],
+    "model": "予想外の価格下落によって、黒字ではなく大きな損失を被った。",
+    "translation": {
+      "en": "The unexpected price decline caused a major loss rather than a profit.",
+      "ko": "예상 밖의 가격 하락으로 흑자가 아닌 큰 손실을 입었습니다.",
+      "de": "Der unerwartete Preisrückgang führte zu einem großen Verlust statt Gewinn."
+    },
+    "explanation": {
+      "en": "被る (こうむる) collocates with damage or loss; distinguish かぶる for wearing a hat.",
+      "ko": "피해·손실에는 被る(こうむる), 모자를 쓰다에는 かぶる를 구분합니다.",
+      "de": "被る (こうむる) passt zu Schaden/Verlust; かぶる heißt eine Kopfbedeckung tragen."
+    },
+    "lexemeId": "lex:jmdict:1406750",
+    "lexemeLevel": "B2",
+    "senseIndex": 0,
+    "collocation": "損失を被る",
+    "collocationReading": "そんしつをこうむる",
+    "collocationMeaning": {
+      "en": "Suffer a loss",
+      "ko": "손실을 입다",
+      "de": "Einen Verlust erleiden"
+    },
+    "register": "formal"
+  },
+  {
+    "id": "context-r115-37",
+    "level": "B2",
+    "kind": "cloze",
+    "lemma": "条件",
+    "reading": "じょうけん",
+    "stem": "応募者を増やすため、年齢制限を撤廃せず、上限を引き上げて条件を［　］した。",
+    "options": [
+      {
+        "en": "緩和",
+        "ko": "緩和",
+        "de": "緩和"
+      },
+      {
+        "en": "厳格化",
+        "ko": "厳格化",
+        "de": "厳格化"
+      },
+      {
+        "en": "撤廃",
+        "ko": "撤廃",
+        "de": "撤廃"
+      }
+    ],
+    "model": "応募者を増やすため、年齢制限を撤廃せず、上限を引き上げて条件を緩和した。",
+    "translation": {
+      "en": "To increase applicants, we raised the age limit without abolishing it and relaxed the condition.",
+      "ko": "지원자를 늘리려고 연령 제한을 폐지하지 않고 상한을 올려 조건을 완화했습니다.",
+      "de": "Für mehr Bewerber erhöhten wir die Altersobergrenze, statt sie abzuschaffen, und lockerten die Bedingung."
+    },
+    "explanation": {
+      "en": "緩和する means making a restriction less stringent; 撤廃する would remove it altogether.",
+      "ko": "緩和する는 제한 완화, 撤廃する는 완전 폐지입니다.",
+      "de": "緩和する lockert eine Beschränkung; 撤廃する hebt sie vollständig auf."
+    },
+    "lexemeId": "lex:jmdict:1356510",
+    "lexemeLevel": "B2",
+    "senseIndex": 0,
+    "collocation": "条件を緩和する",
+    "collocationReading": "じょうけんをかんわする",
+    "collocationMeaning": {
+      "en": "Relax the conditions",
+      "ko": "조건을 완화하다",
+      "de": "Bedingungen lockern"
+    },
+    "register": "formal"
+  },
+  {
+    "id": "context-r115-38",
+    "level": "B2",
+    "kind": "cloze",
+    "lemma": "記録",
+    "reading": "きろく",
+    "stem": "二つのシステムの記録が一致するか確かめるため、両方の記録を［　］した。",
+    "options": [
+      {
+        "en": "照合",
+        "ko": "照合",
+        "de": "照合"
+      },
+      {
+        "en": "削除",
+        "ko": "削除",
+        "de": "削除"
+      },
+      {
+        "en": "保留",
+        "ko": "保留",
+        "de": "保留"
+      }
+    ],
+    "model": "二つのシステムの記録が一致するか確かめるため、両方の記録を照合した。",
+    "translation": {
+      "en": "To check whether records in two systems matched, we cross-checked both records.",
+      "ko": "두 시스템 기록이 일치하는지 확인하려고 양쪽 기록을 대조했습니다.",
+      "de": "Um festzustellen, ob die Datensätze übereinstimmten, glichen wir beide ab."
+    },
+    "explanation": {
+      "en": "照合する compares records for correspondence, not merely viewing a record.",
+      "ko": "照合する는 기록의 일치 여부를 대조하는 것이지 단순 열람이 아닙니다.",
+      "de": "照合する gleicht Datensätze ab, statt nur einen Datensatz anzusehen."
+    },
+    "lexemeId": "lex:jmdict:1223440",
+    "lexemeLevel": "B2",
+    "senseIndex": 0,
+    "collocation": "記録を照合する",
+    "collocationReading": "きろくをしょうごうする",
+    "collocationMeaning": {
+      "en": "Cross-check records",
+      "ko": "기록을 대조하다",
+      "de": "Aufzeichnungen abgleichen"
+    },
+    "register": "formal"
+  },
+  {
+    "id": "context-r115-39",
+    "level": "B2",
+    "kind": "cloze",
+    "lemma": "汲む",
+    "reading": "くむ",
+    "stem": "利用者の意向を［　］、新しい運営方法を考えた。",
+    "options": [
+      {
+        "en": "汲んで",
+        "ko": "汲んで",
+        "de": "汲んで"
+      },
+      {
+        "en": "飲んで",
+        "ko": "飲んで",
+        "de": "飲んで"
+      },
+      {
+        "en": "縫って",
+        "ko": "縫って",
+        "de": "縫って"
+      }
+    ],
+    "model": "利用者の意向を汲んで、新しい運営方法を考えた。",
+    "translation": {
+      "en": "Taking the users’ wishes into account, we considered a new operating method.",
+      "ko": "이용자의 의향을 헤아려 새로운 운영 방식을 생각했습니다.",
+      "de": "Unter Berücksichtigung der Nutzerwünsche erwogen wir eine neue Betriebsweise."
+    },
+    "explanation": {
+      "en": "汲む here is figurative understanding of wishes; 水を汲む is drawing water.",
+      "ko": "여기서 汲む는 의향을 헤아리는 비유적 뜻이며 水を汲む는 물을 긷다입니다.",
+      "de": "汲む bedeutet hier Wünsche berücksichtigen; 水を汲む heißt Wasser schöpfen."
+    },
+    "lexemeId": "lex:jmdict:1229610",
+    "lexemeLevel": "B2",
+    "senseIndex": 2,
+    "collocation": "意向を汲む",
+    "collocationReading": "いこうをくむ",
+    "collocationMeaning": {
+      "en": "Take someone’s wishes into account",
+      "ko": "의향을 헤아리다",
+      "de": "Jemandes Absicht berücksichtigen"
+    },
+    "register": "formal"
+  },
+  {
+    "id": "context-r115-40",
+    "level": "B2",
+    "kind": "cloze",
+    "lemma": "優先",
+    "reading": "ゆうせん",
+    "stem": "作業の速さよりも安全を［　］してください。",
+    "options": [
+      {
+        "en": "優先",
+        "ko": "優先",
+        "de": "優先"
+      },
+      {
+        "en": "軽視",
+        "ko": "軽視",
+        "de": "軽視"
+      },
+      {
+        "en": "後回しに",
+        "ko": "後回しに",
+        "de": "後回しに"
+      }
+    ],
+    "model": "作業の速さよりも安全を優先してください。",
+    "translation": {
+      "en": "Please prioritize safety over the speed of work.",
+      "ko": "작업 속도보다 안전을 우선해 주세요.",
+      "de": "Bitte priorisiere Sicherheit vor Arbeitsgeschwindigkeit."
+    },
+    "explanation": {
+      "en": "優先する places something ahead of something else; よりも makes the comparison explicit.",
+      "ko": "優先する는 우선순위를 높이며 よりも로 비교 대상을 명시합니다.",
+      "de": "優先する gibt etwas Vorrang; よりも macht den Vergleich ausdrücklich."
+    },
+    "lexemeId": "lex:jmdict:1539390",
+    "lexemeLevel": "B2",
+    "senseIndex": 0,
+    "collocation": "安全を優先する",
+    "collocationReading": "あんぜんをゆうせんする",
+    "collocationMeaning": {
+      "en": "Prioritize safety",
+      "ko": "안전을 우선하다",
+      "de": "Sicherheit priorisieren"
+    },
+    "register": "neutral"
+  },
+  {
+    "id": "context-r115-41",
+    "level": "C1",
+    "kind": "cloze",
+    "lemma": "見解",
+    "reading": "けんかい",
+    "stem": "委員会は意見を公式に発表することにし、調査結果について公式の見解を［　］。",
+    "options": [
+      {
+        "en": "示した",
+        "ko": "示した",
+        "de": "示した"
+      },
+      {
+        "en": "伏せた",
+        "ko": "伏せた",
+        "de": "伏せた"
+      },
+      {
+        "en": "撤回した",
+        "ko": "撤回した",
+        "de": "撤回した"
+      }
+    ],
+    "model": "委員会は意見を公式に発表することにし、調査結果について公式の見解を示した。",
+    "translation": {
+      "en": "The committee decided to publish its opinion and stated its official view on the results.",
+      "ko": "위원회는 의견을 공식 발표하기로 하여 결과에 대한 공식 견해를 제시했습니다.",
+      "de": "Der Ausschuss beschloss, seine Meinung zu veröffentlichen, und legte seine offizielle Auffassung dar."
+    },
+    "explanation": {
+      "en": "見解を示す is a formal statement of an interpretation or position, not casual opinion sharing.",
+      "ko": "見解を示す는 해석·입장을 공식적으로 제시하는 표현입니다.",
+      "de": "見解を示す bezeichnet eine formelle Darlegung einer Einschätzung oder Position."
+    },
+    "lexemeId": "lex:jmdict:1259390",
+    "lexemeLevel": "C1",
+    "senseIndex": 0,
+    "collocation": "見解を示す",
+    "collocationReading": "けんかいをしめす",
+    "collocationMeaning": {
+      "en": "State a view",
+      "ko": "견해를 제시하다",
+      "de": "Eine Auffassung darlegen"
+    },
+    "register": "formal"
+  },
+  {
+    "id": "context-r115-42",
+    "level": "C1",
+    "kind": "cloze",
+    "lemma": "観点",
+    "reading": "かんてん",
+    "stem": "教育機会の公平性という観点から制度を［　］する必要がある。",
+    "options": [
+      {
+        "en": "検討",
+        "ko": "検討",
+        "de": "検討"
+      },
+      {
+        "en": "着席",
+        "ko": "着席",
+        "de": "着席"
+      },
+      {
+        "en": "乾燥",
+        "ko": "乾燥",
+        "de": "乾燥"
+      }
+    ],
+    "model": "教育機会の公平性という観点から制度を検討する必要がある。",
+    "translation": {
+      "en": "The system needs to be examined from the perspective of equal educational opportunity.",
+      "ko": "교육 기회 공정성이라는 관점에서 제도를 검토할 필요가 있습니다.",
+      "de": "Das System muss aus Sicht gleicher Bildungschancen geprüft werden."
+    },
+    "explanation": {
+      "en": "観点から names the viewpoint used to evaluate; it is not the same as evidence on which a claim rests.",
+      "ko": "観点から는 평가 관점이며 주장의 근거와는 다릅니다.",
+      "de": "観点から nennt den Bewertungsblickwinkel, nicht den Beleg einer Behauptung."
+    },
+    "lexemeId": "lex:jmdict:1215000",
+    "lexemeLevel": "C1",
+    "senseIndex": 0,
+    "collocation": "観点から検討する",
+    "collocationReading": "かんてんからけんとうする",
+    "collocationMeaning": {
+      "en": "Examine from a perspective",
+      "ko": "관점에서 검토하다",
+      "de": "Aus einer Perspektive prüfen"
+    },
+    "register": "formal"
+  },
+  {
+    "id": "context-r115-43",
+    "level": "C1",
+    "kind": "cloze",
+    "lemma": "課題",
+    "reading": "かだい",
+    "stem": "本格導入に先立ち、まだ把握していない運用上の課題をまず［　］。",
+    "options": [
+      {
+        "en": "洗い出した",
+        "ko": "洗い出した",
+        "de": "洗い出した"
+      },
+      {
+        "en": "解消した",
+        "ko": "解消した",
+        "de": "解消した"
+      },
+      {
+        "en": "見落とした",
+        "ko": "見落とした",
+        "de": "見落とした"
+      }
+    ],
+    "model": "本格導入に先立ち、まだ把握していない運用上の課題をまず洗い出した。",
+    "translation": {
+      "en": "Before full launch, we first identified operational issues that we had not yet grasped.",
+      "ko": "본격 도입 전에 아직 파악하지 못한 운영 과제를 먼저 찾아냈습니다.",
+      "de": "Vor der vollständigen Einführung arbeiteten wir zunächst unbekannte Betriebsprobleme heraus."
+    },
+    "explanation": {
+      "en": "洗い出す here is systematically identify problems, not physically wash or necessarily solve them.",
+      "ko": "洗い出す는 문제를 체계적으로 찾아내는 뜻이지 해결 자체는 아닙니다.",
+      "de": "洗い出す bedeutet Probleme systematisch identifizieren, nicht notwendigerweise lösen."
+    },
+    "lexemeId": "lex:jmdict:1195820",
+    "lexemeLevel": "C1",
+    "senseIndex": 2,
+    "collocation": "課題を洗い出す",
+    "collocationReading": "かだいをあらいだす",
+    "collocationMeaning": {
+      "en": "Identify outstanding issues",
+      "ko": "과제를 찾아내다",
+      "de": "Offene Probleme herausarbeiten"
+    },
+    "register": "formal"
+  },
+  {
+    "id": "context-r115-44",
+    "level": "C1",
+    "kind": "cloze",
+    "lemma": "検討",
+    "reading": "けんとう",
+    "stem": "専門家と検討を［　］た上で、最終案をまとめた。",
+    "options": [
+      {
+        "en": "重ね",
+        "ko": "重ね",
+        "de": "重ね"
+      },
+      {
+        "en": "塗っ",
+        "ko": "塗っ",
+        "de": "塗っ"
+      },
+      {
+        "en": "凍らせ",
+        "ko": "凍らせ",
+        "de": "凍らせ"
+      }
+    ],
+    "model": "専門家と検討を重ねた上で、最終案をまとめた。",
+    "translation": {
+      "en": "After repeated deliberations with experts, we compiled the final proposal.",
+      "ko": "전문가와 검토를 거듭한 뒤 최종안을 마련했습니다.",
+      "de": "Nach wiederholten Beratungen mit Experten erstellten wir den endgültigen Entwurf."
+    },
+    "explanation": {
+      "en": "重ねる emphasizes repeated consideration over time, not just one review.",
+      "ko": "重ねる는 한 번이 아닌 시간에 걸친 반복 검토를 강조합니다.",
+      "de": "重ねる betont wiederholte Beratung über einen Zeitraum."
+    },
+    "lexemeId": "lex:jmdict:1258000",
+    "lexemeLevel": "C1",
+    "senseIndex": 0,
+    "collocation": "検討を重ねる",
+    "collocationReading": "けんとうをかさねる",
+    "collocationMeaning": {
+      "en": "Deliberate repeatedly",
+      "ko": "검토를 거듭하다",
+      "de": "Wiederholt beraten"
+    },
+    "register": "formal"
+  },
+  {
+    "id": "context-r115-45",
+    "level": "C1",
+    "kind": "cloze",
+    "lemma": "認識",
+    "reading": "にんしき",
+    "stem": "現状の理解が関係者ごとに異なるため、認識を［　］する必要がある。",
+    "options": [
+      {
+        "en": "共有",
+        "ko": "共有",
+        "de": "共有"
+      },
+      {
+        "en": "放棄",
+        "ko": "放棄",
+        "de": "放棄"
+      },
+      {
+        "en": "撤回",
+        "ko": "撤回",
+        "de": "撤回"
+      }
+    ],
+    "model": "現状の理解が関係者ごとに異なるため、認識を共有する必要がある。",
+    "translation": {
+      "en": "Because stakeholders understand the situation differently, they need to share a common understanding.",
+      "ko": "현상에 관한 이해가 관계자마다 달라 인식을 공유할 필요가 있습니다.",
+      "de": "Da die Beteiligten die Lage unterschiedlich verstehen, brauchen sie ein gemeinsames Verständnis."
+    },
+    "explanation": {
+      "en": "認識を共有する aligns understanding; it does not require agreement on every proposed action.",
+      "ko": "認識を共有する는 이해를 맞추는 것이며 모든 행동에 동의함을 뜻하지 않습니다.",
+      "de": "認識を共有する gleicht das Verständnis ab; es bedeutet nicht Einigkeit über jede Maßnahme."
+    },
+    "lexemeId": "lex:jmdict:1467550",
+    "lexemeLevel": "C1",
+    "senseIndex": 0,
+    "collocation": "認識を共有する",
+    "collocationReading": "にんしきをきょうゆうする",
+    "collocationMeaning": {
+      "en": "Share a common understanding",
+      "ko": "인식을 공유하다",
+      "de": "Ein gemeinsames Verständnis teilen"
+    },
+    "register": "formal"
+  },
+  {
+    "id": "context-r115-46",
+    "level": "C1",
+    "kind": "cloze",
+    "lemma": "方針",
+    "reading": "ほうしん",
+    "stem": "従来の方法では成果が得られず、全く異なる方向へ運営方針を［　］した。",
+    "options": [
+      {
+        "en": "転換",
+        "ko": "転換",
+        "de": "転換"
+      },
+      {
+        "en": "維持",
+        "ko": "維持",
+        "de": "維持"
+      },
+      {
+        "en": "継続",
+        "ko": "継続",
+        "de": "継続"
+      }
+    ],
+    "model": "従来の方法では成果が得られず、全く異なる方向へ運営方針を転換した。",
+    "translation": {
+      "en": "The existing approach did not produce results, so we changed the management policy to a completely different direction.",
+      "ko": "기존 방식으로 성과가 없어 운영 방침을 전혀 다른 방향으로 전환했습니다.",
+      "de": "Die bisherige Methode blieb erfolglos, daher änderten wir den Kurs grundlegend."
+    },
+    "explanation": {
+      "en": "方針を転換する is a substantive change of direction; 方針を固める is settling a direction.",
+      "ko": "方針を転換する는 방향 전환, 方針を固める는 방향 확정입니다.",
+      "de": "方針を転換する ändert den Kurs; 方針を固める legt ihn fest."
+    },
+    "lexemeId": "lex:jmdict:1517040",
+    "lexemeLevel": "C1",
+    "senseIndex": 0,
+    "collocation": "方針を転換する",
+    "collocationReading": "ほうしんをてんかんする",
+    "collocationMeaning": {
+      "en": "Change policy direction",
+      "ko": "방침을 전환하다",
+      "de": "Den Kurs ändern"
+    },
+    "register": "formal"
+  },
+  {
+    "id": "context-r115-47",
+    "level": "C1",
+    "kind": "cloze",
+    "lemma": "交渉",
+    "reading": "こうしょう",
+    "stem": "双方が譲歩せず、合意に至らないまま話し合いが終わり、価格をめぐる交渉が［　］した。",
+    "options": [
+      {
+        "en": "決裂",
+        "ko": "決裂",
+        "de": "決裂"
+      },
+      {
+        "en": "成立",
+        "ko": "成立",
+        "de": "成立"
+      },
+      {
+        "en": "再開",
+        "ko": "再開",
+        "de": "再開"
+      }
+    ],
+    "model": "双方が譲歩せず、合意に至らないまま話し合いが終わり、価格をめぐる交渉が決裂した。",
+    "translation": {
+      "en": "Neither side yielded; talks ended without agreement and price negotiations broke down.",
+      "ko": "양측이 양보하지 않아 합의 없이 논의가 끝나고 가격 협상이 결렬되었습니다.",
+      "de": "Keine Seite gab nach, die Gespräche endeten ohne Einigung und die Preisverhandlungen scheiterten."
+    },
+    "explanation": {
+      "en": "決裂する means a breakdown without agreement; 交渉を打ち切る stresses one side ending the talks.",
+      "ko": "決裂する는 합의 없이 결렬, 交渉を打ち切る는 한쪽이 협상을 중단하는 행위를 강조합니다.",
+      "de": "決裂する bedeutet Scheitern; 交渉を打ち切る betont das aktive Beenden."
+    },
+    "lexemeId": "lex:jmdict:1272110",
+    "lexemeLevel": "C1",
+    "senseIndex": 0,
+    "collocation": "交渉が決裂する",
+    "collocationReading": "こうしょうがけつれつする",
+    "collocationMeaning": {
+      "en": "Negotiations break down",
+      "ko": "협상이 결렬되다",
+      "de": "Verhandlungen scheitern"
+    },
+    "register": "formal"
+  },
+  {
+    "id": "context-r115-48",
+    "level": "C1",
+    "kind": "cloze",
+    "lemma": "合意",
+    "reading": "ごうい",
+    "stem": "まだ意見が一致していない。今後、意見を調整しながら地域内で合意を［　］していく。",
+    "options": [
+      {
+        "en": "形成",
+        "ko": "形成",
+        "de": "形成"
+      },
+      {
+        "en": "破棄",
+        "ko": "破棄",
+        "de": "破棄"
+      },
+      {
+        "en": "撤回",
+        "ko": "撤回",
+        "de": "撤回"
+      }
+    ],
+    "model": "まだ意見が一致していない。今後、意見を調整しながら地域内で合意を形成していく。",
+    "translation": {
+      "en": "Opinions do not yet match; we will coordinate them and build community consensus.",
+      "ko": "아직 의견이 일치하지 않습니다. 의견을 조정하면서 지역 내 합의를 형성해 갑니다.",
+      "de": "Die Ansichten stimmen noch nicht überein; wir stimmen sie ab und bilden einen lokalen Konsens."
+    },
+    "explanation": {
+      "en": "合意を形成する describes the process of reaching shared understanding; 合意に達する emphasizes the outcome.",
+      "ko": "合意を形成する는 과정, 合意に達する는 도달 결과를 강조합니다.",
+      "de": "合意を形成する beschreibt den Prozess; 合意に達する das Ergebnis."
+    },
+    "lexemeId": "lex:jmdict:1284550",
+    "lexemeLevel": "C1",
+    "senseIndex": 0,
+    "collocation": "合意を形成する",
+    "collocationReading": "ごういをけいせいする",
+    "collocationMeaning": {
+      "en": "Build a consensus",
+      "ko": "합의를 형성하다",
+      "de": "Einen Konsens bilden"
+    },
+    "register": "formal"
+  },
+  {
+    "id": "context-r115-49",
+    "level": "C1",
+    "kind": "cloze",
+    "lemma": "影響",
+    "reading": "えいきょう",
+    "stem": "急な変更による混乱を避け、利用者への影響を最小限に［　］ため、段階的に変更する。",
+    "options": [
+      {
+        "en": "抑える",
+        "ko": "抑える",
+        "de": "抑える"
+      },
+      {
+        "en": "広げる",
+        "ko": "広げる",
+        "de": "広げる"
+      },
+      {
+        "en": "拡大する",
+        "ko": "拡大する",
+        "de": "拡大する"
+      }
+    ],
+    "model": "急な変更による混乱を避け、利用者への影響を最小限に抑えるため、段階的に変更する。",
+    "translation": {
+      "en": "To avoid confusion from sudden changes and minimize user impact, we will change things in stages.",
+      "ko": "갑작스러운 변경으로 인한 혼란을 피하고 이용자 영향을 최소화하기 위해 단계적으로 변경합니다.",
+      "de": "Um Verwirrung durch abrupte Änderungen zu vermeiden und die Auswirkungen zu minimieren, gehen wir schrittweise vor."
+    },
+    "explanation": {
+      "en": "最小限に抑える means limiting impact as much as feasible, not guaranteeing zero impact.",
+      "ko": "最小限に抑える는 가능한 최소화이지 영향 0의 보장이 아닙니다.",
+      "de": "最小限に抑える bedeutet möglichst begrenzen, nicht null Auswirkungen garantieren."
+    },
+    "lexemeId": "lex:jmdict:1173660",
+    "lexemeLevel": "C1",
+    "senseIndex": 0,
+    "collocation": "影響を最小限に抑える",
+    "collocationReading": "えいきょうをさいしょうげんにおさえる",
+    "collocationMeaning": {
+      "en": "Minimize the impact",
+      "ko": "영향을 최소화하다",
+      "de": "Die Auswirkungen minimieren"
+    },
+    "register": "formal"
+  },
+  {
+    "id": "context-r115-50",
+    "level": "C1",
+    "kind": "cloze",
+    "lemma": "配慮",
+    "reading": "はいりょ",
+    "stem": "その案内は利用者の事情への配慮に［　］という指摘があった。",
+    "options": [
+      {
+        "en": "欠ける",
+        "ko": "欠ける",
+        "de": "欠ける"
+      },
+      {
+        "en": "満ちる",
+        "ko": "満ちる",
+        "de": "満ちる"
+      },
+      {
+        "en": "乗る",
+        "ko": "乗る",
+        "de": "乗る"
+      }
+    ],
+    "model": "その案内は利用者の事情への配慮に欠けるという指摘があった。",
+    "translation": {
+      "en": "It was pointed out that the notice lacked consideration for users’ circumstances.",
+      "ko": "그 안내가 이용자 사정에 대한 배려가 부족하다는 지적이 있었습니다.",
+      "de": "Es wurde darauf hingewiesen, dass der Hinweis die Umstände der Nutzer nicht ausreichend berücksichtigte."
+    },
+    "explanation": {
+      "en": "～に欠ける means lack a quality; 配慮する means actively take circumstances into account.",
+      "ko": "～に欠ける는 어떤 성질이 부족, 配慮する는 능동적으로 사정을 고려한다는 뜻입니다.",
+      "de": "～に欠ける bedeutet an einer Eigenschaft mangeln; 配慮する aktiv Rücksicht nehmen."
+    },
+    "lexemeId": "lex:jmdict:1473210",
+    "lexemeLevel": "C1",
+    "senseIndex": 0,
+    "collocation": "配慮に欠ける",
+    "collocationReading": "はいりょにかける",
+    "collocationMeaning": {
+      "en": "Lack consideration",
+      "ko": "배려가 부족하다",
+      "de": "An Rücksicht mangeln"
+    },
+    "register": "formal"
+  }
+]

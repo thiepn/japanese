@@ -1,19 +1,22 @@
 import React, { useMemo, useState } from 'react';
 import { Search } from 'lucide-react';
-import type { CEFRLevel, V4CollocationPack } from '../../types/content';
+import type { CEFRLevel, UILanguage, V4CollocationPack } from '../../types/content';
 import { AudioButton } from '../AudioButton';
 
 interface V4CollocationExplorerProps {
   isKo: boolean;
+  lang?:UILanguage;
   pack: V4CollocationPack;
-  onInspectWord: (lexemeId: string) => void;
+  onInspectWord: (lexemeId: string, level:CEFRLevel) => void;
 }
 
 export const V4CollocationExplorer: React.FC<V4CollocationExplorerProps> = ({
   isKo,
+  lang=isKo?'ko':'en',
   pack,
   onInspectWord,
 }) => {
+  const l=(en:string,ko:string,de:string)=>lang==='ko'?ko:lang==='de'?de:en;
   const [query, setQuery] = useState('');
   const [level, setLevel] = useState<CEFRLevel | 'all'>('all');
   const [sourceFilter, setSourceFilter] = useState<'all' | 'curated' | 'tatoeba-attested'>('all');
@@ -32,7 +35,7 @@ export const V4CollocationExplorer: React.FC<V4CollocationExplorerProps> = ({
         item.headword.includes(q) ||
         (item.reading ? item.reading.includes(q) : false) ||
         item.en.toLowerCase().includes(q) ||
-        item.ko.includes(q) ||
+        item.ko.includes(q) || (item.de?.toLowerCase().includes(q)??false) ||
         (item.exampleJa ? item.exampleJa.includes(q) : false)
       );
     });
@@ -147,29 +150,31 @@ export const V4CollocationExplorer: React.FC<V4CollocationExplorerProps> = ({
 
               {(item.en || item.ko) && (
                 <p className="mt-1.5 text-xs font-medium text-[#1C1B19] dark:text-[#F2F0EC]">
-                  {isKo ? item.ko || item.en : item.en || item.ko}
+                  {l(item.en||item.ko,item.ko||item.en,item.de||item.en)}
                 </p>
               )}
 
+              {item.senseIndex!==undefined&&<p className="mt-1 text-sm">{l('Linked sense','연결 의미','Verknüpfte Bedeutung')} {item.senseIndex+1}</p>}
               {item.exampleJa && (
                 <div className="mt-2 border-t border-[#E5E1D9] pt-2 text-[11px] dark:border-[#2C313E]">
                   <p lang="ja" className="font-jp text-[#1C1B19] dark:text-[#F2F0EC]">
                     {item.exampleJa}
                   </p>
                   {item.exampleEn && (
-                    <p className="mt-0.5 text-[#5C5952] dark:text-[#A4A9B4]">{item.exampleEn}</p>
+                    <p className="mt-0.5 text-[#5C5952] dark:text-[#A4A9B4]">{l(item.exampleEn,item.exampleKo||item.exampleEn,item.exampleDe||item.exampleEn)}</p>
                   )}
                 </div>
               )}
+              {item.naturalnessNoteEn&&<p className="mt-2 text-sm leading-relaxed">{l(item.naturalnessNoteEn,item.naturalnessNoteKo||item.naturalnessNoteEn,item.naturalnessNoteDe||item.naturalnessNoteEn)}</p>}
             </div>
 
             {item.headwordId && (
               <button
                 type="button"
-                onClick={() => onInspectWord(item.headwordId)}
+                onClick={() => onInspectWord(item.headwordId,item.level)}
                 className="mt-2.5 self-start text-[11px] font-medium text-[#27496D] hover:underline dark:text-[#6B9FD4]"
               >
-                {isKo ? `표제어 「${item.headword}」 보기 →` : `Inspect "${item.headword}" →`}
+                {l(`Inspect "${item.headword}" →`,`표제어 「${item.headword}」 보기 →`,`Wörterbucheintrag „${item.headword}“ →`)}
               </button>
             )}
           </div>

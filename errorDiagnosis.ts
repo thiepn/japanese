@@ -2,6 +2,8 @@ import type {PracticeActivityRecord} from './b/src/types/curriculum';
 import type {FullLearnerSnapshot} from './k/src/storage/db';
 import {contextById,kanjiById} from './contextualPracticeEvidence';
 import type {PathKind} from './learningPath';
+import {pragmaticsById,pragmaticSkillLabels} from './b/src/data/pragmaticsR116';
+import {naturalUsageIds} from './k/src/data/collocationR115';
 import {depthByQuestion} from './b/src/data/listeningDepthR112';
 import {checkpointById,checkpointFormat} from './b/src/data/checkpointR110';
 import {journeyBank,journeyFormat} from './b/src/data/transferJourneyBank';
@@ -22,6 +24,8 @@ const names:Record<string,string>={
 };
 export type DiagnosisRoute={key:string;kind:PathKind;title:string;href:string;topic?:string};
 export function exactDiagnosisRoute(r:PracticeActivityRecord):DiagnosisRoute|undefined{
+ const pr=pragmaticsById.get(r.itemId??'');
+ if(pr&&r.format==='pragmatics_choice')return {key:'pragmatics-'+pr.skill,kind:'sentences',title:pragmaticSkillLabels[pr.skill],topic:[pr.title.en,pr.title.ko,pr.title.de].join('|'),href:B+'practice&tab=register&pragmatics=1&level='+pr.level+'&pragmaticItem='+pr.id};
  const depth=depthByQuestion.get(r.itemId??'');
  if(depth&&r.format==='listening_depth'){const key='listening-'+depth.question.skill;return {key,kind:'listening',title:names[key],topic:[depth.scenario.title.en,depth.scenario.title.ko,depth.scenario.title.de].join('|'),href:B+'reading&lab=1&depth=1&depthQuestion='+depth.question.id};}
  const item=checkpointById.get(r.itemId??'');
@@ -67,8 +71,8 @@ export function diagnoseErrors(history:PracticeActivityRecord[],now=new Date(),g
   const seen=new Set<string>();
   for(const r of g.contextItemResults??[]){
    if(!r||seen.has(r.itemId)||typeof r.correct!=='boolean')continue;const item=bank.get(r.itemId);if(!item)continue;seen.add(r.itemId);
-   const key=kanji?item.kind==='recall'?'active-kanji-recall':'active-kanji-choice':item.kind==='cloze'?'context-choice':'context-meaning';
-   const title=key==='active-kanji-recall'?'Typed kanji recall|한자 표기 입력 회상|Getippter Kanji-Abruf':key==='active-kanji-choice'?'Kanji character discrimination|한자 구별|Kanji-Zeichenwahl':key==='context-choice'?'Contextual word selection|문맥 어휘 선택|Wortwahl im Kontext':'Contextual meaning selection|문맥 의미 선택|Bedeutungswahl im Kontext';
+   const key=kanji?item.kind==='recall'?'active-kanji-recall':'active-kanji-choice':naturalUsageIds.has(r.itemId)?'natural-collocation':item.kind==='cloze'?'context-choice':'context-meaning';
+   const title=key==='natural-collocation'?'Natural collocation selection|자연스러운 연어 선택|Natürliche Kollokationswahl':key==='active-kanji-recall'?'Typed kanji recall|한자 표기 입력 회상|Getippter Kanji-Abruf':key==='active-kanji-choice'?'Kanji character discrimination|한자 구별|Kanji-Zeichenwahl':key==='context-choice'?'Contextual word selection|문맥 어휘 선택|Wortwahl im Kontext':'Contextual meaning selection|문맥 의미 선택|Bedeutungswahl im Kontext';
    add({key,title,kind:kanji?'kanji':'vocabulary'},g.gameId+'|'+r.itemId,r.correct,false);
   }
  }

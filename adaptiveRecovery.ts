@@ -8,6 +8,7 @@ import {recoveryFamilyNames} from './k/src/engine/recoveryFamilyNames';
 import {trackedMistakeCategory} from './b/src/utils/weaknessScope';
 import {KANA_BY_ID} from './t/src/data/kanaInventory';
 import index from './path-index.generated.json';
+import {naturalUsageIds} from './k/src/data/collocationR115';
 import {readingRecallBank} from './b/src/data/readingRecallBank';
 import {dateKey} from './daily';
 import {SENTENCES_BY_ID} from './b/src/data/sentences';
@@ -128,7 +129,7 @@ export function adaptiveRecovery(t:Foundations,k:FullLearnerSnapshot,b:Persisted
  const context=contextEvidence(k.gameResults,now);
  for(const e of context.values()){
   if(e.correct||!recent(e.last))continue;const item=contextById.get(e.id)!;
-  specific.push({id:'context:'+e.id,kind:'vocabulary',count:1,misses:e.misses,level:item.level,topic:item.kind==='cloze'?'Word choice in a sentence|문장 속 어휘 선택|Wortwahl im Satz':'Meaning in context|문맥 속 의미|Bedeutung im Kontext',href:K+'practice&tab=context&contextItem='+item.id,last:e.last,priority:1+Math.min(e.misses-1,12),ready:e.todayAttempts<2,title:'Vocabulary in context retry|문맥 어휘 오답|Wortschatz im Kontext wiederholen',detail:replayDetail});
+  specific.push({id:'context:'+e.id,kind:'vocabulary',count:1,misses:e.misses,level:item.level,topic:naturalUsageIds.has(item.id)?'Natural collocation|자연스러운 연어|Natürliche Kollokation':item.kind==='cloze'?'Word choice in a sentence|문장 속 어휘 선택|Wortwahl im Satz':'Meaning in context|문맥 속 의미|Bedeutung im Kontext',href:K+'practice&tab=context&contextItem='+item.id,last:e.last,priority:1+Math.min(e.misses-1,12),ready:e.todayAttempts<2,title:'Vocabulary in context retry|문맥 어휘 오답|Wortschatz im Kontext wiederholen',detail:replayDetail});
  }
  const activeKanji=kanjiEvidence(k.gameResults,now);
  for(const e of activeKanji.values()){

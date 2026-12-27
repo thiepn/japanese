@@ -6,10 +6,11 @@ import {toLocalDateString} from '../engine/fsrsEngine';
 import type {CEFRLevel,UILanguage} from '../types/content';
 import type {GameResultRecord} from '../types/learner';
 import {AudioButton} from './AudioButton';
+import {naturalUsageIds} from '../data/collocationR115';
 import {contextBank,kanjiBank,contextEvidence,kanjiEvidence} from '../../../contextualPracticeEvidence';
 
 type L=Record<UILanguage,string>;
-type Item={id:string;level:CEFRLevel;kind:'cloze'|'meaning'|'recall';lemma:string;reading:string;stem:string;options:L[];model:string;translation:L;explanation:L;lexemeId?:string;lexemeLevel?:CEFRLevel;gloss?:L;kanjiLiterals?:string[]};
+type Item={id:string;level:CEFRLevel;kind:'cloze'|'meaning'|'recall';lemma:string;reading:string;stem:string;options:L[];model:string;translation:L;explanation:L;lexemeId?:string;lexemeLevel?:CEFRLevel;senseIndex?:number;collocation?:string;collocationReading?:string;collocationMeaning?:L;register?:string;gloss?:L;kanjiLiterals?:string[]};
 const VOCAB=contextBank as Item[],KANJI=kanjiBank as Item[];
 const vocabById=new Map(VOCAB.map(i=>[i.id,i])),activeKanjiById=new Map(KANJI.map(i=>[i.id,i]));
 const levels:CEFRLevel[]=['A1','A2','B1','B2','C1'];
@@ -24,17 +25,19 @@ export function ContextVocabularyStudio({kanji=false}:{kanji?:boolean}){
  const {preferences,gameResults,recordGameResult,ensureLevelLoaded,setInspectedWordId,setInspectedKanjiLiteral}=useKotoba();
  const lang=preferences.uiLanguage,l=(en:string,ko:string,de:string)=>lang==='ko'?ko:lang==='de'?de:en;
  const [requested]=useState(()=>byId.get(new URLSearchParams(location.search).get(kanji?'kanjiItem':'contextItem')||''));
+ const [naturalOnly,setNaturalOnly]=useState(!kanji&&new URLSearchParams(location.search).get('natural')==='1');
  const [level,setLevel]=useState<CEFRLevel>(requested?.level||(kanji?preferences.selectedKanjiBand:preferences.selectedLevel)),[mode,setMode]=useState<Mode>('mixed'),[length,setLength]=useState(kanji?4:5),[typed,setTyped]=useState('');
  const [round,setRound]=useState<Round|null>(null),[finished,setFinished]=useState(false),[saving,setSaving]=useState(false),[error,setError]=useState(''),[inspecting,setInspecting]=useState(false);
  const saveLock=useRef(false),pickingLock=useRef(false),startLock=useRef(false);
  const recent=useMemo(()=>{
   return new Map([...(kanji?kanjiEvidence:contextEvidence)(gameResults)].map(([id,e])=>[id,e.correct]));
  },[gameResults,kanji]);
- const scoped=ITEMS.filter(i=>i.level===level&&(mode==='mixed'||i.kind===mode));
+ const scoped=ITEMS.filter(i=>i.level===level&&(!naturalOnly||naturalUsageIds.has(i.id))&&(mode==='mixed'||i.kind===mode));
  const missed=scoped.filter(i=>recent.get(i.id)===false);
  const chooseNew=()=>{
   const rng=createSeededRng(Date.now());
   const order=(items:Item[])=>shuffleSeeded(items,rng).sort((a,b)=>Number(recent.has(a.id))-Number(recent.has(b.id)));
+  if(naturalOnly){start(order(scoped).slice(0,length));return;}
   if(mode==='mixed'){
    const cloze=order(scoped.filter(i=>i.kind==='cloze'));
    const second=order(scoped.filter(i=>i.kind===(kanji?'recall':'meaning')));
@@ -93,6 +96,7 @@ export function ContextVocabularyStudio({kanji=false}:{kanji?:boolean}){
     <h3 className="font-semibold">{picked===0?l('Correct','정답','Richtig'):l('Compare with the correct answer','정답과 비교','Mit der richtigen Antwort vergleichen')}</h3>
     <div className="flex flex-wrap gap-2 items-center"><span lang="ja" className="font-jp text-xl font-bold">{current.lemma} ({current.reading})</span><AudioButton text={current.lemma} reading={current.reading}/></div>
     <div className="flex flex-wrap gap-2 items-center"><p lang="ja" className="font-jp text-lg flex-1">{current.model}</p><AudioButton text={current.model}/></div>
+    {current.collocation&&<div className="rounded-xl border p-3" style={card}><strong lang="ja" className="font-jp text-lg">{current.collocation}</strong> <span lang="ja">{current.collocationReading}</span><p>{current.collocationMeaning?.[lang]}</p><p className="text-sm">{l('Linked dictionary sense','연결된 사전 의미','Verknüpfte Wörterbuchbedeutung')} {(current.senseIndex??0)+1}</p></div>}
     <p className="text-sm">{current.translation[lang]}</p><p className="text-base">{current.explanation[lang]}</p>
     {current.kanjiLiterals?.map(c=><button key={c} className={btn} style={paper} onClick={()=>setInspectedKanjiLiteral(c)}><BookOpen size={16}/>{c} · {l('Character details','한자 상세','Zeichendetails')}</button>)}
     {current.lexemeId&&<button className={btn} style={paper} onClick={()=>void inspect()} disabled={inspecting}><BookOpen size={16}/>{l('Inspect dictionary entry','사전 항목 보기','Wörterbucheintrag ansehen')}</button>}
@@ -104,10 +108,11 @@ export function ContextVocabularyStudio({kanji=false}:{kanji?:boolean}){
  }
  return <section className={box} style={card} data-testid={kanji?"active-kanji-studio":"context-r93-studio"}>
   <h2 className="text-2xl font-bold">{kanji?l('Active kanji','한자 능동 연습','Aktives Kanji-Training'):l('Contextual vocabulary','문맥 어휘 연습','Wortschatz im Kontext')}</h2>
-  <p className="text-sm">{kanji?l('40 context-based questions. Write from memory on paper before typing if you want handwriting practice; typed spelling only is graded.','문맥 기반 40문항입니다. 손글씨 연습을 원하면 입력 전에 종이에 써 보세요. 입력한 표기만 채점합니다.','40 Kontextaufgaben. Für Handschrifttraining erst auf Papier schreiben, dann eintippen; bewertet wird nur die Eingabe.'):l('100 questions, 20 per level, with collocations, counters, idioms and contextual meanings.','연어·조수사·관용구·문맥상 의미를 다루는 레벨별 20문항, 총 100문항입니다.','100 Aufgaben, 20 pro Niveau, zu Kollokationen, Zählwörtern, Redewendungen und Kontextbedeutungen.')}</p>
+  <p className="text-sm">{kanji?l('40 context-based questions. Write from memory on paper before typing if you want handwriting practice; typed spelling only is graded.','문맥 기반 40문항입니다. 손글씨 연습을 원하면 입력 전에 종이에 써 보세요. 입력한 표기만 채점합니다.','40 Kontextaufgaben. Für Handschrifttraining erst auf Papier schreiben, dann eintippen; bewertet wird nur die Eingabe.'):l('150 questions, 30 per level, including 50 sense-linked natural collocations.','레벨별 30문항, 총 150문항이며 의미별 자연스러운 연어 50문항을 포함합니다.','150 Aufgaben, 30 pro Niveau, darunter 50 bedeutungsspezifische natürliche Kollokationen.')}</p>
+  {!kanji&&<div className="flex flex-wrap gap-2"><button className={btn} style={!naturalOnly?active:paper} aria-pressed={!naturalOnly} onClick={()=>{setNaturalOnly(false);setMode('mixed')}}>{l('All context questions','전체 문맥 문제','Alle Kontextfragen')}</button><button className={btn} style={naturalOnly?active:paper} aria-pressed={naturalOnly} onClick={()=>{setNaturalOnly(true);setMode('cloze')}}>{l('Natural collocations','자연스러운 연어','Natürliche Kollokationen')} · 50</button></div>}
   {requested&&level===requested.level&&<div className="rounded-xl border p-3 flex flex-wrap gap-2 items-center justify-between" style={paper}><div><p className="text-sm font-semibold">{l('Recommended exact item','추천 문항','Empfohlene Einzelaufgabe')}</p><span className="text-sm">{requested.level} · {name(requested.kind)}</span></div><button className={btn} style={active} onClick={()=>start([requested])}>{l('Practice this item','해당 문항 연습','Aufgabe üben')}<ArrowRight size={16}/></button></div>}
   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3"><label className="text-sm font-semibold">{l('Level','레벨','Niveau')}<select className="w-full mt-1 min-h-11 rounded-xl border px-3" style={paper} value={level} onChange={e=>setLevel(e.target.value as CEFRLevel)}>{levels.map(x=><option key={x}>{x}</option>)}</select></label>
-  <label className="text-sm font-semibold">{l('Question type','문항 유형','Aufgabentyp')}<select className="w-full mt-1 min-h-11 rounded-xl border px-3" style={paper} value={mode} onChange={e=>setMode(e.target.value as Mode)}>{((kanji?['mixed','recall','cloze']:['mixed','cloze','meaning']) as Mode[]).map(x=><option key={x} value={x}>{name(x)}</option>)}</select></label>
+  <label className="text-sm font-semibold">{l('Question type','문항 유형','Aufgabentyp')}<select className="w-full mt-1 min-h-11 rounded-xl border px-3" style={paper} value={mode} onChange={e=>setMode(e.target.value as Mode)}>{((kanji?['mixed','recall','cloze']:naturalOnly?['mixed','cloze']:['mixed','cloze','meaning']) as Mode[]).map(x=><option key={x} value={x}>{name(x)}</option>)}</select></label>
   <label className="text-sm font-semibold">{l('Round size','문항 수','Rundengröße')}<select className="w-full mt-1 min-h-11 rounded-xl border px-3" style={paper} value={length} onChange={e=>setLength(Number(e.target.value))}>{(kanji?[4,8]:[5,10,20]).map(x=><option key={x}>{x}</option>)}</select></label></div>
   <div className="grid grid-cols-2 gap-2"><div className="rounded-xl border p-3" style={paper}><strong className="text-xl">{scoped.filter(i=>recent.has(i.id)).length}/{scoped.length}</strong><p className="text-sm">{l('Attempted','연습한 문항','Bearbeitet')}</p></div><div className="rounded-xl border p-3" style={paper}><strong className="text-xl">{missed.length}</strong><p className="text-sm">{l('Latest answer missed','최근 오답','Zuletzt falsch')}</p></div></div>
   <div className="flex flex-wrap gap-2"><button className={btn} style={active} onClick={chooseNew}>{l('Start','시작','Start')} ({Math.min(length,scoped.length)})<ArrowRight size={16}/></button>{missed.length>0&&<button className={btn} style={paper} onClick={()=>start(missed)}><RotateCcw size={16}/>{l('Retry previous misses','이전 오답 복습','Frühere Fehler üben')} ({missed.length})</button>}</div>

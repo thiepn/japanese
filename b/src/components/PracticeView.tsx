@@ -78,6 +78,7 @@ import { StudyLaunchConfig } from './StudyView';
 import { SentenceForge } from './SentenceForge';
 import { SpeakingStudio } from './SpeakingStudio';
 import { RegisterStudio } from './RegisterStudio';
+import { PragmaticsStudio } from './PragmaticsStudio';
 import { ShadowingStudio } from './ShadowingStudio';
 import { TransferJourneyStudio } from './TransferJourneyStudio';
 import { CheckpointStudio } from './CheckpointStudio';
@@ -1179,7 +1180,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
       {activeTab==='checkpoint'&&<CheckpointStudio key={scopeLevel} appState={appState} lang={lang} level={scopeLevel} onRecord={onRecordPracticeActivity}/>}
       {(activeTab==='transfer'||activeTab==='journey')&&<TransferJourneyStudio key={activeTab+scopeLevel} mode={activeTab} appState={appState} lang={lang} level={scopeLevel} onRecord={onRecordPracticeActivity}/> }
       {activeTab === 'listenrespond' && <ListenRespondStudio key={scopeLevel} appState={appState} lang={lang} level={scopeLevel} onRecord={onRecordPracticeActivity} />}
-      {activeTab === 'register' && <RegisterStudio key={scopeLevel} appState={appState} lang={lang} level={scopeLevel} onRecord={onRecordPracticeActivity} />}
+      {activeTab === 'register' && (new URLSearchParams(location.search).get('pragmatics')==='1'?<PragmaticsStudio key={scopeLevel} appState={appState} lang={lang} level={scopeLevel} onRecord={onRecordPracticeActivity}/>:<RegisterStudio key={scopeLevel} appState={appState} lang={lang} level={scopeLevel} onRecord={onRecordPracticeActivity} />)}
       {activeTab === 'speaking' && (new URLSearchParams(location.search).get('shadowing')==='1'?<ShadowingStudio key={scopeLevel} appState={appState} lang={lang} level={scopeLevel} onRecord={onRecordPracticeActivity}/>:<SpeakingStudio appState={appState} lang={lang} level={scopeLevel} onRecord={onRecordPracticeActivity} />)}
       {activeTab === 'forge' && <SentenceForge appState={appState} lang={lang} level={scopeLevel} onRecord={onRecordPracticeActivity} onSave={onSaveCheckpoint} onClear={onClearCheckpoint} />}
 

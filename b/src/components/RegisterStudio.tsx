@@ -53,6 +53,7 @@ export function RegisterStudio({appState,lang,level,onRecord}:Props){
    <div><h2 className="text-2xl font-bold">{l('Register & politeness','문체와 경어','Register & Höflichkeit')}</h2><p className="mt-1 text-sm" style={{color:'var(--muted)'}}>{level} · {completed}/{items.length} {l('attempted','시도함','bearbeitet')} · {misses.length} {l('to revisit','다시 연습','zu wiederholen')}</p></div>
    {misses.length>0&&<button type="button" className={button} style={neutral} onClick={()=>choose(misses[0].id)}><RotateCcw size={16}/>{l('Retry a missed situation','오답 상황 다시 연습','Fehlerhafte Situation wiederholen')}</button>}
   </div>
+  <button className={button} style={neutral} onClick={()=>window.japaneseNavigate('/?module=bunshou&section=practice&tab=register&pragmatics=1&level='+level)}>{l('Conversational pragmatics','실전 회화의 맥락','Gesprächspragmatik')}<ArrowRight size={16}/></button>
   <label className="block text-sm font-semibold">{l('Situation','상황','Situation')}<select className="mt-2 w-full min-h-11 rounded-xl border px-3 py-2" style={neutral} value={item.id} onChange={e=>choose(e.target.value)}>{items.map(i=><option key={i.id} value={i.id}>{i.title[lang]} · {status(i.id)}</option>)}</select></label>
   <div className="rounded-2xl border p-4 space-y-3" style={neutral}>
    <h3 className="text-lg font-semibold">{item.title[lang]}</h3>
