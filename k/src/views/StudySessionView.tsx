@@ -1181,12 +1181,12 @@ export const StudySessionView: React.FC = () => {
   const remainingCards = Math.max(0, items.length - currentIndex);
 
   return (
-    <div className={`study-task mx-auto px-4 py-6 ${zenMode ? 'max-w-2xl py-10' : 'max-w-3xl'}`}>
+    <div className={`study-task r89-kotoba-session mx-auto px-4 py-6 ${zenMode ? 'max-w-2xl py-10' : 'max-w-3xl'}`}>
       {aid.seen && <AssistanceNotice/>}
       {omittedTargets>0&&<p role="status" className="r84-note">{omittedTargets} {l("unavailable targets were omitted without changing their schedule.","자료 없는 항목은 일정 변경 없이 제외했습니다.","nicht verfügbare Lernziele ohne Planänderung ausgelassen.")}</p>}
       {saveError&&<p role="alert" className="r84-note">{saveError}</p>}
       {checkpointFailed && <p role="alert">{isKo?'저장 실패. 페이지를 닫지 마세요.':preferences.uiLanguage==='de'?'Speichern fehlgeschlagen. Seite offen lassen.':'Checkpoint failed. Keep this page open.'}</p>}
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2.5">
+      <div className="r89-study-tools mb-3 flex flex-wrap items-center justify-between gap-2.5">
         <button
           type="button"
           disabled={savingAnswer}
@@ -1215,12 +1215,13 @@ export const StudySessionView: React.FC = () => {
         </div>
 
         {/* In-Session Quick Toggles */}
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div className="r89-study-tools flex flex-wrap items-center gap-1.5">
           {lastUndoableEventId && (
             <button
               type="button"
               onClick={handleUndo}
               disabled={savingAnswer}
+              aria-label={t.study.undoLast}
               title={isKo ? '직전 FSRS 복습 되돌리기 (Z)' : 'Undo previous FSRS review (Z)'}
               className="inline-flex items-center gap-1 rounded-lg border border-[#E5E1D9] px-2 py-1 text-xs font-medium text-[#1C1B19] hover:bg-[#F2EFEA] dark:border-[#2C313E] dark:text-[#F2F0EC]"
             >
@@ -1234,6 +1235,7 @@ export const StudySessionView: React.FC = () => {
             type="button"
             onClick={cycleAudioSpeed}
             data-testid="study-speed-toggle"
+            aria-label={l("Audio speed","음성 속도","Sprechtempo")+" "+(preferences.audioSpeed||1)+"×"}
             title={isKo ? '재생 속도 전환' : 'Cycle audio speed'}
             className="inline-flex items-center gap-1 rounded-lg border border-[#E5E1D9] bg-white px-2 py-1 font-mono-nums text-xs text-[#5C5952] hover:text-[#1C1B19] dark:border-[#2C313E] dark:bg-[#1A1D24] dark:text-[#A4A9B4] dark:hover:text-[#F2F0EC]"
           >
@@ -1246,6 +1248,7 @@ export const StudySessionView: React.FC = () => {
             type="button"
             onClick={cycleFuriganaMode}
             data-testid="study-furigana-toggle"
+            aria-label={l("Furigana mode","후리가나 모드","Furigana-Modus")+" · "+furiganaShortLabel[preferences.furiganaMode]}
             title={isKo ? '후리가나 표시 순환 (F)' : 'Cycle furigana mode (F)'}
             className="rounded-lg border border-[#E5E1D9] bg-white px-2 py-1 text-xs text-[#5C5952] hover:text-[#1C1B19] dark:border-[#2C313E] dark:bg-[#1A1D24] dark:text-[#A4A9B4] dark:hover:text-[#F2F0EC]"
           >
@@ -1259,6 +1262,7 @@ export const StudySessionView: React.FC = () => {
                 type="button"
                 onClick={() => setWrapUpOpen((o) => !o)}
                 data-testid="study-wrapup-btn"
+                aria-expanded={wrapUpOpen}
                 className={`inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-xs font-medium ${
                   wrapUpApplied !== null
                     ? 'border-[#C83E2B]/40 bg-[#C83E2B]/10 text-[#C83E2B] dark:text-[#E86F5B]'
@@ -1294,6 +1298,8 @@ export const StudySessionView: React.FC = () => {
             type="button"
             onClick={toggleZenMode}
             data-testid="study-zen-toggle"
+            aria-label={l("Focus mode","집중 모드","Fokusmodus")}
+            aria-pressed={zenMode}
             title={isKo ? '젠 집중 모드 (Shift+Z)' : 'Toggle Zen Focus Mode (Shift+Z)'}
             className={`inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-xs font-medium ${
               zenMode
@@ -1306,7 +1312,7 @@ export const StudySessionView: React.FC = () => {
           </button>
 
           {!zenMode && (
-            <label className="hidden cursor-pointer items-center gap-1.5 pl-1 text-xs text-[#5C5952] dark:text-[#A4A9B4] md:inline-flex">
+            <label className="r89-no-schedule hidden cursor-pointer items-center gap-1.5 pl-1 text-xs text-[#5C5952] dark:text-[#A4A9B4] md:inline-flex">
               <input
                 type="checkbox"
                 checked={practiceOnly}
@@ -1412,7 +1418,7 @@ export const StudySessionView: React.FC = () => {
 
         {/* STAGE A: Discover (Exposure Only) */}
         {current.family === 'vocab-discover' ? (
-          <div className="mt-6 space-y-4">
+          <div className="r89-lesson-actions mt-6 space-y-4">
             <div className="rounded-lg bg-[#F9F8F6] p-4 text-center dark:bg-[#222630]">
               <p className="text-lg font-semibold text-[#1C1B19] dark:text-[#F2F0EC]">
                 {current.expectedAnswers[0]}
@@ -1458,7 +1464,7 @@ export const StudySessionView: React.FC = () => {
           </div>
         ) : (
           /* STAGE B/C: Active Recall / Recognition / Cloze / Dictation / Spoken Self-Assess */
-          <div className="mt-6 space-y-4">
+          <div className="r89-lesson-actions mt-6 space-y-4">
             {/* Multiple Choice Options */}
             {current.evaluationMode === 'multiple-choice' && current.options && (
               <div className="grid gap-2.5 sm:grid-cols-2">
@@ -1525,6 +1531,11 @@ export const StudySessionView: React.FC = () => {
                     value={typedInput}
                     disabled={revealedAnswer}
                     data-testid="study-typed-input"
+                    aria-label={current.evaluationMode === "bilingual-meaning"?t.study.typeMeaning:t.study.typeJapanese}
+                    lang={isJapaneseTypedMode?"ja":undefined}
+                    autoCapitalize={isJapaneseTypedMode?"none":undefined}
+                    autoCorrect={isJapaneseTypedMode?"off":undefined}
+                    spellCheck={isJapaneseTypedMode?false:undefined}
                     onCompositionStart={() => setIsComposing(true)}
                     onCompositionEnd={(e) => {
                       setIsComposing(false);

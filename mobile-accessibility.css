@@ -1,0 +1,102 @@
+/* R89 — shared mobile chrome, safe-area geometry and learning controls. */
+html[data-unified]{--r89-header-height:60px;--r89-bottom-height:0px;--r89-visual-height:100dvh;scroll-padding-top:calc(var(--r89-header-height) + 12px);scroll-padding-bottom:calc(var(--r89-bottom-height) + 16px)}
+#learning-content{min-width:0;scroll-margin-top:12px;outline-offset:-3px}
+.r89-skip{position:fixed;z-index:1000;inset-inline-start:max(12px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));padding:.8rem 1rem;min-height:44px;border-radius:10px;background:var(--appearance-accent);color:var(--appearance-button-ink);transform:translateY(-160%);font-weight:700;text-decoration:none}
+.r89-skip:focus{transform:none}
+#root [data-testid="top-nav-header"]{padding-top:calc(10px + env(safe-area-inset-top));padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+#root [data-testid="top-nav-header"] .r89-nav-utilities{min-width:0}
+#root [data-testid="top-nav-header"] .r89-nav-utilities>button,#root [data-testid="ui-language-toggle"],#root [data-testid="quick-controls-trigger"]{min-height:44px;min-width:44px}
+#root [data-testid="ui-language-menu"] button{min-height:44px;font-size:.875rem}
+#root [data-testid="quick-controls-popover"]{max-height:calc(var(--r89-visual-height) - var(--r89-header-height) - 16px);overflow-y:auto;overscroll-behavior:contain}
+#root [data-testid="quick-controls-popover"] button{min-height:44px;white-space:normal;overflow-wrap:anywhere}
+#root [data-testid="mobile-bottom-nav"]{padding-inline:env(safe-area-inset-left) env(safe-area-inset-right);padding-bottom:env(safe-area-inset-bottom)}
+#root [data-testid="mobile-bottom-nav"] button{min-height:58px;min-width:0;gap:4px;touch-action:manipulation;font-size:clamp(11px,.76rem,15px);line-height:1.2}
+#root [data-testid="mobile-bottom-nav"] button[aria-current="page"]::before{content:"";position:absolute;top:0;left:20%;right:20%;height:3px;border-radius:0 0 3px 3px;background:var(--appearance-accent)}
+#root [data-testid="mobile-bottom-nav"] .r89-bottom-label{white-space:normal;overflow-wrap:anywhere;text-align:center}
+#root .r89-activity-disclosure{display:none}
+#root .r89-activity-disclosure summary{min-height:44px;padding:.65rem .85rem;border:1px solid var(--stroke);border-radius:12px;cursor:pointer;font-weight:650;color:var(--ink);background:var(--card);line-height:1.4}
+#root .r89-activity-disclosure summary span{font-weight:500;color:var(--muted);margin-inline-start:.35rem}
+#root .r89-activity-disclosure .activities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;padding:.5rem 0;gap:.35rem}
+#root .r89-activity-disclosure .activities a{min-height:44px;white-space:normal;justify-content:flex-start;text-align:start;font-size:.875rem;overflow-wrap:anywhere;border:1px solid var(--stroke);background:var(--card)}
+#root .r89-activity-disclosure .activities a[aria-current="page"]{background:var(--tint);border-color:var(--vermilion)}
+html[data-r74-lesson] #root .r89-activity-disclosure,html[data-r74-focus] #root .r89-activity-disclosure{display:none}
+#root .r89-study-tools{min-width:0;flex-wrap:wrap}
+#root .r89-study-tools button,#root .r89-study-tools select,#root .r89-lesson-actions button,#root .r89-lesson-actions select{min-height:44px}
+#root .r89-study-tools button[aria-label],#root .r89-lesson-actions button[aria-label]{min-width:44px}
+#root .r89-romaji-wrapper{min-width:0;max-width:100%}
+#root .r89-romaji-wrapper input,#root .r89-romaji-wrapper textarea{padding-inline-end:3.3rem}
+#root .r89-romaji-wrapper [data-testid="inline-romaji-mode-toggle"]{min-height:40px;min-width:40px}
+#root .r89-study-tools :is(button,select),#root .r89-lesson-actions :is(button,select){touch-action:manipulation;overflow-wrap:anywhere}
+#root .r89-sentence-session [data-testid="study-options-popover"] :is(button,select){min-height:44px}
+#root .r89-sentence-session [role="group"].r89-study-mode{display:flex;flex-wrap:wrap;max-width:100%;min-width:0}
+#root .r89-study-mode button{white-space:normal;flex:1 1 auto;min-height:44px}
+#root .r89-sentence-session [data-testid="study-format-select"]{min-width:0;max-width:100%;width:auto;flex:1}
+#root .finder form input{min-height:44px}
+#root .finder form button{min-width:44px;min-height:44px;display:grid;place-items:center}
+#root :is(.r74-lesson-toggle,.r74-return,.r82-context-nav button,.appearance-panel .appearance-accents button){min-height:44px}
+#root .appearance-panel .appearance-accents button{min-width:44px}
+@media(max-width:1050px){
+  #root [data-testid="desktop-primary-nav"]{display:none}
+  #root [data-testid="mobile-bottom-nav"]{display:block}
+  html[data-r89-keyboard] #root [data-testid="mobile-bottom-nav"],html[data-r74-focus] #root [data-testid="mobile-bottom-nav"]{display:none}
+  #learning-content{padding-inline:env(safe-area-inset-left) env(safe-area-inset-right);padding-bottom:calc(var(--r89-bottom-height) + 12px)}
+  #root main:not(.jp-page){padding-bottom:24px}
+  #root .jp-page{padding-bottom:24px}
+  #root .r89-desktop-activities{display:none}
+  #root .r89-activity-disclosure{display:block;max-width:1220px;margin:0 auto;padding:.4rem max(12px,env(safe-area-inset-left)) .25rem max(12px,env(safe-area-inset-right))}
+  html[data-r74-lesson] #root .r89-activity-disclosure,html[data-r74-focus] #root .r89-activity-disclosure{display:none}
+  #root .r89-study-tools{gap:.4rem;max-width:100%}
+  #root .r89-lesson-actions{max-width:100%;min-width:0}
+  #root .r89-lesson-actions button{font-size:.875rem;min-height:48px}
+  #root .r89-study-tools button,#root .r89-study-tools select{font-size:.875rem}
+  #root .r89-sentence-session [data-testid="study-options-popover"] :is(button,select){font-size:.875rem}
+  #root .r89-kotoba-session .r84-rating-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #root .r89-kotoba-session .r84-rating-grid button{min-height:60px}
+  #root .r89-kotoba-session input[type="text"],#root .r89-sentence-session input[type="text"]{min-height:48px}
+  #root .finder{width:min(680px,calc(100% - 20px));max-height:calc(var(--r89-visual-height) - 24px);margin:max(8px,env(safe-area-inset-top)) auto auto}
+  #root .finder form{padding:8px;gap:6px}
+  #root .matches strong,#root .matches em{white-space:normal;overflow-wrap:anywhere}
+  #root .matches small{font-size:.875rem;width:auto;max-width:28%}
+  #root .matches button{min-height:48px;min-width:0}
+  #root .matches .inspect{min-width:44px}
+  #root :is(.r89-sentence-session,.r89-kotoba-session,.r89-foundations-session) :is(input:not([type="checkbox"],[type="radio"],[type="range"]),textarea){font-size:max(16px,1rem);min-width:0;max-width:100%}
+  #root .r89-sentence-session [data-testid="study-options-popover"] .inline-flex{flex-wrap:wrap;max-width:100%}
+  #root .r89-study-tools .r89-no-schedule{display:inline-flex;min-height:44px;align-items:center;gap:.5rem;white-space:normal}
+  #root .r89-no-schedule input{width:20px;height:20px;flex:none}
+  #root :is(.journey-step strong,.journey-step small,.r74-lesson-row strong,.r74-lesson-row small,.r81-recovery p,.r81-recovery-grid small,.jp-tile small){font-size:.875rem;line-height:1.45}
+  #root .r74-lesson-row small{margin-inline-start:0;display:block}
+  #root .jp-counts>*{font-size:.8rem}
+}
+@media(max-width:480px){
+  #root [data-testid="top-nav-header"]{gap:4px;padding-inline:max(8px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-right))}
+  #root [data-testid="top-nav-header"] .r89-nav-utilities{gap:4px}
+  #root [data-testid="ui-language-toggle"]{padding-inline:6px}
+  #root [data-testid="ui-language-toggle"] svg:last-child{display:none}
+  #root .r89-sentence-session [data-testid="study-options-popover"]{grid-template-columns:minmax(0,1fr)}
+  #root .r89-sentence-session .r89-study-mode{width:100%}
+  #root .r89-study-tools button,#root .r89-study-tools select{min-width:44px}
+  #root .r89-kotoba-session .r89-study-tools{width:100%}
+}
+@media (prefers-reduced-motion:reduce){.r89-skip{transition:none}}
+/* Foundations inputs and short answer controls remain reachable at large text scale. */
+@media(max-width:1050px){
+  #root .r89-foundations-session :is(button,select){min-height:44px}
+  #root .r89-foundations-session button[aria-label]{min-width:44px}
+  #root .r89-foundations-session :is(button,select){overflow-wrap:anywhere;touch-action:manipulation}
+  #root .r89-kotoba-session .r89-lesson-actions .flex.items-center.gap-2{flex-wrap:wrap}
+  #root .r89-kotoba-session .r89-lesson-actions button[aria-label]{min-width:44px}
+  #root .r89-study-tools div.relative:has([data-testid="study-wrapup-btn"])>div{top:calc(100% + .25rem);max-width:85vw}
+  #root .r89-sentence-session .r89-lesson-actions button>div{flex-wrap:wrap;justify-content:center}
+  #root .r89-romaji-wrapper [data-testid="inline-romaji-mode-toggle"]{min-width:44px;min-height:44px}
+  #root .r89-romaji-wrapper input,#root .r89-romaji-wrapper textarea{min-height:52px;padding-inline-end:3.6rem}
+}
+@media(min-width:1051px){
+  #root [data-testid="top-nav-header"]{padding-inline:max(24px,env(safe-area-inset-left)) max(24px,env(safe-area-inset-right))}
+}
+@media(max-width:480px){
+  #root .jp-counts:not(.forecast){grid-template-columns:repeat(3,minmax(0,1fr))}
+  #root .jp-counts.forecast{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #root .jp-counts>*{min-height:54px;overflow-wrap:anywhere;border-bottom:1px solid var(--stroke)}
+  #root .r89-kotoba-session .r84-rating-grid button:only-child{grid-column:1/-1}
+  #root .r89-sentence-session .r89-lesson-actions button{padding-inline:.65rem}
+}

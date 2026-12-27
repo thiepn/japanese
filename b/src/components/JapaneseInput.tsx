@@ -159,7 +159,7 @@ export const JapaneseInput = forwardRef<HTMLInputElement, JapaneseInputProps>(
     const showToggle = !hideModeToggle && !disableKanaHelper;
 
     return (
-      <div className={wrapperClassName}>
+      <div className={`${wrapperClassName} ${showToggle?"r89-romaji-wrapper":""}`}>
         <input
           {...rest}
           ref={assignRef}
@@ -175,9 +175,9 @@ export const JapaneseInput = forwardRef<HTMLInputElement, JapaneseInputProps>(
         {showToggle && (
           <button
             type="button"
-            tabIndex={-1}
             disabled={disabled}
             data-testid="inline-romaji-mode-toggle"
+            aria-pressed={display.active}
             onMouseDown={(e) => e.preventDefault()}
             onClick={cycleMode}
             aria-label={getModeTooltip(effectiveMode, lang)}
@@ -298,7 +298,7 @@ export const JapaneseTextarea = forwardRef<HTMLTextAreaElement, JapaneseTextarea
     const showToggle = !hideModeToggle && !disableKanaHelper;
 
     return (
-      <div className={wrapperClassName}>
+      <div className={`${wrapperClassName} ${showToggle?"r89-romaji-wrapper":""}`}>
         <textarea
           {...rest}
           ref={assignRef}
@@ -313,9 +313,9 @@ export const JapaneseTextarea = forwardRef<HTMLTextAreaElement, JapaneseTextarea
         {showToggle && (
           <button
             type="button"
-            tabIndex={-1}
             disabled={disabled}
             data-testid="inline-romaji-mode-toggle"
+            aria-pressed={display.active}
             onMouseDown={(e) => e.preventDefault()}
             onClick={cycleMode}
             aria-label={getModeTooltip(effectiveMode, lang)}

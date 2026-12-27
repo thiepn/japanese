@@ -200,6 +200,7 @@ export function Finder({ lang }: { lang: UiLanguage }) {
         <input
           ref={input}
           type="search"
+          aria-label={l("Search learning material|학습 자료 검색|Lernmaterial suchen")}
           onKeyDown={e=>{if(e.key==="Escape"&&!e.nativeEvent.isComposing){e.preventDefault();ref.current?.close()}}}
           value={q}
           onChange={(e) => {

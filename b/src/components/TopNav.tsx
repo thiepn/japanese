@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 import {
   BookOpen,
   CalendarCheck2,
@@ -104,6 +104,9 @@ export const TopNav: React.FC<TopNavProps> = ({
 
   const [langMenuOpen, setLangMenuOpen] = useState(false);
   const [quickControlsOpen, setQuickControlsOpen] = useState(false);
+  const langTriggerRef=useRef<HTMLButtonElement|null>(null);
+  const langMenuId=useId();
+  const quickMenuId=useId();
   const langMenuRef = useRef<HTMLDivElement | null>(null);
   const quickControlsRef = useRef<HTMLDivElement | null>(null);
   const quickTriggerRef = useRef<HTMLButtonElement | null>(null);
@@ -115,27 +118,31 @@ export const TopNav: React.FC<TopNavProps> = ({
 
   useEffect(() => {
     if (!langMenuOpen) return;
-    const handlePointerDown = (e: MouseEvent) => {
+    const handlePointerDown = (e: PointerEvent) => {
       if (langMenuRef.current && !langMenuRef.current.contains(e.target as Node)) {
         setLangMenuOpen(false);
       }
     };
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
+        e.preventDefault();
         setLangMenuOpen(false);
+        langTriggerRef.current?.focus();
       }
     };
-    document.addEventListener('mousedown', handlePointerDown);
+    const frame=requestAnimationFrame(()=>langMenuRef.current?.querySelector<HTMLButtonElement>('[aria-checked="true"]')?.focus());
+    document.addEventListener('pointerdown', handlePointerDown);
     document.addEventListener('keydown', handleKeyDown);
     return () => {
-      document.removeEventListener('mousedown', handlePointerDown);
+      cancelAnimationFrame(frame);
+      document.removeEventListener('pointerdown', handlePointerDown);
       document.removeEventListener('keydown', handleKeyDown);
     };
   }, [langMenuOpen]);
 
   useEffect(() => {
     if (!quickControlsOpen) return;
-    const handlePointerDown = (e: MouseEvent) => {
+    const handlePointerDown = (e: PointerEvent) => {
       if (quickControlsRef.current && !quickControlsRef.current.contains(e.target as Node)) {
         setQuickControlsOpen(false);
       }
@@ -146,10 +153,10 @@ export const TopNav: React.FC<TopNavProps> = ({
         quickTriggerRef.current?.focus();
       }
     };
-    document.addEventListener('mousedown', handlePointerDown);
+    document.addEventListener('pointerdown', handlePointerDown);
     document.addEventListener('keydown', handleKeyDown);
     return () => {
-      document.removeEventListener('mousedown', handlePointerDown);
+      document.removeEventListener('pointerdown', handlePointerDown);
       document.removeEventListener('keydown', handleKeyDown);
     };
   }, [quickControlsOpen]);
@@ -159,6 +166,7 @@ export const TopNav: React.FC<TopNavProps> = ({
 
   const handleSelectLanguage = (code: UiLanguage) => {
     setLangMenuOpen(false);
+    langTriggerRef.current?.focus();
     if (onChangeUiLanguage) {
       onChangeUiLanguage(code);
     } else if (onToggleUiLanguage) {
@@ -221,7 +229,7 @@ export const TopNav: React.FC<TopNavProps> = ({
         </nav>
 
         {/* Zone 3: Utilities only (Language, Quick Comfort Controls, Search, optional PWA Install, Settings) */}
-        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <div className="r89-nav-utilities flex items-center gap-1.5 sm:gap-2 shrink-0">
           {(onChangeUiLanguage || onToggleUiLanguage) && (
             <div ref={langMenuRef} className="relative">
               <button
@@ -230,6 +238,8 @@ export const TopNav: React.FC<TopNavProps> = ({
                   setQuickControlsOpen(false);
                   setLangMenuOpen((prev) => !prev);
                 }}
+                ref={langTriggerRef}
+                aria-controls={langMenuOpen?langMenuId:undefined}
                 data-testid="ui-language-toggle"
                 aria-haspopup="menu"
                 aria-expanded={langMenuOpen}
@@ -245,6 +255,15 @@ export const TopNav: React.FC<TopNavProps> = ({
               {langMenuOpen && (
                 <div
                   role="menu"
+                  id={langMenuId}
+                  onKeyDown={e=>{
+                    if(!["ArrowDown","ArrowUp","Home","End"].includes(e.key))return;
+                    const options=Array.from(e.currentTarget.querySelectorAll<HTMLButtonElement>("[role=menuitemradio]"));
+                    if(!options.length)return;
+                    e.preventDefault();const i=options.indexOf(document.activeElement as HTMLButtonElement);
+                    options[e.key==="Home"?0:e.key==="End"?options.length-1:(i+(e.key==="ArrowDown"?1:-1)+options.length)%options.length]?.focus();
+                  }}
+                  onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node)&&e.relatedTarget!==langTriggerRef.current)setLangMenuOpen(false)}}
                   aria-label={ui.nav.selectLanguage}
                   data-testid="ui-language-menu"
                   className="absolute right-0 mt-1.5 w-40 rounded-xl border border-[#DFD6C7] dark:border-slate-700 bg-[#FCFBF7] dark:bg-[#141923] shadow-lg py-1 z-50"
@@ -292,6 +311,7 @@ export const TopNav: React.FC<TopNavProps> = ({
                 }}
                 data-testid="quick-controls-trigger"
                 aria-haspopup="dialog"
+                aria-controls={quickControlsOpen?quickMenuId:undefined}
                 aria-expanded={quickControlsOpen}
                 aria-label={t3(
                   uiLanguage,
@@ -322,6 +342,7 @@ export const TopNav: React.FC<TopNavProps> = ({
               {quickControlsOpen && (
                 <div
                   role="dialog"
+                  id={quickMenuId}
                   aria-label={t3(
                     uiLanguage,
                     'Quick study controls',
@@ -610,7 +631,7 @@ export const TopNav: React.FC<TopNavProps> = ({
                       </span>
                     )}
                   </span>
-                  <span className="leading-tight truncate max-w-full">
+                  <span className="r89-bottom-label leading-tight max-w-full">
                     {getPrimaryNavLabel(item, uiLanguage, true)}
                   </span>
                 </button>

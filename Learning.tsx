@@ -24,7 +24,7 @@ export function LessonMeter({index,total}:{index:number;total:number}) {
   const current=Math.max(1,Math.min(index+1,total));
   return <div className="r74-lesson-chrome">
     <div className="r74-lesson-row">
-      <div><strong>{localized(lang,"Question","문항","Aufgabe")} {current} / {total}</strong><small>{total-current>0?`${total-current} ${localized(lang,"after this","문항 남음","danach offen")}`:localized(lang,"Last question","마지막 문항","Letzte Aufgabe")}</small></div>
+      <div aria-live="polite" aria-atomic="true"><strong>{localized(lang,"Question","문항","Aufgabe")} {current} / {total}</strong><small>{total-current>0?`${total-current} ${localized(lang,"after this","문항 남음","danach offen")}`:localized(lang,"Last question","마지막 문항","Letzte Aufgabe")}</small></div>
       <button className="r74-lesson-toggle" type="button" aria-pressed={focus} onClick={()=>setFocus(v=>!v)}>{focus?<Minimize2 size={14}/>:<Maximize2 size={14}/>} {focus?localized(lang,"Exit focus","집중 모드 종료","Fokus beenden"):localized(lang,"Focus mode","집중 모드","Fokusmodus")}</button>
     </div>
     <progress className="lesson-meter" aria-label={localized(lang,"Current question position","현재 문항 위치","Aktuelle Aufgabenposition")} max={total} value={current}/>

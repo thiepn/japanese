@@ -2,6 +2,7 @@ import { applyAppearance, normalizeAppearance, resolvedMode, type Appearance } f
 import { advanceAudioGeneration } from './b/src/utils/audio';
 import { Selection } from "./Selection";
 import { CompassPage, SharedBar } from "./Study";
+import { MobileViewport, SkipToLearning } from "./MobileViewport";
 import "./b/src/workspace.css";
 import "./study.css";
 import "./product.css";
@@ -395,6 +396,8 @@ async function boot() {
     }, []);
     return (
       <>
+        <MobileViewport/>
+        <SkipToLearning lang={lang}/>
         {
           <SharedBar
             key="primary"
@@ -422,6 +425,7 @@ async function boot() {
         {key !== "home" && (
           <Selection key={"selection-" + path} service={lex} />
         )}
+        <div id="learning-content" tabIndex={-1}>
         {Array.from(entries, ([id, entry]) => (
           <React.Activity
             key={id === "k" ? id : id + entry.path + (entry.instance??"")}
@@ -430,6 +434,7 @@ async function boot() {
             <ErrorBoundary>{entry.node}</ErrorBoundary>
           </React.Activity>
         ))}
+        </div>
       </>
     );
   }

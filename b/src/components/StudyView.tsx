@@ -1135,19 +1135,18 @@ export const StudyView: React.FC<StudyViewProps> = ({
   }, [selectedLevel, currentIndex]);
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-5 md:py-8 pb-24 md:pb-12">
+    <div className="r89-sentence-session max-w-4xl mx-auto px-4 sm:px-6 py-5 md:py-8 pb-24 md:pb-12">
       {/* SINGLE-ROW UNIFIED STUDY CONTROL BAR */}
-      <div className="relative bg-white dark:bg-[#151A26] border border-stone-200 dark:border-slate-800 rounded-2xl p-2.5 sm:p-3 flex flex-wrap items-center justify-between gap-2.5">
+      <div className="r89-study-tools relative bg-white dark:bg-[#151A26] border border-stone-200 dark:border-slate-800 rounded-2xl p-2.5 sm:p-3 flex flex-wrap items-center justify-between gap-2.5">
         {/* Left: Mode Selector */}
         {!new URLSearchParams(location.search).has('round')&&<div
-          role="tablist"
+          role="group"
           aria-label={t3(lang, 'Study mode selector', '학습 모드 선택', 'Lernmodus auswählen')}
-          className="inline-flex items-center p-1 bg-stone-100 dark:bg-slate-800/90 rounded-xl"
+          className="r89-study-mode inline-flex items-center p-1 bg-stone-100 dark:bg-slate-800/90 rounded-xl"
         >
           <button
             type="button"
-            role="tab"
-            aria-selected={studyMode === 'learn_new'}
+            aria-pressed={studyMode === 'learn_new'}
             onClick={() => switchStudyMode('learn_new')}
             className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               studyMode === 'learn_new'
@@ -1159,8 +1158,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
           </button>
           <button
             type="button"
-            role="tab"
-            aria-selected={studyMode === 'daily_review'}
+            aria-pressed={studyMode === 'daily_review'}
             onClick={() => switchStudyMode('daily_review')}
             className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               studyMode === 'daily_review'
@@ -1172,8 +1170,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
           </button>
           <button
             type="button"
-            role="tab"
-            aria-selected={studyMode === 'free_practice'}
+            aria-pressed={studyMode === 'free_practice'}
             onClick={() => switchStudyMode('free_practice')}
             className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               studyMode === 'free_practice'
@@ -2445,6 +2442,8 @@ export const StudyView: React.FC<StudyViewProps> = ({
                     type="text"
                     lang="ja"
                     data-testid="typed-recall-input"
+                    aria-label={t3(lang,"Japanese sentence answer","일본어 문장 답안","Japanische Satzantwort")}
+                    autoCapitalize="none" autoCorrect="off" spellCheck={false}
                     value={typedInput}
                     onValueChange={(nextVal) => {
                       setTypedInput(nextVal);
@@ -2580,6 +2579,8 @@ export const StudyView: React.FC<StudyViewProps> = ({
                     type="text"
                     lang="ja"
                     data-testid="dictation-input"
+                    aria-label={t3(lang,"Japanese dictation answer","일본어 받아쓰기 답안","Japanische Diktatantwort")}
+                    autoCapitalize="none" autoCorrect="off" spellCheck={false}
                     disabled={!listeningInputReady || Boolean(dictationResult)}
                     value={typedInput}
                     onValueChange={(nextVal) => {
@@ -3298,7 +3299,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
           </div>
 
           {/* Action / Hanko Grading Deck Below Card */}
-          <div className="mt-5">
+          <div className="r89-lesson-actions mt-5">
             {saveError&&<p role="alert" className="text-sm text-red-600 mb-2">{t3(lang,'Review could not be saved. Please retry.','복습을 저장하지 못했습니다. 다시 시도하세요.','Wiederholung konnte nicht gespeichert werden. Erneut versuchen.')}</p>}
             {hasRevealedOnce&&studyMode!=='free_practice'&&unchangedReview&&<p role="status" className="text-xs mb-2 text-[var(--muted)]">{t3(lang,'Assisted attempt: the independent review schedule stays unchanged.','도움을 받은 시도: 독립 복습 일정은 변경되지 않습니다.','Unterstützter Versuch: Der unabhängige Wiederholungsplan bleibt unverändert.')}</p>}
             {!hasRevealedOnce ? (

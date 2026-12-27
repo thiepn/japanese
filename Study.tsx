@@ -381,12 +381,9 @@ function ActivityLinks({ lang }: { lang: UiLanguage }) {
   const l = text(lang),
     params = new URLSearchParams(location.search);
   const items = [...learn, library[0], library[1], practice[4]];
-  return (
-    <nav
-      className="activities"
-      aria-label={l("Activities|학습 활동|Lernbereiche")}
-    >
-      {items.map(([symbol, name, , url]) => {
+  const [open,setOpen]=useState(false);
+  useEffect(()=>setOpen(false),[location.search]);
+  const links=items.map(([symbol, name, , url]) => {
         const target = new URL(url, location.href).searchParams;
         const sameSection = params.get("module") === target.get("module") && params.get("section") === target.get("section");
         const match = sameSection && [...target].every(([k,v])=>params.get(k)===v) &&
@@ -399,6 +396,7 @@ function ActivityLinks({ lang }: { lang: UiLanguage }) {
             onClick={(e) => {
               if (e.metaKey || e.ctrlKey) return;
               e.preventDefault();
+              setOpen(false);
               go(url);
             }}
           >
@@ -406,9 +404,16 @@ function ActivityLinks({ lang }: { lang: UiLanguage }) {
             {l(name)}
           </a>
         );
-      })}
-    </nav>
-  );
+      });
+  const active=links.find(link=>link.props["aria-current"]==="page");
+  const activeName=active?items.find(item=>item[3]===active.props.href)?.[1]:undefined;
+  return <>
+    <nav className="activities r89-desktop-activities" aria-label={l("Activities|학습 활동|Lernbereiche")}>{links}</nav>
+    <details className="r89-activity-disclosure" open={open} onToggle={e=>setOpen(e.currentTarget.open)}>
+      <summary>{l("Learning areas|학습 영역|Lernbereiche")}{activeName&&<span>· {l(activeName)}</span>}</summary>
+      <nav className="activities" aria-label={l("Activities|학습 활동|Lernbereiche")}>{links}</nav>
+    </details>
+  </>;
 }
 function Tiles({ list }: { list: Tile[] }) {
   const l = text(useLanguage());
@@ -793,7 +798,7 @@ export function CompassPage({ page }: { page: string }) {
           <Tiles list={settings.slice(0, 3)} />
           <h2>{l("Progress|진도|Fortschritt")}</h2>
           <Tiles list={[["歩","Progress & goals|진도와 목표|Fortschritt & Ziele","All academies · study history|전체 아카데미 · 학습 기록|Alle Akademien · Lernverlauf","/?view=progress"],...settings.slice(3)]} />
-          <p className="jp-status">C05.1 R88 · {l("Release candidate|출시 후보|Freigabekandidat")}</p>
+          <p className="jp-status">C05.1 R89 · {l("Release candidate|출시 후보|Freigabekandidat")}</p>
           <p className="jp-status">
             {installed && <CheckCircle2 size={16} />}
             {installed

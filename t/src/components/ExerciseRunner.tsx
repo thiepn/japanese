@@ -404,9 +404,9 @@ export const ExerciseRunner: React.FC = () => {
   }, []);
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-6 sm:px-6">
+    <div className="r89-foundations-session mx-auto max-w-3xl px-4 py-6 sm:px-6">
       {aid.seen && <AssistanceNotice/>}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4 dark:border-slate-800">
+      <div className="r89-study-tools flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4 dark:border-slate-800">
         <div className="min-w-0">
           <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
             {pickLocalized(locale, activeSession.title)} ·{' '}
@@ -417,7 +417,7 @@ export const ExerciseRunner: React.FC = () => {
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="r89-study-tools flex flex-wrap items-center gap-2">
           {lastCommittedEventId && (
             <button
               type="button"
