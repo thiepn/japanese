@@ -1,10 +1,10 @@
-# THIEPN Japanese · C05.1 R101
+# THIEPN Japanese · C05.1 R102
 
 Use Node 24 and run npm ci, npm run build, then npm start. The ZIP includes dist. The Git baseline does not include installed dependencies. Use a disposable browser profile for evaluation. Preserve existing profiles and export backups before changing versions.
 
 ## Current continuation
 
-C05.1 R101 continues the published R73 baseline with lesson variety, contextual kanji coverage, sentence production, guided dialogues, active reading, mistake recovery, consistent navigation and checkpoint selection, evidence-backed study history and goals, skill-specific review batches, and focused grammar/sentence review sessions, personalized learning priorities, course-specific diagnostic placement, expanded practical listening dialogues, searchable cross-academy curriculum discovery, shared mobile learning ergonomics/accessibility, evidence-specific remedial recommendations, real-world writing with guided self-review, pronunciation and spoken-response rehearsal, contextual vocabulary discrimination, cross-academy practice recommendations, a consolidated learning workspace, and context-specific lesson feedback spanning A1–C1. See C05.1-R101-REPORT.md and the earlier phase reports. The dependency-free offline launcher is documented in RUN-R73.txt. Independent curriculum certification has not been performed.
+C05.1 R102 continues the published R73 baseline with lesson variety, contextual kanji coverage, sentence production, guided dialogues, active reading, mistake recovery, consistent navigation and checkpoint selection, evidence-backed study history and goals, skill-specific review batches, and focused grammar/sentence review sessions, personalized learning priorities, course-specific diagnostic placement, expanded practical listening dialogues, searchable cross-academy curriculum discovery, shared mobile learning ergonomics/accessibility, evidence-specific remedial recommendations, real-world writing with guided self-review, pronunciation and spoken-response rehearsal, contextual vocabulary discrimination, cross-academy practice recommendations, a consolidated learning workspace, and context-specific lesson feedback spanning A1–C1. See C05.1-R102-REPORT.md and the earlier phase reports. The dependency-free offline launcher is documented in RUN-R73.txt. Independent curriculum certification has not been performed.
 
 ## Verification
 

@@ -11,6 +11,7 @@ import index from './path-index.generated.json';
 import {dateKey} from './daily';
 import {SENTENCES_BY_ID} from './b/src/data/sentences';
 import listeningBank from './b/src/data/listeningR71.json';
+import {registerById} from './b/src/data/registerBank';
 import type {MistakeCategory} from './b/src/types/curriculum';
 
 
@@ -28,6 +29,7 @@ const replayDetail='Retry the specific exercise without changing its review sche
 type Failure={record:PracticeActivityRecord;count:number;todayAttempts:number;kind:PathKind;href:string;group:string};
 function route(r:PracticeActivityRecord):Pick<Failure,'kind'|'href'|'group'>|undefined{
  const id=r.itemId||'';
+ const reg=registerById.get(id);if(r.format==='register_choice'&&reg)return {kind:'sentences',href:B+'practice&tab=register&level='+reg.level+'&registerItem='+id,group:'register'};
  if(r.format==='passage_listening'&&listeningIds.has(id))return {kind:'listening',href:B+'reading&lab=1&listen='+encodeURIComponent(id),group:'listening-situation'};
  if(r.format==='reading_evidence'){
   const m=/^(recall-(read-.+))-q[12]$/.exec(id);
@@ -99,11 +101,11 @@ export function adaptiveRecovery(t:Foundations,k:FullLearnerSnapshot,b:Persisted
   else if(r.outcomes.correct===1&&!r.assistedCount)failures.delete(key);
   else if(old)failures.set(key,{...old,todayAttempts:count});
  }
- for(const group of ['reading-evidence','listening-situation','grammar-guided','conversation','sentence-dictation','sentence-recall']){
+ for(const group of ['reading-evidence','listening-situation','grammar-guided','conversation','sentence-dictation','sentence-recall','register']){
   const rows=[...failures.values()].filter(r=>r.group===group).sort((a,b)=>b.count-a.count||b.record.completedAt.localeCompare(a.record.completedAt));
   if(!rows.length)continue;
   const chosen=rows.find(r=>r.todayAttempts<2)||rows[0];
-  const labels:Record<string,string>={'reading-evidence':'Reading evidence retry|독해 근거 오답|Lesebelege erneut üben','listening-situation':'Listening situation retry|듣기 상황 오답|Hörsituation wiederholen','grammar-guided':'Grammar pattern retry|문형 오답|Grammatikmuster erneut üben','conversation':'Conversation retry|회화 오답|Dialog wiederholen','sentence-dictation':'Sentence dictation retry|문장 받아쓰기 오답|Satzdiktat wiederholen','sentence-recall':'Sentence production retry|문장 산출 오답|Satzproduktion wiederholen'};
+  const labels:Record<string,string>={'register':'Register & politeness retry|문체와 경어 오답|Register und Höflichkeit wiederholen','reading-evidence':'Reading evidence retry|독해 근거 오답|Lesebelege erneut üben','listening-situation':'Listening situation retry|듣기 상황 오답|Hörsituation wiederholen','grammar-guided':'Grammar pattern retry|문형 오답|Grammatikmuster erneut üben','conversation':'Conversation retry|회화 오답|Dialog wiederholen','sentence-dictation':'Sentence dictation retry|문장 받아쓰기 오답|Satzdiktat wiederholen','sentence-recall':'Sentence production retry|문장 산출 오답|Satzproduktion wiederholen'};
   for(const row of rows){
    const r=row.record,id=r.itemId!,grammar=index.grammar.find(g=>g.id===r.targetIds?.[0]);
    const readingId=/^(?:recall-)(read-.+)-q[12]$/.exec(id)?.[1];
@@ -111,7 +113,7 @@ export function adaptiveRecovery(t:Foundations,k:FullLearnerSnapshot,b:Persisted
    const listeningSkill=listing&&'skill' in listing?listing.skill:undefined;
    const listenTitle=listing&&'title' in listing?listing.title:undefined;
    const sentence=group==='sentence-recall'||group==='sentence-dictation'?SENTENCES_BY_ID[id]:undefined;
-   specific.push({id:group+':'+id,kind:row.kind,count:1,misses:row.count,level:r.level||grammar?.level||passage?.level||listing?.level,topic:grammar?.form||passage?.title||(listenTitle?[listenTitle.en,listenTitle.ko,listenTitle.de].join('|'):undefined),href:row.href,last:r.completedAt,priority:1+Math.min(row.count-1,12),ready:row.todayAttempts<2,title:listeningSkill&&listeningSkillNames[listeningSkill]||labels[group],detail:replayDetail,lessonHref:sentence?B+'courses&level='+sentence.level+'&unit='+encodeURIComponent(sentence.unitId):undefined});
+   specific.push({id:group+':'+id,kind:row.kind,count:1,misses:row.count,level:r.level||grammar?.level||passage?.level||listing?.level,topic:grammar?.form||passage?.title||(group==='register'&&registerById.get(id)?Object.values(registerById.get(id)!.title).join('|'):undefined)||(listenTitle?[listenTitle.en,listenTitle.ko,listenTitle.de].join('|'):undefined),href:row.href,last:r.completedAt,priority:1+Math.min(row.count-1,12),ready:row.todayAttempts<2,title:listeningSkill&&listeningSkillNames[listeningSkill]||labels[group],detail:replayDetail,lessonHref:sentence?B+'courses&level='+sentence.level+'&unit='+encodeURIComponent(sentence.unitId):undefined});
   }
   groups.push({id:group,kind:chosen.kind,count:rows.length,href:chosen.href,last:chosen.record.completedAt,priority:Math.min(rows.length,8)+Math.min(rows.reduce((n,r)=>n+Math.max(0,r.count-1),0),12),ready:rows.some(r=>r.todayAttempts<2),title:labels[group],detail:'Retry the original activity; an assisted answer does not settle the earlier miss.|이전 오답 활동을 다시 시도합니다. 도움이 있는 정답만으로 오답이 해결되지 않습니다.|Ursprüngliche Aufgabe wiederholen; eine unterstützte Antwort löst den Fehler nicht.'});
  }

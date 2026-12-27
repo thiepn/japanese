@@ -1,0 +1,1002 @@
+[
+  {
+    "id": "register-r102-01",
+    "level": "A1.1",
+    "title": {
+      "en": "First class",
+      "ko": "첫 수업",
+      "de": "Erster Unterricht"
+    },
+    "scenario": {
+      "en": "You meet your Japanese teacher for the first time. Say your name (Mina) using polite classroom language.",
+      "ko": "일본어 선생님을 처음 만나 미나라고 정중하게 자기소개하세요.",
+      "de": "Du triffst deine Japanischlehrkraft erstmals. Stelle dich als Mina höflich vor."
+    },
+    "options": [
+      "はじめまして。ミナです。",
+      "ミナだよ。",
+      "ミナさんです。"
+    ],
+    "correctIndex": 0,
+    "explanation": {
+      "en": "です is a safe polite introduction here. だよ is informal; さん is normally not added to your own name.",
+      "ko": "여기서는 です가 정중한 자기소개에 적합합니다. だよ는 친근한 말투이고 자신의 이름에 보통 さん을 붙이지 않습니다.",
+      "de": "です passt zur höflichen Vorstellung. だよ ist informell; さん hängt man normalerweise nicht an den eigenen Namen."
+    }
+  },
+  {
+    "id": "register-r102-02",
+    "level": "A1.1",
+    "title": {
+      "en": "Asking a clerk",
+      "ko": "점원에게 묻기",
+      "de": "Verkäufer ansprechen"
+    },
+    "scenario": {
+      "en": "Approach a shop clerk you do not know and ask where the restroom is. Start courteously.",
+      "ko": "모르는 점원에게 화장실 위치를 정중하게 물어보세요.",
+      "de": "Frage einen unbekannten Verkäufer höflich nach der Toilette."
+    },
+    "options": [
+      "すみません。トイレはどこですか。",
+      "ねえ、トイレどこ？",
+      "トイレはどこだよ。"
+    ],
+    "correctIndex": 0,
+    "explanation": {
+      "en": "すみません gets attention politely; ですか makes the question polite. ねえ and a bare question sound familiar; だよ is not an ordinary question ending here.",
+      "ko": "すみません으로 정중하게 주의를 끌고 ですか로 질문합니다. ねえ와 짧은 질문은 친근한 말투이며 여기서 だよ는 일반적인 질문 어미가 아닙니다.",
+      "de": "すみません erregt höflich Aufmerksamkeit, ですか bildet die höfliche Frage. ねえ klingt vertraut; だよ ist hier kein normaler Frageabschluss."
+    }
+  },
+  {
+    "id": "register-r102-03",
+    "level": "A1.1",
+    "title": {
+      "en": "Thanking a friend",
+      "ko": "친구에게 감사",
+      "de": "Dank an Freund"
+    },
+    "scenario": {
+      "en": "Your close friend hands you your pen. Respond in the ordinary casual style you both use.",
+      "ko": "친한 친구가 펜을 건네줬어요. 평소 함께 쓰는 편한 말투로 감사하세요.",
+      "de": "Ein enger Freund reicht dir deinen Stift. Danke im üblichen lockeren Ton."
+    },
+    "options": [
+      "ありがとう！",
+      "ありがとうございました。",
+      "お世話になっております。"
+    ],
+    "correctIndex": 0,
+    "explanation": {
+      "en": "ありがとう fits a small immediate favor between friends. ありがとうございました is more formal and retrospective; お世話になっております is a business relationship greeting.",
+      "ko": "ありがとう는 친구 사이의 작은 즉각적 호의에 어울립니다. ありがとうございました는 더 격식 있고 지난 호의에 대한 감사이며 お世話になっております는 업무 관계 인사입니다.",
+      "de": "ありがとう passt zur kleinen unmittelbaren Hilfe. ありがとうございました ist formeller und rückblickend; お世話になっております ist eine geschäftliche Beziehungsformel."
+    }
+  },
+  {
+    "id": "register-r102-04",
+    "level": "A1.1",
+    "title": {
+      "en": "Asking a name",
+      "ko": "이름 묻기",
+      "de": "Nach dem Namen fragen"
+    },
+    "scenario": {
+      "en": "At a first meeting with another adult, ask their name in polite language.",
+      "ko": "성인과 처음 만난 자리에서 이름을 정중하게 물어보세요.",
+      "de": "Frage bei der ersten Begegnung mit einem Erwachsenen höflich nach dem Namen."
+    },
+    "options": [
+      "お名前は何ですか。",
+      "名前、何？",
+      "名前を言え。"
+    ],
+    "correctIndex": 0,
+    "explanation": {
+      "en": "お名前 adds a courteous prefix and ですか matches the first meeting. 名前、何？ depends on familiarity; 言え is an abrupt imperative.",
+      "ko": "お名前는 정중한 접두사를 더하고 ですか는 첫 만남에 어울립니다. 名前、何？는 친분이 필요하고 言え는 갑작스러운 명령입니다.",
+      "de": "お名前 enthält ein höfliches Präfix, ですか passt zum Erstkontakt. 名前、何？ setzt Vertrautheit voraus; 言え ist ein schroffer Imperativ."
+    }
+  },
+  {
+    "id": "register-r102-05",
+    "level": "A1.2",
+    "title": {
+      "en": "Invite a classmate",
+      "ko": "반 친구 초대",
+      "de": "Mitschüler einladen"
+    },
+    "scenario": {
+      "en": "Invite a classmate you have only just met to have lunch together. Use a polite invitation, not an order.",
+      "ko": "막 알게 된 반 친구에게 점심을 같이 먹자고 정중하게 권유하세요. 명령은 피하세요.",
+      "de": "Lade einen neuen Mitschüler höflich zum Mittagessen ein, ohne ihn anzuweisen."
+    },
+    "options": [
+      "一緒にお昼ご飯を食べませんか。",
+      "一緒に食べろ。",
+      "一緒に食べたよ。"
+    ],
+    "correctIndex": 0,
+    "explanation": {
+      "en": "ませんか leaves room for the other person's choice. 食べろ is an order; 食べたよ reports a past action.",
+      "ko": "ませんか는 상대의 선택을 존중하는 권유입니다. 食べろ는 명령이고 食べたよ는 과거의 행동을 말합니다.",
+      "de": "ませんか lässt dem Gegenüber die Wahl. 食べろ ist ein Befehl; 食べたよ berichtet Vergangenes."
+    }
+  },
+  {
+    "id": "register-r102-06",
+    "level": "A1.2",
+    "title": {
+      "en": "Ordering at a café",
+      "ko": "카페 주문",
+      "de": "Im Café bestellen"
+    },
+    "scenario": {
+      "en": "Order one tea at a café, using a courteous request rather than language for a close friend.",
+      "ko": "카페에서 차 한 잔을 주문하며 친한 친구 말투 대신 정중한 요청을 하세요.",
+      "de": "Bestelle im Café höflich einen Tee, nicht im vertrauten Freundeston."
+    },
+    "options": [
+      "紅茶を一杯お願いします。",
+      "紅茶、一杯ちょうだい。",
+      "紅茶を一杯飲みます。"
+    ],
+    "correctIndex": 0,
+    "explanation": {
+      "en": "お願いします makes a polite order. ちょうだい can work among close people but is too familiar for this specified setting; 飲みます merely states intention.",
+      "ko": "お願いします는 정중한 주문입니다. ちょうだい는 친한 사이에서 가능하지만 이 상황에는 너무 친근하며 飲みます는 의향을 말할 뿐입니다.",
+      "de": "お願いします ist eine höfliche Bestellung. ちょうだい passt eher unter Vertrauten; 飲みます äußert nur eine Absicht."
+    }
+  },
+  {
+    "id": "register-r102-07",
+    "level": "A1.2",
+    "title": {
+      "en": "Ask to repeat",
+      "ko": "다시 말해 달라고 부탁",
+      "de": "Um Wiederholung bitten"
+    },
+    "scenario": {
+      "en": "You did not understand your teacher. Ask politely for slower repetition.",
+      "ko": "선생님의 말을 알아듣지 못했어요. 천천히 다시 말해 달라고 정중하게 부탁하세요.",
+      "de": "Du hast deine Lehrkraft nicht verstanden. Bitte höflich um langsame Wiederholung."
+    },
+    "options": [
+      "もう一度ゆっくり言ってください。",
+      "もう一度ゆっくり言って。",
+      "ゆっくり言え。"
+    ],
+    "correctIndex": 0,
+    "explanation": {
+      "en": "てください is suitable for a straightforward polite classroom request. て alone is casual; 言え is a direct command.",
+      "ko": "てください는 교실에서 직접적이지만 정중한 부탁에 적합합니다. て 단독은 편한 말투이고 言え는 직접적인 명령입니다.",
+      "de": "てください passt zur schlichten höflichen Bitte im Unterricht. て allein klingt locker; 言え ist ein direkter Befehl."
+    }
+  },
+  {
+    "id": "register-r102-08",
+    "level": "A1.2",
+    "title": {
+      "en": "Weekend chat",
+      "ko": "주말 대화",
+      "de": "Wochenendgespräch"
+    },
+    "scenario": {
+      "en": "A close friend normally uses casual Japanese with you. Ask what they did yesterday, in the same style.",
+      "ko": "평소 편한 일본어를 쓰는 친한 친구에게 어제 무엇을 했는지 같은 말투로 물어보세요.",
+      "de": "Frage einen engen Freund im üblichen lockeren Ton, was er gestern gemacht hat."
+    },
+    "options": [
+      "昨日、何した？",
+      "昨日、何をなさいましたか。",
+      "昨日、何をしますか。"
+    ],
+    "correctIndex": 0,
+    "explanation": {
+      "en": "何した？ is a natural short casual past question. なさいましたか is honorific and unnecessarily formal here; しますか is nonpast.",
+      "ko": "何した？는 자연스러운 짧은 과거 질문입니다. なさいましたか는 존경어로 여기서는 지나치게 격식 있고 しますか는 비과거입니다.",
+      "de": "何した？ ist eine natürliche lockere Vergangenheitsfrage. なさいましたか ist hier unnötig ehrerbietig; しますか ist Nichtvergangenheit."
+    }
+  },
+  {
+    "id": "register-r102-09",
+    "level": "A2.1",
+    "title": {
+      "en": "Permission in a museum",
+      "ko": "박물관에서 허락 구하기",
+      "de": "Im Museum um Erlaubnis bitten"
+    },
+    "scenario": {
+      "en": "Ask museum staff if you may take a photo. Do not announce your intention as if permission were already given.",
+      "ko": "박물관 직원에게 사진을 찍어도 되는지 물어보세요. 이미 허락받은 것처럼 말하지 마세요.",
+      "de": "Frage Museumspersonal, ob du fotografieren darfst, ohne die Erlaubnis vorauszusetzen."
+    },
+    "options": [
+      "ここで写真を撮ってもいいですか。",
+      "ここで写真を撮りますね。",
+      "ここで写真を撮って。"
+    ],
+    "correctIndex": 0,
+    "explanation": {
+      "en": "てもいいですか asks permission. 撮りますね announces your action and 撮って asks someone else to take the photo.",
+      "ko": "てもいいですか는 허락을 구합니다. 撮りますね는 자신의 행동을 알리고 撮って는 상대가 찍어 달라는 부탁입니다.",
+      "de": "てもいいですか fragt nach Erlaubnis. 撮りますね kündigt die eigene Handlung an; 撮って bittet andere ums Fotografieren."
+    }
+  },
+  {
+    "id": "register-r102-10",
+    "level": "A2.1",
+    "title": {
+      "en": "Small favor",
+      "ko": "작은 부탁",
+      "de": "Kleiner Gefallen"
+    },
+    "scenario": {
+      "en": "A close friend has the window next to them. Ask casually if they can open it for you.",
+      "ko": "친한 친구가 창문 옆에 있어요. 창문을 열어 줄 수 있는지 편하게 부탁하세요.",
+      "de": "Ein enger Freund sitzt am Fenster. Bitte locker darum, es zu öffnen."
+    },
+    "options": [
+      "窓、開けてくれる？",
+      "窓を開けていただけませんでしょうか。",
+      "窓を開けなさい。"
+    ],
+    "correctIndex": 0,
+    "explanation": {
+      "en": "てくれる？ frames the action as a favor in familiar speech. いただけませんでしょうか is markedly formal here; なさい instructs from a position of authority.",
+      "ko": "てくれる？는 가까운 사이에서 호의를 부탁합니다. いただけませんでしょうか는 여기서는 매우 격식 있고 なさい는 권위 있는 지시입니다.",
+      "de": "てくれる？ bittet vertraut um einen Gefallen. いただけませんでしょうか klingt hier auffallend förmlich; なさい ist eine autoritative Anweisung."
+    }
+  },
+  {
+    "id": "register-r102-11",
+    "level": "A2.1",
+    "title": {
+      "en": "Help a stranger",
+      "ko": "낯선 사람 돕기",
+      "de": "Fremden Hilfe anbieten"
+    },
+    "scenario": {
+      "en": "A stranger is struggling with heavy bags. Offer help politely, without assuming they want it.",
+      "ko": "낯선 사람이 무거운 짐 때문에 힘들어해요. 도움이 필요하다고 단정하지 말고 정중하게 제안하세요.",
+      "de": "Eine fremde Person hat schwere Taschen. Biete höflich Hilfe an, ohne sie aufzudrängen."
+    },
+    "options": [
+      "お荷物、持ちましょうか。",
+      "荷物を持て。",
+      "荷物を持ってください。"
+    ],
+    "correctIndex": 0,
+    "explanation": {
+      "en": "ましょうか politely offers your own action. 持て and 持ってください direct the listener to carry something instead.",
+      "ko": "ましょうか는 자신의 행동을 정중하게 제안합니다. 持て와 持ってください는 상대에게 짐을 들라고 합니다.",
+      "de": "ましょうか bietet die eigene Handlung höflich an. 持て und 持ってください weisen den Zuhörer an, etwas zu tragen."
+    }
+  },
+  {
+    "id": "register-r102-12",
+    "level": "A2.1",
+    "title": {
+      "en": "House rule",
+      "ko": "공용 공간 규칙",
+      "de": "Hausregel"
+    },
+    "scenario": {
+      "en": "You write a courteous notice for a shared room: please do not eat here.",
+      "ko": "공용 방에서 음식을 먹지 말아 달라는 정중한 안내문을 쓰세요.",
+      "de": "Verfasse einen höflichen Hinweis für einen Gemeinschaftsraum: Bitte hier nicht essen."
+    },
+    "options": [
+      "ここでは食べないでください。",
+      "ここで食べるな。",
+      "ここで食べなくてもいいです。"
+    ],
+    "correctIndex": 0,
+    "explanation": {
+      "en": "ないでください is a polite negative request. 食べるな is a blunt prohibition; なくてもいい means eating is optional, not forbidden.",
+      "ko": "ないでください는 정중한 금지 요청입니다. 食べるな는 거친 금지이고 なくてもいい는 안 먹어도 된다는 뜻이지 금지가 아닙니다.",
+      "de": "ないでください ist eine höfliche negative Bitte. 食べるな verbietet schroff; なくてもいい bedeutet, dass Essen nicht nötig ist."
+    }
+  },
+  {
+    "id": "register-r102-13",
+    "level": "A2.2",
+    "title": {
+      "en": "Explain a delay",
+      "ko": "지각 이유 설명",
+      "de": "Verspätung erklären"
+    },
+    "scenario": {
+      "en": "Tell a teacher politely that you may be late because the train has stopped.",
+      "ko": "전철이 멈춰 선생님께 늦을 수도 있다고 정중하게 알리세요.",
+      "de": "Erkläre deiner Lehrkraft höflich, dass du wegen eines Zugstillstands verspätet sein könntest."
+    },
+    "options": [
+      "電車が止まっているので、少し遅れるかもしれません。すみません。",
+      "電車止まったから、遅れるかも。",
+      "遅れるに決まってる。"
+    ],
+    "correctIndex": 0,
+    "explanation": {
+      "en": "ので and かもしれません provide a respectful reason and uncertainty. The second works in a casual chat; に決まってる asserts certainty too strongly.",
+      "ko": "ので와 かもしれません으로 정중하게 이유와 불확실성을 표현합니다. 두 번째는 친한 사이 채팅에 쓰며 に決まってる는 지나치게 확신합니다.",
+      "de": "ので und かもしれません vermitteln höflich Grund und Unsicherheit. Variante zwei passt zum lockeren Chat; に決まってる behauptet zu viel Sicherheit."
+    }
+  },
+  {
+    "id": "register-r102-14",
+    "level": "A2.2",
+    "title": {
+      "en": "Reject an invitation",
+      "ko": "초대 거절",
+      "de": "Einladung ablehnen"
+    },
+    "scenario": {
+      "en": "A new colleague invites you to dinner, but you already have plans. Decline politely and briefly.",
+      "ko": "새 동료의 저녁 초대를 이미 약속이 있어 정중하고 간단하게 거절하세요.",
+      "de": "Ein neuer Kollege lädt dich zum Essen ein, du hast aber schon Pläne. Sage kurz und höflich ab."
+    },
+    "options": [
+      "お誘いありがとうございます。すみません、今日はちょっと用事があって。",
+      "行かない。",
+      "今日は絶対に行きたくないです。"
+    ],
+    "correctIndex": 0,
+    "explanation": {
+      "en": "Gratitude and ちょっと用事があって soften a refusal without inventing detail. The other answers reject more directly than this situation calls for.",
+      "ko": "감사와 ちょっと用事があって로 지나친 설명 없이 거절을 완곡하게 전달합니다. 나머지는 이 상황보다 너무 직접적입니다.",
+      "de": "Dank und ちょっと用事があって mildern die Absage ohne zusätzliche Details. Die anderen Antworten sind hier zu direkt."
+    }
+  },
+  {
+    "id": "register-r102-15",
+    "level": "A2.2",
+    "title": {
+      "en": "Praise a gift",
+      "ko": "선물 고마워하기",
+      "de": "Geschenk erwidern"
+    },
+    "scenario": {
+      "en": "Your close friend gave you a book. Thank them casually and say you will read it.",
+      "ko": "친한 친구가 책을 줬어요. 편하게 감사하고 읽겠다고 말하세요.",
+      "de": "Ein enger Freund schenkt dir ein Buch. Danke locker und sag, dass du es lesen wirst."
+    },
+    "options": [
+      "本、ありがとう！読んでみるね。",
+      "書籍を賜り、誠にありがとうございます。",
+      "本をくれてすみませんでした。"
+    ],
+    "correctIndex": 0,
+    "explanation": {
+      "en": "読んでみるね is warm and casual. 賜る is very formal humble language; the final option is an apology that does not express the desired gratitude naturally.",
+      "ko": "読んでみるね는 따뜻하고 편한 표현입니다. 賜る는 매우 격식 있는 겸양어이며 마지막은 요청된 감사를 자연스럽게 전달하지 못하는 사과입니다.",
+      "de": "読んでみるね klingt warm und vertraut. 賜る ist stark förmliche Bescheidenheit; die letzte Variante entschuldigt sich statt natürlich zu danken."
+    }
+  },
+  {
+    "id": "register-r102-16",
+    "level": "A2.2",
+    "title": {
+      "en": "Ask an unfamiliar adult",
+      "ko": "모르는 어른에게 부탁",
+      "de": "Unbekannten Erwachsenen bitten"
+    },
+    "scenario": {
+      "en": "You need a passer-by to take a photo of you. Make a polite request rather than assuming they will help.",
+      "ko": "지나가는 사람에게 사진을 찍어 달라고 정중하게 부탁하세요. 도움을 당연시하지 마세요.",
+      "de": "Bitte einen Passanten höflich, ein Foto von dir zu machen, ohne Hilfe vorauszusetzen."
+    },
+    "options": [
+      "すみません、写真を撮ってもらえますか。",
+      "写真撮ってよ。",
+      "写真を撮ってあげます。"
+    ],
+    "correctIndex": 0,
+    "explanation": {
+      "en": "てもらえますか asks to receive a favor. 撮ってよ is familiar and insistent; 撮ってあげます offers the favor in the opposite direction.",
+      "ko": "てもらえますか는 호의를 받는 부탁입니다. 撮ってよ는 친근하고 재촉하는 말투이며 撮ってあげます는 반대로 자신이 찍어 주겠다는 뜻입니다.",
+      "de": "てもらえますか bittet um einen Gefallen. 撮ってよ klingt vertraut und drängend; 撮ってあげます bietet den Gefallen selbst an."
+    }
+  },
+  {
+    "id": "register-r102-17",
+    "level": "B1.1",
+    "title": {
+      "en": "Request extra time",
+      "ko": "추가 시간 요청",
+      "de": "Mehr Zeit erbitten"
+    },
+    "scenario": {
+      "en": "Your supervisor asks for a decision now. You need until tomorrow, and want to ask politely for permission to think.",
+      "ko": "상사가 지금 결정을 요구하지만 내일까지 생각할 시간이 필요합니다. 정중하게 허락을 구하세요.",
+      "de": "Dein Vorgesetzter verlangt eine sofortige Entscheidung. Bitte höflich um Bedenkzeit bis morgen."
+    },
+    "options": [
+      "明日まで考えさせていただけませんか。",
+      "明日まで考えさせてやる。",
+      "明日まで考えなさい。"
+    ],
+    "correctIndex": 0,
+    "explanation": {
+      "en": "させていただけませんか asks permission for your own action humbly. やる and なさい instead position you as granting or directing the action.",
+      "ko": "させていただけませんか는 자신의 행동에 대해 겸양적으로 허락을 구합니다. やる와 なさい는 반대로 자신이 허락하거나 지시하는 입장입니다.",
+      "de": "させていただけませんか bittet bescheiden um Erlaubnis für die eigene Handlung. やる und なさい stellen dich als gewährende oder anweisende Person dar."
+    }
+  },
+  {
+    "id": "register-r102-18",
+    "level": "B1.1",
+    "title": {
+      "en": "Received help",
+      "ko": "도움받은 일",
+      "de": "Bekommene Hilfe"
+    },
+    "scenario": {
+      "en": "A senior colleague reviewed your slides. Describe their help to the senior respectfully and thank them.",
+      "ko": "선배가 슬라이드를 검토해 줬어요. 선배에게 받은 도움을 정중하게 언급하며 감사하세요.",
+      "de": "Ein erfahrener Kollege prüfte deine Folien. Erwähne die Hilfe respektvoll und bedanke dich bei ihm."
+    },
+    "options": [
+      "スライドを確認していただき、ありがとうございました。",
+      "スライドを確認してやって、ありがとう。",
+      "スライドを確認してあげました。"
+    ],
+    "correctIndex": 0,
+    "explanation": {
+      "en": "いただく humbly describes receiving the senior's action. やる and あげる describe doing something for someone else, reversing the benefit direction.",
+      "ko": "いただく는 선배의 행동을 받은 것을 겸양적으로 표현합니다. やる와 あげる는 다른 사람을 위해 해 주므로 호의의 방향이 반대입니다.",
+      "de": "いただく beschreibt bescheiden erhaltene Hilfe. やる und あげる beschreiben Hilfe für andere und kehren die Richtung um."
+    }
+  },
+  {
+    "id": "register-r102-19",
+    "level": "B1.1",
+    "title": {
+      "en": "Ask what was said",
+      "ko": "전해 들은 말 확인",
+      "de": "Gesagtes nachfragen"
+    },
+    "scenario": {
+      "en": "A teacher just explained the homework. Politely check whether they said page twenty.",
+      "ko": "선생님이 숙제를 설명하셨어요. 20쪽이라고 말씀하셨는지 정중하게 확인하세요.",
+      "de": "Deine Lehrkraft hat die Hausaufgaben erklärt. Frage höflich nach, ob Seite 20 gemeint war."
+    },
+    "options": [
+      "二十ページとおっしゃいましたか。",
+      "二十ページと申しましたか。",
+      "二十ページと言ったの？"
+    ],
+    "correctIndex": 0,
+    "explanation": {
+      "en": "おっしゃる honors the teacher's speech. 申す is humble speech for oneself or one's side. 言ったの？ is familiar.",
+      "ko": "おっしゃる는 선생님의 발화를 높입니다. 申す는 자기 또는 자기 측의 발화를 낮추고 言ったの？는 편한 말투입니다.",
+      "de": "おっしゃる würdigt die Äußerung der Lehrkraft. 申す ist bescheiden für eigene Äußerungen; 言ったの？ klingt vertraut."
+    }
+  },
+  {
+    "id": "register-r102-20",
+    "level": "B1.1",
+    "title": {
+      "en": "Report a mistake",
+      "ko": "실수 보고",
+      "de": "Fehler melden"
+    },
+    "scenario": {
+      "en": "Tell a supervisor you accidentally sent the wrong attachment and will send the right one immediately.",
+      "ko": "상사에게 실수로 잘못된 파일을 보냈으며 즉시 올바른 파일을 보내겠다고 보고하세요.",
+      "de": "Berichte einem Vorgesetzten, dass du versehentlich die falsche Anlage geschickt hast und sofort die richtige sendest."
+    },
+    "options": [
+      "申し訳ありません。誤ったファイルを送ってしまいました。すぐに正しいものを送ります。",
+      "間違ったけど、まあいいよね。",
+      "部長が間違えました。"
+    ],
+    "correctIndex": 0,
+    "explanation": {
+      "en": "申し訳ありません acknowledges responsibility; てしまう expresses the unintended outcome. The other replies minimize the error or shift responsibility.",
+      "ko": "申し訳ありません은 책임을 인정하며 てしまう는 의도치 않은 결과를 나타냅니다. 나머지는 실수를 가볍게 여기거나 책임을 전가합니다.",
+      "de": "申し訳ありません übernimmt Verantwortung; てしまう bezeichnet das unbeabsichtigte Ergebnis. Die anderen Varianten verharmlosen oder verschieben die Verantwortung."
+    }
+  },
+  {
+    "id": "register-r102-21",
+    "level": "B1.2",
+    "title": {
+      "en": "Confirming an instruction",
+      "ko": "지시 내용 확인",
+      "de": "Anweisung bestätigen"
+    },
+    "scenario": {
+      "en": "Your supervisor says to submit the report by Friday. Confirm your understanding respectfully, not as a challenge.",
+      "ko": "상사가 금요일까지 보고서를 내라고 했어요. 도전적으로 말하지 않고 이해한 내용을 정중하게 확인하세요.",
+      "de": "Dein Vorgesetzter verlangt den Bericht bis Freitag. Bestätige respektvoll dein Verständnis, ohne ihn herauszufordern."
+    },
+    "options": [
+      "金曜日までに提出すればよいということでしょうか。",
+      "金曜日までってこと？",
+      "金曜日までに出せばいいんだろ。"
+    ],
+    "correctIndex": 0,
+    "explanation": {
+      "en": "ということでしょうか restates the instruction for confirmation. The other endings are casual or brusque in the stated workplace relationship.",
+      "ko": "ということでしょうか는 지시를 다시 말하며 확인합니다. 다른 표현은 지정된 직장 관계에서 편하거나 퉁명스럽습니다.",
+      "de": "ということでしょうか wiederholt die Anweisung zur höflichen Bestätigung. Die anderen Endungen sind hier locker oder schroff."
+    }
+  },
+  {
+    "id": "register-r102-22",
+    "level": "B1.2",
+    "title": {
+      "en": "Make a suggestion",
+      "ko": "제안 전달",
+      "de": "Vorschlag machen"
+    },
+    "scenario": {
+      "en": "In a meeting with unfamiliar participants, suggest shortening a long presentation without telling anyone what to do.",
+      "ko": "낯선 참가자들과 회의하면서 긴 발표를 줄이자고 지시가 아닌 제안을 하세요.",
+      "de": "Schlage in einer Sitzung mit Unbekannten vor, einen langen Vortrag zu kürzen, ohne Anweisungston."
+    },
+    "options": [
+      "もう少し短くしたほうがいいのではないでしょうか。",
+      "もっと短くしろ。",
+      "短くするに決まっています。"
+    ],
+    "correctIndex": 0,
+    "explanation": {
+      "en": "のではないでしょうか presents a tentative suggestion. しろ is an order; に決まっています claims certainty instead of proposing.",
+      "ko": "のではないでしょうか는 조심스럽게 제안합니다. しろ는 명령이고 に決まっています는 제안 대신 확신을 나타냅니다.",
+      "de": "のではないでしょうか formuliert einen vorsichtigen Vorschlag. しろ befiehlt; に決まっています behauptet Gewissheit."
+    }
+  },
+  {
+    "id": "register-r102-23",
+    "level": "B1.2",
+    "title": {
+      "en": "Report another's words",
+      "ko": "다른 사람의 말 전달",
+      "de": "Aussage wiedergeben"
+    },
+    "scenario": {
+      "en": "Relaying news from a venue coordinator to a colleague, say you were informed that the room opens at nine. Use neutral professional reporting.",
+      "ko": "장소 담당자에게 들은 소식을 동료에게 전달하세요. 방이 9시에 열린다는 내용을 중립적인 업무 말투로 보고하세요.",
+      "de": "Melde einem Kollegen in neutralem Berufston, dass die Raumkoordination eine Öffnung um neun angekündigt hat."
+    },
+    "options": [
+      "会場の方によると、九時から利用できるとのことでした。",
+      "九時から使えるに決まってる。",
+      "九時から利用しろとのことです。"
+    ],
+    "correctIndex": 0,
+    "explanation": {
+      "en": "とのことでした reports received information without claiming certainty beyond the source. The last option turns availability into an order.",
+      "ko": "とのことでした는 출처보다 더 강한 확신 없이 전달받은 정보를 보고합니다. 마지막 표현은 이용 가능하다는 말을 명령으로 바꿉니다.",
+      "de": "とのことでした gibt erhaltene Information ohne übertriebene Sicherheit wieder. Die letzte Variante macht aus Verfügbarkeit eine Anweisung."
+    }
+  },
+  {
+    "id": "register-r102-24",
+    "level": "B1.2",
+    "title": {
+      "en": "Receive a visitor",
+      "ko": "방문객 응대",
+      "de": "Besucher empfangen"
+    },
+    "scenario": {
+      "en": "A visitor has arrived for your company's appointment. Invite them to sit and wait in a polite reception register.",
+      "ko": "회사에 예약 방문객이 도착했어요. 정중한 접객 말투로 앉아서 기다리시라고 안내하세요.",
+      "de": "Ein Besucher kommt zu einem Firmentermin. Bitte ihn im höflichen Empfangston, Platz zu nehmen und zu warten."
+    },
+    "options": [
+      "どうぞこちらにお掛けになってお待ちください。",
+      "そこに座って待って。",
+      "こちらに座らせていただきます。"
+    ],
+    "correctIndex": 0,
+    "explanation": {
+      "en": "お掛けになる honors the visitor's action; お待ちください is a polite request. させていただきます would describe your own action.",
+      "ko": "お掛けになる는 방문객의 행동을 높이고 お待ちください는 정중한 요청입니다. させていただきます는 자신의 행동을 표현합니다.",
+      "de": "お掛けになる würdigt die Handlung des Besuchers; お待ちください ist eine höfliche Bitte. させていただきます würde die eigene Handlung beschreiben."
+    }
+  },
+  {
+    "id": "register-r102-25",
+    "level": "B2.1",
+    "title": {
+      "en": "Customer asks for private data",
+      "ko": "고객의 개인정보 요청",
+      "de": "Anfrage nach fremden Daten"
+    },
+    "scenario": {
+      "en": "A customer asks for another person's reservation details. Decline professionally on confidentiality grounds without sounding accusatory.",
+      "ko": "고객이 다른 사람의 예약 정보를 요구합니다. 개인정보 보호 이유로 상대를 비난하지 않고 정중하게 거절하세요.",
+      "de": "Ein Kunde verlangt fremde Buchungsdetails. Lehne aus Datenschutzgründen professionell und ohne Vorwurf ab."
+    },
+    "options": [
+      "恐れ入りますが、個人情報保護のためお答えしかねます。",
+      "そんなことは教えないよ。",
+      "個人情報はお答えくださいます。"
+    ],
+    "correctIndex": 0,
+    "explanation": {
+      "en": "恐れ入りますが softens unwelcome information; お答えしかねます is an institutional refusal. お答えくださいます honors someone else's action rather than refusing.",
+      "ko": "恐れ入りますが로 달갑지 않은 정보를 완곡하게 전달하고 お答えしかねます로 기관의 거절을 나타냅니다. お答えくださいます는 상대의 행동을 높입니다.",
+      "de": "恐れ入りますが mildert unerfreuliche Information; お答えしかねます formuliert eine institutionelle Ablehnung. お答えくださいます würdigt eine fremde Handlung."
+    }
+  },
+  {
+    "id": "register-r102-26",
+    "level": "B2.1",
+    "title": {
+      "en": "Your manager is away",
+      "ko": "상사 부재 안내",
+      "de": "Abwesender Vorgesetzter"
+    },
+    "scenario": {
+      "en": "An external customer calls your company to speak to your manager Tanaka. Say Tanaka is currently out and will return at four. Use in-group/out-group language.",
+      "ko": "외부 고객이 회사의 다나카 부장을 찾습니다. 현재 외출 중이고 4시에 돌아온다고 내부·외부 관계를 고려해 말하세요.",
+      "de": "Ein externer Kunde ruft für deinen Abteilungsleiter Tanaka an. Sag, dass Tanaka außer Haus ist und um vier zurückkommt; beachte Innen- und Außengruppe."
+    },
+    "options": [
+      "田中はただいま外出しております。四時ごろ戻る予定です。",
+      "田中部長はただいま外出なさっていらっしゃいます。",
+      "田中さん、今いないよ。"
+    ],
+    "correctIndex": 0,
+    "explanation": {
+      "en": "To an outside customer, refer to your own company member without elevating them above the customer. おります is humble; internally, honorific language toward a manager can be appropriate.",
+      "ko": "외부 고객에게는 자기 회사 사람을 고객보다 높이지 않도록 말합니다. おります는 겸양어이며 사내에서는 상사에 대한 존경어가 적절할 수 있습니다.",
+      "de": "Gegenüber Außenstehenden erhöht man eigene Firmenmitglieder nicht über die Kunden. おります ist bescheiden; intern kann Ehrerbietigkeit gegenüber Vorgesetzten passen."
+    }
+  },
+  {
+    "id": "register-r102-27",
+    "level": "B2.1",
+    "title": {
+      "en": "Acknowledge a complaint",
+      "ko": "불만에 응답",
+      "de": "Auf eine Beschwerde eingehen"
+    },
+    "scenario": {
+      "en": "A customer says their package is late. Apologize for waiting, say you are checking, and promise to contact them once you know more.",
+      "ko": "고객이 배송 지연을 알려 왔어요. 기다리게 한 점에 사과하고 확인 중이며 확인되는 대로 연락하겠다고 하세요.",
+      "de": "Ein Kunde meldet eine verspätete Lieferung. Entschuldige die Wartezeit, schildere die Prüfung und kündige eine Rückmeldung an."
+    },
+    "options": [
+      "お待たせして申し訳ございません。確認しておりますので、詳細が分かり次第ご連絡いたします。",
+      "遅れたらしいですね。分かったら連絡するよ。",
+      "お客様が確認してくださいます。"
+    ],
+    "correctIndex": 0,
+    "explanation": {
+      "en": "The first reply owns the service response with 申し訳ございません and いたします. The second is too casual; the third assigns the checking to the customer.",
+      "ko": "첫 답변은 申し訳ございません과 いたします로 서비스 대응 책임을 드러냅니다. 두 번째는 너무 편하고 세 번째는 고객에게 확인을 맡깁니다.",
+      "de": "Die erste Antwort übernimmt mit 申し訳ございません und いたします die Verantwortung. Die zweite ist zu locker; die dritte überlässt die Prüfung dem Kunden."
+    }
+  },
+  {
+    "id": "register-r102-28",
+    "level": "B2.1",
+    "title": {
+      "en": "Different opinions at work",
+      "ko": "업무상 의견 차이",
+      "de": "Meinungsverschiedenheit"
+    },
+    "scenario": {
+      "en": "Your colleague presents an appealing design, but the accessibility is insufficient. Offer a tactful, specific critique in a formal meeting.",
+      "ko": "동료가 매력적인 디자인을 제시했지만 접근성이 부족합니다. 공식 회의에서 배려하며 구체적으로 비판하세요.",
+      "de": "Ein Kollege zeigt ein ansprechendes Design, dessen Barrierefreiheit aber unzureichend ist. Gib sachliche, taktvoll formulierte Kritik."
+    },
+    "options": [
+      "デザインは魅力的ですが、使いやすさという点では改善の余地があると思います。",
+      "デザインがいいから完璧に決まっています。",
+      "こんなデザインはダメだ。"
+    ],
+    "correctIndex": 0,
+    "explanation": {
+      "en": "という点では narrows criticism to a criterion, and 改善の余地がある keeps it constructive. The alternatives either dismiss the concern or attack the work.",
+      "ko": "という点では로 비판 기준을 한정하고 改善の余地がある로 건설적으로 표현합니다. 다른 답은 문제를 무시하거나 작업을 공격합니다.",
+      "de": "という点では begrenzt die Kritik auf ein Kriterium; 改善の余地がある hält sie konstruktiv. Die Alternativen ignorieren den Mangel oder greifen die Arbeit an."
+    }
+  },
+  {
+    "id": "register-r102-29",
+    "level": "B2.2",
+    "title": {
+      "en": "Announce an update",
+      "ko": "업데이트 공지",
+      "de": "Update ankündigen"
+    },
+    "scenario": {
+      "en": "Write a customer-facing notice that maintenance ends at three and services will become available again.",
+      "ko": "점검은 3시에 끝나고 서비스를 다시 이용할 수 있다는 고객 공지를 작성하세요.",
+      "de": "Schreibe eine Kundennachricht: Die Wartung endet um drei, danach steht der Dienst wieder zur Verfügung."
+    },
+    "options": [
+      "メンテナンスは午前三時に終了し、通常通りサービスをご利用いただけます。",
+      "三時に終わるよ。もう使えるからね。",
+      "午前三時にサービスをご利用いたします。"
+    ],
+    "correctIndex": 0,
+    "explanation": {
+      "en": "ご利用いただけます politely describes customers being able to use the service. ご利用いたします instead describes the speaker's own use.",
+      "ko": "ご利用いただけます는 고객이 서비스를 이용할 수 있음을 정중하게 표시합니다. ご利用いたします는 화자 자신의 이용을 표현합니다.",
+      "de": "ご利用いただけます beschreibt höflich die Nutzungsmöglichkeit der Kunden. ご利用いたします beschreibt dagegen die eigene Nutzung."
+    }
+  },
+  {
+    "id": "register-r102-30",
+    "level": "B2.2",
+    "title": {
+      "en": "Arrange a meeting",
+      "ko": "면담 약속 조율",
+      "de": "Gespräch vereinbaren"
+    },
+    "scenario": {
+      "en": "Ask an external partner by formal email whether next Wednesday at two works for a meeting.",
+      "ko": "외부 협력자에게 격식 있는 이메일로 다음 주 수요일 2시 면담이 가능한지 물어보세요.",
+      "de": "Frage einen externen Geschäftspartner per förmlicher E-Mail, ob nächsten Mittwoch um zwei ein Treffen möglich ist."
+    },
+    "options": [
+      "来週水曜日の午後二時はいかがでしょうか。",
+      "来週水曜の二時でいいよね？",
+      "来週水曜日の午後二時に来なさい。"
+    ],
+    "correctIndex": 0,
+    "explanation": {
+      "en": "いかがでしょうか invites the partner's judgment. いいよね？ presumes agreement in a familiar tone; 来なさい directs the recipient.",
+      "ko": "いかがでしょうか는 상대의 의견을 묻습니다. いいよね？는 친근한 말투로 동의를 전제하며 来なさい는 지시합니다.",
+      "de": "いかがでしょうか fragt nach der Einschätzung des Partners. いいよね？ setzt vertraut Zustimmung voraus; 来なさい erteilt eine Anweisung."
+    }
+  },
+  {
+    "id": "register-r102-31",
+    "level": "B2.2",
+    "title": {
+      "en": "Introduce a guest",
+      "ko": "초청 연사 소개",
+      "de": "Gast vorstellen"
+    },
+    "scenario": {
+      "en": "At a formal seminar, introduce a visiting professor who will speak about Japanese history.",
+      "ko": "공식 세미나에서 일본 역사에 관해 이야기할 초청 교수님을 소개하세요.",
+      "de": "Stelle bei einem formellen Seminar einen Gastprofessor vor, der über japanische Geschichte spricht."
+    },
+    "options": [
+      "本日は佐藤先生に日本の歴史についてお話しいただきます。",
+      "本日は佐藤先生が日本の歴史について申します。",
+      "本日は佐藤先生に日本の歴史について話してやります。"
+    ],
+    "correctIndex": 0,
+    "explanation": {
+      "en": "先生にお話しいただきます respectfully presents the guest's contribution. 申す humbles a speaker on one's own side; 話してやる wrongly makes your side the benefactor.",
+      "ko": "先生にお話しいただきます는 초청 손님의 발표를 정중하게 소개합니다. 申す는 자기 측 화자를 낮추며 話してやる는 자기 측이 호의를 베푸는 것으로 뒤집습니다.",
+      "de": "先生にお話しいただきます stellt den Beitrag des Gastes respektvoll vor. 申す erniedrigt den eigenen Sprecher; 話してやる kehrt die Richtung des Gefallens um."
+    }
+  },
+  {
+    "id": "register-r102-32",
+    "level": "B2.2",
+    "title": {
+      "en": "Close a business email",
+      "ko": "업무 메일 마무리",
+      "de": "Geschäftsmail abschließen"
+    },
+    "scenario": {
+      "en": "You attached a requested document and would like the customer to review it when convenient. Close a polite email.",
+      "ko": "요청받은 자료를 첨부했고 고객이 편할 때 확인해 주기를 바랍니다. 정중한 이메일 마무리를 쓰세요.",
+      "de": "Du hast das angeforderte Dokument beigefügt. Bitte den Kunden im höflichen E-Mail-Abschluss um Prüfung bei Gelegenheit."
+    },
+    "options": [
+      "資料を添付いたしました。ご確認いただけますと幸いです。",
+      "資料送ったからすぐ見て。",
+      "ご確認して差し上げます。"
+    ],
+    "correctIndex": 0,
+    "explanation": {
+      "en": "いたしました is humble for your action; いただけますと幸いです politely requests the recipient's action without imposing urgency.",
+      "ko": "いたしました는 자기 행동의 겸양어이며 いただけますと幸いです는 긴급성을 강요하지 않고 상대의 행동을 부탁합니다.",
+      "de": "いたしました ist bescheiden für die eigene Handlung; いただけますと幸いです bittet höflich um die Handlung des Empfängers ohne Zeitdruck."
+    }
+  },
+  {
+    "id": "register-r102-33",
+    "level": "C1.1",
+    "title": {
+      "en": "Academic conclusion",
+      "ko": "학술적 결론",
+      "de": "Wissenschaftlicher Schluss"
+    },
+    "scenario": {
+      "en": "In a neutral academic report, state that the results are based on only one region and cannot be generalized. Use formal written style, not customer-service honorifics.",
+      "ko": "중립적 학술 보고서에서 한 지역의 결과라 일반화할 수 없다고 격식 있는 문어체로 쓰세요. 접객 경어는 피하세요.",
+      "de": "Formuliere in neutralem wissenschaftlichem Schriftstil, dass Ergebnisse nur aus einer Region stammen und nicht verallgemeinert werden können."
+    },
+    "options": [
+      "本調査の結果は一地域の分析に過ぎず、全国に一般化することはできない。",
+      "一地域だけだから、全国も同じとは言えないよ。",
+      "全国に一般化いたしかねますので、ご了承のほどお願い申し上げます。"
+    ],
+    "correctIndex": 0,
+    "explanation": {
+      "en": "に過ぎず and plain formal できない fit analytical prose. The second sounds conversational; the third is a customer-facing refusal rather than neutral research evaluation.",
+      "ko": "に過ぎず와 격식 있는 보통체 できない는 분석 문어체에 맞습니다. 두 번째는 회화체이고 세 번째는 연구 평가보다 고객 상대의 거절 표현입니다.",
+      "de": "に過ぎず und formelles schlichtes できない passen zur Analyse. Die zweite Variante klingt gesprächig; die dritte nach Kundenservice statt Forschung."
+    }
+  },
+  {
+    "id": "register-r102-34",
+    "level": "C1.1",
+    "title": {
+      "en": "Ceremonial thanks",
+      "ko": "공식 감사 인사",
+      "de": "Feierlicher Dank"
+    },
+    "scenario": {
+      "en": "At an anniversary ceremony, offer heartfelt thanks to longtime supporters, using the institutional formal register.",
+      "ko": "기념식에서 오랜 지지자들에게 기관의 격식 있는 말투로 진심 어린 감사를 표하세요.",
+      "de": "Danke langjährigen Unterstützern bei einer Jubiläumsfeier in institutionellem Feststil."
+    },
+    "options": [
+      "長年にわたるご支援に、心より御礼申し上げます。",
+      "長いこと応援してくれてありがとね。",
+      "長年ご支援なさって申し上げます。"
+    ],
+    "correctIndex": 0,
+    "explanation": {
+      "en": "御礼申し上げます humbly expresses the institution's gratitude. The second is friendly but not ceremonial; the third mixes honorific and humble predicates incoherently.",
+      "ko": "御礼申し上げます는 기관의 감사를 겸양적으로 표현합니다. 두 번째는 친근하지만 공식 행사에 맞지 않고 세 번째는 존경어와 겸양어를 부자연스럽게 섞었습니다.",
+      "de": "御礼申し上げます drückt den Dank der Institution bescheiden aus. Die zweite Variante ist vertraut statt feierlich; die dritte vermischt Ehrerbietung und Bescheidenheit unpassend."
+    }
+  },
+  {
+    "id": "register-r102-35",
+    "level": "C1.1",
+    "title": {
+      "en": "Polite disagreement",
+      "ko": "정중한 반론",
+      "de": "Höflicher Widerspruch"
+    },
+    "scenario": {
+      "en": "At a formal roundtable, partially agree with a participant's proposal but point out that the budget has not been secured.",
+      "ko": "공식 토론에서 한 참가자의 제안에 일부 동의하되 예산이 아직 확보되지 않았음을 지적하세요.",
+      "de": "Stimme bei einem formellen Rundgespräch einem Vorschlag teilweise zu, weise aber respektvoll auf das ungeklärte Budget hin."
+    },
+    "options": [
+      "ご提案の趣旨には賛同いたします。ただ、予算確保の見通しについては、なお検討が必要かと存じます。",
+      "賛成だけど金がないでしょ。",
+      "予算は絶対に確保できないに違いありません。"
+    ],
+    "correctIndex": 0,
+    "explanation": {
+      "en": "賛同いたします expresses agreement; ただ and 必要かと存じます limit disagreement to the unresolved question. The last asserts an unsupported impossibility.",
+      "ko": "賛同いたします로 동의를 표현하고 ただ와 必要かと存じます로 아직 해결되지 않은 문제에 반론을 한정합니다. 마지막은 근거 없는 불가능을 단정합니다.",
+      "de": "賛同いたします signalisiert Zustimmung; ただ und 必要かと存じます begrenzen den Einwand auf das ungeklärte Budget. Die letzte Antwort behauptet unbelegte Unmöglichkeit."
+    }
+  },
+  {
+    "id": "register-r102-36",
+    "level": "C1.1",
+    "title": {
+      "en": "Official deadline",
+      "ko": "공식 마감 공지",
+      "de": "Offizieller Stichtag"
+    },
+    "scenario": {
+      "en": "A government office issues a written announcement: acceptance of applications ends on March 31. Use formal institutional language.",
+      "ko": "공공기관이 3월 31일부로 신청 접수를 마감한다는 공식 문서 공지를 작성합니다. 격식 있는 기관 문체를 사용하세요.",
+      "de": "Eine Behörde kündigt schriftlich an, dass die Antragsannahme am 31. März endet. Verwende formellen Amtsstil."
+    },
+    "options": [
+      "三月三十一日をもって申請の受付を終了いたします。",
+      "三月三十一日で受付終わるよ。",
+      "三月三十一日をおっしゃって受付を終了します。"
+    ],
+    "correctIndex": 0,
+    "explanation": {
+      "en": "をもって sets an official effective cutoff. いたします is suitable for the institution's announcement; おっしゃる honors another person's speech, irrelevant here.",
+      "ko": "をもって는 공식 효력 발생일을 지정합니다. いたします는 기관 공지에 맞으며 おっしゃる는 다른 사람의 발화를 높이는 말로 여기서는 관련이 없습니다.",
+      "de": "をもって setzt einen offiziellen Stichtag. いたします passt zur Behördenmitteilung; おっしゃる würdigt fremdes Sprechen und ist hier fehl am Platz."
+    }
+  },
+  {
+    "id": "register-r102-37",
+    "level": "C1.2",
+    "title": {
+      "en": "Decline and propose alternative",
+      "ko": "거절하고 대안 제시",
+      "de": "Ablehnen und Alternative anbieten"
+    },
+    "scenario": {
+      "en": "A client requests delivery tomorrow morning, which cannot be arranged. Offer delivery tomorrow evening instead in formal business language.",
+      "ko": "고객이 내일 아침 배송을 요청하지만 불가능합니다. 격식 있는 업무 말투로 내일 저녁 배송을 제안하세요.",
+      "de": "Ein Kunde möchte morgen früh beliefert werden, was nicht machbar ist. Biete im förmlichen Geschäftston morgen Abend an."
+    },
+    "options": [
+      "誠に恐れ入りますが、明朝の納品はいたしかねます。明日の夕方であればお届けできますが、いかがでしょうか。",
+      "無理です。夕方まで待ってください。",
+      "明朝の納品を承知いたしました。"
+    ],
+    "correctIndex": 0,
+    "explanation": {
+      "en": "いたしかねます politely refuses without promising the impossible; いかがでしょうか invites agreement to the alternative. 承知いたしました accepts the unavailable deadline.",
+      "ko": "いたしかねます는 불가능한 약속 없이 정중히 거절하고 いかがでしょうか는 대안에 대한 상대의 의견을 묻습니다. 承知いたしました는 불가능한 마감을 수락합니다.",
+      "de": "いたしかねます lehnt höflich ab, ohne Unmögliches zuzusagen; いかがでしょうか erbittet Zustimmung zur Alternative. 承知いたしました akzeptiert die unmögliche Frist."
+    }
+  },
+  {
+    "id": "register-r102-38",
+    "level": "C1.2",
+    "title": {
+      "en": "Correct an outside partner",
+      "ko": "외부 파트너에게 정정 요청",
+      "de": "Korrektur beim Partner erbitten"
+    },
+    "scenario": {
+      "en": "An emailed invoice lists the wrong amount. Ask an external partner to check the discrepancy and issue a revised version, without accusing them of intent.",
+      "ko": "받은 청구서 금액이 다릅니다. 고의라고 몰아붙이지 말고 외부 협력자에게 차이를 확인한 후 수정본 발급을 요청하세요.",
+      "de": "Eine Rechnung nennt einen falschen Betrag. Bitte den externen Partner um Prüfung und Korrektur, ohne Absicht zu unterstellen."
+    },
+    "options": [
+      "請求書の金額について、認識に相違があるようです。ご確認の上、修正版をご送付いただけますでしょうか。",
+      "金額をわざと間違えたんでしょう。直して。",
+      "こちらで修正版を発行して差し上げます。"
+    ],
+    "correctIndex": 0,
+    "explanation": {
+      "en": "相違があるようです states the observed discrepancy cautiously; ご送付いただけますでしょうか requests the partner's action. Avoid claiming fault not established by the situation.",
+      "ko": "相違があるようです는 차이를 조심스럽게 제시하고 ご送付いただけますでしょうか는 상대의 행동을 요청합니다. 확인되지 않은 책임을 단정하지 마세요.",
+      "de": "相違があるようです beschreibt die Abweichung vorsichtig; ご送付いただけますでしょうか bittet den Partner um Handlung. Unbewiesene Absicht nicht unterstellen."
+    }
+  },
+  {
+    "id": "register-r102-39",
+    "level": "C1.2",
+    "title": {
+      "en": "Report a stakeholder's stance",
+      "ko": "이해관계자 입장 보고",
+      "de": "Position eines Beteiligten wiedergeben"
+    },
+    "scenario": {
+      "en": "Summarize a developer's positive claim about a proposed station in a formal neutral report, without endorsing it as fact.",
+      "ko": "공식 중립 보고서에서 새 역 계획에 관한 개발사의 긍정적 주장을 사실로 확정하지 않고 요약하세요.",
+      "de": "Fasse die positive Behauptung eines Bauträgers zum neuen Bahnhof in einem neutralen Bericht zusammen, ohne sie als Tatsache zu übernehmen."
+    },
+    "options": [
+      "事業者は、新駅の建設が地域経済の活性化につながると主張している。",
+      "新駅を建てれば地域経済が必ず活性化する。",
+      "事業者様が地域経済を活性化してくださいます。"
+    ],
+    "correctIndex": 0,
+    "explanation": {
+      "en": "と主張している attributes the claim rather than certifying its outcome. くださいます frames a favor, inappropriate for a neutral summary of competing interests.",
+      "ko": "と主張している는 결과를 보증하지 않고 주장 주체를 밝힙니다. くださいます는 호의를 나타내므로 이해관계가 얽힌 중립적 요약에 맞지 않습니다.",
+      "de": "と主張している ordnet die Behauptung zu, ohne ihr Ergebnis zu garantieren. くださいます rahmt einen Gefallen, unpassend für die neutrale Darstellung."
+    }
+  },
+  {
+    "id": "register-r102-40",
+    "level": "C1.2",
+    "title": {
+      "en": "Handle a senior invitation",
+      "ko": "윗사람 초대 일정 조정",
+      "de": "Einladung einer Lehrkraft verschieben"
+    },
+    "scenario": {
+      "en": "A professor invites you to dinner next Thursday, but you have a deadline. Thank them, explain and ask if the following week is possible in respectful language.",
+      "ko": "교수님이 다음 주 목요일 저녁에 초대했지만 마감이 있습니다. 정중하게 감사하고 사정을 설명한 뒤 그 다음 주가 가능한지 물으세요.",
+      "de": "Eine Professorin lädt dich für nächsten Donnerstag ein, du hast aber eine Frist. Bedanke dich respektvoll, erkläre den Grund und schlage die darauffolgende Woche vor."
+    },
+    "options": [
+      "お誘いいただき、ありがとうございます。木曜日はあいにく締切が重なっておりまして、差し支えなければ再来週に改めてお会いできないでしょうか。",
+      "木曜無理。再来週にして。",
+      "木曜日にお越しいただきありがとうございます。"
+    ],
+    "correctIndex": 0,
+    "explanation": {
+      "en": "いただき acknowledges receiving the invitation; 差し支えなければ leaves room for the professor. The last thanks them for visiting rather than rescheduling the invitation.",
+      "ko": "いただき는 초대를 받은 호의를 나타내고 差し支えなければ는 교수님께 선택의 여지를 줍니다. 마지막은 일정 변경이 아니라 방문에 대한 감사입니다.",
+      "de": "いただき würdigt die erhaltene Einladung; 差し支えなければ lässt der Professorin Wahlfreiheit. Die letzte Variante dankt für einen Besuch statt die Einladung zu verschieben."
+    }
+  }
+]

@@ -260,6 +260,7 @@ export interface PracticeActivityRecord {
     | 'grammar_error_correction'
     | 'interactive_dialogue'
     | 'speaking_rehearsal'
+    | 'register_choice'
     | 'mixed_retrieval'
     | 'reading_production'
     | 'reading_evidence'
