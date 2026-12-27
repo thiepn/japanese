@@ -2,8 +2,11 @@ import React, {useEffect,useRef,useState} from 'react';
 import {Headphones, Volume2, Square, RotateCcw, ChevronLeft, ChevronRight} from 'lucide-react';
 import data from '../data/listeningR71.json';
 import {ALL_LEVELS, LevelId, PracticeActivityRecord, UiLanguage} from '../types/curriculum';
-import {cancelSpeech, getAudioStatus, speakJapaneseSentence} from '../utils/audio';
+import {cancelSpeech} from '../utils/audio';
+import {playListening,findListeningPack,recordingAvailable} from '../utils/nativeListening';
 import {t3} from '../utils/i18n';
+import {JapaneseTextarea} from './JapaneseInput';
+import {readListeningDraft,saveListeningDraft} from '../utils/listeningDraft';
 import {permuteOptions, createAttemptSeed} from '../utils/optionPermutation';
 
 type Localized=Record<UiLanguage,string>;
@@ -19,48 +22,55 @@ const skillNames:Record<Skill,Localized>={
 type Props={lang:UiLanguage; level:LevelId; rate:number; voice?:string; progress?:Record<string,{independentCorrect:boolean;attempts?:number}>; onRecord?: (r:PracticeActivityRecord)=>void};
 export const ListeningLab:React.FC<Props> = ({lang,level,rate,voice,progress,onRecord}) => {
   const l=(en:string,ko:string,de:string)=>t3(lang,en,ko,de);
+  const params=new URLSearchParams(location.search),draftKey=useRef('lab:'+String(params.get('listen')??params.get('level')??level)).current;
+  const [prior]=useState(()=>{const d=readListeningDraft<{course:LevelId;index:number;heard:boolean;revealed:boolean;picked:number|null;assisted:boolean;seed:string;seen:string[];dictation:string;dictationOpen:boolean}>(draftKey);return d&&ALL_LEVELS.includes(d.course)&&Number.isInteger(d.index)&&d.index>=0&&d.index<bank.filter(x=>x.level===d.course).length&&typeof d.seed==='string'&&Array.isArray(d.seen)&&[null,0,1,2,3].includes(d.picked)?d:undefined;});
   const [open,setOpen]=useState(()=>new URLSearchParams(location.search).get("lab")==="1");
-  const [course,setCourse]=useState<LevelId>(()=>bank.find(x=>x.id===new URLSearchParams(location.search).get("listen"))?.level||ALL_LEVELS.find(x=>x===new URLSearchParams(location.search).get("level"))||level);
+  const [course,setCourse]=useState<LevelId>(()=>prior?.course??(bank.find(x=>x.id===new URLSearchParams(location.search).get("listen"))?.level||ALL_LEVELS.find(x=>x===new URLSearchParams(location.search).get("level"))||level));
   const firstUnfinished=(list:ListeningItem[])=>Math.max(0,list.findIndex(x=>!progress?.[x.id]?.independentCorrect));
   const [index,setIndex]=useState(()=>{
+    if(prior)return prior.index;
     const list=bank.filter(x=>x.level===course);
     const explicit=list.findIndex(x=>x.id===new URLSearchParams(location.search).get("listen"));
     return explicit>=0?explicit:firstUnfinished(list);
   });
-  const [heard,setHeard]=useState(false);
+  const [heard,setHeard]=useState(Boolean(prior?.heard));
   const [playing,setPlaying]=useState(false);
-  const [revealed,setRevealed]=useState(false);
-  const [picked,setPicked]=useState<number|null>(null);
-  const [assistedResult,setAssistedResult]=useState(false);
+  const [revealed,setRevealed]=useState(Boolean(prior?.revealed));
+  const [picked,setPicked]=useState<number|null>(prior?.picked??null);
+  const [assistedResult,setAssistedResult]=useState(Boolean(prior?.assisted));
   const [notice,setNotice]=useState('');
-  const [seed,setSeed]=useState(()=>createAttemptSeed('listening-lab'));
+  const [dictation,setDictation]=useState(prior?.dictation??''),[dictationOpen,setDictationOpen]=useState(Boolean(prior?.dictationOpen));
+  const [seed,setSeed]=useState(()=>prior?.seed??createAttemptSeed('listening-lab'));
   const generation=useRef(0);
-  const submitted=useRef(false);
+  const playback=useRef<(()=>void)|null>(null);
+  const [source,setSource]=useState<'device'|'recording'>('device');
+  const submitted=useRef(prior?.picked!==undefined&&prior.picked!==null);
   const started=useRef(false);
-  const modelSeen=useRef(new Set<string>());
+  const modelSeen=useRef(new Set<string>(prior?.seen??[]));
   const timer=useRef<ReturnType<typeof setTimeout>|null>(null);
   const items=bank.filter(x=>x.level===course);
   const item=items[index%items.length];
+  useEffect(()=>saveListeningDraft(draftKey,{course,index,heard,revealed,picked,assisted:assistedResult,seed,seen:[...modelSeen.current],dictation,dictationOpen}),[draftKey,course,index,heard,revealed,picked,assistedResult,seed,dictation,dictationOpen]);
+  useEffect(()=>{let active=true;const pack=findListeningPack(item.id);setSource('device');if(pack)void recordingAvailable(pack,item.script).then(ok=>{if(active&&ok)setSource('recording')});return()=>{active=false}},[item.id]);
   const title=(x:ListeningItem,n:number)=>x.title?.[lang]||l('Situation '+(n+1),'상황 '+(n+1),'Situation '+(n+1));
   const completed=items.filter(x=>progress?.[x.id]?.independentCorrect).length;
   const totalCompleted=bank.filter(x=>progress?.[x.id]?.independentCorrect).length;
   const nextUnfinished=Array.from({length:items.length-1},(_,i)=>(index+i+1)%items.length).find(i=>!progress?.[items[i].id]?.independentCorrect);
   const repeat=modelSeen.current.has(item.id)&&!revealed&&picked===null;
   const stop=()=>{
-    generation.current++;
+    generation.current++;playback.current?.();playback.current=null;
     if(timer.current!==null)clearTimeout(timer.current);
     timer.current=null;started.current=false;cancelSpeech();setPlaying(false);
   };
   const reset=()=>{
     stop();setHeard(false);setRevealed(false);setPicked(null);setAssistedResult(false);setNotice('');
-    setSeed(createAttemptSeed('listening-lab'));submitted.current=false;
+    setSeed(createAttemptSeed('listening-lab'));submitted.current=false;setDictation('');setDictationOpen(false);
   };
   const choose=(i:number)=>{reset();setIndex(i);};
-  useEffect(()=>()=>{generation.current++;if(timer.current!==null)clearTimeout(timer.current);if(started.current||timer.current!==null)cancelSpeech();},[]);
-  const play=(slow=false,line?:string)=>{
+  useEffect(()=>()=>{playback.current?.();generation.current++;if(timer.current!==null)clearTimeout(timer.current);if(started.current||timer.current!==null)cancelSpeech();},[]);
+  const play=(slow=false,turn?:number)=>{
     stop();setNotice('');
-    if(!getAudioStatus(voice).hasJapaneseVoice){setNotice(l('No Japanese device voice is available. Install one or reveal the transcript.','일본어 기기 음성이 없습니다. 설치하거나 원문을 보세요.','Keine japanische Gerätestimme verfügbar. Installiere eine Stimme oder zeige den Text.'));return;}
-    const script=line??item.script;
+    const script=turn===undefined?item.script:item.script.split('\n')[turn];
     setPlaying(true);
     const token=generation.current;
     const fail=(reason:string)=>{
@@ -68,16 +78,16 @@ export const ListeningLab:React.FC<Props> = ({lang,level,rate,voice,progress,onR
       stop();setNotice(reason);
     };
     timer.current=setTimeout(()=>fail(l('No Japanese audio was confirmed. Retry or reveal the transcript.','일본어 음성 재생이 확인되지 않았습니다. 다시 시도하거나 원문을 보세요.','Keine japanische Wiedergabe bestätigt. Erneut versuchen oder Text anzeigen.')),Math.max(20000,script.length*(slow?650:450)));
-    speakJapaneseSentence(script,slow?Math.min(rate,.75):rate,
+    playback.current=playListening(item.id,item.script,turn,slow?Math.min(rate,.75):rate,lang,voice,
       ()=>{if(generation.current===token)started.current=true;},
-      ()=>{if(generation.current!==token)return;if(!started.current){fail(l('Playback could not be confirmed.','재생을 확인할 수 없습니다.','Wiedergabe nicht bestätigt.'));return;}if(timer.current!==null)clearTimeout(timer.current);timer.current=null;setPlaying(false);started.current=false;if(!line)setHeard(true);},
-      fail,voice,lang);
+      ()=>{if(generation.current!==token)return;if(!started.current){fail(l('Playback could not be confirmed.','재생을 확인할 수 없습니다.','Wiedergabe nicht bestätigt.'));return;}if(timer.current!==null)clearTimeout(timer.current);timer.current=null;setPlaying(false);started.current=false;if(turn===undefined)setHeard(true);},
+      fail,setSource);
   };
   const answer=(n:number)=>{
     if(submitted.current||(!heard&&!revealed)||playing)return;
     const assisted=revealed||modelSeen.current.has(item.id);
     submitted.current=true;setPicked(n);setAssistedResult(assisted);modelSeen.current.add(item.id);
-    onRecord?.({id:globalThis.crypto?.randomUUID?.()||`listen-${Date.now()}-${Math.random()}`,format:'passage_listening',completedAt:new Date().toISOString(),level:course,itemId:item.id,outcomes:{[n===item.correctIndex?'correct':'incorrect']:1},assistedCount:assisted?1:0,totalItems:1});
+    onRecord?.({id:'listen-'+seed+'-'+item.id,format:'passage_listening',completedAt:new Date().toISOString(),level:course,itemId:item.id,outcomes:{[n===item.correctIndex?'correct':'incorrect']:1},assistedCount:assisted?1:0,totalItems:1});
   };
   const btn='inline-flex items-center justify-center gap-2 min-h-11 px-3 py-2 rounded-xl border border-[var(--stroke)] bg-[var(--paper)] text-[var(--ink)] text-sm font-medium disabled:opacity-45';
   const transcriptVisible=revealed||picked!==null;
@@ -107,7 +117,7 @@ export const ListeningLab:React.FC<Props> = ({lang,level,rate,voice,progress,onR
       </div>
       <div className="rounded-xl border border-[var(--stroke)] bg-[var(--paper)] p-4 space-y-3">
         <div className="flex justify-between items-start gap-2 flex-wrap"><h3 className="font-bold text-lg">{title(item,index)}</h3>{item.skill&&<span className="text-sm text-[var(--muted)]">{skillNames[item.skill][lang]}</span>}</div>
-        <p className="text-sm text-[var(--muted)]">{l('Device-generated Japanese speech; dialogue turns use the same voice.','기기 합성 일본어 음성입니다. 대화는 같은 음성으로 재생됩니다.','Synthetische japanische Gerätestimme; Dialoge nutzen dieselbe Stimme.')}</p>
+        <p className="text-sm text-[var(--muted)]">{source==='recording'?l('Native recording downloaded','원어민 녹음 다운로드됨','Muttersprachleraufnahme heruntergeladen'):l('Device-generated Japanese speech · speaker labels omitted','기기 합성 일본어 음성 · 화자 표기 생략','Synthetische japanische Gerätestimme · ohne Sprecherangaben')}</p>
         <div className="flex flex-wrap gap-2">
           <button type="button" className="inline-flex items-center gap-2 min-h-12 px-4 py-2 rounded-xl font-semibold bg-[var(--appearance-accent)] text-[var(--appearance-button-ink)]" onClick={()=>playing?stop():play()}>{playing?<Square size={19}/>:<Volume2 size={19}/>} {playing?l('Stop','중지','Stopp'):heard?l('Replay','다시 듣기','Erneut hören'):l('Listen','듣기','Anhören')}</button>
           <button type="button" className={btn} onClick={()=>play(true)}>{l('Slow playback','느리게 듣기','Langsam abspielen')}</button>
@@ -117,6 +127,10 @@ export const ListeningLab:React.FC<Props> = ({lang,level,rate,voice,progress,onR
         {repeat&&<p role="status" className="text-sm text-[var(--muted)]">{l('Practice repeat: you have already seen the model in this visit.','반복 연습: 이번 방문에서 이미 정답 원문을 보았습니다.','Übungswiederholung: Du hast den Modelltext in diesem Besuch bereits gesehen.')}</p>}
         {!heard&&!revealed&&<p className="text-sm text-[var(--muted)]">{l('Complete playback to unlock the choices, or reveal the transcript for assisted practice.','재생을 끝까지 듣거나 원문을 공개해 보조 연습을 하세요.','Höre die Wiedergabe vollständig oder zeige den Text für unterstütztes Üben.')}</p>}
       </div>
+      {heard&&<div className="rounded-xl border border-[var(--stroke)] p-3 space-y-2">
+        <button type="button" className={btn} aria-expanded={dictationOpen} onClick={()=>setDictationOpen(v=>!v)}>{l('Dictation (optional)','받아쓰기 (선택)','Diktat (optional)')}</button>
+        {dictationOpen&&<><label className="block text-sm">{l('Write what you heard in Japanese','들은 일본어를 적으세요','Schreibe auf Japanisch, was du gehört hast')}<JapaneseTextarea maxLength={2000} value={dictation} onValueChange={setDictation} className="mt-2 block w-full min-h-24 rounded-xl border border-[var(--stroke)] bg-[var(--paper)] p-3 font-jp"/></label>{!transcriptVisible&&<button type="button" className={btn} disabled={!dictation.trim()||playing} onClick={()=>{stop();modelSeen.current.add(item.id);setRevealed(true)}}>{l('Compare with transcript (assisted)','대본과 비교 (도움)','Mit Transkript vergleichen (unterstützt)')}</button>}{transcriptVisible&&<p className="text-sm">{l('Compare wording and particles yourself; kanji and kana variants may both be valid.','표현과 조사를 직접 비교하세요. 한자와 가나 표기가 모두 맞을 수 있습니다.','Vergleiche Wortlaut und Partikeln selbst; Kanji- und Kana-Varianten können beide richtig sein.')}</p>}</>}
+      </div>}
       <h3 className="font-semibold text-base">{item.question[lang]}</h3>
       <div className="grid gap-2 sm:grid-cols-2">{permuteOptions(item.options[lang],seed,item.id).map(o=><button type="button" key={o.logicalIndex} aria-pressed={picked===o.logicalIndex} disabled={picked!==null||(!heard&&!revealed)||playing} onClick={()=>answer(o.logicalIndex)} className={`min-h-12 p-3 rounded-xl border text-left text-sm disabled:cursor-default ${picked!==null&&o.logicalIndex===item.correctIndex?'border-emerald-500 bg-emerald-50 text-emerald-900':picked===o.logicalIndex?'border-rose-500 bg-rose-50 text-rose-900':'bg-[var(--paper)] border-[var(--stroke)] disabled:opacity-55'}`}>{o.label}</button>)}</div>
       {picked!==null&&<div role="status" className="p-3 rounded-xl border border-[var(--stroke)] bg-[var(--paper)] space-y-2 text-sm">
@@ -125,7 +139,7 @@ export const ListeningLab:React.FC<Props> = ({lang,level,rate,voice,progress,onR
       </div>}
       {transcriptVisible&&<section className="p-3 rounded-xl border border-[var(--stroke)] bg-[var(--paper)] space-y-2">
         <h4 className="font-semibold text-sm">{l('Transcript · replay individual turns','원문 · 문장별 다시 듣기','Text · einzelne Gesprächsbeiträge hören')}</h4>
-        {item.script.split('\n').map((line,i)=><div key={i} className="flex gap-2 items-center border-t border-[var(--stroke)] pt-2"><span className="flex-1 leading-relaxed break-words" lang="ja">{line}</span><button type="button" aria-label={l(`Play turn ${i+1}`,`${i+1}번째 발화 재생`,`Beitrag ${i+1} abspielen`)} className={btn+' shrink-0'} onClick={()=>play(false,line)}><Volume2 size={18}/></button></div>)}
+        {item.script.split('\n').map((line,i)=><div key={i} className="flex gap-2 items-center border-t border-[var(--stroke)] pt-2"><span className="flex-1 leading-relaxed break-words" lang="ja">{line}</span><button type="button" aria-label={l(`Play turn ${i+1}`,`${i+1}번째 발화 재생`,`Beitrag ${i+1} abspielen`)} className={btn+' shrink-0'} onClick={()=>play(false,i)}><Volume2 size={18}/></button></div>)}
       </section>}
     </>}
   </section>;

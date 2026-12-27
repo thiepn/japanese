@@ -1,3 +1,5 @@
+import {inspectOffline, registerOffline, type OfflineInventory} from "./offlineInstall";
+import {AudioPackSettings} from "./AudioPackSettings";
 import {ProgressPortability} from "./ProgressPortability";
 import { AppearancePanel, type Appearance } from "./Appearance";
 import { searchRank } from "./searchRank";
@@ -293,6 +295,9 @@ function Offline({ lang }: { lang: UiLanguage }) {
   const [waiting,setWaiting]=useState(false);
   const [storage,setStorage]=useState<{used?:number;quota?:number;persistent?:boolean}>({});
   const [requesting,setRequesting]=useState(false);
+  const [inventory,setInventory]=useState<OfflineInventory>();
+  const [retrying,setRetrying]=useState(false);
+  const scanning=useRef(false);
   const readStorage=async()=>{
     try{const estimate=await navigator.storage?.estimate();const persistent=await navigator.storage?.persisted();setStorage({used:estimate?.usage,quota:estimate?.quota,persistent});}catch{}
   };
@@ -301,8 +306,9 @@ function Offline({ lang }: { lang: UiLanguage }) {
     const observe=()=>{if(!active)return;setWaiting(Boolean(reg?.waiting&&reg.active));setInstall(navigator.serviceWorker?.controller?"controlled":document.documentElement.dataset.offlineInstallError?"failed":reg?.active?"prepared":reg?.installing||reg?.waiting?"installing":"unavailable");};
     const worker=navigator.serviceWorker;
     const bind=async()=>{try{reg=await worker?.getRegistration();if(!active)return;observe();}catch{if(active)setInstall("unavailable")}};
-    void bind();void readStorage();
-    const timer=setInterval(()=>{if(active)void bind()},3000);
+    const scan=async()=>{if(scanning.current)return;scanning.current=true;try{const value=await inspectOffline();if(active)setInventory(old=>old?.verified!==undefined&&old.present===value.present&&old.total===value.total&&old.totalBytes===value.totalBytes?{...value,verified:old.verified}:value);}catch{}finally{scanning.current=false}};
+    void bind();void readStorage();void scan();
+    const timer=setInterval(()=>{if(active){void bind();void scan()}},3000);
     worker?.addEventListener("controllerchange",observe);
     return()=>{active=false;clearInterval(timer);worker?.removeEventListener("controllerchange",observe)};
   },[]);
@@ -311,61 +317,38 @@ function Offline({ lang }: { lang: UiLanguage }) {
     try{const granted=await navigator.storage.persist();await readStorage();set(granted?l("Persistent storage granted.|영구 저장소 허용됨.|Dauerhafter Speicher gewährt."):l("Browser did not grant persistent storage. Export progress regularly.|브라우저가 영구 저장소를 허용하지 않았습니다. 진도를 정기적으로 내보내세요.|Browser hat dauerhaften Speicher nicht gewährt. Exportiere deinen Fortschritt regelmäßig."));}catch{set(l("Storage protection unavailable.|저장소 보호를 사용할 수 없습니다.|Speicherschutz nicht verfügbar."));}
     finally{setRequesting(false)}
   }
-  async function check() {
-    start(true);
+  async function check(repair=false) {
+    start(true);scanning.current=true;
     try {
-      const name = (await caches.keys()).find(
-        (n) => n.includes("workbox-precache") && n.includes(location.origin),
-      );
-      if (!name) throw Error();
-      const cache = await caches.open(name),
-        read = (path: string) =>
-          cache.match("/" + path, { ignoreSearch: true });
-      const { packs } = await (await read("data/manifest.json"))!.json();
-      if (packs.length !== 19) throw Error();
-      let passed = 0;
-      for (const pack of packs) {
-        const data = await (await read(pack.path))?.arrayBuffer();
-        if (!data || data.byteLength !== pack.sizeBytes) continue;
-        const digest = new Uint8Array(
-          await crypto.subtle.digest("SHA-256", data),
-        );
-        if (
-          Array.from(digest, (x) => x.toString(16).padStart(2, "0")).join(
-            "",
-          ) === pack.sha256
-        )
-          passed++;
-      }
-      set(
-        passed +
-          " / " +
-          packs.length +
-          " " +
-          l("packs verified|팩 확인 완료|Pakete geprüft"),
-      );
+      const value=await inspectOffline(true,repair,setInventory);
+      setInventory(value);
+      set(value.verified+" / "+value.total+" "+l("offline files verified|오프라인 파일 확인 완료|Offline-Dateien geprüft"));
     } catch {
-      set(
-        l(
-          "Installation unconfirmed. Reconnect and retry.|설치를 확인할 수 없습니다. 연결 후 다시 시도하세요.|Installation unbestätigt. Online erneut versuchen.",
-        ),
-      );
-    } finally {
-      start(false);void readStorage();
-    }
+      set(l("Installation incomplete or release changed. Reconnect; finish your session and reopen to retry.|설치 미완료 또는 버전 변경. 연결 후 학습을 마치고 다시 열어 시도하세요.|Installation unvollständig oder Version geändert. Verbinde dich, beende die Sitzung und öffne erneut."));
+    } finally {scanning.current=false;start(false);void readStorage();}
+  }
+  async function retry(){
+    setRetrying(true);
+    try{const reg=await registerOffline();if(!reg)throw Error();await reg.update();set(l("Offline installation requested.|오프라인 설치 요청됨.|Offline-Installation angefordert."));}
+    catch{set(l("Unable to retry offline installation.|오프라인 설치를 다시 시도할 수 없습니다.|Offline-Installation konnte nicht erneut gestartet werden."));}
+    finally{setRetrying(false)}
   }
   return (
     <>
       <h2>{l("Offline content|오프라인 콘텐츠|Offline-Inhalte")}</h2>
       <p role="status">{l(install==="controlled"?"Offline worker active. Verify content below.|오프라인 워커 활성화. 아래에서 콘텐츠를 확인하세요.|Offline-Worker aktiv. Inhalte unten prüfen.":install==="prepared"?"Offline worker installed. Reload to activate.|오프라인 워커 설치됨. 새로고침하여 활성화하세요.|Offline-Worker installiert. Zum Aktivieren neu laden.":install==="installing"?"Offline content installation in progress.|오프라인 콘텐츠 설치 중.|Offline-Inhalte werden installiert.":install==="checking"?"Checking offline status…|오프라인 상태 확인 중…|Offline-Status wird geprüft…":install==="failed"?"Offline installation failed. Reconnect and reload to retry.|오프라인 설치 실패. 연결 후 새로고침하여 다시 시도하세요.|Offline-Installation fehlgeschlagen. Verbinde dich und lade neu.":"Offline installation not confirmed.|오프라인 설치 미확인.|Offline-Installation nicht bestätigt.")}</p>
+      {inventory&&<div aria-live="polite"><progress aria-label={l("Cached offline files|저장된 오프라인 파일|Gespeicherte Offline-Dateien")} max={inventory.total} value={inventory.present}/><p>{inventory.present}/{inventory.total} {l("cached files|저장된 파일|gespeicherte Dateien")} · {Math.round(inventory.presentBytes/1048576)}/{Math.round(inventory.totalBytes/1048576)} MiB</p>{inventory.verified!==undefined&&<p>{inventory.verified}/{inventory.total} {l("last integrity check|최근 무결성 확인|Letzte Integritätsprüfung")}</p>}</div>}
+      {storage.quota!==undefined&&storage.used!==undefined&&inventory&&storage.quota-storage.used<inventory.totalBytes-inventory.presentBytes+20*1048576&&<p role="alert">{l("Low browser storage. Export progress before freeing device space; do not clear this site's data.|브라우저 저장 공간 부족. 기기 공간을 확보하기 전에 진도를 내보내고 사이트 데이터는 삭제하지 마세요.|Wenig Browserspeicher. Exportiere den Fortschritt vor dem Freigeben von Gerätespeicher; lösche keine Website-Daten.")}</p>}
       {waiting&&<p>{l("An update is downloaded. Finish your session, then close all Japanese app tabs and reopen the app to activate it.|업데이트 다운로드 완료. 학습을 마친 후 일본어 앱 탭을 모두 닫았다가 다시 여세요.|Ein Update ist heruntergeladen. Beende deine Sitzung, schließe alle Japanisch-App-Tabs und öffne die App erneut.")}</p>}
       {storage.used!==undefined&&<p>{Math.round(storage.used/1048576)} MiB {l("browser storage used on this site|이 사이트의 브라우저 저장소 사용량|Browserspeicher für diese Website belegt")}{storage.persistent?" · "+l("Persistent|영구 저장|Dauerhaft"):""}</p>}
       {storage.persistent===false&&typeof navigator.storage?.persist==="function"&&<button type="button" disabled={requesting} onClick={()=>void preserveStorage()}>{l("Request persistent storage|영구 저장소 요청|Dauerhaften Speicher anfragen")}</button>}
-      <button data-testid="check-installed" disabled={busy} onClick={check}>
+      <button data-testid="check-installed" disabled={busy} onClick={()=>void check()}>
         {busy
           ? "…"
-          : l("Check content packs|콘텐츠 팩 확인|Inhaltspakete prüfen")}
+          : l("Verify offline files|오프라인 파일 확인|Offline-Dateien prüfen")}
       </button>
+      {install!=="controlled"&&<button disabled={retrying||install==="installing"} onClick={()=>void retry()}>{l("Retry installation|설치 다시 시도|Installation erneut versuchen")}</button>}
+      {install==="controlled"&&inventory?.cachedIndex&&!waiting&&<button disabled={busy} onClick={()=>void check(true)}>{l("Repair missing or damaged files|누락 또는 손상 파일 복구|Fehlende oder beschädigte Dateien reparieren")}</button>}
       <span role="status">{result}</span>
     </>
   );
@@ -475,6 +458,7 @@ export function Preferences({ lang }: { lang: UiLanguage }) {
         </p>
       )}
       <Offline lang={lang} />
+      <AudioPackSettings lang={lang}/>
       <ProgressPortability lang={lang}/>
       <h2>
         {l(

@@ -45,3 +45,19 @@ const levels=json("./path-index.generated.json");
 assert.equal(levels.grammar.length,420);assert.equal(levels.reading.length,260);assert.equal(levels.kanji.length,2136);
 const summary={version:json("./package.json").version,vocabularyEntries:words.length,koreanGradableSenses:words.reduce((n,x)=>n+x.senses.filter(s=>s.koGradable).length,0),grammarTargets:levels.grammar.length,kanji:levels.kanji.length,sentences:ALL_SENTENCES.length,readingPassages:levels.reading.length,contextualVocabulary:contextual.length,activeKanji:kanji.length,pragmatics:pragmaticsBank.length,checkpoints:checkpointBank.length,depthQuestions:depthBank.flatMap(x=>x.questions).length,writing:writingBank.length,practiceRoutes:practiceEntries.length};
 console.log(JSON.stringify(summary,null,2));
+const {listeningPacks}=await import("./b/src/utils/nativeListening.ts");
+const {createHash}=await import("node:crypto");
+const listeningBank=json("./b/src/data/listeningR71.json");
+unique(listeningBank,50);
+for(const pack of listeningPacks){
+ const scenario=[...listeningBank,...depthBank].find(x=>x.id===pack.id);
+ assert.ok(scenario,"Unknown listening scenario: "+pack.id);
+ assert.equal(createHash("sha256").update(scenario.script).digest("hex"),pack.scriptSha256);
+ assert.equal(pack.turns.length,scenario.script.split("\n").length);
+ for(const clip of [pack.full,...pack.turns]){
+  const bytes=readFileSync(new URL("./k/public"+clip.path,import.meta.url));
+  assert.equal(bytes.length,clip.bytes);
+  assert.equal(createHash("sha256").update(bytes).digest("hex"),clip.sha256);
+ }
+}
+console.log("Licensed recording packs:",listeningPacks.length);

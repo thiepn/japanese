@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { readFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwind from "@tailwindcss/vite";
@@ -29,16 +29,22 @@ export default defineConfig({
         clientsClaim: false,
         manifestTransforms: [
           async (manifest) => {
+            const files: {url:string;revision:string|null;size:number;sha256:string}[] = [];
             for (const entry of manifest) {
-              if (!entry.url.endsWith(".json")) continue;
+              if (entry.url === "offline-index.json") continue;
               const bytes = await readFile("dist/" + entry.url);
-              entry.integrity =
-                "sha256-" + createHash("sha256").update(bytes).digest("base64");
+              const sha256 = createHash("sha256").update(bytes).digest("hex");
+              entry.integrity = "sha256-" + Buffer.from(sha256, "hex").toString("base64");
+              files.push({url:entry.url,revision:entry.revision ?? null,size:bytes.length,sha256});
             }
-            return { manifest, warnings: [] };
+            const index = JSON.stringify({schema:1,files});
+            await writeFile("dist/offline-index.json", index);
+            const digest=createHash("sha256").update(index).digest();
+            return { manifest: [...manifest.filter(e=>e.url!=="offline-index.json"), {url:"offline-index.json",size:Buffer.byteLength(index),revision:digest.toString("hex"),integrity:"sha256-"+digest.toString("base64")}], warnings: [] };
           },
         ],
         maximumFileSizeToCacheInBytes: 150000000,
+        globIgnores: ["**/native-audio/**","**/offline-index.json"],
         globPatterns: [
           "**/*.{html,css,js,jpg,jpeg,webp,png,svg,json,txt,webmanifest,woff2}",
         ],

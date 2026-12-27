@@ -1,4 +1,4 @@
-# THIEPN Japanese · C05.1 R122 (0.5.1)
+# THIEPN Japanese · C05.1 R124 (0.5.1)
 
 [Open the learning app](https://japanese-gules.vercel.app/)
 
@@ -32,7 +32,7 @@ An offline-first Japanese learning workspace combining Foundations (kana), Kotob
 | Shadowing rounds | 20 |
 | Searchable practice routes | 44 |
 
-These are catalogue counts, not independently certified educational coverage. The selected course vocabulary has 11,052 of 11,057 primary meanings available to Korean grading; five documented entries remain reference-only. Earlier phase reports provide source history. See [current limitations](C05.1-REMAINING-LIMITATIONS.md) and [R122 release notes](C05.1-R122-REPORT.md).
+These are catalogue counts, not independently certified educational coverage. The selected course vocabulary has 11,052 of 11,057 primary meanings available to Korean grading; five documented entries remain reference-only. Earlier phase reports provide source history. See [current limitations](C05.1-REMAINING-LIMITATIONS.md) and [R124 release notes](C05.1-R124-REPORT.md).
 
 ## Offline study and progress transfer
 
