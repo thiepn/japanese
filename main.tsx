@@ -1,3 +1,4 @@
+import {stopNativeWord} from "./k/src/services/nativeWordAudio";
 import {registerOffline} from "./offlineInstall";
 import { applyAppearance, normalizeAppearance, resolvedMode, type Appearance } from "./Appearance";
 import { advanceAudioGeneration } from './b/src/utils/audio';
@@ -215,10 +216,12 @@ async function boot() {
   const audio: typeof native = {
     ...native,
     stop() {
+      stopNativeWord();
       native.stop();
       ta.stop();
     },
     speak(text, o) {
+      stopNativeWord();
       if (o?.lang && o.lang !== "ja-JP") return native.speak(text, o);
       return ta.speak({
         text: o?.reading || text,

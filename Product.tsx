@@ -1,4 +1,5 @@
 import {inspectOffline, registerOffline, type OfflineInventory} from "./offlineInstall";
+import {NativeWordSettings} from "./NativeWordSettings";
 import {AudioPackSettings} from "./AudioPackSettings";
 import {ProgressPortability} from "./ProgressPortability";
 import { AppearancePanel, type Appearance } from "./Appearance";
@@ -458,6 +459,7 @@ export function Preferences({ lang }: { lang: UiLanguage }) {
         </p>
       )}
       <Offline lang={lang} />
+      <NativeWordSettings lang={lang}/>
       <AudioPackSettings lang={lang}/>
       <ProgressPortability lang={lang}/>
       <h2>

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Volume2, VolumeX } from 'lucide-react';
+import { Volume2, VolumeX, Mic } from 'lucide-react';
 import { getActiveAudioPort } from '../services/audioService';
+import { findNativeWord, playNativeWord, stopNativeWord } from '../services/nativeWordAudio';
 import { useKotoba } from '../context/KotobaContext';
 
 interface AudioButtonProps {
@@ -22,12 +23,17 @@ export const AudioButton: React.FC<AudioButtonProps> = ({
 }) => {
   const { preferences, audioAvailable, audioStatus, t } = useKotoba();
   const [speaking, setSpeaking] = useState(false);
+  const [nativePlaying,setNativePlaying]=useState(false),[nativeError,setNativeError]=useState(false);
+  const native=findNativeWord(text,reading);
+  const l=(en:string,ko:string,de:string)=>preferences.uiLanguage==='ko'?ko:preferences.uiLanguage==='de'?de:en;
+  const nativeLabel=l('Native recording','원어민 녹음','Originalaufnahme');
   const isSm = compact || size === 'sm';
   const isKo = preferences.uiLanguage === 'ko';
 
   const handlePlay = (e: React.MouseEvent) => {
     e.stopPropagation();
     if (!audioAvailable) return;
+    stopNativeWord();
     onPlay?.();
     setSpeaking(true);
     const ok = getActiveAudioPort().speak(text, {
@@ -40,7 +46,10 @@ export const AudioButton: React.FC<AudioButtonProps> = ({
     if (!ok) setSpeaking(false);
   };
 
+  const recording = native && <button type="button" className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs" style={{borderColor:'var(--stroke)',color:'var(--ink)'}} title={nativeError?l('Recording unavailable; retry or use device speech.','녹음 재생 실패. 다시 시도하거나 기기 음성을 사용하세요.','Aufnahme nicht verfügbar. Erneut versuchen oder Gerätestimme nutzen.'):nativeLabel} aria-label={nativeLabel+': '+reading} aria-busy={nativePlaying} onClick={e=>{e.stopPropagation();getActiveAudioPort().stop();onPlay?.();setNativeError(false);setNativePlaying(true);void playNativeWord(native,preferences.audioSpeed,preferences.audioVolume,()=>setNativePlaying(false),()=>{setNativePlaying(false);setNativeError(true)})}}><Mic className="w-3.5 h-3.5" aria-hidden="true"/><span>{nativeError?l('Retry','다시 시도','Erneut'):nativePlaying?l('Playing…','재생 중…','Wiedergabe…'):l('Native','원어민','Original')}</span></button>;
+
   if (!audioAvailable) {
+    if(recording)return <span className="inline-flex flex-wrap gap-1">{recording}</span>;
     const unavailableText =
       audioStatus.status === 'no-ja-voice'
         ? isKo
@@ -71,16 +80,16 @@ export const AudioButton: React.FC<AudioButtonProps> = ({
   }
 
   return (
-    <button
+    <span className="inline-flex flex-wrap gap-1 items-center">{recording}<button
       type="button"
       onClick={handlePlay}
-      aria-label={`${t.common.playAudio}: ${reading || text}`}
+      aria-label={`${native?l('Device speech','기기 음성','Gerätestimme'):t.common.playAudio}: ${reading || text}`} title={native?l('Device speech','기기 음성','Gerätestimme'):undefined}
       className={`inline-flex items-center gap-1.5 rounded-lg border border-[#E5E1D9] bg-white text-[#1C1B19] transition-colors hover:border-[#C83E2B] hover:text-[#C83E2B] dark:border-[#2C313E] dark:bg-[#222630] dark:text-[#F2F0EC] dark:hover:border-[#E45A45] whitespace-nowrap shrink-0 ${
         isSm ? 'px-2.5 py-1.5 text-xs' : 'px-3 py-2 text-sm'
       } ${speaking ? 'border-[#C83E2B] text-[#C83E2B] dark:border-[#E45A45] dark:text-[#E45A45]' : ''}`}
     >
       <Volume2 className={isSm ? 'h-3.5 w-3.5' : 'h-4 w-4'} aria-hidden="true" />
       {label && <span>{label}</span>}
-    </button>
+    </button></span>
   );
 };
