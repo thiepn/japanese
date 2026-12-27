@@ -1,0 +1,90 @@
+[
+  {
+    "id": "pitch:ame",
+    "reading": "あめ",
+    "items": [
+      {
+        "form": "雨",
+        "reading": "あめ",
+        "dropAfterMora": 1,
+        "meaning": {
+          "en": "rain",
+          "ko": "비",
+          "de": "Regen"
+        }
+      },
+      {
+        "form": "飴",
+        "reading": "あめ",
+        "dropAfterMora": 0,
+        "meaning": {
+          "en": "candy",
+          "ko": "사탕",
+          "de": "Bonbon"
+        }
+      }
+    ]
+  },
+  {
+    "id": "pitch:hashi",
+    "reading": "はし",
+    "items": [
+      {
+        "form": "箸",
+        "reading": "はし",
+        "dropAfterMora": 1,
+        "meaning": {
+          "en": "chopsticks",
+          "ko": "젓가락",
+          "de": "Essstäbchen"
+        }
+      },
+      {
+        "form": "橋",
+        "reading": "はし",
+        "dropAfterMora": 2,
+        "meaning": {
+          "en": "bridge",
+          "ko": "다리 (교량)",
+          "de": "Brücke"
+        }
+      },
+      {
+        "form": "端",
+        "reading": "はし",
+        "dropAfterMora": 0,
+        "meaning": {
+          "en": "edge / end",
+          "ko": "끝 / 가장자리",
+          "de": "Rand"
+        }
+      }
+    ]
+  },
+  {
+    "id": "pitch:hana",
+    "reading": "はな",
+    "items": [
+      {
+        "form": "花",
+        "reading": "はな",
+        "dropAfterMora": 2,
+        "meaning": {
+          "en": "flower",
+          "ko": "꽃",
+          "de": "Blume"
+        }
+      },
+      {
+        "form": "鼻",
+        "reading": "はな",
+        "dropAfterMora": 0,
+        "meaning": {
+          "en": "nose",
+          "ko": "코",
+          "de": "Nase"
+        }
+      }
+    ]
+  }
+]

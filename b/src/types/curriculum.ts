@@ -281,7 +281,9 @@ export interface PracticeActivityRecord {
     | 'grammar_target_guided'
     | 'grammar_target_application'
     | 'passage_listening'
-    | 'listening_depth';
+    | 'listening_depth'
+    | 'shadowing_rehearsal'
+    | 'extended_writing';
   completedAt: string;
   level?: LevelId;
   unitId?: string;

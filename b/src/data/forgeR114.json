@@ -1,0 +1,882 @@
+[
+  {
+    "id": "forge-r114-001",
+    "targetId": "G011",
+    "mode": "write",
+    "extended": true,
+    "title": {
+      "en": "A visitor’s day plan",
+      "ko": "방문객 하루 일정",
+      "de": "Tagesplan für einen Besucher"
+    },
+    "prompt": {
+      "en": "Write four short sentences for a visiting friend: meet at the station at 10, go to a museum from 11 to 12, eat lunch at 1 and return by train at 4.",
+      "ko": "친구에게 짧은 문장 네 개로 일정 안내를 쓰세요. 10시 역에서 만남, 11~12시 박물관, 1시 점심, 4시 전철 귀가.",
+      "de": "Schreibe vier kurze Sätze für einen Besucher: Treffen um 10 am Bahnhof, Museum 11–12, Mittagessen um 13, Rückfahrt um 16 mit dem Zug."
+    },
+    "model": "十時に駅で会います。十一時から十二時まで博物館にいます。一時に昼ご飯を食べます。四時に電車で帰ります。",
+    "tip": {
+      "en": "Use に for a time, から・まで for an interval and で for the means of transport.",
+      "ko": "시각은 に, 시간 범위는 から・まで, 교통수단은 で를 쓰세요.",
+      "de": "に für Zeitpunkt, から・まで für Zeitraum und で für Verkehrsmittel."
+    },
+    "criteria": [
+      {
+        "en": "Meeting time and place",
+        "ko": "만남 시간과 장소",
+        "de": "Treffzeit und Ort"
+      },
+      {
+        "en": "Museum start and end time",
+        "ko": "박물관 시작·종료 시각",
+        "de": "Museumsbeginn und -ende"
+      },
+      {
+        "en": "Lunch and return by train",
+        "ko": "점심과 전철 귀가",
+        "de": "Mittagessen und Rückfahrt per Zug"
+      },
+      {
+        "en": "Consistent ます statements",
+        "ko": "일관된 ます체",
+        "de": "Einheitliche ます-Form"
+      }
+    ]
+  },
+  {
+    "id": "forge-r114-002",
+    "targetId": "G014",
+    "mode": "write",
+    "extended": true,
+    "title": {
+      "en": "Describe your room",
+      "ko": "내 방 소개",
+      "de": "Dein Zimmer beschreiben"
+    },
+    "prompt": {
+      "en": "Write 3–4 sentences describing a room: a desk near the window, two books on the desk, a bag under the chair and a cat on the bed.",
+      "ko": "창가의 책상, 책상 위 책 두 권, 의자 밑 가방, 침대 위 고양이를 3~4문장으로 설명하세요.",
+      "de": "Beschreibe in 3–4 Sätzen: Schreibtisch am Fenster, zwei Bücher darauf, Tasche unter dem Stuhl, Katze auf dem Bett."
+    },
+    "model": "窓のそばに机があります。机の上に本が二冊あります。椅子の下にかばんがあります。ベッドの上に猫がいます。",
+    "tip": {
+      "en": "Use に for existence, あります for objects and います for the cat.",
+      "ko": "존재 위치에 に, 사물에는 あります, 고양이에는 います를 쓰세요.",
+      "de": "に für Existenzort, あります für Dinge, います für die Katze."
+    },
+    "criteria": [
+      {
+        "en": "All four object locations",
+        "ko": "네 가지 위치",
+        "de": "Alle vier Orte"
+      },
+      {
+        "en": "Two books with a counter",
+        "ko": "책 두 권과 수량 표현",
+        "de": "Zwei Bücher mit Zählwort"
+      },
+      {
+        "en": "あります vs います",
+        "ko": "あります와 います 구분",
+        "de": "あります vs. います"
+      },
+      {
+        "en": "Clear spatial phrases",
+        "ko": "명확한 위치 표현",
+        "de": "Klare Ortsangaben"
+      }
+    ]
+  },
+  {
+    "id": "forge-r114-003",
+    "targetId": "G032",
+    "mode": "write",
+    "extended": true,
+    "title": {
+      "en": "A Saturday diary",
+      "ko": "토요일 일기",
+      "de": "Samstagstagebuch"
+    },
+    "prompt": {
+      "en": "Write 4–5 sentences about yesterday: you went out at 9, studied at the library for two hours, ate ramen with a friend, then came home and watched a movie.",
+      "ko": "어제 9시에 외출, 도서관에서 두 시간 공부, 친구와 라멘, 귀가 후 영화 관람을 4~5문장으로 쓰세요.",
+      "de": "Schreibe 4–5 Sätze über gestern: um 9 losgehen, zwei Stunden Bibliothek, Ramen mit einem Freund, nach Hause und Film schauen."
+    },
+    "model": "昨日、九時に家を出ました。図書館で二時間勉強しました。それから友達とラーメンを食べました。家に帰って、映画を見ました。楽しかったです。",
+    "tip": {
+      "en": "Connect successive actions with て and それから; maintain past tense.",
+      "ko": "순차 행동은 て와 それから로 연결하고 과거형을 유지하세요.",
+      "de": "Verbinde Handlungen mit て und それから; bleibe in der Vergangenheit."
+    },
+    "criteria": [
+      {
+        "en": "Four chronological events",
+        "ko": "네 가지 순서 사건",
+        "de": "Vier chronologische Ereignisse"
+      },
+      {
+        "en": "Two-hour duration",
+        "ko": "두 시간 공부",
+        "de": "Zwei Stunden Dauer"
+      },
+      {
+        "en": "At least one connector",
+        "ko": "연결 표현 하나 이상",
+        "de": "Mindestens ein Konnektor"
+      },
+      {
+        "en": "Past tense throughout",
+        "ko": "일관된 과거형",
+        "de": "Durchgehend Vergangenheit"
+      }
+    ]
+  },
+  {
+    "id": "forge-r114-004",
+    "targetId": "G047",
+    "mode": "write",
+    "extended": true,
+    "title": {
+      "en": "Cancel a meeting politely",
+      "ko": "약속 취소 메시지",
+      "de": "Treffen höflich absagen"
+    },
+    "prompt": {
+      "en": "Write a short message: you cannot meet today because you have a fever, apologize, suggest next Sunday and ask whether 3 p.m. works.",
+      "ko": "열이 나 오늘 만나지 못함을 알리고 사과한 뒤 다음 일요일 오후 3시가 괜찮은지 묻는 메시지를 쓰세요.",
+      "de": "Schreibe eine Nachricht: heute wegen Fieber kein Treffen, entschuldige dich, schlage nächsten Sonntag um 15 Uhr vor und frage nach."
+    },
+    "model": "すみません。今日は熱がありますから、会えません。来週の日曜日はどうですか。午後三時に会いませんか。よろしくお願いします。",
+    "tip": {
+      "en": "Use から for a reason and a question/invitation to propose the alternative.",
+      "ko": "이유에 から, 대안에는 질문이나 권유 표현을 쓰세요.",
+      "de": "から für Grund; Frage oder Einladung für den Alternativvorschlag."
+    },
+    "criteria": [
+      {
+        "en": "Reason and cancellation",
+        "ko": "이유와 취소",
+        "de": "Grund und Absage"
+      },
+      {
+        "en": "Apology",
+        "ko": "사과",
+        "de": "Entschuldigung"
+      },
+      {
+        "en": "New day and time",
+        "ko": "새 날짜와 시간",
+        "de": "Neuer Tag und Uhrzeit"
+      },
+      {
+        "en": "Question rather than assumption",
+        "ko": "일방 통보가 아닌 질문",
+        "de": "Frage statt Annahme"
+      }
+    ]
+  },
+  {
+    "id": "forge-r114-005",
+    "targetId": "G058",
+    "mode": "write",
+    "extended": true,
+    "title": {
+      "en": "Weekend activities for a host",
+      "ko": "호스트에게 주말 활동 소개",
+      "de": "Wochenendaktivitäten für Gastgeber"
+    },
+    "prompt": {
+      "en": "Write 5–6 sentences to a host family: describe typical weekend activities, yesterday’s activities, one activity you want to try next and why.",
+      "ko": "호스트 가족에게 평소 주말 활동, 어제 한 일, 다음에 해 보고 싶은 활동과 이유를 5~6문장으로 쓰세요.",
+      "de": "Schreibe 5–6 Sätze an deine Gastfamilie über typische Wochenenden, gestern, eine nächste Aktivität und den Grund."
+    },
+    "model": "週末はよく公園を散歩したり、家で本を読んだりします。昨日は友達と市場に行きました。野菜を買って、一緒に料理しました。来週は陶芸をしてみたいです。日本の器が好きなので、作り方を知りたいです。",
+    "tip": {
+      "en": "Use たり〜たり for examples, past forms for yesterday, and a clear reason for the new activity.",
+      "ko": "예시에는 たり〜たり, 어제는 과거형, 새 활동에는 명확한 이유를 쓰세요.",
+      "de": "たり〜たり für Beispiele, Vergangenheitsformen für gestern, und einen klaren Grund."
+    },
+    "criteria": [
+      {
+        "en": "Two typical examples",
+        "ko": "평소 활동 두 가지",
+        "de": "Zwei typische Aktivitäten"
+      },
+      {
+        "en": "Completed past activity",
+        "ko": "완료된 과거 활동",
+        "de": "Abgeschlossene vergangene Aktivität"
+      },
+      {
+        "en": "Future goal and reason",
+        "ko": "앞으로 목표와 이유",
+        "de": "Künftiges Ziel und Grund"
+      },
+      {
+        "en": "たり used as non-exhaustive listing",
+        "ko": "たり의 예시 나열 기능",
+        "de": "たり als beispielhafte Aufzählung"
+      }
+    ]
+  },
+  {
+    "id": "forge-r114-006",
+    "targetId": "G063",
+    "mode": "write",
+    "extended": true,
+    "title": {
+      "en": "Community class inquiry",
+      "ko": "지역 수업 문의",
+      "de": "Anfrage zum Gemeindekurs"
+    },
+    "prompt": {
+      "en": "Write a message asking to attend a community cooking class. Introduce yourself, ask if beginners may join, whether equipment is provided and what time the class begins. Thank the organizer.",
+      "ko": "지역 요리 수업에 참가하고 싶다는 메시지를 쓰세요. 자기소개, 초보자 참여 가능 여부, 도구 제공 여부, 시작 시간을 묻고 감사하세요.",
+      "de": "Schreibe zur Teilnahme an einem Kochkurs: Vorstellung, Anfänger erlaubt?, Geräte vorhanden?, Beginn?, Dank."
+    },
+    "model": "はじめまして。近くに住んでいるキムです。料理教室に参加したいです。初心者でも参加してもいいですか。道具は用意してありますか。教室は何時に始まりますか。教えていただけるとうれしいです。",
+    "tip": {
+      "en": "Use てもいいですか for permission and separate the practical questions.",
+      "ko": "허락에는 てもいいですか를 쓰고 실무 질문을 구분하세요.",
+      "de": "てもいいですか für Erlaubnis; praktische Fragen getrennt stellen."
+    },
+    "criteria": [
+      {
+        "en": "Introduction and purpose",
+        "ko": "자기소개와 목적",
+        "de": "Vorstellung und Zweck"
+      },
+      {
+        "en": "Beginner permission",
+        "ko": "초보자 참여 허락",
+        "de": "Erlaubnis für Anfänger"
+      },
+      {
+        "en": "Equipment and start time",
+        "ko": "도구와 시작 시간",
+        "de": "Ausstattung und Beginn"
+      },
+      {
+        "en": "Polite closing",
+        "ko": "정중한 마무리",
+        "de": "Höflicher Schluss"
+      }
+    ]
+  },
+  {
+    "id": "forge-r114-007",
+    "targetId": "G086",
+    "mode": "write",
+    "extended": true,
+    "title": {
+      "en": "A delayed arrival",
+      "ko": "도착 지연 안내",
+      "de": "Verspätete Ankunft"
+    },
+    "prompt": {
+      "en": "Write a message to your teacher: the train is delayed, you expect to arrive 20 minutes late, you have the assignment with you, ask how to enter class and apologize.",
+      "ko": "교사에게 전철 지연, 20분 늦은 도착 예상, 과제를 가지고 있음, 입실 방법 문의와 사과를 담아 쓰세요.",
+      "de": "Schreibe an die Lehrkraft: Zug verspätet, voraussichtlich 20 Minuten zu spät, Aufgabe dabei, Frage zum Eintreten und Entschuldigung."
+    },
+    "model": "先生、すみません。電車が遅れているので、授業に二十分くらい遅れそうです。宿題は持ってきています。途中から教室に入っても大丈夫でしょうか。ご迷惑をおかけしてすみません。",
+    "tip": {
+      "en": "Use ので for the cause and そうです for estimated delay rather than stating it as certain.",
+      "ko": "원인에 ので, 예상 지연에는 확정 아닌 そうです를 쓰세요.",
+      "de": "ので für Ursache und そうです für die geschätzte Verspätung statt Gewissheit."
+    },
+    "criteria": [
+      {
+        "en": "Cause and estimated delay",
+        "ko": "원인과 예상 지연",
+        "de": "Ursache und geschätzte Verspätung"
+      },
+      {
+        "en": "Assignment status",
+        "ko": "과제 상태",
+        "de": "Status der Aufgabe"
+      },
+      {
+        "en": "Request instructions",
+        "ko": "입실 방법 문의",
+        "de": "Bitte um Anweisung"
+      },
+      {
+        "en": "Appropriate apology and register",
+        "ko": "적절한 사과와 말투",
+        "de": "Passende Entschuldigung und Register"
+      }
+    ]
+  },
+  {
+    "id": "forge-r114-008",
+    "targetId": "G119",
+    "mode": "write",
+    "extended": true,
+    "title": {
+      "en": "Preparing for a guest",
+      "ko": "손님 맞이 준비",
+      "de": "Vorbereitung auf Besuch"
+    },
+    "prompt": {
+      "en": "Write a plan for a friend visiting tomorrow. Say what you will prepare tonight, what you will buy tomorrow morning, what to do if it rains, and why you chose the plan.",
+      "ko": "내일 오는 친구를 위한 계획을 쓰세요. 오늘 밤 준비, 내일 아침 구매, 비가 올 경우 할 일, 계획 이유를 담으세요.",
+      "de": "Schreibe einen Besuchsplan: heute Abend vorbereiten, morgen früh kaufen, bei Regen alternative Aktivität, Begründung."
+    },
+    "model": "明日は友達が遊びに来ます。今夜は部屋を片づけて、地図を用意しておきます。明日の朝、駅前でパンを買います。雨が降ったら、近くの喫茶店で話しましょう。駅から近いので、友達も帰りやすいと思います。",
+    "tip": {
+      "en": "Use ておく for advance preparation, たら for contingency and ので for explanation.",
+      "ko": "사전 준비에 ておく, 조건에 たら, 이유에 ので를 쓰세요.",
+      "de": "ておく für Vorbereitung, たら für Alternative und ので zur Erklärung."
+    },
+    "criteria": [
+      {
+        "en": "Two preparation actions",
+        "ko": "사전 준비 두 가지",
+        "de": "Zwei Vorbereitungen"
+      },
+      {
+        "en": "Tomorrow’s purchase",
+        "ko": "내일 구매할 것",
+        "de": "Morgiger Einkauf"
+      },
+      {
+        "en": "Rain contingency",
+        "ko": "우천 시 대안",
+        "de": "Regenalternative"
+      },
+      {
+        "en": "Reason linked to guest convenience",
+        "ko": "손님 편의와 연결된 이유",
+        "de": "Grund mit Bezug zum Gast"
+      }
+    ]
+  },
+  {
+    "id": "forge-r114-009",
+    "targetId": "G154",
+    "mode": "write",
+    "extended": true,
+    "title": {
+      "en": "A month-long study plan",
+      "ko": "한 달 공부 계획",
+      "de": "Monatlicher Lernplan"
+    },
+    "prompt": {
+      "en": "Write a learning plan for a month. State a concrete goal, two daily actions, a way to measure progress each week, and what you will change if the plan is too hard.",
+      "ko": "한 달 학습 계획을 쓰세요. 구체적 목표, 매일 활동 두 가지, 주간 진도 확인, 너무 어려울 경우 조정을 포함하세요.",
+      "de": "Schreibe einen Monatslernplan mit konkretem Ziel, zwei täglichen Handlungen, wöchentlicher Fortschrittsmessung und Anpassung bei Überforderung."
+    },
+    "model": "一か月後に短いニュースの内容を説明できるようになるために、毎日十五分日本語を聞き、知らない単語を五つ復習します。週末には同じ長さのニュースを聞いて要約を書きます。分からない部分が減ったかを確認します。難しすぎる場合は、聞く時間を短くして、同じ音声を繰り返すことにします。",
+    "tip": {
+      "en": "Use ために for the goal and distinguish actions, measurement and contingency.",
+      "ko": "목표에 ために를 쓰고 행동, 측정, 대안을 구분하세요.",
+      "de": "ために für Ziel; Handlungen, Messung und Anpassung unterscheiden."
+    },
+    "criteria": [
+      {
+        "en": "Specific measurable goal",
+        "ko": "구체적 측정 목표",
+        "de": "Konkretes messbares Ziel"
+      },
+      {
+        "en": "Two daily actions",
+        "ko": "일일 행동 두 가지",
+        "de": "Zwei tägliche Handlungen"
+      },
+      {
+        "en": "Weekly progress check",
+        "ko": "주간 진도 확인",
+        "de": "Wöchentliche Kontrolle"
+      },
+      {
+        "en": "Conditional adjustment",
+        "ko": "조건부 조정",
+        "de": "Bedingte Anpassung"
+      }
+    ]
+  },
+  {
+    "id": "forge-r114-010",
+    "targetId": "G163",
+    "mode": "write",
+    "extended": true,
+    "title": {
+      "en": "Report a campus notice",
+      "ko": "학교 공지 전달",
+      "de": "Campusmitteilung weitergeben"
+    },
+    "prompt": {
+      "en": "Relay this fictional notice to your class group: according to the library website, the second floor closes Friday for maintenance; first-floor seats remain open until 18:00; users should collect reserved books before Friday. Distinguish what the site says from your suggestion.",
+      "ko": "가상 공지를 반에 전달하세요. 도서관 홈페이지에 따르면 금요일 2층 공사로 폐쇄, 1층 좌석은 18시까지 이용, 예약 책은 금요일 전 수령. 홈페이지 내용과 본인 권고를 구분하세요.",
+      "de": "Gib fiktive Bibliotheksmitteilung weiter: Freitag zweiter Stock wegen Wartung geschlossen, erster Stock bis 18 Uhr offen, reservierte Bücher vorher abholen. Quelle und eigenen Rat trennen."
+    },
+    "model": "図書館のホームページによると、金曜日は設備点検のため二階が閉鎖されるそうです。一階の席は午後六時まで使えます。また、予約した本は金曜日より前に受け取るようにとのことです。金曜日に勉強したい人は、早めに一階の席を確保したほうがいいと思います。",
+    "tip": {
+      "en": "Use によると / そうです for sourced facts and と思います for your own advice.",
+      "ko": "출처 사실에는 によると・そうです, 개인 조언에는 と思います를 쓰세요.",
+      "de": "によると / そうです für Quellenangaben, と思います für eigenen Rat."
+    },
+    "criteria": [
+      {
+        "en": "Source explicitly named",
+        "ko": "출처 명시",
+        "de": "Quelle ausdrücklich genannt"
+      },
+      {
+        "en": "All three notice facts",
+        "ko": "공지 세 사실",
+        "de": "Alle drei Mitteilungsfakten"
+      },
+      {
+        "en": "Personal suggestion distinguished",
+        "ko": "개인 권고 구분",
+        "de": "Eigener Vorschlag getrennt"
+      },
+      {
+        "en": "No invented restrictions",
+        "ko": "없는 제한 추가 금지",
+        "de": "Keine erfundenen Einschränkungen"
+      }
+    ]
+  },
+  {
+    "id": "forge-r114-011",
+    "targetId": "G198",
+    "mode": "write",
+    "extended": true,
+    "title": {
+      "en": "Compare two commuting options",
+      "ko": "통근 방법 비교",
+      "de": "Zwei Pendeloptionen vergleichen"
+    },
+    "prompt": {
+      "en": "Write a short comparison: cycling takes 25 minutes and is cheap but weather dependent; the train takes 35 minutes and costs money but lets you read. State which is better for a rainy day and why.",
+      "ko": "자전거 25분·저렴하지만 날씨 의존, 전철 35분·비용 있지만 독서 가능. 비 오는 날 어느 쪽이 나은지 이유와 함께 비교하세요.",
+      "de": "Vergleiche Rad: 25 Minuten, günstig, wetterabhängig; Zug: 35 Minuten, kostet, Lesen möglich. Wähle für Regen und begründe."
+    },
+    "model": "自転車で通勤すると二十五分で着き、交通費もかかりません。一方で、天気が悪い日は走りにくくなります。電車は三十五分かかり、運賃も必要ですが、移動中に本を読めるという利点があります。雨の日には、多少時間がかかっても電車のほうが安心だと思います。",
+    "tip": {
+      "en": "Use 一方で to compare trade-offs, then tie the recommendation to the specified condition.",
+      "ko": "一方で로 장단점을 비교하고 권고를 주어진 조건에 연결하세요.",
+      "de": "一方で für Abwägung; Empfehlung an die Bedingung knüpfen."
+    },
+    "criteria": [
+      {
+        "en": "Time and cost for both",
+        "ko": "두 방법 시간·비용",
+        "de": "Zeit und Kosten beider Wege"
+      },
+      {
+        "en": "One trade-off each",
+        "ko": "각각 장단점",
+        "de": "Je ein Vor- und Nachteil"
+      },
+      {
+        "en": "Rain-specific recommendation",
+        "ko": "우천 조건 권고",
+        "de": "Empfehlung bei Regen"
+      },
+      {
+        "en": "Coherent contrast",
+        "ko": "일관된 대조",
+        "de": "Schlüssiger Gegensatz"
+      }
+    ]
+  },
+  {
+    "id": "forge-r114-012",
+    "targetId": "G193",
+    "mode": "write",
+    "extended": true,
+    "title": {
+      "en": "Relay a room change",
+      "ko": "강의실 변경 전달",
+      "de": "Raumänderung weitergeben"
+    },
+    "prompt": {
+      "en": "Draft a clear announcement from a fictional email: Wednesday’s workshop moves from room 201 to room 305 because of maintenance, same start time 14:00. Attendees should bring a laptop; you will wait at the entrance until 13:55. Separate confirmed information and your own action.",
+      "ko": "가상 이메일 내용을 공지하세요. 수요일 워크숍은 점검 때문에 201호에서 305호로 변경, 14시 시작 동일, 노트북 지참. 본인은 13:55까지 입구에서 기다림. 확인 정보와 본인 행동을 구분하세요.",
+      "de": "Formuliere fiktive E-Mail weiter: Mittwoch Workshop wegen Wartung von 201 nach 305, Beginn weiter 14 Uhr, Laptop mitbringen; du wartest bis 13:55 am Eingang. Bestätigte Fakten und eigene Handlung trennen."
+    },
+    "model": "事務局からのメールによると、水曜日のワークショップは設備点検のため、二〇一号室から三〇五号室に変更されたとのことです。開始時刻は午後二時のままです。参加者はノートパソコンを持参してください。私は午後一時五十五分まで入口で待っていますので、場所が分からない方は声をかけてください。",
+    "tip": {
+      "en": "Use とのことです for reported changes; avoid confusing the old and new room numbers.",
+      "ko": "전달받은 변경에 とのことです를 쓰고 이전과 새 강의실을 구별하세요.",
+      "de": "とのことです für gemeldete Änderung; alte und neue Räume nicht verwechseln."
+    },
+    "criteria": [
+      {
+        "en": "Day, old and new rooms",
+        "ko": "요일·이전·새 방",
+        "de": "Tag, alter und neuer Raum"
+      },
+      {
+        "en": "Same start and laptop",
+        "ko": "시작 동일·노트북",
+        "de": "Gleicher Beginn und Laptop"
+      },
+      {
+        "en": "Your own entrance plan",
+        "ko": "입구에서 본인 계획",
+        "de": "Eigener Eingangsplan"
+      },
+      {
+        "en": "Source-appropriate register",
+        "ko": "출처에 맞는 말투",
+        "de": "Quellengerechtes Register"
+      }
+    ]
+  },
+  {
+    "id": "forge-r114-013",
+    "targetId": "G242",
+    "mode": "write",
+    "extended": true,
+    "title": {
+      "en": "A mixed service review",
+      "ko": "복합적인 서비스 평가",
+      "de": "Differenzierte Dienstbewertung"
+    },
+    "prompt": {
+      "en": "Write two short paragraphs about a co-working space: quiet rooms and good Wi-Fi are benefits, but seats are rarely available after 18:00, and the monthly tariff rises next month. Recommend it for daytime users but qualify advice for evening users.",
+      "ko": "코워킹 공간을 두 단락으로 평가하세요. 조용한 방과 Wi-Fi 장점, 18시 이후 자리 부족과 내달 요금 인상. 주간 이용자 추천, 야간 이용자에 유보.",
+      "de": "Schreibe zwei kurze Absätze über Coworking: ruhige Räume und WLAN, aber ab 18 Uhr selten Plätze, Tarif steigt nächsten Monat. Empfehlung tagsüber, Einschränkung abends."
+    },
+    "model": "このコワーキングスペースは部屋が静かで、通信環境も安定しています。集中して作業したい人にとって、日中は使いやすい施設だと思います。\n\n設備は充実しているものの、午後六時以降は空席がほとんどなく、来月から月額料金も値上がりします。日中に利用できる人には勧められますが、夜間を中心に使う人は、契約前に利用状況と料金を確認したほうがよいでしょう。",
+    "tip": {
+      "en": "Use ものの for a concession, and specify which user benefits instead of generalizing.",
+      "ko": "ものの로 양보하고 누구에게 적합한지 구체화하세요.",
+      "de": "ものの für Einräumung; konkretisieren, für wen das Angebot passt."
+    },
+    "criteria": [
+      {
+        "en": "Two benefits and two constraints",
+        "ko": "장점 두 가지와 제약 두 가지",
+        "de": "Zwei Vorteile und zwei Einschränkungen"
+      },
+      {
+        "en": "Concession with ものの",
+        "ko": "ものの 양보 표현",
+        "de": "Einräumung mit ものの"
+      },
+      {
+        "en": "Recommendation for daytime",
+        "ko": "주간 이용자 추천",
+        "de": "Empfehlung für tagsüber"
+      },
+      {
+        "en": "Qualified evening advice",
+        "ko": "야간 이용자 유보",
+        "de": "Eingeschränkter Rat für abends"
+      }
+    ]
+  },
+  {
+    "id": "forge-r114-014",
+    "targetId": "G276",
+    "mode": "write",
+    "extended": true,
+    "title": {
+      "en": "Propose a workshop improvement",
+      "ko": "워크숍 개선안",
+      "de": "Workshop-Verbesserung vorschlagen"
+    },
+    "prompt": {
+      "en": "Write a proposal using fictional feedback from 30 participants: 20 asked for more exercises, 6 wanted a shorter presentation, 4 preferred no change. Propose one practical change and how to check its effect without claiming everyone agreed.",
+      "ko": "가상 응답 30명 중 연습 확대 20, 발표 단축 6, 현상 유지 4. 모두 동의했다고 단정하지 말고 개선안과 효과 확인법을 쓰세요.",
+      "de": "Schreibe einen Vorschlag anhand fiktiver 30 Antworten: 20 mehr Übungen, 6 kürzere Präsentation, 4 keine Änderung. Maßnahme und Wirkungskontrolle, ohne Konsens zu behaupten."
+    },
+    "model": "三十人の参加者から回答を得ました。そのうち二十人は練習時間の拡充を希望し、六人は説明時間の短縮を求めました。一方、四人は現状維持を希望しています。\n\nこの結果を踏まえて、次回は説明を10分短縮し、その時間をペア練習に充てることを提案します。全員が変更を望んでいるわけではないため、終了後に理解度と満足度を確認し、以降の構成を判断したいと考えます。",
+    "tip": {
+      "en": "Use を踏まえて and distinguish observed counts from a proposed action; avoid overstating sample evidence.",
+      "ko": "を踏まえて를 쓰고 관찰 수치와 제안 행동을 구분하며 표본을 과장하지 마세요.",
+      "de": "を踏まえて nutzen; beobachtete Zahlen und vorgeschlagene Handlung trennen."
+    },
+    "criteria": [
+      {
+        "en": "Accurate 20/6/4 counts",
+        "ko": "20/6/4 정확한 수치",
+        "de": "Korrekte Zahlen 20/6/4"
+      },
+      {
+        "en": "Concrete change",
+        "ko": "구체적 변화",
+        "de": "Konkrete Änderung"
+      },
+      {
+        "en": "No false unanimity",
+        "ko": "전원 동의 과장 금지",
+        "de": "Keine falsche Einstimmigkeit"
+      },
+      {
+        "en": "Evaluation plan",
+        "ko": "효과 평가 계획",
+        "de": "Evaluationsplan"
+      }
+    ]
+  },
+  {
+    "id": "forge-r114-015",
+    "targetId": "G301",
+    "mode": "write",
+    "extended": true,
+    "title": {
+      "en": "Summarize survey limitations",
+      "ko": "설문 한계 요약",
+      "de": "Umfragegrenzen zusammenfassen"
+    },
+    "prompt": {
+      "en": "Write a formal research memo: 40 volunteers reported better task completion after a new tool; there was no control group, only one week of observation. Distinguish observation from causality and propose a next study.",
+      "ko": "가상 연구 메모: 도구 도입 후 자원자 40명이 과제 완료 향상을 보고, 대조군 없음, 한 주 관찰. 관찰과 인과를 구분하고 후속 연구 제안.",
+      "de": "Formuliere Forschungsnotiz: 40 Freiwillige berichteten bessere Aufgabenerledigung nach neuem Tool; keine Kontrollgruppe, eine Woche. Beobachtung und Kausalität trennen; Folgestudie vorschlagen."
+    },
+    "model": "四十人の希望者を対象とした調査に基づくと、新しいツールを利用した後、課題をより完了しやすくなったとの自己申告が得られた。ただし、対照群を設けておらず、観察期間も一週間に限られる。そのため、この結果からツールの効果を因果的に判断することはできない。\n\n今後は参加者を幅広く募り、比較可能な群を設けた上で、より長期間にわたって実際の課題完了率と自己申告を別々に測定する必要がある。",
+    "tip": {
+      "en": "Use に基づく and formal である-style consistency, preserving the difference between self-report and observed measurement.",
+      "ko": "に基づく와 보고체 일관성을 유지하며 자기 보고와 실제 측정을 구분하세요.",
+      "de": "に基づく und einheitlichen formalen Stil nutzen; Selbstbericht und Messung unterscheiden."
+    },
+    "criteria": [
+      {
+        "en": "Sample and self-report accurately described",
+        "ko": "표본과 자기 보고 정확히 설명",
+        "de": "Stichprobe und Selbstbericht korrekt"
+      },
+      {
+        "en": "Two limitations",
+        "ko": "한계 두 가지",
+        "de": "Zwei Grenzen"
+      },
+      {
+        "en": "No causal overclaim",
+        "ko": "인과 과장 없음",
+        "de": "Keine Kausalitätsübertreibung"
+      },
+      {
+        "en": "Concrete follow-up design",
+        "ko": "구체적 후속 연구 설계",
+        "de": "Konkretes Folgedesign"
+      }
+    ]
+  },
+  {
+    "id": "forge-r114-016",
+    "targetId": "G308",
+    "mode": "write",
+    "extended": true,
+    "title": {
+      "en": "Provide an incident update",
+      "ko": "장애 경과 안내",
+      "de": "Störungsupdate verfassen"
+    },
+    "prompt": {
+      "en": "Write a formal customer update about a fictional booking delay: service resumed 10:20 after 20 minutes, no duplicate charges confirmed, investigation ongoing. State what is known, what remains unknown and promise an update when findings are available.",
+      "ko": "가상 예약 지연 고객 공지: 20분 뒤 10:20 복구, 중복 결제 확인 안 됨, 조사 중. 확인·미확인 사항과 결과 후속 안내를 쓰세요.",
+      "de": "Formuliere Kundenmitteilung zur fiktiven Buchungsstörung: um 10:20 nach 20 Min. wieder da, keine Doppelbelastung festgestellt, Untersuchung läuft. Bekanntes, Unbekanntes und nächste Meldung."
+    },
+    "model": "本日、予約画面の表示が約二十分間遅延しておりましたが、午前十時二十分にサービスを再開いたしました。現時点で決済の重複は確認されておりません。ご利用の皆様にはご不便をおかけし、申し訳ございません。\n\n現在、障害の原因および影響範囲を調査しております。詳細が判明次第、改めてご案内いたします。異常な決済がございましたら、予約番号を添えて窓口にお問い合わせください。",
+    "tip": {
+      "en": "Use 次第 for a conditional future update; say not confirmed rather than asserting zero harm.",
+      "ko": "次第로 후속 안내 조건을 표현하고 피해 0을 단정하지 말고 확인되지 않았다고 쓰세요.",
+      "de": "次第 für bedingte Rückmeldung; „nicht festgestellt“ statt keinerlei Schaden behaupten."
+    },
+    "criteria": [
+      {
+        "en": "Restoration time/duration",
+        "ko": "복구 시각·기간",
+        "de": "Wiederherstellung und Dauer"
+      },
+      {
+        "en": "No confirmed duplicate charges",
+        "ko": "중복 결제 미확인",
+        "de": "Keine festgestellte Doppelbelastung"
+      },
+      {
+        "en": "Unknown cause and impact",
+        "ko": "원인·영향 미확정",
+        "de": "Ungeklärte Ursache und Umfang"
+      },
+      {
+        "en": "Next update and courteous tone",
+        "ko": "후속 안내와 정중한 표현",
+        "de": "Nächste Meldung und höflicher Ton"
+      }
+    ]
+  },
+  {
+    "id": "forge-r114-017",
+    "targetId": "G366",
+    "mode": "write",
+    "extended": true,
+    "title": {
+      "en": "Assess a scholarship proposal",
+      "ko": "장학금 제안 평가",
+      "de": "Stipendienvorschlag beurteilen"
+    },
+    "prompt": {
+      "en": "Write a reasoned policy paragraph evaluating a scholarship proposal: 100 awards are available, current criteria are grades alone, proposal adds financial need. Explain the benefit and concern about transparent verification, then suggest a conditional design.",
+      "ko": "장학금 100개, 현 기준 성적만, 제안은 경제적 필요 추가. 장점과 투명한 확인 우려를 설명하고 조건부 설계를 제시하는 정책 문단을 쓰세요.",
+      "de": "Bewerte Stipendienvorschlag: 100 Plätze, bisher nur Noten, Bedürftigkeit soll hinzukommen. Vorteil, transparente Prüfung und bedingten Entwurf darlegen."
+    },
+    "model": "学業成績だけを基準とする現行制度に対し、経済的困難を考慮するという提案には意義がある。百件という限られた採用枠を、学習継続の必要性に照らして配分することが可能になるからである。ただし、困窮度の判断が不透明であれば、選考への信頼を損ねかねない。\n\nそのため、成績と経済状況の評価基準を事前に公表し、必要最小限の資料で確認できる手続きを整えるべきである。採用後も制度の目的に照らして結果を検証することが望ましい。",
+    "tip": {
+      "en": "Use に照らして with an explicit standard; keep benefit, concern, and conditional recommendation distinct.",
+      "ko": "に照らして를 명확한 기준과 함께 사용하고 이점·우려·조건부 제안을 구분하세요.",
+      "de": "に照らして mit einem expliziten Maßstab; Nutzen, Bedenken und Empfehlung trennen."
+    },
+    "criteria": [
+      {
+        "en": "Accurate limited award context",
+        "ko": "100개 제한 반영",
+        "de": "Begrenzte Zahl korrekt"
+      },
+      {
+        "en": "Benefit of need criterion",
+        "ko": "경제적 필요 기준 장점",
+        "de": "Vorteil Bedürftigkeit"
+      },
+      {
+        "en": "Verification and trust concern",
+        "ko": "확인과 신뢰 우려",
+        "de": "Prüfung und Vertrauen"
+      },
+      {
+        "en": "Transparent conditional mechanism",
+        "ko": "투명한 조건부 절차",
+        "de": "Transparenter bedingter Mechanismus"
+      }
+    ]
+  },
+  {
+    "id": "forge-r114-018",
+    "targetId": "G377",
+    "mode": "write",
+    "extended": true,
+    "title": {
+      "en": "Critically interpret a headline",
+      "ko": "뉴스 헤드라인 비판적 해석",
+      "de": "Schlagzeile kritisch einordnen"
+    },
+    "prompt": {
+      "en": "Write a formal critique of fictional headline “New park doubles neighborhood well-being.” The underlying survey compared satisfaction of 20 residents before/after opening; no long-term data. Clarify what can and cannot be inferred and propose more precise wording.",
+      "ko": "가상 헤드라인 “새 공원이 주민 행복을 두 배로”. 실제는 개장 전후 주민 20명 만족도 조사, 장기 데이터 없음. 추론 가능·불가능을 구분하고 정확한 제목을 제안하세요.",
+      "de": "Kritisiere fiktive Schlagzeile „Neuer Park verdoppelt Wohlbefinden“. Tatsächlich Zufriedenheitsbefragung von 20 Bewohnern vor/nach Eröffnung; keine Langzeitdaten. Zulässige Schlüsse und präzisere Überschrift."
+    },
+    "model": "「新しい公園が地域の幸福度を二倍にした」という見出しは、調査の内容を過度に一般化している。開園前後に二十人の住民の満足度を比較したに過ぎず、幸福度全般を測定したわけではない。また、長期的な変化や公園以外の要因を検討したデータもない。\n\nしたがって、満足度に変化が見られた可能性は論じられるが、公園の因果的効果や持続性までは判断できない。「開園前後の住民満足度を調査、二十人の回答を比較」といった見出しがより妥当である。",
+    "tip": {
+      "en": "Use に過ぎない to limit the evidence, not to dismiss the whole finding. Do not invent the degree of satisfaction change.",
+      "ko": "に過ぎない로 근거 범위를 제한하되 결과 전체를 무시하지 마세요. 만족도 변화 정도를 지어내지 마세요.",
+      "de": "に過ぎない grenzt Evidenz ein, statt Ergebnis abzutun; keine Änderungsgröße erfinden."
+    },
+    "criteria": [
+      {
+        "en": "Identifies actual measured variable",
+        "ko": "실제 측정 변수 식별",
+        "de": "Tatsächliche Messgröße benannt"
+      },
+      {
+        "en": "Limited sample and no long-term data",
+        "ko": "표본 제한과 장기 데이터 없음",
+        "de": "Begrenzte Stichprobe, keine Langzeitdaten"
+      },
+      {
+        "en": "Separates causality from description",
+        "ko": "인과와 기술 구분",
+        "de": "Kausalität und Beschreibung getrennt"
+      },
+      {
+        "en": "Accurate alternative headline",
+        "ko": "정확한 대체 제목",
+        "de": "Präzisere Überschrift"
+      }
+    ]
+  },
+  {
+    "id": "forge-r114-019",
+    "targetId": "G381",
+    "mode": "write",
+    "extended": true,
+    "title": {
+      "en": "Evaluate a library access policy",
+      "ko": "도서관 접근 정책 평가",
+      "de": "Bibliothekszugang bewerten"
+    },
+    "prompt": {
+      "en": "Write 2–3 paragraphs in formal style. A fictional library can afford either full evening opening for two days or partial opening for four days; workers and students have different schedules. Propose a reversible pilot, the criteria for evaluation and a fairness safeguard.",
+      "ko": "격식체 두세 단락: 가상 도서관은 이틀 전체 야간 개관 또는 나흘 일부 개관 가능, 직장인·학생 일정 다름. 되돌릴 수 있는 시범안, 평가 기준, 공정성 대책을 제시하세요.",
+      "de": "Schreibe 2–3 formale Absätze: Bibliothek kann zwei volle Abende oder vier verkürzte Abende finanzieren; Beschäftigte und Studierende haben unterschiedliche Termine. Reversibler Pilot, Kriterien, Fairnessmaßnahme."
+    },
+    "model": "利用者の生活時間が一様ではないことに鑑み、夜間開館の方針は総開館時間だけで判断すべきではない。二日間の長時間開館は遅い時間帯まで利用できる反面、曜日が限られる。四日間の短時間開館は利用機会を分散できるが、仕事が遅く終わる人には十分でない可能性がある。\n\nまず期間を区切った試験運用を行い、時間帯別の利用者数、利用できなかった人の事情、追加費用を比較することを提案する。変更前に代替の学習場所を案内し、特定の層に負担が偏らないかを確認する。結果を公表し、必要に応じて方針を修正することが望ましい。",
+    "tip": {
+      "en": "Use に鑑み to ground a considered judgment. Make the pilot reversible and distinguish attendance counts from access barriers.",
+      "ko": "に鑑み로 숙고한 판단의 근거를 제시하세요. 시범안을 수정 가능하게 하고 방문자 수와 접근 장벽을 구분하세요.",
+      "de": "に鑑み begründet abgewogenes Urteil; Pilot reversibel halten, Besuche und Zugangshürden unterscheiden."
+    },
+    "criteria": [
+      {
+        "en": "Both scheduling trade-offs",
+        "ko": "두 일정 장단점",
+        "de": "Beide Zeitmodelle abgewogen"
+      },
+      {
+        "en": "Reversible trial with scope",
+        "ko": "범위 있는 가역 시범",
+        "de": "Reversibler begrenzter Versuch"
+      },
+      {
+        "en": "Cost/access/usage criteria",
+        "ko": "비용·접근·이용 기준",
+        "de": "Kosten-, Zugangs-, Nutzungskriterien"
+      },
+      {
+        "en": "Fairness safeguard and revision",
+        "ko": "공정성 대책과 수정",
+        "de": "Fairnessmaßnahme und Revision"
+      }
+    ]
+  },
+  {
+    "id": "forge-r114-020",
+    "targetId": "G413",
+    "mode": "write",
+    "extended": true,
+    "title": {
+      "en": "Synthesize conflicting stakeholder views",
+      "ko": "이해관계자 의견 종합",
+      "de": "Gegensätzliche Interessen zusammenführen"
+    },
+    "prompt": {
+      "en": "Write a neutral briefing of a fictional pedestrian-zone debate: residents want less traffic noise, small retailers need morning deliveries, disability advocates need accessible drop-off. State shared objective, remaining disagreement, realistic options and next verification step, without claiming agreement on a final plan.",
+      "ko": "가상 보행 구역 논의를 중립적으로 종합: 주민 소음 감소, 소상공인 오전 배송, 장애인 단체 접근 가능한 승하차 필요. 공통 목표·미해결 쟁점·현실적 대안·다음 확인을 제시하고 최종 합의 단정 금지.",
+      "de": "Neutrales Briefing: Anwohner wollen weniger Lärm, Händler Morgenlieferungen, Behindertenvertretung barrierefreien Ausstieg. Gemeinsames Ziel, offene Konflikte, Optionen, nächster Prüfschritt; keine endgültige Einigung behaupten."
+    },
+    "model": "議論を要約すると、安心して利用できる中心街を目指す点では各関係者の目的は重なっている。住民は交通騒音の低減を求め、小規模店舗は午前中の配送を確保したいと考えている。障害者団体は、移動に制約のある人が利用できる乗降場所の必要性を指摘している。\n\n現時点で一致していないのは、車両の進入をどの時間帯・条件で認めるかという点である。時間指定配送、許可制の乗降場所、試験的な規制区間などが選択肢となり得る。まず歩行者と車両の動線を現地で確認し、アクセスと騒音への影響を測定する必要がある。最終案については、その結果を踏まえた協議が求められる。",
+    "tip": {
+      "en": "Use を要約すると and neutral attribution. State the unresolved decision explicitly; do not convert proposals into commitments.",
+      "ko": "を要約すると와 중립적 출처 표시를 쓰세요. 미결정을 명시하고 제안을 확정 약속으로 바꾸지 마세요.",
+      "de": "を要約すると und neutrale Zuordnung nutzen; offene Entscheidung ausdrücklich benennen, Vorschläge nicht als Zusagen darstellen."
+    },
+    "criteria": [
+      {
+        "en": "All three perspectives preserved",
+        "ko": "세 관점 모두 보존",
+        "de": "Alle drei Perspektiven erhalten"
+      },
+      {
+        "en": "Common objective and actual disagreement",
+        "ko": "공통 목표와 실제 갈등",
+        "de": "Gemeinsames Ziel und tatsächlicher Konflikt"
+      },
+      {
+        "en": "Feasible options, not final agreement",
+        "ko": "가능 대안, 최종 합의 아님",
+        "de": "Mögliche Optionen, keine Einigung"
+      },
+      {
+        "en": "Evidence-based next step",
+        "ko": "근거 기반 다음 단계",
+        "de": "Evidenzbasierter nächster Schritt"
+      }
+    ]
+  }
+]
