@@ -55,7 +55,8 @@ export function SentenceForge({ appState, lang, level, onRecord, onSave, onClear
   const history = appState.practiceHistory ?? [];
   const recordedIds = new Set(history.filter(h => h.itemId && BY_ID.has(h.itemId) && !h.outcomes?.skipped).map(h=>h.itemId));
   const studied = scoped.filter(i=>recordedIds.has(i.id)).length;
-  const writing = scoped.filter(i=>i.mode==='write');
+  const requested=writingData.find(i=>i.id===new URLSearchParams(location.search).get('forgeItem'));
+  const writing = scoped.filter(i=>i.mode==='write').sort((a,b)=>Number(b.id===requested?.id)-Number(a.id===requested?.id));
   const modeName = (mode: Mode) => mode === 'build' ? l('Build a sentence','문장 조립','Satzbau') : mode === 'rewrite' ? l('Change the form','문장 변환','Umformen') : mode==='write' ? l('Real-world writing','실전 작문','Alltagsschreiben') : l('Respond yourself','직접 답하기','Selbst antworten');
 
   useEffect(() => {
@@ -128,7 +129,7 @@ export function SentenceForge({ appState, lang, level, onRecord, onSave, onClear
       <div className="grid sm:grid-cols-2 gap-2">
         {(['mixed','build','rewrite','respond','write'] as const).map(m=><button key={m} type="button" aria-pressed={filter===m} onClick={()=>setFilter(m)} className={button+' justify-between'} style={filter===m?strong:neutral}>{m==='mixed'?l('Mixed challenge','혼합 도전','Gemischtes Training'):modeName(m)}<span>{scoped.filter(i=>m==='mixed'?i.mode!=='write':i.mode===m).length}</span></button>)}
       </div>
-      {filter==='write' && <div className="grid gap-2" data-testid="writing-r91-catalog">{writing.map(i=><button key={i.id} type="button" onClick={()=>start([i.id])} className="rounded-xl border p-3 text-left flex items-center justify-between gap-3" style={neutral}><span><span className="block text-base font-semibold">{i.title?.[lang]}</span><span className="block text-sm mt-1" style={{color:'var(--muted)'}}>{recordedIds.has(i.id)?l('Practiced recently','최근 연습함','Kürzlich geübt'):l('Not practiced recently','최근 연습 기록 없음','Nicht kürzlich geübt')}</span></span><ArrowRight size={18}/></button>)}</div>}
+      {filter==='write' && <div className="grid gap-2" data-testid="writing-r91-catalog">{writing.map(i=><button key={i.id} type="button" onClick={()=>start([i.id])} className="rounded-xl border p-3 text-left flex items-center justify-between gap-3" style={neutral}><span><span className="block text-base font-semibold">{i.title?.[lang]}{i.id===requested?.id?' · '+l('Recommended','추천','Empfohlen'):''}</span><span className="block text-sm mt-1" style={{color:'var(--muted)'}}>{recordedIds.has(i.id)?l('Practiced recently','최근 연습함','Kürzlich geübt'):l('Not practiced recently','최근 연습 기록 없음','Nicht kürzlich geübt')}</span></span><ArrowRight size={18}/></button>)}</div>}
       <button type="button" onClick={()=>start(candidates.map(i=>i.id))} disabled={!candidates.length} className={button} style={strong}>{filter==='write'?l('Practice all three','세 문항 모두 연습','Alle drei üben'):l('Start challenge','도전 시작','Training starten')} <ArrowRight size={16}/></button>
       <p className="text-xs" style={{color:'var(--muted)'}}>{l('Practice is saved separately from spaced repetition and assessments.','복습 일정이나 평가와 별도로 연습이 저장됩니다.','Übungen werden getrennt von Wiederholungsplänen und Prüfungen gespeichert.')}</p>
     </section>;

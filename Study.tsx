@@ -1,3 +1,4 @@
+import { PracticeRecommendations } from './PracticeRecommendations';
 import { WeaknessRecommendations } from "./WeaknessRecommendations";
 import { CurriculumCatalog } from "./CurriculumCatalog";
 import { ProgressInsights, ProgressPreview } from "./ProgressInsights";
@@ -747,7 +748,7 @@ export function CompassPage({ page }: { page: string }) {
       )}
       {page === "learn" && (
         <>
-          {data&&<><PathwaySettings report={data} lang={lang}/><WeaknessRecommendations items={data.path.recovery.recommendations} lang={lang} completedToday={data.path.recovery.recoveredToday}/></>}
+          {data&&<><PathwaySettings report={data} lang={lang}/><WeaknessRecommendations items={data.path.recovery.recommendations} lang={lang} completedToday={data.path.recovery.recoveredToday}/><PracticeRecommendations items={data.path.practice} lang={lang}/></>}
           {data?.path.next && <section className="r74-lesson-intro mb-5"><h2>{l(pathNames[data.path.next.kind])}{data.path.next.level?" · "+data.path.next.level:""}</h2><button className="journey-main-action" type="button" onClick={()=>go(data.path.next!.href)}>{l("Continue next activity|다음 활동 계속|Nächste Aktivität")}<ArrowRight size={16}/></button></section>}
           {resumes.length>0&&<><h2>{l("Unfinished sessions|중단된 학습|Offene Sitzungen")}</h2><Tiles list={resumes}/></>}
           {data?<CurriculumCatalog path={data.path} lang={lang}/>:<><p role="status">{l("Checking progress…|진도 확인 중…|Fortschritt wird geladen…")}</p><Tiles list={learn}/></>}
@@ -769,6 +770,7 @@ export function CompassPage({ page }: { page: string }) {
       {page === "practice" && (
         <>
           <section className="r74-lesson-intro mb-5"><p className="journey-kicker">{l("ACTIVE PRACTICE|능동 연습|AKTIVES TRAINING")}</p><h2>{l("Practice Sprint|집중 연습|Übungssprint")}</h2><p>{l("Mix active recall, context reconstruction and listening in a short native practice session. Review dates stay unchanged.|짧은 세션에서 회상·문맥·듣기를 연습하세요. 복습 일정은 바뀌지 않습니다.|Kurze Übungen mit Abruf, Kontext und Hörtraining. Wiederholungsdaten bleiben unverändert.")}</p><button type="button" className="journey-main-action mt-4" onClick={()=>go(K+"practice&tab=sprint")}>{l("Choose a challenge|연습 방식 선택|Übung wählen")}<ArrowRight size={17}/></button></section>
+          {data&&<PracticeRecommendations items={data.path.practice} lang={lang}/>}
           <h2>{l("Try something different|다양한 연습|Abwechslungsreich üben")}</h2>
           <Tiles list={[
             ["文","Sentence Forge|문장 제작소|Satzwerkstatt","60 grammar challenges · build, rewrite, respond|60문항 · 조립·변환·응답|60 Aufgaben · Satzbau, Umformung, Antwort",B+"practice&tab=forge"],
@@ -802,7 +804,7 @@ export function CompassPage({ page }: { page: string }) {
           <Tiles list={settings.slice(0, 3)} />
           <h2>{l("Progress|진도|Fortschritt")}</h2>
           <Tiles list={[["歩","Progress & goals|진도와 목표|Fortschritt & Ziele","All academies · study history|전체 아카데미 · 학습 기록|Alle Akademien · Lernverlauf","/?view=progress"],...settings.slice(3)]} />
-          <p className="jp-status">C05.1 R93 · {l("Release candidate|출시 후보|Freigabekandidat")}</p>
+          <p className="jp-status">C05.1 R94 · {l("Release candidate|출시 후보|Freigabekandidat")}</p>
           <p className="jp-status">
             {installed && <CheckCircle2 size={16} />}
             {installed

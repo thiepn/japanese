@@ -95,8 +95,9 @@ function Rehearsal({contrast,response,lang,voice,onComplete,onNext}:{contrast?:C
 
 export function SpeakingStudio({appState,lang,level,onRecord}:Props){
  const l=(en:string,ko:string,de:string)=>t3(lang,en,ko,de);
- const [mode,setMode]=useState<'sounds'|'responses'>('sounds');
- const [selection,setSelection]=useState(0);
+ const [requested]=useState(()=>new URLSearchParams(location.search).get('speakingItem'));
+ const [mode,setMode]=useState<'sounds'|'responses'>(()=>RESPONSES.some(i=>i.id===requested&&i.level===level)?'responses':'sounds');
+ const [selection,setSelection]=useState(()=>{const rs=RESPONSES.filter(i=>i.level===level),r=rs.findIndex(i=>i.id===requested);return r>=0?r:Math.max(0,CONTRASTS.findIndex(i=>i.id===requested));});
  const [seed,setSeed]=useState(()=>createAttemptSeed('speaking-r92'));
  const items=mode==='sounds'?CONTRASTS:RESPONSES.filter(x=>x.level===level);
  const index=Math.min(selection,Math.max(0,items.length-1)),item=items[index];

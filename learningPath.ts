@@ -1,5 +1,7 @@
 import type { StudyGoals,StudyPathway } from "./studyInsights";
 import { adaptiveRecovery } from './adaptiveRecovery';
+import {practiceRecommendations} from './practicePlan';
+import {contextEvidence} from './contextualPracticeEvidence';
 import { normalizeListeningProgress } from './b/src/utils/listeningProgress';
 import index from "./path-index.generated.json";
 import { ALL_LEVELS, PROFICIENCY_BANDS, type PersistedAppState, type LevelId } from "./b/src/types/curriculum";
@@ -41,6 +43,7 @@ export function learningPath(t:Foundations,k:FullLearnerSnapshot,b:PersistedAppS
     if(!["correct","assisted","incorrect"].includes(x.outcome)||x.evidenceKind==="exposure")continue;
     add(x.testedAbility==="vocab-listening"?"listening":x.entityType==="kanji"?"kanji":"vocabulary",x.id,x.localDate);
   }
+  for(const e of contextEvidence(k.gameResults,now).values())add('vocabulary',e.id,e.last);
   for(const x of k.lessonProgress) if(x.status==="completed")add("vocabulary",x.lessonId,x.completedAt);
   for(const [id,x] of Object.entries(b.records))if(x.totalReviews>0)add("sentences",id,x.lastReviewedDate);
   for(const [id,x] of Object.entries(b.grammarRecords||{}))if(x.totalReviews>0)add("grammar",id,x.lastReviewedDate);
@@ -98,6 +101,7 @@ export function learningPath(t:Foundations,k:FullLearnerSnapshot,b:PersistedAppS
   // When there is no review or resume, prefer a field that hasn't been touched today;
   // ties use longest time since recorded practice, then rotate in a stable pedagogical order.
   const recovery=adaptiveRecovery(t,k,b,audio,now);
+  const practice=practiceRecommendations(t,k,b,audio,now,preferences);
   // Maintain coverage across untouched skills; among similarly neglected lanes
   // prefer areas with observed recent errors, without redefining mastery.
   const pressure=(kind:PathKind)=>Math.min(8,Math.max(0,...recovery.recommendations.filter(g=>g.kind===kind&&g.ready).map(g=>g.priority)));
@@ -143,5 +147,5 @@ export function learningPath(t:Foundations,k:FullLearnerSnapshot,b:PersistedAppS
     };
   });
   const catalog={bands:catalogBands,courses:catalogCourses,units:Object.fromEntries(sentenceGroups)};
-  return {lanes,next,recommendations,recovery,aligned,catalog,focus:focus.sentenceCourse,academyFocus:focus,eligible:eligible.length,practiced:eligible.filter(x=>x.today>0).length};
+  return {lanes,next,recommendations,recovery,practice,aligned,catalog,focus:focus.sentenceCourse,academyFocus:focus,eligible:eligible.length,practiced:eligible.filter(x=>x.today>0).length};
 }

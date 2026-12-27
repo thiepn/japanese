@@ -7,6 +7,7 @@ import type {CEFRLevel,UILanguage} from '../types/content';
 import type {GameResultRecord} from '../types/learner';
 import {AudioButton} from './AudioButton';
 import rawItems from '../data/contextR93.json';
+import {contextEvidence} from '../../../contextualPracticeEvidence';
 
 type L=Record<UILanguage,string>;
 type Item={id:string;level:CEFRLevel;kind:'cloze'|'meaning';lemma:string;reading:string;stem:string;options:L[];model:string;translation:L;explanation:L;lexemeId?:string;lexemeLevel?:CEFRLevel};
@@ -21,15 +22,12 @@ const active={background:'var(--appearance-accent)',borderColor:'var(--appearanc
 export function ContextVocabularyStudio(){
  const {preferences,gameResults,recordGameResult,ensureLevelLoaded,setInspectedWordId}=useKotoba();
  const lang=preferences.uiLanguage,l=(en:string,ko:string,de:string)=>lang==='ko'?ko:lang==='de'?de:en;
- const [level,setLevel]=useState<CEFRLevel>(preferences.selectedLevel),[mode,setMode]=useState<Mode>('mixed'),[length,setLength]=useState(5);
+ const [requested]=useState(()=>byId.get(new URLSearchParams(location.search).get('contextItem')||''));
+ const [level,setLevel]=useState<CEFRLevel>(requested?.level||preferences.selectedLevel),[mode,setMode]=useState<Mode>('mixed'),[length,setLength]=useState(5);
  const [round,setRound]=useState<Round|null>(null),[finished,setFinished]=useState(false),[saving,setSaving]=useState(false),[error,setError]=useState(''),[inspecting,setInspecting]=useState(false);
  const saveLock=useRef(false),pickingLock=useRef(false),startLock=useRef(false);
  const recent=useMemo(()=>{
-  const latest=new Map<string,boolean>();
-  for(const r of [...gameResults].filter(r=>r.gameId==='context-puzzle'&&Array.isArray(r.contextItemResults)).sort((a,b)=>a.timestamp.localeCompare(b.timestamp))){
-   for(const a of r.contextItemResults??[])if(a&&byId.has(a.itemId)&&typeof a.correct==='boolean')latest.set(a.itemId,a.correct);
-  }
-  return latest;
+  return new Map([...contextEvidence(gameResults)].map(([id,e])=>[id,e.correct]));
  },[gameResults]);
  const scoped=ITEMS.filter(i=>i.level===level&&(mode==='mixed'||i.kind===mode));
  const missed=scoped.filter(i=>recent.get(i.id)===false);
@@ -103,6 +101,7 @@ export function ContextVocabularyStudio(){
  return <section className={box} style={card} data-testid="context-r93-studio">
   <h2 className="text-2xl font-bold">{l('Contextual vocabulary','문맥 어휘 연습','Wortschatz im Kontext')}</h2>
   <p className="text-sm">{l('50 original questions, ten per level. Choose words in complete sentences and distinguish different meanings of familiar words. Review schedules stay unchanged.','레벨마다 10개씩 새로운 50문항입니다. 완전한 문장에 알맞은 어휘를 고르고 친숙한 어휘의 다양한 뜻을 구별하세요. 복습 일정은 바뀌지 않습니다.','50 eigenständige Aufgaben, zehn pro Niveau. Wähle passende Wörter in ganzen Sätzen und unterscheide Bedeutungen vertrauter Wörter. Wiederholungspläne bleiben unverändert.')}</p>
+  {requested&&level===requested.level&&<div className="rounded-xl border p-3 flex flex-wrap gap-2 items-center justify-between" style={paper}><div><p className="text-sm font-semibold">{l('Recommended exact item','추천 문항','Empfohlene Einzelaufgabe')}</p><span className="text-sm">{requested.level} · {name(requested.kind)}</span></div><button className={btn} style={active} onClick={()=>start([requested])}>{l('Practice this item','해당 문항 연습','Aufgabe üben')}<ArrowRight size={16}/></button></div>}
   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3"><label className="text-sm font-semibold">{l('Level','레벨','Niveau')}<select className="w-full mt-1 min-h-11 rounded-xl border px-3" style={paper} value={level} onChange={e=>setLevel(e.target.value as CEFRLevel)}>{levels.map(x=><option key={x}>{x}</option>)}</select></label>
   <label className="text-sm font-semibold">{l('Question type','문항 유형','Aufgabentyp')}<select className="w-full mt-1 min-h-11 rounded-xl border px-3" style={paper} value={mode} onChange={e=>setMode(e.target.value as Mode)}>{(['mixed','cloze','meaning'] as Mode[]).map(x=><option key={x} value={x}>{name(x)}</option>)}</select></label>
   <label className="text-sm font-semibold">{l('Round size','문항 수','Rundengröße')}<select className="w-full mt-1 min-h-11 rounded-xl border px-3" style={paper} value={length} onChange={e=>setLength(Number(e.target.value))}>{[5,10].map(x=><option key={x}>{x}</option>)}</select></label></div>

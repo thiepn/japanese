@@ -146,7 +146,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
     initialAssessmentUnitId ? 'mixed' : initialTab
   );
   const [scopeLevel, setScopeLevel] = useState<LevelId>(
-    targetedPractice?.sentence.level || initialLevel ||
+    targetedPractice?.sentence.level || initialLevel || (ALL_LEVELS.find(l=>l===new URLSearchParams(location.search).get('level'))) ||
       appState.settings.academyFocus?.sentenceCourse ||
       appState.settings.selectedLevel ||
       'A1.1'

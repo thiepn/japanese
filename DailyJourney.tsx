@@ -7,6 +7,7 @@ import { daily } from "./daily";
 import type {PathLane} from "./learningPath";
 import {pathReasons} from './PathwaySettings';
 import "./journey.css";
+import {PracticeRecommendations} from './PracticeRecommendations';
 import {WeaknessRecommendations,recoveryEvidence,recoveryText} from "./WeaknessRecommendations";
 
 type Report=Awaited<ReturnType<NonNullable<Window["japaneseHost"]>["summary"]>>;
@@ -62,6 +63,7 @@ export function DailyJourney({report, lang, resumes, paths}:{
     <button type="button" className="journey-step" data-status={next?"ready":"done"} onClick={()=>go(next?.href??"/?view=learn")}><span className="journey-step-icon">{next?<BookOpen size={19}/>:<CheckCircle2 size={19}/>}</span><span><strong>{l(weakGroups.length?"4. Learn|4. 새로 학습|4. Lernen":"3. Learn|3. 새로 학습|3. Lernen")}</strong><small>{next?l(names[next.kind])+(next.level?" · "+next.level:""):l("Explore at your pace|자유로운 학습|Lerne in deinem Tempo")}</small></span><ChevronRight size={16}/></button>
   </div>
   <WeaknessRecommendations items={weakGroups} lang={lang} completedToday={report.path.recovery.recoveredToday}/>
+  <PracticeRecommendations items={report.path.practice} lang={lang}/>
   <div className="journey-evidence"><span><strong>{report.completedToday}</strong> {l("reviews recorded|기록된 복습|erfasste Wiederholungen")}</span><span><strong>{plan.overdue}</strong> {l("overdue|기한 초과|überfällig")}</span><span><strong>{plan.allowance}</strong> {l("suggested new items|권장 새 항목|empfohlene neue Einträge")}</span>{remaining===0&&<span className="journey-goal-hit">{l("Recorded time goal reached|기록 시간 목표 달성|Erfasstes Zeitziel erreicht")}</span>}</div>
  </section>;
 }
