@@ -1,86 +1,131 @@
-import React, {useEffect, useRef, useState} from 'react';
-import {Headphones, Volume2, Square} from 'lucide-react';
-import bank from '../data/listeningR71.json';
+import React, {useEffect,useRef,useState} from 'react';
+import {Headphones, Volume2, Square, RotateCcw, ChevronLeft, ChevronRight} from 'lucide-react';
+import data from '../data/listeningR71.json';
 import {ALL_LEVELS, LevelId, PracticeActivityRecord, UiLanguage} from '../types/curriculum';
 import {cancelSpeech, getAudioStatus, speakJapaneseSentence} from '../utils/audio';
 import {t3} from '../utils/i18n';
 import {permuteOptions, createAttemptSeed} from '../utils/optionPermutation';
 
-type Props={lang:UiLanguage; level:LevelId; rate:number; voice?:string; progress?:Record<string,{independentCorrect:boolean}>; onRecord?: (r:PracticeActivityRecord)=>void};
+type Localized=Record<UiLanguage,string>;
+type Skill='detail'|'main'|'intent'|'action';
+type ListeningItem={id:string;level:LevelId;title?:Localized;skill?:Skill;script:string;question:Localized;options:Record<UiLanguage,string[]>;correctIndex:number;explanation:Localized};
+const bank=data as ListeningItem[];
+const skillNames:Record<Skill,Localized>={
+  detail:{en:'Key detail',ko:'세부 정보',de:'Einzelinformation'},
+  main:{en:'Main idea',ko:'핵심 내용',de:'Kernaussage'},
+  intent:{en:'Speaker intention',ko:'화자 의도',de:'Absicht'},
+  action:{en:'Next action',ko:'다음 행동',de:'Nächste Handlung'}
+};
+type Props={lang:UiLanguage; level:LevelId; rate:number; voice?:string; progress?:Record<string,{independentCorrect:boolean;attempts?:number}>; onRecord?: (r:PracticeActivityRecord)=>void};
 export const ListeningLab:React.FC<Props> = ({lang,level,rate,voice,progress,onRecord}) => {
+  const l=(en:string,ko:string,de:string)=>t3(lang,en,ko,de);
   const [open,setOpen]=useState(()=>new URLSearchParams(location.search).get("lab")==="1");
-  const [course,setCourse]=useState<LevelId>(()=>(bank.find(x=>x.id===new URLSearchParams(location.search).get("listen"))?.level as LevelId)||level);
+  const [course,setCourse]=useState<LevelId>(()=>bank.find(x=>x.id===new URLSearchParams(location.search).get("listen"))?.level||level);
+  const firstUnfinished=(list:ListeningItem[])=>Math.max(0,list.findIndex(x=>!progress?.[x.id]?.independentCorrect));
   const [index,setIndex]=useState(()=>{
     const list=bank.filter(x=>x.level===course);
     const explicit=list.findIndex(x=>x.id===new URLSearchParams(location.search).get("listen"));
-    return explicit>=0?explicit:Math.max(0,list.findIndex(x=>!progress?.[x.id]?.independentCorrect));
+    return explicit>=0?explicit:firstUnfinished(list);
   });
   const [heard,setHeard]=useState(false);
   const [playing,setPlaying]=useState(false);
   const [revealed,setRevealed]=useState(false);
   const [picked,setPicked]=useState<number|null>(null);
+  const [assistedResult,setAssistedResult]=useState(false);
   const [notice,setNotice]=useState('');
   const [seed,setSeed]=useState(()=>createAttemptSeed('listening-lab'));
   const generation=useRef(0);
   const submitted=useRef(false);
   const started=useRef(false);
+  const modelSeen=useRef(new Set<string>());
   const timer=useRef<ReturnType<typeof setTimeout>|null>(null);
   const items=bank.filter(x=>x.level===course);
   const item=items[index%items.length];
+  const title=(x:ListeningItem,n:number)=>x.title?.[lang]||l('Situation '+(n+1),'상황 '+(n+1),'Situation '+(n+1));
+  const completed=items.filter(x=>progress?.[x.id]?.independentCorrect).length;
+  const totalCompleted=bank.filter(x=>progress?.[x.id]?.independentCorrect).length;
+  const nextUnfinished=Array.from({length:items.length-1},(_,i)=>(index+i+1)%items.length).find(i=>!progress?.[items[i].id]?.independentCorrect);
+  const repeat=modelSeen.current.has(item.id)&&!revealed&&picked===null;
   const stop=()=>{
     generation.current++;
-    if(timer.current!==null) clearTimeout(timer.current);
-    timer.current=null; started.current=false; cancelSpeech(); setPlaying(false);
+    if(timer.current!==null)clearTimeout(timer.current);
+    timer.current=null;started.current=false;cancelSpeech();setPlaying(false);
   };
   const reset=()=>{
-    stop(); setHeard(false); setRevealed(false); setPicked(null); setNotice('');
-    setSeed(createAttemptSeed('listening-lab')); submitted.current=false;
+    stop();setHeard(false);setRevealed(false);setPicked(null);setAssistedResult(false);setNotice('');
+    setSeed(createAttemptSeed('listening-lab'));submitted.current=false;
   };
-  useEffect(()=>()=>{generation.current++;if(timer.current!==null)clearTimeout(timer.current); if(started.current || timer.current!==null)cancelSpeech();},[]);
-  const play=(slow=false)=>{
-    stop(); setNotice(''); started.current=false;
-    if (!getAudioStatus(voice).hasJapaneseVoice) {setNotice(t3(lang,'No Japanese device voice is available. Install a Japanese voice or reveal the transcript.','일본어 기기 음성이 없습니다. 일본어 음성을 설치하거나 원문을 보세요.','Keine japanische Gerätestimme verfügbar. Installiere eine japanische Stimme oder zeige den Text.'));return;}
+  const choose=(i:number)=>{reset();setIndex(i);};
+  useEffect(()=>()=>{generation.current++;if(timer.current!==null)clearTimeout(timer.current);if(started.current||timer.current!==null)cancelSpeech();},[]);
+  const play=(slow=false,line?:string)=>{
+    stop();setNotice('');
+    if(!getAudioStatus(voice).hasJapaneseVoice){setNotice(l('No Japanese device voice is available. Install one or reveal the transcript.','일본어 기기 음성이 없습니다. 설치하거나 원문을 보세요.','Keine japanische Gerätestimme verfügbar. Installiere eine Stimme oder zeige den Text.'));return;}
+    const script=line??item.script;
     setPlaying(true);
     const token=generation.current;
     const fail=(reason:string)=>{
       if(generation.current!==token)return;
-      if(timer.current!==null)clearTimeout(timer.current);
-      timer.current=null;setPlaying(false);setNotice(reason);
+      stop();setNotice(reason);
     };
-    timer.current=setTimeout(()=>{if(generation.current===token){stop();setNotice(t3(lang,'No Japanese audio was confirmed. Retry or reveal the transcript.','일본어 음성 재생이 확인되지 않았습니다. 다시 시도하거나 원문을 보세요.','Keine japanische Wiedergabe bestätigt. Erneut versuchen oder Text anzeigen.'));}},Math.max(20000,item.script.length*(slow?650:450)));
-    speakJapaneseSentence(item.script,slow?Math.min(rate,.75):rate,
+    timer.current=setTimeout(()=>fail(l('No Japanese audio was confirmed. Retry or reveal the transcript.','일본어 음성 재생이 확인되지 않았습니다. 다시 시도하거나 원문을 보세요.','Keine japanische Wiedergabe bestätigt. Erneut versuchen oder Text anzeigen.')),Math.max(20000,script.length*(slow?650:450)));
+    speakJapaneseSentence(script,slow?Math.min(rate,.75):rate,
       ()=>{if(generation.current===token)started.current=true;},
-      ()=>{if(generation.current!==token)return;if(timer.current!==null)clearTimeout(timer.current);timer.current=null;setPlaying(false);if(started.current){setHeard(true);started.current=false;}else fail(t3(lang,'Playback could not be confirmed.','재생을 확인할 수 없습니다.','Wiedergabe nicht bestätigt.'));},
+      ()=>{if(generation.current!==token)return;if(!started.current){fail(l('Playback could not be confirmed.','재생을 확인할 수 없습니다.','Wiedergabe nicht bestätigt.'));return;}if(timer.current!==null)clearTimeout(timer.current);timer.current=null;setPlaying(false);started.current=false;if(!line)setHeard(true);},
       fail,voice,lang);
   };
   const answer=(n:number)=>{
-    if(submitted.current||(!heard&&!revealed))return;
-    submitted.current=true;setPicked(n);
-    onRecord?.({id:globalThis.crypto?.randomUUID?.()||`listen-${Date.now()}-${Math.random()}`,format:'passage_listening',completedAt:new Date().toISOString(),level:course,itemId:item.id,outcomes:{[n===item.correctIndex?'correct':'incorrect']:1},assistedCount:revealed?1:0,totalItems:1});
+    if(submitted.current||(!heard&&!revealed)||playing)return;
+    const assisted=revealed||modelSeen.current.has(item.id);
+    submitted.current=true;setPicked(n);setAssistedResult(assisted);modelSeen.current.add(item.id);
+    onRecord?.({id:globalThis.crypto?.randomUUID?.()||`listen-${Date.now()}-${Math.random()}`,format:'passage_listening',completedAt:new Date().toISOString(),level:course,itemId:item.id,outcomes:{[n===item.correctIndex?'correct':'incorrect']:1},assistedCount:assisted?1:0,totalItems:1});
   };
-  return <section className="border border-[#DFD6C7] dark:border-slate-800 bg-[#FCFBF7] dark:bg-[#141923] rounded-2xl p-4 space-y-3">
-    <button type="button" className="flex items-center justify-between w-full text-left font-semibold" aria-expanded={open} onClick={()=>{if(open)stop();setOpen(v=>!v);}}>
-      <span className="flex items-center gap-2"><Headphones className="w-5 h-5 text-[#C83E2B]"/>{t3(lang,'Listening Lab · 20 situations','듣기 연습 · 상황 20개','Hörlabor · 20 Situationen')}</span><span>{open?'−':'+'}</span>
+  const btn='inline-flex items-center justify-center gap-2 min-h-11 px-3 py-2 rounded-xl border border-[var(--stroke)] bg-[var(--paper)] text-[var(--ink)] text-sm font-medium disabled:opacity-45';
+  const transcriptVisible=revealed||picked!==null;
+  return <section data-testid="listening-r87" className="border border-[var(--stroke)] bg-[var(--card)] text-[var(--ink)] rounded-2xl p-4 sm:p-5 space-y-4">
+    <button type="button" className="flex items-center justify-between w-full text-left font-semibold gap-2 min-h-11" aria-expanded={open} onClick={()=>{if(open)stop();setOpen(v=>!v);}}>
+      <span className="flex items-center gap-2"><Headphones className="w-5 h-5 text-[var(--appearance-accent)] shrink-0"/>{l(`Listening Lab · ${bank.length} situations`,`듣기 연습 · 상황 ${bank.length}개`,`Hörlabor · ${bank.length} Situationen`)}</span><span>{open?'−':'+'}</span>
     </button>
     {open&&<>
-      <div className="flex flex-wrap items-center gap-2">
-        <label className="text-xs" htmlFor="listening-r71-course">{t3(lang,'Level','레벨','Niveau')}</label>
-        <select id="listening-r71-course" className="border rounded-lg px-2 py-1 bg-white dark:bg-slate-900" value={course} onChange={e=>{reset();setCourse(e.target.value as LevelId);setIndex(0);}}>{ALL_LEVELS.map(l=><option key={l}>{l}</option>)}</select>
-        <span className="text-xs">{index+1}/{items.length} · {items.filter(x=>progress?.[x.id]?.independentCorrect).length}/{items.length} {t3(lang,"correct without transcript","원문 없이 정답","richtig ohne Text")}</span>
-        <button className="ml-auto border rounded-lg px-3 py-1.5 text-xs" onClick={()=>{reset();setIndex(i=>(i+1)%items.length);}}>{t3(lang,'Next situation','다음 상황','Nächste Situation')}</button>
+      <div className="space-y-2">
+        <div className="flex justify-between items-center flex-wrap gap-2 text-sm"><strong>{l('Listening progress','듣기 진도','Hörfortschritt')}</strong><span>{totalCompleted}/{bank.length} {l('correct independently','독립 정답','selbstständig richtig')}</span></div>
+        <progress className="w-full h-2 accent-[var(--appearance-accent)]" max={bank.length} value={totalCompleted} aria-label={l('Independent listening progress','독립 듣기 진도','Selbstständiger Hörfortschritt')}/>
       </div>
-      <p className="text-xs text-stone-600 dark:text-slate-300">{t3(lang,'Listen to synthetic Japanese speech before answering. No recording or native-speaker audio is claimed.','답하기 전에 일본어 기기 음성을 들어 보세요. 실제 녹음이 아닌 합성 음성입니다.','Höre vor dem Antworten die synthetische japanische Stimme. Keine Aufnahme von Muttersprachlern.')}</p>
-      <div className="flex flex-wrap gap-2">
-        <button className="bg-[#C83E2B] text-white rounded-xl px-4 py-2 text-sm flex items-center gap-1.5" onClick={()=>playing?stop():play()}>{playing?<Square className="w-4 h-4"/>:<Volume2 className="w-4 h-4"/>}{playing?t3(lang,'Stop','중지','Stopp'):t3(lang,'Play','재생','Abspielen')}</button>
-        <button className="border rounded-xl px-3 py-2 text-xs" onClick={()=>play(true)}>{t3(lang,'Slow playback','느리게 듣기','Langsam abspielen')}</button>
-        <button className="border rounded-xl px-3 py-2 text-xs" disabled={revealed||picked!==null} onClick={()=>setRevealed(true)}>{t3(lang,'Reveal transcript (assisted)','원문 보기 (보조)','Text zeigen (mit Hilfe)')}</button>
+      <div className="grid grid-cols-1 sm:grid-cols-[8rem_minmax(0,1fr)] gap-3">
+        <label className="grid gap-1 text-sm font-medium">{l('Level','레벨','Niveau')}
+          <select className={btn} value={course} onChange={e=>{const chosen=e.target.value as LevelId;reset();setCourse(chosen);setIndex(firstUnfinished(bank.filter(x=>x.level===chosen)));}}>{ALL_LEVELS.map(v=><option key={v}>{v}</option>)}</select>
+        </label>
+        <label className="grid gap-1 text-sm font-medium min-w-0">{l('Situation','상황','Situation')}
+          <select className={btn+' w-full min-w-0'} value={index} onChange={e=>choose(Number(e.target.value))}>{items.map((x,i)=><option key={x.id} value={i}>{i+1}. {title(x,i)}{progress?.[x.id]?.independentCorrect?' ✓':''}</option>)}</select>
+        </label>
       </div>
-      {notice&&<p role="status" className="text-xs text-amber-700 dark:text-amber-400">{notice}</p>}
-      {!heard&&!revealed&&<p className="text-xs text-stone-500">{t3(lang,'Answer choices unlock after complete playback or assisted transcript reveal.','재생 완료 또는 원문 공개 후 답을 선택할 수 있습니다.','Antworten werden nach vollständiger Wiedergabe oder Textanzeige freigeschaltet.')}</p>}
-      {(revealed||picked!==null)&&<p lang="ja" className="font-jp text-sm leading-relaxed p-3 rounded-xl border bg-white dark:bg-slate-900">{item.script}</p>}
-      <h3 className="font-semibold text-sm">{item.question[lang]}</h3>
-      <div className="grid gap-2 sm:grid-cols-2">{permuteOptions(item.options[lang],seed,item.id).map(o=><button type="button" key={o.logicalIndex} disabled={picked!==null||(!heard&&!revealed)} onClick={()=>answer(o.logicalIndex)} className={`p-3 rounded-xl border text-left text-xs disabled:cursor-default ${picked!==null&&o.logicalIndex===item.correctIndex?'border-emerald-500 bg-emerald-50 text-emerald-900':picked===o.logicalIndex?'border-rose-500 bg-rose-50 text-rose-900':'bg-white dark:bg-slate-900 border-[#DFD6C7] disabled:opacity-60'}`}>{o.label}</button>)}</div>
-      {picked!==null&&<p role="status" className="text-xs"><strong>{picked===item.correctIndex?t3(lang,'Correct','정답','Richtig'):t3(lang,'Review the clue','단서를 확인하세요','Prüfe den Hinweis')}: </strong>{item.explanation[lang]} {revealed&&t3(lang,'(Assisted)','(보조 사용)','(Mit Hilfe)')}</p>}
+      <div className="flex flex-wrap items-center gap-2 text-sm">
+        <span>{index+1}/{items.length} · {completed}/{items.length} {l('independent','독립 정답','selbstständig')}</span>
+        <button type="button" aria-label={l('Previous situation','이전 상황','Vorherige Situation')} className={btn+' ml-auto'} onClick={()=>choose((index-1+items.length)%items.length)}><ChevronLeft size={18}/></button>
+        <button type="button" aria-label={l('Next situation','다음 상황','Nächste Situation')} className={btn} onClick={()=>choose((index+1)%items.length)}><ChevronRight size={18}/></button>
+        <button type="button" disabled={nextUnfinished===undefined} className={btn} onClick={()=>{if(nextUnfinished!==undefined)choose(nextUnfinished)}}>{l('Next unfinished','다음 미완료','Nächste offene')}</button>
+      </div>
+      <div className="rounded-xl border border-[var(--stroke)] bg-[var(--paper)] p-4 space-y-3">
+        <div className="flex justify-between items-start gap-2 flex-wrap"><h3 className="font-bold text-lg">{title(item,index)}</h3>{item.skill&&<span className="text-sm text-[var(--muted)]">{skillNames[item.skill][lang]}</span>}</div>
+        <p className="text-sm text-[var(--muted)]">{l('Device-generated Japanese speech; dialogue turns use the same voice.','기기 합성 일본어 음성입니다. 대화는 같은 음성으로 재생됩니다.','Synthetische japanische Gerätestimme; Dialoge nutzen dieselbe Stimme.')}</p>
+        <div className="flex flex-wrap gap-2">
+          <button type="button" className="inline-flex items-center gap-2 min-h-12 px-4 py-2 rounded-xl font-semibold bg-[var(--appearance-accent)] text-[var(--appearance-button-ink)]" onClick={()=>playing?stop():play()}>{playing?<Square size={19}/>:<Volume2 size={19}/>} {playing?l('Stop','중지','Stopp'):heard?l('Replay','다시 듣기','Erneut hören'):l('Listen','듣기','Anhören')}</button>
+          <button type="button" className={btn} onClick={()=>play(true)}>{l('Slow playback','느리게 듣기','Langsam abspielen')}</button>
+          <button type="button" className={btn} disabled={transcriptVisible} onClick={()=>{stop();modelSeen.current.add(item.id);setRevealed(true)}}>{l('Reveal transcript (assisted)','원문 보기 (보조)','Text zeigen (mit Hilfe)')}</button>
+        </div>
+        {notice&&<p role="status" className="text-sm text-[var(--muted)]">{notice}</p>}
+        {repeat&&<p role="status" className="text-sm text-[var(--muted)]">{l('Practice repeat: you have already seen the model in this visit.','반복 연습: 이번 방문에서 이미 정답 원문을 보았습니다.','Übungswiederholung: Du hast den Modelltext in diesem Besuch bereits gesehen.')}</p>}
+        {!heard&&!revealed&&<p className="text-sm text-[var(--muted)]">{l('Complete playback to unlock the choices, or reveal the transcript for assisted practice.','재생을 끝까지 듣거나 원문을 공개해 보조 연습을 하세요.','Höre die Wiedergabe vollständig oder zeige den Text für unterstütztes Üben.')}</p>}
+      </div>
+      <h3 className="font-semibold text-base">{item.question[lang]}</h3>
+      <div className="grid gap-2 sm:grid-cols-2">{permuteOptions(item.options[lang],seed,item.id).map(o=><button type="button" key={o.logicalIndex} aria-pressed={picked===o.logicalIndex} disabled={picked!==null||(!heard&&!revealed)||playing} onClick={()=>answer(o.logicalIndex)} className={`min-h-12 p-3 rounded-xl border text-left text-sm disabled:cursor-default ${picked!==null&&o.logicalIndex===item.correctIndex?'border-emerald-500 bg-emerald-50 text-emerald-900':picked===o.logicalIndex?'border-rose-500 bg-rose-50 text-rose-900':'bg-[var(--paper)] border-[var(--stroke)] disabled:opacity-55'}`}>{o.label}</button>)}</div>
+      {picked!==null&&<div role="status" className="p-3 rounded-xl border border-[var(--stroke)] bg-[var(--paper)] space-y-2 text-sm">
+        <p><strong>{picked===item.correctIndex?l('Correct','정답','Richtig'):l('Review the clue','단서를 확인하세요','Prüfe den Hinweis')}: </strong>{item.explanation[lang]} {assistedResult&&l('(Assisted practice)','(보조 연습)','(Unterstütztes Üben)')}</p>
+        <div className="flex flex-wrap gap-2"><button type="button" className={btn} onClick={reset}><RotateCcw size={16}/>{l('Retry for practice','다시 연습','Nochmals üben')}</button><button type="button" className={btn} onClick={()=>choose(nextUnfinished??((index+1)%items.length))}>{l('Continue','계속','Weiter')}<ChevronRight size={16}/></button></div>
+      </div>}
+      {transcriptVisible&&<section className="p-3 rounded-xl border border-[var(--stroke)] bg-[var(--paper)] space-y-2">
+        <h4 className="font-semibold text-sm">{l('Transcript · replay individual turns','원문 · 문장별 다시 듣기','Text · einzelne Gesprächsbeiträge hören')}</h4>
+        {item.script.split('\n').map((line,i)=><div key={i} className="flex gap-2 items-center border-t border-[var(--stroke)] pt-2"><span className="flex-1 leading-relaxed break-words" lang="ja">{line}</span><button type="button" aria-label={l(`Play turn ${i+1}`,`${i+1}번째 발화 재생`,`Beitrag ${i+1} abspielen`)} className={btn+' shrink-0'} onClick={()=>play(false,line)}><Volume2 size={18}/></button></div>)}
+      </section>}
     </>}
   </section>;
 };

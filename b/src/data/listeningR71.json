@@ -718,5 +718,1265 @@
       "ko": "無理なく関われる仕組み가 제안된 지속 가능한 방식입니다.",
       "de": "無理なく関われる仕組み beschreibt den nachhaltigen Ansatz."
     }
+  },
+  {
+    "id": "listen-r87-01",
+    "level": "A1.1",
+    "title": {
+      "en": "At the café",
+      "ko": "카페에서",
+      "de": "Im Café"
+    },
+    "skill": "detail",
+    "script": "いらっしゃいませ。何にしますか。\nコーヒーを一つください。\nホットですか、アイスですか。\nアイスでお願いします。",
+    "question": {
+      "en": "What did the customer order?",
+      "ko": "손님은 무엇을 주문했나요?",
+      "de": "Was bestellt der Gast?"
+    },
+    "options": {
+      "en": [
+        "Iced coffee",
+        "Hot coffee",
+        "Tea",
+        "Water"
+      ],
+      "ko": [
+        "아이스커피",
+        "뜨거운 커피",
+        "차",
+        "물"
+      ],
+      "de": [
+        "Eiskaffee",
+        "Heißen Kaffee",
+        "Tee",
+        "Wasser"
+      ]
+    },
+    "correctIndex": 0,
+    "explanation": {
+      "en": "アイスでお願いします specifies the iced version.",
+      "ko": "アイスでお願いします는 차가운 것을 요청하는 말입니다.",
+      "de": "アイスでお願いします bezeichnet die kalte Variante."
+    }
+  },
+  {
+    "id": "listen-r87-02",
+    "level": "A1.1",
+    "title": {
+      "en": "At the station",
+      "ko": "역에서",
+      "de": "Am Bahnhof"
+    },
+    "skill": "action",
+    "script": "すみません、トイレはどこですか。\nあそこです。階段の右です。\nありがとうございます。\nどういたしまして。",
+    "question": {
+      "en": "Where should the visitor go?",
+      "ko": "방문객은 어디로 가야 하나요?",
+      "de": "Wohin soll der Besucher gehen?"
+    },
+    "options": {
+      "en": [
+        "To the right of the stairs",
+        "To the left of the stairs",
+        "Outside the station",
+        "Upstairs"
+      ],
+      "ko": [
+        "계단 오른쪽",
+        "계단 왼쪽",
+        "역 밖",
+        "위층"
+      ],
+      "de": [
+        "Rechts von der Treppe",
+        "Links von der Treppe",
+        "Vor den Bahnhof",
+        "Nach oben"
+      ]
+    },
+    "correctIndex": 0,
+    "explanation": {
+      "en": "階段の右です gives the location.",
+      "ko": "階段の右です가 위치를 알려 줍니다.",
+      "de": "階段の右です gibt den Ort an."
+    }
+  },
+  {
+    "id": "listen-r87-03",
+    "level": "A1.1",
+    "title": {
+      "en": "An introduction",
+      "ko": "자기소개",
+      "de": "Eine Vorstellung"
+    },
+    "skill": "detail",
+    "script": "はじめまして。田中です。お名前は。\nキムです。韓国から来ました。\n学生ですか。\nはい、大学生です。",
+    "question": {
+      "en": "What does Kim do?",
+      "ko": "김 씨는 무엇을 하나요?",
+      "de": "Was macht Kim?"
+    },
+    "options": {
+      "en": [
+        "University student",
+        "Teacher",
+        "Shop assistant",
+        "Company employee"
+      ],
+      "ko": [
+        "대학생",
+        "선생님",
+        "점원",
+        "회사원"
+      ],
+      "de": [
+        "Studiert an einer Universität",
+        "Lehrkraft",
+        "Verkäufer",
+        "Angestellter"
+      ]
+    },
+    "correctIndex": 0,
+    "explanation": {
+      "en": "はい、大学生です confirms that Kim is a university student.",
+      "ko": "はい、大学生です가 대학생임을 확인합니다.",
+      "de": "はい、大学生です bestätigt, dass Kim studiert."
+    }
+  },
+  {
+    "id": "listen-r87-04",
+    "level": "A1.2",
+    "title": {
+      "en": "Choosing a shirt",
+      "ko": "셔츠 고르기",
+      "de": "Ein Hemd auswählen"
+    },
+    "skill": "detail",
+    "script": "この白いシャツはいくらですか。\n二千円です。青いシャツは千五百円です。\nじゃあ、青いシャツをください。\nはい、ありがとうございます。",
+    "question": {
+      "en": "Which shirt does the customer buy?",
+      "ko": "손님은 어떤 셔츠를 사나요?",
+      "de": "Welches Hemd kauft der Kunde?"
+    },
+    "options": {
+      "en": [
+        "The blue one",
+        "The white one",
+        "Both",
+        "Neither"
+      ],
+      "ko": [
+        "파란 셔츠",
+        "흰 셔츠",
+        "둘 다",
+        "둘 다 안 삼"
+      ],
+      "de": [
+        "Das blaue",
+        "Das weiße",
+        "Beide",
+        "Keines"
+      ]
+    },
+    "correctIndex": 0,
+    "explanation": {
+      "en": "じゃあ、青いシャツをください is the final choice.",
+      "ko": "じゃあ、青いシャツをください가 최종 선택입니다.",
+      "de": "じゃあ、青いシャツをください ist die abschließende Wahl."
+    }
+  },
+  {
+    "id": "listen-r87-05",
+    "level": "A1.2",
+    "title": {
+      "en": "Weekend plans",
+      "ko": "주말 계획",
+      "de": "Wochenendpläne"
+    },
+    "skill": "action",
+    "script": "土曜日、一緒に昼ご飯を食べませんか。\n土曜日は仕事があります。日曜日はどうですか。\nいいですね。十二時に駅で会いましょう。\nはい、また日曜日に。",
+    "question": {
+      "en": "When will they meet?",
+      "ko": "두 사람은 언제 만나나요?",
+      "de": "Wann treffen sie sich?"
+    },
+    "options": {
+      "en": [
+        "Sunday at noon",
+        "Saturday at noon",
+        "Sunday evening",
+        "Saturday morning"
+      ],
+      "ko": [
+        "일요일 정오",
+        "토요일 정오",
+        "일요일 저녁",
+        "토요일 아침"
+      ],
+      "de": [
+        "Sonntag um zwölf",
+        "Samstag um zwölf",
+        "Sonntagabend",
+        "Samstagmorgen"
+      ]
+    },
+    "correctIndex": 0,
+    "explanation": {
+      "en": "日曜日 and 十二時に駅で会いましょう establish the new plan.",
+      "ko": "日曜日와 十二時に駅で会いましょう가 새 약속을 정합니다.",
+      "de": "日曜日 und 十二時に駅で会いましょう legen den neuen Termin fest."
+    }
+  },
+  {
+    "id": "listen-r87-06",
+    "level": "A1.2",
+    "title": {
+      "en": "A telephone message",
+      "ko": "전화 메시지",
+      "de": "Eine Telefonnachricht"
+    },
+    "skill": "main",
+    "script": "もしもし、佐藤さんですか。\nいいえ、母です。佐藤は今、買い物に行っています。\nそうですか。あとでまた電話します。\nはい、わかりました。",
+    "question": {
+      "en": "Why will the caller phone again?",
+      "ko": "전화를 건 사람은 왜 다시 전화하나요?",
+      "de": "Warum ruft die Person später erneut an?"
+    },
+    "options": {
+      "en": [
+        "Sato is out shopping",
+        "The phone is broken",
+        "Sato is sleeping",
+        "The caller has the wrong number"
+      ],
+      "ko": [
+        "사토 씨가 장을 보러 나감",
+        "전화가 고장남",
+        "사토 씨가 자고 있음",
+        "번호가 잘못됨"
+      ],
+      "de": [
+        "Sato ist einkaufen",
+        "Das Telefon ist kaputt",
+        "Sato schläft",
+        "Die Nummer ist falsch"
+      ]
+    },
+    "correctIndex": 0,
+    "explanation": {
+      "en": "買い物に行っています means Sato is away shopping.",
+      "ko": "買い物に行っています는 장을 보러 나갔다는 뜻입니다.",
+      "de": "買い物に行っています bedeutet, dass Sato einkaufen ist."
+    }
+  },
+  {
+    "id": "listen-r87-07",
+    "level": "A2.1",
+    "title": {
+      "en": "Restaurant order",
+      "ko": "식당 주문",
+      "de": "Im Restaurant"
+    },
+    "skill": "action",
+    "script": "すみません、カレーを注文したいんですが、辛いですか。\n少し辛いです。辛くないものなら、親子丼があります。\nじゃあ、親子丼にします。飲み物は水で。\nかしこまりました。",
+    "question": {
+      "en": "What will the customer eat?",
+      "ko": "손님은 무엇을 먹을 건가요?",
+      "de": "Was wird der Gast essen?"
+    },
+    "options": {
+      "en": [
+        "Oyakodon",
+        "Curry",
+        "Ramen",
+        "Only water"
+      ],
+      "ko": [
+        "오야코동",
+        "카레",
+        "라멘",
+        "물만"
+      ],
+      "de": [
+        "Oyakodon",
+        "Curry",
+        "Ramen",
+        "Nur Wasser"
+      ]
+    },
+    "correctIndex": 0,
+    "explanation": {
+      "en": "親子丼にします replaces the original curry plan.",
+      "ko": "親子丼にします는 카레 대신 오야코동을 선택했다는 뜻입니다.",
+      "de": "親子丼にします ersetzt die ursprüngliche Curry-Bestellung."
+    }
+  },
+  {
+    "id": "listen-r87-08",
+    "level": "A2.1",
+    "title": {
+      "en": "At the hotel",
+      "ko": "호텔에서",
+      "de": "Im Hotel"
+    },
+    "skill": "detail",
+    "script": "予約した山田です。今日から二泊です。\n確認できました。朝食は七時から十時まで、一階です。\nチェックアウトは何時ですか。\n十一時までにお願いします。",
+    "question": {
+      "en": "By what time must the guest check out?",
+      "ko": "손님은 몇 시까지 체크아웃해야 하나요?",
+      "de": "Bis wann muss der Gast auschecken?"
+    },
+    "options": {
+      "en": [
+        "11:00",
+        "7:00",
+        "10:00",
+        "12:00"
+      ],
+      "ko": [
+        "11시",
+        "7시",
+        "10시",
+        "12시"
+      ],
+      "de": [
+        "11 Uhr",
+        "7 Uhr",
+        "10 Uhr",
+        "12 Uhr"
+      ]
+    },
+    "correctIndex": 0,
+    "explanation": {
+      "en": "十一時までに indicates the checkout deadline, not breakfast hours.",
+      "ko": "十一時までに는 조식 시간이 아닌 체크아웃 마감입니다.",
+      "de": "十一時までに nennt die Frist für den Check-out, nicht die Frühstückszeit."
+    }
+  },
+  {
+    "id": "listen-r87-09",
+    "level": "A2.1",
+    "title": {
+      "en": "A delivery",
+      "ko": "택배",
+      "de": "Eine Lieferung"
+    },
+    "skill": "action",
+    "script": "宅配便です。今、ご自宅にいらっしゃいますか。\n今は外にいます。夕方六時ごろ帰ります。\nでは、七時から九時の間に伺います。\nお願いします。",
+    "question": {
+      "en": "What is the agreed delivery window?",
+      "ko": "합의한 배송 시간은 언제인가요?",
+      "de": "Welches Lieferzeitfenster wurde vereinbart?"
+    },
+    "options": {
+      "en": [
+        "7–9 p.m.",
+        "About 6 p.m.",
+        "Tomorrow morning",
+        "Immediately"
+      ],
+      "ko": [
+        "저녁 7시–9시",
+        "저녁 6시쯤",
+        "내일 아침",
+        "지금 바로"
+      ],
+      "de": [
+        "19–21 Uhr",
+        "Gegen 18 Uhr",
+        "Morgen früh",
+        "Sofort"
+      ]
+    },
+    "correctIndex": 0,
+    "explanation": {
+      "en": "七時から九時の間 is the revised delivery window.",
+      "ko": "七時から九時の間이 변경된 배송 시간입니다.",
+      "de": "七時から九時の間 ist das vereinbarte Lieferzeitfenster."
+    }
+  },
+  {
+    "id": "listen-r87-10",
+    "level": "A2.2",
+    "title": {
+      "en": "A delayed train",
+      "ko": "지연된 전철",
+      "de": "Ein verspäteter Zug"
+    },
+    "skill": "action",
+    "script": "京都まで行きたいんですが、この電車で大丈夫ですか。\nこの電車は途中までしか行きません。次の電車なら乗り換えなしで行けます。\n次は何分後ですか。\n十五分後です。",
+    "question": {
+      "en": "What should the traveler do to avoid changing trains?",
+      "ko": "환승을 피하려면 여행객은 어떻게 해야 하나요?",
+      "de": "Was sollte der Reisende tun, um nicht umzusteigen?"
+    },
+    "options": {
+      "en": [
+        "Wait 15 minutes for the next train",
+        "Take the current train",
+        "Get off at the next station",
+        "Take a bus"
+      ],
+      "ko": [
+        "15분 뒤 다음 전철을 기다림",
+        "지금 전철을 탐",
+        "다음 역에서 내림",
+        "버스를 탐"
+      ],
+      "de": [
+        "15 Minuten auf den nächsten Zug warten",
+        "Den jetzigen Zug nehmen",
+        "Am nächsten Bahnhof aussteigen",
+        "Einen Bus nehmen"
+      ]
+    },
+    "correctIndex": 0,
+    "explanation": {
+      "en": "次の電車なら乗り換えなし makes waiting the direct option.",
+      "ko": "次の電車なら乗り換えなし는 다음 전철은 환승이 없다는 뜻입니다.",
+      "de": "次の電車なら乗り換えなし macht den nächsten Zug zur direkten Verbindung."
+    }
+  },
+  {
+    "id": "listen-r87-11",
+    "level": "A2.2",
+    "title": {
+      "en": "Borrowing equipment",
+      "ko": "물품 빌리기",
+      "de": "Ausrüstung ausleihen"
+    },
+    "skill": "detail",
+    "script": "この体育館ではラケットを借りられますか。\nはい、一本三百円です。ただ、ボールは貸し出していません。\nわかりました。ラケットを二本お願いします。\n利用証を見せてください。",
+    "question": {
+      "en": "What must the visitor bring or obtain separately?",
+      "ko": "방문객은 무엇을 따로 준비해야 하나요?",
+      "de": "Was muss der Besucher separat besorgen?"
+    },
+    "options": {
+      "en": [
+        "Balls",
+        "Two rackets",
+        "Shirts",
+        "Shoes"
+      ],
+      "ko": [
+        "공",
+        "라켓 두 개",
+        "셔츠",
+        "신발"
+      ],
+      "de": [
+        "Bälle",
+        "Zwei Schläger",
+        "Hemden",
+        "Schuhe"
+      ]
+    },
+    "correctIndex": 0,
+    "explanation": {
+      "en": "ボールは貸し出していません excludes balls from rental.",
+      "ko": "ボールは貸し出していません는 공을 빌려주지 않는다는 뜻입니다.",
+      "de": "ボールは貸し出していません schließt Bälle vom Verleih aus."
+    }
+  },
+  {
+    "id": "listen-r87-12",
+    "level": "A2.2",
+    "title": {
+      "en": "Returning a purchase",
+      "ko": "구매한 물건 반품",
+      "de": "Eine Rückgabe"
+    },
+    "skill": "main",
+    "script": "昨日買った靴なんですが、サイズが合わなくて。\n外で履きましたか。\nいいえ、家で試しただけです。レシートもあります。\nそれなら、別のサイズに交換できます。",
+    "question": {
+      "en": "Why can the shoes be exchanged?",
+      "ko": "왜 신발을 교환할 수 있나요?",
+      "de": "Warum können die Schuhe umgetauscht werden?"
+    },
+    "options": {
+      "en": [
+        "They were only tried indoors and the receipt is available",
+        "They are damaged",
+        "They were worn outside",
+        "They were bought online"
+      ],
+      "ko": [
+        "집에서만 신어 봤고 영수증이 있음",
+        "손상됨",
+        "밖에서 신었음",
+        "온라인에서 구매함"
+      ],
+      "de": [
+        "Nur drinnen anprobiert; der Beleg ist vorhanden",
+        "Sie sind beschädigt",
+        "Sie wurden draußen getragen",
+        "Online gekauft"
+      ]
+    },
+    "correctIndex": 0,
+    "explanation": {
+      "en": "家で試しただけ and レシートもあります explain the conditions.",
+      "ko": "家で試しただけ와 レシートもあります가 조건을 설명합니다.",
+      "de": "家で試しただけ und レシートもあります erklären die Voraussetzungen."
+    }
+  },
+  {
+    "id": "listen-r87-13",
+    "level": "B1.1",
+    "title": {
+      "en": "A study-group decision",
+      "ko": "스터디 모임 결정",
+      "de": "Entscheidung der Lerngruppe"
+    },
+    "skill": "action",
+    "script": "明日の勉強会、図書館の部屋が取れなかったんだ。\nじゃあ、オンラインにする？\nうん。ただ、資料を見ながら話したいから、今晩までにみんなに共有しておこう。\nわかった。私が送るね。",
+    "question": {
+      "en": "What will the second speaker do?",
+      "ko": "두 번째 화자는 무엇을 할 건가요?",
+      "de": "Was wird die zweite Person tun?"
+    },
+    "options": {
+      "en": [
+        "Share the materials tonight",
+        "Reserve a library room",
+        "Cancel the session",
+        "Print materials tomorrow"
+      ],
+      "ko": [
+        "오늘 밤 자료를 공유함",
+        "도서관 방을 예약함",
+        "모임을 취소함",
+        "내일 자료를 인쇄함"
+      ],
+      "de": [
+        "Heute Abend die Unterlagen teilen",
+        "Einen Bibliotheksraum buchen",
+        "Die Sitzung absagen",
+        "Morgen Unterlagen drucken"
+      ]
+    },
+    "correctIndex": 0,
+    "explanation": {
+      "en": "私が送るね accepts responsibility for sharing the materials.",
+      "ko": "私が送るね는 자료 전송을 맡겠다는 말입니다.",
+      "de": "私が送るね übernimmt die Aufgabe, die Unterlagen zu schicken."
+    }
+  },
+  {
+    "id": "listen-r87-14",
+    "level": "B1.1",
+    "title": {
+      "en": "An apartment repair",
+      "ko": "집 수리",
+      "de": "Eine Wohnungsreparatur"
+    },
+    "skill": "detail",
+    "script": "台所の水道から水が漏れているんです。\nすぐ業者に連絡します。明日の午前なら来られるそうですが、ご都合はいかがですか。\n午前中は出かけています。午後なら家にいます。\nでは午後で調整します。",
+    "question": {
+      "en": "When does the resident prefer the repair?",
+      "ko": "거주자는 언제 수리받기를 원하나요?",
+      "de": "Wann passt der Termin dem Bewohner?"
+    },
+    "options": {
+      "en": [
+        "Tomorrow afternoon",
+        "Tomorrow morning",
+        "Today at night",
+        "Next week"
+      ],
+      "ko": [
+        "내일 오후",
+        "내일 오전",
+        "오늘 밤",
+        "다음 주"
+      ],
+      "de": [
+        "Morgen Nachmittag",
+        "Morgen Vormittag",
+        "Heute Nacht",
+        "Nächste Woche"
+      ]
+    },
+    "correctIndex": 0,
+    "explanation": {
+      "en": "午後なら家にいます specifies availability.",
+      "ko": "午後なら家にいます가 가능한 시간을 알려 줍니다.",
+      "de": "午後なら家にいます gibt die Verfügbarkeit an."
+    }
+  },
+  {
+    "id": "listen-r87-15",
+    "level": "B1.1",
+    "title": {
+      "en": "A club invitation",
+      "ko": "동아리 초대",
+      "de": "Eine Vereinseinladung"
+    },
+    "skill": "intent",
+    "script": "今度の練習、見学に来ない？\n興味はあるんだけど、まだ経験がほとんどなくて。\n最初は見るだけでもいいよ。道具も貸せるし。\nそれなら、一度行ってみようかな。",
+    "question": {
+      "en": "How does the invited person react?",
+      "ko": "초대받은 사람의 반응은 어떤가요?",
+      "de": "Wie reagiert die eingeladene Person?"
+    },
+    "options": {
+      "en": [
+        "They become willing to try a visit",
+        "They firmly refuse",
+        "They already own all equipment",
+        "They demand advanced training"
+      ],
+      "ko": [
+        "한 번 가 볼 마음이 생김",
+        "단호하게 거절함",
+        "모든 장비를 이미 갖춤",
+        "고급 훈련을 요구함"
+      ],
+      "de": [
+        "Ist bereit, einmal vorbeizuschauen",
+        "Lehnt entschieden ab",
+        "Besitzt schon alle Geräte",
+        "Verlangt Fortgeschrittenentraining"
+      ]
+    },
+    "correctIndex": 0,
+    "explanation": {
+      "en": "それなら、一度行ってみようかな expresses tentative acceptance.",
+      "ko": "それなら、一度行ってみようかな는 조심스러운 수락입니다.",
+      "de": "それなら、一度行ってみようかな drückt vorsichtige Zustimmung aus."
+    }
+  },
+  {
+    "id": "listen-r87-16",
+    "level": "B1.2",
+    "title": {
+      "en": "Changing a reservation",
+      "ko": "예약 변경",
+      "de": "Eine Buchung ändern"
+    },
+    "skill": "action",
+    "script": "来週のツアー、二人で予約していたんですが、一人増やせますか。\nあいにく同じ時間は満席です。午後の回なら三名様でもご案内できます。\n午前中に別の予定があるので、ちょうどいいです。\nでは午後の回に変更します。",
+    "question": {
+      "en": "What has been agreed?",
+      "ko": "무엇이 합의되었나요?",
+      "de": "Was wurde vereinbart?"
+    },
+    "options": {
+      "en": [
+        "Move three people to the afternoon tour",
+        "Keep two people in the morning",
+        "Cancel the tour",
+        "Book another date"
+      ],
+      "ko": [
+        "세 명을 오후 투어로 변경",
+        "두 명 오전 투어 유지",
+        "투어 취소",
+        "다른 날짜 예약"
+      ],
+      "de": [
+        "Drei Personen auf die Nachmittagstour umbuchen",
+        "Zwei Personen vormittags lassen",
+        "Tour stornieren",
+        "Anderen Tag buchen"
+      ]
+    },
+    "correctIndex": 0,
+    "explanation": {
+      "en": "午後の回に変更します confirms the revised booking.",
+      "ko": "午後の回に変更します가 변경된 예약을 확인합니다.",
+      "de": "午後の回に変更します bestätigt die Umbuchung."
+    }
+  },
+  {
+    "id": "listen-r87-17",
+    "level": "B1.2",
+    "title": {
+      "en": "A deadline conflict",
+      "ko": "마감 일정 충돌",
+      "de": "Ein Terminkonflikt"
+    },
+    "skill": "action",
+    "script": "提出期限は金曜日だけど、今週は実験が重なって間に合わなさそうです。\n事情はわかりました。ただ、採点の準備があるので、延ばせても月曜日の朝までです。\nありがとうございます。それまでに必ず出します。\n遅れる場合は事前に連絡してください。",
+    "question": {
+      "en": "What is the latest accepted submission time?",
+      "ko": "허용된 최종 제출 시간은 언제인가요?",
+      "de": "Was ist die späteste Abgabezeit?"
+    },
+    "options": {
+      "en": [
+        "Monday morning",
+        "Friday evening",
+        "Monday night",
+        "Any time next week"
+      ],
+      "ko": [
+        "월요일 아침",
+        "금요일 저녁",
+        "월요일 밤",
+        "다음 주 아무 때나"
+      ],
+      "de": [
+        "Montagmorgen",
+        "Freitagabend",
+        "Montagabend",
+        "Irgendwann nächste Woche"
+      ]
+    },
+    "correctIndex": 0,
+    "explanation": {
+      "en": "延ばせても月曜日の朝まで sets the limit.",
+      "ko": "延ばせても月曜日の朝まで가 연장 한도를 정합니다.",
+      "de": "延ばせても月曜日の朝まで setzt die Grenze."
+    }
+  },
+  {
+    "id": "listen-r87-18",
+    "level": "B1.2",
+    "title": {
+      "en": "Feedback on a presentation",
+      "ko": "발표 피드백",
+      "de": "Feedback zu einem Vortrag"
+    },
+    "skill": "main",
+    "script": "発表、内容はよくまとまっていたよ。\nありがとうございます。話すのが少し速かったでしょうか。\nそうだね。それより、図を見せた後に説明する時間をもっと取ると伝わりやすいと思う。\n次はそこを意識します。",
+    "question": {
+      "en": "What is the main improvement suggested?",
+      "ko": "가장 중요한 개선 제안은 무엇인가요?",
+      "de": "Was ist der wichtigste Verbesserungsvorschlag?"
+    },
+    "options": {
+      "en": [
+        "Allow more time to explain diagrams",
+        "Remove all diagrams",
+        "Change the topic",
+        "Speak even faster"
+      ],
+      "ko": [
+        "도표를 설명할 시간을 늘림",
+        "모든 도표를 없앰",
+        "주제를 바꿈",
+        "더 빠르게 말함"
+      ],
+      "de": [
+        "Mehr Zeit für die Erklärung der Grafiken lassen",
+        "Alle Grafiken entfernen",
+        "Thema wechseln",
+        "Noch schneller sprechen"
+      ]
+    },
+    "correctIndex": 0,
+    "explanation": {
+      "en": "それより redirects attention to time for explanation.",
+      "ko": "それより는 설명 시간에 더 주목하도록 합니다.",
+      "de": "それより lenkt den Fokus auf die Erklärungszeit."
+    }
+  },
+  {
+    "id": "listen-r87-19",
+    "level": "B2.1",
+    "title": {
+      "en": "Library opening hours",
+      "ko": "도서관 운영 시간",
+      "de": "Öffnungszeiten der Bibliothek"
+    },
+    "skill": "intent",
+    "script": "夜間開館を延長してほしいという要望が増えています。\nとはいえ、毎日延ばすとなると人員の確保が難しいですね。\nまず試験期間に限って延長し、利用状況を見てから判断してはどうでしょう。\nその方法なら現実的ですね。",
+    "question": {
+      "en": "What compromise is proposed?",
+      "ko": "어떤 절충안이 제시되었나요?",
+      "de": "Welcher Kompromiss wird vorgeschlagen?"
+    },
+    "options": {
+      "en": [
+        "Extend hours during exams first, then evaluate usage",
+        "Extend every day immediately",
+        "Close early during exams",
+        "Hire permanent night staff now"
+      ],
+      "ko": [
+        "시험 기간에만 우선 연장한 뒤 이용 상황 평가",
+        "즉시 매일 연장",
+        "시험 기간에 일찍 닫음",
+        "지금 야간 상근 인력 채용"
+      ],
+      "de": [
+        "Zunächst in Prüfungszeiten verlängern, dann Nutzung bewerten",
+        "Sofort täglich verlängern",
+        "In Prüfungszeiten früher schließen",
+        "Sofort dauerhaft Nachtpersonal einstellen"
+      ]
+    },
+    "correctIndex": 0,
+    "explanation": {
+      "en": "試験期間に限って and 利用状況を見てから indicate a trial.",
+      "ko": "試験期間に限って와 利用状況を見てから는 시범 운영을 뜻합니다.",
+      "de": "試験期間に限って und 利用状況を見てから kennzeichnen einen begrenzten Versuch."
+    }
+  },
+  {
+    "id": "listen-r87-20",
+    "level": "B2.1",
+    "title": {
+      "en": "A product return policy",
+      "ko": "상품 반품 규정",
+      "de": "Rückgaberegeln"
+    },
+    "skill": "detail",
+    "script": "開封済みの商品は原則として返品できないんですね。\nはい。ただし、初期不良の場合は開封の有無にかかわらず交換の対象になります。\n電源が入らないので、まず確認していただけますか。\n承知しました。状態を確認いたします。",
+    "question": {
+      "en": "What exception does the employee describe?",
+      "ko": "직원이 설명한 예외는 무엇인가요?",
+      "de": "Welche Ausnahme erklärt der Mitarbeiter?"
+    },
+    "options": {
+      "en": [
+        "Items defective from the start can be exchanged even if opened",
+        "Any opened item can be returned",
+        "Only unopened defective items qualify",
+        "No exchanges are possible"
+      ],
+      "ko": [
+        "초기 불량은 개봉 여부와 관계없이 교환 가능",
+        "개봉 상품은 모두 반품 가능",
+        "미개봉 불량품만 해당",
+        "교환 불가"
+      ],
+      "de": [
+        "Bei anfänglichem Defekt ist Umtausch auch geöffnet möglich",
+        "Jeder geöffnete Artikel kann zurückgegeben werden",
+        "Nur ungeöffnete defekte Artikel sind berechtigt",
+        "Kein Umtausch möglich"
+      ]
+    },
+    "correctIndex": 0,
+    "explanation": {
+      "en": "初期不良の場合 and 開封の有無にかかわらず define the exception.",
+      "ko": "初期不良の場合와 開封の有無にかかわらず가 예외 조건입니다.",
+      "de": "初期不良の場合 und 開封の有無にかかわらず bestimmen die Ausnahme."
+    }
+  },
+  {
+    "id": "listen-r87-21",
+    "level": "B2.1",
+    "title": {
+      "en": "An interview schedule",
+      "ko": "면접 일정",
+      "de": "Ein Vorstellungsgespräch"
+    },
+    "skill": "action",
+    "script": "面接の候補日を三ついただけますか。オンラインでも対面でも構いません。\n来週火曜と水曜の午後、金曜の午前なら空いています。\n水曜は担当者が不在ですので、火曜の午後はいかがですか。\n問題ありません。オンラインでお願いします。",
+    "question": {
+      "en": "What arrangement is confirmed?",
+      "ko": "어떤 일정이 확정되었나요?",
+      "de": "Welcher Termin wird vereinbart?"
+    },
+    "options": {
+      "en": [
+        "Tuesday afternoon online",
+        "Wednesday afternoon in person",
+        "Friday morning online",
+        "Tuesday morning in person"
+      ],
+      "ko": [
+        "화요일 오후 온라인",
+        "수요일 오후 대면",
+        "금요일 오전 온라인",
+        "화요일 오전 대면"
+      ],
+      "de": [
+        "Dienstagnachmittag online",
+        "Mittwochnachmittag vor Ort",
+        "Freitagvormittag online",
+        "Dienstagvormittag vor Ort"
+      ]
+    },
+    "correctIndex": 0,
+    "explanation": {
+      "en": "火曜の午後 and オンラインでお願いします give both details.",
+      "ko": "火曜の午後와 オンラインでお願いします가 두 조건을 정합니다.",
+      "de": "火曜の午後 und オンラインでお願いします nennen beide Details."
+    }
+  },
+  {
+    "id": "listen-r87-22",
+    "level": "B2.2",
+    "title": {
+      "en": "Project handover",
+      "ko": "프로젝트 인수인계",
+      "de": "Projektübergabe"
+    },
+    "skill": "main",
+    "script": "引き継ぎ資料は一通りそろいましたが、例外処理については十分に説明できていません。\n資料を増やすだけでは、実際に困ったときに判断できないかもしれませんね。\nでは、担当者同士で事例を確認する時間を設けましょう。\nその後で資料を更新すれば、実務に即した内容になりそうです。",
+    "question": {
+      "en": "What approach do they agree on?",
+      "ko": "두 사람은 어떤 방식에 동의하나요?",
+      "de": "Auf welches Vorgehen einigen sie sich?"
+    },
+    "options": {
+      "en": [
+        "Review real cases together, then update the documents",
+        "Add documents without discussion",
+        "Remove exception handling",
+        "Delay the handover indefinitely"
+      ],
+      "ko": [
+        "실제 사례를 함께 검토한 뒤 자료 수정",
+        "논의 없이 자료 추가",
+        "예외 처리 삭제",
+        "인수인계를 무기한 연기"
+      ],
+      "de": [
+        "Reale Fälle gemeinsam besprechen, dann Unterlagen aktualisieren",
+        "Unterlagen ohne Besprechung ergänzen",
+        "Ausnahmebehandlung entfernen",
+        "Übergabe unbegrenzt verschieben"
+      ]
+    },
+    "correctIndex": 0,
+    "explanation": {
+      "en": "事例を確認する時間 and その後で資料を更新 specify the sequence.",
+      "ko": "事例を確認する時間과 その後で資料を更新가 순서를 보여 줍니다.",
+      "de": "事例を確認する時間 und その後で資料を更新 nennen die Reihenfolge."
+    }
+  },
+  {
+    "id": "listen-r87-23",
+    "level": "B2.2",
+    "title": {
+      "en": "A neighborhood event",
+      "ko": "동네 행사",
+      "de": "Ein Nachbarschaftsfest"
+    },
+    "skill": "intent",
+    "script": "今年は会場を広げれば、来場者をもっと受け入れられると思います。\nそれも一案ですが、前回は案内係が足りず、入口で混乱が生じました。\n規模を拡大する前に運営体制を整えるべきだということですか。\nええ。安全に対応できることが前提です。",
+    "question": {
+      "en": "What is the second speaker’s concern?",
+      "ko": "두 번째 화자의 우려는 무엇인가요?",
+      "de": "Was ist das Anliegen der zweiten Person?"
+    },
+    "options": {
+      "en": [
+        "Staffing and safe operation should precede expansion",
+        "The event should be canceled",
+        "The venue must be smaller",
+        "Advertising is insufficient"
+      ],
+      "ko": [
+        "확장 전에 인력과 안전 운영 체계를 갖춰야 함",
+        "행사를 취소해야 함",
+        "장소를 줄여야 함",
+        "홍보가 부족함"
+      ],
+      "de": [
+        "Personal und sicherer Betrieb müssen vor der Erweiterung stehen",
+        "Die Veranstaltung sollte abgesagt werden",
+        "Der Veranstaltungsort muss kleiner sein",
+        "Werbung ist unzureichend"
+      ]
+    },
+    "correctIndex": 0,
+    "explanation": {
+      "en": "規模を拡大する前に運営体制 and 安全に対応できることが前提 identify the condition.",
+      "ko": "規模を拡大する前に運営体制와 安全に対応できることが前提가 전제 조건입니다.",
+      "de": "規模を拡大する前に運営体制 und 安全に対応できることが前提 nennen die Voraussetzung."
+    }
+  },
+  {
+    "id": "listen-r87-24",
+    "level": "B2.2",
+    "title": {
+      "en": "Customer support escalation",
+      "ko": "고객 지원 이관",
+      "de": "Weiterleitung im Kundendienst"
+    },
+    "skill": "action",
+    "script": "問い合わせが二度目なのに、同じ説明が繰り返されているそうです。\n担当が変わるたびに状況を説明するのは負担でしょうね。\n履歴を確認した上で、判断権限のある担当者に引き継ぎます。\nお客様には今日中に進捗を連絡してください。",
+    "question": {
+      "en": "What should happen before the customer receives an update?",
+      "ko": "고객에게 진행 상황을 알리기 전에 무엇을 해야 하나요?",
+      "de": "Was soll vor der Rückmeldung an den Kunden geschehen?"
+    },
+    "options": {
+      "en": [
+        "Review the history and pass it to an authorized representative",
+        "Ask the customer to repeat everything",
+        "Send the same explanation again",
+        "Close the inquiry"
+      ],
+      "ko": [
+        "이력을 확인한 뒤 권한 있는 담당자에게 이관",
+        "고객에게 전부 다시 말해 달라고 요청",
+        "같은 설명을 다시 전송",
+        "문의를 종료"
+      ],
+      "de": [
+        "Verlauf prüfen und an entscheidungsbefugte Person weiterleiten",
+        "Den Kunden alles wiederholen lassen",
+        "Dieselbe Erklärung erneut schicken",
+        "Anfrage schließen"
+      ]
+    },
+    "correctIndex": 0,
+    "explanation": {
+      "en": "履歴を確認した上で、判断権限のある担当者に引き継ぎます states the action.",
+      "ko": "履歴を確認した上で、判断権限のある担当者に引き継ぎます가 조치를 설명합니다.",
+      "de": "履歴を確認した上で、判断権限のある担当者に引き継ぎます benennt den nächsten Schritt."
+    }
+  },
+  {
+    "id": "listen-r87-25",
+    "level": "C1.1",
+    "title": {
+      "en": "A flexible work policy",
+      "ko": "유연 근무 제도",
+      "de": "Flexible Arbeitsregelung"
+    },
+    "skill": "intent",
+    "script": "制度上は誰でも在宅勤務を申請できることになっています。\nしかし、申請したことで評価に影響するのではないかと懸念する社員もいるようです。\n利用可能であることと、安心して利用できることは別問題ですね。\nまず管理職の評価基準を明確にする必要がありそうです。",
+    "question": {
+      "en": "What distinction is emphasized?",
+      "ko": "어떤 차이가 강조되나요?",
+      "de": "Welche Unterscheidung wird betont?"
+    },
+    "options": {
+      "en": [
+        "Formal access versus being able to use it without fear",
+        "Remote work versus office work productivity",
+        "Employees versus managers’ working hours",
+        "Applying online versus on paper"
+      ],
+      "ko": [
+        "형식적 이용 가능성과 안심하고 이용할 수 있는 것의 차이",
+        "재택과 사무실 생산성",
+        "직원과 관리자의 근무 시간",
+        "온라인과 종이 신청"
+      ],
+      "de": [
+        "Formaler Zugang gegenüber angstfreier Nutzung",
+        "Produktivität zu Hause oder im Büro",
+        "Arbeitszeiten von Beschäftigten und Führungskräften",
+        "Online- oder Papierantrag"
+      ]
+    },
+    "correctIndex": 0,
+    "explanation": {
+      "en": "利用可能 and 安心して利用できる explicitly contrast formal and practical access.",
+      "ko": "利用可能와 安心して利用できる가 형식과 실질의 차이를 보여 줍니다.",
+      "de": "利用可能 und 安心して利用できる stellen formalen und praktischen Zugang gegenüber."
+    }
+  },
+  {
+    "id": "listen-r87-26",
+    "level": "C1.1",
+    "title": {
+      "en": "A research discussion",
+      "ko": "연구 토론",
+      "de": "Eine Forschungsdiskussion"
+    },
+    "skill": "main",
+    "script": "今回のデータでは、学習時間が長いほど成績が良い傾向が見られます。\nただ、もともと得意な学生ほど長く学習する可能性も否定できません。\nつまり、学習時間の効果を主張するには、事前の能力差を考慮する必要があると。\nその通りです。相関だけから因果関係は判断できません。",
+    "question": {
+      "en": "What limitation do they identify?",
+      "ko": "어떤 한계를 지적하나요?",
+      "de": "Welche Einschränkung benennen sie?"
+    },
+    "options": {
+      "en": [
+        "Prior ability may confound the apparent effect of study time",
+        "Study time was never recorded",
+        "All students had identical ability",
+        "Grades were unrelated to study time"
+      ],
+      "ko": [
+        "기존 능력 차이가 학습 시간의 효과를 왜곡할 수 있음",
+        "학습 시간을 기록하지 않음",
+        "모든 학생의 능력이 같음",
+        "성적과 학습 시간은 무관했음"
+      ],
+      "de": [
+        "Vorwissen kann den scheinbaren Effekt der Lernzeit verzerren",
+        "Lernzeit wurde nie erfasst",
+        "Alle hatten gleiche Fähigkeiten",
+        "Noten waren unabhängig von Lernzeit"
+      ]
+    },
+    "correctIndex": 0,
+    "explanation": {
+      "en": "事前の能力差 and 相関だけから因果関係は判断できない distinguish association from cause.",
+      "ko": "事前の能力差와 相関だけから因果関係は判断できない는 상관과 인과를 구별합니다.",
+      "de": "事前の能力差 und 相関だけから因果関係は判断できない unterscheiden Zusammenhang und Ursache."
+    }
+  },
+  {
+    "id": "listen-r87-27",
+    "level": "C1.1",
+    "title": {
+      "en": "A public-service consultation",
+      "ko": "공공 서비스 협의",
+      "de": "Beratung zu öffentlichen Diensten"
+    },
+    "skill": "action",
+    "script": "窓口を一本化すれば、手続きそのものは簡潔になるはずです。\n一方で、対面での説明を必要とする方が取り残されかねません。\nオンライン化を進めつつ、従来の窓口も一定期間残すという選択肢はどうでしょう。\n移行状況に応じて見直せる仕組みなら、検討する価値があります。",
+    "question": {
+      "en": "What transition approach is proposed?",
+      "ko": "어떤 전환 방식이 제시되었나요?",
+      "de": "Welches Übergangsverfahren wird vorgeschlagen?"
+    },
+    "options": {
+      "en": [
+        "Digitize while temporarily retaining in-person service",
+        "Immediately close all service desks",
+        "Abandon digitalization completely",
+        "Make all services appointment-only"
+      ],
+      "ko": [
+        "온라인 전환과 함께 일정 기간 대면 창구 유지",
+        "즉시 모든 창구 폐쇄",
+        "온라인 전환을 완전히 포기",
+        "모든 서비스를 예약제로 변경"
+      ],
+      "de": [
+        "Digitalisieren und vorübergehend persönliche Beratung behalten",
+        "Sofort alle Schalter schließen",
+        "Digitalisierung ganz aufgeben",
+        "Alles nur mit Termin anbieten"
+      ]
+    },
+    "correctIndex": 0,
+    "explanation": {
+      "en": "オンライン化を進めつつ、従来の窓口も一定期間残す describes parallel access.",
+      "ko": "オンライン化を進めつつ、従来の窓口も一定期間残す는 두 접근 방식 병행입니다.",
+      "de": "オンライン化を進めつつ、従来の窓口も一定期間残す beschreibt den parallelen Zugang."
+    }
+  },
+  {
+    "id": "listen-r87-28",
+    "level": "C1.2",
+    "title": {
+      "en": "A disaster relief meeting",
+      "ko": "재난 지원 회의",
+      "de": "Besprechung zur Katastrophenhilfe"
+    },
+    "skill": "intent",
+    "script": "被災直後は支援物資の量を指標にせざるを得ませんでしたが、今は必要とされる品目が変わってきています。\n支援の規模を維持すること自体が目的化している面もありますね。\n現地の要望を随時反映できるよう、提供側の都合で固定された配分を見直しましょう。\n量よりも、必要なものが必要な時に届くことを重視すべきですね。",
+    "question": {
+      "en": "What principle should guide the revised allocation?",
+      "ko": "변경된 지원 배분은 어떤 원칙을 따라야 하나요?",
+      "de": "Welcher Grundsatz soll die neue Verteilung leiten?"
+    },
+    "options": {
+      "en": [
+        "Respond to changing local needs rather than fixed quantities",
+        "Maintain identical quantities regardless of needs",
+        "End all assistance immediately",
+        "Let donors decide without feedback"
+      ],
+      "ko": [
+        "고정된 양보다 변화하는 현지 필요에 대응",
+        "필요와 무관하게 같은 양 유지",
+        "모든 지원을 즉시 종료",
+        "현지 의견 없이 제공자가 결정"
+      ],
+      "de": [
+        "Auf wechselnden lokalen Bedarf statt feste Mengen reagieren",
+        "Unabhängig vom Bedarf gleiche Mengen beibehalten",
+        "Sofort alle Hilfe einstellen",
+        "Spender ohne Rückmeldung entscheiden lassen"
+      ]
+    },
+    "correctIndex": 0,
+    "explanation": {
+      "en": "現地の要望を随時反映 and 必要なものが必要な時に届く indicate responsiveness.",
+      "ko": "現地の要望を随時反映와 必要なものが必要な時に届く가 수요에 대한 대응을 강조합니다.",
+      "de": "現地の要望を随時反映 und 必要なものが必要な時に届く betonen bedarfsgerechte Hilfe."
+    }
+  },
+  {
+    "id": "listen-r87-29",
+    "level": "C1.2",
+    "title": {
+      "en": "An editorial meeting",
+      "ko": "편집 회의",
+      "de": "Eine Redaktionssitzung"
+    },
+    "skill": "main",
+    "script": "見出しを強くすれば記事への関心は高まりそうです。ただし、調査結果が示しているのは限定的な傾向にすぎません。\n読者の注意を引くためとはいえ、根拠を超えた断定は避けたいですね。\n数字のインパクトを生かしつつ、対象と条件を見出しの段階で明示できませんか。\nそれなら内容を誤認させずに済みそうです。",
+    "question": {
+      "en": "What editorial solution is suggested?",
+      "ko": "어떤 편집 방향이 제시되었나요?",
+      "de": "Welche redaktionelle Lösung wird vorgeschlagen?"
+    },
+    "options": {
+      "en": [
+        "Keep the striking figures but state the scope and conditions in the headline",
+        "Make an unrestricted causal claim",
+        "Remove numerical evidence",
+        "Use a vague headline with no information"
+      ],
+      "ko": [
+        "눈에 띄는 수치는 살리되 제목에 범위와 조건 명시",
+        "제한 없이 인과관계 단정",
+        "수치 근거 삭제",
+        "정보 없는 모호한 제목 사용"
+      ],
+      "de": [
+        "Auffällige Zahlen behalten, aber Geltungsbereich und Bedingungen im Titel nennen",
+        "Uneingeschränkte Kausalbehauptung aufstellen",
+        "Zahlenbelege entfernen",
+        "Vage Überschrift ohne Information verwenden"
+      ]
+    },
+    "correctIndex": 0,
+    "explanation": {
+      "en": "対象と条件を見出しの段階で明示 specifies how to avoid overstatement.",
+      "ko": "対象と条件を見出しの段階で明示는 과장을 피하는 방법입니다.",
+      "de": "対象と条件を見出しの段階で明示 nennt, wie Übertreibung vermieden wird."
+    }
+  },
+  {
+    "id": "listen-r87-30",
+    "level": "C1.2",
+    "title": {
+      "en": "Negotiating an agreement",
+      "ko": "합의 협상",
+      "de": "Eine Vereinbarung aushandeln"
+    },
+    "skill": "action",
+    "script": "先方が提示した条件を全面的に受け入れることは難しいものの、交渉を打ち切るのは得策ではありません。\n譲歩できる項目と、契約の根幹に関わるため譲れない項目を整理する必要がありますね。\nその上で代替案を示し、双方が受け入れられる余地を探りましょう。\n合意できない点まで曖昧にするのは避けましょう。",
+    "question": {
+      "en": "What negotiation strategy do they agree on?",
+      "ko": "어떤 협상 전략에 동의하나요?",
+      "de": "Auf welche Verhandlungsstrategie einigen sie sich?"
+    },
+    "options": {
+      "en": [
+        "Distinguish negotiable from essential conditions and propose alternatives",
+        "Accept all terms immediately",
+        "End negotiations without discussion",
+        "Leave disagreement unspecified"
+      ],
+      "ko": [
+        "양보 가능한 조건과 핵심 조건을 구분해 대안 제시",
+        "모든 조건을 즉시 수락",
+        "논의 없이 협상 종료",
+        "이견을 모호하게 남겨 둠"
+      ],
+      "de": [
+        "Verhandelbare von wesentlichen Bedingungen trennen und Alternativen anbieten",
+        "Alle Bedingungen sofort annehmen",
+        "Verhandlungen ohne Gespräch abbrechen",
+        "Uneinigkeit unklar lassen"
+      ]
+    },
+    "correctIndex": 0,
+    "explanation": {
+      "en": "譲歩できる項目 and 譲れない項目 plus 代替案 define the strategy.",
+      "ko": "譲歩できる項目, 譲れない項目와 代替案가 전략을 정합니다.",
+      "de": "譲歩できる項目, 譲れない項目 und 代替案 bestimmen die Strategie."
+    }
   }
 ]
