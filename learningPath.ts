@@ -1,7 +1,7 @@
 import type { StudyGoals,StudyPathway } from "./studyInsights";
 import { adaptiveRecovery } from './adaptiveRecovery';
 import {practiceRecommendations} from './practicePlan';
-import {contextEvidence} from './contextualPracticeEvidence';
+import {contextEvidence,kanjiEvidence} from './contextualPracticeEvidence';
 import { normalizeListeningProgress } from './b/src/utils/listeningProgress';
 import index from "./path-index.generated.json";
 import { ALL_LEVELS, PROFICIENCY_BANDS, type PersistedAppState, type LevelId } from "./b/src/types/curriculum";
@@ -44,6 +44,7 @@ export function learningPath(t:Foundations,k:FullLearnerSnapshot,b:PersistedAppS
     add(x.testedAbility==="vocab-listening"?"listening":x.entityType==="kanji"?"kanji":"vocabulary",x.id,x.localDate);
   }
   for(const e of contextEvidence(k.gameResults,now).values())add('vocabulary',e.id,e.last);
+  for(const e of kanjiEvidence(k.gameResults,now).values())add('kanji',e.id,e.last);
   for(const x of k.lessonProgress) if(x.status==="completed")add("vocabulary",x.lessonId,x.completedAt);
   for(const [id,x] of Object.entries(b.records))if(x.totalReviews>0)add("sentences",id,x.lastReviewedDate);
   for(const [id,x] of Object.entries(b.grammarRecords||{}))if(x.totalReviews>0)add("grammar",id,x.lastReviewedDate);

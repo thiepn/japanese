@@ -2,7 +2,7 @@ import type {PersistedAppState,PracticeActivityRecord} from './b/src/types/curri
 import type {FullLearnerSnapshot} from './k/src/storage/db';
 import type {createInMemoryFoundationsRepository} from './t/src/convergence/repository';
 import type {PathKind} from './learningPath';
-import {contextEvidence,contextById} from './contextualPracticeEvidence';
+import {contextEvidence,contextById,kanjiEvidence,kanjiById} from './contextualPracticeEvidence';
 import {recoverySignals} from './k/src/engine/recoverySignals';
 import {recoveryFamilyNames} from './k/src/engine/recoveryFamilyNames';
 import {trackedMistakeCategory} from './b/src/utils/weaknessScope';
@@ -122,6 +122,11 @@ export function adaptiveRecovery(t:Foundations,k:FullLearnerSnapshot,b:Persisted
   if(e.correct||!recent(e.last))continue;const item=contextById.get(e.id)!;
   specific.push({id:'context:'+e.id,kind:'vocabulary',count:1,misses:e.misses,level:item.level,topic:item.kind==='cloze'?'Word choice in a sentence|문장 속 어휘 선택|Wortwahl im Satz':'Meaning in context|문맥 속 의미|Bedeutung im Kontext',href:K+'practice&tab=context&contextItem='+item.id,last:e.last,priority:1+Math.min(e.misses-1,12),ready:e.todayAttempts<2,title:'Vocabulary in context retry|문맥 어휘 오답|Wortschatz im Kontext wiederholen',detail:replayDetail});
  }
+ const activeKanji=kanjiEvidence(k.gameResults,now);
+ for(const e of activeKanji.values()){
+  if(e.correct||!recent(e.last))continue;const item=kanjiById.get(e.id)!;
+  specific.push({id:'active-kanji:'+e.id,kind:'kanji',count:1,misses:e.misses,level:item.level,topic:item.kind==='recall'?'Written recall|한자 표기 회상|Schriftlicher Abruf':'Character discrimination|한자 구별|Zeichen unterscheiden',href:K+'practice&tab=active-kanji&kanjiItem='+item.id,last:e.last,priority:1+Math.min(e.misses-1,12),ready:e.todayAttempts<2,title:'Active kanji retry|한자 능동 연습 오답|Aktive Kanji erneut üben',detail:replayDetail});
+ }
  // Reading quiz records retain only the latest score. Do not invent attempt-level failures or
  // infer an independent pass from the durable best-score flag. Avoid stale question counts.
  for(const passage of index.reading){
@@ -131,7 +136,7 @@ export function adaptiveRecovery(t:Foundations,k:FullLearnerSnapshot,b:Persisted
  }
  groups.sort((a,b)=>Number(b.ready)-Number(a.ready)||b.priority-a.priority||b.last.localeCompare(a.last)||a.id.localeCompare(b.id));
  // One dedicated recovery round per day before advancing. Additional rounds are always optional.
- const recoveredToday=k.exerciseAttempts.some(a=>a.recoveryPractice&&a.localDate===today)||clinicToday||kanaWorked||exactRecoveryToday||[...context.values()].some(e=>e.retriedToday);
+ const recoveredToday=k.exerciseAttempts.some(a=>a.recoveryPractice&&a.localDate===today)||clinicToday||kanaWorked||exactRecoveryToday||[...context.values(),...activeKanji.values()].some(e=>e.retriedToday);
  // Preserve broader legacy recovery actions if they have no matching recent specific recommendation.
  const byDestination=new Map<string,RecoveryGroup>();
  for(const item of specific){

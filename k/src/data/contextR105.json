@@ -1,0 +1,1802 @@
+[
+  {
+    "id": "context-r105-01",
+    "level": "A1",
+    "kind": "cloze",
+    "lemma": "起きる",
+    "reading": "おきる",
+    "stem": "毎朝七時に目が覚めて、ベッドから［　］。",
+    "options": [
+      {
+        "en": "起きます",
+        "ko": "起きます",
+        "de": "起きます"
+      },
+      {
+        "en": "寝ます",
+        "ko": "寝ます",
+        "de": "寝ます"
+      },
+      {
+        "en": "閉めます",
+        "ko": "閉めます",
+        "de": "閉めます"
+      }
+    ],
+    "model": "毎朝七時に目が覚めて、ベッドから起きます。",
+    "translation": {
+      "en": "I wake up at seven every morning and get out of bed.",
+      "ko": "매일 아침 7시에 눈을 떠서 침대에서 일어납니다.",
+      "de": "Ich wache jeden Morgen um sieben auf und stehe auf."
+    },
+    "explanation": {
+      "en": "起きる means get up; 寝る means go to bed, 閉める means close.",
+      "ko": "起きる는 일어나다, 寝る는 자다, 閉める는 닫다입니다.",
+      "de": "起きる heißt aufstehen, 寝る schlafen gehen, 閉める schließen."
+    }
+  },
+  {
+    "id": "context-r105-02",
+    "level": "A1",
+    "kind": "cloze",
+    "lemma": "降りる",
+    "reading": "おりる",
+    "stem": "次の駅で電車を［　］。",
+    "options": [
+      {
+        "en": "降ります",
+        "ko": "降ります",
+        "de": "降ります"
+      },
+      {
+        "en": "乗ります",
+        "ko": "乗ります",
+        "de": "乗ります"
+      },
+      {
+        "en": "消します",
+        "ko": "消します",
+        "de": "消します"
+      }
+    ],
+    "model": "次の駅で電車を降ります。",
+    "translation": {
+      "en": "I get off the train at the next station.",
+      "ko": "다음 역에서 전철에서 내립니다.",
+      "de": "Ich steige am nächsten Bahnhof aus."
+    },
+    "explanation": {
+      "en": "電車を降りる uses を for the vehicle you leave; 乗る takes に.",
+      "ko": "電車を降りる는 내리는 교통수단에 を, 乗る는 に를 씁니다.",
+      "de": "電車を降りる verwendet を für das verlassene Verkehrsmittel; 乗る nimmt に."
+    }
+  },
+  {
+    "id": "context-r105-03",
+    "level": "A1",
+    "kind": "cloze",
+    "lemma": "枚",
+    "reading": "まい",
+    "stem": "切手を三［　］ください。",
+    "options": [
+      {
+        "en": "枚",
+        "ko": "枚",
+        "de": "枚"
+      },
+      {
+        "en": "本",
+        "ko": "本",
+        "de": "本"
+      },
+      {
+        "en": "杯",
+        "ko": "杯",
+        "de": "杯"
+      }
+    ],
+    "model": "切手を三枚ください。",
+    "translation": {
+      "en": "Three stamps, please.",
+      "ko": "우표 세 장 주세요.",
+      "de": "Drei Briefmarken, bitte."
+    },
+    "explanation": {
+      "en": "枚 counts thin flat objects; 本 long objects; 杯 cups or glasses.",
+      "ko": "枚는 얇고 납작한 물건, 本은 긴 물건, 杯는 잔을 셉니다.",
+      "de": "枚 zählt flache Dinge, 本 lange Dinge und 杯 Tassen oder Gläser."
+    }
+  },
+  {
+    "id": "context-r105-04",
+    "level": "A1",
+    "kind": "cloze",
+    "lemma": "匹",
+    "reading": "ひき",
+    "stem": "庭に小さい猫が二［　］います。",
+    "options": [
+      {
+        "en": "匹",
+        "ko": "匹",
+        "de": "匹"
+      },
+      {
+        "en": "冊",
+        "ko": "冊",
+        "de": "冊"
+      },
+      {
+        "en": "台",
+        "ko": "台",
+        "de": "台"
+      }
+    ],
+    "model": "庭に小さい猫が二匹います。",
+    "translation": {
+      "en": "There are two small cats in the garden.",
+      "ko": "정원에 작은 고양이 두 마리가 있습니다.",
+      "de": "Im Garten sind zwei kleine Katzen."
+    },
+    "explanation": {
+      "en": "匹 counts small animals; 冊 books, 台 machines or vehicles.",
+      "ko": "匹는 작은 동물, 冊은 책, 台는 기계나 차량을 셉니다.",
+      "de": "匹 zählt kleine Tiere, 冊 Bücher, 台 Geräte oder Fahrzeuge."
+    }
+  },
+  {
+    "id": "context-r105-05",
+    "level": "A1",
+    "kind": "cloze",
+    "lemma": "差す",
+    "reading": "さす",
+    "stem": "雨が降っているので、傘を［　］。",
+    "options": [
+      {
+        "en": "差します",
+        "ko": "差します",
+        "de": "差します"
+      },
+      {
+        "en": "かぶります",
+        "ko": "かぶります",
+        "de": "かぶります"
+      },
+      {
+        "en": "履きます",
+        "ko": "履きます",
+        "de": "履きます"
+      }
+    ],
+    "model": "雨が降っているので、傘を差します。",
+    "translation": {
+      "en": "It is raining, so I put up my umbrella.",
+      "ko": "비가 와서 우산을 씁니다.",
+      "de": "Es regnet, deshalb spanne ich den Schirm auf."
+    },
+    "explanation": {
+      "en": "傘を差す is the usual expression; かぶる is for covering the head and 履く for footwear.",
+      "ko": "우산은 傘を差す, 머리에 쓰는 것은 かぶる, 신발은 履く입니다.",
+      "de": "傘を差す ist die übliche Verbindung; かぶる betrifft Kopfbedeckungen, 履く Schuhe."
+    }
+  },
+  {
+    "id": "context-r105-06",
+    "level": "A1",
+    "kind": "cloze",
+    "lemma": "つける",
+    "reading": "つける",
+    "stem": "部屋が暗いので、電気を［　］。",
+    "options": [
+      {
+        "en": "つけます",
+        "ko": "つけます",
+        "de": "つけます"
+      },
+      {
+        "en": "消します",
+        "ko": "消します",
+        "de": "消します"
+      },
+      {
+        "en": "降ります",
+        "ko": "降ります",
+        "de": "降ります"
+      }
+    ],
+    "model": "部屋が暗いので、電気をつけます。",
+    "translation": {
+      "en": "The room is dark, so I turn on the light.",
+      "ko": "방이 어두워서 불을 켭니다.",
+      "de": "Das Zimmer ist dunkel, deshalb schalte ich das Licht an."
+    },
+    "explanation": {
+      "en": "電気をつける turns the light on; 消す turns it off.",
+      "ko": "電気をつける는 불을 켜다, 消す는 끄다입니다.",
+      "de": "電気をつける bedeutet Licht einschalten; 消す ausschalten."
+    }
+  },
+  {
+    "id": "context-r105-07",
+    "level": "A1",
+    "kind": "meaning",
+    "lemma": "早い",
+    "reading": "はやい",
+    "stem": "今日はいつもより【早く】学校に着いた。",
+    "options": [
+      {
+        "en": "earlier",
+        "ko": "더 일찍",
+        "de": "früher"
+      },
+      {
+        "en": "faster in speed",
+        "ko": "속도가 더 빠르게",
+        "de": "mit höherer Geschwindigkeit"
+      },
+      {
+        "en": "later",
+        "ko": "더 늦게",
+        "de": "später"
+      }
+    ],
+    "model": "今日はいつもより早く学校に着いた。",
+    "translation": {
+      "en": "I arrived at school earlier than usual today.",
+      "ko": "오늘은 평소보다 일찍 학교에 도착했다.",
+      "de": "Heute bin ich früher als sonst in der Schule angekommen."
+    },
+    "explanation": {
+      "en": "早い concerns timing; 速い concerns speed.",
+      "ko": "早い는 시각, 速い는 속도에 관한 말입니다.",
+      "de": "早い betrifft den Zeitpunkt, 速い die Geschwindigkeit."
+    }
+  },
+  {
+    "id": "context-r105-08",
+    "level": "A1",
+    "kind": "meaning",
+    "lemma": "出す",
+    "reading": "だす",
+    "stem": "朝、玄関の外に【ごみを出した】。",
+    "options": [
+      {
+        "en": "put out the rubbish",
+        "ko": "쓰레기를 내놓았다",
+        "de": "den Müll rausgestellt"
+      },
+      {
+        "en": "took a photograph",
+        "ko": "사진을 찍었다",
+        "de": "ein Foto gemacht"
+      },
+      {
+        "en": "returned home",
+        "ko": "집에 돌아왔다",
+        "de": "nach Hause zurückgekehrt"
+      }
+    ],
+    "model": "朝、玄関の外にごみを出した。",
+    "translation": {
+      "en": "I put the rubbish outside the entrance in the morning.",
+      "ko": "아침에 현관 밖에 쓰레기를 내놓았다.",
+      "de": "Morgens stellte ich den Müll vor die Eingangstür."
+    },
+    "explanation": {
+      "en": "ごみを出す means put rubbish out for collection.",
+      "ko": "ごみを出す는 수거할 쓰레기를 내놓는다는 뜻입니다.",
+      "de": "ごみを出す heißt, den Müll zur Abholung hinauszustellen."
+    }
+  },
+  {
+    "id": "context-r105-09",
+    "level": "A1",
+    "kind": "meaning",
+    "lemma": "入る",
+    "reading": "はいる",
+    "stem": "このかばんには本が三冊【入ります】。",
+    "options": [
+      {
+        "en": "fit inside",
+        "ko": "안에 들어간다",
+        "de": "hineinpassen"
+      },
+      {
+        "en": "come to visit",
+        "ko": "방문하러 온다",
+        "de": "zu Besuch kommen"
+      },
+      {
+        "en": "cost money",
+        "ko": "돈이 든다",
+        "de": "Geld kosten"
+      }
+    ],
+    "model": "このかばんには本が三冊入ります。",
+    "translation": {
+      "en": "Three books fit in this bag.",
+      "ko": "이 가방에는 책 세 권이 들어갑니다.",
+      "de": "In diese Tasche passen drei Bücher."
+    },
+    "explanation": {
+      "en": "入る can describe capacity, not only entering a place.",
+      "ko": "入る는 장소에 들어가는 것뿐 아니라 수용량도 나타냅니다.",
+      "de": "入る kann auch die Aufnahmekapazität ausdrücken."
+    }
+  },
+  {
+    "id": "context-r105-10",
+    "level": "A1",
+    "kind": "meaning",
+    "lemma": "橋",
+    "reading": "はし",
+    "stem": "川にかかっている【橋】を渡った。",
+    "options": [
+      {
+        "en": "bridge",
+        "ko": "다리",
+        "de": "Brücke"
+      },
+      {
+        "en": "chopsticks",
+        "ko": "젓가락",
+        "de": "Essstäbchen"
+      },
+      {
+        "en": "edge",
+        "ko": "가장자리",
+        "de": "Rand"
+      }
+    ],
+    "model": "川にかかっている橋を渡った。",
+    "translation": {
+      "en": "I crossed the bridge over the river.",
+      "ko": "강에 놓인 다리를 건넜다.",
+      "de": "Ich überquerte die Brücke über den Fluss."
+    },
+    "explanation": {
+      "en": "橋, 箸 and 端 can all be read はし; the river and 渡る identify 橋.",
+      "ko": "橋, 箸, 端는 모두 はし로 읽을 수 있지만 강과 渡る가 橋임을 알려 줍니다.",
+      "de": "橋, 箸 und 端 können はし gelesen werden; Fluss und 渡る weisen auf 橋 hin."
+    }
+  },
+  {
+    "id": "context-r105-11",
+    "level": "A2",
+    "kind": "cloze",
+    "lemma": "開く",
+    "reading": "あく",
+    "stem": "風で窓が突然［　］ので、部屋に冷たい空気が入った。",
+    "options": [
+      {
+        "en": "開いた",
+        "ko": "開いた",
+        "de": "開いた"
+      },
+      {
+        "en": "開けた",
+        "ko": "開けた",
+        "de": "開けた"
+      },
+      {
+        "en": "閉めた",
+        "ko": "閉めた",
+        "de": "閉めた"
+      }
+    ],
+    "model": "風で窓が突然開いたので、部屋に冷たい空気が入った。",
+    "translation": {
+      "en": "The window suddenly opened in the wind, letting cold air into the room.",
+      "ko": "바람 때문에 창문이 갑자기 열려 방에 찬 공기가 들어왔다.",
+      "de": "Das Fenster ging durch den Wind plötzlich auf, und kalte Luft kam herein."
+    },
+    "explanation": {
+      "en": "窓が開く describes the window opening; 窓を開ける describes someone opening it.",
+      "ko": "窓が開く는 창문이 열리는 것, 窓を開ける는 누군가 여는 것입니다.",
+      "de": "窓が開く beschreibt das Aufgehen; 窓を開ける das Öffnen durch jemanden."
+    }
+  },
+  {
+    "id": "context-r105-12",
+    "level": "A2",
+    "kind": "cloze",
+    "lemma": "決める",
+    "reading": "きめる",
+    "stem": "みんなで相談して、旅行の日を［　］。",
+    "options": [
+      {
+        "en": "決めた",
+        "ko": "決めた",
+        "de": "決めた"
+      },
+      {
+        "en": "決まった",
+        "ko": "決まった",
+        "de": "決まった"
+      },
+      {
+        "en": "着いた",
+        "ko": "着いた",
+        "de": "着いた"
+      }
+    ],
+    "model": "みんなで相談して、旅行の日を決めた。",
+    "translation": {
+      "en": "We discussed it and decided the travel date.",
+      "ko": "다 함께 의논해서 여행 날짜를 정했다.",
+      "de": "Wir besprachen es und legten den Reisetermin fest."
+    },
+    "explanation": {
+      "en": "日を決める is transitive; 日が決まる means the date is settled.",
+      "ko": "日を決める는 날짜를 정하다, 日が決まる는 날짜가 정해지다입니다.",
+      "de": "日を決める ist transitiv; 日が決まる heißt, dass der Termin feststeht."
+    }
+  },
+  {
+    "id": "context-r105-13",
+    "level": "A2",
+    "kind": "cloze",
+    "lemma": "引く",
+    "reading": "ひく",
+    "stem": "寒い日に薄着で出かけて、風邪を［　］。",
+    "options": [
+      {
+        "en": "引いた",
+        "ko": "引いた",
+        "de": "引いた"
+      },
+      {
+        "en": "かけた",
+        "ko": "かけた",
+        "de": "かけた"
+      },
+      {
+        "en": "乗った",
+        "ko": "乗った",
+        "de": "乗った"
+      }
+    ],
+    "model": "寒い日に薄着で出かけて、風邪を引いた。",
+    "translation": {
+      "en": "I went out lightly dressed on a cold day and caught a cold.",
+      "ko": "추운 날 옷을 얇게 입고 나갔다가 감기에 걸렸다.",
+      "de": "Ich ging an einem kalten Tag zu dünn angezogen hinaus und erkältete mich."
+    },
+    "explanation": {
+      "en": "風邪を引く is the fixed expression for catching a cold.",
+      "ko": "감기에 걸리다는 風邪を引く라고 합니다.",
+      "de": "風邪を引く ist die feste Verbindung für sich erkälten."
+    }
+  },
+  {
+    "id": "context-r105-14",
+    "level": "A2",
+    "kind": "cloze",
+    "lemma": "参加する",
+    "reading": "さんかする",
+    "stem": "友達に誘われて、地域のお祭りに［　］。",
+    "options": [
+      {
+        "en": "参加した",
+        "ko": "参加した",
+        "de": "参加した"
+      },
+      {
+        "en": "出発した",
+        "ko": "出発した",
+        "de": "出発した"
+      },
+      {
+        "en": "卒業した",
+        "ko": "卒業した",
+        "de": "卒業した"
+      }
+    ],
+    "model": "友達に誘われて、地域のお祭りに参加した。",
+    "translation": {
+      "en": "A friend invited me, so I took part in the local festival.",
+      "ko": "친구의 권유로 지역 축제에 참가했다.",
+      "de": "Ein Freund lud mich ein, und ich nahm am Stadtteilfest teil."
+    },
+    "explanation": {
+      "en": "参加する takes に for an event you join; 出発 is departure, 卒業 graduation.",
+      "ko": "参加する는 참여하는 행사에 に를 씁니다. 出発은 출발, 卒業은 졸업입니다.",
+      "de": "参加する verwendet に für die Veranstaltung; 出発 ist Abfahrt, 卒業 Abschluss."
+    }
+  },
+  {
+    "id": "context-r105-15",
+    "level": "A2",
+    "kind": "cloze",
+    "lemma": "足りる",
+    "reading": "たりる",
+    "stem": "切符は二千円だが、財布には千円しかない。お金が［　］。",
+    "options": [
+      {
+        "en": "足りない",
+        "ko": "足りない",
+        "de": "足りない"
+      },
+      {
+        "en": "余る",
+        "ko": "余る",
+        "de": "余る"
+      },
+      {
+        "en": "届く",
+        "ko": "届く",
+        "de": "届く"
+      }
+    ],
+    "model": "切符は二千円だが、財布には千円しかない。お金が足りない。",
+    "translation": {
+      "en": "The ticket costs 2,000 yen but I only have 1,000. I don't have enough money.",
+      "ko": "표는 2천 엔인데 지갑에는 천 엔뿐이다. 돈이 부족하다.",
+      "de": "Die Fahrkarte kostet 2.000 Yen, aber ich habe nur 1.000. Das Geld reicht nicht."
+    },
+    "explanation": {
+      "en": "足りない indicates shortage; 余る means have a surplus.",
+      "ko": "足りない는 부족하다, 余る는 남다입니다.",
+      "de": "足りない bezeichnet einen Mangel; 余る einen Überschuss."
+    }
+  },
+  {
+    "id": "context-r105-16",
+    "level": "A2",
+    "kind": "cloze",
+    "lemma": "杯",
+    "reading": "はい",
+    "stem": "コーヒーを二［　］注文した。",
+    "options": [
+      {
+        "en": "杯",
+        "ko": "杯",
+        "de": "杯"
+      },
+      {
+        "en": "枚",
+        "ko": "枚",
+        "de": "枚"
+      },
+      {
+        "en": "冊",
+        "ko": "冊",
+        "de": "冊"
+      }
+    ],
+    "model": "コーヒーを二杯注文した。",
+    "translation": {
+      "en": "I ordered two cups of coffee.",
+      "ko": "커피 두 잔을 주문했다.",
+      "de": "Ich bestellte zwei Tassen Kaffee."
+    },
+    "explanation": {
+      "en": "杯 counts cups or glasses; 二杯 is にはい.",
+      "ko": "杯는 잔을 세며 二杯는 にはい로 읽습니다.",
+      "de": "杯 zählt Tassen und Gläser; 二杯 liest man にはい."
+    }
+  },
+  {
+    "id": "context-r105-17",
+    "level": "A2",
+    "kind": "meaning",
+    "lemma": "会う",
+    "reading": "あう",
+    "stem": "駅前で偶然、昔の先生に【会った】。",
+    "options": [
+      {
+        "en": "met",
+        "ko": "만났다",
+        "de": "traf"
+      },
+      {
+        "en": "fitted",
+        "ko": "맞았다",
+        "de": "passte"
+      },
+      {
+        "en": "opened",
+        "ko": "열었다",
+        "de": "öffnete"
+      }
+    ],
+    "model": "駅前で偶然、昔の先生に会った。",
+    "translation": {
+      "en": "I happened to meet my former teacher in front of the station.",
+      "ko": "역 앞에서 우연히 옛 선생님을 만났다.",
+      "de": "Vor dem Bahnhof traf ich zufällig meine frühere Lehrkraft."
+    },
+    "explanation": {
+      "en": "人に会う means meet a person; 合う is fit or match.",
+      "ko": "人に会う는 사람을 만나다, 合う는 맞다입니다.",
+      "de": "人に会う heißt eine Person treffen; 合う heißt passen."
+    }
+  },
+  {
+    "id": "context-r105-18",
+    "level": "A2",
+    "kind": "meaning",
+    "lemma": "込む",
+    "reading": "こむ",
+    "stem": "連休で高速道路が【込んでいる】。",
+    "options": [
+      {
+        "en": "congested",
+        "ko": "혼잡하다",
+        "de": "überfüllt"
+      },
+      {
+        "en": "closed permanently",
+        "ko": "영구 폐쇄되었다",
+        "de": "dauerhaft geschlossen"
+      },
+      {
+        "en": "empty",
+        "ko": "비어 있다",
+        "de": "leer"
+      }
+    ],
+    "model": "連休で高速道路が込んでいる。",
+    "translation": {
+      "en": "The highway is congested during the holiday.",
+      "ko": "연휴라 고속도로가 혼잡하다.",
+      "de": "Wegen der Feiertage ist die Autobahn verstopft."
+    },
+    "explanation": {
+      "en": "込む or 混む describes a crowded place or traffic.",
+      "ko": "込む 또는 混む는 장소나 교통이 혼잡하다는 뜻입니다.",
+      "de": "込む oder 混む beschreibt Gedränge oder Stau."
+    }
+  },
+  {
+    "id": "context-r105-19",
+    "level": "A2",
+    "kind": "meaning",
+    "lemma": "取る",
+    "reading": "とる",
+    "stem": "明日は仕事がないので、一日【休みを取る】。",
+    "options": [
+      {
+        "en": "take a day off",
+        "ko": "하루 휴가를 내다",
+        "de": "einen Tag freinehmen"
+      },
+      {
+        "en": "take a picture",
+        "ko": "사진을 찍다",
+        "de": "ein Foto machen"
+      },
+      {
+        "en": "cancel a holiday",
+        "ko": "휴가를 취소하다",
+        "de": "Urlaub absagen"
+      }
+    ],
+    "model": "明日は仕事がないので、一日休みを取る。",
+    "translation": {
+      "en": "I have no work tomorrow, so I'll take the day off.",
+      "ko": "내일 일이 없어서 하루 쉴 예정이다.",
+      "de": "Morgen habe ich keine Arbeit, deshalb nehme ich mir einen Tag frei."
+    },
+    "explanation": {
+      "en": "休みを取る means take time off; it does not mean physically pick something up.",
+      "ko": "休みを取る는 휴가를 내다라는 관용 결합입니다.",
+      "de": "休みを取る bedeutet sich freinehmen, nicht etwas aufheben."
+    }
+  },
+  {
+    "id": "context-r105-20",
+    "level": "A2",
+    "kind": "meaning",
+    "lemma": "大丈夫",
+    "reading": "だいじょうぶ",
+    "stem": "お茶をもう一杯いかがですか。― いえ、【大丈夫です】。",
+    "options": [
+      {
+        "en": "no, thank you",
+        "ko": "아니요 괜찮습니다",
+        "de": "nein, danke"
+      },
+      {
+        "en": "I am in danger",
+        "ko": "위험합니다",
+        "de": "ich bin in Gefahr"
+      },
+      {
+        "en": "please bring two",
+        "ko": "두 잔 주세요",
+        "de": "bitte zwei bringen"
+      }
+    ],
+    "model": "お茶をもう一杯いかがですか。― いえ、大丈夫です。",
+    "translation": {
+      "en": "Would you like another cup of tea? — No, thank you.",
+      "ko": "차 한 잔 더 드릴까요? 아니요, 괜찮습니다.",
+      "de": "Möchten Sie noch eine Tasse Tee? Nein, danke."
+    },
+    "explanation": {
+      "en": "With いえ and an offer, 大丈夫です politely declines rather than requesting more.",
+      "ko": "권유에 いえ와 함께 大丈夫です라고 하면 정중히 거절하는 뜻입니다.",
+      "de": "Mit いえ als Reaktion auf ein Angebot lehnt 大丈夫です höflich ab."
+    }
+  },
+  {
+    "id": "context-r105-21",
+    "level": "B1",
+    "kind": "cloze",
+    "lemma": "相談する",
+    "reading": "そうだんする",
+    "stem": "進路を一人で決められず、先生に［　］。",
+    "options": [
+      {
+        "en": "相談した",
+        "ko": "相談した",
+        "de": "相談した"
+      },
+      {
+        "en": "比較した",
+        "ko": "比較した",
+        "de": "比較した"
+      },
+      {
+        "en": "賛成した",
+        "ko": "賛成した",
+        "de": "賛成した"
+      }
+    ],
+    "model": "進路を一人で決められず、先生に相談した。",
+    "translation": {
+      "en": "Unable to decide on my future alone, I consulted my teacher.",
+      "ko": "혼자 진로를 정하지 못해 선생님과 상담했다.",
+      "de": "Ich konnte mich nicht allein entscheiden und beriet mich mit meiner Lehrkraft."
+    },
+    "explanation": {
+      "en": "人に相談する means seek advice; 賛成する means agree with a proposal.",
+      "ko": "人に相談する는 조언을 구하다, 賛成する는 제안에 찬성하다입니다.",
+      "de": "人に相談する heißt Rat suchen; 賛成する einem Vorschlag zustimmen."
+    }
+  },
+  {
+    "id": "context-r105-22",
+    "level": "B1",
+    "kind": "cloze",
+    "lemma": "気をつける",
+    "reading": "きをつける",
+    "stem": "床がぬれているので、転ばないように［　］ください。",
+    "options": [
+      {
+        "en": "気をつけて",
+        "ko": "気をつけて",
+        "de": "気をつけて"
+      },
+      {
+        "en": "気に入って",
+        "ko": "気に入って",
+        "de": "気に入って"
+      },
+      {
+        "en": "気を失って",
+        "ko": "気を失って",
+        "de": "気を失って"
+      }
+    ],
+    "model": "床がぬれているので、転ばないように気をつけてください。",
+    "translation": {
+      "en": "The floor is wet, so please be careful not to slip.",
+      "ko": "바닥이 젖어 있으니 넘어지지 않도록 조심하세요.",
+      "de": "Der Boden ist nass; pass auf, dass du nicht ausrutschst."
+    },
+    "explanation": {
+      "en": "気をつける means be careful; 気に入る means like, 気を失う lose consciousness.",
+      "ko": "気をつける는 조심하다, 気に入る는 마음에 들다, 気を失う는 의식을 잃다입니다.",
+      "de": "気をつける heißt aufpassen; 気に入る gefallen, 気を失う bewusstlos werden."
+    }
+  },
+  {
+    "id": "context-r105-23",
+    "level": "B1",
+    "kind": "cloze",
+    "lemma": "防ぐ",
+    "reading": "ふせぐ",
+    "stem": "感染を［　］ため、手洗いを徹底する。",
+    "options": [
+      {
+        "en": "防ぐ",
+        "ko": "防ぐ",
+        "de": "防ぐ"
+      },
+      {
+        "en": "招く",
+        "ko": "招く",
+        "de": "招く"
+      },
+      {
+        "en": "広める",
+        "ko": "広める",
+        "de": "広める"
+      }
+    ],
+    "model": "感染を防ぐため、手洗いを徹底する。",
+    "translation": {
+      "en": "We wash hands thoroughly to prevent infection.",
+      "ko": "감염을 예방하기 위해 손 씻기를 철저히 한다.",
+      "de": "Wir waschen gründlich die Hände, um Infektionen zu verhindern."
+    },
+    "explanation": {
+      "en": "防ぐ means prevent; 招く can cause or invite, 広める spread.",
+      "ko": "防ぐ는 예방하다, 招く는 초래하다, 広める는 퍼뜨리다입니다.",
+      "de": "防ぐ heißt verhindern; 招く herbeiführen, 広める verbreiten."
+    }
+  },
+  {
+    "id": "context-r105-24",
+    "level": "B1",
+    "kind": "cloze",
+    "lemma": "立てる",
+    "reading": "たてる",
+    "stem": "試験まで二週間あるので、勉強の計画を［　］。",
+    "options": [
+      {
+        "en": "立てた",
+        "ko": "立てた",
+        "de": "立てた"
+      },
+      {
+        "en": "立った",
+        "ko": "立った",
+        "de": "立った"
+      },
+      {
+        "en": "向かった",
+        "ko": "向かった",
+        "de": "向かった"
+      }
+    ],
+    "model": "試験まで二週間あるので、勉強の計画を立てた。",
+    "translation": {
+      "en": "With two weeks until the exam, I made a study plan.",
+      "ko": "시험까지 2주 남아서 공부 계획을 세웠다.",
+      "de": "Da es noch zwei Wochen bis zur Prüfung sind, erstellte ich einen Lernplan."
+    },
+    "explanation": {
+      "en": "計画を立てる means make a plan; 立つ is intransitive.",
+      "ko": "計画を立てる는 계획을 세우다이며 立つ는 자동사입니다.",
+      "de": "計画を立てる heißt einen Plan erstellen; 立つ ist intransitiv."
+    }
+  },
+  {
+    "id": "context-r105-25",
+    "level": "B1",
+    "kind": "cloze",
+    "lemma": "伝わる",
+    "reading": "つたわる",
+    "stem": "説明が曖昧で、意図が相手にうまく［　］。",
+    "options": [
+      {
+        "en": "伝わらなかった",
+        "ko": "伝わらなかった",
+        "de": "伝わらなかった"
+      },
+      {
+        "en": "伝えなかった",
+        "ko": "伝えなかった",
+        "de": "伝えなかった"
+      },
+      {
+        "en": "知らせなかった",
+        "ko": "知らせなかった",
+        "de": "知らせなかった"
+      }
+    ],
+    "model": "説明が曖昧で、意図が相手にうまく伝わらなかった。",
+    "translation": {
+      "en": "The explanation was unclear, and my intention did not get across.",
+      "ko": "설명이 모호해서 의도가 상대에게 잘 전달되지 않았다.",
+      "de": "Die Erklärung war unklar, und die Absicht kam nicht richtig an."
+    },
+    "explanation": {
+      "en": "意図が伝わる is intransitive; 意図を伝える is transitive.",
+      "ko": "意図が伝わる는 의도가 전달되다, 意図を伝える는 의도를 전달하다입니다.",
+      "de": "意図が伝わる ist intransitiv; 意図を伝える ist transitiv."
+    }
+  },
+  {
+    "id": "context-r105-26",
+    "level": "B1",
+    "kind": "cloze",
+    "lemma": "応じる",
+    "reading": "おうじる",
+    "stem": "人数に［　］、会場の広さを変える。",
+    "options": [
+      {
+        "en": "応じて",
+        "ko": "応じて",
+        "de": "応じて"
+      },
+      {
+        "en": "反して",
+        "ko": "反して",
+        "de": "反して"
+      },
+      {
+        "en": "向かって",
+        "ko": "向かって",
+        "de": "向かって"
+      }
+    ],
+    "model": "人数に応じて、会場の広さを変える。",
+    "translation": {
+      "en": "We vary the venue size according to the number of people.",
+      "ko": "인원수에 따라 장소의 크기를 바꾼다.",
+      "de": "Wir passen die Raumgröße an die Personenzahl an."
+    },
+    "explanation": {
+      "en": "に応じて means according to a condition; に反して means contrary to it.",
+      "ko": "に応じて는 조건에 따라, に反して는 반대로입니다.",
+      "de": "に応じて heißt je nach Bedingung; に反して heißt entgegen."
+    }
+  },
+  {
+    "id": "context-r105-27",
+    "level": "B1",
+    "kind": "meaning",
+    "lemma": "見送る",
+    "reading": "みおくる",
+    "stem": "予算が足りず、今年の購入は【見送る】ことにした。",
+    "options": [
+      {
+        "en": "decided not to proceed for now",
+        "ko": "일단 보류하기로 했다",
+        "de": "beschloss, vorerst darauf zu verzichten"
+      },
+      {
+        "en": "saw someone off",
+        "ko": "누군가를 배웅했다",
+        "de": "verabschiedete jemanden"
+      },
+      {
+        "en": "purchased immediately",
+        "ko": "즉시 구입했다",
+        "de": "kaufte sofort"
+      }
+    ],
+    "model": "予算が足りず、今年の購入は見送ることにした。",
+    "translation": {
+      "en": "Because the budget was insufficient, we decided to postpone the purchase this year.",
+      "ko": "예산이 부족해 올해 구매는 보류하기로 했다.",
+      "de": "Wegen des knappen Budgets verzichteten wir dieses Jahr vorerst auf den Kauf."
+    },
+    "explanation": {
+      "en": "見送る can mean defer or forgo a planned action, besides seeing someone off.",
+      "ko": "見送る는 배웅하다 외에 계획을 보류하거나 실행하지 않다는 뜻도 있습니다.",
+      "de": "見送る kann neben verabschieden auch vorerst auf etwas verzichten bedeuten."
+    }
+  },
+  {
+    "id": "context-r105-28",
+    "level": "B1",
+    "kind": "meaning",
+    "lemma": "気がする",
+    "reading": "きがする",
+    "stem": "この道は前にも通った【気がする】。",
+    "options": [
+      {
+        "en": "have the feeling",
+        "ko": "그런 느낌이 든다",
+        "de": "das Gefühl haben"
+      },
+      {
+        "en": "lose interest",
+        "ko": "흥미를 잃다",
+        "de": "das Interesse verlieren"
+      },
+      {
+        "en": "be certain",
+        "ko": "확신하다",
+        "de": "sicher sein"
+      }
+    ],
+    "model": "この道は前にも通った気がする。",
+    "translation": {
+      "en": "I have a feeling I've been down this road before.",
+      "ko": "이 길을 전에도 지나간 느낌이 든다.",
+      "de": "Ich habe das Gefühl, schon einmal hier entlanggegangen zu sein."
+    },
+    "explanation": {
+      "en": "気がする expresses a subjective impression, not certainty.",
+      "ko": "気がする는 확신이 아니라 주관적인 느낌을 나타냅니다.",
+      "de": "気がする drückt einen subjektiven Eindruck aus, keine Gewissheit."
+    }
+  },
+  {
+    "id": "context-r105-29",
+    "level": "B1",
+    "kind": "meaning",
+    "lemma": "当てる",
+    "reading": "あてる",
+    "stem": "彼女はクイズの答えをすぐに【当てた】。",
+    "options": [
+      {
+        "en": "guessed correctly",
+        "ko": "맞혔다",
+        "de": "erriet richtig"
+      },
+      {
+        "en": "apologized",
+        "ko": "사과했다",
+        "de": "entschuldigte sich"
+      },
+      {
+        "en": "translated",
+        "ko": "번역했다",
+        "de": "übersetzte"
+      }
+    ],
+    "model": "彼女はクイズの答えをすぐに当てた。",
+    "translation": {
+      "en": "She guessed the quiz answer immediately.",
+      "ko": "그녀는 퀴즈 정답을 바로 맞혔다.",
+      "de": "Sie erriet sofort die Antwort auf das Quiz."
+    },
+    "explanation": {
+      "en": "答えを当てる means guess correctly; the same verb can mean apply or strike in other contexts.",
+      "ko": "答えを当てる는 정답을 맞히다입니다. 다른 문맥에서는 대다 등의 뜻도 있습니다.",
+      "de": "答えを当てる heißt richtig erraten; in anderen Kontexten kann 当てる anlegen oder treffen bedeuten."
+    }
+  },
+  {
+    "id": "context-r105-30",
+    "level": "B1",
+    "kind": "meaning",
+    "lemma": "手を貸す",
+    "reading": "てをかす",
+    "stem": "荷物が重そうですね。少し【手を貸しましょうか】。",
+    "options": [
+      {
+        "en": "offer help",
+        "ko": "도와드릴까요",
+        "de": "soll ich helfen"
+      },
+      {
+        "en": "borrow money",
+        "ko": "돈을 빌릴까요",
+        "de": "soll ich Geld leihen"
+      },
+      {
+        "en": "shake hands",
+        "ko": "악수할까요",
+        "de": "sollen wir uns die Hand geben"
+      }
+    ],
+    "model": "荷物が重そうですね。少し手を貸しましょうか。",
+    "translation": {
+      "en": "That luggage looks heavy. Shall I lend a hand?",
+      "ko": "짐이 무거워 보이네요. 좀 도와드릴까요?",
+      "de": "Das Gepäck sieht schwer aus. Soll ich helfen?"
+    },
+    "explanation": {
+      "en": "手を貸す is an idiom meaning help someone.",
+      "ko": "手を貸す는 누군가를 돕는다는 관용 표현입니다.",
+      "de": "手を貸す ist eine Redewendung für jemandem helfen."
+    }
+  },
+  {
+    "id": "context-r105-31",
+    "level": "B2",
+    "kind": "cloze",
+    "lemma": "招く",
+    "reading": "まねく",
+    "stem": "不正確な情報は誤解を［　］おそれがある。",
+    "options": [
+      {
+        "en": "招く",
+        "ko": "招く",
+        "de": "招く"
+      },
+      {
+        "en": "解く",
+        "ko": "解く",
+        "de": "解く"
+      },
+      {
+        "en": "防ぐ",
+        "ko": "防ぐ",
+        "de": "防ぐ"
+      }
+    ],
+    "model": "不正確な情報は誤解を招くおそれがある。",
+    "translation": {
+      "en": "Inaccurate information may cause misunderstanding.",
+      "ko": "부정확한 정보는 오해를 초래할 우려가 있다.",
+      "de": "Ungenaue Informationen können Missverständnisse hervorrufen."
+    },
+    "explanation": {
+      "en": "誤解を招く means cause misunderstanding; 解く means clear it up, 防ぐ prevent it.",
+      "ko": "誤解を招く는 오해를 초래하다, 解く는 풀다, 防ぐ는 방지하다입니다.",
+      "de": "誤解を招く heißt Missverständnisse hervorrufen; 解く ausräumen, 防ぐ verhindern."
+    }
+  },
+  {
+    "id": "context-r105-32",
+    "level": "B2",
+    "kind": "cloze",
+    "lemma": "経る",
+    "reading": "へる",
+    "stem": "厳しい審査を［　］、ようやく採用が決まった。",
+    "options": [
+      {
+        "en": "経て",
+        "ko": "経て",
+        "de": "経て"
+      },
+      {
+        "en": "沿って",
+        "ko": "沿って",
+        "de": "沿って"
+      },
+      {
+        "en": "外れて",
+        "ko": "外れて",
+        "de": "外れて"
+      }
+    ],
+    "model": "厳しい審査を経て、ようやく採用が決まった。",
+    "translation": {
+      "en": "After undergoing a strict review, the hiring decision was finally made.",
+      "ko": "엄격한 심사를 거쳐 마침내 채용이 결정되었다.",
+      "de": "Nach einem strengen Auswahlverfahren wurde die Einstellung endlich beschlossen."
+    },
+    "explanation": {
+      "en": "審査を経る means go through a process; 沿う takes に and means follow along.",
+      "ko": "審査を経る는 심사를 거치다입니다. 沿う는 に와 함께 따르다는 뜻입니다.",
+      "de": "審査を経る heißt ein Verfahren durchlaufen; 沿う nimmt に und bedeutet folgen."
+    }
+  },
+  {
+    "id": "context-r105-33",
+    "level": "B2",
+    "kind": "cloze",
+    "lemma": "問う",
+    "reading": "とう",
+    "stem": "事故の原因だけでなく、管理者の責任も［　］必要がある。",
+    "options": [
+      {
+        "en": "問う",
+        "ko": "問う",
+        "de": "問う"
+      },
+      {
+        "en": "負う",
+        "ko": "負う",
+        "de": "負う"
+      },
+      {
+        "en": "果たす",
+        "ko": "果たす",
+        "de": "果たす"
+      }
+    ],
+    "model": "事故の原因だけでなく、管理者の責任も問う必要がある。",
+    "translation": {
+      "en": "We need to examine not just the cause of the accident but also the manager's responsibility.",
+      "ko": "사고 원인뿐 아니라 관리자의 책임도 물을 필요가 있다.",
+      "de": "Wir müssen nicht nur die Unfallursache, sondern auch die Verantwortung der Leitung hinterfragen."
+    },
+    "explanation": {
+      "en": "責任を問う means hold someone accountable; 負う means bear responsibility, 果たす fulfill it.",
+      "ko": "責任を問う는 책임을 묻다, 負う는 책임을 지다, 果たす는 다하다입니다.",
+      "de": "責任を問う heißt Verantwortung einfordern; 負う tragen, 果たす erfüllen."
+    }
+  },
+  {
+    "id": "context-r105-34",
+    "level": "B2",
+    "kind": "cloze",
+    "lemma": "伴う",
+    "reading": "ともなう",
+    "stem": "大規模な改修には多額の費用が［　］。",
+    "options": [
+      {
+        "en": "伴う",
+        "ko": "伴う",
+        "de": "伴う"
+      },
+      {
+        "en": "断る",
+        "ko": "断る",
+        "de": "断る"
+      },
+      {
+        "en": "備える",
+        "ko": "備える",
+        "de": "備える"
+      }
+    ],
+    "model": "大規模な改修には多額の費用が伴う。",
+    "translation": {
+      "en": "A major renovation entails substantial expense.",
+      "ko": "대규모 개보수에는 많은 비용이 수반된다.",
+      "de": "Ein großer Umbau bringt erhebliche Kosten mit sich."
+    },
+    "explanation": {
+      "en": "費用が伴う expresses costs accompanying an action.",
+      "ko": "費用が伴う는 어떤 행동에 비용이 수반됨을 뜻합니다.",
+      "de": "費用が伴う drückt aus, dass mit einer Handlung Kosten einhergehen."
+    }
+  },
+  {
+    "id": "context-r105-35",
+    "level": "B2",
+    "kind": "cloze",
+    "lemma": "及ぼす",
+    "reading": "およぼす",
+    "stem": "睡眠不足は判断力に悪影響を［　］。",
+    "options": [
+      {
+        "en": "及ぼす",
+        "ko": "及ぼす",
+        "de": "及ぼす"
+      },
+      {
+        "en": "及ぶ",
+        "ko": "及ぶ",
+        "de": "及ぶ"
+      },
+      {
+        "en": "補う",
+        "ko": "補う",
+        "de": "補う"
+      }
+    ],
+    "model": "睡眠不足は判断力に悪影響を及ぼす。",
+    "translation": {
+      "en": "Lack of sleep adversely affects judgment.",
+      "ko": "수면 부족은 판단력에 악영향을 미친다.",
+      "de": "Schlafmangel wirkt sich negativ auf das Urteilsvermögen aus."
+    },
+    "explanation": {
+      "en": "影響を及ぼす is transitive; 影響が及ぶ is intransitive.",
+      "ko": "影響を及ぼす는 영향을 미치다, 影響が及ぶ는 영향이 미치다입니다.",
+      "de": "影響を及ぼす ist transitiv; 影響が及ぶ intransitiv."
+    }
+  },
+  {
+    "id": "context-r105-36",
+    "level": "B2",
+    "kind": "cloze",
+    "lemma": "沿う",
+    "reading": "そう",
+    "stem": "利用規約に［　］手続きを進めてください。",
+    "options": [
+      {
+        "en": "沿って",
+        "ko": "沿って",
+        "de": "沿って"
+      },
+      {
+        "en": "もとづけて",
+        "ko": "もとづけて",
+        "de": "もとづけて"
+      },
+      {
+        "en": "反して",
+        "ko": "反して",
+        "de": "反して"
+      }
+    ],
+    "model": "利用規約に沿って手続きを進めてください。",
+    "translation": {
+      "en": "Please proceed in accordance with the terms of use.",
+      "ko": "이용 약관에 따라 절차를 진행해 주세요.",
+      "de": "Bitte führen Sie das Verfahren gemäß den Nutzungsbedingungen durch."
+    },
+    "explanation": {
+      "en": "に沿って means in accordance with; に反して means contrary to.",
+      "ko": "に沿って는 ~에 따라, に反して는 ~에 반하여입니다.",
+      "de": "に沿って bedeutet gemäß; に反して bedeutet entgegen."
+    }
+  },
+  {
+    "id": "context-r105-37",
+    "level": "B2",
+    "kind": "meaning",
+    "lemma": "見合わせる",
+    "reading": "みあわせる",
+    "stem": "強風のため、列車の運転を一時【見合わせている】。",
+    "options": [
+      {
+        "en": "temporarily suspending",
+        "ko": "일시적으로 중단 중이다",
+        "de": "vorübergehend aussetzen"
+      },
+      {
+        "en": "comparing timetables",
+        "ko": "시간표를 비교 중이다",
+        "de": "Fahrpläne vergleichen"
+      },
+      {
+        "en": "speeding up trains",
+        "ko": "열차 속도를 높이는 중이다",
+        "de": "Züge beschleunigen"
+      }
+    ],
+    "model": "強風のため、列車の運転を一時見合わせている。",
+    "translation": {
+      "en": "Train services are temporarily suspended due to strong winds.",
+      "ko": "강풍 때문에 열차 운행을 일시 중단 중이다.",
+      "de": "Wegen starken Windes ist der Zugverkehr vorübergehend eingestellt."
+    },
+    "explanation": {
+      "en": "運転を見合わせる is the public announcement phrase for suspending operations for now.",
+      "ko": "運転を見合わせる는 운행을 일시 보류한다는 안내 표현입니다.",
+      "de": "運転を見合わせる ist eine Ansageformel für die vorläufige Betriebseinstellung."
+    }
+  },
+  {
+    "id": "context-r105-38",
+    "level": "B2",
+    "kind": "meaning",
+    "lemma": "目を通す",
+    "reading": "めをとおす",
+    "stem": "会議までに資料に【目を通して】おいてください。",
+    "options": [
+      {
+        "en": "look through the material",
+        "ko": "자료를 훑어보다",
+        "de": "die Unterlagen durchsehen"
+      },
+      {
+        "en": "memorize every word",
+        "ko": "모든 단어를 외우다",
+        "de": "jedes Wort auswendig lernen"
+      },
+      {
+        "en": "throw away the material",
+        "ko": "자료를 버리다",
+        "de": "die Unterlagen wegwerfen"
+      }
+    ],
+    "model": "会議までに資料に目を通しておいてください。",
+    "translation": {
+      "en": "Please look through the materials before the meeting.",
+      "ko": "회의 전까지 자료를 훑어봐 주세요.",
+      "de": "Bitte sehen Sie die Unterlagen vor der Sitzung durch."
+    },
+    "explanation": {
+      "en": "目を通す means read through or look over, not necessarily memorize.",
+      "ko": "目を通す는 읽어 보거나 훑어보다이고 반드시 암기한다는 뜻은 아닙니다.",
+      "de": "目を通す heißt durchsehen oder überfliegen, nicht zwingend auswendig lernen."
+    }
+  },
+  {
+    "id": "context-r105-39",
+    "level": "B2",
+    "kind": "meaning",
+    "lemma": "見逃す",
+    "reading": "みのがす",
+    "stem": "細かな変更点を【見逃さない】よう、契約書を再確認した。",
+    "options": [
+      {
+        "en": "not overlook",
+        "ko": "놓치지 않다",
+        "de": "nicht übersehen"
+      },
+      {
+        "en": "not forgive",
+        "ko": "용서하지 않다",
+        "de": "nicht verzeihen"
+      },
+      {
+        "en": "not take away",
+        "ko": "가져가지 않다",
+        "de": "nicht wegnehmen"
+      }
+    ],
+    "model": "細かな変更点を見逃さないよう、契約書を再確認した。",
+    "translation": {
+      "en": "I rechecked the contract to avoid overlooking small changes.",
+      "ko": "작은 변경 사항을 놓치지 않으려고 계약서를 다시 확인했다.",
+      "de": "Ich prüfte den Vertrag erneut, um kleine Änderungen nicht zu übersehen."
+    },
+    "explanation": {
+      "en": "見逃す here means fail to notice; in other contexts it can mean deliberately let something pass.",
+      "ko": "여기서 見逃す는 알아차리지 못하다이며 다른 문맥에는 눈감아 주다라는 뜻도 있습니다.",
+      "de": "見逃す bedeutet hier übersehen; anderswo kann es bewusst durchgehen lassen heißen."
+    }
+  },
+  {
+    "id": "context-r105-40",
+    "level": "B2",
+    "kind": "meaning",
+    "lemma": "方向性",
+    "reading": "ほうこうせい",
+    "stem": "議論の結果、今後の研究の【方向性】が見えてきた。",
+    "options": [
+      {
+        "en": "general direction or approach",
+        "ko": "전반적인 방향",
+        "de": "allgemeine Ausrichtung"
+      },
+      {
+        "en": "physical compass bearing",
+        "ko": "나침반 방위",
+        "de": "Kompassrichtung"
+      },
+      {
+        "en": "deadline",
+        "ko": "마감일",
+        "de": "Frist"
+      }
+    ],
+    "model": "議論の結果、今後の研究の方向性が見えてきた。",
+    "translation": {
+      "en": "The discussion clarified the general direction of future research.",
+      "ko": "논의 결과 향후 연구 방향이 보이기 시작했다.",
+      "de": "Die Diskussion verdeutlichte die künftige Ausrichtung der Forschung."
+    },
+    "explanation": {
+      "en": "方向性 refers to overall orientation or approach, not necessarily a physical direction.",
+      "ko": "方向性는 물리적 방향보다는 전반적 지향이나 방침을 가리킵니다.",
+      "de": "方向性 bezeichnet die übergeordnete Ausrichtung, nicht zwingend eine räumliche Richtung."
+    }
+  },
+  {
+    "id": "context-r105-41",
+    "level": "C1",
+    "kind": "cloze",
+    "lemma": "呈する",
+    "reading": "ていする",
+    "stem": "専門家はその説明の妥当性に疑問を［　］。",
+    "options": [
+      {
+        "en": "呈した",
+        "ko": "呈した",
+        "de": "呈した"
+      },
+      {
+        "en": "晴らした",
+        "ko": "晴らした",
+        "de": "晴らした"
+      },
+      {
+        "en": "解消した",
+        "ko": "解消した",
+        "de": "解消した"
+      }
+    ],
+    "model": "専門家はその説明の妥当性に疑問を呈した。",
+    "translation": {
+      "en": "The expert raised doubts about the validity of the explanation.",
+      "ko": "전문가는 그 설명의 타당성에 의문을 제기했다.",
+      "de": "Die Fachperson äußerte Zweifel an der Stichhaltigkeit der Erklärung."
+    },
+    "explanation": {
+      "en": "疑問を呈する is a formal way to raise a question or doubt; 晴らす dispels doubt.",
+      "ko": "疑問を呈する는 격식 있게 의문을 제기하다, 晴らす는 의문을 해소하다입니다.",
+      "de": "疑問を呈する ist formell für Zweifel äußern; 晴らす räumt Zweifel aus."
+    }
+  },
+  {
+    "id": "context-r105-42",
+    "level": "C1",
+    "kind": "cloze",
+    "lemma": "帰す",
+    "reading": "きす",
+    "stem": "失敗を担当者一人の責任に［　］のは適切ではない。",
+    "options": [
+      {
+        "en": "帰す",
+        "ko": "帰す",
+        "de": "帰す"
+      },
+      {
+        "en": "報いる",
+        "ko": "報いる",
+        "de": "報いる"
+      },
+      {
+        "en": "付する",
+        "ko": "付する",
+        "de": "付する"
+      }
+    ],
+    "model": "失敗を担当者一人の責任に帰すのは適切ではない。",
+    "translation": {
+      "en": "It is inappropriate to attribute the failure solely to one employee's responsibility.",
+      "ko": "실패를 담당자 한 사람의 책임으로 돌리는 것은 적절하지 않다.",
+      "de": "Es ist unangemessen, das Scheitern allein einer zuständigen Person zuzuschreiben."
+    },
+    "explanation": {
+      "en": "責任に帰す formally means attribute something to a person's responsibility.",
+      "ko": "責任に帰す는 책임으로 돌리다는 격식 있는 표현입니다.",
+      "de": "責任に帰す heißt formell jemandem die Verantwortung zuschreiben."
+    }
+  },
+  {
+    "id": "context-r105-43",
+    "level": "C1",
+    "kind": "cloze",
+    "lemma": "講じる",
+    "reading": "こうじる",
+    "stem": "再発を防ぐため、抜本的な対策を［　］必要がある。",
+    "options": [
+      {
+        "en": "講じる",
+        "ko": "講じる",
+        "de": "講じる"
+      },
+      {
+        "en": "論じる",
+        "ko": "論じる",
+        "de": "論じる"
+      },
+      {
+        "en": "案じる",
+        "ko": "案じる",
+        "de": "案じる"
+      }
+    ],
+    "model": "再発を防ぐため、抜本的な対策を講じる必要がある。",
+    "translation": {
+      "en": "Fundamental measures are needed to prevent recurrence.",
+      "ko": "재발 방지를 위해 근본적인 대책을 강구해야 한다.",
+      "de": "Zur Vermeidung einer Wiederholung müssen grundlegende Maßnahmen ergriffen werden."
+    },
+    "explanation": {
+      "en": "対策を講じる means take measures, not merely discuss them (論じる).",
+      "ko": "対策を講じる는 대책을 강구하다이며 단순히 논하다(論じる)가 아닙니다.",
+      "de": "対策を講じる heißt Maßnahmen ergreifen, nicht bloß erörtern (論じる)."
+    }
+  },
+  {
+    "id": "context-r105-44",
+    "level": "C1",
+    "kind": "cloze",
+    "lemma": "揺るがす",
+    "reading": "ゆるがす",
+    "stem": "今回の不祥事は組織の信頼を根底から［　］。",
+    "options": [
+      {
+        "en": "揺るがした",
+        "ko": "揺るがした",
+        "de": "揺るがした"
+      },
+      {
+        "en": "据えた",
+        "ko": "据えた",
+        "de": "据えた"
+      },
+      {
+        "en": "培った",
+        "ko": "培った",
+        "de": "培った"
+      }
+    ],
+    "model": "今回の不祥事は組織の信頼を根底から揺るがした。",
+    "translation": {
+      "en": "This scandal shook trust in the organization to its foundations.",
+      "ko": "이번 불상사는 조직에 대한 신뢰를 근본부터 흔들었다.",
+      "de": "Der Skandal erschütterte das Vertrauen in die Organisation grundlegend."
+    },
+    "explanation": {
+      "en": "信頼を揺るがす means undermine trust; 培う means cultivate it.",
+      "ko": "信頼を揺るがす는 신뢰를 흔들다, 培う는 쌓다입니다.",
+      "de": "信頼を揺るがす heißt Vertrauen erschüttern; 培う es aufbauen."
+    }
+  },
+  {
+    "id": "context-r105-45",
+    "level": "C1",
+    "kind": "cloze",
+    "lemma": "即する",
+    "reading": "そくする",
+    "stem": "制度を現場の実情に［　］形へ改める。",
+    "options": [
+      {
+        "en": "即した",
+        "ko": "即した",
+        "de": "即した"
+      },
+      {
+        "en": "逆らった",
+        "ko": "逆らった",
+        "de": "逆らった"
+      },
+      {
+        "en": "隔てた",
+        "ko": "隔てた",
+        "de": "隔てた"
+      }
+    ],
+    "model": "制度を現場の実情に即した形へ改める。",
+    "translation": {
+      "en": "We will reform the system to reflect actual conditions on the ground.",
+      "ko": "제도를 현장의 실정에 맞는 형태로 고친다.",
+      "de": "Wir gestalten das System entsprechend den tatsächlichen Bedingungen vor Ort um."
+    },
+    "explanation": {
+      "en": "実情に即した means adapted to actual conditions; 逆らう means go against.",
+      "ko": "実情に即した는 실정에 맞춘, 逆らう는 거스르다입니다.",
+      "de": "実情に即した heißt den tatsächlichen Umständen entsprechend; 逆らう heißt sich widersetzen."
+    }
+  },
+  {
+    "id": "context-r105-46",
+    "level": "C1",
+    "kind": "cloze",
+    "lemma": "鑑みる",
+    "reading": "かんがみる",
+    "stem": "最近の事故の多さに［　］、安全基準を見直す。",
+    "options": [
+      {
+        "en": "鑑み",
+        "ko": "鑑み",
+        "de": "鑑み"
+      },
+      {
+        "en": "逆らい",
+        "ko": "逆らい",
+        "de": "逆らい"
+      },
+      {
+        "en": "背き",
+        "ko": "背き",
+        "de": "背き"
+      }
+    ],
+    "model": "最近の事故の多さに鑑み、安全基準を見直す。",
+    "translation": {
+      "en": "In view of the recent frequency of accidents, we will revise safety standards.",
+      "ko": "최근 사고가 많은 점을 고려해 안전 기준을 재검토한다.",
+      "de": "Angesichts der vielen jüngsten Unfälle überprüfen wir die Sicherheitsstandards."
+    },
+    "explanation": {
+      "en": "に鑑み means in view of a situation, typically in formal written language.",
+      "ko": "に鑑み는 상황을 고려하여라는 격식 있는 문어 표현입니다.",
+      "de": "に鑑み heißt angesichts einer Situation, meist in formeller Schriftsprache."
+    }
+  },
+  {
+    "id": "context-r105-47",
+    "level": "C1",
+    "kind": "meaning",
+    "lemma": "一線を画す",
+    "reading": "いっせんをかくす",
+    "stem": "同社の新製品は従来品とは【一線を画している】。",
+    "options": [
+      {
+        "en": "stands distinctly apart",
+        "ko": "뚜렷이 구별된다",
+        "de": "hebt sich deutlich ab"
+      },
+      {
+        "en": "copies exactly",
+        "ko": "똑같이 모방한다",
+        "de": "kopiert genau"
+      },
+      {
+        "en": "has become unavailable",
+        "ko": "구할 수 없게 되었다",
+        "de": "ist nicht mehr verfügbar"
+      }
+    ],
+    "model": "同社の新製品は従来品とは一線を画している。",
+    "translation": {
+      "en": "The company's new product stands distinctly apart from previous ones.",
+      "ko": "그 회사의 신제품은 기존 제품과 확연히 구별된다.",
+      "de": "Das neue Produkt des Unternehmens hebt sich deutlich von früheren ab."
+    },
+    "explanation": {
+      "en": "一線を画す means establish a clear distinction.",
+      "ko": "一線を画す는 뚜렷한 구별을 두다는 뜻입니다.",
+      "de": "一線を画す bedeutet sich klar abgrenzen."
+    }
+  },
+  {
+    "id": "context-r105-48",
+    "level": "C1",
+    "kind": "meaning",
+    "lemma": "俎上に載せる",
+    "reading": "そじょうにのせる",
+    "stem": "会議では予算削減案が【俎上に載せられた】。",
+    "options": [
+      {
+        "en": "put up for discussion",
+        "ko": "논의의 대상으로 올랐다",
+        "de": "zur Diskussion gestellt"
+      },
+      {
+        "en": "approved without discussion",
+        "ko": "논의 없이 승인되었다",
+        "de": "ohne Diskussion genehmigt"
+      },
+      {
+        "en": "removed from the agenda",
+        "ko": "안건에서 제외되었다",
+        "de": "von der Tagesordnung gestrichen"
+      }
+    ],
+    "model": "会議では予算削減案が俎上に載せられた。",
+    "translation": {
+      "en": "A budget-cut proposal was put up for discussion at the meeting.",
+      "ko": "회의에서 예산 삭감안이 논의 대상으로 올랐다.",
+      "de": "In der Sitzung wurde ein Vorschlag zur Haushaltskürzung zur Diskussion gestellt."
+    },
+    "explanation": {
+      "en": "俎上に載せる means subject something to examination or discussion; it does not imply approval.",
+      "ko": "俎上に載せる는 검토나 논의 대상으로 삼다이며 승인을 뜻하지 않습니다.",
+      "de": "俎上に載せる bedeutet etwas zum Gegenstand der Prüfung machen, nicht genehmigen."
+    }
+  },
+  {
+    "id": "context-r105-49",
+    "level": "C1",
+    "kind": "meaning",
+    "lemma": "含み",
+    "reading": "ふくみ",
+    "stem": "大臣は今後の変更に【含みを持たせた】発言をした。",
+    "options": [
+      {
+        "en": "left open the possibility",
+        "ko": "가능성을 열어 뒀다",
+        "de": "ließ die Möglichkeit offen"
+      },
+      {
+        "en": "ruled it out absolutely",
+        "ko": "완전히 배제했다",
+        "de": "schloss es völlig aus"
+      },
+      {
+        "en": "provided exact numbers",
+        "ko": "정확한 수치를 밝혔다",
+        "de": "nannte genaue Zahlen"
+      }
+    ],
+    "model": "大臣は今後の変更に含みを持たせた発言をした。",
+    "translation": {
+      "en": "The minister made remarks that left open the possibility of future changes.",
+      "ko": "장관은 향후 변경 가능성을 열어 둔 발언을 했다.",
+      "de": "Der Minister äußerte sich so, dass spätere Änderungen möglich blieben."
+    },
+    "explanation": {
+      "en": "含みを持たせる leaves an implication or possibility unstated.",
+      "ko": "含みを持たせる는 함의나 가능성을 명확히 밝히지 않고 남겨 두는 것입니다.",
+      "de": "含みを持たせる lässt eine Andeutung oder Möglichkeit offen."
+    }
+  },
+  {
+    "id": "context-r105-50",
+    "level": "C1",
+    "kind": "meaning",
+    "lemma": "波及",
+    "reading": "はきゅう",
+    "stem": "一社の値上げが他社にも【波及した】。",
+    "options": [
+      {
+        "en": "spread to or affected",
+        "ko": "파급되었다",
+        "de": "griff auf andere über"
+      },
+      {
+        "en": "was reversed",
+        "ko": "철회되었다",
+        "de": "wurde rückgängig gemacht"
+      },
+      {
+        "en": "remained isolated",
+        "ko": "그대로 고립되었다",
+        "de": "blieb begrenzt"
+      }
+    ],
+    "model": "一社の値上げが他社にも波及した。",
+    "translation": {
+      "en": "One company's price increase spread to other companies.",
+      "ko": "한 회사의 가격 인상이 다른 회사에도 파급되었다.",
+      "de": "Die Preiserhöhung eines Unternehmens griff auf andere über."
+    },
+    "explanation": {
+      "en": "波及 describes consequences or effects spreading beyond their starting point.",
+      "ko": "波及는 결과나 영향이 출발점을 넘어 퍼지는 것을 나타냅니다.",
+      "de": "波及 beschreibt das Übergreifen von Auswirkungen über ihren Ursprung hinaus."
+    }
+  }
+]

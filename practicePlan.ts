@@ -4,7 +4,7 @@ import type {LearnerStateSnapshot} from './t/src/services/storage';
 import type {StudyGoals} from './studyInsights';
 import type {PathKind} from './learningPath';
 import {dateKey} from './daily';
-import {contextBank,contextEvidence} from './contextualPracticeEvidence';
+import {contextBank,contextEvidence,kanjiBank,kanjiEvidence} from './contextualPracticeEvidence';
 import {writingBank as writing} from './b/src/data/writingBank';
 import {responseBank,scenarioHistory} from './b/src/data/listenRespondBank';
 import {registerBank} from './b/src/data/registerBank';
@@ -14,22 +14,22 @@ import listening from './b/src/data/listeningR71.json';
 import dialogues from './b/src/data/interactiveDialoguesR79.json';
 import index from './path-index.generated.json';
 import type {ResumableSessionCheckpoint} from './b/src/utils/navigation';
-type Studio='context'|'writing'|'speaking'|'sound'|'retell'|'listening'|'dialogue'|'kana'|'register'|'listenrespond'|'spontaneous';
+type Studio='active-kanji'|'context'|'writing'|'speaking'|'sound'|'retell'|'listening'|'dialogue'|'kana'|'register'|'listenrespond'|'spontaneous';
 type Candidate={id:string;title:string;href:string;last?:string;grammarTarget?:string};
 export type PracticeRecommendation={studio:Studio;kind:PathKind;level:string;title:string;topic:string;href:string;attempted:number;total:number;last:string;today:boolean;reason:'resume'|'transfer'|'new'|'coverage'|'reviewed';relatedTarget?:string};
 const K='/?module=kotoba&section=',B='/?module=bunshou&section=',T='/?module=foundations&section=';
-const labels:Record<Studio,string>={listenrespond:'Listen & Respond|듣고 응답하기|Hören & Antworten',spontaneous:'Spontaneous conversation|즉흥 대화|Spontanes Gespräch',register:'Register & politeness|문체와 경어|Register & Höflichkeit',context:'Contextual vocabulary|문맥 어휘|Wortschatz im Kontext',writing:'Real-world writing|실전 작문|Alltagsschreiben',speaking:'Spoken responses|상황 발화|Mündliche Antworten',sound:'Sound contrasts|소리 대조|Lautkontraste',retell:'Read & Retell|읽고 다시 말하기|Lesen & Nacherzählen',listening:'Listening comprehension|듣기 이해|Hörverstehen',dialogue:'Guided conversation|가이드 회화|Geführte Gespräche',kana:'Kana practice|가나 연습|Kana üben'};
+const labels:Record<Studio,string>={'active-kanji':'Active kanji|한자 능동 연습|Aktives Kanji-Training',listenrespond:'Listen & Respond|듣고 응답하기|Hören & Antworten',spontaneous:'Spontaneous conversation|즉흥 대화|Spontanes Gespräch',register:'Register & politeness|문체와 경어|Register & Höflichkeit',context:'Contextual vocabulary|문맥 어휘|Wortschatz im Kontext',writing:'Real-world writing|실전 작문|Alltagsschreiben',speaking:'Spoken responses|상황 발화|Mündliche Antworten',sound:'Sound contrasts|소리 대조|Lautkontraste',retell:'Read & Retell|읽고 다시 말하기|Lesen & Nacherzählen',listening:'Listening comprehension|듣기 이해|Hörverstehen',dialogue:'Guided conversation|가이드 회화|Geführte Gespräche',kana:'Kana practice|가나 연습|Kana üben'};
 const local=(x:{en:string;ko:string;de:string})=>[x.en,x.ko,x.de].join('|');
 const grammarById=new Map(index.grammar.map(g=>[g.id,g]));
 const readingById=new Map(index.reading.map(r=>[r.id,r]));
-const pathwayWeight:Record<string,Partial<Record<Studio,number>>>={balanced:{},conversation:{spontaneous:9,listenrespond:8,speaking:8,dialogue:7,register:7,writing:4,listening:4},reading:{retell:8,context:5,writing:3},exam:{context:6,retell:5,listening:5,writing:2},travel:{spontaneous:8,dialogue:8,listenrespond:7,speaking:7,register:6,listening:6,context:5}};
+const pathwayWeight:Record<string,Partial<Record<Studio,number>>>={balanced:{},conversation:{spontaneous:9,listenrespond:8,speaking:8,dialogue:7,register:7,writing:4,listening:4},reading:{retell:8,context:5,'active-kanji':5,writing:3},exam:{context:6,'active-kanji':5,retell:5,listening:5,writing:2},travel:{spontaneous:8,dialogue:8,listenrespond:7,speaking:7,register:6,listening:6,context:5}};
 const stamp=(s?:string)=>{if(!s)return '';const d=new Date(s.length===10?s+'T12:00:00':s);return Number.isFinite(d.getTime())?dateKey(d):'';};
 export function practiceRecommendations(t:LearnerStateSnapshot,k:FullLearnerSnapshot,b:PersistedAppState,audio:boolean,now=new Date(),goals:StudyGoals={days:5,areas:5}){
  const today=dateKey(now),day=(d?:string)=>stamp(d),valid=(s?:string)=>!!day(s)&&day(s)<=today;
  const focus=b.settings.academyFocus||{sentenceCourse:b.settings.selectedLevel,grammarCourse:b.settings.selectedLevel,readingCourse:b.settings.selectedLevel};
  const history=(b.practiceHistory||[]).filter(r=>r.itemId&&r.totalItems>0&&valid(r.completedAt)&&Object.entries(r.outcomes||{}).some(([key,n])=>key!=='skipped'&&Number(n)>0));
  const latest=(id:string,format?:string)=>history.filter(r=>r.itemId===id&&(!format||r.format===format)).map(r=>r.completedAt).sort().at(-1);
- const context=contextEvidence(k.gameResults,now),out:PracticeRecommendation[]=[];
+ const context=contextEvidence(k.gameResults,now),kanji=kanjiEvidence(k.gameResults,now),out:PracticeRecommendation[]=[];
  const recentGrammar=new Map<string,string>();
  for(const r of history)if(['grammar_target_guided','grammar_target_application','grammar_cloze','grammar_contrast','grammar_error_correction','sentence_transformation'].includes(r.format)&&(r.outcomes.correct||r.outcomes.self_assessed)){
   for(const id of r.targetIds||[])if(grammarById.has(id)&&(!recentGrammar.has(id)||recentGrammar.get(id)!<r.completedAt))recentGrammar.set(id,r.completedAt);
@@ -44,6 +44,8 @@ export function practiceRecommendations(t:LearnerStateSnapshot,k:FullLearnerSnap
  const resume=(id:string)=>{const cp=b.sessionCheckpoints?.[id] as ResumableSessionCheckpoint|undefined;return cp&&valid(cp.updatedAt)?{href:B+'resume&checkpoint='+encodeURIComponent(id),date:cp.updatedAt,level:cp.level,title:[cp.titleEn,cp.titleKo,cp.titleDe||cp.titleEn].join('|')}:undefined;};
  const vocabLevel=k.preferences.selectedLevel;
  add('context','vocabulary',vocabLevel,contextBank.filter(i=>i.level===vocabLevel).map(i=>({id:i.id,title:i.kind==='cloze'?'Word choice in a sentence|문장 속 어휘 선택|Wortwahl im Satz':'Meaning in context|문맥 속 의미|Bedeutung im Kontext',href:K+'practice&tab=context&contextItem='+i.id,last:context.get(i.id)?.last})));
+ const kanjiLevel=k.preferences.selectedKanjiBand;
+ add('active-kanji','kanji',kanjiLevel,kanjiBank.filter(i=>i.level===kanjiLevel).map(i=>({id:i.id,title:i.kind==='recall'?'Written recall|표기 회상|Schriftlicher Abruf':'Character discrimination|한자 구별|Zeichen unterscheiden',href:K+'practice&tab=active-kanji&kanjiItem='+i.id,last:kanji.get(i.id)?.last})));
  add('writing','sentences',focus.grammarCourse,writing.filter(i=>grammarById.get(i.targetId)?.level===focus.grammarCourse).map(i=>({id:i.id,title:local(i.title),href:B+'practice&tab=forge&writing=1&level='+focus.grammarCourse+'&forgeItem='+i.id,last:latest(i.id,'sentence_variation'),grammarTarget:i.targetId})),resume('active-forge'));
  add('speaking','sentences',focus.sentenceCourse,RESPONSES.filter(i=>i.level===focus.sentenceCourse).map(i=>({id:i.id,title:local(i.title),href:B+'practice&tab=speaking&level='+i.level+'&speakingItem='+i.id,last:latest(i.id,'speaking_rehearsal')})));
  add('register','sentences',focus.sentenceCourse,registerBank.filter(i=>i.level===focus.sentenceCourse).map(i=>({id:i.id,title:local(i.title),href:B+'practice&tab=register&level='+i.level+'&registerItem='+i.id,last:latest(i.id,'register_choice')})));
@@ -64,7 +66,7 @@ export function practiceRecommendations(t:LearnerStateSnapshot,k:FullLearnerSnap
  const ranked=out.sort((a,b)=>Number(b.reason==='resume')-Number(a.reason==='resume')||Number(a.today)-Number(b.today)||score(b)-score(a)||a.studio.localeCompare(b.studio));
  // Keep the top action, then diversify the short list across available skills and academies.
  const chosen:PracticeRecommendation[]=[];
- const academy=(r:PracticeRecommendation)=>r.studio==='context'?'kotoba':r.studio==='kana'?'foundations':'bunshou';
+ const academy=(r:PracticeRecommendation)=>(r.studio==='context'||r.studio==='active-kanji')?'kotoba':r.studio==='kana'?'foundations':'bunshou';
  while(chosen.length<3&&ranked.length){
   const top=ranked[0];
   const diverse=ranked.find(r=>r.reason!=='resume'&&r.today===top.today&&!chosen.some(x=>academy(x)===academy(r)))||

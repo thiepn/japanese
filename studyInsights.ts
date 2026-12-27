@@ -3,7 +3,7 @@ import type { FullLearnerSnapshot } from "./k/src/storage/db";
 import type { PersistedAppState, PracticeActivityRecord } from "./b/src/types/curriculum";
 import type { PathKind } from "./learningPath";
 import { dateKey } from "./daily";
-import {contextById} from './contextualPracticeEvidence';
+import {contextById,kanjiById} from './contextualPracticeEvidence';
 
 export const insightAreas:PathKind[]=["kana","vocabulary","kanji","grammar","sentences","reading","listening"];
 export const goalsKey="study-goals-r83";
@@ -91,8 +91,9 @@ export function studyInsights(t:LearnerStateSnapshot,k:FullLearnerSnapshot,b:Per
   for(const r of k.lessonProgress)if(r.status==="completed")mark(r.completedAt,"vocabulary");
   for(const g of unique(k.gameResults,x=>x.id)){
     if(!count(g.totalCount))continue;
-    const items=g.gameId==='context-puzzle'&&Array.isArray(g.contextItemResults)?unique(g.contextItemResults.filter(x=>x&&contextById.has(x.itemId)&&typeof x.correct==='boolean'),x=>x.itemId):[];
-    const d=mark(g.localDate||g.timestamp,items.length?'vocabulary':undefined);
+    const bank=g.gameId==='context-puzzle'?contextById:g.gameId==='active-kanji'?kanjiById:undefined;
+    const items=bank&&Array.isArray(g.contextItemResults)?unique(g.contextItemResults.filter(x=>x&&bank.has(x.itemId)&&typeof x.correct==='boolean'),x=>x.itemId):[];
+    const d=mark(g.localDate||g.timestamp,items.length?(g.gameId==='active-kanji'?'kanji':'vocabulary'):undefined);
     if(d&&items.length){d.wordResponses+=items.length;d.word.otherCorrect+=items.filter(x=>x.correct).length;d.word.incorrect+=items.filter(x=>!x.correct).length;}
   } // Other games lack reliable area/item evidence.
   for(const [key,log] of Object.entries(b.dailyLogs)){

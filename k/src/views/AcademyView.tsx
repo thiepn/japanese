@@ -65,6 +65,7 @@ export const AcademyView: React.FC<{path?:string}> = ({path=location.pathname+lo
     launchStudy,
     setInspectedWordId,
     setInspectedKanjiLiteral,
+    openPracticeLab,
     wordFamilyTargetId,
     clearWordFamilyTarget,
     recordFamiliarityCheck,
@@ -860,6 +861,7 @@ export const AcademyView: React.FC<{path?:string}> = ({path=location.pathname+lo
             </div>
           </div>
 
+          <button type="button" className="rounded-xl border px-4 py-3 font-semibold" style={{background:'var(--card)',color:'var(--ink)',borderColor:'var(--stroke)'}} onClick={()=>openPracticeLab('active-kanji')}>{isKo?'한자 표기 능동 회상':preferences.uiLanguage==='de'?'Aktiver Kanji-Abruf':'Active kanji recall'}</button>
           {/* Search & View Mode Controls */}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2">

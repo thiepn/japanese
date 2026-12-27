@@ -1,0 +1,1584 @@
+[
+  {
+    "id": "kanji-r106-01",
+    "level": "A1",
+    "kind": "recall",
+    "lemma": "学校",
+    "reading": "がっこう",
+    "stem": "毎日、［　］へ行きます。",
+    "options": [
+      {
+        "en": "学校",
+        "ko": "学校",
+        "de": "学校"
+      }
+    ],
+    "model": "毎日、学校へ行きます。",
+    "translation": {
+      "en": "I go to school every day.",
+      "ko": "매일 학교에 갑니다.",
+      "de": "Ich gehe jeden Tag zur Schule."
+    },
+    "explanation": {
+      "en": "学 (learn) + 校 (school); write both characters, not がっこう.",
+      "ko": "学(배우다)과 校(학교)를 모두 써야 합니다.",
+      "de": "学 (lernen) + 校 (Schule); beide Zeichen schreiben."
+    },
+    "gloss": {
+      "en": "school",
+      "ko": "학교",
+      "de": "Schule"
+    },
+    "kanjiLiterals": [
+      "学",
+      "校"
+    ]
+  },
+  {
+    "id": "kanji-r106-02",
+    "level": "A1",
+    "kind": "recall",
+    "lemma": "電車",
+    "reading": "でんしゃ",
+    "stem": "［　］で駅まで行きます。",
+    "options": [
+      {
+        "en": "電車",
+        "ko": "電車",
+        "de": "電車"
+      }
+    ],
+    "model": "電車で駅まで行きます。",
+    "translation": {
+      "en": "I go to the station by train.",
+      "ko": "전철로 역까지 갑니다.",
+      "de": "Ich fahre mit dem Zug zum Bahnhof."
+    },
+    "explanation": {
+      "en": "電 (electricity) + 車 (vehicle).",
+      "ko": "電(전기)과 車(차량)의 결합입니다.",
+      "de": "電 (Elektrizität) + 車 (Fahrzeug)."
+    },
+    "gloss": {
+      "en": "train",
+      "ko": "전철",
+      "de": "Zug"
+    },
+    "kanjiLiterals": [
+      "電",
+      "車"
+    ]
+  },
+  {
+    "id": "kanji-r106-03",
+    "level": "A1",
+    "kind": "recall",
+    "lemma": "水",
+    "reading": "みず",
+    "stem": "［　］をください。",
+    "options": [
+      {
+        "en": "水",
+        "ko": "水",
+        "de": "水"
+      }
+    ],
+    "model": "水をください。",
+    "translation": {
+      "en": "Water, please.",
+      "ko": "물 주세요.",
+      "de": "Wasser, bitte."
+    },
+    "explanation": {
+      "en": "水 is the standalone character for water.",
+      "ko": "水는 물을 뜻하는 한자입니다.",
+      "de": "水 ist das alleinstehende Zeichen für Wasser."
+    },
+    "gloss": {
+      "en": "water",
+      "ko": "물",
+      "de": "Wasser"
+    },
+    "kanjiLiterals": [
+      "水"
+    ]
+  },
+  {
+    "id": "kanji-r106-04",
+    "level": "A1",
+    "kind": "recall",
+    "lemma": "先生",
+    "reading": "せんせい",
+    "stem": "［　］に質問します。",
+    "options": [
+      {
+        "en": "先生",
+        "ko": "先生",
+        "de": "先生"
+      }
+    ],
+    "model": "先生に質問します。",
+    "translation": {
+      "en": "I ask my teacher a question.",
+      "ko": "선생님께 질문합니다.",
+      "de": "Ich stelle meiner Lehrkraft eine Frage."
+    },
+    "explanation": {
+      "en": "先 + 生, read せんせい, a title for teachers.",
+      "ko": "先과 生의 결합으로 せんせい라고 읽습니다.",
+      "de": "先 + 生, gelesen せんせい, eine Anrede für Lehrkräfte."
+    },
+    "gloss": {
+      "en": "teacher",
+      "ko": "선생님",
+      "de": "Lehrkraft"
+    },
+    "kanjiLiterals": [
+      "先",
+      "生"
+    ]
+  },
+  {
+    "id": "kanji-r106-05",
+    "level": "A1",
+    "kind": "cloze",
+    "lemma": "土",
+    "reading": "つち",
+    "stem": "花を植えるために［　］を買いました。",
+    "options": [
+      {
+        "en": "土",
+        "ko": "土",
+        "de": "土"
+      },
+      {
+        "en": "士",
+        "ko": "士",
+        "de": "士"
+      },
+      {
+        "en": "上",
+        "ko": "上",
+        "de": "上"
+      }
+    ],
+    "model": "花を植えるために土を買いました。",
+    "translation": {
+      "en": "I bought soil to plant flowers.",
+      "ko": "꽃을 심으려고 흙을 샀습니다.",
+      "de": "Ich kaufte Erde, um Blumen zu pflanzen."
+    },
+    "explanation": {
+      "en": "土 has the longer bottom stroke; 士 has the longer top stroke.",
+      "ko": "土는 아래 가로획이 길고 士는 위 가로획이 깁니다.",
+      "de": "Bei 土 ist der untere Querstrich länger, bei 士 der obere."
+    },
+    "gloss": {
+      "en": "soil",
+      "ko": "흙",
+      "de": "Erde"
+    },
+    "kanjiLiterals": [
+      "土"
+    ]
+  },
+  {
+    "id": "kanji-r106-06",
+    "level": "A1",
+    "kind": "cloze",
+    "lemma": "未",
+    "reading": "み",
+    "stem": "［　］来のことを考えます。",
+    "options": [
+      {
+        "en": "未",
+        "ko": "未",
+        "de": "未"
+      },
+      {
+        "en": "末",
+        "ko": "末",
+        "de": "末"
+      },
+      {
+        "en": "木",
+        "ko": "木",
+        "de": "木"
+      }
+    ],
+    "model": "未来のことを考えます。",
+    "translation": {
+      "en": "I think about the future.",
+      "ko": "미래를 생각합니다.",
+      "de": "Ich denke an die Zukunft."
+    },
+    "explanation": {
+      "en": "未来 begins with 未, whose lower horizontal stroke is longer; 末 means end.",
+      "ko": "未来의 未는 아래 가로획이 더 길며 末는 끝을 뜻합니다.",
+      "de": "未来 beginnt mit 未 mit längerem unteren Querstrich; 末 bedeutet Ende."
+    },
+    "gloss": {
+      "en": "future",
+      "ko": "미래",
+      "de": "Zukunft"
+    },
+    "kanjiLiterals": [
+      "未"
+    ]
+  },
+  {
+    "id": "kanji-r106-07",
+    "level": "A1",
+    "kind": "cloze",
+    "lemma": "日",
+    "reading": "ひ",
+    "stem": "今日は暑い［　］ですね。",
+    "options": [
+      {
+        "en": "日",
+        "ko": "日",
+        "de": "日"
+      },
+      {
+        "en": "目",
+        "ko": "目",
+        "de": "目"
+      },
+      {
+        "en": "月",
+        "ko": "月",
+        "de": "月"
+      }
+    ],
+    "model": "今日は暑い日ですね。",
+    "translation": {
+      "en": "It's a hot day today, isn't it?",
+      "ko": "오늘은 더운 날이네요.",
+      "de": "Heute ist ein heißer Tag, nicht wahr?"
+    },
+    "explanation": {
+      "en": "日 has one internal horizontal line; 目 (eye) has two.",
+      "ko": "日의 안쪽 가로획은 하나, 目(눈)은 두 개입니다.",
+      "de": "日 hat einen inneren Querstrich, 目 (Auge) zwei."
+    },
+    "gloss": {
+      "en": "day",
+      "ko": "날",
+      "de": "Tag"
+    },
+    "kanjiLiterals": [
+      "日"
+    ]
+  },
+  {
+    "id": "kanji-r106-08",
+    "level": "A1",
+    "kind": "cloze",
+    "lemma": "右",
+    "reading": "みぎ",
+    "stem": "交差点で［　］に曲がってください。",
+    "options": [
+      {
+        "en": "右",
+        "ko": "右",
+        "de": "右"
+      },
+      {
+        "en": "石",
+        "ko": "石",
+        "de": "石"
+      },
+      {
+        "en": "左",
+        "ko": "左",
+        "de": "左"
+      }
+    ],
+    "model": "交差点で右に曲がってください。",
+    "translation": {
+      "en": "Please turn right at the intersection.",
+      "ko": "교차로에서 오른쪽으로 도세요.",
+      "de": "Bitte biegen Sie an der Kreuzung rechts ab."
+    },
+    "explanation": {
+      "en": "右 means right and contains 口; 左 contains 工 and means left.",
+      "ko": "右는 오른쪽으로 口가 들어가며 左는 왼쪽으로 工가 들어갑니다.",
+      "de": "右 heißt rechts und enthält 口; 左 enthält 工 und bedeutet links."
+    },
+    "gloss": {
+      "en": "right",
+      "ko": "오른쪽",
+      "de": "rechts"
+    },
+    "kanjiLiterals": [
+      "右"
+    ]
+  },
+  {
+    "id": "kanji-r106-09",
+    "level": "A2",
+    "kind": "recall",
+    "lemma": "住所",
+    "reading": "じゅうしょ",
+    "stem": "申込書に［　］を書いてください。",
+    "options": [
+      {
+        "en": "住所",
+        "ko": "住所",
+        "de": "住所"
+      }
+    ],
+    "model": "申込書に住所を書いてください。",
+    "translation": {
+      "en": "Please write your address on the application form.",
+      "ko": "신청서에 주소를 써 주세요.",
+      "de": "Bitte schreiben Sie Ihre Adresse in das Formular."
+    },
+    "explanation": {
+      "en": "住 (live) + 所 (place), the place where someone lives.",
+      "ko": "住(살다)와 所(장소)의 결합입니다.",
+      "de": "住 (wohnen) + 所 (Ort), der Wohnort."
+    },
+    "gloss": {
+      "en": "address",
+      "ko": "주소",
+      "de": "Adresse"
+    },
+    "kanjiLiterals": [
+      "住",
+      "所"
+    ]
+  },
+  {
+    "id": "kanji-r106-10",
+    "level": "A2",
+    "kind": "recall",
+    "lemma": "病院",
+    "reading": "びょういん",
+    "stem": "熱があるので［　］へ行きます。",
+    "options": [
+      {
+        "en": "病院",
+        "ko": "病院",
+        "de": "病院"
+      }
+    ],
+    "model": "熱があるので病院へ行きます。",
+    "translation": {
+      "en": "I have a fever, so I'm going to the hospital.",
+      "ko": "열이 있어서 병원에 갑니다.",
+      "de": "Ich habe Fieber und gehe deshalb ins Krankenhaus."
+    },
+    "explanation": {
+      "en": "病 means illness; 院 in 病院 refers to the institution.",
+      "ko": "病은 질병, 院은 여기서 기관을 뜻합니다.",
+      "de": "病 bedeutet Krankheit, 院 hier Einrichtung."
+    },
+    "gloss": {
+      "en": "hospital",
+      "ko": "병원",
+      "de": "Krankenhaus"
+    },
+    "kanjiLiterals": [
+      "病",
+      "院"
+    ]
+  },
+  {
+    "id": "kanji-r106-11",
+    "level": "A2",
+    "kind": "recall",
+    "lemma": "旅行",
+    "reading": "りょこう",
+    "stem": "来月、日本へ［　］に行きます。",
+    "options": [
+      {
+        "en": "旅行",
+        "ko": "旅行",
+        "de": "旅行"
+      }
+    ],
+    "model": "来月、日本へ旅行に行きます。",
+    "translation": {
+      "en": "Next month I'll go on a trip to Japan.",
+      "ko": "다음 달 일본으로 여행을 갑니다.",
+      "de": "Nächsten Monat reise ich nach Japan."
+    },
+    "explanation": {
+      "en": "旅 (journey) + 行 (go); read りょこう.",
+      "ko": "旅(여행)와 行(가다)로 りょこう라고 읽습니다.",
+      "de": "旅 (Reise) + 行 (gehen); gelesen りょこう."
+    },
+    "gloss": {
+      "en": "travel",
+      "ko": "여행",
+      "de": "Reise"
+    },
+    "kanjiLiterals": [
+      "旅",
+      "行"
+    ]
+  },
+  {
+    "id": "kanji-r106-12",
+    "level": "A2",
+    "kind": "recall",
+    "lemma": "料金",
+    "reading": "りょうきん",
+    "stem": "ホテルの［　］はいくらですか。",
+    "options": [
+      {
+        "en": "料金",
+        "ko": "料金",
+        "de": "料金"
+      }
+    ],
+    "model": "ホテルの料金はいくらですか。",
+    "translation": {
+      "en": "How much is the hotel charge?",
+      "ko": "호텔 요금은 얼마인가요?",
+      "de": "Wie hoch ist die Hotelgebühr?"
+    },
+    "explanation": {
+      "en": "料 relates to charges/materials; 金 is money.",
+      "ko": "料는 요금이나 재료와 관련되며 金은 돈입니다.",
+      "de": "料 bezieht sich auf Gebühren oder Material; 金 bedeutet Geld."
+    },
+    "gloss": {
+      "en": "fee/charge",
+      "ko": "요금",
+      "de": "Gebühr"
+    },
+    "kanjiLiterals": [
+      "料",
+      "金"
+    ]
+  },
+  {
+    "id": "kanji-r106-13",
+    "level": "A2",
+    "kind": "cloze",
+    "lemma": "持",
+    "reading": "も",
+    "stem": "荷物を［　］ってください。",
+    "options": [
+      {
+        "en": "持",
+        "ko": "持",
+        "de": "持"
+      },
+      {
+        "en": "待",
+        "ko": "待",
+        "de": "待"
+      },
+      {
+        "en": "特",
+        "ko": "特",
+        "de": "特"
+      }
+    ],
+    "model": "荷物を持ってください。",
+    "translation": {
+      "en": "Please carry the luggage.",
+      "ko": "짐을 들어 주세요.",
+      "de": "Bitte tragen Sie das Gepäck."
+    },
+    "explanation": {
+      "en": "持 has 扌 (hand); 待 has 彳 and means wait.",
+      "ko": "持는 손을 나타내는 扌, 待는 彳가 들어가며 기다리다입니다.",
+      "de": "持 hat 扌 (Hand); 待 hat 彳 und bedeutet warten."
+    },
+    "gloss": {
+      "en": "hold/carry",
+      "ko": "들다",
+      "de": "tragen/halten"
+    },
+    "kanjiLiterals": [
+      "持"
+    ]
+  },
+  {
+    "id": "kanji-r106-14",
+    "level": "A2",
+    "kind": "cloze",
+    "lemma": "晴",
+    "reading": "は",
+    "stem": "明日は［　］れるそうです。",
+    "options": [
+      {
+        "en": "晴",
+        "ko": "晴",
+        "de": "晴"
+      },
+      {
+        "en": "清",
+        "ko": "清",
+        "de": "清"
+      },
+      {
+        "en": "情",
+        "ko": "情",
+        "de": "情"
+      }
+    ],
+    "model": "明日は晴れるそうです。",
+    "translation": {
+      "en": "They say the weather will clear tomorrow.",
+      "ko": "내일은 날씨가 맑아진다고 합니다.",
+      "de": "Morgen soll es aufklaren."
+    },
+    "explanation": {
+      "en": "晴 has 日 for sun/weather, 清 has 氵 for water, 情 has 忄 for feelings.",
+      "ko": "晴에는 해를 뜻하는 日, 清에는 氵, 情에는 忄가 들어갑니다.",
+      "de": "晴 hat 日 für Sonne/Wetter, 清 hat 氵, 情 hat 忄."
+    },
+    "gloss": {
+      "en": "clear weather",
+      "ko": "날씨가 맑아지다",
+      "de": "aufklaren"
+    },
+    "kanjiLiterals": [
+      "晴"
+    ]
+  },
+  {
+    "id": "kanji-r106-15",
+    "level": "A2",
+    "kind": "cloze",
+    "lemma": "開",
+    "reading": "あ",
+    "stem": "窓が［　］きました。",
+    "options": [
+      {
+        "en": "開",
+        "ko": "開",
+        "de": "開"
+      },
+      {
+        "en": "閉",
+        "ko": "閉",
+        "de": "閉"
+      },
+      {
+        "en": "間",
+        "ko": "間",
+        "de": "間"
+      }
+    ],
+    "model": "窓が開きました。",
+    "translation": {
+      "en": "The window opened.",
+      "ko": "창문이 열렸습니다.",
+      "de": "Das Fenster ging auf."
+    },
+    "explanation": {
+      "en": "開く (あく) means open intransitively; 閉じる means close; 間 is interval.",
+      "ko": "開く(あく)는 열리다, 閉じる는 닫히다, 間은 간격입니다.",
+      "de": "開く (あく) bedeutet aufgehen; 閉じる schließen; 間 Zwischenraum."
+    },
+    "gloss": {
+      "en": "opened",
+      "ko": "열렸다",
+      "de": "ging auf"
+    },
+    "kanjiLiterals": [
+      "開"
+    ]
+  },
+  {
+    "id": "kanji-r106-16",
+    "level": "A2",
+    "kind": "cloze",
+    "lemma": "料",
+    "reading": "りょう",
+    "stem": "この料理の材［　］は何ですか。",
+    "options": [
+      {
+        "en": "料",
+        "ko": "料",
+        "de": "料"
+      },
+      {
+        "en": "科",
+        "ko": "科",
+        "de": "科"
+      },
+      {
+        "en": "斜",
+        "ko": "斜",
+        "de": "斜"
+      }
+    ],
+    "model": "この料理の材料は何ですか。",
+    "translation": {
+      "en": "What are the ingredients in this dish?",
+      "ko": "이 요리의 재료는 무엇인가요?",
+      "de": "Was sind die Zutaten dieses Gerichts?"
+    },
+    "explanation": {
+      "en": "材料 uses 料 (米 + 斗); 科 is used in 科学 and subjects.",
+      "ko": "材料는 料(米 + 斗)를 쓰며 科는 科学이나 학과 등에 쓰입니다.",
+      "de": "材料 verwendet 料 (米 + 斗); 科 steht etwa in 科学 und Fachbezeichnungen."
+    },
+    "gloss": {
+      "en": "ingredients",
+      "ko": "재료",
+      "de": "Zutaten"
+    },
+    "kanjiLiterals": [
+      "料"
+    ]
+  },
+  {
+    "id": "kanji-r106-17",
+    "level": "B1",
+    "kind": "recall",
+    "lemma": "経験",
+    "reading": "けいけん",
+    "stem": "海外で働いた［　］があります。",
+    "options": [
+      {
+        "en": "経験",
+        "ko": "経験",
+        "de": "経験"
+      }
+    ],
+    "model": "海外で働いた経験があります。",
+    "translation": {
+      "en": "I have experience working abroad.",
+      "ko": "해외에서 일한 경험이 있습니다.",
+      "de": "Ich habe Erfahrung mit Arbeit im Ausland."
+    },
+    "explanation": {
+      "en": "経 + 験 forms 経験; do not confuse 験 with 検 in 検査.",
+      "ko": "経과 験의 결합입니다. 検査의 検과 혼동하지 마세요.",
+      "de": "経 + 験 ergibt 経験; 験 nicht mit 検 in 検査 verwechseln."
+    },
+    "gloss": {
+      "en": "experience",
+      "ko": "경험",
+      "de": "Erfahrung"
+    },
+    "kanjiLiterals": [
+      "経",
+      "験"
+    ]
+  },
+  {
+    "id": "kanji-r106-18",
+    "level": "B1",
+    "kind": "recall",
+    "lemma": "説明",
+    "reading": "せつめい",
+    "stem": "担当者から詳しい［　］を聞いた。",
+    "options": [
+      {
+        "en": "説明",
+        "ko": "説明",
+        "de": "説明"
+      }
+    ],
+    "model": "担当者から詳しい説明を聞いた。",
+    "translation": {
+      "en": "I heard a detailed explanation from the person in charge.",
+      "ko": "담당자에게 자세한 설명을 들었다.",
+      "de": "Ich hörte eine ausführliche Erklärung der zuständigen Person."
+    },
+    "explanation": {
+      "en": "説 (explain) + 明 (clarity).",
+      "ko": "説(설명하다)과 明(밝다)의 결합입니다.",
+      "de": "説 (erklären) + 明 (Klarheit)."
+    },
+    "gloss": {
+      "en": "explanation",
+      "ko": "설명",
+      "de": "Erklärung"
+    },
+    "kanjiLiterals": [
+      "説",
+      "明"
+    ]
+  },
+  {
+    "id": "kanji-r106-19",
+    "level": "B1",
+    "kind": "recall",
+    "lemma": "改善",
+    "reading": "かいぜん",
+    "stem": "サービスの質を［　］する。",
+    "options": [
+      {
+        "en": "改善",
+        "ko": "改善",
+        "de": "改善"
+      }
+    ],
+    "model": "サービスの質を改善する。",
+    "translation": {
+      "en": "Improve the quality of the service.",
+      "ko": "서비스의 질을 개선한다.",
+      "de": "Die Servicequalität verbessern."
+    },
+    "explanation": {
+      "en": "改 (change) + 善 (good) conveys change for the better.",
+      "ko": "改(고치다)와 善(좋다)로 더 좋게 바꾼다는 뜻입니다.",
+      "de": "改 (ändern) + 善 (gut), zum Besseren verändern."
+    },
+    "gloss": {
+      "en": "improvement",
+      "ko": "개선",
+      "de": "Verbesserung"
+    },
+    "kanjiLiterals": [
+      "改",
+      "善"
+    ]
+  },
+  {
+    "id": "kanji-r106-20",
+    "level": "B1",
+    "kind": "recall",
+    "lemma": "製品",
+    "reading": "せいひん",
+    "stem": "この工場では新しい［　］を作っている。",
+    "options": [
+      {
+        "en": "製品",
+        "ko": "製品",
+        "de": "製品"
+      }
+    ],
+    "model": "この工場では新しい製品を作っている。",
+    "translation": {
+      "en": "This factory makes new products.",
+      "ko": "이 공장에서는 새로운 제품을 만들고 있다.",
+      "de": "In dieser Fabrik werden neue Erzeugnisse hergestellt."
+    },
+    "explanation": {
+      "en": "製 is manufacture (製造), 品 is goods; 制 is used in 制度.",
+      "ko": "製는 제조, 品은 물품을 뜻하며 制는 制度 등에 쓰입니다.",
+      "de": "製 steht für Herstellung, 品 für Waren; 制 findet sich in 制度."
+    },
+    "gloss": {
+      "en": "manufactured product",
+      "ko": "제품",
+      "de": "Erzeugnis"
+    },
+    "kanjiLiterals": [
+      "製",
+      "品"
+    ]
+  },
+  {
+    "id": "kanji-r106-21",
+    "level": "B1",
+    "kind": "cloze",
+    "lemma": "機会",
+    "reading": "きかい",
+    "stem": "留学する［　］を得た。",
+    "options": [
+      {
+        "en": "機会",
+        "ko": "機会",
+        "de": "機会"
+      },
+      {
+        "en": "機械",
+        "ko": "機械",
+        "de": "機械"
+      },
+      {
+        "en": "器械",
+        "ko": "器械",
+        "de": "器械"
+      }
+    ],
+    "model": "留学する機会を得た。",
+    "translation": {
+      "en": "I got the opportunity to study abroad.",
+      "ko": "유학할 기회를 얻었다.",
+      "de": "Ich bekam die Gelegenheit, im Ausland zu studieren."
+    },
+    "explanation": {
+      "en": "機会 is an opportunity; 機械 and 器械 are machines or apparatus.",
+      "ko": "機会는 기회, 機械와 器械는 기계나 기구입니다.",
+      "de": "機会 ist eine Gelegenheit; 機械 und 器械 bezeichnen Maschinen oder Geräte."
+    },
+    "gloss": {
+      "en": "opportunity",
+      "ko": "기회",
+      "de": "Gelegenheit"
+    },
+    "kanjiLiterals": [
+      "機",
+      "会"
+    ]
+  },
+  {
+    "id": "kanji-r106-22",
+    "level": "B1",
+    "kind": "cloze",
+    "lemma": "検",
+    "reading": "けん",
+    "stem": "病院で血液［　］査を受けた。",
+    "options": [
+      {
+        "en": "検",
+        "ko": "検",
+        "de": "検"
+      },
+      {
+        "en": "験",
+        "ko": "験",
+        "de": "験"
+      },
+      {
+        "en": "険",
+        "ko": "険",
+        "de": "険"
+      }
+    ],
+    "model": "病院で血液検査を受けた。",
+    "translation": {
+      "en": "I had a blood test at the hospital.",
+      "ko": "병원에서 혈액 검사를 받았다.",
+      "de": "Ich ließ im Krankenhaus eine Blutuntersuchung durchführen."
+    },
+    "explanation": {
+      "en": "検査 uses 検 with 木; 経験 uses 験 with 馬; 危険 uses 険 with 阝.",
+      "ko": "検査는 木이 들어간 検, 経験은 馬의 験, 危険은 阝의 険입니다.",
+      "de": "検査 verwendet 検 mit 木; 経験 hat 験 mit 馬; 危険 hat 険 mit 阝."
+    },
+    "gloss": {
+      "en": "examination",
+      "ko": "검사",
+      "de": "Untersuchung"
+    },
+    "kanjiLiterals": [
+      "検"
+    ]
+  },
+  {
+    "id": "kanji-r106-23",
+    "level": "B1",
+    "kind": "cloze",
+    "lemma": "移",
+    "reading": "い",
+    "stem": "机を入口の近くへ［　］動させた。",
+    "options": [
+      {
+        "en": "移",
+        "ko": "移",
+        "de": "移"
+      },
+      {
+        "en": "多",
+        "ko": "多",
+        "de": "多"
+      },
+      {
+        "en": "和",
+        "ko": "和",
+        "de": "和"
+      }
+    ],
+    "model": "机を入口の近くへ移動させた。",
+    "translation": {
+      "en": "I moved the desk near the entrance.",
+      "ko": "책상을 입구 근처로 옮겼다.",
+      "de": "Ich stellte den Schreibtisch in die Nähe des Eingangs."
+    },
+    "explanation": {
+      "en": "移 combines 禾 and 多; 移動 means movement or relocation.",
+      "ko": "移는 禾와 多의 결합이며 移動은 이동입니다.",
+      "de": "移 besteht aus 禾 und 多; 移動 bedeutet Bewegung oder Verlagerung."
+    },
+    "gloss": {
+      "en": "movement",
+      "ko": "이동",
+      "de": "Bewegung"
+    },
+    "kanjiLiterals": [
+      "移"
+    ]
+  },
+  {
+    "id": "kanji-r106-24",
+    "level": "B1",
+    "kind": "cloze",
+    "lemma": "増",
+    "reading": "ふ",
+    "stem": "利用者が去年より［　］えた。",
+    "options": [
+      {
+        "en": "増",
+        "ko": "増",
+        "de": "増"
+      },
+      {
+        "en": "減",
+        "ko": "減",
+        "de": "減"
+      },
+      {
+        "en": "贈",
+        "ko": "贈",
+        "de": "贈"
+      }
+    ],
+    "model": "利用者が去年より増えた。",
+    "translation": {
+      "en": "The number of users increased compared with last year.",
+      "ko": "이용자가 작년보다 늘었다.",
+      "de": "Die Zahl der Nutzer stieg gegenüber dem Vorjahr."
+    },
+    "explanation": {
+      "en": "増える is intransitive; 増やす is transitive. 贈る means give as a gift.",
+      "ko": "増える는 자동사, 増やす는 타동사이며 贈る는 선물하다입니다.",
+      "de": "増える ist intransitiv, 増やす transitiv; 贈る bedeutet schenken."
+    },
+    "gloss": {
+      "en": "increased",
+      "ko": "늘었다",
+      "de": "nahm zu"
+    },
+    "kanjiLiterals": [
+      "増"
+    ]
+  },
+  {
+    "id": "kanji-r106-25",
+    "level": "B2",
+    "kind": "recall",
+    "lemma": "根拠",
+    "reading": "こんきょ",
+    "stem": "その主張の［　］を示してください。",
+    "options": [
+      {
+        "en": "根拠",
+        "ko": "根拠",
+        "de": "根拠"
+      }
+    ],
+    "model": "その主張の根拠を示してください。",
+    "translation": {
+      "en": "Please provide the basis for that claim.",
+      "ko": "그 주장의 근거를 제시해 주세요.",
+      "de": "Bitte legen Sie die Grundlage für diese Behauptung dar."
+    },
+    "explanation": {
+      "en": "根 (root) + 拠 (basis); 根拠を示す is a useful collocation.",
+      "ko": "根(뿌리)와 拠(근거)의 결합으로 根拠を示す라고 합니다.",
+      "de": "根 (Wurzel) + 拠 (Grundlage); 根拠を示す ist eine nützliche Verbindung."
+    },
+    "gloss": {
+      "en": "basis/evidence",
+      "ko": "근거",
+      "de": "Begründung"
+    },
+    "kanjiLiterals": [
+      "根",
+      "拠"
+    ]
+  },
+  {
+    "id": "kanji-r106-26",
+    "level": "B2",
+    "kind": "recall",
+    "lemma": "緊急",
+    "reading": "きんきゅう",
+    "stem": "災害への［　］対応が必要だ。",
+    "options": [
+      {
+        "en": "緊急",
+        "ko": "緊急",
+        "de": "緊急"
+      }
+    ],
+    "model": "災害への緊急対応が必要だ。",
+    "translation": {
+      "en": "An urgent response to the disaster is necessary.",
+      "ko": "재난에 대한 긴급 대응이 필요하다.",
+      "de": "Eine dringende Reaktion auf die Katastrophe ist nötig."
+    },
+    "explanation": {
+      "en": "緊 (tight/urgent) + 急 (urgent); 緊急対応.",
+      "ko": "緊과 急의 결합으로 緊急対応라고 합니다.",
+      "de": "緊 (angespannt) + 急 (dringend); 緊急対応."
+    },
+    "gloss": {
+      "en": "emergency/urgent",
+      "ko": "긴급",
+      "de": "Notfall/dringend"
+    },
+    "kanjiLiterals": [
+      "緊",
+      "急"
+    ]
+  },
+  {
+    "id": "kanji-r106-27",
+    "level": "B2",
+    "kind": "recall",
+    "lemma": "承認",
+    "reading": "しょうにん",
+    "stem": "上司の［　］を得て、計画を実行する。",
+    "options": [
+      {
+        "en": "承認",
+        "ko": "承認",
+        "de": "承認"
+      }
+    ],
+    "model": "上司の承認を得て、計画を実行する。",
+    "translation": {
+      "en": "We obtain the manager's approval and carry out the plan.",
+      "ko": "상사의 승인을 얻어 계획을 실행한다.",
+      "de": "Mit Genehmigung der Vorgesetzten setzen wir den Plan um."
+    },
+    "explanation": {
+      "en": "承 (accept) + 認 (recognize); distinguish 商人 (merchant), same reading.",
+      "ko": "承(받다)과 認(인정하다)의 결합이며 같은 독음의 商人과 구별합니다.",
+      "de": "承 (annehmen) + 認 (anerkennen); vom gleich gelesenen 商人 unterscheiden."
+    },
+    "gloss": {
+      "en": "approval",
+      "ko": "승인",
+      "de": "Genehmigung"
+    },
+    "kanjiLiterals": [
+      "承",
+      "認"
+    ]
+  },
+  {
+    "id": "kanji-r106-28",
+    "level": "B2",
+    "kind": "recall",
+    "lemma": "補償",
+    "reading": "ほしょう",
+    "stem": "事故による損害の［　］を求めた。",
+    "options": [
+      {
+        "en": "補償",
+        "ko": "補償",
+        "de": "補償"
+      }
+    ],
+    "model": "事故による損害の補償を求めた。",
+    "translation": {
+      "en": "They sought compensation for damage caused by the accident.",
+      "ko": "사고로 인한 손해 보상을 요구했다.",
+      "de": "Sie verlangten Entschädigung für den durch den Unfall entstandenen Schaden."
+    },
+    "explanation": {
+      "en": "補償 compensates loss; 保証 is a guarantee, 保障 protection of rights/security.",
+      "ko": "補償은 손해 보상, 保証은 보증, 保障은 권리나 안전의 보장입니다.",
+      "de": "補償 entschädigt Verluste, 保証 ist Garantie, 保障 Absicherung."
+    },
+    "gloss": {
+      "en": "compensation for loss",
+      "ko": "손해 보상",
+      "de": "Entschädigung"
+    },
+    "kanjiLiterals": [
+      "補",
+      "償"
+    ]
+  },
+  {
+    "id": "kanji-r106-29",
+    "level": "B2",
+    "kind": "cloze",
+    "lemma": "保障",
+    "reading": "ほしょう",
+    "stem": "憲法によって基本的人権が［　］されている。",
+    "options": [
+      {
+        "en": "保障",
+        "ko": "保障",
+        "de": "保障"
+      },
+      {
+        "en": "補償",
+        "ko": "補償",
+        "de": "補償"
+      },
+      {
+        "en": "保証",
+        "ko": "保証",
+        "de": "保証"
+      }
+    ],
+    "model": "憲法によって基本的人権が保障されている。",
+    "translation": {
+      "en": "Fundamental human rights are protected by the constitution.",
+      "ko": "헌법에 의해 기본적 인권이 보장된다.",
+      "de": "Die Grundrechte werden durch die Verfassung geschützt."
+    },
+    "explanation": {
+      "en": "保障 is the conventional spelling for the institutional protection of rights.",
+      "ko": "保障은 제도적으로 권리를 보장할 때 쓰는 일반적 표기입니다.",
+      "de": "保障 ist die übliche Schreibung für den institutionellen Schutz von Rechten."
+    },
+    "gloss": {
+      "en": "constitutional protection",
+      "ko": "헌법상 보장",
+      "de": "verfassungsrechtlicher Schutz"
+    },
+    "kanjiLiterals": [
+      "保",
+      "障"
+    ]
+  },
+  {
+    "id": "kanji-r106-30",
+    "level": "B2",
+    "kind": "cloze",
+    "lemma": "措",
+    "reading": "そ",
+    "stem": "問題に対する適切な［　］置を講じる。",
+    "options": [
+      {
+        "en": "措",
+        "ko": "措",
+        "de": "措"
+      },
+      {
+        "en": "借",
+        "ko": "借",
+        "de": "借"
+      },
+      {
+        "en": "惜",
+        "ko": "惜",
+        "de": "惜"
+      }
+    ],
+    "model": "問題に対する適切な措置を講じる。",
+    "translation": {
+      "en": "Take appropriate measures to address the problem.",
+      "ko": "문제에 대한 적절한 조치를 취한다.",
+      "de": "Angemessene Maßnahmen gegen das Problem ergreifen."
+    },
+    "explanation": {
+      "en": "措 has 扌; 借 has 亻 and 惜 has 忄. 措置 uses 措.",
+      "ko": "措는 扌, 借는 亻, 惜는 忄가 들어갑니다. 措置에는 措를 씁니다.",
+      "de": "措 hat 扌, 借 hat 亻, 惜 hat 忄. 措置 verwendet 措."
+    },
+    "gloss": {
+      "en": "measures",
+      "ko": "조치",
+      "de": "Maßnahme"
+    },
+    "kanjiLiterals": [
+      "措"
+    ]
+  },
+  {
+    "id": "kanji-r106-31",
+    "level": "B2",
+    "kind": "cloze",
+    "lemma": "適",
+    "reading": "てき",
+    "stem": "状況に［　］した方法を選んだ。",
+    "options": [
+      {
+        "en": "適",
+        "ko": "適",
+        "de": "適"
+      },
+      {
+        "en": "敵",
+        "ko": "敵",
+        "de": "敵"
+      },
+      {
+        "en": "摘",
+        "ko": "摘",
+        "de": "摘"
+      }
+    ],
+    "model": "状況に適した方法を選んだ。",
+    "translation": {
+      "en": "We chose a method suited to the situation.",
+      "ko": "상황에 적합한 방법을 골랐다.",
+      "de": "Wir wählten eine der Situation angemessene Methode."
+    },
+    "explanation": {
+      "en": "適 has 辶 and means suitable; 敵 is enemy, 摘 relates to picking.",
+      "ko": "適은 辶가 들어가며 적합하다, 敵은 적, 摘은 따다와 관련됩니다.",
+      "de": "適 hat 辶 und bedeutet geeignet; 敵 Feind, 摘 pflücken."
+    },
+    "gloss": {
+      "en": "suitable",
+      "ko": "적합하다",
+      "de": "geeignet"
+    },
+    "kanjiLiterals": [
+      "適"
+    ]
+  },
+  {
+    "id": "kanji-r106-32",
+    "level": "B2",
+    "kind": "cloze",
+    "lemma": "催",
+    "reading": "さい",
+    "stem": "地域の祭りを開［　］する。",
+    "options": [
+      {
+        "en": "催",
+        "ko": "催",
+        "de": "催"
+      },
+      {
+        "en": "推",
+        "ko": "推",
+        "de": "推"
+      },
+      {
+        "en": "携",
+        "ko": "携",
+        "de": "携"
+      }
+    ],
+    "model": "地域の祭りを開催する。",
+    "translation": {
+      "en": "Hold a local festival.",
+      "ko": "지역 축제를 개최한다.",
+      "de": "Ein Stadtteilfest veranstalten."
+    },
+    "explanation": {
+      "en": "催 uses 亻, 推 uses 扌. 開催 is holding an event; 推薦 is recommendation.",
+      "ko": "催에는 亻, 推에는 扌가 들어갑니다. 開催는 개최, 推薦은 추천입니다.",
+      "de": "催 hat 亻, 推 hat 扌. 開催 bedeutet veranstalten, 推薦 empfehlen."
+    },
+    "gloss": {
+      "en": "hold an event",
+      "ko": "개최",
+      "de": "veranstalten"
+    },
+    "kanjiLiterals": [
+      "催"
+    ]
+  },
+  {
+    "id": "kanji-r106-33",
+    "level": "C1",
+    "kind": "recall",
+    "lemma": "是正",
+    "reading": "ぜせい",
+    "stem": "制度の不公平を［　］する必要がある。",
+    "options": [
+      {
+        "en": "是正",
+        "ko": "是正",
+        "de": "是正"
+      }
+    ],
+    "model": "制度の不公平を是正する必要がある。",
+    "translation": {
+      "en": "We need to rectify the unfairness of the system.",
+      "ko": "제도의 불공평을 시정할 필요가 있다.",
+      "de": "Die Ungerechtigkeit des Systems muss korrigiert werden."
+    },
+    "explanation": {
+      "en": "是 + 正 make the formal term 是正, correcting an undesirable state.",
+      "ko": "是와 正의 결합으로 잘못된 상태를 바로잡는 격식어입니다.",
+      "de": "是 + 正 ergeben 是正, die Korrektur eines Missstands."
+    },
+    "gloss": {
+      "en": "rectification",
+      "ko": "시정",
+      "de": "Korrektur"
+    },
+    "kanjiLiterals": [
+      "是",
+      "正"
+    ]
+  },
+  {
+    "id": "kanji-r106-34",
+    "level": "C1",
+    "kind": "recall",
+    "lemma": "譲歩",
+    "reading": "じょうほ",
+    "stem": "双方が［　］して合意に達した。",
+    "options": [
+      {
+        "en": "譲歩",
+        "ko": "譲歩",
+        "de": "譲歩"
+      }
+    ],
+    "model": "双方が譲歩して合意に達した。",
+    "translation": {
+      "en": "Both sides made concessions and reached agreement.",
+      "ko": "양측이 양보하여 합의했다.",
+      "de": "Beide Seiten machten Zugeständnisse und einigten sich."
+    },
+    "explanation": {
+      "en": "譲 (give way) + 歩 (step), a concession in negotiation.",
+      "ko": "譲(양보하다)와 歩(걸음)의 결합으로 협상의 양보입니다.",
+      "de": "譲 (nachgeben) + 歩 (Schritt), ein Zugeständnis bei Verhandlungen."
+    },
+    "gloss": {
+      "en": "concession",
+      "ko": "양보",
+      "de": "Zugeständnis"
+    },
+    "kanjiLiterals": [
+      "譲",
+      "歩"
+    ]
+  },
+  {
+    "id": "kanji-r106-35",
+    "level": "C1",
+    "kind": "recall",
+    "lemma": "継承",
+    "reading": "けいしょう",
+    "stem": "伝統技術を次世代に［　］する。",
+    "options": [
+      {
+        "en": "継承",
+        "ko": "継承",
+        "de": "継承"
+      }
+    ],
+    "model": "伝統技術を次世代に継承する。",
+    "translation": {
+      "en": "Pass traditional techniques on to the next generation.",
+      "ko": "전통 기술을 다음 세대에 계승한다.",
+      "de": "Traditionelle Techniken an die nächste Generation weitergeben."
+    },
+    "explanation": {
+      "en": "継 (continue) + 承 (receive); 継承 carries something forward.",
+      "ko": "継(잇다)와 承(받다)은 이어받고 전승한다는 뜻입니다.",
+      "de": "継 (fortsetzen) + 承 (übernehmen); 継承 führt etwas weiter."
+    },
+    "gloss": {
+      "en": "transmit/inherit",
+      "ko": "계승",
+      "de": "Weitergabe"
+    },
+    "kanjiLiterals": [
+      "継",
+      "承"
+    ]
+  },
+  {
+    "id": "kanji-r106-36",
+    "level": "C1",
+    "kind": "recall",
+    "lemma": "趣旨",
+    "reading": "しゅし",
+    "stem": "提案が何を目的としているのか、その［　］を正確に理解する。",
+    "options": [
+      {
+        "en": "趣旨",
+        "ko": "趣旨",
+        "de": "趣旨"
+      }
+    ],
+    "model": "提案が何を目的としているのか、その趣旨を正確に理解する。",
+    "translation": {
+      "en": "Understand accurately what the proposal aims to achieve.",
+      "ko": "제안이 무엇을 목적으로 하는지 그 취지를 정확히 이해한다.",
+      "de": "Genau verstehen, welchen Zweck der Vorschlag verfolgt."
+    },
+    "explanation": {
+      "en": "趣旨 is intent or purpose, not 主旨 (central point), though usage can overlap.",
+      "ko": "趣旨는 목적·취지, 主旨는 중심 요지이며 용법이 겹칠 수 있습니다.",
+      "de": "趣旨 ist Absicht/Zweck, 主旨 Kernaussage; die Verwendung kann sich überschneiden."
+    },
+    "gloss": {
+      "en": "intended purpose (not central argument)",
+      "ko": "취지·의도",
+      "de": "beabsichtigter Zweck (nicht Kernaussage)"
+    },
+    "kanjiLiterals": [
+      "趣",
+      "旨"
+    ]
+  },
+  {
+    "id": "kanji-r106-37",
+    "level": "C1",
+    "kind": "cloze",
+    "lemma": "精査",
+    "reading": "せいさ",
+    "stem": "証拠資料を一つずつ詳細に［　］した。",
+    "options": [
+      {
+        "en": "精査",
+        "ko": "精査",
+        "de": "精査"
+      },
+      {
+        "en": "製作",
+        "ko": "製作",
+        "de": "製作"
+      },
+      {
+        "en": "清算",
+        "ko": "清算",
+        "de": "清算"
+      }
+    ],
+    "model": "証拠資料を一つずつ詳細に精査した。",
+    "translation": {
+      "en": "We scrutinized each piece of evidence in detail.",
+      "ko": "증거 자료를 하나씩 상세히 검토했다.",
+      "de": "Wir prüften jedes Beweisstück gründlich."
+    },
+    "explanation": {
+      "en": "精査 is careful examination; 製作 production, 清算 settlement or liquidation.",
+      "ko": "精査는 정밀 검사, 製作은 제작, 清算은 청산입니다.",
+      "de": "精査 ist gründliche Prüfung, 製作 Herstellung, 清算 Abrechnung oder Liquidation."
+    },
+    "gloss": {
+      "en": "scrutinized",
+      "ko": "정밀 검토했다",
+      "de": "genau geprüft"
+    },
+    "kanjiLiterals": [
+      "精",
+      "査"
+    ]
+  },
+  {
+    "id": "kanji-r106-38",
+    "level": "C1",
+    "kind": "cloze",
+    "lemma": "懸",
+    "reading": "けん",
+    "stem": "将来的な財政負担が［　］念される。",
+    "options": [
+      {
+        "en": "懸",
+        "ko": "懸",
+        "de": "懸"
+      },
+      {
+        "en": "県",
+        "ko": "県",
+        "de": "県"
+      },
+      {
+        "en": "顕",
+        "ko": "顕",
+        "de": "顕"
+      }
+    ],
+    "model": "将来的な財政負担が懸念される。",
+    "translation": {
+      "en": "Future financial burdens are a concern.",
+      "ko": "향후 재정 부담이 우려된다.",
+      "de": "Künftige finanzielle Belastungen geben Anlass zur Sorge."
+    },
+    "explanation": {
+      "en": "懸念 uses 懸, which contains 心; 県 means prefecture, 顕 means manifest.",
+      "ko": "懸念에는 心이 들어가는 懸을 씁니다. 県은 현, 顕은 드러나다입니다.",
+      "de": "懸念 verwendet 懸 mit 心; 県 bedeutet Präfektur, 顕 offenbar."
+    },
+    "gloss": {
+      "en": "concern",
+      "ko": "우려",
+      "de": "Besorgnis"
+    },
+    "kanjiLiterals": [
+      "懸"
+    ]
+  },
+  {
+    "id": "kanji-r106-39",
+    "level": "C1",
+    "kind": "cloze",
+    "lemma": "遡",
+    "reading": "さかのぼ",
+    "stem": "資料をもとに歴史を百年前まで［　］って調べる。",
+    "options": [
+      {
+        "en": "遡",
+        "ko": "遡",
+        "de": "遡"
+      },
+      {
+        "en": "塑",
+        "ko": "塑",
+        "de": "塑"
+      },
+      {
+        "en": "朔",
+        "ko": "朔",
+        "de": "朔"
+      }
+    ],
+    "model": "資料をもとに歴史を百年前まで遡って調べる。",
+    "translation": {
+      "en": "Investigate history going back a hundred years using the records.",
+      "ko": "자료를 토대로 역사를 100년 전까지 거슬러 올라가 조사한다.",
+      "de": "Anhand der Unterlagen die Geschichte bis vor hundert Jahren zurückverfolgen."
+    },
+    "explanation": {
+      "en": "遡る has 辶 indicating movement; 塑 is shaping/molding, 朔 the new moon.",
+      "ko": "遡る에는 이동을 나타내는 辶가 들어갑니다. 塑은 빚다, 朔은 초하루입니다.",
+      "de": "遡る hat 辶 für Bewegung; 塑 bedeutet formen, 朔 Neumond."
+    },
+    "gloss": {
+      "en": "go back in time",
+      "ko": "거슬러 올라가다",
+      "de": "zeitlich zurückgehen"
+    },
+    "kanjiLiterals": [
+      "遡"
+    ]
+  },
+  {
+    "id": "kanji-r106-40",
+    "level": "C1",
+    "kind": "cloze",
+    "lemma": "抑",
+    "reading": "よく",
+    "stem": "支出を［　］制するため、不要な契約を見直す。",
+    "options": [
+      {
+        "en": "抑",
+        "ko": "抑",
+        "de": "抑"
+      },
+      {
+        "en": "仰",
+        "ko": "仰",
+        "de": "仰"
+      },
+      {
+        "en": "迎",
+        "ko": "迎",
+        "de": "迎"
+      }
+    ],
+    "model": "支出を抑制するため、不要な契約を見直す。",
+    "translation": {
+      "en": "We review unnecessary contracts to curb expenditure.",
+      "ko": "지출을 억제하기 위해 불필요한 계약을 재검토한다.",
+      "de": "Zur Eindämmung der Ausgaben überprüfen wir unnötige Verträge."
+    },
+    "explanation": {
+      "en": "抑制 uses 抑 with 扌; 仰 means look up, 迎 means welcome.",
+      "ko": "抑制에는 扌가 들어가는 抑을 쓰며 仰은 우러러보다, 迎은 맞이하다입니다.",
+      "de": "抑制 verwendet 抑 mit 扌; 仰 heißt hinaufblicken, 迎 empfangen."
+    },
+    "gloss": {
+      "en": "curb",
+      "ko": "억제",
+      "de": "Eindämmung"
+    },
+    "kanjiLiterals": [
+      "抑"
+    ]
+  }
+]

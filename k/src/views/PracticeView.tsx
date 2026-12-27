@@ -53,6 +53,7 @@ import {
 type PracticeSubTab =
   | 'sprint'
   | 'context'
+  | 'active-kanji'
   | 'collocations'
   | 'scramble'
   | 'transitivity'
@@ -228,9 +229,9 @@ export const PracticeView: React.FC = () => {
   } = useKotoba();
 
   const isKo = preferences.uiLanguage === 'ko';
-  const [subTab, setSubTab] = useState<PracticeSubTab>(()=>{const tab=new URLSearchParams(location.search).get('tab');return tab&&['sprint','context','collocations','scramble','transitivity','leech','scenarios','fluency','listening','hanja','games','assessments','analytics'].includes(tab)?tab as PracticeSubTab:'sprint'});
+  const [subTab, setSubTab] = useState<PracticeSubTab>(()=>{const tab=new URLSearchParams(location.search).get('tab');return tab&&['sprint','context','active-kanji','collocations','scramble','transitivity','leech','scenarios','fluency','listening','hanja','games','assessments','analytics'].includes(tab)?tab as PracticeSubTab:'sprint'});
   useEffect(()=>{ const tab=new URLSearchParams(location.search).get("tab");
-    if(tab && ['sprint','context','collocations','scramble','transitivity','leech','scenarios','fluency','listening','hanja','games','assessments','analytics'].includes(tab))setSubTab(tab as PracticeSubTab);
+    if(tab && ['sprint','context','active-kanji','collocations','scramble','transitivity','leech','scenarios','fluency','listening','hanja','games','assessments','analytics'].includes(tab))setSubTab(tab as PracticeSubTab);
   },[location.search]);
   const [scrambleFocusId, setScrambleFocusId] = useState<string | undefined>(undefined);
 
@@ -831,6 +832,7 @@ export const PracticeView: React.FC = () => {
         {(
           [
             ['sprint', isKo?'집중 연습':preferences.uiLanguage==='de'?'Übungssprint':'Practice Sprint'],
+            ['active-kanji', isKo?'한자 능동 연습':preferences.uiLanguage==='de'?'Aktives Kanji-Training':'Active kanji'],
             ['context', isKo?'문맥 어휘':preferences.uiLanguage==='de'?'Wortschatz im Kontext':'Contextual vocabulary'],
             ['collocations', isKo ? '연어 (3,307)' : 'Collocations (3,307)'],
             ['scramble', isKo ? '문장 조립' : 'Sentence Scramble'],
@@ -865,7 +867,8 @@ export const PracticeView: React.FC = () => {
       </div>
 
       {subTab === 'sprint' && <><RecoverySprint/><PracticeSprint/></>}
-      {subTab === 'context' && <ContextVocabularyStudio/>}
+      {subTab === 'context' && <ContextVocabularyStudio key='vocabulary'/>}
+      {subTab === 'active-kanji' && <ContextVocabularyStudio key='kanji' kanji/>}
       {subTab === 'scramble' && (
         <SentenceScrambleLab
           focusLexemeId={scrambleFocusId}
