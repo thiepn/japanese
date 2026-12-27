@@ -772,6 +772,7 @@ export function CompassPage({ page }: { page: string }) {
           <h2>{l("Try something different|다양한 연습|Abwechslungsreich üben")}</h2>
           <Tiles list={[
             ["文","Sentence Forge|문장 제작소|Satzwerkstatt","60 grammar challenges · build, rewrite, respond|60문항 · 조립·변환·응답|60 Aufgaben · Satzbau, Umformung, Antwort",B+"practice&tab=forge"],
+            ["書","Real-world writing|실전 작문|Alltagsschreiben","30 messages, requests and longer responses|메시지·요청·긴 답안 30개|30 Nachrichten, Anfragen und längere Antworten",B+"practice&tab=forge&writing=1"],
             ["句","Sentence scramble|문장 조립|Satzpuzzle","Reconstruct real sentences|실제 문장 재구성|Echte Sätze zusammensetzen",K+"practice&tab=scramble"],
             ["読","Read & Retell|읽고 다시 말하기|Lesen & Nacherzählen","Find evidence, then retell from memory|근거 찾고 기억으로 회상|Belege finden, dann nacherzählen",B+"reading&retell=1"],
             ["会","Guided conversations|가이드 회화|Geführte Gespräche","20 new multi-turn journeys across A1–C1|A1–C1 새 다중 턴 여정 20개|20 neue mehrstufige Dialoge A1–C1",B+"practice&tab=application&journeys=1"],
@@ -799,7 +800,7 @@ export function CompassPage({ page }: { page: string }) {
           <Tiles list={settings.slice(0, 3)} />
           <h2>{l("Progress|진도|Fortschritt")}</h2>
           <Tiles list={[["歩","Progress & goals|진도와 목표|Fortschritt & Ziele","All academies · study history|전체 아카데미 · 학습 기록|Alle Akademien · Lernverlauf","/?view=progress"],...settings.slice(3)]} />
-          <p className="jp-status">C05.1 R90 · {l("Release candidate|출시 후보|Freigabekandidat")}</p>
+          <p className="jp-status">C05.1 R91 · {l("Release candidate|출시 후보|Freigabekandidat")}</p>
           <p className="jp-status">
             {installed && <CheckCircle2 size={16} />}
             {installed

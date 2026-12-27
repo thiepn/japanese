@@ -1,0 +1,632 @@
+[
+  {
+    "id": "forge-r91-001",
+    "targetId": "G006",
+    "mode": "write",
+    "title": {
+      "en": "Introduce yourself",
+      "ko": "자기소개",
+      "de": "Sich vorstellen"
+    },
+    "prompt": {
+      "en": "A new classmate asks your name and university. Introduce yourself in two polite sentences. Use の to connect your university and student status.",
+      "ko": "새 반 친구에게 이름과 대학교를 알려 주세요. の를 써서 소속을 나타내고 정중한 두 문장을 쓰세요.",
+      "de": "Ein neuer Mitschüler fragt nach Name und Hochschule. Stelle dich in zwei höflichen Sätzen vor und nutze の für die Zugehörigkeit."
+    },
+    "model": "はじめまして。キムです。ケルン大学の学生です。",
+    "tip": {
+      "en": "Check that you give a name and university affiliation. Use 大学の学生; do not add さん to your own name.",
+      "ko": "이름과 소속이 들어갔는지 확인하세요. 大学の学生처럼 쓰고 자신의 이름에는 さん을 붙이지 마세요.",
+      "de": "Nenne Name und Hochschulzugehörigkeit. Nutze 大学の学生; kein さん beim eigenen Namen."
+    }
+  },
+  {
+    "id": "forge-r91-002",
+    "targetId": "G021",
+    "mode": "write",
+    "title": {
+      "en": "Meet at a café",
+      "ko": "카페에서 만나기",
+      "de": "Treffen im Café"
+    },
+    "prompt": {
+      "en": "Reply to a study partner: you study at a café every Saturday. Suggest studying there together. Use で for where the action happens.",
+      "ko": "공부 친구에게 매주 토요일 카페에서 공부한다고 말하고 같이 공부하자고 하세요. 행동 장소에는 で를 쓰세요.",
+      "de": "Antworte deinem Lernpartner: Du lernst jeden Samstag im Café. Schlage vor, dort zusammen zu lernen. Nutze で für den Handlungsort."
+    },
+    "model": "毎週土曜日にカフェで勉強します。一緒に勉強しましょう。",
+    "tip": {
+      "en": "Include the day and place, then an invitation. カフェで marks where studying happens.",
+      "ko": "요일과 장소, 제안을 모두 쓰세요. カフェで는 공부하는 장소를 나타냅니다.",
+      "de": "Nenne Tag und Ort, dann den Vorschlag. カフェで bezeichnet den Lernort."
+    }
+  },
+  {
+    "id": "forge-r91-003",
+    "targetId": "G019",
+    "mode": "write",
+    "title": {
+      "en": "Getting to class",
+      "ko": "수업에 가는 방법",
+      "de": "Weg zum Unterricht"
+    },
+    "prompt": {
+      "en": "A classmate asks how you get to university. Say you go by bicycle, and ask how they go.",
+      "ko": "반 친구가 대학에 어떻게 가는지 물었어요. 자전거로 간다고 답하고 상대의 교통수단도 물어보세요.",
+      "de": "Ein Mitschüler fragt nach deinem Weg zur Uni. Sag, dass du mit dem Fahrrad fährst, und frage nach seinem Verkehrsmittel."
+    },
+    "model": "自転車で大学に行きます。何で大学に行きますか。",
+    "tip": {
+      "en": "Use で with a vehicle and に with the destination. End with a question rather than just a statement.",
+      "ko": "교통수단에는 で, 목적지에는 に를 쓰세요. 상대에게 질문하는 문장도 넣으세요.",
+      "de": "Verwende で für das Verkehrsmittel und に für das Ziel. Stelle anschließend eine Frage."
+    }
+  },
+  {
+    "id": "forge-r91-004",
+    "targetId": "G037",
+    "mode": "write",
+    "title": {
+      "en": "Weekend invitation",
+      "ko": "주말 초대",
+      "de": "Einladung am Wochenende"
+    },
+    "prompt": {
+      "en": "Send a polite short invite to a classmate: Saturday, watch a film together, and ask if they have time.",
+      "ko": "반 친구에게 토요일에 같이 영화를 보자고 정중하게 초대하고 시간이 되는지 물어보세요.",
+      "de": "Lade einen Mitschüler höflich für Samstag ins Kino ein und frage, ob er Zeit hat."
+    },
+    "model": "土曜日に一緒に映画を見ませんか。時間がありますか。",
+    "tip": {
+      "en": "Use ませんか as an invitation, not a negative statement. Make the day and activity clear.",
+      "ko": "ませんか를 부정이 아니라 권유로 쓰세요. 요일과 활동을 명확히 하세요.",
+      "de": "Nutze ませんか als Einladung, nicht als Verneinung. Tag und Aktivität sollen klar sein."
+    }
+  },
+  {
+    "id": "forge-r91-005",
+    "targetId": "G029",
+    "mode": "write",
+    "title": {
+      "en": "Holiday update",
+      "ko": "휴가 근황",
+      "de": "Urlaubsnachricht"
+    },
+    "prompt": {
+      "en": "Write a message after a trip: yesterday the weather was good but the hotel was expensive. Use past adjective forms.",
+      "ko": "여행 후 어제 날씨는 좋았지만 호텔은 비쌌다고 메시지를 쓰세요. 형용사의 과거형을 사용하세요.",
+      "de": "Schreibe nach einer Reise: Gestern war das Wetter gut, aber das Hotel teuer. Verwende die Vergangenheitsform der Adjektive."
+    },
+    "model": "昨日は天気がよかったです。でも、ホテルは高かったです。",
+    "tip": {
+      "en": "Use よかった, not いかった. Keep both evaluations in the past and distinguish the two subjects.",
+      "ko": "いかった가 아니라 よかった를 쓰세요. 두 평가를 과거형으로 쓰고 주어를 구분하세요.",
+      "de": "Nutze よかった statt いかった. Beide Bewertungen stehen in der Vergangenheit, mit klarem Bezug."
+    }
+  },
+  {
+    "id": "forge-r91-006",
+    "targetId": "G045",
+    "mode": "write",
+    "title": {
+      "en": "Restaurant choice",
+      "ko": "식당 메뉴 선택",
+      "de": "Restaurantwahl"
+    },
+    "prompt": {
+      "en": "A friend wants to know what you would like to eat. Say you want ramen, but you do not want to eat spicy food.",
+      "ko": "친구가 무엇을 먹고 싶은지 물었어요. 라멘은 먹고 싶지만 매운 음식은 먹고 싶지 않다고 답하세요.",
+      "de": "Ein Freund fragt, was du essen möchtest. Sage, dass du Ramen möchtest, aber nichts Scharfes essen willst."
+    },
+    "model": "ラーメンが食べたいです。でも、辛いものは食べたくないです。",
+    "tip": {
+      "en": "Express a wish with たい and a negative wish with たくない. Avoid making the second sentence sound like a rule for everyone.",
+      "ko": "희망에는 たい, 원하지 않음에는 たくない를 쓰세요. 모두에게 적용되는 규칙처럼 말하지 마세요.",
+      "de": "Nutze たい für den Wunsch und たくない für die Ablehnung. Formuliere deine persönliche Vorliebe."
+    }
+  },
+  {
+    "id": "forge-r91-007",
+    "targetId": "G063",
+    "mode": "write",
+    "title": {
+      "en": "Permission at a shop",
+      "ko": "가게에서 허락 구하기",
+      "de": "Erlaubnis im Laden"
+    },
+    "prompt": {
+      "en": "You want to photograph a bag in a shop and send the photo to a friend. Ask the staff for permission and briefly explain why.",
+      "ko": "가게에서 가방을 찍어 친구에게 사진을 보내고 싶어요. 직원에게 허락을 구하고 이유를 간단히 설명하세요.",
+      "de": "Du möchtest eine Tasche im Laden fotografieren und das Bild einem Freund schicken. Bitte das Personal um Erlaubnis und nenne kurz den Grund."
+    },
+    "model": "このかばんの写真を撮ってもいいですか。友達に送りたいです。",
+    "tip": {
+      "en": "Ask before taking a photo. 〜てもいいですか requests permission; the reason should refer to the photo.",
+      "ko": "사진을 찍기 전에 허락을 구하세요. 〜てもいいですか는 허락을 구하는 표현이고, 이유는 사진과 관련되어야 합니다.",
+      "de": "Bitte vor dem Fotografieren um Erlaubnis. 〜てもいいですか erfragt diese; der Grund bezieht sich auf das Foto."
+    }
+  },
+  {
+    "id": "forge-r91-008",
+    "targetId": "G075",
+    "mode": "write",
+    "title": {
+      "en": "Offer to help",
+      "ko": "도움 제안",
+      "de": "Hilfe anbieten"
+    },
+    "prompt": {
+      "en": "A club is looking for someone who can speak German and make flyers. Say what you can do and volunteer to help.",
+      "ko": "동아리에서 독일어를 할 수 있고 전단지를 만들 사람이 필요해요. 할 수 있는 일을 말하고 돕겠다고 하세요.",
+      "de": "Ein Verein sucht jemanden, der Deutsch spricht und Flyer erstellen kann. Nenne deine Fähigkeiten und biete Hilfe an."
+    },
+    "model": "ドイツ語が話せますし、チラシも作れます。よかったら手伝います。",
+    "tip": {
+      "en": "Use potential forms 話せる and 作れる for ability, then a concrete offer.",
+      "ko": "능력을 나타내는 가능형 話せる, 作れる를 쓰고 실제로 돕겠다고 제안하세요.",
+      "de": "Nutze die Potentialformen 話せる und 作れる, dann ein konkretes Hilfsangebot."
+    }
+  },
+  {
+    "id": "forge-r91-009",
+    "targetId": "G078",
+    "mode": "write",
+    "title": {
+      "en": "Travel plans",
+      "ko": "여행 계획",
+      "de": "Reisepläne"
+    },
+    "prompt": {
+      "en": "Reply to a friend who asks about next month: you plan to visit Osaka and stay three days. Ask for one recommendation.",
+      "ko": "친구가 다음 달 계획을 물었어요. 오사카에 가서 사흘 머물 계획이라고 말하고 추천할 곳을 물어보세요.",
+      "de": "Antworte einem Freund: Du planst nächsten Monat Osaka zu besuchen und drei Tage zu bleiben. Frage nach einer Empfehlung."
+    },
+    "model": "来月、大阪に行って三日間泊まるつもりです。おすすめの場所はありますか。",
+    "tip": {
+      "en": "Include the timing, duration and one question. つもり expresses your intention, not a confirmed reservation.",
+      "ko": "시기와 기간, 질문을 포함하세요. つもり는 확정된 예약이 아니라 자신의 의사를 나타냅니다.",
+      "de": "Nenne Zeitpunkt, Dauer und eine Frage. つもり drückt eine Absicht aus, keine bestätigte Buchung."
+    }
+  },
+  {
+    "id": "forge-r91-010",
+    "targetId": "G115",
+    "mode": "write",
+    "title": {
+      "en": "Arrival message",
+      "ko": "도착 연락",
+      "de": "Ankunftsnachricht"
+    },
+    "prompt": {
+      "en": "You are meeting someone at the station. Tell them you will contact them when you arrive and ask them to wait by the ticket gates.",
+      "ko": "역에서 만나기로 했어요. 도착하면 연락하겠다고 말하고 개찰구 근처에서 기다려 달라고 부탁하세요.",
+      "de": "Du triffst jemanden am Bahnhof. Sage, dass du dich bei Ankunft meldest, und bitte darum, an den Fahrkartensperren zu warten."
+    },
+    "model": "駅に着いたら連絡します。改札の近くで待っていてください。",
+    "tip": {
+      "en": "着いたら sets the time condition; the second sentence gives the meeting point. Make both actionable.",
+      "ko": "着いたら는 시간 조건을 나타내며 두 번째 문장은 만날 위치를 알려 줍니다. 두 내용을 분명히 쓰세요.",
+      "de": "着いたら setzt die Zeitbedingung; Satz zwei nennt den Treffpunkt. Beide Informationen müssen eindeutig sein."
+    }
+  },
+  {
+    "id": "forge-r91-011",
+    "targetId": "G119",
+    "mode": "write",
+    "title": {
+      "en": "Prepare for guests",
+      "ko": "손님 맞이 준비",
+      "de": "Vorbereitung für Gäste"
+    },
+    "prompt": {
+      "en": "Message a housemate: you will buy drinks in advance for tomorrow's visitors. Ask them to clean the table beforehand.",
+      "ko": "내일 손님을 위해 미리 음료를 사 두겠다고 동거인에게 말하고 식탁을 미리 닦아 달라고 하세요.",
+      "de": "Schreibe einem Mitbewohner: Du kaufst Getränke für den morgigen Besuch im Voraus. Bitte ihn, den Tisch vorher zu putzen."
+    },
+    "model": "明日お客さんが来るので、飲み物を買っておきます。テーブルを拭いておいてください。",
+    "tip": {
+      "en": "Use ておく for advance preparation. Distinguish your task from the other person's task.",
+      "ko": "사전 준비를 나타내는 ておく를 쓰세요. 자신과 상대가 할 일을 구분하세요.",
+      "de": "Verwende ておく für Vorbereitung. Trenne deine Aufgabe von der des Mitbewohners."
+    }
+  },
+  {
+    "id": "forge-r91-012",
+    "targetId": "G099",
+    "mode": "write",
+    "title": {
+      "en": "Advice to a friend",
+      "ko": "친구에게 조언",
+      "de": "Rat an einen Freund"
+    },
+    "prompt": {
+      "en": "A friend says they keep going to bed late and feel tired. Recommend going to bed earlier and ask if they can rest this weekend.",
+      "ko": "친구가 계속 늦게 자서 피곤하다고 해요. 일찍 자는 게 좋겠다고 조언하고 주말에 쉴 수 있는지 물어보세요.",
+      "de": "Ein Freund schläft spät ein und ist müde. Empfiehl früher ins Bett zu gehen und frage, ob er am Wochenende ausruhen kann."
+    },
+    "model": "もう少し早く寝たほうがいいよ。今週末はゆっくり休めそう？",
+    "tip": {
+      "en": "Use たほうがいい as advice, not a command; the follow-up question shows concern.",
+      "ko": "명령이 아니라 조언으로 たほうがいい를 쓰세요. 상대를 배려하는 질문을 덧붙이세요.",
+      "de": "Formuliere mit たほうがいい einen Rat, keinen Befehl; die Rückfrage zeigt Anteilnahme."
+    }
+  },
+  {
+    "id": "forge-r91-013",
+    "targetId": "G152",
+    "mode": "write",
+    "title": {
+      "en": "Thank a supervisor",
+      "ko": "지도자에게 감사하기",
+      "de": "Dank an eine Betreuungsperson"
+    },
+    "prompt": {
+      "en": "A supervisor checked your report yesterday. Write a polite thank-you email saying the feedback helped and that you will revise it today.",
+      "ko": "어제 지도자가 보고서를 봐 주셨어요. 피드백이 도움이 되었고 오늘 수정하겠다는 정중한 감사 메일을 쓰세요.",
+      "de": "Eine Betreuungsperson prüfte gestern deinen Bericht. Bedanke dich höflich, nenne den Nutzen des Feedbacks und kündige die heutige Überarbeitung an."
+    },
+    "model": "昨日はレポートを見ていただき、ありがとうございました。ご指摘のおかげで修正点がよく分かりました。本日中に直します。",
+    "tip": {
+      "en": "ていただく presents the action as a favor received. Thank them specifically and state your next action.",
+      "ko": "ていただく는 상대에게 받은 도움을 나타냅니다. 구체적으로 감사하고 다음 행동을 밝히세요.",
+      "de": "ていただく stellt die Handlung als erhaltene Hilfe dar. Bedanke dich konkret und nenne den nächsten Schritt."
+    }
+  },
+  {
+    "id": "forge-r91-014",
+    "targetId": "G144",
+    "mode": "write",
+    "title": {
+      "en": "Request speaking time",
+      "ko": "발언 시간 요청",
+      "de": "Um Redezeit bitten"
+    },
+    "prompt": {
+      "en": "In a project meeting you want to explain an alternative before the group decides. Write a polite chat message asking to present your idea in five minutes.",
+      "ko": "프로젝트 회의에서 결정 전에 대안을 설명하고 싶어요. 5분만 자신의 아이디어를 설명하게 해 달라는 정중한 채팅을 쓰세요.",
+      "de": "Bei einer Projektbesprechung möchtest du vor der Entscheidung eine Alternative erläutern. Bitte höflich um fünf Minuten Redezeit."
+    },
+    "model": "決める前に、別の案も検討していただけないでしょうか。五分だけ私の案を説明させてください。",
+    "tip": {
+      "en": "Use させてください to ask permission for your own action. Avoid implying the decision is already invalid.",
+      "ko": "자신의 행동에 대한 허락을 구할 때 させてください를 쓰세요. 이미 결정이 잘못됐다고 단정하지 마세요.",
+      "de": "Nutze させてください für die Erlaubnis zu deiner eigenen Handlung. Stelle eine mögliche Entscheidung nicht voreilig infrage."
+    }
+  },
+  {
+    "id": "forge-r91-015",
+    "targetId": "G155",
+    "mode": "write",
+    "title": {
+      "en": "Study routine update",
+      "ko": "공부 습관 공유",
+      "de": "Lernroutine teilen"
+    },
+    "prompt": {
+      "en": "Write to a language partner: you practice listening daily so that you can understand conversations. Ask them to send a short voice message once a week.",
+      "ko": "언어 교환 친구에게 대화를 이해할 수 있도록 매일 듣기 연습을 한다고 말하고 일주일에 한 번 짧은 음성 메시지를 부탁하세요.",
+      "de": "Schreibe deinem Tandempartner: Du übst täglich Hörverstehen, um Gespräche zu verstehen. Bitte um eine kurze Sprachnachricht pro Woche."
+    },
+    "model": "会話が聞き取れるように、毎日リスニングの練習をしています。週に一度、短い音声メッセージを送ってもらえませんか。",
+    "tip": {
+      "en": "ように links the ability goal to the routine. Make the request specific and polite.",
+      "ko": "ように로 능력 향상 목표와 습관을 연결하세요. 빈도와 요청 내용을 분명하고 정중하게 표현하세요.",
+      "de": "ように verbindet das Fähigkeitsziel mit der Routine. Formuliere die Bitte konkret und höflich."
+    }
+  },
+  {
+    "id": "forge-r91-016",
+    "targetId": "G180",
+    "mode": "write",
+    "title": {
+      "en": "Event preparation",
+      "ko": "행사 준비 현황",
+      "de": "Veranstaltungsvorbereitung"
+    },
+    "prompt": {
+      "en": "Write a status update to the event team: chairs have been arranged and signs put up; only the microphone check remains.",
+      "ko": "행사 팀에 의자 배치와 안내문 게시를 완료했고 마이크 점검만 남았다고 알려 주세요.",
+      "de": "Gib dem Veranstaltungsteam Bescheid: Stühle sind aufgestellt und Schilder aufgehängt; nur der Mikrofontest fehlt."
+    },
+    "model": "椅子はもう並べてあります。案内の紙も貼ってあります。あとはマイクの確認だけです。",
+    "tip": {
+      "en": "てある describes the state resulting from intentional preparation. Separate completed preparations from the outstanding task.",
+      "ko": "てある는 의도적으로 준비해 놓은 상태를 나타냅니다. 완료된 일과 남은 일을 구분하세요.",
+      "de": "てある beschreibt den Zustand nach bewusster Vorbereitung. Trenne erledigte Aufgaben von der offenen."
+    }
+  },
+  {
+    "id": "forge-r91-017",
+    "targetId": "G196",
+    "mode": "write",
+    "title": {
+      "en": "Report a delivery issue",
+      "ko": "배송 문제 알리기",
+      "de": "Lieferproblem melden"
+    },
+    "prompt": {
+      "en": "You received a damaged parcel although it was labeled fragile. Contact the shop politely, state the problem and ask how to exchange it.",
+      "ko": "깨지기 쉬운 물품이라는 표시가 있었는데 택배가 손상된 채 왔어요. 가게에 정중하게 문제를 알리고 교환 방법을 물어보세요.",
+      "de": "Dein Paket kam beschädigt an, obwohl es als zerbrechlich gekennzeichnet war. Melde das höflich und frage nach dem Umtausch."
+    },
+    "model": "割れ物の表示があったのに、商品が破損した状態で届きました。交換をお願いしたいのですが、手続きについて教えていただけますか。",
+    "tip": {
+      "en": "のに expresses an unexpected contrast. Describe the actual issue and ask for a next step without accusing the staff.",
+      "ko": "のに는 예상과 다른 결과를 나타냅니다. 실제 문제와 필요한 절차를 쓰고 직원을 비난하지 마세요.",
+      "de": "のに drückt einen unerwarteten Gegensatz aus. Schildere den Schaden und frage sachlich nach dem weiteren Verfahren."
+    }
+  },
+  {
+    "id": "forge-r91-018",
+    "targetId": "G189",
+    "mode": "write",
+    "title": {
+      "en": "Thank a teammate",
+      "ko": "팀원에게 감사하기",
+      "de": "Dank an einen Teamkollegen"
+    },
+    "prompt": {
+      "en": "Your teammate helped find missing data, allowing you to finish on time. Thank them in a short message and offer to help next time.",
+      "ko": "팀원이 누락된 데이터를 찾아 준 덕분에 기한 안에 끝냈어요. 짧게 감사하고 다음에는 자신이 돕겠다고 하세요.",
+      "de": "Ein Teamkollege hat fehlende Daten gefunden, sodass du rechtzeitig fertig wurdest. Bedanke dich kurz und biete für das nächste Mal Hilfe an."
+    },
+    "model": "足りないデータを探してくれたおかげで、締め切りに間に合ったよ。本当にありがとう。今度は私が手伝うね。",
+    "tip": {
+      "en": "おかげで links a beneficial cause to a result. Match the informal register to a teammate you know well.",
+      "ko": "おかげで는 도움이 된 원인과 결과를 연결합니다. 친한 팀원에게 어울리는 말투를 쓰세요.",
+      "de": "おかげで verbindet einen hilfreichen Grund mit dem Ergebnis. Passe die vertraute Sprache an einen bekannten Teamkollegen an."
+    }
+  },
+  {
+    "id": "forge-r91-019",
+    "targetId": "G242",
+    "mode": "write",
+    "title": {
+      "en": "Project delay",
+      "ko": "프로젝트 지연",
+      "de": "Projektverzögerung"
+    },
+    "prompt": {
+      "en": "Write a short progress report: the prototype is complete, but reliability checks are not finished. Propose moving the demonstration to next week.",
+      "ko": "프로토타입은 완성됐지만 안정성 확인이 끝나지 않았다는 진행 보고를 쓰고 시연을 다음 주로 미루자고 제안하세요.",
+      "de": "Schreibe einen kurzen Fortschrittsbericht: Der Prototyp ist fertig, die Zuverlässigkeitsprüfungen noch nicht. Schlage die Vorführung für nächste Woche vor."
+    },
+    "model": "試作品は完成したものの、動作の安定性はまだ確認できていません。十分に確認した上でご覧いただけるよう、実演を来週に延期することを提案します。",
+    "tip": {
+      "en": "ものの introduces an unresolved contrast. Separate completed and unverified work, then a concrete recommendation.",
+      "ko": "ものの로 아직 해결되지 않은 대조를 나타내세요. 완료된 것과 확인되지 않은 것을 구분하고 구체적으로 제안하세요.",
+      "de": "ものの leitet einen offenen Gegensatz ein. Trenne Fertiges von Ungeprüftem und gib eine konkrete Empfehlung."
+    }
+  },
+  {
+    "id": "forge-r91-020",
+    "targetId": "G261",
+    "mode": "write",
+    "title": {
+      "en": "Decline a request politely",
+      "ko": "요청 정중히 거절하기",
+      "de": "Eine Bitte höflich ablehnen"
+    },
+    "prompt": {
+      "en": "A customer requests a refund after the stated deadline. Write a polite refusal based on the published policy and offer an exchange instead; do not promise a refund.",
+      "ko": "고객이 명시된 기한 이후 환불을 요청했어요. 공지된 규정에 근거해 정중히 거절하고 교환을 제안하세요. 환불을 약속하지 마세요.",
+      "de": "Ein Kunde fordert nach der angegebenen Frist eine Rückerstattung. Lehne höflich gemäß der veröffentlichten Regelung ab und biete stattdessen Umtausch an; versprich keine Erstattung."
+    },
+    "model": "お問い合わせありがとうございます。規定の返金期限を過ぎているため、ご返金には応じかねます。商品の交換でしたら対応可能ですので、ご希望の場合はお知らせください。",
+    "tip": {
+      "en": "応じかねます is a formal refusal. State the reason and a feasible alternative, without promising the refused action.",
+      "ko": "応じかねます는 격식 있는 거절입니다. 이유와 가능한 대안을 제시하고 거절한 행동을 약속하지 마세요.",
+      "de": "応じかねます ist eine formelle Ablehnung. Nenne den Grund und eine machbare Alternative, ohne die abgelehnte Handlung zu versprechen."
+    }
+  },
+  {
+    "id": "forge-r91-021",
+    "targetId": "G276",
+    "mode": "write",
+    "title": {
+      "en": "Revise an event plan",
+      "ko": "행사 계획 수정",
+      "de": "Veranstaltungsplan anpassen"
+    },
+    "prompt": {
+      "en": "Feedback shows beginners found the workshop too fast. Write to organizers proposing a shorter lecture and more guided practice based on that feedback.",
+      "ko": "초보자가 워크숍이 너무 빠르다고 응답했어요. 그 의견을 반영해 강의를 줄이고 가이드 연습을 늘리자고 운영진에게 제안하세요.",
+      "de": "Rückmeldungen zeigen: Anfängern ging der Workshop zu schnell. Schlage vor, den Vortrag zu kürzen und angeleitete Praxis auszubauen."
+    },
+    "model": "初心者には進行が速すぎたという意見がありました。この意見を踏まえて、次回は講義時間を短縮し、実際に練習する時間を増やしてはいかがでしょうか。",
+    "tip": {
+      "en": "を踏まえて grounds a decision in evidence. Make both changes explicit and avoid overstating the scope of feedback.",
+      "ko": "を踏まえて는 의견이나 근거를 바탕으로 결정함을 나타냅니다. 두 변화를 구체화하고 피드백 범위를 과장하지 마세요.",
+      "de": "を踏まえて stützt eine Entscheidung auf Rückmeldungen. Nenne beide Änderungen, ohne die Rückmeldungen zu verallgemeinern."
+    }
+  },
+  {
+    "id": "forge-r91-022",
+    "targetId": "G307",
+    "mode": "write",
+    "title": {
+      "en": "Open invitation announcement",
+      "ko": "공개 모집 안내",
+      "de": "Offene Einladung"
+    },
+    "prompt": {
+      "en": "Write a community language-exchange announcement. Anyone may join regardless of nationality or proficiency; specify that registration is required by Friday.",
+      "ko": "국적이나 숙련도에 관계없이 누구나 참여할 수 있는 지역 언어 교환 모임 안내를 쓰세요. 금요일까지 신청해야 한다고 밝히세요.",
+      "de": "Verfasse eine Ankündigung für einen Sprachaustausch. Alle können unabhängig von Nationalität und Sprachniveau teilnehmen; Anmeldung bis Freitag erforderlich."
+    },
+    "model": "国籍や日本語のレベルを問わず、どなたでもご参加いただけます。参加をご希望の方は、金曜日までにお申し込みください。",
+    "tip": {
+      "en": "を問わず expresses inclusive eligibility. Keep the deadline and the required action separate from eligibility.",
+      "ko": "を問わず로 참여 자격에 제한이 없음을 표시하세요. 신청 기한과 방법은 참여 자격과 구분하세요.",
+      "de": "を問わず drückt offenen Zugang aus. Trenne Frist und Anmeldehandlung von der Teilnahmeberechtigung."
+    }
+  },
+  {
+    "id": "forge-r91-023",
+    "targetId": "G291",
+    "mode": "write",
+    "title": {
+      "en": "Request a correction",
+      "ko": "정정 요청",
+      "de": "Um Korrektur bitten"
+    },
+    "prompt": {
+      "en": "An invoice lists the wrong name. Write to the company requesting a corrected invoice and specify that you will provide the correct billing name.",
+      "ko": "청구서에 이름이 잘못 적혀 있어요. 회사에 수정된 청구서를 요청하고 정확한 청구 이름을 알려 주겠다고 하세요.",
+      "de": "Auf einer Rechnung steht ein falscher Name. Bitte die Firma um eine korrigierte Rechnung und kündige den richtigen Rechnungsnamen an."
+    },
+    "model": "請求書の宛名に誤りがあるようです。恐れ入りますが、宛名を訂正した請求書を再発行していただけますでしょうか。正しい宛名は別途お伝えいたします。",
+    "tip": {
+      "en": "恐れ入りますが softens a formal request. Name the exact correction and how you will supply it.",
+      "ko": "恐れ入りますが로 격식 있게 요청하세요. 정정할 항목과 정확한 정보 제공 방법을 쓰세요.",
+      "de": "恐れ入りますが mildert die formelle Bitte. Benenne genau die Korrektur und wie du die richtige Angabe lieferst."
+    }
+  },
+  {
+    "id": "forge-r91-024",
+    "targetId": "G308",
+    "mode": "write",
+    "title": {
+      "en": "Interview follow-up",
+      "ko": "면접 후 연락 안내",
+      "de": "Rückmeldung zum Gespräch"
+    },
+    "prompt": {
+      "en": "Reply to an applicant: the screening is ongoing; you will contact them as soon as the result is available. Thank them for their patience without giving an invented date.",
+      "ko": "지원자에게 심사 중이고 결과가 나오면 바로 연락하겠다고 답하세요. 임의의 날짜를 약속하지 않고 기다려 주셔서 감사하다고 하세요.",
+      "de": "Antworte einem Bewerber: Die Prüfung läuft; sobald das Ergebnis vorliegt, meldest du dich. Bedanke dich für Geduld, ohne ein Datum zu erfinden."
+    },
+    "model": "現在、選考を進めております。結果が分かり次第、ご連絡いたします。お待ちいただきありがとうございます。",
+    "tip": {
+      "en": "次第 signals immediate action after a condition is fulfilled. Don't imply that a date or result has already been decided.",
+      "ko": "次第는 조건이 충족된 직후의 행동을 나타냅니다. 날짜나 결과가 확정됐다고 쓰지 마세요.",
+      "de": "次第 signalisiert eine Handlung unmittelbar nach Erfüllung einer Bedingung. Gib weder erfundene Ergebnisse noch Termine an."
+    }
+  },
+  {
+    "id": "forge-r91-025",
+    "targetId": "G368",
+    "mode": "write",
+    "title": {
+      "en": "Construction notice",
+      "ko": "공사 안내",
+      "de": "Baustellenankündigung"
+    },
+    "prompt": {
+      "en": "Draft an official notice: before renovation begins, there will be an information session for residents. Include the purpose and what residents can ask about.",
+      "ko": "리모델링 시작 전에 주민 설명회가 열린다는 공식 안내문을 써 보세요. 설명회 목적과 주민이 질문할 수 있는 내용을 포함하세요.",
+      "de": "Verfasse einen offiziellen Hinweis: Vor Beginn der Renovierung findet eine Informationsveranstaltung statt. Nenne Zweck und mögliche Fragen."
+    },
+    "model": "改修工事の開始に先立ち、住民の皆様を対象とした説明会を開催いたします。当日は工事の概要をご説明し、騒音や通行制限などに関するご質問をお受けします。",
+    "tip": {
+      "en": "に先立ち marks a formal preceding event. Identify audience and scope; avoid inventing logistical details.",
+      "ko": "に先立ち는 격식 있는 선행 행사를 나타냅니다. 대상과 내용 범위를 밝히고 임의의 세부 일정을 만들지 마세요.",
+      "de": "に先立ち markiert ein formelles vorausgehendes Ereignis. Nenne Zielgruppe und Inhalte, ohne Details zu erfinden."
+    }
+  },
+  {
+    "id": "forge-r91-026",
+    "targetId": "G377",
+    "mode": "write",
+    "title": {
+      "en": "Qualify a research claim",
+      "ko": "연구 주장 한정하기",
+      "de": "Forschungsaussage einschränken"
+    },
+    "prompt": {
+      "en": "A small pilot survey suggests a new learning tool helped, but there was no control group. Write a cautious paragraph for a research summary.",
+      "ko": "소규모 예비 설문에서 새 학습 도구가 도움이 된 것으로 나타났지만 대조군이 없었어요. 연구 요약에 넣을 신중한 문단을 작성하세요.",
+      "de": "Eine kleine Pilotbefragung deutet auf einen Nutzen eines Lernwerkzeugs hin, aber es gab keine Kontrollgruppe. Schreibe einen vorsichtigen Forschungsabsatz."
+    },
+    "model": "予備調査では、新しい学習ツールが学習を支援する可能性が示された。しかし、対象者が少なく対照群も設けられていないため、現段階では暫定的な知見に過ぎない。効果の検証にはさらなる調査が必要である。",
+    "tip": {
+      "en": "に過ぎない limits a claim. Distinguish tentative evidence from causation and state a necessary next research step.",
+      "ko": "に過ぎない로 주장의 범위를 제한하세요. 잠정적 근거와 인과관계를 구분하고 필요한 후속 연구를 언급하세요.",
+      "de": "に過ぎない begrenzt die Aussage. Trenne vorläufige Hinweise von Kausalität und nenne einen nächsten Forschungsschritt."
+    }
+  },
+  {
+    "id": "forge-r91-027",
+    "targetId": "G366",
+    "mode": "write",
+    "title": {
+      "en": "Evaluate an application",
+      "ko": "신청서 평가",
+      "de": "Antrag beurteilen"
+    },
+    "prompt": {
+      "en": "Draft an internal note: evaluate applications against published criteria, not personal impressions, and record reasons when a criterion is not met.",
+      "ko": "공개된 기준에 따라 신청서를 평가하고 개인적 인상에 의존하지 않으며 기준 미충족 시 이유를 기록하라는 내부 메모를 쓰세요.",
+      "de": "Verfasse eine interne Notiz: Anträge anhand veröffentlichter Kriterien statt persönlicher Eindrücke bewerten; Gründe bei Nichterfüllung dokumentieren."
+    },
+    "model": "申請内容は公表された基準に照らして評価し、個人的な印象に左右されないよう留意すること。基準を満たさないと判断した場合は、その根拠を具体的に記録する。",
+    "tip": {
+      "en": "に照らして names the standard for judgment. Separate the evaluation method from documentation of the decision.",
+      "ko": "に照らして로 판단 기준을 명시하세요. 평가 방법과 판단 근거 기록을 구분하세요.",
+      "de": "に照らして benennt den Beurteilungsmaßstab. Trenne Bewertungsmethode und Dokumentation der Entscheidung."
+    }
+  },
+  {
+    "id": "forge-r91-028",
+    "targetId": "G385",
+    "mode": "write",
+    "title": {
+      "en": "Explain rising costs",
+      "ko": "비용 상승 설명",
+      "de": "Kostenanstieg erläutern"
+    },
+    "prompt": {
+      "en": "Write a management summary explaining that higher energy costs and staffing shortages together put pressure on operations. Recommend reviewing priorities rather than asserting a solution.",
+      "ko": "에너지 비용 상승과 인력 부족이 함께 운영에 부담을 준다는 경영 요약을 쓰고 단정적인 해결책 대신 우선순위 재검토를 제안하세요.",
+      "de": "Erkläre in einer Managementzusammenfassung, dass steigende Energiekosten und Personalmangel gemeinsam den Betrieb belasten. Empfiehl eine Überprüfung der Prioritäten statt einer ungesicherten Lösung."
+    },
+    "model": "エネルギー費の上昇が人手不足と相まって、事業運営への負担が増している。限られた経営資源を有効に活用するため、当面の業務の優先順位を改めて検討する必要がある。",
+    "tip": {
+      "en": "と相まって describes interacting factors. Identify the combined effect and a proportionate recommendation without unsupported certainty.",
+      "ko": "と相まって로 요인이 함께 작용함을 표현하세요. 결합된 영향과 적절한 제안을 근거 없이 단정하지 말고 쓰세요.",
+      "de": "と相まって beschreibt zusammenwirkende Faktoren. Benenne die gemeinsame Wirkung und eine angemessene Empfehlung ohne unbelegte Gewissheit."
+    }
+  },
+  {
+    "id": "forge-r91-029",
+    "targetId": "G390",
+    "mode": "write",
+    "title": {
+      "en": "Policy evaluation",
+      "ko": "정책 평가",
+      "de": "Politikmaßnahme bewerten"
+    },
+    "prompt": {
+      "en": "A new booking system reduced waiting times but remains difficult for people without smartphones. Write a balanced two- or three-sentence evaluation and suggest a parallel option.",
+      "ko": "새 예약 시스템 덕분에 대기 시간이 줄었지만 스마트폰이 없는 사람에게는 여전히 어려워요. 균형 잡힌 2~3문장의 평가를 쓰고 병행 가능한 대안을 제안하세요.",
+      "de": "Ein neues Buchungssystem verkürzt Wartezeiten, bleibt aber für Menschen ohne Smartphone schwierig. Schreibe eine ausgewogene Bewertung in zwei bis drei Sätzen und schlage einen parallelen Zugangsweg vor."
+    },
+    "model": "新しい予約システムの導入によって待ち時間は短縮された。一方、スマートフォンを持たない利用者への配慮が十分でないことは否めない。電話での予約も引き続き受け付けることが望ましい。",
+    "tip": {
+      "en": "は否めない acknowledges a real limitation. Recognize the improvement, define who is disadvantaged, and propose an inclusive measure.",
+      "ko": "は否めない로 실제 한계를 인정하세요. 개선점과 불편을 겪는 대상, 포용적인 대안을 모두 쓰세요.",
+      "de": "は否めない erkennt eine tatsächliche Einschränkung an. Nenne Verbesserung, benachteiligte Gruppe und inklusive Maßnahme."
+    }
+  },
+  {
+    "id": "forge-r91-030",
+    "targetId": "G381",
+    "mode": "write",
+    "title": {
+      "en": "Recommend revising guidelines",
+      "ko": "지침 개정 제안",
+      "de": "Richtlinien überarbeiten"
+    },
+    "prompt": {
+      "en": "Draft a formal proposal: growing remote participation makes in-person-only meeting rules outdated. Recommend reviewing the rules and including online participants in decision-making.",
+      "ko": "원격 참여 증가로 대면 회의만을 전제로 한 규정이 시대에 맞지 않아요. 규정 재검토와 온라인 참여자의 의사 결정 참여를 공식적으로 제안하세요.",
+      "de": "Schreibe einen formellen Vorschlag: Mehr Fernteilnahme macht Regeln für reine Präsenzsitzungen unzeitgemäß. Empfiehl eine Überarbeitung und die Einbindung von Online-Teilnehmenden in Entscheidungen."
+    },
+    "model": "遠隔での参加が増加している現状に鑑み、対面での出席を前提とした会議規則の見直しを提案する。オンライン参加者も議論および意思決定に加われるよう、必要な手続きを明文化すべきである。",
+    "tip": {
+      "en": "に鑑み grounds a formal proposal in the current situation. Specify both the rule to reconsider and the participation change.",
+      "ko": "に鑑み는 현재 상황을 고려한 격식 있는 제안에 쓰입니다. 재검토할 규정과 참여 방식의 변화를 구체화하세요.",
+      "de": "に鑑み begründet einen formellen Vorschlag anhand der aktuellen Lage. Benenne sowohl die Regel als auch die gewünschte Beteiligung."
+    }
+  }
+]
