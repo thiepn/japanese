@@ -1,5 +1,7 @@
 export type Asset={url:string;revision:string|null;size:number;sha256:string};
-export type Index={schema:1|2;files:Asset[];shell?:string[]};
+export type PackedAsset={url:string;offset:number;size:number;sha256:string};
+export type OfflinePack={url:string;size:number;sha256:string;entries:PackedAsset[]};
+export type Index={schema:1|2;files:Asset[];shell?:string[];packs?:OfflinePack[]};
 export const cacheNameR128='thiepn-japanese-offline-content-v2';
 export const offlineIndexPath='/offline-index.json';
 export const legacyKey=(a:Asset)=>a.revision?'/'+a.url+'?__WB_REVISION__='+encodeURIComponent(a.revision):'/'+a.url;
@@ -9,6 +11,16 @@ export function parseOfflineIndex(input:unknown):Index{
  const x=input as Index;
  if(![1,2].includes(x?.schema)||!Array.isArray(x.files)||!x.files.length||x.files.some(a=>!a||typeof a.url!=='string'||!/^[-\w./]+$/.test(a.url)||a.url.startsWith('/')||a.url.split('/').some(s=>!s||s==='..'||s==='.')||!(a.revision===null||typeof a.revision==='string')||!Number.isSafeInteger(a.size)||a.size<0||!(/^[a-f0-9]{64}$/).test(a.sha256))||new Set(x.files.map(a=>a.url)).size!==x.files.length)throw Error('Invalid offline index');
  if(x.shell!==undefined&&(!Array.isArray(x.shell)||!x.shell.includes("index.html")||x.shell.some(url=>!x.files.some(a=>a.url===url))))throw Error("Invalid offline shell");
+ if(x.packs!==undefined){
+  if(!Array.isArray(x.packs))throw Error("Invalid offline packs");
+  const seen=new Set<string>(),assets=new Map(x.files.map(a=>[a.url,a]));
+  for(const p of x.packs){
+   if(!/^offline-packs\/[a-f0-9]{64}\.bin$/.test(p.url)||p.url!==('offline-packs/'+p.sha256+'.bin')||!Number.isSafeInteger(p.size)||p.size<1||p.size>5*1048576||!Array.isArray(p.entries)||!p.entries.length)throw Error("Invalid offline pack");
+   let offset=0;
+   for(const e of p.entries){const a=assets.get(e.url);if(!a||seen.has(e.url)||e.offset!==offset||e.size!==a.size||e.sha256!==a.sha256)throw Error("Invalid packed asset");seen.add(e.url);offset+=e.size}
+   if(offset!==p.size)throw Error("Invalid offline pack length");
+  }
+ }
  return x;
 }
 export async function validAsset(response:Response|undefined,a:Asset){
@@ -37,3 +49,16 @@ export async function acquireAsset(cache:Cache,a:Asset,legacy?:Cache,signal?:Abo
  await cache.put(key,fetched.clone());return fetched;
 }
 export function shellAssets(index:Index){return index.shell?index.files.filter(a=>index.shell!.includes(a.url)):index.files.filter(a=>a.url==='index.html'||/\.(js|css|webmanifest)$/.test(a.url)||/^pwa-\d+x\d+\.png$/.test(a.url))}
+
+export async function retrievePack(pack:OfflinePack,signal?:AbortSignal){
+ const response=await fetch('/'+pack.url,{cache:'no-store',signal});
+ if(!response.ok)throw Error('Offline pack unavailable');
+ const bytes=await response.arrayBuffer();
+ if(bytes.byteLength!==pack.size||await hex(bytes)!==pack.sha256)throw Error('Offline pack integrity mismatch');
+ return bytes;
+}
+export function packedResponse(asset:PackedAsset,bytes:ArrayBuffer){
+ const ext=asset.url.split('.').pop();
+ const mime=({woff2:'font/woff2',js:'text/javascript',css:'text/css',json:'application/json',svg:'image/svg+xml',png:'image/png',webp:'image/webp',jpg:'image/jpeg',jpeg:'image/jpeg',txt:'text/plain',webmanifest:'application/manifest+json',html:'text/html'} as Record<string,string>)[ext??'']??'application/octet-stream';
+ return new Response(bytes.slice(asset.offset,asset.offset+asset.size),{headers:{'Content-Type':mime}});
+}

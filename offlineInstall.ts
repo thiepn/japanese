@@ -1,4 +1,4 @@
-import {assetKey,cacheNameR128,legacyKey,legacyCache,validAsset,acquireAsset,parseOfflineIndex,offlineIndexPath,type Index} from './offlineCore';
+import {assetKey,cacheNameR128,legacyKey,legacyCache,validAsset,acquireAsset,retrievePack,packedResponse,parseOfflineIndex,offlineIndexPath,type Index} from './offlineCore';
 export {parseOfflineIndex,offlineIndexPath} from './offlineCore';
 let registration:Promise<ServiceWorkerRegistration|undefined>|undefined;
 export function registerOffline(){
@@ -41,11 +41,43 @@ export async function inspectOffline(verify=false,repair=false,onProgress?:(valu
   return state;
  }
  let inspected=0,cursor=0,failed=0,consecutive=0;
+ // Keep saved counts distinct from verification progress, including on resume.
+ const initial=new Set((await cache?.keys()??[]).map(r=>r.url));
+ const keys=new Set(index.files.filter(a=>initial.has(new URL(key(a),location.origin).href)).map(a=>a.url));
+ const recalc=()=>{state.present=keys.size;state.presentBytes=index.files.filter(a=>keys.has(a.url)).reduce((n,a)=>n+a.size,0)};
+ recalc();
+ // Fetch small files in bounded, integrity-checked transport bundles instead of
+ // hundreds of separate network requests. An interrupted bundle is resumable.
+ const packed=new Set<string>();
+ if(modern&&repair&&index.packs){
+  for(const pack of index.packs){
+   if(signal?.aborted)break;
+   let bytes:ArrayBuffer|undefined,packFailed=false;
+   for(const e of pack.entries){
+    if(signal?.aborted)break;
+    const a=index.files.find(x=>x.url===e.url)!;
+    try{
+     if(await validAsset(await cache!.match(key(a)),a))continue;
+     // Reuse verified legacy data before downloading the bundle when possible.
+     const old=await legacy?.match(legacyKey(a));
+     if(await validAsset(old,a)){await cache!.put(key(a),old!.clone());keys.add(a.url);continue}
+     if(packFailed)throw Error("Pack unavailable");
+     try{bytes??=await retrievePack(pack,signal)}catch(e){packFailed=true;throw e}
+     const response=packedResponse(e,bytes);
+     if(!await validAsset(response,a))throw Error('Packed file integrity mismatch');
+     if(signal?.aborted)break;
+     await cache!.put(key(a),response);keys.add(a.url);
+    }catch{if(signal?.aborted)break;failed++;packed.add(a.url);continue}
+   }
+   recalc();onProgress?.({...state});
+  }
+ }
+
  async function inspect(){
   while(cursor<index.files.length&&!signal?.aborted&&consecutive<8){
    const a=index.files[cursor++];let response=await cache?.match(key(a));
    let valid=await validAsset(response,a);
-   if(repair&&!valid){
+   if(repair&&!valid&&!packed.has(a.url)){
     try{
      if(modern){response=await acquireAsset(cache!,a,legacy,signal);valid=true}
      else{
@@ -56,12 +88,14 @@ export async function inspectOffline(verify=false,repair=false,onProgress?:(valu
      consecutive=0;
     }catch(e){if(!modern)throw e;if(!signal?.aborted){failed++;consecutive++}}
    }
-   if(response){state.present++;state.presentBytes+=a.size;}
+   if(response)keys.add(a.url);
+   if(++inspected%10===0){recalc();onProgress?.({...state});}
    if(valid&&state.verified!==undefined)state.verified++;
-   if(++inspected%10===0)onProgress?.({...state});
+
   }
  }
  await Promise.all(Array.from({length:modern?3:1},inspect));
+ recalc();
  if(signal?.aborted)state.cancelled=true;
  if(failed||cursor<index.files.length)state.failed=failed+index.files.length-cursor;
  // Recount actual saved keys after interruption; verification count reports this pass only.

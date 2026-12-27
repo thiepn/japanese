@@ -60,3 +60,18 @@ test('wrong release and mismatched bytes are not installed, distinct native and 
  assert.equal(names.size,3);
  }finally{globalThis.fetch=original}
 });
+
+test('small asset bundle downloads once and stores verified individual files',async()=>{
+ names.clear();const cache=await storage.open(cacheNameR128),original=globalThis.fetch;
+ const body=assets.map((_,i)=>'body'+i).join('');
+ let offset=0;
+ const pack={url:'offline-packs/'+digest(body)+'.bin',sha256:digest(body),size:body.length,entries:assets.map(a=>{const e={url:a.url,sha256:a.sha256,size:a.size,offset};offset+=a.size;return e})};
+ const packedIndex={...index,packs:[pack]};let requests=0;
+ try{
+ globalThis.fetch=async input=>{const u=String(input);if(u.startsWith('/offline-index'))return new Response(JSON.stringify(packedIndex));assert.equal(u,'/'+pack.url);requests++;return new Response(body)};
+ const result=await inspectOffline(true,true);
+ assert.equal(result.verified,30);assert.equal(result.present,30);assert.equal(requests,1);
+ assert.equal(await (await cache.match(assetKey(assets[15])))!.text(),'body15');
+ await inspectOffline(true,true);assert.equal(requests,1);
+ }finally{globalThis.fetch=original}
+});
