@@ -1,3 +1,4 @@
+import { WeaknessRecommendations } from "./WeaknessRecommendations";
 import { CurriculumCatalog } from "./CurriculumCatalog";
 import { ProgressInsights, ProgressPreview } from "./ProgressInsights";
 import { PathwaySettings,NextActivities } from "./PathwaySettings";
@@ -746,7 +747,7 @@ export function CompassPage({ page }: { page: string }) {
       )}
       {page === "learn" && (
         <>
-          {data&&<PathwaySettings report={data} lang={lang}/>}
+          {data&&<><PathwaySettings report={data} lang={lang}/><WeaknessRecommendations items={data.path.recovery.recommendations} lang={lang} completedToday={data.path.recovery.recoveredToday}/></>}
           {data?.path.next && <section className="r74-lesson-intro mb-5"><h2>{l(pathNames[data.path.next.kind])}{data.path.next.level?" · "+data.path.next.level:""}</h2><button className="journey-main-action" type="button" onClick={()=>go(data.path.next!.href)}>{l("Continue next activity|다음 활동 계속|Nächste Aktivität")}<ArrowRight size={16}/></button></section>}
           {resumes.length>0&&<><h2>{l("Unfinished sessions|중단된 학습|Offene Sitzungen")}</h2><Tiles list={resumes}/></>}
           {data?<CurriculumCatalog path={data.path} lang={lang}/>:<><p role="status">{l("Checking progress…|진도 확인 중…|Fortschritt wird geladen…")}</p><Tiles list={learn}/></>}
@@ -798,7 +799,7 @@ export function CompassPage({ page }: { page: string }) {
           <Tiles list={settings.slice(0, 3)} />
           <h2>{l("Progress|진도|Fortschritt")}</h2>
           <Tiles list={[["歩","Progress & goals|진도와 목표|Fortschritt & Ziele","All academies · study history|전체 아카데미 · 학습 기록|Alle Akademien · Lernverlauf","/?view=progress"],...settings.slice(3)]} />
-          <p className="jp-status">C05.1 R89 · {l("Release candidate|출시 후보|Freigabekandidat")}</p>
+          <p className="jp-status">C05.1 R90 · {l("Release candidate|출시 후보|Freigabekandidat")}</p>
           <p className="jp-status">
             {installed && <CheckCircle2 size={16} />}
             {installed

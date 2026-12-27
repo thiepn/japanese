@@ -19,6 +19,7 @@ export const FoundationsWorkspace: React.FC<{section?:string}> = ({section}) => 
   const { state, loading, route, activeSession, lastSummary, audioNotice, clearAudioNotice } = useApp();
   const {startAdaptiveSession,resumeSavedCheckpoint,startLessonSession,dailyPlan}=useApp();
   const launched=React.useRef(false);
+  const [pairUnavailable,setPairUnavailable]=React.useState(false);
   React.useEffect(()=>{
     if(loading||launched.current||activeSession)return;
     launched.current=true;
@@ -33,9 +34,11 @@ export const FoundationsWorkspace: React.FC<{section?:string}> = ({section}) => 
     else if(mode==='resume'&&state.activeCheckpoint)resumeSavedCheckpoint();
     else if(mode==='review'&&!state.activeCheckpoint)void startAdaptiveSession({purpose:'due_reviews'});
     else if(mode==='weakness'&&!state.activeCheckpoint){
-      const pairs=Object.values(state.confusions).filter(c=>!c.dismissed&&c.errorCount>c.resolvedCount).sort((a,b)=>(b.errorCount-b.resolvedCount)-(a.errorCount-a.resolvedCount)||b.lastErrorAt.localeCompare(a.lastErrorAt)).slice(0,4);
+      const requestedPair=new URLSearchParams(location.search).get('pair');
+      const pairs=Object.values(state.confusions).filter(c=>!c.dismissed&&c.errorCount>c.resolvedCount&&(!requestedPair||c.pairKey===requestedPair)).sort((a,b)=>(b.errorCount-b.resolvedCount)-(a.errorCount-a.resolvedCount)||b.lastErrorAt.localeCompare(a.lastErrorAt)).slice(0,4);
       const ids=[...new Set(pairs.flatMap(c=>[c.expectedId,c.chosenId]))];
       if(ids.length)void startAdaptiveSession({purpose:'weakness',customKanaIds:ids,maxItems:8,modifySchedule:false});
+      else if(requestedPair)setPairUnavailable(true);
     }
   },[loading,activeSession,state.activeCheckpoint]);
   const locale = state.settings.locale;
@@ -50,6 +53,7 @@ export const FoundationsWorkspace: React.FC<{section?:string}> = ({section}) => 
       </a>
 
       <OfflineAndUpdateBanners />
+      {pairUnavailable&&!activeSession&&<div className="jp-page"><p role="status">{tr(locale,"That kana pair no longer has an open error.","해당 가나 쌍의 미해결 오답이 없습니다.","Für dieses Kana-Paar liegt kein offener Fehler mehr vor.")}</p><button type="button" className="r74-return" onClick={()=>window.japaneseNavigate("/?view=today")}>{tr(locale,"Back to today","오늘 학습으로","Zurück zu Heute")}</button></div>}
 
 
       {audioNotice && !activeSession && (

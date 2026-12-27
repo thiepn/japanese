@@ -1,0 +1,22 @@
+.r90-weakness-panel{margin:1rem 0;padding:clamp(13px,3vw,20px);border:1px solid var(--stroke);border-radius:15px;background:var(--card);color:var(--ink);display:grid;gap:12px}
+.daily-journey .r90-weakness-panel{background:var(--paper)}
+.r90-weakness-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.r90-weakness-heading h3{margin:0;display:flex;align-items:center;gap:6px;font-size:1rem}
+.r90-weakness-heading h3 svg{color:var(--appearance-accent)}
+.r90-weakness-heading label{display:flex;align-items:center;gap:6px;font-size:.875rem}
+.r90-weakness-heading select{border:1px solid var(--stroke);border-radius:9px;color:var(--ink);background:var(--card);min-height:44px;padding:7px;max-width:100%}
+.r90-weakness-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px}
+.r90-weakness-grid button{display:flex;align-items:center;gap:10px;text-align:start;border:1px solid var(--stroke);border-radius:12px;background:var(--card);padding:12px;color:var(--ink);min-width:0;min-height:80px}
+.r90-weakness-grid button:hover{border-color:var(--appearance-accent)}
+.r90-weakness-grid button svg{flex:none;color:var(--appearance-accent)}
+.r90-weakness-body{flex:1;min-width:0;display:grid;gap:4px;overflow-wrap:anywhere}
+.r90-weakness-tag,.r90-weakness-body small,.r90-status{font-size:.875rem;color:var(--muted);line-height:1.45;margin:0}
+.r90-weakness-body strong{font-size:1rem;line-height:1.4}
+.r90-evidence,.r90-topic{font-size:.9rem;line-height:1.4}
+.r90-evidence{color:var(--appearance-accent-text,var(--vermilion));font-weight:650}
+.r90-weakness-panel>.r74-return{justify-self:start;min-height:44px}
+@media(max-width:600px){.r90-weakness-grid{grid-template-columns:1fr}.r90-weakness-heading label{flex:1;justify-content:space-between}.r90-weakness-heading select{flex:1;min-width:0}}
+.r90-weakness-grid article{display:flex;flex-direction:column;border:1px solid var(--stroke);border-radius:12px;background:var(--card);min-width:0;overflow:hidden}
+.r90-weakness-grid article>button{width:100%;flex:1;border:0;border-radius:0}
+.r90-weakness-grid article>button:focus-visible{outline-offset:-3px}
+.r90-weakness-grid article>button.r90-related{border-top:1px solid var(--stroke);min-height:44px;flex:0;font-size:.875rem;color:var(--appearance-accent-text,var(--vermilion));justify-content:space-between}

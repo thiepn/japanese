@@ -1,3 +1,4 @@
+import {recoveryEvidence,recoveryText} from "./WeaknessRecommendations";
 import React,{useEffect,useRef,useState} from "react";
 import { ArrowRight, BarChart3, CalendarDays, Clock3, Target, RotateCw, CheckCircle2 } from "lucide-react";
 import type { UiLanguage } from "./t/src/convergence/sharedContract";
@@ -102,7 +103,7 @@ export function ProgressInsights({report,lang}:{report:Report;lang:UiLanguage}){
  const count=active(week),delta=count-active(previous);
  const areas=report.insights.areaCoverage;
  const next=report.path.lanes.filter(x=>x.available&&x.recommend).sort((a,b)=>(areas.find(x=>x.kind===a.kind)?.days??0)-(areas.find(x=>x.kind===b.kind)?.days??0)||a.last.localeCompare(b.last))[0];
- const weak=report.path.recovery.groups.filter(x=>x.ready).slice(0,3);
+ const weak=report.path.recovery.recommendations.filter(x=>x.ready).slice(0,3);
  return <div className="r83-dashboard">
   <div className="r83-summary-cards">
    <article><CalendarDays size={19}/><strong>{count}<small>/7</small></strong><span>{l("Active days · last 7 days|학습일 · 최근 7일|Lerntage · letzte 7 Tage")}</span><small>{delta>0?"+":""}{delta} {l("vs preceding 7 days|이전 7일 대비|ggü. vorherigen 7 Tagen")}</small></article>
@@ -120,7 +121,7 @@ export function ProgressInsights({report,lang}:{report:Report;lang:UiLanguage}){
   <section className="r83-panel"><div className="r83-heading"><h2>{l("Suggested next actions|추천 다음 학습|Empfohlene nächste Schritte")}</h2></div><div className="r83-action-list">
    {report.rows.length>0&&<button type="button" onClick={()=>go("/?view=review")}><div><strong>{l("Review due material|예정 복습|Fälligen Stoff wiederholen")}</strong><small>{report.rows.length} {l("due targets|복습 대기 항목|fällige Lernziele")}</small></div><ArrowRight size={18}/></button>}
    {next&&<button type="button" onClick={()=>go(next.href)}><div><strong>{l("Balance your study|학습 영역 균형 맞추기|Ausgewogen lernen")}: {l(names[next.kind])}</strong><small>{areas.find(a=>a.kind===next.kind)?.days??0}/7 {l("recorded days · available unfinished course|기록일 · 진행 중 과정|erfasste Tage · verfügbarer offener Kurs")}</small></div><ArrowRight size={18}/></button>}
-   {weak.map(g=><button type="button" key={g.id} onClick={()=>go(g.href)}><div><strong>{l(g.title)}</strong><small>{g.count} · {l(g.detail)}</small></div><ArrowRight size={18}/></button>)}
+   {weak.map(g=><button type="button" key={g.id} onClick={()=>go(g.href)}><div><strong>{l(g.title)}</strong><small>{g.topic&&recoveryText(lang,g.topic)+" · "}{g.level&&g.level+" · "}{recoveryEvidence(g,lang)}</small></div><ArrowRight size={18}/></button>)}
    {!report.rows.length&&!next&&!weak.length&&<p className="r83-note">{l("No due reviews or targeted recovery recommended. Choose an activity from Learn.|예정 복습이나 오답 연습 추천이 없습니다. 학습에서 활동을 선택하세요.|Keine fälligen Wiederholungen oder gezielte Fehlerübungen. Wähle eine Lernaktivität.")}</p>}
   </div></section>
  </div>;

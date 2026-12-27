@@ -1,3 +1,4 @@
+import {matchesClinicScope} from '../utils/weaknessScope';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
@@ -52,10 +53,17 @@ export const WeaknessClinicPanel: React.FC<WeaknessClinicPanelProps> = ({
   const [previousSeen,setPreviousSeen]=useState(false);
   useEffect(()=>{if(focused)requestAnimationFrame(()=>document.querySelector('[data-testid="weakness-clinic-panel"]')?.scrollIntoView({block:'start'}));},[focused]);
 
-  const summary = useMemo(
-    () => buildWeaknessClinicSummary(appState, todayStr, lang),
-    [appState, todayStr, lang, packRevision]
-  );
+  const [scope]=useState(()=>{const p=new URLSearchParams(location.search);return {academy:p.get('mistakeAcademy'),level:p.get('mistakeLevel'),category:p.get('mistakeCategory')}});
+  const scoped=focused&&Boolean(scope.academy||scope.level||scope.category);
+  const summary = useMemo(()=>{
+    const base=buildWeaknessClinicSummary(appState,todayStr,lang);
+    if(!scoped)return base;
+    const items=base.items.filter(item=>item.kind==='mistake'&&matchesClinicScope(item.mistake,scope));
+    const byCategory=Object.fromEntries(Object.entries(base.byCategory).map(([cat,list])=>[cat,list.filter(item=>items.includes(item))])) as typeof base.byCategory;
+    const categoriesWithCounts=base.categoriesWithCounts.map(cat=>({...cat,total:byCategory[cat.category].length,mistakeCount:byCategory[cat.category].length,leechCount:0})).filter(cat=>cat.total>0);
+    return {items,byCategory,categoriesWithCounts,totalOpenMistakes:items.length,totalLeeches:0,totalItems:items.length};
+  },[appState,todayStr,lang,packRevision,scoped,scope]);
+
 
   // Active inline drill state
   const [activeCategory, setActiveCategory] = useState<MistakeCategory | 'ALL' | null>(null);
@@ -227,18 +235,19 @@ export const WeaknessClinicPanel: React.FC<WeaknessClinicPanelProps> = ({
           <div>
             <h2 className="font-display text-base font-bold text-stone-900 dark:text-white">
               {t3(lang, {
-                en: 'Smart Weakness Clinic — All Clear',
-                ko: '스마트 취약점 클리닉 — 모두 교정됨',
-                de: 'Smarte Schwächen-Klinik — Alles behoben',
+                en: scoped?'No matching open mistakes':'Smart Weakness Clinic — All Clear',
+                ko: scoped?'해당 미해결 오답 없음':'스마트 취약점 클리닉 — 모두 교정됨',
+                de: scoped?'Keine passenden offenen Fehler':'Smarte Schwächen-Klinik — Alles behoben',
               })}
             </h2>
-            <p className="mt-1 text-xs text-stone-600 dark:text-slate-400">
+            {!scoped&&<p className="mt-1 text-xs text-stone-600 dark:text-slate-400">
               {t3(lang, {
                 en: 'No open mistakes or leech cards right now. Missed drill answers and high-lapse cards will automatically group here by error type for targeted remediation.',
                 ko: '현재 미해결 오답이나 반복 취약 문장이 없습니다. 연습 중 틀린 문제나 반복 실패 카드는 오류 유형별로 자동 분류되어 집중 교정할 수 있습니다.',
                 de: 'Derzeit keine offenen Fehler oder Problemkarten. Verfehlte Übungen und häufig vergessene Karten werden hier automatisch nach Fehlerart gruppiert.',
               })}
-            </p>
+            </p>}
+            {scoped&&<button type="button" className="r74-return mt-2" onClick={()=>window.japaneseNavigate('/?module=bunshou&section=review&rescue=1')}>{t3(lang,'View all open mistakes','전체 미해결 오답 보기','Alle offenen Fehler ansehen')}</button>}
           </div>
         </div>
       </section>
@@ -671,6 +680,7 @@ export const WeaknessClinicPanel: React.FC<WeaknessClinicPanelProps> = ({
               })}
             </span>
           </div>
+          {scoped&&<p className="text-sm">{scope.level} · {scope.category&&localizeClinicCategory(scope.category as MistakeCategory,lang)} <button type="button" className="r74-return" onClick={()=>window.japaneseNavigate("/?module=bunshou&section=review&rescue=1")}>{t3(lang,"View all mistakes","전체 오답 보기","Alle Fehler ansehen")}</button></p>}
           <h2 className="mt-1 font-display text-lg font-bold text-stone-900 dark:text-white">
             {t3(lang, {
               en: 'Targeted Remediation by Error Type',

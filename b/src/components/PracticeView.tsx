@@ -136,11 +136,16 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
     | ResumableSessionCheckpoint
     | undefined;
 
+  const [targetedPractice]=useState(()=>{
+    const p=new URLSearchParams(location.search),id=p.get('focusSentence'),format=p.get('format');
+    const sentence=id?ALL_SENTENCES.find(s=>s.id===id):undefined;
+    return sentence&&(format==='typed_recall'||format==='dictation')?{sentence,format}:undefined;
+  });
   const [activeTab, setActiveTab] = useState<PracticeHubTab>(
     initialAssessmentUnitId ? 'mixed' : initialTab
   );
   const [scopeLevel, setScopeLevel] = useState<LevelId>(
-    initialLevel ||
+    targetedPractice?.sentence.level || initialLevel ||
       appState.settings.academyFocus?.sentenceCourse ||
       appState.settings.selectedLevel ||
       'A1.1'
@@ -1154,6 +1159,11 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
         </div>
       </header>
 
+      {targetedPractice&&activeTab==='sentences'&&<section data-testid="targeted-sentence-r90" className="border border-[var(--stroke)] rounded-2xl p-4 bg-[var(--card)] text-[var(--ink)] space-y-3">
+        <h2 className="font-semibold text-lg">{targetedPractice.sentence.level} · {targetedPractice.format==='dictation'?t3(lang,'Retry sentence dictation','문장 받아쓰기 다시 풀기','Satzdiktat wiederholen'):t3(lang,'Retry sentence production','문장 산출 다시 풀기','Satzproduktion wiederholen')}</h2>
+        <p className="text-sm">{t3(lang,'Practice the recorded sentence again without changing its review schedule.','기록된 문장을 복습 일정 변경 없이 다시 연습하세요.','Übe den protokollierten Satz erneut, ohne den Wiederholungsplan zu ändern.')}</p>
+        {appState.sessionCheckpoints?.['active-study']?<button type="button" className="r74-return" onClick={()=>window.japaneseNavigate('/?view=today&unfinished=1')}>{t3(lang,'Resume the unfinished study session first','먼저 중단한 학습 이어가기','Zuerst offene Lernsitzung fortsetzen')}</button>:<button type="button" className="journey-main-action" onClick={()=>onStartStudy({mode:'free_practice',practiceFormat:targetedPractice.format as PracticeFormat,level:targetedPractice.sentence.level,customSet:[targetedPractice.sentence]})}>{t3(lang,'Start exact practice','해당 연습 시작','Gezielt üben')}</button>}
+      </section>}
       {activeTab === 'forge' && <SentenceForge appState={appState} lang={lang} level={scopeLevel} onRecord={onRecordPracticeActivity} onSave={onSaveCheckpoint} onClear={onClearCheckpoint} />}
 
       {/* TAB 1: SENTENCE ACTIVE PRODUCTION LAUNCHER */}

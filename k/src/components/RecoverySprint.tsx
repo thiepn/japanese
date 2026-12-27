@@ -4,20 +4,27 @@ import { useKotoba } from '../context/KotobaContext';
 import { contentService } from '../services/contentLoader';
 import {contextReviewWords,kanjiSpecialReview} from '../engine/reviewExercises';
 import { generateVocabExercise,generateKanjiExercise } from '../engine/exerciseGenerator';
+import { recoveryFamilyNames } from '../engine/recoveryFamilyNames';
 import { recoverySignals, type RecoveryArea } from '../engine/recoverySignals';
 import type { ExerciseItem } from '../types/study';
 import type { CEFRLevel } from '../types/content';
 
 export function RecoverySprint(){
- const {attempts,reviewEvents,memoryTargets,preferences,audioAvailable,ensureLevelLoaded,launchStudy}=useKotoba();
+ const {attempts,reviewEvents,memoryTargets,preferences,audioAvailable,ensureLevelLoaded,launchStudy,activeStudy,sessions}=useKotoba();
  const lang=preferences.uiLanguage,l=(en:string,ko:string,de:string)=>lang==='ko'?ko:lang==='de'?de:en;
  const [area,setArea]=useState<RecoveryArea|'all'>(()=>{const a=new URLSearchParams(location.search).get('area');return a==='kanji'||a==='listening'||a==='vocabulary'?a:'all';});
+ const [family,setFamily]=useState(()=>{const f=new URLSearchParams(location.search).get('family');return f&&Object.hasOwn(recoveryFamilyNames,f)?f:'all'});
  const [count,setCount]=useState(8),[busy,setBusy]=useState(false),[notice,setNotice]=useState('');
  const risks=useMemo(()=>recoverySignals(attempts,memoryTargets,audioAvailable,preferences.hanjaBridgeEnabled,new Date(),reviewEvents),[attempts,reviewEvents,memoryTargets,audioAvailable,preferences.hanjaBridgeEnabled]);
- const candidates=risks.filter(x=>area==='all'||x.area===area);
+ const areaRisks=risks.filter(x=>area==='all'||x.area===area);
+ const families=[...new Set(areaRisks.map(x=>x.family))];
+ const candidates=areaRisks.filter(x=>family==='all'||x.family===family).sort((a,b)=>Number(!!a.lastRecovery&&new Date(a.lastRecovery).toDateString()===new Date().toDateString())-Number(!!b.lastRecovery&&new Date(b.lastRecovery).toDateString()===new Date().toDateString()));
+ const interrupted=Boolean(activeStudy||sessions.some(x=>!x.completedAt&&x.currentIndex<x.queue.length));
+ const local=(s:string)=>s.split('|')[lang==='ko'?1:lang==='de'?2:0]||s.split('|')[0];
+
  const name=(a:RecoveryArea|'all')=>a==='all'?l('All skills','전체 영역','Alle Fähigkeiten'):a==='vocabulary'?l('Vocabulary','어휘','Wortschatz'):a==='kanji'?l('Kanji','한자','Kanji'):l('Listening','듣기','Hören');
  async function launch(){
-  if(busy||!candidates.length)return;setBusy(true);setNotice('');
+  if(busy||!candidates.length||interrupted)return;setBusy(true);setNotice('');
   const origin=location.href;
   try{
    const selected=candidates.slice(0,count*3);
@@ -75,10 +82,12 @@ export function RecoverySprint(){
  return <section className="rounded-2xl border p-4 sm:p-6 space-y-4" style={{background:'var(--card)',borderColor:'var(--stroke)',color:'var(--ink)'}}>
   <h2 className="flex items-center gap-2 text-xl font-bold"><RotateCcw size={20}/>{l('Mistake Recovery','오답 회복','Fehler gezielt üben')}</h2>
   <p className="text-sm">{l('Retry the same exercise type and skill from recent errors across your studied levels, instead of random words. An assisted answer or a success in a different skill does not clear a mistake.','최근 30일의 오답을 실제로 틀린 유형과 기능으로 다시 연습하세요. 다른 기능의 정답이나 보조 답변으로 오답이 해제되지 않습니다.','Übe gezielt die Übungsart und Fähigkeit deiner Fehler der letzten 30 Tage. Unterstützte Antworten oder Erfolge in anderen Fähigkeiten lösen den Fehler nicht.')}</p>
-  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">{(['all','vocabulary','kanji','listening'] as const).map(a=><button type="button" key={a} aria-pressed={area===a} onClick={()=>setArea(a)} className="rounded-xl border p-3 text-left" style={area===a?{background:'var(--ink)',color:'var(--paper)',borderColor:'var(--ink)'}:normal}><strong className="block text-lg">{risks.filter(r=>a==='all'||r.area===a).length}</strong><span className="text-xs">{name(a)}</span></button>)}</div>
+  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">{(['all','vocabulary','kanji','listening'] as const).map(a=><button type="button" key={a} aria-pressed={area===a} onClick={()=>{setArea(a);setFamily('all')}} className="rounded-xl border p-3 text-left" style={area===a?{background:'var(--ink)',color:'var(--paper)',borderColor:'var(--ink)'}:normal}><strong className="block text-lg">{risks.filter(r=>a==='all'||r.area===a).length}</strong><span className="text-xs">{name(a)}</span></button>)}</div>
+  <label className="flex flex-wrap gap-2 items-center text-sm">{l('Exercise type','연습 유형','Aufgabentyp')}<select className="min-h-11 rounded-lg border p-2 max-w-full" style={normal} value={family} onChange={e=>setFamily(e.target.value)}><option value="all">{l('All exercise types','모든 유형','Alle Aufgabentypen')}</option>{[...new Set([...families,...(family!=='all'?[family]:[])])].map(f=><option key={f} value={f}>{local(recoveryFamilyNames[f]||f)}</option>)}</select></label>
+  {interrupted&&<button type="button" className="r74-return" onClick={()=>window.japaneseNavigate('/?view=today&unfinished=1')}>{l('Resume the unfinished session first','먼저 중단된 학습 이어가기','Zuerst offene Sitzung fortsetzen')}</button>}
   <label className="flex gap-2 items-center text-sm">{l('Round size','연습 문항 수','Rundengröße')}<select className="rounded-lg border p-2" style={normal} value={count} onChange={e=>setCount(Number(e.target.value))}>{[4,8,12].map(n=><option key={n}>{n}</option>)}</select></label>
   <p className="text-xs" style={{color:'var(--muted)'}}>{l('Counts are retrievable exercise types, not mastery. Historical entries without sense IDs use course readings/meanings when available; recovery requires matching evidence. No review schedules are changed.','개수는 재연습 가능한 유형이며 숙달도는 아닙니다. 의미 ID가 없는 과거 기록은 과정 어휘를 사용하며 일치하는 증거가 필요합니다. 복습 일정은 변경하지 않습니다.','Die Zahlen bezeichnen erneut übbare Aufgabentypen, keine Beherrschung. Alte Einträge ohne Bedeutungs-ID nutzen verfügbare Kursbedeutungen; passende Evidenz ist nötig. Wiederholungspläne bleiben unverändert.')}</p>
-  <button type="button" disabled={busy||!candidates.length} onClick={()=>void launch()} className="journey-main-action">{busy?l('Preparing targeted exercises…','맞춤 연습 준비 중…','Gezielte Übungen werden vorbereitet…'):l('Start targeted recovery','맞춤 오답 회복 시작','Gezieltes Fehlertraining starten')}<ArrowRight size={16}/></button>
+  <button type="button" disabled={busy||!candidates.length||interrupted} onClick={()=>void launch()} className="journey-main-action">{busy?l('Preparing targeted exercises…','맞춤 연습 준비 중…','Gezielte Übungen werden vorbereitet…'):l('Start targeted recovery','맞춤 오답 회복 시작','Gezieltes Fehlertraining starten')}<ArrowRight size={16}/></button>
   {notice||!candidates.length?<p role="status" className="text-xs">{notice||l('No matching recent mistakes. Try another practice area.','최근 해당 오답이 없습니다. 다른 연습을 선택하세요.','Keine passenden aktuellen Fehler. Wähle einen anderen Bereich.')}</p>:null}
  </section>;
 }

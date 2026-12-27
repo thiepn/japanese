@@ -100,7 +100,7 @@ export function learningPath(t:Foundations,k:FullLearnerSnapshot,b:PersistedAppS
   const recovery=adaptiveRecovery(t,k,b,audio,now);
   // Maintain coverage across untouched skills; among similarly neglected lanes
   // prefer areas with observed recent errors, without redefining mastery.
-  const pressure=(kind:PathKind)=>Math.min(8,recovery.groups.filter(g=>g.kind===kind&&g.ready).reduce((n,g)=>n+g.priority,0));
+  const pressure=(kind:PathKind)=>Math.min(8,Math.max(0,...recovery.recommendations.filter(g=>g.kind===kind&&g.ready).map(g=>g.priority)));
   const age=(lane:PathLane)=>lane.last?Math.max(0,Math.floor((now.getTime()-Date.parse(lane.last+'T00:00:00'))/86400000)):365;
   const pathway=preferences.pathway??"balanced";
   const weights=pathwayWeights[pathway]??{};
