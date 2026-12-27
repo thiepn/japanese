@@ -263,6 +263,26 @@
       "en": "Turn off the light",
       "ko": "불을 끄다",
       "senseIndex": 1
+    },
+    {
+      "lexemeId": "lex:jmdict:1443840",
+      "ja": "電話をかける",
+      "en": "to make a phone call",
+      "ko": "전화를 걸다",
+      "senseIndex": 0,
+      "naturalnessNoteEn": "電話をかける emphasizes making a call. 電話する is also natural; 電話を作る means making the device, not placing a call.",
+      "naturalnessNoteKo": "電話をかける는 전화를 거는 뜻입니다. 電話する도 자연스럽고 電話を作る는 전화를 건다는 뜻이 아닙니다.",
+      "naturalnessNoteDe": "電話をかける betont das Anrufen. 電話する ist ebenfalls natürlich; 電話を作る bedeutet ein Telefon herstellen, nicht anrufen."
+    },
+    {
+      "lexemeId": "lex:jmdict:1443840",
+      "ja": "電話に出る",
+      "en": "to answer the phone",
+      "ko": "전화를 받다",
+      "senseIndex": 0,
+      "naturalnessNoteEn": "電話に出る is a common expression for answering a call. 電話を取る is also used, especially for picking up or answering the phone.",
+      "naturalnessNoteKo": "電話に出る는 전화를 받는 일반적인 표현입니다. 電話を取る도 수화기를 들거나 전화를 받는 뜻으로 쓰입니다.",
+      "naturalnessNoteDe": "電話に出る ist eine übliche Wendung für das Entgegennehmen eines Anrufs. 電話を取る wird ebenfalls für Abheben oder Annehmen verwendet."
     }
   ]
 }

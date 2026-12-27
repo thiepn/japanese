@@ -834,7 +834,7 @@ export const PracticeView: React.FC = () => {
             ['sprint', isKo?'집중 연습':preferences.uiLanguage==='de'?'Übungssprint':'Practice Sprint'],
             ['active-kanji', isKo?'한자 능동 연습':preferences.uiLanguage==='de'?'Aktives Kanji-Training':'Active kanji'],
             ['context', isKo?'문맥 어휘':preferences.uiLanguage==='de'?'Wortschatz im Kontext':'Contextual vocabulary'],
-            ['collocations', isKo ? '연어 (3,307)' : 'Collocations (3,307)'],
+            ['collocations', isKo ? '연어' : 'Collocations'],
             ['scramble', isKo ? '문장 조립' : 'Sentence Scramble'],
             ['transitivity', isKo ? '자·타동사 짝' : 'Transitivity Pairs'],
             ['leech', isKo ? '취약 구조실' : 'Leech Rescue'],
@@ -880,7 +880,7 @@ export const PracticeView: React.FC = () => {
 
       {subTab === 'leech' && <ActiveLeechRescueWorkshop />}
 
-      {/* ==================== 1. COLLOCATIONS (3,307 V4 + CURATED STUDIO) ==================== */}
+      {/* ==================== 1. COLLOCATIONS (V4 + CURATED STUDIO) ==================== */}
       {subTab === 'collocations' && (
         <div className="space-y-8" data-testid="practice-collocations-studio">
           {v4Collocations && (
