@@ -1,3 +1,4 @@
+import {ProgressPortability} from "./ProgressPortability";
 import { AppearancePanel, type Appearance } from "./Appearance";
 import { searchRank } from "./searchRank";
 import { Reference } from "./Reference";
@@ -288,6 +289,27 @@ function Offline({ lang }: { lang: UiLanguage }) {
   const l = local(lang),
     [result, set] = useState(""),
     [busy, start] = useState(false);
+  const [install,setInstall]=useState<"checking"|"controlled"|"installing"|"prepared"|"unavailable">("checking");
+  const [storage,setStorage]=useState<{used?:number;quota?:number;persistent?:boolean}>({});
+  const [requesting,setRequesting]=useState(false);
+  const readStorage=async()=>{
+    try{const estimate=await navigator.storage?.estimate();const persistent=await navigator.storage?.persisted();setStorage({used:estimate?.usage,quota:estimate?.quota,persistent});}catch{}
+  };
+  useEffect(()=>{
+    let active=true,reg:ServiceWorkerRegistration|undefined;
+    const observe=()=>{if(!active)return;setInstall(navigator.serviceWorker?.controller?"controlled":reg?.active?"prepared":reg?.installing||reg?.waiting?"installing":"unavailable");};
+    const worker=navigator.serviceWorker;
+    const bind=async()=>{try{reg=await worker?.getRegistration();if(!active)return;observe();}catch{if(active)setInstall("unavailable")}};
+    void bind();void readStorage();
+    const timer=setInterval(()=>{if(active)void bind()},3000);
+    worker?.addEventListener("controllerchange",observe);
+    return()=>{active=false;clearInterval(timer);worker?.removeEventListener("controllerchange",observe)};
+  },[]);
+  async function preserveStorage(){
+    if(requesting)return;setRequesting(true);
+    try{const granted=await navigator.storage.persist();await readStorage();set(granted?l("Persistent storage granted.|영구 저장소 허용됨.|Dauerhafter Speicher gewährt."):l("Browser did not grant persistent storage. Export progress regularly.|브라우저가 영구 저장소를 허용하지 않았습니다. 진도를 정기적으로 내보내세요.|Browser hat dauerhaften Speicher nicht gewährt. Exportiere deinen Fortschritt regelmäßig."));}catch{set(l("Storage protection unavailable.|저장소 보호를 사용할 수 없습니다.|Speicherschutz nicht verfügbar."));}
+    finally{setRequesting(false)}
+  }
   async function check() {
     start(true);
     try {
@@ -328,12 +350,15 @@ function Offline({ lang }: { lang: UiLanguage }) {
         ),
       );
     } finally {
-      start(false);
+      start(false);void readStorage();
     }
   }
   return (
     <>
       <h2>{l("Offline content|오프라인 콘텐츠|Offline-Inhalte")}</h2>
+      <p role="status">{l(install==="controlled"?"Offline worker active. Verify content below.|오프라인 워커 활성화. 아래에서 콘텐츠를 확인하세요.|Offline-Worker aktiv. Inhalte unten prüfen.":install==="prepared"?"Offline worker installed. Reload to activate.|오프라인 워커 설치됨. 새로고침하여 활성화하세요.|Offline-Worker installiert. Zum Aktivieren neu laden.":install==="installing"?"Offline content installation in progress.|오프라인 콘텐츠 설치 중.|Offline-Inhalte werden installiert.":install==="checking"?"Checking offline status…|오프라인 상태 확인 중…|Offline-Status wird geprüft…":"Offline installation not confirmed.|오프라인 설치 미확인.|Offline-Installation nicht bestätigt.")}</p>
+      {storage.used!==undefined&&<p>{Math.round(storage.used/1048576)} MiB {l("browser storage used on this site|이 사이트의 브라우저 저장소 사용량|Browserspeicher für diese Website belegt")}{storage.persistent?" · "+l("Persistent|영구 저장|Dauerhaft"):""}</p>}
+      {storage.persistent===false&&typeof navigator.storage?.persist==="function"&&<button type="button" disabled={requesting} onClick={()=>void preserveStorage()}>{l("Request persistent storage|영구 저장소 요청|Dauerhaften Speicher anfragen")}</button>}
       <button data-testid="check-installed" disabled={busy} onClick={check}>
         {busy
           ? "…"
@@ -345,11 +370,9 @@ function Offline({ lang }: { lang: UiLanguage }) {
 }
 export function Preferences({ lang }: { lang: UiLanguage }) {
   const l = local(lang),
-    api = window.studyOptions,
-    host = window.japaneseHost!;
+    api = window.studyOptions;
   const [options, set] = useState(api.read),
-    [voices, update] = useState<SpeechSynthesisVoice[]>([]),
-    [message, notify] = useState("");
+    [voices, update] = useState<SpeechSynthesisVoice[]>([]);
   useEffect(() => {
     const refresh = () =>
       update(
@@ -366,20 +389,6 @@ export function Preferences({ lang }: { lang: UiLanguage }) {
     try {
       await api.save(p);
       set(api.read());
-    } catch (e) {
-      failure(e);
-    }
-  }
-  async function backup() {
-    try {
-      const data = await host.backup();
-      const a = document.createElement("a");
-      a.download = "THIEPN-" + new Date().toISOString().slice(0, 10) + ".json";
-      a.href = URL.createObjectURL(
-        new Blob([JSON.stringify(data)], { type: "application/json" }),
-      );
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 10000);
     } catch (e) {
       failure(e);
     }
@@ -464,34 +473,7 @@ export function Preferences({ lang }: { lang: UiLanguage }) {
         </p>
       )}
       <Offline lang={lang} />
-      <h2>{l("Data and backup|데이터 및 백업|Daten und Sicherung")}</h2>
-      <button onClick={backup}>
-        {l(
-          "Export complete backup|전체 백업 내보내기|Vollständige Sicherung exportieren",
-        )}
-      </button>
-      <label>
-        {l("Import backup|백업 가져오기|Sicherung importieren")}
-        <input
-          type="file"
-          accept=".json"
-          onChange={async (e) => {
-            const f = e.target.files?.[0];
-            if (!f) return;
-            try {
-              if(f.size>256*1024*1024)throw Error(l("File exceeds 256 MiB|파일 크기가 256 MiB를 초과합니다|Datei über 256 MiB"));
-              const raw=await f.text();
-              const preview=await host.ingest(raw,true);
-              if(!window.confirm(preview+"\n"+l("Import this backup?|이 백업을 가져올까요?|Diese Sicherung importieren?")))return;
-              const result=await host.ingest(raw);
-              notify(result==="Import complete"?l("Imported. Reload to continue.|가져왔습니다. 새로고침하세요.|Importiert. Bitte neu laden."):result);
-            } catch (err) {
-              notify(String(err));
-            }
-          }}
-        />
-      </label>
-      <p role="status">{message}</p>
+      <ProgressPortability lang={lang}/>
       <h2>
         {l(
           "Learning, review and accessibility|학습, 복습 및 접근성|Lernen, Wiederholung und Barrierefreiheit",

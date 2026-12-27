@@ -219,7 +219,18 @@ class KotobaContentService {
     throw new Error('Unable to load Kotoba content manifest (offline and no cached manifest found).');
   }
 
-  private async fetchJsonCached<T>(relativePath: string): Promise<T> {
+  private pendingPacks=new Map<string,Promise<unknown>>();
+  private fetchJsonCached<T>(relativePath: string): Promise<T> {
+    const key=this.resolveUrl(relativePath,this.manifest?.contentVersion);
+    const existing=this.pendingPacks.get(key);
+    if(existing)return existing as Promise<T>;
+    const load=this.readJsonPack<T>(relativePath).finally(()=>{
+      if(this.pendingPacks.get(key)===load)this.pendingPacks.delete(key);
+    });
+    this.pendingPacks.set(key,load);
+    return load;
+  }
+  private async readJsonPack<T>(relativePath: string): Promise<T> {
     const version = this.manifest?.contentVersion;
     const url = this.resolveUrl(relativePath, version);
     const cacheName = this.getActiveCacheName();
@@ -283,7 +294,9 @@ class KotobaContentService {
   async loadVocabLevel(level: CEFRLevel): Promise<LexicalEntry[]> {
     const existing = this.vocabByLevel.get(level);
     if (existing) return existing;
-    const entries = (await this.fetchJsonCached<LexicalEntry[]>(`data/vocab-${level.toLowerCase()}.json`)).map(applyNaturalCollocations);
+    const raw = await this.fetchJsonCached<LexicalEntry[]>(`data/vocab-${level.toLowerCase()}.json`);
+    const loaded=this.vocabByLevel.get(level);if(loaded)return loaded;
+    const entries=raw.map(applyNaturalCollocations);
     this.vocabByLevel.set(level, entries);
     for (const e of entries) {
       this.vocabById.set(e.id, e);
@@ -344,6 +357,7 @@ class KotobaContentService {
   async loadReferenceDictChunk(chunkIndex: number): Promise<ReferenceDictEntry[]> {
     if (this.loadedRefChunks.has(chunkIndex)) return this.referenceDict;
     const chunk = await this.fetchJsonCached<ReferenceDictEntry[]>(`data/dict-ref-${chunkIndex}.json`);
+    if(this.loadedRefChunks.has(chunkIndex))return this.referenceDict;
     this.loadedRefChunks.add(chunkIndex);
     for (const r of chunk) {
       this.refDictById.set(r.id, r);

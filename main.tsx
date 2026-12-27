@@ -11,7 +11,6 @@ import React from "react";
 import { createRoot } from "react-dom/client";
 import { connect, db, failure } from "./repository";
 import { lookup } from "./lookup";
-import { createFoundationsModule } from "./t/src/convergence/foundationsModule";
 import { AppProvider } from "./t/src/context/AppContext";
 import { ErrorBoundary } from "./t/src/components/ErrorBoundary";
 import { createStandaloneAudioPort as kanaAudio } from "./t/src/convergence/hostPorts";
@@ -334,7 +333,6 @@ async function boot() {
     evidenceSink: { emit: store.evidence },
     audioPort: ta,
   };
-  const F = createFoundationsModule(bindings);
   history.scrollRestoration = "manual";
   const progress = document.createElement("progress");
   progress.className = "route-progress";
@@ -789,8 +787,13 @@ async function boot() {
   }
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (theme === "system") { applyAppearance(appearance, resolvedMode(theme)); void activate().catch(failure); } });
   await activate();
-  if (import.meta.env.PROD && "serviceWorker" in navigator)
-    navigator.serviceWorker.register("/sw.js").catch(failure);
+  if (import.meta.env.PROD && "serviceWorker" in navigator) {
+    // Let the first route and its recommendations initiate their own requests
+    // before the full offline catalogue begins background precaching.
+    const register=()=>navigator.serviceWorker.register("/sw.js").catch(failure);
+    if ("requestIdleCallback" in window) window.requestIdleCallback(register,{timeout:3000});
+    else setTimeout(register,500);
+  }
 }
 boot().catch((error) => {
   console.error(error);

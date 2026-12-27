@@ -11,7 +11,7 @@ import index from './path-index.generated.json';
 import {naturalUsageIds} from './k/src/data/collocationR115';
 import {readingRecallBank} from './b/src/data/readingRecallBank';
 import {dateKey} from './daily';
-import {SENTENCES_BY_ID} from './b/src/data/sentences';
+import {SENTENCE_DIRECTORY_BY_ID} from './b/src/data/sentenceDirectory';
 import listeningBank from './b/src/data/listeningR71.json';
 import {exactDiagnosisRoute,diagnoseErrors} from './errorDiagnosis';
 import {registerById} from './b/src/data/registerBank';
@@ -40,7 +40,7 @@ function route(r:PracticeActivityRecord):Pick<Failure,'kind'|'href'|'group'>|und
   if(lesson&&readingIds.has(lesson.passageId))return {kind:'reading',href:B+'reading&retell=1&recall='+encodeURIComponent(lesson.id),group:'reading-evidence'};
  }
  if(r.format==='grammar_target_guided'&&r.targetIds?.length===1&&grammarIds.has(r.targetIds[0]))return {kind:'grammar',href:B+'grammar&entity='+encodeURIComponent(r.targetIds[0]),group:'grammar-guided'};
- if((r.format==='typed_recall'||r.format==='dictation')&&SENTENCES_BY_ID[id])return {kind:r.format==='dictation'?'listening':'sentences',href:B+'practice&tab=sentences&focusSentence='+encodeURIComponent(id)+'&format='+r.format,group:r.format==='dictation'?'sentence-dictation':'sentence-recall'};
+ if((r.format==='typed_recall'||r.format==='dictation')&&SENTENCE_DIRECTORY_BY_ID[id])return {kind:r.format==='dictation'?'listening':'sentences',href:B+'practice&tab=sentences&focusSentence='+encodeURIComponent(id)+'&format='+r.format,group:r.format==='dictation'?'sentence-dictation':'sentence-recall'};
  if(r.format==='interactive_dialogue'){
   const sid=id.split(':')[0];
   if(/^r79-dialogue-(0[1-9]|1[0-9]|20)$/.test(sid))return {kind:'sentences',href:B+'practice&tab=application&journeys=1&dialogue='+encodeURIComponent(sid),group:'conversation'};
@@ -89,7 +89,7 @@ export function adaptiveRecovery(t:Foundations,k:FullLearnerSnapshot,b:Persisted
  }
  for(const [key,rows] of clinicBuckets){
   const first=rows[0],category=key.split('|')[2] as MistakeCategory;
-  const linkedSentence=rows.map(m=>SENTENCES_BY_ID[m.sourceId]).find(Boolean);
+  const linkedSentence=rows.map(m=>SENTENCE_DIRECTORY_BY_ID[m.sourceId]).find(Boolean);
   const count=new Set(rows.map(m=>[m.sourceId,m.prompt,m.expectedAnswer].join('|'))).size;
   specific.push({id:'clinic:'+key,kind:first.academy==='reading'?'reading':first.academy==='grammar'||first.academy==='conjugation'?'grammar':'sentences',count,misses:rows.length,level:first.level,href:B+'review&rescue=1&mistakeAcademy='+first.academy+'&mistakeLevel='+first.level+'&mistakeCategory='+category,last:rows.map(m=>m.timestamp).sort().at(-1)!,priority:Math.min(count,8)+Math.min(rows.length-count,12),ready:!clinicToday,title:categoryNames[category],detail:replayDetail,lessonHref:linkedSentence?B+'courses&level='+linkedSentence.level+'&unit='+encodeURIComponent(linkedSentence.unitId):undefined});
  }
@@ -116,7 +116,7 @@ export function adaptiveRecovery(t:Foundations,k:FullLearnerSnapshot,b:Persisted
    const passage=index.reading.find(x=>x.id===readingId),listing=listeningBank.find(x=>x.id===id);
    const listeningSkill=listing&&'skill' in listing?listing.skill:undefined;
    const listenTitle=listing&&'title' in listing?listing.title:undefined;
-   const sentence=group==='sentence-recall'||group==='sentence-dictation'?SENTENCES_BY_ID[id]:undefined;
+   const sentence=group==='sentence-recall'||group==='sentence-dictation'?SENTENCE_DIRECTORY_BY_ID[id]:undefined;
    specific.push({id:group+':'+id,kind:row.kind,count:1,misses:row.count,level:r.level||grammar?.level||passage?.level||listing?.level,topic:grammar?.form||passage?.title||(group==='register'&&registerById.get(id)?Object.values(registerById.get(id)!.title).join('|'):undefined)||(listenTitle?[listenTitle.en,listenTitle.ko,listenTitle.de].join('|'):undefined),href:row.href,last:r.completedAt,priority:1+Math.min(row.count-1,12),ready:row.todayAttempts<2,title:listeningSkill&&listeningSkillNames[listeningSkill]||labels[group],detail:replayDetail,lessonHref:sentence?B+'courses&level='+sentence.level+'&unit='+encodeURIComponent(sentence.unitId):undefined});
   }
   groups.push({id:group,kind:chosen.kind,count:rows.length,href:chosen.href,last:chosen.record.completedAt,priority:Math.min(rows.length,8)+Math.min(rows.reduce((n,r)=>n+Math.max(0,r.count-1),0),12),ready:rows.some(r=>r.todayAttempts<2),title:labels[group],detail:'Retry the original activity; an assisted answer does not settle the earlier miss.|이전 오답 활동을 다시 시도합니다. 도움이 있는 정답만으로 오답이 해결되지 않습니다.|Ursprüngliche Aufgabe wiederholen; eine unterstützte Antwort löst den Fehler nicht.'});

@@ -1,9 +1,8 @@
 import { studyInsights, goalsKey, normalizeStudyGoals, type StudyGoals } from './studyInsights';
 import type { ResumableSessionCheckpoint } from './b/src/utils/navigation';
-import { learningPath } from './learningPath';
 import { parseBackup, sealBackup, recordings as blobs } from "./backupSafety";
 import { LEARNING_GOAL_PRESETS } from "./k/src/engine/lexicalIntelligence";
-import { SENTENCES_BY_ID } from "./b/src/data/sentences";
+import { SENTENCE_DIRECTORY_BY_ID } from "./b/src/data/sentenceDirectory";
 import { buildDailyRecommendation } from "./t/src/engine/planner";
 import { buildAdaptiveDailyPlan } from "./k/src/engine/planner";
 import { contentService } from "./k/src/services/contentLoader";
@@ -251,9 +250,8 @@ export async function connect() {
     return plansFor(audioAvailable, tr.getSnapshot(), await kr.loadFullState());
   }
   async function buildSummary(audio: boolean) {
-    const t = tr.getSnapshot(),
-      b = br.load(),
-      k = await kr.loadFullState();
+    const [k,{learningPath}] = await Promise.all([kr.loadFullState(),import("./learningPath")]);
+    const t = tr.getSnapshot(), b = br.load();
     const plans = plansFor(audio, t, k);
     const kana = partitionReviewTargetEnvelopes(
       Object.values(t.targets).filter(
@@ -276,7 +274,7 @@ export async function connect() {
       const id = x.sourceTargetId;
       return x.entity.kind === "grammar-target"
         ? Object.hasOwn(grammar, id) && b.grammarRecords?.[id]?.grammarId === id
-        : (Object.hasOwn(SENTENCES_BY_ID, id) || mined.has(id)) &&
+        : (Object.hasOwn(SENTENCE_DIRECTORY_BY_ID, id) || mined.has(id)) &&
             b.records[id]?.sentenceId === id;
     });
     const targets = k.memoryTargets.filter(
@@ -394,7 +392,8 @@ export async function connect() {
     return cached.data;
   }
   async function saveStudyGoals(value: Partial<StudyGoals>) {
-    await flush();
+    if(Object.keys(value).some(key=>key!=="sessionMinutes"))await flush();
+    if(blocked)throw Error("Storage conflict. Reload required.");
     const tx=d.transaction("state","readwrite");
     const goals=normalizeStudyGoals({...normalizeStudyGoals(await tx.store.get(goalsKey)),...value});
     await tx.store.put(goals,goalsKey);await tx.done;
@@ -421,7 +420,7 @@ export async function connect() {
       await import("./b/src/convergence/migrationExport");
     return buildCompleteMigrationExportFromRepository(toAsyncRepository(B));
   }
-  async function backup() {
+  async function backup(includeArchivedOriginals = true) {
     await flush();
     const { buildSharedMigrationPackageEnvelopeFromRepository: exportB } =
       await import("./b/src/convergence/sharedAdapters");
@@ -461,15 +460,17 @@ export async function connect() {
       commitKeys: (await events.getAllKeys()).filter((k) =>
         String(k).startsWith("commit/"),
       ),
-      originals: (await tx.objectStore("imports").getAll()).filter(
+      // Portability files carry active records and media, not recursively embedded
+      // copies of older imported files. The original complete export is unchanged.
+      originals: includeArchivedOriginals ? (await tx.objectStore("imports").getAll()).filter(
         (x) => typeof x === "string",
-      ),
+      ) : [],
+      ...(!includeArchivedOriginals ? {transfer:{createdAt:new Date().toISOString(),version:1}} : {}),
     };
     await tx.done;
     return sealBackup(snapshot);
   }
-  async function ingest(text: string, preview = false) {
-    await flush();
+  async function decodeImport(text: string) {
     const { raw, hash, unified } = await parseBackup(text);
     const items = unified ? raw.bundles : [raw];
     const entries = new Map<string, any>();
@@ -520,6 +521,94 @@ export async function connect() {
         else throw Error("Unsupported or invalid backup");
       }
     }
+    return {raw,hash,unified,entries};
+  }
+  const transferKeys=["profile",goalsKey,"collection","shared-texts/b","shared-texts/k","review-round-1","native-collection-v1"] as const;
+  const domainKeys=["t","k","b"] as const;
+  const rollbackPointer="r120-transfer-rollback";
+  const domainCounts=(key:string,data:any)=>{
+    const count=(x:any)=>Array.isArray(x)?x.length:x&&typeof x==="object"?Object.keys(x).length:0;
+    if(key==="t")return {targets:count(data?.state?.targets),activity:count(data?.state?.sessions),recordings:count(data?.recordings)};
+    if(key==="k")return {targets:count(data?.memoryTargets),activity:count(data?.exerciseAttempts),recordings:count(data?.recordings)};
+    return {targets:count(data?.state?.records)+count(data?.state?.grammarRecords),activity:count(data?.state?.practiceHistory),recordings:0};
+  };
+  async function inspectTransfer(text:string){
+    await flush();
+    const {raw,hash,entries}=await decodeImport(text);
+    const tx=d.transaction(["state","imports"],"readonly");
+    const states=tx.objectStore("state");
+    const modules=await Promise.all(domainKeys.filter(key=>entries.has(key)).map(async key=>{
+      const saved=await states.get(key);
+      return {key,existing:Boolean(saved),current:domainCounts(key,saved?.data),incoming:domainCounts(key,entries.get(key))};
+    }));
+    const alreadyImported=Boolean(await tx.objectStore("imports").getKey(hash));
+    await tx.done;
+    return {modules,alreadyImported,canReplace:raw.format==="thiepn-2"&&entries.size===3,
+      createdAt:typeof raw.transfer?.createdAt==="string"?raw.transfer.createdAt:undefined};
+  }
+  async function previousTransferInfo(){
+    const pointer=await d.get("state",rollbackPointer);
+    return pointer?.date as string|undefined;
+  }
+  async function previousTransfer(){
+    const tx=d.transaction(["state","imports"],"readonly");
+    const pointer=await tx.objectStore("state").get(rollbackPointer);
+    const text=pointer&&await tx.objectStore("imports").get(pointer.key);
+    await tx.done;
+    return typeof text==="string"?{text,date:String(pointer.date)}:undefined;
+  }
+  async function replaceFromTransfer(text:string){
+    await flush();
+    const {raw,hash,entries}=await decodeImport(text);
+    if(raw.format!=="thiepn-2"||entries.size!==3||domainKeys.some(key=>!entries.has(key)))
+      throw Error("Replacing this device requires a checksummed complete three-academy file.");
+    const expected={...rev};
+    const previous=await backup(false);
+    const previousText=JSON.stringify(previous);
+    await flush();
+    const tx=d.transaction(["state","events","imports"],"readwrite");
+    const states=tx.objectStore("state"),events=tx.objectStore("events"),archive=tx.objectStore("imports");
+    try{
+      // The old snapshots and event ledger must still match what we just exported.
+      // Any concurrent write or quota failure aborts the whole replacement.
+      for(const key of domainKeys){
+        if(rev[key]!==expected[key]||((await states.get(key))?.rev??0)!==expected[key])
+          throw Error("Progress changed during transfer. Reload and preview the file again.");
+      }
+      for(const key of transferKeys){
+        if(JSON.stringify(await states.get(key))!==JSON.stringify(previous[key]))
+          throw Error("Settings or shared content changed during transfer. Reload and retry.");
+      }
+      const currentEvents=(await events.getAll()).filter(x=>x?.eventId);
+      const currentCommits=(await events.getAllKeys()).filter(key=>String(key).startsWith("commit/"));
+      if(JSON.stringify(currentEvents)!==JSON.stringify(previous.events)||JSON.stringify(currentCommits)!==JSON.stringify(previous.commitKeys))
+        throw Error("Study history changed during transfer. Reload and retry.");
+      const key="transfer-rollback/"+crypto.randomUUID(),date=new Date().toISOString();
+      await archive.add(previousText,key);
+      await states.put({key,date},rollbackPointer);
+      if(!(await archive.getKey(hash)))await archive.add(text,hash);
+      for(const domain of domainKeys)await states.put({data:entries.get(domain),rev:expected[domain]+1},domain);
+      for(const key of transferKeys){
+        if(raw[key]===undefined)await states.delete(key);
+        else await states.put(key===goalsKey?normalizeStudyGoals(raw[key]):raw[key],key);
+      }
+      await events.clear();
+      for(const key of raw.commitKeys??[])await events.put(true,key);
+      for(const event of raw.events??[])await events.add(event,event.sourceApp+"/"+event.eventId);
+      await tx.done;
+      // This host still contains pre-transfer in-memory repositories. Refuse
+      // subsequent writes until the UI reloads them from the committed revision.
+      blocked=true;cached=undefined;
+      return "Transfer complete";
+    }catch(error){
+      try{tx.abort();}catch{}
+      await tx.done.catch(()=>{});
+      throw error;
+    }
+  }
+  async function ingest(text: string, preview = false) {
+    await flush();
+    const {raw,hash,unified,entries}=await decodeImport(text);
     await flush();
     if (preview) {
       if (await d.getKey("imports", hash)) return "Already imported";
@@ -708,5 +797,9 @@ export async function connect() {
     exportSentences,
     backup,
     ingest,
+    inspectTransfer,
+    replaceFromTransfer,
+    previousTransfer,
+    previousTransferInfo,
   };
 }

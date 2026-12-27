@@ -1,6 +1,6 @@
 import { normalizeListeningProgress } from './listeningProgress';
 import { normalizeGrammarTargetProgress } from './grammarTargetProgress';
-import { SENTENCES_BY_ID } from '../data/sentences';
+import { SENTENCE_DIRECTORY_BY_ID } from '../data/sentenceDirectory';
 import {
   ALL_LEVELS,
   AcademyFocusState,
@@ -571,7 +571,7 @@ export function validateAndNormalizeStateObject(
   let skippedUnknownRecords = 0;
 
   for (const [sentenceId, recVal] of Object.entries(rawRecords)) {
-    if (!SENTENCES_BY_ID[sentenceId] && !validMinedIds.has(sentenceId)) {
+    if (!SENTENCE_DIRECTORY_BY_ID[sentenceId] && !validMinedIds.has(sentenceId)) {
       skippedUnknownRecords++;
       continue;
     }
@@ -641,7 +641,7 @@ export function validateAndNormalizeStateObject(
     for (const favId of obj.favorites) {
       if (
         typeof favId === 'string' &&
-        (SENTENCES_BY_ID[favId] || validMinedIds.has(favId)) &&
+        (SENTENCE_DIRECTORY_BY_ID[favId] || validMinedIds.has(favId)) &&
         !normalizedFavorites.includes(favId)
       ) {
         normalizedFavorites.push(favId);

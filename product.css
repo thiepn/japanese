@@ -636,3 +636,19 @@ html.dark[data-unified] :where([class~="dark:hover:bg-[#222630]/60"]):not([data-
 html.dark[data-unified] :where([class~="dark:hover:border-[#2C313E]"]):not([data-theme="high-contrast"] *):not([data-theme="high-contrast"]):hover {
   border-color: var(--appearance-border,#303030);
 }
+
+.r120-portability{display:grid;gap:10px;min-width:0}
+.r120-portability h2,.r120-portability h3,.r120-portability p{margin:0}
+.r120-portability p{font-size:14px;line-height:1.5;color:var(--muted)}
+.r120-portability-actions{display:flex;flex-wrap:wrap;gap:8px}
+.r120-portability .r120-portability-actions button{min-height:44px;white-space:normal;overflow-wrap:anywhere}
+.r120-transfer-preview{border:1px solid var(--stroke);border-radius:12px;background:var(--paper);padding:12px;display:grid;gap:12px;min-width:0}
+.r120-transfer-preview h3{font-size:16px}
+.r120-filename{overflow-wrap:anywhere}
+.r120-transfer-row{display:grid;grid-template-columns:minmax(0,1fr) repeat(2,minmax(0,1fr));align-items:start;gap:8px;border-bottom:1px solid var(--stroke);padding:8px 0;font-size:14px}
+.r120-transfer-row span{display:block;color:var(--muted);font-size:13px;margin-bottom:4px}
+.r120-portability details{border:1px solid var(--stroke);border-radius:10px;padding:12px}
+.r120-portability details summary{cursor:pointer;font-weight:700}
+.r120-portability details[open] .r120-portability-actions{margin-top:10px}
+.r120-portability button.r120-replace{border-color:var(--vermilion);color:var(--vermilion)}
+@media(max-width:650px){.r120-transfer-row{grid-template-columns:repeat(2,minmax(0,1fr))}.r120-transfer-row>strong{grid-column:1/-1}}

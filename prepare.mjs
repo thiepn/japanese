@@ -113,3 +113,18 @@ writeFileSync("path-index.generated.json",JSON.stringify({
   kanji: kanjiPath.map(k=>({id:k.id,level:k.band})),
   listening:listeningPath.map(l=>({id:l.id,level:l.level}))
 }));
+
+// Only stable identity and routing metadata are needed to hydrate the learner shell.
+// Keep the full multilingual sentences inside the lazy-loaded course workspace.
+const directory=[];
+for(const sentence of sentences){
+  assert.ok(sentence.id.startsWith(sentence.unitId+"-"));
+  const match=/^(.*?)(\d+)$/.exec(sentence.id.slice(sentence.unitId.length+1));
+  assert.ok(match,"Canonical sentence ID has a numeric suffix");
+  const [_,prefix,digits]=match,n=Number(digits),width=digits.length;
+  const last=directory.at(-1);
+  if(last&&last[0]===sentence.level&&last[1]===sentence.unitId&&last[2]===prefix&&last[3]===width&&last[5]+1===n)last[5]=n;
+  else directory.push([sentence.level,sentence.unitId,prefix,width,n,n]);
+}
+assert.deepEqual(directory.flatMap(([level,unitId,prefix,width,start,end])=>Array.from({length:end-start+1},(_,i)=>[unitId+"-"+prefix+String(start+i).padStart(width,"0"),level,unitId])),sentences.map(s=>[s.id,s.level,s.unitId]));
+writeFileSync("b/src/data/sentence-directory.generated.json",JSON.stringify(directory));

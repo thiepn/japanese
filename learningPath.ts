@@ -8,7 +8,7 @@ import { ALL_LEVELS, PROFICIENCY_BANDS, type PersistedAppState, type LevelId } f
 import type { FullLearnerSnapshot } from "./k/src/storage/db";
 import type { createInMemoryFoundationsRepository } from "./t/src/convergence/repository";
 import { isGrammarTargetPracticed, nextGrammarTarget } from "./b/src/utils/grammarTargetProgress";
-import { SENTENCES_BY_ID } from "./b/src/data/sentences";
+import { SENTENCE_DIRECTORY } from "./b/src/data/sentenceDirectory";
 import { getLessonsForPath } from "./t/src/data/curriculum";
 import { dateKey } from "./daily";
 
@@ -76,7 +76,7 @@ export function learningPath(t:Foundations,k:FullLearnerSnapshot,b:PersistedAppS
   };
   const rDone=rs.filter(currentPass).length;
   const rNext=rs.find(x=>!currentPass(x)&&(b.readingAssessments?.[x.id]?.attempts??0)>0)||rs.find(x=>!currentPass(x));
-  const ss=Object.values(SENTENCES_BY_ID).filter(x=>x.level===focus.sentenceCourse);
+  const ss=SENTENCE_DIRECTORY.filter(x=>x.level===focus.sentenceCourse);
   const sDone=ss.filter(x=>(b.records[x.id]?.totalReviews||0)>0).length;
   const ls=index.listening.filter(x=>x.level===focus.readingCourse);
   const listening=normalizeListeningProgress(b.listeningProgress,b.practiceHistory);
@@ -128,14 +128,14 @@ export function learningPath(t:Foundations,k:FullLearnerSnapshot,b:PersistedAppS
       kanji:{done:characters.filter(x=>knownCharacters.has(x.id)).length,total:characters.length,href:K+"kanji&level="+level}};
   });
   const sentenceGroups=new Map<string,{done:number;total:number}>();
-  for(const x of Object.values(SENTENCES_BY_ID)){
+  for(const x of SENTENCE_DIRECTORY){
     const group=sentenceGroups.get(x.unitId)||{done:0,total:0};
     group.total++;if((b.records[x.id]?.totalReviews||0)>0)group.done++;
     sentenceGroups.set(x.unitId,group);
   }
   const catalogCourses=ALL_LEVELS.map(level=>{
     const grammarItems=grammar.filter(x=>x.level===level), readingItems=index.reading.filter(x=>x.level===level);
-    const sentenceItems=Object.values(SENTENCES_BY_ID).filter(x=>x.level===level);
+    const sentenceItems=SENTENCE_DIRECTORY.filter(x=>x.level===level);
     const listeningItems=index.listening.filter(x=>x.level===level);
     const remainingGrammar=grammarItems.find(x=>!isGrammarTargetPracticed(x,x.expectation,b.grammarTargetProgress));
     const remainingReading=readingItems.find(x=>!currentPass(x));
