@@ -1872,7 +1872,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
       "つもりです",
       "行く",
       "ない",
-      "予定です"
+      "はずでした"
     ],
     "correctIndex": 0,
     "meaningEn": "During the next long weekend, I intend to go back to my parents’ home and rest well.",
@@ -1894,7 +1894,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     ],
     "options": [
       "予定です",
-      "つもりです",
+      "ことができません",
       "ようと思う",
       "ている"
     ],
@@ -1968,7 +1968,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
       "ほど",
       "くないです",
       "便利です",
-      "より"
+      "のほうが"
     ],
     "correctIndex": 0,
     "meaningEn": "Tokyo is not as cold as Hokkaido.",
@@ -2686,7 +2686,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     ],
     "options": [
       "ようにしています",
-      "ことにしています",
+      "ことができません",
       "なくなりました",
       "と言っていました"
     ],
@@ -2975,7 +2975,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     "options": [
       "かもしれません",
       "行く",
-      "と思います",
+      "はずがありません",
       "かどうか"
     ],
     "correctIndex": 0,
@@ -2998,8 +2998,8 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     ],
     "options": [
       "でしょう",
-      "と思います",
-      "かもしれません",
+      "とは思いません",
+      "はずがありません",
       "たほうがいい"
     ],
     "correctIndex": 0,
@@ -3238,7 +3238,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     ],
     "options": [
       "のなら",
-      "なら、",
+      "のに",
       "すれば",
       "たら、"
     ],
@@ -3718,7 +3718,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     ],
     "options": [
       "ように",
-      "ために",
+      "ばかり",
       "ことになりました",
       "ことにしました"
     ],
@@ -3747,8 +3747,8 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
       "べきだ"
     ],
     "correctIndex": 0,
-    "meaningEn": "When evaluating a tool’s convenience or usefulness (便利だ, いい, 役に立つ), use V-dict + のに rather than ために.",
-    "meaningKo": "도구의 편리함·유용성(便利だ, 役に立つ)을 말할 때는 ために가 아니라 동사 사전형 + のに를 써야 자연스럽습니다.",
+    "meaningEn": "These scissors are convenient for cutting paper.",
+    "meaningKo": "이 가위는 종이를 자르는 데 편리합니다.",
     "explanationEn": "〜のに (purpose/use) — Marks an activity or purpose for which a tool, resource, time, money, or place is used, useful, convenient, or required (\"good for ~\", \"takes X to ~\"). Verb dictionary form + のに + evaluative/resource predicate (便利だ, 役に立つ, 使う, かかる, 必要だ, いい).",
     "explanationKo": "〜のに (purpose/use) — 어떤 도구·장소·시간·비용 등이 쓰이는 용도나 필요 조건을 나타냅니다(\"~하는 데(에)\"). 동사 사전형 + のに + 평가·자원 서술어(便利だ, 役に立つ, 使う, かかる, 必要だ, いい 등).",
     "provenance": "bunsho_31_supplementary"
@@ -3766,7 +3766,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     ],
     "options": [
       "ために",
-      "ように",
+      "わけではなく",
       "ことに決め",
       "たばかりの"
     ],
@@ -3790,7 +3790,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     ],
     "options": [
       "はずです",
-      "に違いない",
+      "とは限りません",
       "はずだった",
       "ことにしました"
     ],
@@ -3814,8 +3814,8 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     ],
     "options": [
       "に違いない",
-      "はずです",
-      "に決まっている",
+      "はずがありません",
+      "わけではありません",
       "ところです"
     ],
     "correctIndex": 0,
@@ -3888,7 +3888,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
       "だそうです",
       "によると",
       "そうだ",
-      "とのことでした"
+      "とは限りません"
     ],
     "correctIndex": 0,
     "meaningEn": "I heard that the neighborhood library is closed next Monday for renovation.",
@@ -3936,7 +3936,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
       "と言っていました",
       "だそうです",
       "と言われています",
-      "とのことでした"
+      "はずがありません"
     ],
     "correctIndex": 0,
     "meaningEn": "Sato said that because the train is delayed, she will be about fifteen minutes late.",
@@ -4008,7 +4008,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
       "ようです",
       "そうだ",
       "らしく",
-      "らしい"
+      "わけではありません"
     ],
     "correctIndex": 0,
     "meaningEn": "Since it smells nice and steam is rising, it seems someone just brewed coffee.",
@@ -4631,8 +4631,8 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     "options": [
       "とのことでした",
       "だそうです",
-      "という話です",
-      "という話だ"
+      "わけではありません",
+      "はずがありません"
     ],
     "correctIndex": 0,
     "meaningEn": "The venue coordinator just replied that the extra microphones will be ready by 9:00 AM.",
@@ -4656,7 +4656,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
       "という話です",
       "だそうです",
       "と言われています",
-      "とのことでした"
+      "はずがありません"
     ],
     "correctIndex": 0,
     "meaningEn": "Word is that starting in autumn, a morning market will be held every month on the back street of the station.",
@@ -5254,7 +5254,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     ],
     "options": [
       "に決まっている",
-      "に違いない",
+      "とは限らない",
       "のではないでしょうか",
       "ように言われ"
     ],
@@ -5278,7 +5278,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     ],
     "options": [
       "とは限りません",
-      "わけではありません",
+      "に違いありません",
       "のではないでしょうか",
       "切る"
     ],

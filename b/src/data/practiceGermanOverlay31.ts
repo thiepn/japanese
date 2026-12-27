@@ -24,7 +24,7 @@ import {
 
 const EXTRA_CLOZE_MEANINGS_DE: Record<string, string> = {
   'gc31-g156':
-    'Wenn man die Nützlichkeit oder Zweckmäßigkeit eines Werkzeugs bewertet (便利だ, いい, 役に立つ), steht Verb-Wörterbuchform + のに statt ために.',
+    'Diese Schere eignet sich gut zum Schneiden von Papier.',
 };
 
 const EXTRA_TRANSFORM_SOURCES_DE: Record<string, string> = {
