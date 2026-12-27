@@ -431,7 +431,7 @@ function UnifiedPath({report,lang}: {report:Report;lang:UiLanguage}) {
       </div>
       </details>
     </div>
-    <PathwaySettings report={report} lang={lang}/><NextActivities report={report} lang={lang}/><p className="jp-path-summary" role="status">{report.path.practiced}/{report.path.eligible} {l("available, unfinished areas practiced today|오늘 연습한 진행 중 영역|heute geübte verfügbare, offene Bereiche")}{!report.path.aligned?" · "+l("Independent course levels|과정별 레벨 다름|Unabhängige Kursniveaus"):""}{message?" · "+message:""}</p>
+    <NextActivities report={report} lang={lang}/><p className="jp-path-summary" role="status">{report.path.practiced}/{report.path.eligible} {l("available, unfinished areas practiced today|오늘 연습한 진행 중 영역|heute geübte verfügbare, offene Bereiche")}{!report.path.aligned?" · "+l("Independent course levels|과정별 레벨 다름|Unabhängige Kursniveaus"):""}{message?" · "+message:""}</p>
     <details className="journey-metrics-note"><summary>{l("How progress is counted|진도 계산 방식|So wird Fortschritt gezählt")}</summary><p>{l("Today's activity counts span all levels; progress bars use each displayed course.|오늘 활동은 모든 레벨을 포함하며 진도는 표시된 과정 기준입니다.|Tagesaktivitäten umfassen alle Niveaus; Fortschritt bezieht sich auf den angezeigten Kurs.")}</p></details>
     <div className="jp-path-grid">
       {report.path.lanes.map(lane=><button className="jp-path-card" key={lane.kind} type="button" onClick={()=>go(lane.href)}>
@@ -670,7 +670,7 @@ export function CompassPage({ page }: { page: string }) {
                     </details>
                   </>
                 )}
-                <div className="r95-quick-actions"><button className="r74-return" type="button" onClick={()=>go("/?view=learn")}>{l("Browse curriculum|교육 과정 탐색|Kursübersicht")}</button><button className="r74-return" type="button" onClick={()=>go("/?view=practice")}>{l("Browse practice|연습 목록|Übungskatalog")}</button><button className="r74-return" type="button" onClick={()=>go("/?view=library")}>{l("Open library|보관함 열기|Bibliothek öffnen")}</button></div>
+
               </>
             )}
           </>
@@ -718,7 +718,7 @@ export function CompassPage({ page }: { page: string }) {
           <Tiles list={settings.slice(0, 3)} />
           <h2>{l("Progress|진도|Fortschritt")}</h2>
           <Tiles list={[["歩","Progress & goals|진도와 목표|Fortschritt & Ziele","All academies · study history|전체 아카데미 · 학습 기록|Alle Akademien · Lernverlauf","/?view=progress"],...settings.slice(3)]} />
-          <p className="jp-status">C05.1 R116 · {l("Release candidate|출시 후보|Freigabekandidat")}</p>
+          <p className="jp-status">C05.1 R118 · {l("Release candidate|출시 후보|Freigabekandidat")}</p>
           <p className="jp-status">
             {installed && <CheckCircle2 size={16} />}
             {installed

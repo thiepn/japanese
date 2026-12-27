@@ -80,3 +80,27 @@ html[data-r74-focus] #root [data-testid="top-nav-header"],html[data-r74-focus] #
 .r82-resumes{border:1px solid var(--stroke);border-radius:var(--appearance-radius,1rem);background:var(--card);padding:1rem;margin-bottom:1rem}
 .r82-resumes h2{margin:0 0 .75rem}
 html[data-r74-focus] .r82-context-nav{display:none}
+
+/* R117–R118: one primary action, compact adaptive agenda and honest time guidance. */
+.r118-plan-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+.r118-plan-header .journey-kicker{margin:0 0 3px}
+.r118-plan-header>div>span{font-size:14px;color:var(--muted)}
+.r118-plan-header label{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:14px;color:var(--ink)}
+.r118-plan-header select{min-height:42px;max-width:100%;padding:7px 12px;border:1px solid var(--stroke);border-radius:10px;color:var(--ink);background:var(--paper)}
+.r118-block-time{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--tint);color:var(--vermilion);font-size:14px;font-weight:700}
+.r118-journey .journey-top>div>p{font-size:15px;overflow-wrap:anywhere}
+.r118-journey .journey-goal>small{font-size:13px}
+.r118-up-next{display:grid;gap:8px;margin-top:18px}
+.r118-up-next h3{font-size:15px;margin:0 0 2px}
+.r118-agenda-row{display:flex;align-items:center;text-align:left;gap:12px;width:100%;min-width:0;min-height:58px;padding:10px 12px;border:1px solid var(--stroke);border-radius:12px;background:var(--paper);color:var(--ink)}
+.r118-agenda-row:hover{border-color:var(--appearance-accent,var(--vermilion))}
+.r118-agenda-row>svg{flex:none;color:var(--vermilion)}
+.r118-agenda-row>span{flex:1;min-width:0}
+.r118-agenda-row strong,.r118-agenda-row small{display:block;overflow-wrap:anywhere}
+.r118-agenda-row small{font-size:14px;color:var(--muted);margin-top:3px}
+.r118-agenda-row b{font-size:14px;white-space:nowrap}
+.r118-plan-note{font-size:14px;line-height:1.5;color:var(--muted);margin:14px 0}
+.r118-week{display:flex;flex-wrap:wrap;gap:8px 18px;padding:12px 0;border-block:1px solid var(--stroke);font-size:14px;color:var(--muted)}
+.r118-week strong{color:var(--ink);font-variant-numeric:tabular-nums}
+.r118-journey>.r95-disclosure,.r118-journey>.r86-pathway{margin-top:12px}
+@media(max-width:650px){.r118-plan-header{align-items:flex-start}.r118-plan-header label{width:100%}.r118-plan-header label select{flex:1;min-width:100px}.r118-agenda-row{gap:8px;padding:9px}.r118-agenda-row small{font-size:13px}}

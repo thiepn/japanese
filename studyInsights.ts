@@ -3,19 +3,20 @@ import type { FullLearnerSnapshot } from "./k/src/storage/db";
 import type { PersistedAppState, PracticeActivityRecord } from "./b/src/types/curriculum";
 import type { PathKind } from "./learningPath";
 import { dateKey } from "./daily";
+import {normalizeSessionLength,type SessionLength} from "./sessionPlan";
 import {contextById,kanjiById} from './contextualPracticeEvidence';
 
 export const insightAreas:PathKind[]=["kana","vocabulary","kanji","grammar","sentences","reading","listening"];
 export const goalsKey="study-goals-r83";
 export const pathways=["balanced","conversation","reading","exam","travel"] as const;
 export type StudyPathway=typeof pathways[number];
-export type StudyGoals={days:number;areas:number;pathway?:StudyPathway;priority?:PathKind|"none"};
+export type StudyGoals={days:number;areas:number;pathway?:StudyPathway;priority?:PathKind|"none";sessionMinutes?:SessionLength};
 export function normalizeStudyGoals(raw:unknown):StudyGoals {
   const r=raw&&typeof raw==="object"?raw as Partial<StudyGoals>:{};
   const bound=(n:unknown,f:number)=>typeof n==="number"&&Number.isInteger(n)&&n>=1&&n<=7?n:f;
   return {days:bound(r.days,5),areas:bound(r.areas,5),
     pathway:pathways.includes(r.pathway as StudyPathway)?r.pathway:"balanced",
-    priority:insightAreas.includes(r.priority as PathKind)?r.priority:"none"};
+    priority:insightAreas.includes(r.priority as PathKind)?r.priority:"none",sessionMinutes:normalizeSessionLength(r.sessionMinutes)};
 }
 type Outcome={independent:number;otherCorrect:number;assisted:number;incorrect:number;other:number};
 export type InsightDay={
