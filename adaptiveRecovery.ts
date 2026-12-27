@@ -8,6 +8,7 @@ import {recoveryFamilyNames} from './k/src/engine/recoveryFamilyNames';
 import {trackedMistakeCategory} from './b/src/utils/weaknessScope';
 import {KANA_BY_ID} from './t/src/data/kanaInventory';
 import index from './path-index.generated.json';
+import {readingRecallBank} from './b/src/data/readingRecallBank';
 import {dateKey} from './daily';
 import {SENTENCES_BY_ID} from './b/src/data/sentences';
 import listeningBank from './b/src/data/listeningR71.json';
@@ -34,8 +35,8 @@ function route(r:PracticeActivityRecord):Pick<Failure,'kind'|'href'|'group'>|und
  const reg=registerById.get(id);if(r.format==='register_choice'&&reg)return {kind:'sentences',href:B+'practice&tab=register&level='+reg.level+'&registerItem='+id,group:'register'};
  if(r.format==='passage_listening'&&listeningIds.has(id))return {kind:'listening',href:B+'reading&lab=1&listen='+encodeURIComponent(id),group:'listening-situation'};
  if(r.format==='reading_evidence'){
-  const m=/^(recall-(read-.+))-q[12]$/.exec(id);
-  if(m&&readingIds.has(m[2]))return {kind:'reading',href:B+'reading&retell=1&recall='+encodeURIComponent(m[1]),group:'reading-evidence'};
+  const lesson=readingRecallBank.find(x=>x.questions.some(q=>q.id===id));
+  if(lesson&&readingIds.has(lesson.passageId))return {kind:'reading',href:B+'reading&retell=1&recall='+encodeURIComponent(lesson.id),group:'reading-evidence'};
  }
  if(r.format==='grammar_target_guided'&&r.targetIds?.length===1&&grammarIds.has(r.targetIds[0]))return {kind:'grammar',href:B+'grammar&entity='+encodeURIComponent(r.targetIds[0]),group:'grammar-guided'};
  if((r.format==='typed_recall'||r.format==='dictation')&&SENTENCES_BY_ID[id])return {kind:r.format==='dictation'?'listening':'sentences',href:B+'practice&tab=sentences&focusSentence='+encodeURIComponent(id)+'&format='+r.format,group:r.format==='dictation'?'sentence-dictation':'sentence-recall'};
@@ -110,7 +111,7 @@ export function adaptiveRecovery(t:Foundations,k:FullLearnerSnapshot,b:Persisted
   const labels:Record<string,string>={'register':'Register & politeness retry|문체와 경어 오답|Register und Höflichkeit wiederholen','reading-evidence':'Reading evidence retry|독해 근거 오답|Lesebelege erneut üben','listening-situation':'Listening situation retry|듣기 상황 오답|Hörsituation wiederholen','grammar-guided':'Grammar pattern retry|문형 오답|Grammatikmuster erneut üben','conversation':'Conversation retry|회화 오답|Dialog wiederholen','sentence-dictation':'Sentence dictation retry|문장 받아쓰기 오답|Satzdiktat wiederholen','sentence-recall':'Sentence production retry|문장 산출 오답|Satzproduktion wiederholen'};
   for(const row of rows){
    const r=row.record,id=r.itemId!,grammar=index.grammar.find(g=>g.id===r.targetIds?.[0]);
-   const readingId=/^(?:recall-)(read-.+)-q[12]$/.exec(id)?.[1];
+   const readingId=group==='reading-evidence'?readingRecallBank.find(x=>x.questions.some(q=>q.id===id))?.passageId:undefined;
    const passage=index.reading.find(x=>x.id===readingId),listing=listeningBank.find(x=>x.id===id);
    const listeningSkill=listing&&'skill' in listing?listing.skill:undefined;
    const listenTitle=listing&&'title' in listing?listing.title:undefined;

@@ -2,6 +2,7 @@ import type {PracticeActivityRecord} from './b/src/types/curriculum';
 import type {FullLearnerSnapshot} from './k/src/storage/db';
 import {contextById,kanjiById} from './contextualPracticeEvidence';
 import type {PathKind} from './learningPath';
+import {depthByQuestion} from './b/src/data/listeningDepthR112';
 import {checkpointById,checkpointFormat} from './b/src/data/checkpointR110';
 import {journeyBank,journeyFormat} from './b/src/data/transferJourneyBank';
 import {registerById} from './b/src/data/registerBank';
@@ -11,6 +12,7 @@ const names:Record<string,string>={
  'word-choice':'Vocabulary choice in context|문맥 어휘 선택|Wortwahl im Kontext',form:'Kanji written-form recognition|한자 표기 인식|Kanji-Schriftformerkennung',reading:'Kanji reading recognition|한자 읽기 인식|Kanji-Lesungserkennung',
  'reading-detail':'Reading for details|독해 세부 정보|Lese-Detailverständnis','reading-main':'Reading for main ideas|독해 핵심|Lese-Hauptaussage','reading-inference':'Reading inference|독해 추론|Lese-Schlussfolgerung',
  'listening-detail':'Listening for details|듣기 세부 정보|Hör-Detailverständnis','listening-action':'Listening for next action|듣고 다음 행동 판단|Hören: nächste Handlung','listening-intent':'Listening for speaker intention|화자 의도 듣기|Hören: Sprecherabsicht','listening-inference':'Listening inference|듣기 추론|Hör-Schlussfolgerung',
+ 'listening-main':'Listening for main idea|핵심 내용 듣기|Hör-Hauptaussage','listening-sequence':'Listening for sequence|순서 듣기|Hören: Reihenfolge',
  'journey-reading':'Integrated reading comprehension|통합 독해 이해|Integriertes Leseverstehen','journey-listening':'Integrated listening comprehension|통합 듣기 이해|Integriertes Hörverstehen','journey-vocabulary':'Integrated vocabulary selection|통합 어휘 선택|Integrierte Wortwahl',
  register:'Register and politeness selection|문체·경어 선택|Register- und Höflichkeitswahl',
  'grammar-guided':'Guided grammar task|가이드 문법 문제|Geführte Grammatikaufgabe',
@@ -20,6 +22,8 @@ const names:Record<string,string>={
 };
 export type DiagnosisRoute={key:string;kind:PathKind;title:string;href:string;topic?:string};
 export function exactDiagnosisRoute(r:PracticeActivityRecord):DiagnosisRoute|undefined{
+ const depth=depthByQuestion.get(r.itemId??'');
+ if(depth&&r.format==='listening_depth'){const key='listening-'+depth.question.skill;return {key,kind:'listening',title:names[key],topic:[depth.scenario.title.en,depth.scenario.title.ko,depth.scenario.title.de].join('|'),href:B+'reading&lab=1&depth=1&depthQuestion='+depth.question.id};}
  const item=checkpointById.get(r.itemId??'');
  if(item&&r.format===checkpointFormat(item.skill)){
   const key=item.skill==='reading'||item.skill==='listening'?item.skill+'-'+item.operation:item.operation;

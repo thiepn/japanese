@@ -86,6 +86,7 @@ export const ListeningLab:React.FC<Props> = ({lang,level,rate,voice,progress,onR
       <span className="flex items-center gap-2"><Headphones className="w-5 h-5 text-[var(--appearance-accent)] shrink-0"/>{l(`Listening Lab · ${bank.length} situations`,`듣기 연습 · 상황 ${bank.length}개`,`Hörlabor · ${bank.length} Situationen`)}</span><span>{open?'−':'+'}</span>
     </button>
     {open&&<>
+      <button type="button" className={btn} onClick={()=>window.japaneseNavigate('/?module=bunshou&section=reading&lab=1&depth=1&level='+course)}>{l('Listening depth · 3 questions per passage','심화 듣기 · 지문별 3문항','Vertieftes Hören · 3 Fragen pro Text')}<ChevronRight size={16}/></button>
       <div className="space-y-2">
         <div className="flex justify-between items-center flex-wrap gap-2 text-sm"><strong>{l('Listening progress','듣기 진도','Hörfortschritt')}</strong><span>{totalCompleted}/{bank.length} {l('correct independently','독립 정답','selbstständig richtig')}</span></div>
         <progress className="w-full h-2 accent-[var(--appearance-accent)]" max={bank.length} value={totalCompleted} aria-label={l('Independent listening progress','독립 듣기 진도','Selbstständiger Hörfortschritt')}/>

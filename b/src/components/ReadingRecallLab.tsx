@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Eye, Volume2 } from 'lucide-react';
-import rawData from '../data/readingRecallR80.json';
+import {readingRecallBank as rawData} from '../data/readingRecallBank';
 import { READINGS_BY_ID, type ReadingPassage } from '../data/readings';
 import { localizeReadingPassageMeta } from '../data/readingQuizzesKoreanOverlay';
 import { ALL_LEVELS, type LevelId, type PersistedAppState, type PracticeActivityRecord, type UiLanguage } from '../types/curriculum';
@@ -120,10 +120,10 @@ export function ReadingRecallLab({appState,lang,level,onExit,onRecord,onSave,onC
     const scoped=lessons.filter(x=>READINGS_BY_ID[x.passageId].level===course);
     return <div className="max-w-4xl mx-auto p-4 sm:p-6 space-y-4">{close}<section className={card} style={surface}>
       <div><p className="text-xs font-bold tracking-wide" style={{color:'var(--muted)'}}>読解 · A1.1–C1.2</p><h1 className="text-2xl font-bold">{l('Read & Retell','읽고 다시 말하기','Lesen & Nacherzählen')}</h1></div>
-      <p className="text-sm">{l('Read a real course passage, locate the evidence for two comprehension questions, then close the text and retell it in Japanese. Compare with a model and review your key points.','정규 지문을 읽고 이해 문항 두 개의 근거를 찾은 뒤, 지문을 닫고 일본어로 다시 이야기하세요. 예시와 비교해 핵심을 확인합니다.','Lies einen Kurstext, finde die Belege für zwei Verständnisfragen, schließe den Text und erzähle ihn auf Japanisch nach. Vergleiche mit einem Modell und prüfe die Kernpunkte.')}</p>
+      <p className="text-sm">{l('Read a real course passage, locate the evidence for two or three comprehension questions, then close the text and retell it in Japanese. Compare with a model and review your key points.','정규 지문을 읽고 이해 문항 두세 개의 근거를 찾은 뒤, 지문을 닫고 일본어로 다시 이야기하세요. 예시와 비교해 핵심을 확인합니다.','Lies einen Kurstext, finde die Belege für zwei oder drei Verständnisfragen, schließe den Text und erzähle ihn auf Japanisch nach. Vergleiche mit einem Modell und prüfe die Kernpunkte.')}</p>
       <label className="flex gap-3 items-center text-sm">{l('Course','과정','Kurs')}<select className="rounded-lg border p-2" style={normal} value={course} onChange={e=>setCourse(e.target.value as LevelId)}>{ALL_LEVELS.map(v=><option key={v}>{v}</option>)}</select></label>
       <div className="grid sm:grid-cols-2 gap-3">{scoped.map(x=>{const p=READINGS_BY_ID[x.passageId], done=appState.practiceHistory?.some(r=>r.itemId===x.id&&r.format==='reading_production');return <button type="button" key={x.id} onClick={()=>start(x.id)} className="text-left rounded-xl border p-4 space-y-2" style={normal}><span className="text-xs">{p.level} · {done?l('Recently completed','최근 완료','Kürzlich abgeschlossen'):l('Practice','연습','Übung')}</span><h2 className="font-semibold">{title(p)}</h2><p lang="ja" className="text-sm font-jp">{p.japaneseTitle}</p><span className="inline-flex gap-2 text-xs font-semibold">{l('Start reading','읽기 시작','Lesen beginnen')}<ArrowRight size={14}/></span></button>})}</div>
-      <p className="text-xs" style={{color:'var(--muted)'}}>{l('30 curated practice passages · 60 evidence questions · 30 retelling tasks. Separate from the existing objective assessments.','엄선한 지문 30개 · 근거 문항 60개 · 다시 말하기 30개. 기존 객관식 평가와 분리됩니다.','30 ausgewählte Texte · 60 Belegfragen · 30 Nacherzählungen. Getrennt von bestehenden objektiven Tests.')}</p>
+      <p className="text-xs" style={{color:'var(--muted)'}}>{l('50 curated practice passages · 120 evidence questions · 50 retelling tasks. Separate from the existing objective assessments.','엄선한 지문 50개 · 근거 문항 120개 · 다시 말하기 50개. 기존 객관식 평가와 분리됩니다.','50 ausgewählte Texte · 120 Belegfragen · 50 Nacherzählungen. Getrennt von bestehenden objektiven Tests.')}</p>
     </section></div>;
   }
   return <div className="max-w-4xl mx-auto p-4 sm:p-6 space-y-4">{close}<section className={card} style={surface}>

@@ -11,20 +11,21 @@ import {writingBank as writing} from './b/src/data/writingBank';
 import {responseBank,scenarioHistory} from './b/src/data/listenRespondBank';
 import {registerBank} from './b/src/data/registerBank';
 import {CONTRASTS,RESPONSES} from './b/src/data/speakingR92';
-import retell from './b/src/data/readingRecallR80.json';
+import {readingRecallBank as retell} from './b/src/data/readingRecallBank';
+import {depthBank,depthCompletion} from './b/src/data/listeningDepthR112';
 import listening from './b/src/data/listeningR71.json';
 import dialogues from './b/src/data/interactiveDialoguesR79.json';
 import index from './path-index.generated.json';
 import type {ResumableSessionCheckpoint} from './b/src/utils/navigation';
-type Studio='checkpoint'|'transfer'|'journey'|'active-kanji'|'context'|'writing'|'speaking'|'sound'|'retell'|'listening'|'dialogue'|'kana'|'register'|'listenrespond'|'spontaneous';
+type Studio='listening-depth'|'checkpoint'|'transfer'|'journey'|'active-kanji'|'context'|'writing'|'speaking'|'sound'|'retell'|'listening'|'dialogue'|'kana'|'register'|'listenrespond'|'spontaneous';
 type Candidate={id:string;title:string;href:string;last?:string;grammarTarget?:string};
 export type PracticeRecommendation={studio:Studio;kind:PathKind;level:string;title:string;topic:string;href:string;attempted:number;total:number;last:string;today:boolean;reason:'resume'|'transfer'|'new'|'coverage'|'reviewed';relatedTarget?:string};
 const K='/?module=kotoba&section=',B='/?module=bunshou&section=',T='/?module=foundations&section=';
-const labels:Record<Studio,string>={checkpoint:'Proficiency checkpoints|과정별 실력 점검|Kompetenz-Checkpoints',transfer:'Grammar transfer|문법 전이 연습|Grammatiktransfer',journey:'Integrated journeys|통합 상황 연습|Integrierte Situationen','active-kanji':'Active kanji|한자 능동 연습|Aktives Kanji-Training',listenrespond:'Listen & Respond|듣고 응답하기|Hören & Antworten',spontaneous:'Spontaneous conversation|즉흥 대화|Spontanes Gespräch',register:'Register & politeness|문체와 경어|Register & Höflichkeit',context:'Contextual vocabulary|문맥 어휘|Wortschatz im Kontext',writing:'Real-world writing|실전 작문|Alltagsschreiben',speaking:'Spoken responses|상황 발화|Mündliche Antworten',sound:'Sound contrasts|소리 대조|Lautkontraste',retell:'Read & Retell|읽고 다시 말하기|Lesen & Nacherzählen',listening:'Listening comprehension|듣기 이해|Hörverstehen',dialogue:'Guided conversation|가이드 회화|Geführte Gespräche',kana:'Kana practice|가나 연습|Kana üben'};
+const labels:Record<Studio,string>={'listening-depth':'Listening depth|심화 듣기|Vertieftes Hörverstehen',checkpoint:'Proficiency checkpoints|과정별 실력 점검|Kompetenz-Checkpoints',transfer:'Grammar transfer|문법 전이 연습|Grammatiktransfer',journey:'Integrated journeys|통합 상황 연습|Integrierte Situationen','active-kanji':'Active kanji|한자 능동 연습|Aktives Kanji-Training',listenrespond:'Listen & Respond|듣고 응답하기|Hören & Antworten',spontaneous:'Spontaneous conversation|즉흥 대화|Spontanes Gespräch',register:'Register & politeness|문체와 경어|Register & Höflichkeit',context:'Contextual vocabulary|문맥 어휘|Wortschatz im Kontext',writing:'Real-world writing|실전 작문|Alltagsschreiben',speaking:'Spoken responses|상황 발화|Mündliche Antworten',sound:'Sound contrasts|소리 대조|Lautkontraste',retell:'Read & Retell|읽고 다시 말하기|Lesen & Nacherzählen',listening:'Listening comprehension|듣기 이해|Hörverstehen',dialogue:'Guided conversation|가이드 회화|Geführte Gespräche',kana:'Kana practice|가나 연습|Kana üben'};
 const local=(x:{en:string;ko:string;de:string})=>[x.en,x.ko,x.de].join('|');
 const grammarById=new Map(index.grammar.map(g=>[g.id,g]));
 const readingById=new Map(index.reading.map(r=>[r.id,r]));
-const pathwayWeight:Record<string,Partial<Record<Studio,number>>>={balanced:{},conversation:{journey:7,transfer:5,spontaneous:9,listenrespond:8,speaking:8,dialogue:7,register:7,writing:4,listening:4},reading:{retell:8,context:5,'active-kanji':5,writing:3},exam:{checkpoint:10,transfer:8,journey:4,context:6,'active-kanji':5,retell:5,listening:5,writing:2},travel:{journey:8,spontaneous:8,dialogue:8,listenrespond:7,speaking:7,register:6,listening:6,context:5}};
+const pathwayWeight:Record<string,Partial<Record<Studio,number>>>={balanced:{},conversation:{'listening-depth':7,journey:7,transfer:5,spontaneous:9,listenrespond:8,speaking:8,dialogue:7,register:7,writing:4,listening:4},reading:{retell:8,context:5,'active-kanji':5,writing:3},exam:{'listening-depth':7,checkpoint:10,transfer:8,journey:4,context:6,'active-kanji':5,retell:5,listening:5,writing:2},travel:{journey:8,spontaneous:8,dialogue:8,listenrespond:7,speaking:7,register:6,listening:6,context:5}};
 const stamp=(s?:string)=>{if(!s)return '';const d=new Date(s.length===10?s+'T12:00:00':s);return Number.isFinite(d.getTime())?dateKey(d):'';};
 export function practiceRecommendations(t:LearnerStateSnapshot,k:FullLearnerSnapshot,b:PersistedAppState,audio:boolean,now=new Date(),goals:StudyGoals={days:5,areas:5}){
  const today=dateKey(now),day=(d?:string)=>stamp(d),valid=(s?:string)=>!!day(s)&&day(s)<=today;
@@ -60,6 +61,7 @@ export function practiceRecommendations(t:LearnerStateSnapshot,k:FullLearnerSnap
  }
  if(audio)add('sound','sentences',focus.sentenceCourse,CONTRASTS.map(i=>({id:i.id,title:i.words.map(w=>w.text).join(' ↔ '),href:B+'practice&tab=speaking&level='+focus.sentenceCourse+'&speakingItem='+i.id,last:latest(i.id,'speaking_rehearsal')})));
  add('retell','reading',focus.readingCourse,retell.filter(i=>readingById.get(i.passageId)?.level===focus.readingCourse).map(i=>({id:i.id,title:readingById.get(i.passageId)!.title,href:B+'reading&retell=1&recall='+i.id,last:latest(i.id,'reading_production')})),resume('active-retell'));
+ if(audio)add('listening-depth','listening',focus.readingCourse,depthBank.filter(s=>s.level===focus.readingCourse).map(s=>{const done=depthCompletion(history,s);return {id:s.id,title:local(s.title),href:B+'reading&lab=1&depth=1&depthItem='+s.id,last:done?[...done.values()][0]?.completedAt:undefined}}));
  if(audio)add('listening','listening',focus.readingCourse,listening.filter(i=>i.level===focus.readingCourse).map(i=>({id:i.id,title:'title' in i&&i.title?local(i.title):local(i.question),href:B+'reading&lab=1&listen='+i.id,last:latest(i.id,'passage_listening')||b.listeningProgress?.[i.id]?.lastCompletedAt})));
  add('dialogue','sentences',focus.sentenceCourse,dialogues.filter(i=>i.scenario.level===focus.sentenceCourse).map(i=>({id:i.scenario.id,title:[i.scenario.titleEn,i.scenario.titleKo,i.de.titleDe??i.scenario.titleJa].join('|'),href:B+'practice&tab=application&journeys=1&dialogue='+i.scenario.id+'&level='+focus.sentenceCourse,last:history.filter(r=>r.format==='interactive_dialogue'&&r.itemId?.split(':')[0]===i.scenario.id).map(r=>r.completedAt).sort().at(-1)})),resume('active-dialogue'));
  if(focus.sentenceCourse.startsWith('A1')){

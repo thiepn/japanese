@@ -1,6 +1,7 @@
 import { ReturnToPlan } from "../../../Learning";
 import { normalizeListeningProgress } from '../utils/listeningProgress';
 import { ListeningLab } from './ListeningLab';
+import { ListeningDepthStudio } from './ListeningDepthStudio';
 import { ReadingRecallLab } from './ReadingRecallLab';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -690,6 +691,7 @@ export const ReadingAcademyView: React.FC<ReadingAcademyViewProps> = ({
     return set.size;
   }, [appState.completedDialogues, appState.readingAssessments]);
 
+  if(listeningRoute&&new URLSearchParams(location.search).get('depth')==='1')return <div className="jp-page space-y-4"><button type="button" className="r74-return" onClick={()=>window.japaneseNavigate('/?module=bunshou&section=reading&lab=1')}>{t3(lang,'Listening Lab','듣기 연습','Hörlabor')}</button><ListeningDepthStudio appState={appState} lang={lang} level={activeReadingCourse} onRecord={onRecordPracticeActivity}/><ReturnToPlan/></div>;
   if(listeningRoute)return <div className="jp-page space-y-4"><div className="flex flex-wrap items-center justify-between gap-3"><h1 className="text-2xl font-bold">{t3(lang,"Listening Lab","듣기 연습","Hörlabor")}</h1><button type="button" className="r74-return" onClick={()=>window.japaneseNavigate("/?module=bunshou&section=reading")}>{t3(lang,"Reading Academy","독해 아카데미","Leseakademie")}</button></div><ListeningLab lang={lang} level={activeReadingCourse} rate={appState.settings.audioSpeed} voice={appState.settings.preferredVoiceURI} progress={normalizeListeningProgress(appState.listeningProgress,appState.practiceHistory)} onRecord={onRecordPracticeActivity}/><ReturnToPlan/></div>;
   if(showRecallLab)return <ReadingRecallLab appState={appState} lang={lang} level={activeReadingCourse} onExit={()=>{
     const params=new URLSearchParams(location.search);

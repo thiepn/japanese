@@ -280,7 +280,8 @@ export interface PracticeActivityRecord {
     | 'mistake_recovery'
     | 'grammar_target_guided'
     | 'grammar_target_application'
-    | 'passage_listening';
+    | 'passage_listening'
+    | 'listening_depth';
   completedAt: string;
   level?: LevelId;
   unitId?: string;

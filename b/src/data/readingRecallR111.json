@@ -1,0 +1,1623 @@
+[
+  {
+    "id": "recall-a11-u01",
+    "passageId": "a11-u01",
+    "prompt": {
+      "en": "Introduce both neighbors and explain Miller’s job.",
+      "ko": "두 이웃을 소개하고 밀러 씨의 직업을 설명하세요.",
+      "de": "Stelle beide Nachbarn vor und nenne Millers Beruf."
+    },
+    "modelJa": "佐藤さんとミラーさんは朝、初めて会います。ミラーさんは学生ではありません。会社員です。",
+    "criteria": [
+      {
+        "en": "Both names",
+        "ko": "두 사람의 이름",
+        "de": "Beide Namen"
+      },
+      {
+        "en": "Time/greeting",
+        "ko": "시간과 인사",
+        "de": "Zeit und Begrüßung"
+      },
+      {
+        "en": "Office worker, not student",
+        "ko": "학생이 아닌 회사원",
+        "de": "Angestellter, kein Student"
+      }
+    ],
+    "questions": [
+      {
+        "id": "recall-a11-u01-q1",
+        "promptJa": "佐藤さんは何と言いますか。",
+        "prompt": {
+          "en": "Which paragraph introduces Sato?",
+          "ko": "사토 씨가 자신을 소개하는 문단은?",
+          "de": "Welcher Absatz stellt Sato vor?"
+        },
+        "evidence": [
+          0
+        ],
+        "answer": {
+          "en": "Sato says his name in the morning greeting.",
+          "ko": "사토 씨는 아침 인사에서 이름을 말합니다.",
+          "de": "Sato nennt seinen Namen bei der Morgenbegrüßung."
+        }
+      },
+      {
+        "id": "recall-a11-u01-q2",
+        "promptJa": "ミラーさんは学生ですか。",
+        "prompt": {
+          "en": "Is Miller a student?",
+          "ko": "밀러 씨는 학생인가요?",
+          "de": "Ist Miller Student?"
+        },
+        "evidence": [
+          3
+        ],
+        "answer": {
+          "en": "No, he is an office worker.",
+          "ko": "아니요, 회사원입니다.",
+          "de": "Nein, er ist Angestellter."
+        }
+      },
+      {
+        "id": "recall-a11-u01-q3",
+        "promptJa": "二人の名前は何ですか。",
+        "prompt": {
+          "en": "Find both names.",
+          "ko": "두 사람의 이름을 찾으세요.",
+          "de": "Finde beide Namen."
+        },
+        "evidence": [
+          0,
+          1
+        ],
+        "answer": {
+          "en": "Sato and Miller.",
+          "ko": "사토와 밀러입니다.",
+          "de": "Sato und Miller."
+        }
+      }
+    ]
+  },
+  {
+    "id": "recall-a11-u06",
+    "passageId": "a11-u06",
+    "prompt": {
+      "en": "Describe what this person eats, drinks and does in the morning.",
+      "ko": "이 사람이 아침에 먹고 마시는 것과 하는 일을 설명하세요.",
+      "de": "Beschreibe, was die Person morgens isst, trinkt und tut."
+    },
+    "modelJa": "毎朝、パンと卵を食べて、コーヒーを飲みます。新聞は読みません。音楽を聞きます。",
+    "criteria": [
+      {
+        "en": "Bread and eggs",
+        "ko": "빵과 달걀",
+        "de": "Brot und Eier"
+      },
+      {
+        "en": "Coffee",
+        "ko": "커피",
+        "de": "Kaffee"
+      },
+      {
+        "en": "Music, no newspaper",
+        "ko": "신문 대신 음악",
+        "de": "Musik, keine Zeitung"
+      }
+    ],
+    "questions": [
+      {
+        "id": "recall-a11-u06-q1",
+        "promptJa": "何を飲みますか。",
+        "prompt": {
+          "en": "What do they drink?",
+          "ko": "무엇을 마시나요?",
+          "de": "Was trinkt die Person?"
+        },
+        "evidence": [
+          1
+        ],
+        "answer": {
+          "en": "Coffee.",
+          "ko": "커피입니다.",
+          "de": "Kaffee."
+        }
+      },
+      {
+        "id": "recall-a11-u06-q2",
+        "promptJa": "新聞を読みますか。",
+        "prompt": {
+          "en": "Do they read the newspaper?",
+          "ko": "신문을 읽나요?",
+          "de": "Liest die Person Zeitung?"
+        },
+        "evidence": [
+          3
+        ],
+        "answer": {
+          "en": "No, they listen to music.",
+          "ko": "아니요, 음악을 듣습니다.",
+          "de": "Nein, sie hört Musik."
+        }
+      },
+      {
+        "id": "recall-a11-u06-q3",
+        "promptJa": "朝ご飯と朝の活動は何ですか。",
+        "prompt": {
+          "en": "Find breakfast and the morning activity.",
+          "ko": "아침 식사와 활동의 근거를 찾으세요.",
+          "de": "Finde Frühstück und Morgenaktivität."
+        },
+        "evidence": [
+          1,
+          3
+        ],
+        "answer": {
+          "en": "Bread, eggs and coffee; listening to music.",
+          "ko": "빵, 달걀, 커피와 음악 듣기입니다.",
+          "de": "Brot, Eier, Kaffee und Musikhören."
+        }
+      }
+    ]
+  },
+  {
+    "id": "recall-a12-u03",
+    "passageId": "a12-u03",
+    "prompt": {
+      "en": "Retell the morning in chronological order.",
+      "ko": "아침 일과를 순서대로 다시 말하세요.",
+      "de": "Erzähle den Morgen in zeitlicher Reihenfolge nach."
+    },
+    "modelJa": "毎朝六時に起きて、公園を散歩します。それからシャワーを浴びて、朝ご飯を食べます。八時に家を出ます。",
+    "criteria": [
+      {
+        "en": "6 a.m. and walk",
+        "ko": "6시와 산책",
+        "de": "6 Uhr und Spaziergang"
+      },
+      {
+        "en": "Shower and breakfast",
+        "ko": "샤워와 아침 식사",
+        "de": "Dusche und Frühstück"
+      },
+      {
+        "en": "Leaves at 8",
+        "ko": "8시에 출발",
+        "de": "Verlässt um 8 das Haus"
+      }
+    ],
+    "questions": [
+      {
+        "id": "recall-a12-u03-q1",
+        "promptJa": "何時に起きますか。",
+        "prompt": {
+          "en": "When do they wake up?",
+          "ko": "몇 시에 일어나나요?",
+          "de": "Wann steht die Person auf?"
+        },
+        "evidence": [
+          1
+        ],
+        "answer": {
+          "en": "At six.",
+          "ko": "6시입니다.",
+          "de": "Um sechs."
+        }
+      },
+      {
+        "id": "recall-a12-u03-q2",
+        "promptJa": "朝ご飯の前に何をしますか。",
+        "prompt": {
+          "en": "What happens immediately before breakfast?",
+          "ko": "아침 식사 바로 전에 무엇을 하나요?",
+          "de": "Was passiert unmittelbar vor dem Frühstück?"
+        },
+        "evidence": [
+          3
+        ],
+        "answer": {
+          "en": "They take a shower.",
+          "ko": "샤워를 합니다.",
+          "de": "Sie duscht."
+        }
+      },
+      {
+        "id": "recall-a12-u03-q3",
+        "promptJa": "起きてから家を出るまでの流れは？",
+        "prompt": {
+          "en": "Which paragraphs give the full routine?",
+          "ko": "전체 일과가 있는 문단은?",
+          "de": "Welche Absätze ergeben den gesamten Ablauf?"
+        },
+        "evidence": [
+          1,
+          3
+        ],
+        "answer": {
+          "en": "Wake, walk, shower, eat, leave.",
+          "ko": "기상, 산책, 샤워, 식사, 출발입니다.",
+          "de": "Aufstehen, spazieren, duschen, essen, losgehen."
+        }
+      }
+    ]
+  },
+  {
+    "id": "recall-read-a12-ex04",
+    "passageId": "read-a12-ex04",
+    "prompt": {
+      "en": "Explain why the speaker had no umbrella and how the problem was solved.",
+      "ko": "우산이 없었던 이유와 해결 과정을 이야기하세요.",
+      "de": "Erkläre, warum die Person keinen Schirm hatte und wie das Problem gelöst wurde."
+    },
+    "modelJa": "朝はいい天気だったので、傘を持っていきませんでした。夕方、駅を出ると雨が降っていました。コンビニは遠かったですが、佐藤さんが傘を貸してくれました。",
+    "criteria": [
+      {
+        "en": "Fine morning, no umbrella",
+        "ko": "맑은 아침과 우산 없음",
+        "de": "Schöner Morgen, kein Schirm"
+      },
+      {
+        "en": "Rain and distant shop",
+        "ko": "비와 먼 편의점",
+        "de": "Regen und entfernter Laden"
+      },
+      {
+        "en": "Neighbor lent umbrella",
+        "ko": "이웃이 우산을 빌려줌",
+        "de": "Nachbar lieh einen Schirm"
+      }
+    ],
+    "questions": [
+      {
+        "id": "recall-read-a12-ex04-q1",
+        "promptJa": "どうして傘を持っていきませんでしたか。",
+        "prompt": {
+          "en": "Why no umbrella?",
+          "ko": "왜 우산을 가져가지 않았나요?",
+          "de": "Warum kein Schirm?"
+        },
+        "evidence": [
+          0
+        ],
+        "answer": {
+          "en": "The morning weather was fine.",
+          "ko": "아침 날씨가 좋았습니다.",
+          "de": "Morgens war das Wetter schön."
+        }
+      },
+      {
+        "id": "recall-read-a12-ex04-q2",
+        "promptJa": "すぐ傘を買いに行きにくかったのはなぜですか。",
+        "prompt": {
+          "en": "Why was buying an umbrella inconvenient?",
+          "ko": "우산을 사기 어려웠던 이유는?",
+          "de": "Warum war der Kauf eines Schirms umständlich?"
+        },
+        "evidence": [
+          2
+        ],
+        "answer": {
+          "en": "The convenience store was far away.",
+          "ko": "편의점이 멀었습니다.",
+          "de": "Der Laden war weit entfernt."
+        }
+      },
+      {
+        "id": "recall-read-a12-ex04-q3",
+        "promptJa": "どんな問題があり、誰が助けましたか。",
+        "prompt": {
+          "en": "Find the problem outside the station and the help received.",
+          "ko": "역 밖의 문제와 도움을 찾으세요.",
+          "de": "Finde das Problem vor dem Bahnhof und die Hilfe."
+        },
+        "evidence": [
+          1,
+          3
+        ],
+        "answer": {
+          "en": "It was raining; Sato lent an umbrella.",
+          "ko": "비가 내렸고 사토 씨가 우산을 빌려줬습니다.",
+          "de": "Es regnete; Sato lieh einen Schirm."
+        }
+      }
+    ]
+  },
+  {
+    "id": "recall-read-a21-ex02",
+    "passageId": "read-a21-ex02",
+    "prompt": {
+      "en": "Explain how to use a public hot spring to a first-time visitor.",
+      "ko": "처음 온 손님에게 온천 이용법을 설명하세요.",
+      "de": "Erkläre einem Erstbesucher die Regeln eines öffentlichen Onsen."
+    },
+    "modelJa": "湯船に入る前に体を洗います。タオルはお湯に入れてはいけません。シャンプーとせっけんは用意してあります。脱衣所に戻る前に体をよく拭きます。",
+    "criteria": [
+      {
+        "en": "Wash first",
+        "ko": "먼저 몸 씻기",
+        "de": "Zuerst waschen"
+      },
+      {
+        "en": "Towel rule and amenities",
+        "ko": "수건 규칙과 비품",
+        "de": "Handtuchregel und Ausstattung"
+      },
+      {
+        "en": "Dry before changing room",
+        "ko": "탈의실 전 물기 제거",
+        "de": "Vor Umkleide abtrocknen"
+      }
+    ],
+    "questions": [
+      {
+        "id": "recall-read-a21-ex02-q1",
+        "promptJa": "湯船の前に何をしますか。",
+        "prompt": {
+          "en": "What must you do before entering the bath?",
+          "ko": "탕에 들어가기 전에 무엇을 해야 하나요?",
+          "de": "Was ist vor dem Bad zu tun?"
+        },
+        "evidence": [
+          0
+        ],
+        "answer": {
+          "en": "Wash your body.",
+          "ko": "몸을 깨끗이 씻습니다.",
+          "de": "Den Körper waschen."
+        }
+      },
+      {
+        "id": "recall-read-a21-ex02-q2",
+        "promptJa": "タオルとシャンプーについて何が分かりますか。",
+        "prompt": {
+          "en": "Find the rules for towels and shampoo.",
+          "ko": "수건과 샴푸에 관한 규칙을 찾으세요.",
+          "de": "Finde die Regeln für Handtuch und Shampoo."
+        },
+        "evidence": [
+          1,
+          2
+        ],
+        "answer": {
+          "en": "Keep the towel out of the water; shampoo and soap are provided.",
+          "ko": "수건을 물에 넣지 않고 샴푸와 비누는 준비되어 있습니다.",
+          "de": "Handtuch nicht ins Wasser; Shampoo und Seife sind vorhanden."
+        }
+      },
+      {
+        "id": "recall-read-a21-ex02-q3",
+        "promptJa": "脱衣所に戻る前に何をしますか。",
+        "prompt": {
+          "en": "What is the final step?",
+          "ko": "마지막 절차는 무엇인가요?",
+          "de": "Was ist der letzte Schritt?"
+        },
+        "evidence": [
+          3
+        ],
+        "answer": {
+          "en": "Wipe off water first.",
+          "ko": "먼저 물기를 닦습니다.",
+          "de": "Zuerst abtrocknen."
+        }
+      }
+    ]
+  },
+  {
+    "id": "recall-read-a21-ex07",
+    "passageId": "read-a21-ex07",
+    "prompt": {
+      "en": "Tell the group why the hike should be moved and what to do next.",
+      "ko": "등산 일정을 바꾸는 이유와 다음 행동을 모임에 설명하세요.",
+      "de": "Erkläre der Gruppe, warum die Wanderung verschoben wird und was nun folgt."
+    },
+    "modelJa": "日曜日は雨の予報で、山を登るのは危ないです。来週の土曜日に変更する提案があり、相手も賛成です。みんなに連絡しておきましょう。",
+    "criteria": [
+      {
+        "en": "Rain and safety",
+        "ko": "비와 안전",
+        "de": "Regen und Sicherheit"
+      },
+      {
+        "en": "Next Saturday",
+        "ko": "다음 주 토요일",
+        "de": "Nächster Samstag"
+      },
+      {
+        "en": "Offer to notify everyone",
+        "ko": "모두에게 연락 제안",
+        "de": "Angebot, alle zu informieren"
+      }
+    ],
+    "questions": [
+      {
+        "id": "recall-read-a21-ex07-q1",
+        "promptJa": "予報はどう変わりましたか。",
+        "prompt": {
+          "en": "What changed in the forecast?",
+          "ko": "예보가 어떻게 바뀌었나요?",
+          "de": "Wie änderte sich die Vorhersage?"
+        },
+        "evidence": [
+          0
+        ],
+        "answer": {
+          "en": "Sunday now looks rainy.",
+          "ko": "일요일에 비가 올 예정입니다.",
+          "de": "Für Sonntag ist Regen angekündigt."
+        }
+      },
+      {
+        "id": "recall-read-a21-ex07-q2",
+        "promptJa": "雨の日の登山についてどう考えていますか。",
+        "prompt": {
+          "en": "What concern motivates the change?",
+          "ko": "변경의 이유가 되는 우려는?",
+          "de": "Welche Sorge begründet die Änderung?"
+        },
+        "evidence": [
+          1
+        ],
+        "answer": {
+          "en": "Hiking in rain may be dangerous.",
+          "ko": "비 오는 날 산행은 위험할 수 있습니다.",
+          "de": "Wandern im Regen kann gefährlich sein."
+        }
+      },
+      {
+        "id": "recall-read-a21-ex07-q3",
+        "promptJa": "新しい日程は決まりましたか。次は何をしますか。",
+        "prompt": {
+          "en": "Find the proposal and its acceptance with the next action.",
+          "ko": "제안과 동의 및 다음 행동을 찾으세요.",
+          "de": "Finde Vorschlag, Zustimmung und nächsten Schritt."
+        },
+        "evidence": [
+          2,
+          3
+        ],
+        "answer": {
+          "en": "Next Saturday works; they propose contacting the group.",
+          "ko": "다음 주 토요일로 하고 모임에 연락하자고 합니다.",
+          "de": "Nächster Samstag passt; die Gruppe soll informiert werden."
+        }
+      }
+    ]
+  },
+  {
+    "id": "recall-read-a22-ex05",
+    "passageId": "read-a22-ex05",
+    "prompt": {
+      "en": "Relay what is confirmed about the museum and what is only the speaker’s assumption.",
+      "ko": "박물관에 관해 확인된 사실과 화자의 추측을 구분해 전달하세요.",
+      "de": "Gib bestätigte Museumsinformationen und die bloße Annahme getrennt wieder."
+    },
+    "modelJa": "今日は祝日ですが、美術館は開いていて明日は休みだそうです。チケットは千円です。予約なしでも大丈夫だと思うそうなので、すぐ出発することにしました。",
+    "criteria": [
+      {
+        "en": "Website: open today, closed tomorrow",
+        "ko": "홈페이지: 오늘 개관, 내일 휴관",
+        "de": "Website: heute offen, morgen geschlossen"
+      },
+      {
+        "en": "1,000 yen",
+        "ko": "천 엔",
+        "de": "1.000 Yen"
+      },
+      {
+        "en": "Reservation not confirmed",
+        "ko": "예약 여부는 추측",
+        "de": "Reservierung nicht bestätigt"
+      }
+    ],
+    "questions": [
+      {
+        "id": "recall-read-a22-ex05-q1",
+        "promptJa": "開館日はどこで確認しましたか。",
+        "prompt": {
+          "en": "What source confirms the opening days?",
+          "ko": "개관일은 어디서 확인했나요?",
+          "de": "Welche Quelle bestätigt die Öffnungstage?"
+        },
+        "evidence": [
+          1
+        ],
+        "answer": {
+          "en": "The museum website.",
+          "ko": "미술관 홈페이지입니다.",
+          "de": "Die Museumswebsite."
+        }
+      },
+      {
+        "id": "recall-read-a22-ex05-q2",
+        "promptJa": "予約は必要ないと断言できますか。",
+        "prompt": {
+          "en": "Is no reservation definitely confirmed?",
+          "ko": "예약이 불필요하다고 확신할 수 있나요?",
+          "de": "Ist sicher bestätigt, dass keine Reservierung nötig ist?"
+        },
+        "evidence": [
+          3
+        ],
+        "answer": {
+          "en": "No; the speaker says they think it is fine.",
+          "ko": "아니요, 괜찮을 것이라고 생각한다고 합니다.",
+          "de": "Nein; die Person sagt, sie denke, es gehe ohne."
+        }
+      },
+      {
+        "id": "recall-read-a22-ex05-q3",
+        "promptJa": "開館日と料金を伝えるにはどの文段が必要ですか。",
+        "prompt": {
+          "en": "Find the paragraphs for opening days and price.",
+          "ko": "개관일과 요금의 문단을 찾으세요.",
+          "de": "Finde Öffnungstage und Preis."
+        },
+        "evidence": [
+          1,
+          3
+        ],
+        "answer": {
+          "en": "Open today, closed tomorrow; 1,000 yen.",
+          "ko": "오늘 개관, 내일 휴관, 천 엔입니다.",
+          "de": "Heute offen, morgen geschlossen; 1.000 Yen."
+        }
+      }
+    ]
+  },
+  {
+    "id": "recall-read-a22-b24-10",
+    "passageId": "read-a22-b24-10",
+    "prompt": {
+      "en": "Summarize the plan, fallback and clothing advice for the mountain trip.",
+      "ko": "산행 계획, 대안, 옷차림 조언을 요약하세요.",
+      "de": "Fasse Zeitplan, Alternative und Kleidungstipp für die Bergtour zusammen."
+    },
+    "modelJa": "最終ケーブルカーは五時十五分で、乗り遅れたら舗装された道を四十分ほど歩いて下ります。四時半ごろには乗り場へ戻る予定です。風が冷たいので薄い上着も持って行きます。",
+    "criteria": [
+      {
+        "en": "Last cable car and fallback",
+        "ko": "막차와 대안",
+        "de": "Letzte Seilbahn und Alternative"
+      },
+      {
+        "en": "Return at 4:30",
+        "ko": "4시 반 복귀",
+        "de": "Rückkehr um 4:30"
+      },
+      {
+        "en": "Light jacket",
+        "ko": "얇은 겉옷",
+        "de": "Leichte Jacke"
+      }
+    ],
+    "questions": [
+      {
+        "id": "recall-read-a22-b24-10-q1",
+        "promptJa": "最終便に乗り遅れたらどうなりますか。",
+        "prompt": {
+          "en": "What if they miss the last cable car?",
+          "ko": "마지막 케이블카를 놓치면?",
+          "de": "Was passiert bei verpasster letzter Seilbahn?"
+        },
+        "evidence": [
+          1
+        ],
+        "answer": {
+          "en": "Walk down the paved path for about forty minutes.",
+          "ko": "포장길로 약 40분 걸어 내려갑니다.",
+          "de": "Etwa vierzig Minuten auf dem befestigten Weg hinab."
+        }
+      },
+      {
+        "id": "recall-read-a22-b24-10-q2",
+        "promptJa": "何時ごろ乗り場に戻る予定ですか。",
+        "prompt": {
+          "en": "When do they plan to return?",
+          "ko": "몇 시쯤 돌아올 계획인가요?",
+          "de": "Wann wollen sie zurück sein?"
+        },
+        "evidence": [
+          2
+        ],
+        "answer": {
+          "en": "Around 4:30.",
+          "ko": "4시 반쯤입니다.",
+          "de": "Gegen 4:30 Uhr."
+        }
+      },
+      {
+        "id": "recall-read-a22-b24-10-q3",
+        "promptJa": "日が暮れる時間と風を考えて、どんな備えが必要ですか。",
+        "prompt": {
+          "en": "Find the time and clothing precautions.",
+          "ko": "시간과 옷차림 주의사항을 찾으세요.",
+          "de": "Finde zeitliche Vorsicht und Kleidungstipp."
+        },
+        "evidence": [
+          2,
+          3
+        ],
+        "answer": {
+          "en": "Return early before dark and take a light jacket.",
+          "ko": "어두워지기 전에 복귀하고 얇은 겉옷을 챙깁니다.",
+          "de": "Vor Einbruch der Dunkelheit zurückkehren und leichte Jacke mitnehmen."
+        }
+      }
+    ]
+  },
+  {
+    "id": "recall-read-b11-ex05",
+    "passageId": "read-b11-ex05",
+    "prompt": {
+      "en": "Retell the internship experience, linking the difficult preparation to the outcome.",
+      "ko": "인턴 경험에서 어려운 준비와 결과를 연결해 말하세요.",
+      "de": "Erzähle das Praktikum nach und verknüpfe schwierige Vorbereitung mit dem Ergebnis."
+    },
+    "modelJa": "夏のインターンで企画会議に参加しました。先輩に資料の数字を何度も確認させられて大変でしたが、そのおかげで本番は自信を持って説明できました。分かりやすいと褒められ、仕事の面白さを感じました。",
+    "criteria": [
+      {
+        "en": "Repeated number checks",
+        "ko": "반복된 수치 확인",
+        "de": "Wiederholte Zahlenprüfung"
+      },
+      {
+        "en": "Confidence due to preparation",
+        "ko": "준비로 인한 자신감",
+        "de": "Selbstvertrauen dank Vorbereitung"
+      },
+      {
+        "en": "Praise and changed attitude",
+        "ko": "칭찬과 태도 변화",
+        "de": "Lob und veränderte Einstellung"
+      }
+    ],
+    "questions": [
+      {
+        "id": "recall-read-b11-ex05-q1",
+        "promptJa": "資料作りの何が大変でしたか。",
+        "prompt": {
+          "en": "What made preparation difficult?",
+          "ko": "자료 준비에서 무엇이 힘들었나요?",
+          "de": "Was machte die Vorbereitung schwierig?"
+        },
+        "evidence": [
+          1
+        ],
+        "answer": {
+          "en": "The senior made the intern verify figures repeatedly.",
+          "ko": "선배가 수치를 여러 번 확인하게 했습니다.",
+          "de": "Der Senior ließ die Zahlen wiederholt prüfen."
+        }
+      },
+      {
+        "id": "recall-read-b11-ex05-q2",
+        "promptJa": "本番で自信を持てたのはなぜですか。",
+        "prompt": {
+          "en": "Find both the cause and its effect.",
+          "ko": "원인과 결과를 함께 찾으세요.",
+          "de": "Finde Ursache und Wirkung."
+        },
+        "evidence": [
+          1,
+          2
+        ],
+        "answer": {
+          "en": "Repeated checking prepared the intern for a confident explanation.",
+          "ko": "반복 확인 덕분에 자신 있게 설명했습니다.",
+          "de": "Wiederholte Prüfung ermöglichte sicheres Erklären."
+        }
+      },
+      {
+        "id": "recall-read-b11-ex05-q3",
+        "promptJa": "最後に何を実感しましたか。",
+        "prompt": {
+          "en": "What changed in the intern’s view of work?",
+          "ko": "인턴의 일에 대한 생각은 어떻게 바뀌었나요?",
+          "de": "Was änderte sich in der Sicht auf die Arbeit?"
+        },
+        "evidence": [
+          3
+        ],
+        "answer": {
+          "en": "The praise made the work feel rewarding.",
+          "ko": "칭찬을 받고 일의 재미를 느꼈습니다.",
+          "de": "Das Lob ließ die Arbeit erfüllend erscheinen."
+        }
+      }
+    ]
+  },
+  {
+    "id": "recall-read-b11-b24-15",
+    "passageId": "read-b11-b24-15",
+    "prompt": {
+      "en": "Explain the misunderstanding and how it was resolved.",
+      "ko": "오해가 생긴 이유와 해결 과정을 설명하세요.",
+      "de": "Erkläre das Missverständnis und seine Aufklärung."
+    },
+    "modelJa": "コーヒー豆が今日届くはずだと思っていました。宅配ボックスは空でしたが、注文確認メールでは配達日が明日になっていました。紛失ではなく、勘違いだと分かりました。",
+    "criteria": [
+      {
+        "en": "Expected delivery today",
+        "ko": "오늘 배송 예상",
+        "de": "Heute erwartete Lieferung"
+      },
+      {
+        "en": "Empty locker and confirmation email",
+        "ko": "빈 보관함과 확인 메일",
+        "de": "Leeres Fach und Bestätigungsmail"
+      },
+      {
+        "en": "Tomorrow, not lost",
+        "ko": "분실 아닌 내일 배송",
+        "de": "Morgen, nicht verloren"
+      }
+    ],
+    "questions": [
+      {
+        "id": "recall-read-b11-b24-15-q1",
+        "promptJa": "最初は何を心配していましたか。",
+        "prompt": {
+          "en": "What seemed wrong at first?",
+          "ko": "처음 무엇이 문제로 보였나요?",
+          "de": "Was schien zunächst nicht zu stimmen?"
+        },
+        "evidence": [
+          0
+        ],
+        "answer": {
+          "en": "Coffee beans expected this morning had not arrived.",
+          "ko": "오늘 아침 올 콩이 아직 도착하지 않았습니다.",
+          "de": "Die morgens erwarteten Kaffeebohnen waren nicht da."
+        }
+      },
+      {
+        "id": "recall-read-b11-b24-15-q2",
+        "promptJa": "宅配ボックスとメールには何が分かりましたか。",
+        "prompt": {
+          "en": "Which paragraph disproves the assumed delivery date?",
+          "ko": "예상 배송일을 반박하는 문단은?",
+          "de": "Welcher Absatz widerlegt das erwartete Lieferdatum?"
+        },
+        "evidence": [
+          2
+        ],
+        "answer": {
+          "en": "The locker was empty, and the email says tomorrow.",
+          "ko": "보관함은 비었고 메일에는 내일로 되어 있었습니다.",
+          "de": "Das Fach war leer, die Mail nennt morgen."
+        }
+      },
+      {
+        "id": "recall-read-b11-b24-15-q3",
+        "promptJa": "なぜ安心したのですか。",
+        "prompt": {
+          "en": "Find the corrected date and the conclusion.",
+          "ko": "수정된 날짜와 결론을 찾으세요.",
+          "de": "Finde das korrigierte Datum und den Schluss."
+        },
+        "evidence": [
+          2,
+          3
+        ],
+        "answer": {
+          "en": "The parcel was not lost; they had mixed up the date.",
+          "ko": "분실이 아니라 날짜를 착각했습니다.",
+          "de": "Das Paket war nicht verloren; sie hatten das Datum verwechselt."
+        }
+      }
+    ]
+  },
+  {
+    "id": "recall-read-b12-ex04",
+    "passageId": "read-b12-ex04",
+    "prompt": {
+      "en": "Summarize the benefit, two kinds of risk and the author’s recommendation.",
+      "ko": "장점, 두 가지 위험, 필자의 권고를 요약하세요.",
+      "de": "Fasse Vorteil, zwei Risiken und Empfehlung zusammen."
+    },
+    "modelJa": "キャッシュレスは会計がスムーズで小銭が不要ですが、使いすぎに気づきにくく、停電や通信障害で使えないこともあります。普段は便利に使いながら少額の現金を備えるのが賢明です。",
+    "criteria": [
+      {
+        "en": "Convenience and overspending",
+        "ko": "편리함과 과소비",
+        "de": "Komfort und Mehrausgaben"
+      },
+      {
+        "en": "Outage risk",
+        "ko": "장애 위험",
+        "de": "Ausfallrisiko"
+      },
+      {
+        "en": "Keep small cash reserve",
+        "ko": "소액 현금 비축",
+        "de": "Kleine Bargeldreserve"
+      }
+    ],
+    "questions": [
+      {
+        "id": "recall-read-b12-ex04-q1",
+        "promptJa": "会計上の利点と支出上の課題は何ですか。",
+        "prompt": {
+          "en": "Which paragraph presents the convenience–spending trade-off?",
+          "ko": "편리함과 소비의 상충점을 제시하는 문단은?",
+          "de": "Welcher Absatz nennt Komfort und Ausgabenrisiko?"
+        },
+        "evidence": [
+          1
+        ],
+        "answer": {
+          "en": "Fast checkout and no coins, but overspending is less noticeable.",
+          "ko": "빠른 결제와 동전 불필요, 그러나 과소비를 알아차리기 어렵습니다.",
+          "de": "Schnelles Bezahlen ohne Münzen, aber Mehrausgaben fallen weniger auf."
+        }
+      },
+      {
+        "id": "recall-read-b12-ex04-q2",
+        "promptJa": "非常時に使えなくなる理由は何ですか。",
+        "prompt": {
+          "en": "Which paragraph identifies failure conditions?",
+          "ko": "이용 불가 조건을 제시한 문단은?",
+          "de": "Welcher Absatz nennt Ausfallbedingungen?"
+        },
+        "evidence": [
+          2
+        ],
+        "answer": {
+          "en": "Power outages or network failures.",
+          "ko": "정전이나 통신 장애입니다.",
+          "de": "Strom- oder Netzausfall."
+        }
+      },
+      {
+        "id": "recall-read-b12-ex04-q3",
+        "promptJa": "少額の現金を備える提案の直接の根拠は？",
+        "prompt": {
+          "en": "Find the outage risk and the recommendation it supports.",
+          "ko": "장애 위험과 그에 따른 권고를 찾으세요.",
+          "de": "Finde Ausfallrisiko und daraus folgende Empfehlung."
+        },
+        "evidence": [
+          2,
+          3
+        ],
+        "answer": {
+          "en": "Cashless may fail in outages, so keep some cash.",
+          "ko": "장애 시 결제 불가 가능성이 있으므로 현금을 조금 갖춥니다.",
+          "de": "Bargeldloses Bezahlen kann ausfallen, daher etwas Bargeld bereithalten."
+        }
+      }
+    ]
+  },
+  {
+    "id": "recall-read-b12-b24-16",
+    "passageId": "read-b12-b24-16",
+    "prompt": {
+      "en": "Explain the archive’s policy to a visitor, including its purpose and alternatives.",
+      "ko": "방문객에게 자료실의 규칙, 목적, 대안을 설명하세요.",
+      "de": "Erkläre Besuchern Archivregeln, Zweck und Alternativen."
+    },
+    "modelJa": "江戸時代の古地図は紙が非常に繊細なので、原本は事前申請した研究・教育目的の方だけ閲覧できます。一般の来館者は高精細な複製やデジタル端末を使えます。原本閲覧には持ち込みと時間の制限があります。",
+    "criteria": [
+      {
+        "en": "Fragile originals and eligibility",
+        "ko": "취약한 원본과 열람 자격",
+        "de": "Empfindliche Originale und Berechtigung"
+      },
+      {
+        "en": "Accessible reproductions",
+        "ko": "복제 자료 이용",
+        "de": "Zugängliche Reproduktionen"
+      },
+      {
+        "en": "Preservation rules",
+        "ko": "보존 규칙",
+        "de": "Erhaltungsregeln"
+      }
+    ],
+    "questions": [
+      {
+        "id": "recall-read-b12-b24-16-q1",
+        "promptJa": "原本閲覧を制限する物理的な理由は？",
+        "prompt": {
+          "en": "Find the reason originals are restricted.",
+          "ko": "원본 제한의 물리적 이유를 찾으세요.",
+          "de": "Finde den physischen Grund der Beschränkung."
+        },
+        "evidence": [
+          0
+        ],
+        "answer": {
+          "en": "The paper may tear even when touched.",
+          "ko": "종이가 손끝에 닿기만 해도 찢어질 수 있습니다.",
+          "de": "Das Papier kann schon bei Berührung reißen."
+        }
+      },
+      {
+        "id": "recall-read-b12-b24-16-q2",
+        "promptJa": "研究者と一般客の閲覧方法はどう違いますか。",
+        "prompt": {
+          "en": "Find the contrasting access rules.",
+          "ko": "연구자와 일반 방문객의 열람 방법 차이를 찾으세요.",
+          "de": "Finde die unterschiedlichen Zugangsregeln."
+        },
+        "evidence": [
+          1,
+          2
+        ],
+        "answer": {
+          "en": "Pre-approved research/education visitors may view originals; others may use reproductions or terminals.",
+          "ko": "사전 신청 연구·교육자는 원본, 일반 방문객은 복제본·단말기를 이용합니다.",
+          "de": "Vorab zugelassene Forschungs-/Bildungsbesucher nutzen Originale; andere Kopien oder Terminals."
+        }
+      },
+      {
+        "id": "recall-read-b12-b24-16-q3",
+        "promptJa": "原本を扱う時の具体的な制限は？",
+        "prompt": {
+          "en": "What limits apply during original viewing?",
+          "ko": "원본 열람 시 어떤 제한이 있나요?",
+          "de": "Welche Grenzen gelten bei Originaleinsicht?"
+        },
+        "evidence": [
+          3
+        ],
+        "answer": {
+          "en": "Pencil and notebook only; about two hours per visit.",
+          "ko": "연필과 노트만, 한 번에 약 두 시간입니다.",
+          "de": "Nur Bleistift und Notizbuch; etwa zwei Stunden pro Sitzung."
+        }
+      }
+    ]
+  },
+  {
+    "id": "recall-read-b21-b24-10",
+    "passageId": "read-b21-b24-10",
+    "prompt": {
+      "en": "Explain why bilingual fluency is insufficient, then summarize what competent medical interpreting requires.",
+      "ko": "이중언어 유창성만으로 부족한 이유와 의료 통역의 요건을 설명하세요.",
+      "de": "Erkläre, warum Zweisprachigkeit nicht genügt und was gute medizinische Dolmetscher brauchen."
+    },
+    "modelJa": "二言語が流暢なだけでは医療通訳は務まりません。痛みや服薬履歴の誤訳は治療に影響し、不安な患者は話を整理しにくいことがあります。正確さと患者の理解を確認する間合いが重要で、養成と適正報酬の整備も必要です。",
+    "criteria": [
+      {
+        "en": "Risk of mistranslation",
+        "ko": "오역 위험",
+        "de": "Risiko von Fehlübersetzung"
+      },
+      {
+        "en": "Patient anxiety and pacing",
+        "ko": "환자 불안과 속도 조절",
+        "de": "Patientenangst und Gesprächsrhythmus"
+      },
+      {
+        "en": "Training and fair pay",
+        "ko": "양성과 적정 보수",
+        "de": "Ausbildung und faire Vergütung"
+      }
+    ],
+    "questions": [
+      {
+        "id": "recall-read-b21-b24-10-q1",
+        "promptJa": "訳語を誤ると何に影響しますか。",
+        "prompt": {
+          "en": "Find the clinical risk of one wrong term.",
+          "ko": "하나의 오역이 초래하는 임상 위험을 찾으세요.",
+          "de": "Finde das klinische Risiko eines falschen Begriffs."
+        },
+        "evidence": [
+          1
+        ],
+        "answer": {
+          "en": "It may affect treatment decisions.",
+          "ko": "치료 방침에 영향을 줄 수 있습니다.",
+          "de": "Er kann die Behandlungsentscheidung beeinflussen."
+        }
+      },
+      {
+        "id": "recall-read-b21-b24-10-q2",
+        "promptJa": "なぜ患者に合わせた間合いが必要ですか。",
+        "prompt": {
+          "en": "Find the patient difficulty and the interpreter response.",
+          "ko": "환자의 어려움과 통역자의 대응을 찾으세요.",
+          "de": "Finde Patientenschwierigkeit und Reaktion des Dolmetschers."
+        },
+        "evidence": [
+          2,
+          3
+        ],
+        "answer": {
+          "en": "Anxious patients may hesitate or speak out of order; interpreters check understanding.",
+          "ko": "불안한 환자가 말이 막히거나 순서를 혼동하므로 이해 여부를 확인합니다.",
+          "de": "Ängstliche Patienten stocken oder erzählen unsortiert; Dolmetscher prüfen das Verständnis."
+        }
+      },
+      {
+        "id": "recall-read-b21-b24-10-q3",
+        "promptJa": "社会全体にはどんな課題がありますか。",
+        "prompt": {
+          "en": "What systemic priority concludes the text?",
+          "ko": "글 끝에서 제시하는 사회적 과제는?",
+          "de": "Welche systemische Priorität nennt der Schluss?"
+        },
+        "evidence": [
+          4
+        ],
+        "answer": {
+          "en": "Training and fair compensation.",
+          "ko": "양성과 적정 보수입니다.",
+          "de": "Ausbildung und angemessene Bezahlung."
+        }
+      }
+    ]
+  },
+  {
+    "id": "recall-read-b21-b24-16",
+    "passageId": "read-b21-b24-16",
+    "prompt": {
+      "en": "Relay the negotiation as a neutral summary: both offers, the reasons for refusal and the agreement.",
+      "ko": "두 제안, 거절 이유, 합의를 중립적으로 전달하세요.",
+      "de": "Fasse beide Angebote, Ablehnungsgründe und Vereinbarung neutral zusammen."
+    },
+    "modelJa": "音楽祭側は特別協賛枠を提案し、半額の準協賛枠も提示しました。しかし広報予算は決まっており、他団体への助成を削れないため、今年は従来通りのプログラム広告で協力することになりました。来年度は早めに案内する予定です。",
+    "criteria": [
+      {
+        "en": "Both sponsorship offers",
+        "ko": "두 협찬 제안",
+        "de": "Beide Sponsoringangebote"
+      },
+      {
+        "en": "Budget and other grants",
+        "ko": "예산과 다른 단체 지원",
+        "de": "Budget und andere Fördermittel"
+      },
+      {
+        "en": "Usual advertising and next year",
+        "ko": "기존 광고와 내년 안내",
+        "de": "Bisherige Werbung und nächstes Jahr"
+      }
+    ],
+    "questions": [
+      {
+        "id": "recall-read-b21-b24-16-q1",
+        "promptJa": "特別協賛の利点は何ですか。",
+        "prompt": {
+          "en": "What does the initial offer provide?",
+          "ko": "첫 제안의 이점은?",
+          "de": "Was bietet das erste Angebot?"
+        },
+        "evidence": [
+          0
+        ],
+        "answer": {
+          "en": "A large panel at the venue entrance.",
+          "ko": "공연장 정면의 대형 패널입니다.",
+          "de": "Eine große Tafel am Veranstaltungsort-Eingang."
+        }
+      },
+      {
+        "id": "recall-read-b21-b24-16-q2",
+        "promptJa": "なぜ金額を下げても増額できないのですか。",
+        "prompt": {
+          "en": "Find both budget-related reasons.",
+          "ko": "두 가지 예산 관련 이유를 찾으세요.",
+          "de": "Finde beide budgetbezogenen Gründe."
+        },
+        "evidence": [
+          1,
+          3
+        ],
+        "answer": {
+          "en": "The budget is allocated and other local grants cannot be cut.",
+          "ko": "예산 배분이 끝났고 다른 지역 단체 지원을 줄일 수 없습니다.",
+          "de": "Das Budget ist verteilt; andere lokale Förderungen dürfen nicht gekürzt werden."
+        }
+      },
+      {
+        "id": "recall-read-b21-b24-16-q3",
+        "promptJa": "今年の合意と来年の方針は？",
+        "prompt": {
+          "en": "Find the acceptance and next-year commitment.",
+          "ko": "합의와 내년 방침을 찾으세요.",
+          "de": "Finde Zustimmung und Zusage für nächstes Jahr."
+        },
+        "evidence": [
+          4
+        ],
+        "answer": {
+          "en": "Usual support this year, earlier contact next year.",
+          "ko": "올해는 기존 방식, 내년은 일찍 안내합니다.",
+          "de": "Dieses Jahr wie bisher, nächstes Jahr früherer Kontakt."
+        }
+      }
+    ]
+  },
+  {
+    "id": "recall-read-b22-b24-11",
+    "passageId": "read-b22-b24-11",
+    "prompt": {
+      "en": "Summarize the shift in repair culture and distinguish the social argument from mere savings.",
+      "ko": "수리 문화의 변화와 단순 절약을 넘어서는 사회적 논지를 요약하세요.",
+      "de": "Fasse den Wandel der Reparaturkultur zusammen und unterscheide das soziale Argument vom Sparen."
+    },
+    "modelJa": "買い替えが当たり前になり、交換できない製品が増えて構造を知る機会も減っています。リペアカフェは修理を通じて物との関係を捉え直す場です。廃棄物を減らすためにも、修理しやすい設計を社会の基準とすべきだという主張です。",
+    "criteria": [
+      {
+        "en": "Replacement and sealed design",
+        "ko": "교체 소비와 일체형 설계",
+        "de": "Ersatzkauf und geschlossene Bauweise"
+      },
+      {
+        "en": "Repair café and changed relationship",
+        "ko": "수리 카페와 물건에 대한 관점",
+        "de": "Repair-Café und veränderte Beziehung"
+      },
+      {
+        "en": "Design responsibility",
+        "ko": "설계 책임",
+        "de": "Verantwortung im Design"
+      }
+    ],
+    "questions": [
+      {
+        "id": "recall-read-b22-b24-11-q1",
+        "promptJa": "道具の構造を知る機会が減るのはなぜですか。",
+        "prompt": {
+          "en": "What design trend reduces understanding?",
+          "ko": "어떤 설계 경향이 이해 기회를 줄이나요?",
+          "de": "Welcher Designtrend vermindert Verständnis?"
+        },
+        "evidence": [
+          1
+        ],
+        "answer": {
+          "en": "Single-piece products not intended for part replacement.",
+          "ko": "부품 교체를 전제하지 않는 일체형 제품입니다.",
+          "de": "Einteilige Produkte ohne vorgesehenen Teilewechsel."
+        }
+      },
+      {
+        "id": "recall-read-b22-b24-11-q2",
+        "promptJa": "リペアカフェの意義は節約だけですか。",
+        "prompt": {
+          "en": "Find the activity and the deeper shift it produces.",
+          "ko": "활동과 그에 따른 더 깊은 변화를 찾으세요.",
+          "de": "Finde die Aktivität und den tieferen Wandel."
+        },
+        "evidence": [
+          2,
+          3
+        ],
+        "answer": {
+          "en": "Repairing together shifts objects from disposables to long-term companions.",
+          "ko": "함께 고치며 물건을 소모품이 아닌 오래 돌볼 동반자로 봅니다.",
+          "de": "Gemeinsames Reparieren macht aus Wegwerfware langfristig gepflegte Begleiter."
+        }
+      },
+      {
+        "id": "recall-read-b22-b24-11-q3",
+        "promptJa": "筆者は製品設計に何を求めますか。",
+        "prompt": {
+          "en": "What obligation does the conclusion propose?",
+          "ko": "결론에서 제안하는 의무는?",
+          "de": "Welche Verpflichtung fordert der Schluss?"
+        },
+        "evidence": [
+          4
+        ],
+        "answer": {
+          "en": "Make repairability a design criterion to reduce waste.",
+          "ko": "폐기물 감소를 위해 수리 용이성을 설계 기준으로 삼는 것입니다.",
+          "de": "Reparierbarkeit als Designkriterium zur Abfallminderung."
+        }
+      }
+    ]
+  },
+  {
+    "id": "recall-read-b22-b24-24",
+    "passageId": "read-b22-b24-24",
+    "prompt": {
+      "en": "Give a concise incident briefing: duration, root causes, observed impact and prevention.",
+      "ko": "장애 시간, 원인, 확인된 영향, 방지책을 간단히 보고하세요.",
+      "de": "Gib ein kurzes Störungsbriefing: Dauer, Ursachen, beobachtete Folgen und Prävention."
+    },
+    "modelJa": "五月一日の予約開始直後、約二十五分間画面が遅延しました。同時接続が想定の三倍となり、在庫照会が集中し、再読込で負荷が増えましたが、決済重複や情報漏洩は確認されませんでした。待機画面と負荷分散を導入し、十分以内の告知手順を改めました。",
+    "criteria": [
+      {
+        "en": "25 minutes and triple traffic",
+        "ko": "25분과 3배 접속",
+        "de": "25 Minuten und dreifache Verbindungen"
+      },
+      {
+        "en": "Refresh amplification / no confirmed breach",
+        "ko": "새로고침과 확인되지 않은 유출",
+        "de": "Neuladen und kein bestätigtes Leck"
+      },
+      {
+        "en": "Queue, load distribution, communication",
+        "ko": "대기 화면·분산·공지",
+        "de": "Warteschlange, Verteilung, Kommunikation"
+      }
+    ],
+    "questions": [
+      {
+        "id": "recall-read-b22-b24-24-q1",
+        "promptJa": "特定された直接原因は何ですか。",
+        "prompt": {
+          "en": "Identify the direct causes.",
+          "ko": "확인된 직접 원인은?",
+          "de": "Was waren die direkten Ursachen?"
+        },
+        "evidence": [
+          1
+        ],
+        "answer": {
+          "en": "Triple expected concurrency and concentrated inventory queries.",
+          "ko": "동시 접속 3배와 재고 조회 집중입니다.",
+          "de": "Dreifache gleichzeitige Zugriffe und gebündelte Bestandsabfragen."
+        }
+      },
+      {
+        "id": "recall-read-b22-b24-24-q2",
+        "promptJa": "利用者の行動と確認されなかった被害は？",
+        "prompt": {
+          "en": "Distinguish the aggravating behavior from the unobserved damages.",
+          "ko": "부하 악화 행동과 확인되지 않은 피해를 구분하세요.",
+          "de": "Unterscheide verschärfendes Verhalten von nicht festgestellten Schäden."
+        },
+        "evidence": [
+          2
+        ],
+        "answer": {
+          "en": "Repeated refreshes amplified load; duplicate payments and personal-data leakage were not confirmed.",
+          "ko": "재로딩으로 부하가 커졌지만 결제 중복·개인정보 유출은 확인되지 않았습니다.",
+          "de": "Neuladen erhöhte die Last; Doppelzahlungen und Datenlecks wurden nicht festgestellt."
+        }
+      },
+      {
+        "id": "recall-read-b22-b24-24-q3",
+        "promptJa": "次回の技術対策と連絡対策は何ですか。",
+        "prompt": {
+          "en": "Find both preventive measures and the communication revision.",
+          "ko": "기술적 방지책과 연락 절차 개정을 찾으세요.",
+          "de": "Finde technische Prävention und Kommunikationsänderung."
+        },
+        "evidence": [
+          3,
+          4
+        ],
+        "answer": {
+          "en": "Traffic queue and load balancing; status notice within ten minutes.",
+          "ko": "대기 화면과 부하 분산, 10분 이내 공지입니다.",
+          "de": "Warteraum und Lastverteilung; Meldung innerhalb von zehn Minuten."
+        }
+      }
+    ]
+  },
+  {
+    "id": "recall-read-c11-b24-09",
+    "passageId": "read-c11-b24-09",
+    "prompt": {
+      "en": "Reconstruct the argument about uncertainty, public trust and early preparation without overstating predictive accuracy.",
+      "ko": "불확실성, 주민 신뢰, 조기 대비의 논증을 예측 정확도를 과장하지 않고 재구성하세요.",
+      "de": "Rekonstruiere das Argument zu Unsicherheit, Vertrauen und früher Vorsorge ohne Übertreibung der Prognosesicherheit."
+    },
+    "modelJa": "予測は精緻になったものの、降水帯の位置のずれで雨量が一変するため不確実性は残ります。単一の数値は外れた場合の信頼低下を招きかねません。最悪の場合と可能性の高い推移を幅で示し、早めの備えを選ぶ合意を平時から育てるべきです。",
+    "criteria": [
+      {
+        "en": "Improved but uncertain forecasts",
+        "ko": "향상되었지만 불확실한 예측",
+        "de": "Verbesserte, aber unsichere Prognosen"
+      },
+      {
+        "en": "Risk to trust and evacuation",
+        "ko": "신뢰 및 대피 위험",
+        "de": "Risiko für Vertrauen und Evakuierung"
+      },
+      {
+        "en": "Range forecasts and early preparation",
+        "ko": "범위 예측과 조기 대비",
+        "de": "Bandbreiten und frühe Vorsorge"
+      }
+    ],
+    "questions": [
+      {
+        "id": "recall-read-c11-b24-09-q1",
+        "promptJa": "予測精度の限界を生む現象は何ですか。",
+        "prompt": {
+          "en": "Identify the remaining source of uncertainty.",
+          "ko": "남은 불확실성의 원인은?",
+          "de": "Welche Unsicherheitsquelle bleibt?"
+        },
+        "evidence": [
+          1
+        ],
+        "answer": {
+          "en": "A small shift in the rainband can drastically change catchment rainfall.",
+          "ko": "강수대의 작은 위치 변화가 유역 강수량을 크게 바꿉니다.",
+          "de": "Eine kleine Verschiebung des Regenbandes ändert die Niederschläge stark."
+        }
+      },
+      {
+        "id": "recall-read-c11-b24-09-q2",
+        "promptJa": "不確実性の隠蔽がなぜ避難に影響し得ますか。",
+        "prompt": {
+          "en": "Find the trust-to-evacuation mechanism.",
+          "ko": "신뢰에서 대피로 이어지는 메커니즘을 찾으세요.",
+          "de": "Finde den Zusammenhang zwischen Vertrauen und Evakuierung."
+        },
+        "evidence": [
+          2
+        ],
+        "answer": {
+          "en": "A failed single-value forecast undermines trust and may delay next evacuation.",
+          "ko": "단일 예측이 빗나가 신뢰가 낮아지고 다음 대피가 늦어질 수 있습니다.",
+          "de": "Eine verfehlte Einzelprognose schwächt Vertrauen und kann die nächste Evakuierung verzögern."
+        }
+      },
+      {
+        "id": "recall-read-c11-b24-09-q3",
+        "promptJa": "幅のある予測と平時の合意はどう結びつきますか。",
+        "prompt": {
+          "en": "Find the scientific and civic responses.",
+          "ko": "과학적 대응과 시민적 대응을 찾으세요.",
+          "de": "Finde wissenschaftliche und gesellschaftliche Antworten."
+        },
+        "evidence": [
+          3,
+          4
+        ],
+        "answer": {
+          "en": "Ensemble ranges support a shared commitment to early preparedness despite uncertainty.",
+          "ko": "앙상블 범위와 함께 불확실해도 일찍 대비할 합의를 형성합니다.",
+          "de": "Ensemble-Bandbreiten stützen gemeinsame frühe Vorsorge trotz Unsicherheit."
+        }
+      }
+    ]
+  },
+  {
+    "id": "recall-read-c11-b24-20",
+    "passageId": "read-c11-b24-20",
+    "prompt": {
+      "en": "Present both sides of congestion pricing, then reconstruct the author’s proposed condition for a fair trial.",
+      "ko": "혼잡 통행료 찬반 논지와 공정한 시행을 위한 필자의 조건을 재구성하세요.",
+      "de": "Stelle beide Seiten der City-Maut dar und rekonstruiere die Bedingung des Autors für einen fairen Versuch."
+    },
+    "modelJa": "推進派は交通量の減少による定時性と時間損失の改善を論じ、慎重派は郊外通勤者や中小配送業者への負担を問題にします。争点は収入の配分設計にあり、郊外バス増便や困窮世帯減免を先行させ、透明に効果を検証することが重要です。",
+    "criteria": [
+      {
+        "en": "Proponents’ time savings",
+        "ko": "찬성 측 시간 절감",
+        "de": "Zeitgewinn der Befürworter"
+      },
+      {
+        "en": "Critics’ unequal burden",
+        "ko": "반대 측 불균형 부담",
+        "de": "Ungleiche Last aus Sicht der Kritiker"
+      },
+      {
+        "en": "Revenue design and sequencing",
+        "ko": "수입 배분과 시행 순서",
+        "de": "Einnahmenverteilung und Reihenfolge"
+      }
+    ],
+    "questions": [
+      {
+        "id": "recall-read-c11-b24-20-q1",
+        "promptJa": "双方は何を問題の中心として主張していますか。",
+        "prompt": {
+          "en": "Find the competing claims, not the author’s resolution.",
+          "ko": "필자의 해결책이 아닌 양쪽 주장을 찾으세요.",
+          "de": "Finde die gegensätzlichen Positionen, nicht die Lösung des Autors."
+        },
+        "evidence": [
+          1,
+          2
+        ],
+        "answer": {
+          "en": "Proponents emphasize punctuality and reduced delay; critics emphasize regressive burden.",
+          "ko": "찬성은 정시성과 시간 절감, 신중론은 역진적 부담을 강조합니다.",
+          "de": "Befürworter betonen Pünktlichkeit und weniger Verzögerung; Kritiker regressive Lasten."
+        }
+      },
+      {
+        "id": "recall-read-c11-b24-20-q2",
+        "promptJa": "筆者が見出す対立の核心は何ですか。",
+        "prompt": {
+          "en": "What does the author identify as the true design conflict?",
+          "ko": "필자가 보는 설계상의 핵심 갈등은?",
+          "de": "Welchen eigentlichen Gestaltungskonflikt erkennt der Autor?"
+        },
+        "evidence": [
+          3
+        ],
+        "answer": {
+          "en": "Whose mobility gets priority from the revenue.",
+          "ko": "수입을 누구의 이동 개선에 우선 배분할지입니다.",
+          "de": "Wessen Mobilität mit den Einnahmen vorrangig verbessert wird."
+        }
+      },
+      {
+        "id": "recall-read-c11-b24-20-q3",
+        "promptJa": "検証に先行すべき対策は何ですか。",
+        "prompt": {
+          "en": "What two fairness measures precede evaluation?",
+          "ko": "검증 전에 시행할 두 공정성 대책은?",
+          "de": "Welche zwei Fairnessmaßnahmen gehen der Überprüfung voraus?"
+        },
+        "evidence": [
+          4
+        ],
+        "answer": {
+          "en": "More suburban buses and exemptions/reductions for struggling households.",
+          "ko": "교외 버스 증편과 생활 곤란 가구 감면입니다.",
+          "de": "Mehr Vorortbusse und Ermäßigungen für bedürftige Haushalte."
+        }
+      }
+    ]
+  },
+  {
+    "id": "recall-read-c12-b24-07",
+    "passageId": "read-c12-b24-07",
+    "prompt": {
+      "en": "Reconstruct the methodology, separating bias reduction from ethical safeguards and the final methodological lesson.",
+      "ko": "편향 감소와 윤리적 보호, 최종 방법론적 교훈을 구분해 재구성하세요.",
+      "de": "Rekonstruiere die Methode und trenne Verzerrungsreduktion, Ethik und methodische Schlussfolgerung."
+    },
+    "modelJa": "録音や外部調査者によって方言が共通語寄りになる観察者のパラドクスを抑えるため、同郷の知人同士の自由会話を収録し、冒頭十分を除外しました。書面同意と固有名詞の匿名化を行いました。自然性と倫理を両立させるには設計と長期的な信頼が必要です。",
+    "criteria": [
+      {
+        "en": "Observer paradox and peer conversation",
+        "ko": "관찰자 역설과 지인 대화",
+        "de": "Beobachterparadox und Gespräch unter Bekannten"
+      },
+      {
+        "en": "First ten minutes excluded",
+        "ko": "첫 10분 제외",
+        "de": "Erste zehn Minuten ausgeschlossen"
+      },
+      {
+        "en": "Consent, anonymization and trust",
+        "ko": "동의·익명화·신뢰",
+        "de": "Einwilligung, Anonymisierung und Vertrauen"
+      }
+    ],
+    "questions": [
+      {
+        "id": "recall-read-c12-b24-07-q1",
+        "promptJa": "どのような偏りを、どんな収録方式で抑えましたか。",
+        "prompt": {
+          "en": "Identify both bias and recording design.",
+          "ko": "편향과 수록 방식을 함께 찾으세요.",
+          "de": "Finde Verzerrung und Aufnahmemethode."
+        },
+        "evidence": [
+          0,
+          1
+        ],
+        "answer": {
+          "en": "Observer presence shifts speech; recording free peer conversations reduces this.",
+          "ko": "관찰자 존재로 공통어 쪽으로 변해 지인 간 자유 대화를 수록합니다.",
+          "de": "Beobachterpräsenz verschiebt die Sprache; freie Gespräche unter Bekannten mindern dies."
+        }
+      },
+      {
+        "id": "recall-read-c12-b24-07-q2",
+        "promptJa": "冒頭十分間を除く理由は何ですか。",
+        "prompt": {
+          "en": "Why exclude the first ten minutes?",
+          "ko": "첫 10분을 제외한 이유는?",
+          "de": "Warum werden die ersten zehn Minuten ausgeschlossen?"
+        },
+        "evidence": [
+          2
+        ],
+        "answer": {
+          "en": "Participants are especially aware of the equipment then.",
+          "ko": "그때 특히 장비를 의식하기 쉽습니다.",
+          "de": "Dann ist das Bewusstsein für die Geräte besonders stark."
+        }
+      },
+      {
+        "id": "recall-read-c12-b24-07-q3",
+        "promptJa": "倫理上の措置と長期的な条件は？",
+        "prompt": {
+          "en": "Find ethics measures and the wider requirement.",
+          "ko": "윤리 조치와 더 넓은 조건을 찾으세요.",
+          "de": "Finde ethische Maßnahmen und weitergehende Voraussetzung."
+        },
+        "evidence": [
+          3,
+          4
+        ],
+        "answer": {
+          "en": "Written consent, coded names, careful design and long-term local trust.",
+          "ko": "서면 동의, 익명 코드, 치밀한 설계, 지역사회와 장기적 신뢰입니다.",
+          "de": "Schriftliche Einwilligung, anonymisierte Namen, sorgfältige Planung und langfristiges Vertrauen."
+        }
+      }
+    ]
+  },
+  {
+    "id": "recall-read-c12-b24-18",
+    "passageId": "read-c12-b24-18",
+    "prompt": {
+      "en": "Explain the parties’ apparent disagreement, their shared aim and the proposed compromise, distinguishing an offer from a final agreement.",
+      "ko": "표면적 대립, 공통 목표, 절충안을 설명하되 제안과 최종 합의를 구분하세요.",
+      "de": "Erkläre scheinbaren Gegensatz, gemeinsames Ziel und Kompromiss; unterscheide Vorschlag und endgültige Einigung."
+    },
+    "modelJa": "保護官は繁殖期の閉鎖を望み、山岳会は全面閉鎖で危険な斜面に入る人が出ると懸念しています。繁殖地と登山者の安全という目標は一致しています。六月の三週間だけ迂回木道を利用し合同班で案内する案が出され、現地で具体策を詰めることになりました。",
+    "criteria": [
+      {
+        "en": "Closure vs off-trail concern",
+        "ko": "폐쇄와 등산로 이탈 우려",
+        "de": "Sperrung und Sorge vor Abwegen"
+      },
+      {
+        "en": "Shared habitat and safety goals",
+        "ko": "공통 보전·안전 목표",
+        "de": "Gemeinsame Schutz- und Sicherheitsziele"
+      },
+      {
+        "en": "Limited detour and joint team, proposal",
+        "ko": "기간 한정 우회·합동반 제안",
+        "de": "Befristete Umleitung und gemeinsames Team als Vorschlag"
+      }
+    ],
+    "questions": [
+      {
+        "id": "recall-read-c12-b24-18-q1",
+        "promptJa": "山岳会が全面閉鎖に反対する具体的な理由は？",
+        "prompt": {
+          "en": "What safety concern explains the club’s objection?",
+          "ko": "산악회 반대의 구체적 안전 우려는?",
+          "de": "Welche konkrete Sicherheitsbedenken begründen den Einwand?"
+        },
+        "evidence": [
+          1
+        ],
+        "answer": {
+          "en": "Hikers might leave the official trail and enter dangerous slopes.",
+          "ko": "정규 등산로를 벗어나 위험한 경사면으로 갈 수 있습니다.",
+          "de": "Wanderer könnten den offiziellen Weg verlassen und gefährliche Hänge betreten."
+        }
+      },
+      {
+        "id": "recall-read-c12-b24-18-q2",
+        "promptJa": "対立を再定義する共通目標は何ですか。",
+        "prompt": {
+          "en": "What shared goal reframes the dispute?",
+          "ko": "대립을 재정의하는 공통 목표는?",
+          "de": "Welches gemeinsame Ziel fasst den Konflikt neu?"
+        },
+        "evidence": [
+          2
+        ],
+        "answer": {
+          "en": "Protect breeding sites while keeping hikers safe.",
+          "ko": "번식지 보전과 등산객 안전의 양립입니다.",
+          "de": "Brutgebiete schützen und Wanderer sicher halten."
+        }
+      },
+      {
+        "id": "recall-read-c12-b24-18-q3",
+        "promptJa": "折衷案の条件と合意の現状は？",
+        "prompt": {
+          "en": "Find the time-limited proposal and conditional response.",
+          "ko": "기간 한정 제안과 조건부 응답의 근거를 찾으세요.",
+          "de": "Finde den befristeten Vorschlag und die bedingte Reaktion."
+        },
+        "evidence": [
+          3,
+          4
+        ],
+        "answer": {
+          "en": "Three weeks in June, safe detour and joint stewardship; the parties will refine details on site.",
+          "ko": "6월 3주, 안전한 우회로와 합동 안내; 현장에서 세부안을 조율합니다.",
+          "de": "Drei Juniwochen, sichere Umleitung und gemeinsame Betreuung; Details werden vor Ort ausgearbeitet."
+        }
+      }
+    ]
+  }
+]
