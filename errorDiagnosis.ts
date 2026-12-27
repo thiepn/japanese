@@ -1,3 +1,5 @@
+import {retentionTransition,type RetentionState} from './errorRetention';
+import {dateKey} from './daily';
 import type {PracticeActivityRecord} from './b/src/types/curriculum';
 import type {FullLearnerSnapshot} from './k/src/storage/db';
 import {contextById,kanjiById} from './contextualPracticeEvidence';
@@ -40,7 +42,7 @@ export function exactDiagnosisRoute(r:PracticeActivityRecord):DiagnosisRoute|und
   return {key,kind:step,title:names[key],topic:[j.title.en,j.title.ko,j.title.de].join('|'),href:B+'practice&tab=journey&level='+j.level+'&journeyItem='+j.id+'&journeyStep='+step};
  }
 }
-export type DiagnosisRow={key:string;kind:PathKind;title:string;independentCorrect:number;independentIncorrect:number;supportedCorrect:number;supportedIncorrect:number;open:number;distinct:number};
+export type DiagnosisRow={key:string;kind:PathKind;title:string;independentCorrect:number;independentIncorrect:number;supportedCorrect:number;supportedIncorrect:number;open:number;distinct:number;confirmationPending:number;confirmed:number};
 function category(r:PracticeActivityRecord):Pick<DiagnosisRoute,'key'|'kind'|'title'>|undefined{
  const exact=exactDiagnosisRoute(r);if(exact)return exact;
  const id=r.itemId??'';
@@ -54,15 +56,17 @@ function category(r:PracticeActivityRecord):Pick<DiagnosisRoute,'key'|'kind'|'ti
 export function diagnoseErrors(history:PracticeActivityRecord[],now=new Date(),games:FullLearnerSnapshot['gameResults']=[]):DiagnosisRow[]{
  const cutoff=now.getTime()-30*86400000,unique=new Map<string,PracticeActivityRecord>();
  for(const r of history){const t=Date.parse(r.completedAt);if(r.itemId&&r.totalItems===1&&t>=cutoff&&t<=now.getTime()&&((r.outcomes.correct??0)+(r.outcomes.incorrect??0)===1)&&!r.outcomes.self_assessed)unique.set(r.id,r);}
- const buckets=new Map<string,{row:DiagnosisRow;seen:Set<string>;open:Set<string>}>();
- const add=(d:Pick<DiagnosisRoute,'key'|'kind'|'title'>,id:string,correct:boolean,supported:boolean)=>{
-  const b=buckets.get(d.key)??{row:{...d,independentCorrect:0,independentIncorrect:0,supportedCorrect:0,supportedIncorrect:0,open:0,distinct:0},seen:new Set<string>(),open:new Set<string>()};
+ const buckets=new Map<string,{row:DiagnosisRow;seen:Set<string>;open:Map<string,RetentionState>;confirmed:Set<string>}>();
+ const add=(d:Pick<DiagnosisRoute,'key'|'kind'|'title'>,id:string,correct:boolean,supported:boolean,stamp:string)=>{
+  const b=buckets.get(d.key)??{row:{...d,independentCorrect:0,independentIncorrect:0,supportedCorrect:0,supportedIncorrect:0,open:0,distinct:0,confirmationPending:0,confirmed:0},seen:new Set<string>(),open:new Map<string,RetentionState>(),confirmed:new Set<string>()};
   buckets.set(d.key,b);b.seen.add(id);
   if(supported){if(correct)b.row.supportedCorrect++;else b.row.supportedIncorrect++;return;}
-  if(correct){b.row.independentCorrect++;b.open.delete(id);}else{b.row.independentIncorrect++;b.open.add(id);}
+  if(correct)b.row.independentCorrect++;else {b.row.independentIncorrect++;b.confirmed.delete(id)}
+  const prior=b.open.get(id),next=retentionTransition(prior,{timestamp:stamp,day:dateKey(new Date(stamp)),outcome:correct?'independent-correct':'miss'});
+  if(next)b.open.set(id,next);else if(prior){b.open.delete(id);b.confirmed.add(id)}
  };
  for(const r of [...unique.values()].sort((a,b)=>a.completedAt.localeCompare(b.completedAt)||a.id.localeCompare(b.id))){
-  const d=category(r);if(d)add(d,r.format+'|'+r.itemId,r.outcomes.correct===1,!!r.assistedCount);
+  const d=category(r);if(d)add(d,r.format+'|'+r.itemId,r.outcomes.correct===1,!!r.assistedCount,r.completedAt);
  }
  // These two game studios persist the first choice/typed answer before revealing feedback.
  const ordered=[...new Map(games.map(g=>[g.id,g])).values()].filter(g=>Date.parse(g.timestamp)>=cutoff&&Date.parse(g.timestamp)<=now.getTime()).sort((a,b)=>a.timestamp.localeCompare(b.timestamp)||a.id.localeCompare(b.id));
@@ -73,8 +77,8 @@ export function diagnoseErrors(history:PracticeActivityRecord[],now=new Date(),g
    if(!r||seen.has(r.itemId)||typeof r.correct!=='boolean')continue;const item=bank.get(r.itemId);if(!item)continue;seen.add(r.itemId);
    const key=kanji?item.kind==='recall'?'active-kanji-recall':'active-kanji-choice':naturalUsageIds.has(r.itemId)?'natural-collocation':item.kind==='cloze'?'context-choice':'context-meaning';
    const title=key==='natural-collocation'?'Natural collocation selection|자연스러운 연어 선택|Natürliche Kollokationswahl':key==='active-kanji-recall'?'Typed kanji recall|한자 표기 입력 회상|Getippter Kanji-Abruf':key==='active-kanji-choice'?'Kanji character discrimination|한자 구별|Kanji-Zeichenwahl':key==='context-choice'?'Contextual word selection|문맥 어휘 선택|Wortwahl im Kontext':'Contextual meaning selection|문맥 의미 선택|Bedeutungswahl im Kontext';
-   add({key,title,kind:kanji?'kanji':'vocabulary'},g.gameId+'|'+r.itemId,r.correct,false);
+   add({key,title,kind:kanji?'kanji':'vocabulary'},g.gameId+'|'+r.itemId,r.correct,false,g.timestamp);
   }
  }
- return [...buckets.values()].map(b=>({...b.row,open:b.open.size,distinct:b.seen.size})).sort((a,b)=>b.open-a.open||b.independentIncorrect-a.independentIncorrect||a.key.localeCompare(b.key));
+ return [...buckets.values()].map(b=>({...b.row,open:b.open.size,distinct:b.seen.size,confirmationPending:[...b.open.values()].filter(v=>v.firstPassDay).length,confirmed:b.confirmed.size})).sort((a,b)=>b.open-a.open||b.independentIncorrect-a.independentIncorrect||a.key.localeCompare(b.key));
 }
