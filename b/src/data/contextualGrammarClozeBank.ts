@@ -887,8 +887,8 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     "options": [
       "ませんか",
       "ます",
-      "ましょう",
-      "ましょうか"
+      "ませんでした",
+      "ません"
     ],
     "correctIndex": 0,
     "meaningEn": "Won’t you have coffee together after work?",
@@ -910,7 +910,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     ],
     "options": [
       "ましょう",
-      "ませんか",
+      "ました",
       "食べよう",
       "ませんでした"
     ],
@@ -1462,7 +1462,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     ],
     "options": [
       "てくれませんか",
-      "てください",
+      "てはいけません",
       "ましょうか",
       "くれる"
     ],
@@ -1534,7 +1534,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     ],
     "options": [
       "てはいけません",
-      "ないでください",
+      "ましょう",
       "てもいいですか",
       "なくてもいいです"
     ],
@@ -2231,7 +2231,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     "options": [
       "たあとで",
       "飲んだ",
-      "てから",
+      "る途中で",
       "前に"
     ],
     "correctIndex": 0,
@@ -3190,7 +3190,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     ],
     "options": [
       "最中に",
-      "間に",
+      "直前に",
       "うちに",
       "はずです"
     ],
@@ -3454,7 +3454,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     ],
     "options": [
       "させてください",
-      "てもいいですか",
+      "てはいけません",
       "使役形",
       "自由に"
     ],
@@ -4391,7 +4391,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     "options": [
       "てあります",
       "てみたい",
-      "てある",
+      "ていません",
       "ように言われ"
     ],
     "correctIndex": 0,
@@ -5590,9 +5590,9 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     ],
     "options": [
       "しかない",
-      "だけ",
+      "べきではない",
       "ざるを得なく",
-      "ほかありません"
+      "必要はない"
     ],
     "correctIndex": 0,
     "meaningEn": "We’ve practiced all this way, so all we can do now is believe and run with all our strength! / Due to high lightning risk, we have no choice but to cancel today’s outdoor concert.",
@@ -5662,8 +5662,8 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     ],
     "options": [
       "に相違ない",
-      "に違いない",
-      "に決まっている",
+      "とは限らない",
+      "かもしれない",
       "に関する"
     ],
     "correctIndex": 0,
@@ -5782,7 +5782,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     ],
     "options": [
       "にしては",
-      "わりに",
+      "を境に",
       "たのに",
       "とはいえ"
     ],
@@ -5806,8 +5806,8 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     ],
     "options": [
       "ものの",
-      "たのに",
-      "とはいえ",
+      "ため",
+      "ので",
       "ながらも"
     ],
     "correctIndex": 0,
@@ -7054,7 +7054,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     ],
     "options": [
       "し、",
-      "てから",
+      "せずに",
       "たり",
       "である"
     ],
@@ -8063,7 +8063,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     "options": [
       "のみならず",
       "ために",
-      "にとどまらず",
+      "を除いて",
       "いかんによらず"
     ],
     "correctIndex": 0,
@@ -8086,8 +8086,8 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     ],
     "options": [
       "にとどまらず",
-      "のみならず",
-      "はもとより",
+      "に反して",
+      "を問わず",
       "といえども"
     ],
     "correctIndex": 0,
@@ -8208,7 +8208,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
       "といえども",
       "ことになっています",
       "たところで",
-      "であれ"
+      "を除いて"
     ],
     "correctIndex": 0,
     "meaningEn": "No matter how seasoned a diplomat may be, one cannot completely foresee rapid shifts in international affairs.",
@@ -9143,7 +9143,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     "options": [
       "に鑑み",
       "に相違ない",
-      "に照らして",
+      "をよそに",
       "お時間を頂戴"
     ],
     "correctIndex": 0,
@@ -9262,7 +9262,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     ],
     "options": [
       "を軸に",
-      "を中心に",
+      "に反して",
       "と相まって",
       "両立"
     ],
@@ -9310,7 +9310,7 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     ],
     "options": [
       "と相まって",
-      "とともに",
+      "とは無関係に",
       "とは言い難い",
       "に依拠する"
     ],
@@ -9526,9 +9526,9 @@ export const BUNSHO_31_CONTEXTUAL_GRAMMAR_CLOZE_BANK: ContextualGrammarClozeItem
     ],
     "options": [
       "を皮切りに",
-      "をはじめ",
-      "を機に",
-      "をきっかけに"
+      "を除いて",
+      "に反して",
+      "をよそに"
     ],
     "correctIndex": 0,
     "meaningEn": "Starting with the establishment of its Singapore branch, the company expanded successively into countries across Southeast Asia.",
