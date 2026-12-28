@@ -1,3 +1,4 @@
+import {PackLoadNotice,useRetryablePack} from '../components/PackLoadNotice';
 import {currentProgress} from '../engine/lessonRevision';
 import React, { useEffect, useMemo, useState } from 'react';
 import {
@@ -87,8 +88,7 @@ export const AcademyView: React.FC<{path?:string}> = ({path=location.pathname+lo
   const [selectedFreq, setSelectedFreq] = useState<LexicalEntry['frequencyTier']>('core-spoken');
   const [selectedTopic, setSelectedTopic] = useState<string>('all');
   const [selectedDomain, setSelectedDomain] = useState<SemanticDomainId>('food');
-  const [loadingLevel, setLoadingLevel] = useState(false);
-  const [allVocabLoaded, setAllVocabLoaded] = useState(false);
+
 
   // V3 Word Family Explorer state
   const [familyQuery, setFamilyQuery] = useState('');
@@ -124,41 +124,14 @@ export const AcademyView: React.FC<{path?:string}> = ({path=location.pathname+lo
     }
   }, [wordFamilyTargetId, clearWordFamilyTarget]);
 
-  useEffect(() => {
-    let active = true;
-    setLoadingLevel(true);
-    ensureLevelLoaded(selectedLevel)
-      .catch(() => {})
-      .finally(() => {
-        if (active) setLoadingLevel(false);
-      });
-    return () => {
-      active = false;
-    };
-  }, [selectedLevel, ensureLevelLoaded]);
-
-  // Preload all levels when switching to cross-level views (Domains/JLPT/Frequency/Thematic/Families/Compounds)
-  useEffect(() => {
-    const needsAll =
-      vocabView === 'domains' ||
-      vocabView === 'jlpt' ||
-      vocabView === 'frequency' ||
-      vocabView === 'thematic' ||
-      subTab === 'families' ||
-      subTab === 'compounds' ||
-      subTab === 'affixes';
-    if (needsAll && !allVocabLoaded) {
-      setLoadingLevel(true);
-      Promise.all(LEVELS.map((l) => ensureLevelLoaded(l)))
-        .then(() => setAllVocabLoaded(true))
-        .catch(() => {})
-        .finally(() => setLoadingLevel(false));
-    }
-    if (subTab === 'counters' || subTab === 'mimetics' || subTab === 'affixes') {
-      ensureV4Specialized().catch(() => {});
-    }
-  }, [vocabView, subTab, allVocabLoaded, ensureLevelLoaded, ensureV4Specialized]);
-
+  const allVocabLoaded=LEVELS.every(level=>loadedLevels.has(level));
+  const needsAll=vocabView==='domains'||vocabView==='jlpt'||vocabView==='frequency'||vocabView==='thematic'||subTab==='families'||subTab==='compounds'||subTab==='affixes';
+  const loadLevel=React.useCallback(()=>ensureLevelLoaded(selectedLevel),[ensureLevelLoaded,selectedLevel]);
+  const loadAll=React.useCallback(()=>Promise.all(LEVELS.map(l=>ensureLevelLoaded(l))),[ensureLevelLoaded]);
+  const levelLoad=useRetryablePack(!needsAll,loadedLevels.has(selectedLevel),loadLevel);
+  const allLevelLoad=useRetryablePack(needsAll,allVocabLoaded,loadAll);
+  const specializedLoad=useRetryablePack(['counters','mimetics','affixes'].includes(subTab),!!v4Specialized,ensureV4Specialized);
+  const loadingLevel=needsAll?allLevelLoad.state==='loading':levelLoad.state==='loading';
   const progressByLesson = useMemo(
     () => new Map(lessonProgress.map((lp) => [lp.lessonId, lp])),
     [lessonProgress]
@@ -413,6 +386,8 @@ export const AcademyView: React.FC<{path?:string}> = ({path=location.pathname+lo
         </p>
       </div>
 
+      {needsAll&&!allVocabLoaded&&<PackLoadNotice status={allLevelLoad} lang={preferences.uiLanguage} label="Course vocabulary|과정 어휘|Kurswortschatz"/>}
+      {!needsAll&&!loadedLevels.has(selectedLevel)&&levelLoad.state==='unavailable'&&<PackLoadNotice status={levelLoad} lang={preferences.uiLanguage} label={selectedLevel}/>}
       {/* ==================== VOCABULARY ACADEMY ==================== */}
       {subTab === 'vocab' && (
         <div className="space-y-6">
@@ -730,7 +705,7 @@ export const AcademyView: React.FC<{path?:string}> = ({path=location.pathname+lo
                 </p>
                 <button
                   type="button"
-                  disabled={filteredAltVocab.length === 0}
+                  disabled={!allVocabLoaded||filteredAltVocab.length === 0}
                   onClick={() =>
                     startVocabSliceStudy(
                       filteredAltVocab,
@@ -1556,7 +1531,7 @@ export const AcademyView: React.FC<{path?:string}> = ({path=location.pathname+lo
             onInspectWord={(id) => setInspectedWordId(id)}
           />
         ) : (
-          <p className="text-sm text-[#5C5952] dark:text-[#A4A9B4]">{t.common.loading}</p>
+          <PackLoadNotice status={specializedLoad} lang={preferences.uiLanguage} label="Specialized learning material|특화 학습 자료|Spezialisierte Lerninhalte"/>
         )
       )}
 
@@ -1569,7 +1544,7 @@ export const AcademyView: React.FC<{path?:string}> = ({path=location.pathname+lo
             onInspectWord={(id) => setInspectedWordId(id)}
           />
         ) : (
-          <p className="text-sm text-[#5C5952] dark:text-[#A4A9B4]">{t.common.loading}</p>
+          <PackLoadNotice status={specializedLoad} lang={preferences.uiLanguage} label="Specialized learning material|특화 학습 자료|Spezialisierte Lerninhalte"/>
         )
       )}
 
@@ -1581,7 +1556,7 @@ export const AcademyView: React.FC<{path?:string}> = ({path=location.pathname+lo
             onInspectWord={(id) => setInspectedWordId(id)}
           />
         ) : (
-          <p className="text-sm text-[#5C5952] dark:text-[#A4A9B4]">{t.common.loading}</p>
+          <PackLoadNotice status={specializedLoad} lang={preferences.uiLanguage} label="Specialized learning material|특화 학습 자료|Spezialisierte Lerninhalte"/>
         )
       )}
     </div>

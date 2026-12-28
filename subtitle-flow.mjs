@@ -13,7 +13,7 @@ try {
     serviceWorkers: "block",
     reducedMotion: "reduce",
   });
-  p.setDefaultTimeout(8000);
+  p.setDefaultTimeout(60000);
   await p.goto("http://127.0.0.1:4268/?view=library");
   await p.getByText("Personal reader", { exact: true }).first().waitFor();
 

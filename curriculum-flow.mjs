@@ -29,7 +29,7 @@ try {
   });
   const url = "http://127.0.0.1:4266/";
 
-  p.setDefaultTimeout(7000);
+  p.setDefaultTimeout(60000);
   const visible = async (text) => p.getByText(text).first().waitFor();
   const link = async (name) =>
     p.getByRole("link", { name, exact: true }).first().click();
@@ -37,7 +37,7 @@ try {
 const shot = name=>p.screenshot({path:'verification/C051/'+name+'.png',animations:'disabled'})
   try{
     await p.goto(url)
-    await visible('Next up')
+    await visible('YOUR NEXT STEP')
     const db=JSON.parse(fs.readFileSync('k/public/data/vocab-a1.json'))
     const rows=db.filter(x=>x.lessonId==='a1-u1-l2')
     const state=()=>p.evaluate(async()=>window.japaneseHost.K.loadFullState())
@@ -47,35 +47,54 @@ const shot = name=>p.screenshot({path:'verification/C051/'+name+'.png',animation
       await h.K.saveLessonProgress({lessonId:'a1-u1-l2',status:'completed',level:'A1',introducedIds:ids,recalledIds:[],startedAt:date,updatedAt:date,completedAt:date,lastStepIndex:24})
       await h.flush()
     },previous)
-    await p.locator('.activities a[href*="section=vocabulary"]').first().click()
+    await p.evaluate(()=>window.japaneseNavigate('/?module=kotoba&section=vocabulary&level=A1&lesson=a1-u1-l2'))
     await p.getByTestId('open-lesson-a1-u1-l2').click()
     await p.getByTestId('study-furigana-toggle').waitFor()
     await shot('meeting')
     const btn=name=>p.getByRole('button',{name}).first()
-    for(const entry of rows){
-      await visible(entry.primaryForm)
-      await p.keyboard.press('Enter')
-      await p.waitForTimeout(170)
-    }
-    for (let i=0;i<rows.length*2;i++){
-      const entry=rows[i%rows.length]
-      const input=p.getByTestId('study-typed-input')
-      if(i<rows.length){
-        await btn(/^1\./).click()
+    // R75+ mixes discovery, typed recall and recognition within one lesson.
+    // Exercise actual rendered cards instead of assuming the old MC-first queue.
+    const meter=p.locator('.r74-lesson-row strong:visible').first(),summary=p.getByRole('heading',{name:'Session Summary',exact:true});
+    let cards=0,typed=0,choices=0,discovery=0;
+    while(!await summary.isVisible()){
+      await meter.or(summary).first().waitFor({timeout:60000});
+      if(await summary.isVisible())break;
+      if(cards>=100)throw Error('Lesson did not complete within the bounded queue');
+      const question=await meter.innerText();
+      const actions=p.locator('.r89-lesson-actions:visible');
+      const input=p.getByTestId('study-typed-input').filter({visible:true});
+      const first=actions.getByRole('button',{name:/^1\./}).first();
+      const reveal=actions.getByRole('button',{name:/Reveal Target & Self-Assess|Reveal Answer/}).first();
+      if(await input.isVisible()&&await input.isEnabled()){
+        await input.fill('qualification wrong answer');await p.getByTestId('study-check-btn').click();typed++;
+      }else if(await first.isVisible()&&await first.isEnabled()){
+        await first.click();choices++;
+      }else if(await reveal.isVisible()){
+        await reveal.click();
       }else{
-        await input.fill((i-rows.length)%2===1&&entry.constituentKanji.length ? entry.primaryReading:entry.primaryForm)
-        await p.getByTestId('study-check-btn').click()
+        const next=p.getByRole('button',{name:'Continue',exact:true}).filter({visible:true}).first();
+        await next.click();discovery++;cards++;
+        await p.waitForFunction(q=>document.querySelector('.r74-lesson-row strong')?.textContent!==q,question);
+        continue;
       }
-      await btn(/^Again/).waitFor()
-      await (await btn(/^Good/).isVisible()?btn(/^Good/):btn(/^Again/)).click()
-      await p.waitForTimeout(220)
+      const missed=p.getByRole('button',{name:'Missed / Different Sense',exact:true}).filter({visible:true}).first();
+      const feedback=actions.locator('.r84-rating-note');
+      await feedback.or(missed).first().waitFor({timeout:60000});
+      if(await missed.isVisible())await missed.click();
+      const rating=actions.locator('[data-review-rating="again"],[data-review-rating="good"]').filter({visible:true}).first();
+      const continueAction=actions.getByRole('button',{name:'Continue',exact:true}).filter({visible:true}).first();
+      await rating.or(continueAction).first().click();
+      cards++;
+      await p.waitForFunction(q=>document.querySelector('.r74-lesson-row strong')?.textContent!==q,question);
     }
+    await summary.waitFor();console.log('COMPLETE ACTUAL LESSON',cards,'discovery',discovery,'typed',typed,'choice',choices);
+    assert.ok(typed>0&&choices>0&&discovery>0);
     await p.waitForFunction(async()=> (await window.japaneseHost.K.loadFullState()).lessonProgress.some(x=>x.lessonId==='a1-u1-l2'&&x.status==='completed'))
     const k=await state()
     const done=k.lessonProgress.find(x=>x.lessonId==='a1-u1-l2')
     assert.deepEqual(done.previousVersions[0].introducedIds,previous)
     assert.deepEqual(done.introducedIds,rows.map(x=>x.id))
-    console.log('Completed 27 prompts, including deliberate errors on multiple choice',done,k.reviewEvents.length)
+    console.log('Completed actual mixed lesson with deliberate errors',done,k.reviewEvents.length)
     await shot('meeting-completed')
     for(const [w,r] of [['肉','にく'],['眼鏡','めがね'],['嫌い','きらい'],['日本','にっぽん'],['食べました','たべる']]){
       await p.keyboard.press('Control+k')

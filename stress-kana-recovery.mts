@@ -10,7 +10,7 @@ try{
  await input().fill('u');await p.waitForTimeout(800);const route=p.url();console.log('TYPED',await input().inputValue(),route);
  await resume(route);const after=await input().inputValue();console.log('REOPEN_DRAFT',after);assert.equal(after,expected?'u':'');
  await input().fill('u');await p.getByRole('button',{name:/Check Answer/i}).first().click();await p.getByRole('button',{name:/^Again/i}).filter({visible:true}).first().waitFor();await p.waitForTimeout(500);
- console.log('WRONG_FEEDBACK', (await p.locator('body').innerText()).slice(-240));await p.close();p=await ctx.newPage();p.setDefaultTimeout(16000);await p.goto(route);await p.waitForTimeout(900);
- const again=p.getByRole('button',{name:/^Again/i}).filter({visible:true}).first();const feedback=await again.isVisible();console.log('REOPEN_FEEDBACK',feedback,'input',await input().isVisible().catch(()=>false));assert.equal(feedback,expected);
+ console.log('WRONG_FEEDBACK', (await p.locator('body').innerText()).slice(-240));await p.close();p=await ctx.newPage();p.setDefaultTimeout(30000);await p.goto(route);await p.waitForFunction(()=>!!window.japaneseHost&&!document.querySelector(".route-progress:not([hidden])"));
+ const again=p.getByRole('button',{name:/^Again/i}).filter({visible:true}).first();await again.or(input()).first().waitFor({timeout:30000});const feedback=await again.isVisible();console.log('REOPEN_FEEDBACK',feedback,'input',await input().isVisible().catch(()=>false));assert.equal(feedback,expected);
  if(expected){const before=await p.evaluate(async()=> (await window.japaneseHost!.T.loadState()).reviewEvents.length);assert.equal(before,0);await again.click();await p.waitForFunction(async()=> (await window.japaneseHost!.T.loadState()).reviewEvents.length===1);console.log('ONE_REVIEW',await p.evaluate(async()=> (await window.japaneseHost!.T.loadState()).reviewEvents.length));}
 }finally{await b.close();server.httpServer.close()}

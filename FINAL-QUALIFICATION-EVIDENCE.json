@@ -1,0 +1,3635 @@
+{
+  "baseline": "R142 1b6962f97f40884777720dee4ac512b385d2f58a",
+  "qualification": "R142-FQ1",
+  "statusMeaning": "PASS means only the explicit tested scope; normative/physical/linguistic limitations remain UNVERIFIED. Initial failures are retained and not counted as passes before retest.",
+  "engines": {
+    "rootFinal": {
+      "tests": 179,
+      "pass": 172,
+      "fail": 0,
+      "skipped": 7
+    },
+    "bunshoFullBaseline": {
+      "tests": 156,
+      "pass": 156,
+      "fail": 0,
+      "skipped": 0
+    },
+    "kanaAdditional": {
+      "tests": 21,
+      "pass": 21,
+      "fail": 0,
+      "skipped": 0
+    },
+    "finalAffectedBunsho": {
+      "tests": 24,
+      "pass": 24,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  "routeMatrix": {
+    "initialObservations": 432,
+    "initialPasses": 427,
+    "initialFailures": 5,
+    "finalTargetedObservations": 36,
+    "finalTargetedPasses": 36,
+    "repairs": [
+      {
+        "before": {
+          "lang": "en",
+          "mode": "dark",
+          "id": "kana-settings",
+          "path": "/?module=foundations&section=settings#progress/settings",
+          "width": 320,
+          "elapsed": 508,
+          "overflow": 39,
+          "off": [
+            {
+              "cls": "space-y-1.5",
+              "text": "Kotoba (言葉) Base URLResolved: https://japanese.thiepn.dev/kotoba",
+              "right": 359
+            },
+            {
+              "cls": "block text-xs font-semibold text-slate-900 dark:text-slate-50",
+              "text": "Kotoba (言葉) Base URL",
+              "right": 359
+            },
+            {
+              "cls": "w-full rounded-xl border bg-slate-50 px-3 py-2 font-mono text-xs text-slate-900 focus:bg-white dark:focus:bg-[#131924] f",
+              "text": "",
+              "right": 359
+            },
+            {
+              "cls": "truncate font-mono text-[11px] text-slate-500 dark:text-slate-400",
+              "text": "Resolved: https://japanese.thiepn.dev/kotoba",
+              "right": 359
+            },
+            {
+              "cls": "space-y-1.5",
+              "text": "Bunshō (文章) Base URLResolved: https://japanese.thiepn.dev/bunshou",
+              "right": 359
+            },
+            {
+              "cls": "block text-xs font-semibold text-slate-900 dark:text-slate-50",
+              "text": "Bunshō (文章) Base URL",
+              "right": 359
+            }
+          ],
+          "unnamed": [],
+          "heading": [
+            "Progress記録"
+          ],
+          "alert": false,
+          "errors": []
+        },
+        "after": {
+          "lang": "en",
+          "mode": "dark",
+          "id": "kana-settings",
+          "path": "/?module=foundations&section=settings#progress/settings",
+          "width": 320,
+          "elapsed": 1051,
+          "overflow": 0,
+          "off": [],
+          "unnamed": [],
+          "heading": [
+            "Progress記録"
+          ],
+          "alert": false,
+          "errors": []
+        },
+        "status": "PASS"
+      },
+      {
+        "before": {
+          "lang": "de",
+          "mode": "light",
+          "id": "mistake-clinic",
+          "path": "/?module=bunshou&section=review&rescue=1",
+          "width": 320,
+          "elapsed": 1631,
+          "overflow": 25,
+          "off": [
+            {
+              "cls": "text-[11px] font-mono-tabular text-stone-500 dark:text-slate-400",
+              "text": "Zinnober: Satz-SM-2 · Indigo: Grammatik-FSRS",
+              "right": 345
+            }
+          ],
+          "unnamed": [],
+          "heading": [
+            "Zentrale Wiederholung",
+            "Wiederholungsstudio",
+            "Alle geplanten Wiederholungen erledigt"
+          ],
+          "alert": false,
+          "errors": []
+        },
+        "after": {
+          "lang": "de",
+          "mode": "light",
+          "id": "mistake-clinic",
+          "path": "/?module=bunshou&section=review&rescue=1",
+          "width": 320,
+          "elapsed": 6059,
+          "overflow": 0,
+          "off": [],
+          "unnamed": [],
+          "heading": [
+            "Zentrale Wiederholung",
+            "Wiederholungsstudio",
+            "Alle geplanten Wiederholungen erledigt"
+          ],
+          "alert": false,
+          "errors": []
+        },
+        "status": "PASS"
+      },
+      {
+        "before": {
+          "lang": "de",
+          "mode": "light",
+          "id": "kana-settings",
+          "path": "/?module=foundations&section=settings#progress/settings",
+          "width": 320,
+          "elapsed": 716,
+          "overflow": 39,
+          "off": [
+            {
+              "cls": "space-y-1.5",
+              "text": "Kotoba (言葉) Basis-URLAufgelöst: https://japanese.thiepn.dev/kotoba",
+              "right": 359
+            },
+            {
+              "cls": "block text-xs font-semibold text-slate-900 dark:text-slate-50",
+              "text": "Kotoba (言葉) Basis-URL",
+              "right": 359
+            },
+            {
+              "cls": "w-full rounded-xl border bg-slate-50 px-3 py-2 font-mono text-xs text-slate-900 focus:bg-white dark:focus:bg-[#131924] f",
+              "text": "",
+              "right": 359
+            },
+            {
+              "cls": "truncate font-mono text-[11px] text-slate-500 dark:text-slate-400",
+              "text": "Aufgelöst: https://japanese.thiepn.dev/kotoba",
+              "right": 359
+            },
+            {
+              "cls": "space-y-1.5",
+              "text": "Bunshō (文章) Basis-URLAufgelöst: https://japanese.thiepn.dev/bunshou",
+              "right": 359
+            },
+            {
+              "cls": "block text-xs font-semibold text-slate-900 dark:text-slate-50",
+              "text": "Bunshō (文章) Basis-URL",
+              "right": 359
+            }
+          ],
+          "unnamed": [],
+          "heading": [
+            "Fortschritt記録"
+          ],
+          "alert": false,
+          "errors": []
+        },
+        "after": {
+          "lang": "de",
+          "mode": "light",
+          "id": "kana-settings",
+          "path": "/?module=foundations&section=settings#progress/settings",
+          "width": 320,
+          "elapsed": 1349,
+          "overflow": 0,
+          "off": [],
+          "unnamed": [],
+          "heading": [
+            "Fortschritt記録"
+          ],
+          "alert": false,
+          "errors": []
+        },
+        "status": "PASS"
+      },
+      {
+        "before": {
+          "lang": "de",
+          "mode": "light",
+          "id": "word-progress",
+          "path": "/?module=kotoba&section=progress",
+          "width": 320,
+          "elapsed": 503,
+          "overflow": 13,
+          "off": [
+            {
+              "cls": "rounded-xl border border-[#E5E1D9] bg-white p-6 dark:border-[#2C313E] dark:bg-[#1A1D24] lg:col-span-6",
+              "text": "Ehrliche FortschrittsübersichtKnowledge Map & Forecast →Gefestigter Wo",
+              "right": 333
+            },
+            {
+              "cls": "rounded-xl border border-[#E5E1D9] bg-white p-6 dark:border-[#2C313E] dark:bg-[#1A1D24] lg:col-span-6",
+              "text": "7-Tage-WiederholungsprognoseR = 90%Exakt geplante FSRS-Wiederholungen ",
+              "right": 333
+            }
+          ],
+          "unnamed": [],
+          "heading": [
+            "Learning Goal & Knowledge-Aware Recommendations",
+            "Ehrliche Fortschrittsübersicht",
+            "7-Tage-Wiederholungsprognose"
+          ],
+          "alert": false,
+          "errors": []
+        },
+        "after": {
+          "lang": "de",
+          "mode": "light",
+          "id": "word-progress",
+          "path": "/?module=kotoba&section=progress",
+          "width": 320,
+          "elapsed": 2674,
+          "overflow": 0,
+          "off": [],
+          "unnamed": [],
+          "heading": [
+            "Learning Goal & Knowledge-Aware Recommendations",
+            "Ehrliche Fortschrittsübersicht",
+            "7-Tage-Wiederholungsprognose"
+          ],
+          "alert": false,
+          "errors": []
+        },
+        "status": "PASS"
+      },
+      {
+        "before": {
+          "lang": "ko",
+          "mode": "dark",
+          "id": "kana-settings",
+          "path": "/?module=foundations&section=settings#progress/settings",
+          "width": 320,
+          "elapsed": 1076,
+          "overflow": 30,
+          "off": [
+            {
+              "cls": "space-y-1.5",
+              "text": "Kotoba (言葉) 기본 URL실제 연결: https://japanese.thiepn.dev/kotoba",
+              "right": 350
+            },
+            {
+              "cls": "block text-xs font-semibold text-slate-900 dark:text-slate-50",
+              "text": "Kotoba (言葉) 기본 URL",
+              "right": 350
+            },
+            {
+              "cls": "w-full rounded-xl border bg-slate-50 px-3 py-2 font-mono text-xs text-slate-900 focus:bg-white dark:focus:bg-[#131924] f",
+              "text": "",
+              "right": 350
+            },
+            {
+              "cls": "truncate font-mono text-[11px] text-slate-500 dark:text-slate-400",
+              "text": "실제 연결: https://japanese.thiepn.dev/kotoba",
+              "right": 350
+            },
+            {
+              "cls": "space-y-1.5",
+              "text": "Bunshō (文章) 기본 URL실제 연결: https://japanese.thiepn.dev/bunshou",
+              "right": 350
+            },
+            {
+              "cls": "block text-xs font-semibold text-slate-900 dark:text-slate-50",
+              "text": "Bunshō (文章) 기본 URL",
+              "right": 350
+            }
+          ],
+          "unnamed": [],
+          "heading": [
+            "학습 현황記録"
+          ],
+          "alert": false,
+          "errors": []
+        },
+        "after": {
+          "lang": "ko",
+          "mode": "dark",
+          "id": "kana-settings",
+          "path": "/?module=foundations&section=settings#progress/settings",
+          "width": 320,
+          "elapsed": 2990,
+          "overflow": 0,
+          "off": [],
+          "unnamed": [],
+          "heading": [
+            "학습 현황記録"
+          ],
+          "alert": false,
+          "errors": []
+        },
+        "status": "PASS"
+      }
+    ],
+    "observations": [
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "today",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "today",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "learn",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "learn",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "practice",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "practice",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "review",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "review",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "library",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "library",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "settings",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "settings",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "vocabulary",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "vocabulary",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "kanji",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "kanji",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "grammar-academy",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "grammar-academy",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "sentence-academy",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "sentence-academy",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "reading-academy",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "reading-academy",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "dictionary",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "dictionary",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "kana-course",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "kana-course",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "kana",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "kana",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "kana-games",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "kana-games",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "hanja",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "hanja",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "active-kanji",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "active-kanji",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "context",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "context",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "sprint",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "sprint",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "natural-collocations",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "natural-collocations",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "collocation",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "collocation",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "transitivity",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "transitivity",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "transfer",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "transfer",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "checkpoint",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "checkpoint",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "journey",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "journey",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "forge",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "forge",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "extended-writing",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "extended-writing",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "writing",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "writing",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "sentence",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "sentence",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "scramble",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "scramble",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "grammar",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "grammar",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "retell",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "retell",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "listening-depth",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "listening-depth",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "listening",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "listening",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "dictation",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "dictation",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "word-audio",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "word-audio",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "shadowing",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "shadowing",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "speaking",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "speaking",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "pragmatics",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "pragmatics",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "register",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "register",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "listenrespond",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "listenrespond",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "spontaneous",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "spontaneous",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "guided-dialogue",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "guided-dialogue",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "conversation",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "conversation",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "branching",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "branching",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "fluency",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "fluency",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "workout5",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "workout5",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "workout10",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "workout10",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "workout20",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "workout20",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "mixed",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "mixed",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "assessments",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "assessments",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "placement",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "placement",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "games",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "games",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "word-recovery",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "word-recovery",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "leech",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "leech",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "mistake-clinic",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "mistake-clinic",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "kana-recovery",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "kana-recovery",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "progress",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "progress",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "kana-settings",
+        "width": 320,
+        "status": "FAIL"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "kana-settings",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "word-settings",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "word-settings",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "sentence-settings",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "sentence-settings",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "kana-progress",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "kana-progress",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "word-progress",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "word-progress",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "sentence-progress",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "sentence-progress",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "personal-reader",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "personal-reader",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "sentence-library",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "sentence-library",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "word-collections",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "word-collections",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "word-notes",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "word-notes",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "word-compare",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "word-compare",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "kana-charts",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "kana-charts",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "capture",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "capture",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "sentence-courses",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "en",
+        "mode": "dark",
+        "route": "sentence-courses",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "today",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "today",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "learn",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "learn",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "practice",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "practice",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "review",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "review",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "library",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "library",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "settings",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "settings",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "vocabulary",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "vocabulary",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "kanji",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "kanji",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "grammar-academy",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "grammar-academy",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "sentence-academy",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "sentence-academy",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "reading-academy",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "reading-academy",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "dictionary",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "dictionary",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "kana-course",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "kana-course",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "kana",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "kana",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "kana-games",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "kana-games",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "hanja",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "hanja",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "active-kanji",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "active-kanji",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "context",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "context",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "sprint",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "sprint",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "natural-collocations",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "natural-collocations",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "collocation",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "collocation",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "transitivity",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "transitivity",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "transfer",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "transfer",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "checkpoint",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "checkpoint",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "journey",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "journey",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "forge",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "forge",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "extended-writing",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "extended-writing",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "writing",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "writing",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "sentence",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "sentence",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "scramble",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "scramble",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "grammar",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "grammar",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "retell",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "retell",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "listening-depth",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "listening-depth",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "listening",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "listening",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "dictation",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "dictation",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "word-audio",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "word-audio",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "shadowing",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "shadowing",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "speaking",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "speaking",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "pragmatics",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "pragmatics",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "register",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "register",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "listenrespond",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "listenrespond",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "spontaneous",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "spontaneous",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "guided-dialogue",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "guided-dialogue",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "conversation",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "conversation",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "branching",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "branching",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "fluency",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "fluency",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "workout5",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "workout5",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "workout10",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "workout10",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "workout20",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "workout20",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "mixed",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "mixed",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "assessments",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "assessments",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "placement",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "placement",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "games",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "games",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "word-recovery",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "word-recovery",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "leech",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "leech",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "mistake-clinic",
+        "width": 320,
+        "status": "FAIL"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "mistake-clinic",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "kana-recovery",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "kana-recovery",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "progress",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "progress",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "kana-settings",
+        "width": 320,
+        "status": "FAIL"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "kana-settings",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "word-settings",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "word-settings",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "sentence-settings",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "sentence-settings",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "kana-progress",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "kana-progress",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "word-progress",
+        "width": 320,
+        "status": "FAIL"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "word-progress",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "sentence-progress",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "sentence-progress",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "personal-reader",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "personal-reader",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "sentence-library",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "sentence-library",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "word-collections",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "word-collections",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "word-notes",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "word-notes",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "word-compare",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "word-compare",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "kana-charts",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "kana-charts",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "capture",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "capture",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "sentence-courses",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "de",
+        "mode": "light",
+        "route": "sentence-courses",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "today",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "today",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "learn",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "learn",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "practice",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "practice",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "review",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "review",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "library",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "library",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "settings",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "settings",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "vocabulary",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "vocabulary",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "kanji",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "kanji",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "grammar-academy",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "grammar-academy",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "sentence-academy",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "sentence-academy",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "reading-academy",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "reading-academy",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "dictionary",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "dictionary",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "kana-course",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "kana-course",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "kana",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "kana",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "kana-games",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "kana-games",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "hanja",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "hanja",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "active-kanji",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "active-kanji",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "context",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "context",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "sprint",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "sprint",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "natural-collocations",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "natural-collocations",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "collocation",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "collocation",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "transitivity",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "transitivity",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "transfer",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "transfer",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "checkpoint",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "checkpoint",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "journey",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "journey",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "forge",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "forge",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "extended-writing",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "extended-writing",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "writing",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "writing",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "sentence",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "sentence",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "scramble",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "scramble",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "grammar",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "grammar",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "retell",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "retell",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "listening-depth",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "listening-depth",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "listening",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "listening",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "dictation",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "dictation",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "word-audio",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "word-audio",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "shadowing",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "shadowing",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "speaking",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "speaking",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "pragmatics",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "pragmatics",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "register",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "register",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "listenrespond",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "listenrespond",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "spontaneous",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "spontaneous",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "guided-dialogue",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "guided-dialogue",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "conversation",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "conversation",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "branching",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "branching",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "fluency",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "fluency",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "workout5",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "workout5",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "workout10",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "workout10",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "workout20",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "workout20",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "mixed",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "mixed",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "assessments",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "assessments",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "placement",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "placement",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "games",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "games",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "word-recovery",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "word-recovery",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "leech",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "leech",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "mistake-clinic",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "mistake-clinic",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "kana-recovery",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "kana-recovery",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "progress",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "progress",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "kana-settings",
+        "width": 320,
+        "status": "FAIL"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "kana-settings",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "word-settings",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "word-settings",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "sentence-settings",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "sentence-settings",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "kana-progress",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "kana-progress",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "word-progress",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "word-progress",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "sentence-progress",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "sentence-progress",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "personal-reader",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "personal-reader",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "sentence-library",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "sentence-library",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "word-collections",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "word-collections",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "word-notes",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "word-notes",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "word-compare",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "word-compare",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "kana-charts",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "kana-charts",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "capture",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "capture",
+        "width": 1440,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "sentence-courses",
+        "width": 320,
+        "status": "PASS"
+      },
+      {
+        "locale": "ko",
+        "mode": "dark",
+        "route": "sentence-courses",
+        "width": 1440,
+        "status": "PASS"
+      }
+    ]
+  },
+  "contrast": {
+    "screenObservations": 114,
+    "lowContrastDirectText": 0,
+    "unnamedVisibleControls": 0,
+    "tinyInlineAttributionObservations": 3,
+    "pageErrors": []
+  },
+  "browserChecks": [
+    {
+      "fixture": "r138-session-browser.mjs",
+      "initialExit": 0,
+      "retestExit": null,
+      "status": "PASS",
+      "note": "Executed in the first repair candidate."
+    },
+    {
+      "fixture": "backup-browser.mjs",
+      "initialExit": 0,
+      "retestExit": null,
+      "status": "PASS",
+      "note": "Executed in the first repair candidate."
+    },
+    {
+      "fixture": "stress-quota-browser.mjs",
+      "initialExit": 0,
+      "retestExit": null,
+      "status": "PASS",
+      "note": "Executed in the first repair candidate."
+    },
+    {
+      "fixture": "stress-kana-completion.mts",
+      "initialExit": 0,
+      "retestExit": null,
+      "status": "PASS",
+      "note": "Executed in the first repair candidate."
+    },
+    {
+      "fixture": "stress-kana-recovery.mts",
+      "initialExit": 1,
+      "retestExit": 0,
+      "status": "PASS",
+      "note": "A timeout/obsolete UI assertion is not a current product defect unless reproduced in the actual workflow."
+    },
+    {
+      "fixture": "stress-draft-browser.mts",
+      "initialExit": 0,
+      "retestExit": null,
+      "status": "PASS",
+      "note": "Executed in the first repair candidate."
+    },
+    {
+      "fixture": "stress-bunsho-recovery.mjs",
+      "initialExit": 1,
+      "retestExit": 0,
+      "status": "PASS",
+      "note": "A timeout/obsolete UI assertion is not a current product defect unless reproduced in the actual workflow."
+    },
+    {
+      "fixture": "r138-practice-browser.mjs",
+      "initialExit": 0,
+      "retestExit": null,
+      "status": "PASS",
+      "note": "Executed in the first repair candidate."
+    },
+    {
+      "fixture": "r141-navigation-browser.mjs",
+      "initialExit": 0,
+      "retestExit": null,
+      "status": "PASS",
+      "note": "Executed in the first repair candidate."
+    },
+    {
+      "fixture": "r142-mobile-loading-browser.mjs",
+      "initialExit": 0,
+      "retestExit": null,
+      "status": "PASS",
+      "note": "Executed in the first repair candidate."
+    },
+    {
+      "fixture": "appearance-r134-browser.mjs",
+      "initialExit": 1,
+      "retestExit": 0,
+      "status": "PASS",
+      "note": "A timeout/obsolete UI assertion is not a current product defect unless reproduced in the actual workflow."
+    },
+    {
+      "fixture": "appearance-r136-browser.mjs",
+      "initialExit": 0,
+      "retestExit": null,
+      "status": "PASS",
+      "note": "Executed in the first repair candidate."
+    },
+    {
+      "fixture": "korean-flow.mjs",
+      "initialExit": 0,
+      "retestExit": null,
+      "status": "PASS",
+      "note": "Executed in the first repair candidate."
+    },
+    {
+      "fixture": "reading-flow.mjs",
+      "initialExit": 1,
+      "retestExit": 0,
+      "status": "PASS",
+      "note": "A timeout/obsolete UI assertion is not a current product defect unless reproduced in the actual workflow."
+    },
+    {
+      "fixture": "grammar-disclosure.mjs",
+      "initialExit": 1,
+      "retestExit": 0,
+      "status": "PASS",
+      "note": "A timeout/obsolete UI assertion is not a current product defect unless reproduced in the actual workflow."
+    },
+    {
+      "fixture": "disclosure-flow.mjs",
+      "initialExit": 1,
+      "retestExit": 0,
+      "status": "PASS",
+      "note": "A timeout/obsolete UI assertion is not a current product defect unless reproduced in the actual workflow."
+    },
+    {
+      "fixture": "curriculum-flow.mjs",
+      "initialExit": 1,
+      "retestExit": 0,
+      "status": "PASS",
+      "note": "A timeout/obsolete UI assertion is not a current product defect unless reproduced in the actual workflow."
+    },
+    {
+      "fixture": "subtitle-flow.mjs",
+      "initialExit": 0,
+      "retestExit": null,
+      "status": "PASS",
+      "note": "Executed in the first repair candidate."
+    },
+    {
+      "fixture": "final-pack-recovery-browser.mjs",
+      "finalExit": 0,
+      "status": "PASS"
+    },
+    {
+      "fixture": "final-academy-pack-browser.mjs",
+      "finalExit": 0,
+      "status": "PASS"
+    },
+    {
+      "fixture": "audit-r130-offline.mjs",
+      "finalExit": 0,
+      "status": "PASS"
+    },
+    {
+      "fixture": "final-placement-browser.mjs",
+      "finalExit": 0,
+      "status": "PASS"
+    },
+    {
+      "fixture": "audit-r137-ui.mts",
+      "finalExit": 0,
+      "status": "PASS"
+    },
+    {
+      "fixture": "final-learning-browser.mjs",
+      "status": "PASS"
+    },
+    {
+      "fixture": "final-content-invariants.mjs",
+      "status": "PASS"
+    },
+    {
+      "fixture": "targeted-grammar-transfer-recovery",
+      "status": "PASS"
+    }
+  ],
+  "gates": {
+    "LEX": {
+      "tested": "Complete current course inventory, all 15,769 Korean gradable sense-answer sets, source/context structure, actual reading and Korean meaning review, targeted semantic sample.",
+      "unverified": "Native linguistic certification, optional reference senses, full German gloss coverage and exact historical intermediate ledgers.",
+      "testedStatus": "PASS",
+      "unverifiedStatus": "UNVERIFIED"
+    },
+    "GRD": {
+      "tested": "Exact target identities, positive and negative objective grades, assisted Again restriction and five-subject review, undo and resume.",
+      "unverified": "Every possible natural paraphrase and every subjective response.",
+      "testedStatus": "PASS",
+      "unverifiedStatus": "UNVERIFIED"
+    },
+    "GRM": {
+      "tested": "420/420 contextual grammar items, 1,260 EN/KO/DE feedback strings, 112 lessons, tested prerequisite DAG and assisted transfer recovery.",
+      "unverified": "Independent review of every nuance/example and all learner paths.",
+      "testedStatus": "PASS",
+      "unverifiedStatus": "UNVERIFIED"
+    },
+    "KAN": {
+      "tested": "All 2,136 have at least one eligible contextual review word, 7,653 resolving links, 839 trilingual authored references, 724 authored phrases, mixed review and 40 contextual kanji questions.",
+      "unverified": "Native handwriting or stroke recognition certification.",
+      "testedStatus": "PASS",
+      "unverifiedStatus": "UNVERIFIED"
+    },
+    "RDL": {
+      "tested": "260 reading passages; actual quiz, wrong answer and persisted score; retell and listening transcript/depth resume; integrated reading/listening turns.",
+      "unverified": "Audio-only accuracy on physical speech hardware, all passages/question combinations.",
+      "testedStatus": "PASS",
+      "unverifiedStatus": "UNVERIFIED"
+    },
+    "CORE": {
+      "tested": "Actual five-subject mixed-review, pause, exact resume, suspension, undo/regrade and reload; Today and practice routes.",
+      "unverified": "All possible real learner profiles and long study histories.",
+      "testedStatus": "PASS",
+      "unverifiedStatus": "UNVERIFIED"
+    },
+    "OFF": {
+      "tested": "55 MiB two-release upgrade with other tab protected and 1,110 verified assets; exact final build complete resumed installation and 11 network-disabled screens.",
+      "unverified": "Hardware-specific storage eviction, all historic version-to-version migrations.",
+      "testedStatus": "PASS",
+      "unverifiedStatus": "UNVERIFIED"
+    },
+    "UX": {
+      "tested": "432 initial route/locale/width observations, five repaired overflow combinations; 36 final targeted checks all pass; 114 standard theme contrast scans and all 36 theme buttons, customization, real readability.",
+      "unverified": "Full WCAG certification, every possible custom palette, physical Android/iOS.",
+      "testedStatus": "PASS",
+      "unverifiedStatus": "UNVERIFIED"
+    },
+    "PROD": {
+      "tested": "Actual writing model/self-review, integrated writing/speaking, saved assisted transfer, writing interruption/resume.",
+      "unverified": "Objective native-speaker writing/speaking certification or speech recognition scoring.",
+      "testedStatus": "PASS",
+      "unverifiedStatus": "UNVERIFIED"
+    },
+    "CONV": {
+      "tested": "Guided dialogue advances, branching and spontaneous/reg/register routes, real integrated scenario and scenario pack recovery.",
+      "unverified": "Every dialogue branch, contextual appropriateness and native-speaker review.",
+      "testedStatus": "PASS",
+      "unverifiedStatus": "UNVERIFIED"
+    },
+    "ADAPT": {
+      "tested": "Current recommendation/profile/daily goals engine tests, mistake-retention checks, current checkpoint and integrated outcomes, Today and weakness routes.",
+      "unverified": "Real learner outcomes and recommendation utility across prolonged use.",
+      "testedStatus": "PASS",
+      "unverifiedStatus": "UNVERIFIED"
+    },
+    "NAV": {
+      "tested": "72 direct routes, keyboard tabs, shortcuts, goal/search/scroll return, mobile repeated-tap and Back cancellation, cross-locale navigation.",
+      "unverified": "Every internal modal/gesture/state combination and every physical device.",
+      "testedStatus": "PASS",
+      "unverifiedStatus": "UNVERIFIED"
+    },
+    "DATA": {
+      "tested": "Populated backup merge/conflict/restore, stale-tab conflict, corrupt import rejection, exact-once final completion, abrupt draft and feedback resume across sampled activities, 25-question placement resume.",
+      "unverified": "Unavailable original private historical backups and last keystroke before durable commit.",
+      "testedStatus": "PASS",
+      "unverifiedStatus": "UNVERIFIED"
+    },
+    "ASSESS": {
+      "tested": "Full six-question checkpoint and 25-question placement, persisted evidence and one attempt, 602 held-out items isolated according to engine fixture.",
+      "unverified": "Every individual unit/course assessment interactive combination and formal CEFR validation.",
+      "testedStatus": "PASS",
+      "unverifiedStatus": "UNVERIFIED"
+    },
+    "AUDIO": {
+      "tested": "2,980 exact native-word metadata matches and integrity rejection; five actual source samples retrieved with browser headers and matching hashes; transcript rescue and self-review.",
+      "unverified": "All remote downloads on every network, actual native dialogue/reading corpus absent, hardware microphones and device voices.",
+      "testedStatus": "PASS",
+      "unverifiedStatus": "UNVERIFIED"
+    },
+    "PERF": {
+      "tested": "Current direct routes and loading/cancellation states functional; R142 paired prior benchmark retained as historical context.",
+      "unverified": "Current production load/interaction metrics on physical devices and all network conditions.",
+      "testedStatus": "PASS",
+      "unverifiedStatus": "UNVERIFIED"
+    },
+    "ALL": {
+      "tested": "Consolidated qualification gates, bounded repair and exact release checks.",
+      "unverified": "No proof of universal faultlessness or exhaustive future behavior.",
+      "testedStatus": "PASS",
+      "unverifiedStatus": "UNVERIFIED"
+    }
+  }
+}

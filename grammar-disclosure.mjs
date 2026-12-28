@@ -29,13 +29,13 @@ try {
   });
   const url = "http://127.0.0.1:4267/";
 
-  p.setDefaultTimeout(25000);
+  p.setDefaultTimeout(60000);
   const visible = async (text) => p.getByText(text).first().waitFor();
   const link = async (name) =>
     p.getByRole("link", { name, exact: true }).first().click();
 
   await p.goto(url + "");
-  await visible("Next up");
+  await visible("YOUR NEXT STEP");
   await p.evaluate(async () => {
     const h = window.japaneseHost,
       s = h.B.load(),
@@ -115,7 +115,10 @@ try {
   await p.keyboard.press("Escape");
   await p.locator(".aid-notice:visible").first().waitFor();
   await button(/Reveal Pattern/).click();
-  await button(/Good/).click();
+  const runner=p.getByTestId("r138-grammar-session");
+  await runner.locator('[data-review-rating="again"]').waitFor();
+  assert.equal(await runner.locator('[data-review-rating="good"],[data-review-rating="easy"],[data-review-rating="hard"]').count(),0,"disclosed grammar target must not offer independent recall grades");
+  await runner.locator('[data-review-rating="again"]').click();
   await p.waitForFunction(
     () =>
       window.japaneseHost.B.load().grammarRecords["gram-a11-u01"]

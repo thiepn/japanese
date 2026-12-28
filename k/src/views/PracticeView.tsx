@@ -1,3 +1,4 @@
+import {PackLoadNotice,useRetryablePack} from '../components/PackLoadNotice';
 import { ContextVocabularyStudio } from "../components/ContextVocabularyStudio";
 import { PracticeSprint } from "../components/PracticeSprint";
 import { RecoverySprint } from "../components/RecoverySprint";
@@ -314,14 +315,14 @@ export const PracticeView: React.FC = () => {
       setHandsFreeActiveIdx(null);
       setHandsFreePhase(null);
     }
-    if (subTab === 'collocations') ensureV4Collocations().catch(() => {});
-    if (subTab === 'scenarios' || subTab === 'fluency') ensureV4Scenarios().catch(() => {});
-    if (subTab === 'listening') ensureV4Specialized().catch(() => {});
     if (subTab === 'scramble' || subTab === 'leech') {
       ensureLevelLoaded(preferences.selectedLevel).catch(() => {});
     }
   }, [subTab, handsFreeRunning, ensureV4Collocations, ensureV4Scenarios, ensureV4Specialized, ensureLevelLoaded, preferences.selectedLevel]);
 
+  const collocationLoad=useRetryablePack(subTab==='collocations',!!v4Collocations,ensureV4Collocations);
+  const scenarioLoad=useRetryablePack(subTab==='scenarios'||subTab==='fluency',!!v4Scenarios,ensureV4Scenarios);
+  const moraLoad=useRetryablePack(subTab==='listening',!!v4Specialized,ensureV4Specialized);
   // Derived data
   const loadedVocab = useMemo(() => {
     void loadedLevels;
@@ -889,6 +890,7 @@ export const PracticeView: React.FC = () => {
       {/* ==================== 1. COLLOCATIONS (V4 + CURATED STUDIO) ==================== */}
       {subTab === 'collocations' && (
         <div className="space-y-8" data-testid="practice-collocations-studio">
+          {!v4Collocations && <PackLoadNotice status={collocationLoad} lang={preferences.uiLanguage} label="Collocation explorer|연어 탐색|Kollokationen"/>}
           {v4Collocations && (
             <V4CollocationExplorer
               isKo={isKo}
@@ -1228,16 +1230,16 @@ export const PracticeView: React.FC = () => {
               <h2 className="flex items-center gap-2 font-display text-lg font-semibold text-[#1C1B19] dark:text-[#F2F0EC]">
                 <Volume2 className="h-4 w-4 text-[#27496D] dark:text-[#6B9FD4]" aria-hidden="true" />
                 {isKo
-                  ? `모라 대조 (${v4Specialized?.moraDrills.length ?? 0}) · 도쿄 피치 참고 (${intelligence?.pitchContrasts.length ?? 0}쌍)`
-                  : `Mora contrasts (${v4Specialized?.moraDrills.length ?? 0}) & Tokyo pitch reference (${intelligence?.pitchContrasts.length ?? 0})`}
+                  ? `모라 대조 (${v4Specialized?.moraDrills.length ?? "…"}) · 도쿄 피치 참고 (${intelligence?.pitchContrasts.length ?? 0}쌍)`
+                  : `Mora contrasts (${v4Specialized?.moraDrills.length ?? "…"}) & Tokyo pitch reference (${intelligence?.pitchContrasts.length ?? 0})`}
               </h2>
             </div>
 
-            <MoraPitchLabPanel
+            {!v4Specialized?<PackLoadNotice status={moraLoad} lang={preferences.uiLanguage} label="Mora and pitch|모라와 피치|Moren und Tonhöhe"/>:<MoraPitchLabPanel
               isKo={isKo}
               moraDrills={v4Specialized?.moraDrills || []}
               pitchGroups={intelligence?.pitchContrasts || []}
-            />
+            />}
           </section>
         </div>
       )}
@@ -1261,7 +1263,7 @@ export const PracticeView: React.FC = () => {
               }}
             />
           ) : (
-            <p className="text-sm text-[#5C5952] dark:text-[#A4A9B4]">{t.common.loading}</p>
+            <PackLoadNotice status={scenarioLoad} lang={preferences.uiLanguage} label="Branching scenarios|분기 대화|Verzweigte Dialoge"/>
           )}
         </div>
       )}
@@ -1269,7 +1271,7 @@ export const PracticeView: React.FC = () => {
       {/* ==================== 1C. V4 ACTIVE FLUENCY STUDIO ==================== */}
       {subTab === 'fluency' && (
         <div data-testid="practice-v4-fluency">
-          <V4FluencyStudio
+          {!v4Scenarios?<PackLoadNotice status={scenarioLoad} lang={preferences.uiLanguage} label="Fluency scenarios|유창성 연습|Sprechsituationen"/>:<V4FluencyStudio
             isKo={isKo}
             expressions={intelligence?.expressions || []}
             scenarios={v4Scenarios?.scenarios || []}
@@ -1278,7 +1280,7 @@ export const PracticeView: React.FC = () => {
             onInspectWord={(lid) => {
               ensureLevelLoaded(preferences.selectedLevel).then(() => setInspectedWordId(lid));
             }}
-          />
+          />}
         </div>
       )}
 

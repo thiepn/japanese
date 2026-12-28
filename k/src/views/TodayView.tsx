@@ -537,11 +537,11 @@ export const TodayView: React.FC = () => {
       />
 
       {/* Analytics Snapshot & 7-Day Exact FSRS Forecast */}
-      <section className="grid gap-6 lg:grid-cols-12">
+      <section className="grid min-w-0 grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Honest Progress Snapshot */}
-        <div className="rounded-xl border border-[#E5E1D9] bg-white p-6 dark:border-[#2C313E] dark:bg-[#1A1D24] lg:col-span-6">
-          <div className="flex items-center justify-between">
-            <h2 className="font-display text-lg font-semibold text-[#1C1B19] dark:text-[#F2F0EC]">
+        <div className="min-w-0 rounded-xl border border-[#E5E1D9] bg-white p-6 dark:border-[#2C313E] dark:bg-[#1A1D24] lg:col-span-6">
+          <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
+            <h2 className="min-w-0 [overflow-wrap:anywhere] font-display text-lg font-semibold text-[#1C1B19] dark:text-[#F2F0EC]">
               {t.today.progressSnapshot}
             </h2>
             <button
@@ -549,12 +549,12 @@ export const TodayView: React.FC = () => {
               onClick={() => setActiveTab('practice')}
               className="text-xs font-medium text-[#27496D] hover:underline dark:text-[#6B9FD4]"
             >
-              {isKo ? '지식 맵 · 예측 분석 보기 →' : 'Knowledge Map & Forecast →'}
+              {isKo ? '지식 맵 · 예측 분석 보기 →' : preferences.uiLanguage==='de'?'Wissenskarte & Prognose →':'Knowledge Map & Forecast →'}
             </button>
           </div>
 
           <div className="mt-5 grid grid-cols-2 gap-4">
-            <div className="rounded-lg bg-[#F9F8F6] p-3.5 dark:bg-[#222630]">
+            <div className="min-w-0 [overflow-wrap:anywhere] rounded-lg bg-[#F9F8F6] p-3.5 dark:bg-[#222630]">
               <p className="text-xs text-[#5C5952] dark:text-[#A4A9B4]">{t.today.establishedVocab}</p>
               <p className="mt-1 font-mono-nums text-2xl font-semibold text-[#2E7D5B] dark:text-[#4EA87E]">
                 {analytics.vocabEstablishedCount}
@@ -563,18 +563,18 @@ export const TodayView: React.FC = () => {
                 {t.today.introducedVocab}: {analytics.vocabIntroducedCount}
               </p>
             </div>
-            <div className="rounded-lg bg-[#F9F8F6] p-3.5 dark:bg-[#222630]">
+            <div className="min-w-0 [overflow-wrap:anywhere] rounded-lg bg-[#F9F8F6] p-3.5 dark:bg-[#222630]">
               <p className="text-xs text-[#5C5952] dark:text-[#A4A9B4]">{t.today.establishedKanji}</p>
               <p className="mt-1 font-mono-nums text-2xl font-semibold text-[#27496D] dark:text-[#6B9FD4]">
                 {analytics.kanjiEstablishedCount}
               </p>
               <p className="mt-0.5 text-[11px] text-[#5C5952] dark:text-[#A4A9B4]">
-                {isKo ? '도입됨' : 'Introduced'}: {analytics.kanjiIntroducedCount} / 2,136
+                {isKo ? '도입됨' : preferences.uiLanguage==='de'?'Eingeführt':'Introduced'}: {analytics.kanjiIntroducedCount} / 2,136
               </p>
             </div>
-            <div className="rounded-lg bg-[#F9F8F6] p-3.5 dark:bg-[#222630]">
+            <div className="min-w-0 [overflow-wrap:anywhere] rounded-lg bg-[#F9F8F6] p-3.5 dark:bg-[#222630]">
               <p className="text-xs text-[#5C5952] dark:text-[#A4A9B4]">
-                {isKo ? '최근 30일 실측 정답률' : '30-Day Observed Accuracy'}
+                {isKo ? '최근 30일 실측 정답률' : preferences.uiLanguage==='de'?'Antwortgenauigkeit · 30 Tage':'30-Day Observed Accuracy'}
               </p>
               <p className="mt-1 font-mono-nums text-2xl font-semibold text-[#1C1B19] dark:text-[#F2F0EC]">
                 {analytics.observedAccuracy30d !== null ? `${analytics.observedAccuracy30d}%` : '—'}
@@ -585,7 +585,7 @@ export const TodayView: React.FC = () => {
                   : t.common.unassessed}
               </p>
             </div>
-            <div className="rounded-lg bg-[#F9F8F6] p-3.5 dark:bg-[#222630]">
+            <div className="min-w-0 [overflow-wrap:anywhere] rounded-lg bg-[#F9F8F6] p-3.5 dark:bg-[#222630]">
               <p className="text-xs text-[#5C5952] dark:text-[#A4A9B4]">{t.today.streakLabel}</p>
               <p className="mt-1 font-mono-nums text-2xl font-semibold text-[#1C1B19] dark:text-[#F2F0EC]">
                 {analytics.activeDays14d} / 14
@@ -599,16 +599,16 @@ export const TodayView: React.FC = () => {
           <p className="mt-4 text-xs leading-relaxed text-[#5C5952] dark:text-[#A4A9B4]">
             {isKo
               ? '정착(Established) 판정 기준: 서로 다른 2일 이상 독립 회상 성공 + 7일 이상 지연 간격 + FSRS 안정도(Stability) ≥ 7일.'
-              : 'Established status requires ≥ 2 independent recalls on distinct days, ≥ 7-day delayed retrieval, and FSRS stability ≥ 7 days.'}
+              : preferences.uiLanguage==='de'?'Gefestigt: mindestens zwei unabhängige Abrufe an verschiedenen Tagen, mindestens sieben Tage verzögerter Abruf und FSRS-Stabilität von mindestens sieben Tagen.':'Established status requires ≥ 2 independent recalls on distinct days, ≥ 7-day delayed retrieval, and FSRS stability ≥ 7 days.'}
           </p>
         </div>
 
         {/* 7-Day Exact Scheduled FSRS Forecast */}
-        <div className="rounded-xl border border-[#E5E1D9] bg-white p-6 dark:border-[#2C313E] dark:bg-[#1A1D24] lg:col-span-6">
-          <div className="flex items-center justify-between">
-            <h2 className="flex items-center gap-2 font-display text-lg font-semibold text-[#1C1B19] dark:text-[#F2F0EC]">
-              <Calendar className="h-4 w-4 text-[#27496D] dark:text-[#6B9FD4]" aria-hidden="true" />
-              {t.today.forecastTitle}
+        <div className="min-w-0 rounded-xl border border-[#E5E1D9] bg-white p-6 dark:border-[#2C313E] dark:bg-[#1A1D24] lg:col-span-6">
+          <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
+            <h2 className="flex min-w-0 items-center gap-2 font-display text-lg font-semibold text-[#1C1B19] dark:text-[#F2F0EC]">
+              <Calendar className="h-4 w-4 shrink-0 text-[#27496D] dark:text-[#6B9FD4]" aria-hidden="true" />
+              <span className="min-w-0 [overflow-wrap:anywhere]">{t.today.forecastTitle}</span>
             </h2>
             <span className="font-mono-nums text-xs text-[#5C5952] dark:text-[#A4A9B4]">
               R = {Math.round(preferences.desiredRetention * 100)}%
@@ -638,7 +638,7 @@ export const TodayView: React.FC = () => {
                     />
                   </div>
                   <span className="text-[11px] text-[#5C5952] dark:text-[#A4A9B4]">
-                    {idx === 0 ? (isKo ? '오늘' : 'Today') : day.label}
+                    {idx === 0 ? (isKo ? '오늘' : preferences.uiLanguage==='de'?'Heute':'Today') : day.label}
                   </span>
                 </div>
               );

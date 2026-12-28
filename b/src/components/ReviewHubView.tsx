@@ -941,10 +941,10 @@ export const ReviewHubView: React.FC<ReviewHubViewProps> = ({
             data-testid="review-forecast-section"
             className="bg-[#FCFBF7] dark:bg-[#141923] border border-[#DFD6C7] dark:border-slate-800 rounded-2xl p-5 space-y-3"
           >
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <Calendar className="w-4 h-4 text-[#C83E2B] dark:text-rose-400" />
-                <h2 className="font-display text-base font-bold text-stone-900 dark:text-white">
+            <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
+              <div className="flex min-w-0 items-center gap-2">
+                <Calendar className="w-4 h-4 shrink-0 text-[#C83E2B] dark:text-rose-400" />
+                <h2 className="min-w-0 break-words font-display text-base font-bold text-stone-900 dark:text-white">
                   {t3(lang, {
                     en: '7-Day Review Forecast',
                     ko: '7일 복습 예정 분포',
@@ -952,7 +952,7 @@ export const ReviewHubView: React.FC<ReviewHubViewProps> = ({
                   })}
                 </h2>
               </div>
-              <span className="text-[11px] font-mono-tabular text-stone-500 dark:text-slate-400">
+              <span className="min-w-0 max-w-full whitespace-normal break-words text-xs font-mono-tabular text-stone-500 dark:text-slate-400">
                 {t3(lang, {
                   en: 'Vermilion: SM-2 · Indigo: FSRS',
                   ko: '주홍: 문장 SM-2 · 남색: 문법 FSRS',

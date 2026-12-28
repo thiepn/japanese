@@ -1,3 +1,4 @@
+import {PackLoadNotice,useRetryablePack} from '../components/PackLoadNotice';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   BookOpen,
@@ -74,7 +75,7 @@ export const ImmersionView: React.FC = () => {
   const tabs=useRef<HTMLDivElement>(null)
   const [subTab, setSubTab] = useState<ImmersionSubTab>(()=>new URLSearchParams(location.search).get('tab')==='personal'?'personal':'series');
   const [passages, setPassages] = useState<ReadingPassage[]>([]);
-  const [loadingPassages, setLoadingPassages] = useState(true);
+  const [passagesReady,setPassagesReady]=useState(false);
   const [selectedLevel, setSelectedLevel] = useState<CEFRLevel>(preferences.selectedLevel);
   const [selectedKind, setSelectedKind] = useState<'all' | 'dialogue' | 'graded-reading' | 'practical-text'>('all');
   const [activePassageId, setActivePassageId] = useState<string | null>(null);
@@ -140,36 +141,19 @@ export const ImmersionView: React.FC = () => {
     };
   }, [localMediaUrl]);
 
-  useEffect(() => {
-    let active = true;
-    contentService
-      .loadImmersion()
-      .then((list) => {
-        if (!active) return;
-        setPassages(list);
-        const firstForLevel = list.find((p) => p.level === selectedLevel) || list[0];
-        if (firstForLevel) setActivePassageId(firstForLevel.id);
-      })
-      .finally(() => {
-        if (active) setLoadingPassages(false);
-      });
-    ensureV4ImmersionSeries().catch(() => {});
-    return () => {
-      active = false;
-    };
-  }, [ensureV4ImmersionSeries]);
-
-  // Ensure vocab is loaded when analyzing personal text or scanning i+1 corpus
-  useEffect(() => {
-    if ((subTab === 'personal' || subTab === 'iplusone') && !tokenizerReady) {
-      Promise.all(LEVELS.map((l) => ensureLevelLoaded(l)))
-        .then(() => setTokenizerReady(true))
-        .catch(() => setTokenizerReady(true));
-    }
-  }, [subTab, tokenizerReady, ensureLevelLoaded]);
-
+  const loadPassages=React.useCallback(async()=>{
+    const list=await contentService.loadImmersion();
+    setPassages(list);
+    const first=list.find(p=>p.level===selectedLevel)||list[0];
+    if(first)setActivePassageId(first.id);
+    setPassagesReady(true);
+  },[selectedLevel]);
+  const passageLoad=useRetryablePack(subTab==='series'||subTab==='graded',passagesReady,loadPassages);
+  const seriesLoad=useRetryablePack(subTab==='series',!!v4ImmersionSeries,ensureV4ImmersionSeries);
+  const loadTokenizer=React.useCallback(async()=>{await Promise.all(LEVELS.map(l=>ensureLevelLoaded(l)));setTokenizerReady(true)},[ensureLevelLoaded]);
+  const tokenizerLoad=useRetryablePack(subTab==='personal'||subTab==='iplusone',tokenizerReady,loadTokenizer);
   const iPlusMatches = useMemo(() => {
-    if (subTab !== 'iplusone') return [];
+    if (subTab !== 'iplusone'||!tokenizerReady) return [];
     const loaded = contentService.getAllLoadedVocab();
     const scoped = iPlusLevel === 'all' ? loaded : loaded.filter((v) => v.level === iPlusLevel);
     const results = findIPlusOneSentences({
@@ -233,6 +217,7 @@ export const ImmersionView: React.FC = () => {
   const analysisRun=useRef(0)
   const [fileError,fileFailed]=useState(false)
   const handleAnalyzePersonalText = async (overrideText?: string) => {
+    if(!tokenizerReady)return;
     const run=++analysisRun.current
     await Promise.all(LEVELS.map((l) => ensureLevelLoaded(l)));
     if(run!==analysisRun.current)return
@@ -443,7 +428,7 @@ export const ImmersionView: React.FC = () => {
                 : 'text-[#5C5952] hover:text-[#1C1B19] dark:text-[#A4A9B4] dark:hover:text-[#F2F0EC]'
             }`}
           >
-            {isKo ? `연속 스토리 (${v4ImmersionSeries?.series.length || 10})` : `Story Series (${v4ImmersionSeries?.series.length || 10})`}
+            {isKo ? `연속 스토리 (${v4ImmersionSeries?.series.length ?? "…"})` : `Story Series (${v4ImmersionSeries?.series.length ?? "…"})`}
             {subTab === 'series' && (
               <span className="absolute inset-x-0 -bottom-[17px] h-0.5 bg-[#C83E2B] dark:bg-[#E86F5B]" />
             )}
@@ -560,7 +545,7 @@ export const ImmersionView: React.FC = () => {
 
       {/* ==================== 0. V4 CONNECTED STORY SERIES ==================== */}
       {subTab === 'series' && (
-        v4ImmersionSeries ? (
+        v4ImmersionSeries&&passagesReady ? (
           <StorySeriesPanel
             isKo={isKo}
             seriesList={v4ImmersionSeries.series}
@@ -578,7 +563,7 @@ export const ImmersionView: React.FC = () => {
             }}
           />
         ) : (
-          <p className="text-sm text-[#5C5952] dark:text-[#A4A9B4]">{t.common.loading}</p>
+          <><PackLoadNotice status={passageLoad} lang={preferences.uiLanguage} label="Reading passages|읽기 지문|Lesetexte"/><PackLoadNotice status={seriesLoad} lang={preferences.uiLanguage} label="Story series|연속 스토리|Lesereihen"/></>
         )
       )}
 
@@ -657,8 +642,8 @@ export const ImmersionView: React.FC = () => {
             </div>
           </div>
 
-          {loadingPassages ? (
-            <p className="text-sm text-[#5C5952] dark:text-[#A4A9B4]">{t.common.loading}</p>
+          {!passagesReady ? (
+            <PackLoadNotice status={passageLoad} lang={preferences.uiLanguage} label="Reading passages|읽기 지문|Lesetexte"/>
           ) : (
             <div className="grid gap-6 lg:grid-cols-12">
               {/* Passage selector list */}
@@ -912,6 +897,7 @@ export const ImmersionView: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => handleAnalyzePersonalText()}
+                    disabled={!tokenizerReady}
                     data-testid="analyze-personal-text-btn"
                     className="inline-flex items-center gap-1.5 rounded-lg bg-[#C83E2B] px-4 py-1.5 text-xs font-medium text-white hover:bg-[#AE3120]"
                   >
@@ -1413,8 +1399,9 @@ export const ImmersionView: React.FC = () => {
         </div>
       )}
 
+      {(subTab==='personal'||subTab==='iplusone')&&!tokenizerReady&&<PackLoadNotice status={tokenizerLoad} lang={preferences.uiLanguage} label="Vocabulary analysis|어휘 분석|Wortschatzanalyse"/>}
       {/* ==================== 3. OFFLINE i+1 SENTENCE FINDER ==================== */}
-      {subTab === 'iplusone' && (
+      {subTab === 'iplusone' && tokenizerReady && (
         <div data-testid="immersion-iplusone-panel" className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E5E1D9] bg-white p-4 dark:border-[#2C313E] dark:bg-[#1A1D24]">
             <div>

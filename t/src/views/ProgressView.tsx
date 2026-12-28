@@ -1168,8 +1168,8 @@ export const ProgressView: React.FC<{ embedded?: boolean; hideSubNav?: boolean }
               </div>
             </div>
 
-            <div className="grid gap-4 md:grid-cols-2">
-              <div className="space-y-1.5">
+            <div className="grid min-w-0 grid-cols-1 gap-4 md:grid-cols-2">
+              <div className="min-w-0 space-y-1.5">
                 <label
                   htmlFor="setting-kotoba-url"
                   className="block text-xs font-semibold text-slate-900 dark:text-slate-50"
@@ -1184,7 +1184,7 @@ export const ProgressView: React.FC<{ embedded?: boolean; hideSubNav?: boolean }
                   onBlur={flushKotobaUrl}
                   aria-invalid={kotobaUrlInvalid || undefined}
                   placeholder={tr(locale, 'https://japanese.thiepn.dev/kotoba or /kotoba', 'https://japanese.thiepn.dev/kotoba 또는 /kotoba', 'https://japanese.thiepn.dev/kotoba oder /kotoba')}
-                  className={`w-full rounded-xl border bg-slate-50 px-3 py-2 font-mono text-xs text-slate-900 focus:bg-white dark:focus:bg-[#131924] focus:outline-none dark:bg-[#1A2232] dark:text-slate-50 ${
+                  className={`min-w-0 w-full rounded-xl border bg-slate-50 px-3 py-2 font-mono text-xs text-slate-900 focus:bg-white dark:focus:bg-[#131924] focus:outline-none dark:bg-[#1A2232] dark:text-slate-50 ${
                     kotobaUrlInvalid
                       ? 'border-[#D14334] focus:border-[#D14334] dark:border-[#F27B6D] dark:focus:border-[#F27B6D]'
                       : 'border-slate-200 focus:border-[#D14334] dark:border-slate-700/80 dark:focus:border-[#F27B6D]'
@@ -1200,14 +1200,14 @@ export const ProgressView: React.FC<{ embedded?: boolean; hideSubNav?: boolean }
                     )}
                   </p>
                 ) : (
-                  <p className="truncate font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                  <p className="break-all font-mono text-[11px] text-slate-500 dark:text-slate-400">
                     {tr(locale, 'Resolved:', '실제 연결:', 'Aufgelöst:')}{' '}
                     {resolveCompanionBaseUrl('kotoba', companionConfig)}
                   </p>
                 )}
               </div>
 
-              <div className="space-y-1.5">
+              <div className="min-w-0 space-y-1.5">
                 <label
                   htmlFor="setting-bunshou-url"
                   className="block text-xs font-semibold text-slate-900 dark:text-slate-50"
@@ -1222,7 +1222,7 @@ export const ProgressView: React.FC<{ embedded?: boolean; hideSubNav?: boolean }
                   onBlur={flushBunshouUrl}
                   aria-invalid={bunshouUrlInvalid || undefined}
                   placeholder={tr(locale, 'https://japanese.thiepn.dev/bunshou or /bunshou', 'https://japanese.thiepn.dev/bunshou 또는 /bunshou', 'https://japanese.thiepn.dev/bunshou oder /bunshou')}
-                  className={`w-full rounded-xl border bg-slate-50 px-3 py-2 font-mono text-xs text-slate-900 focus:bg-white dark:focus:bg-[#131924] focus:outline-none dark:bg-[#1A2232] dark:text-slate-50 ${
+                  className={`min-w-0 w-full rounded-xl border bg-slate-50 px-3 py-2 font-mono text-xs text-slate-900 focus:bg-white dark:focus:bg-[#131924] focus:outline-none dark:bg-[#1A2232] dark:text-slate-50 ${
                     bunshouUrlInvalid
                       ? 'border-[#D14334] focus:border-[#D14334] dark:border-[#F27B6D] dark:focus:border-[#F27B6D]'
                       : 'border-slate-200 focus:border-[#1F7A54] dark:border-slate-700/80 dark:focus:border-[#4FD19B]'
@@ -1238,7 +1238,7 @@ export const ProgressView: React.FC<{ embedded?: boolean; hideSubNav?: boolean }
                     )}
                   </p>
                 ) : (
-                  <p className="truncate font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                  <p className="break-all font-mono text-[11px] text-slate-500 dark:text-slate-400">
                     {tr(locale, 'Resolved:', '실제 연결:', 'Aufgelöst:')}{' '}
                     {resolveCompanionBaseUrl('bunshou', companionConfig)}
                   </p>

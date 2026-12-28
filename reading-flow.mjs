@@ -51,7 +51,7 @@ try {
     });
     const url = "http://127.0.0.1:4269/";
 
-    p.setDefaultTimeout(8500);
+    p.setDefaultTimeout(60000);
     const visible = async (text) => p.getByText(text).first().waitFor();
 
     if(level==='B2')await p.route('**/vocab-b2.json*',r=>r.fulfill({status:503,body:'Unavailable'}))

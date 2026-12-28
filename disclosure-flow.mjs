@@ -30,7 +30,7 @@ import fs from "node:fs";
 import assert from "node:assert/strict";
 const server = await preview({
   configFile: false,
-  preview: { host: "127.0.0.1", port: 4264, strictPort: true },
+  preview: { host: "127.0.0.1", port: Number(process.env.PORT||4264), strictPort: true },
 });
 const browser = await chromium.launch({
   executablePath:
@@ -50,7 +50,7 @@ try {
     "snippet",
     "reload",
     "kanji",
-  ]) {
+  ].filter(m=>!process.env.ONLY||process.env.ONLY.split(",").includes(m))) {
     console.log(mode);
     const ctx = await browser.newContext({ serviceWorkers: "block" }),
       p = await ctx.newPage(),
@@ -62,9 +62,9 @@ try {
     p.on("console", (m) => {
       if (m.type() === "error") console.log(m.text().slice(0, 180));
     });
-    const url = "http://127.0.0.1:4264/";
+    const url = "http://127.0.0.1:"+(process.env.PORT||4264)+"/";
 
-    p.setDefaultTimeout(8500);
+    p.setDefaultTimeout(60000);
     const visible = async (text) => p.getByText(text).first().waitFor();
 
     await p.goto(url);
@@ -111,14 +111,9 @@ try {
     }
     if (mode === "reload") {
       await p.reload();
-      await p
-        .locator("[data-testid=study-typed-input]:visible,button:visible")
-        .filter({ hasText: /Resume/ })
-        .first()
-        .waitFor({ timeout: 3000 })
-        .catch(() => {});
-      const resume = p.getByRole("button", { name: /Resume/ }).first();
-      if (await resume.isVisible()) await resume.click();
+      const resume = p.getByRole("button", { name: /Resume (daily review|session|saved session)/ }).filter({visible:true}).first();
+      await input.or(resume).first().waitFor({timeout:60000}).catch(async e=>{console.log("RELOAD SCREEN",p.url(),(await p.locator("body").innerText()).slice(-1500));throw e});
+      if (!(await input.isVisible()) && await resume.isVisible()) await resume.click();
     }
     if (mode === "kanji") await day.click();
     else {

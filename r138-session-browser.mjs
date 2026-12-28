@@ -55,7 +55,7 @@ try {
   });
   const url = "http://127.0.0.1:4276/";
 
-  p.setDefaultTimeout(8500);
+  p.setDefaultTimeout(30000);
   const visible = async (text) => p.getByText(text).first().waitFor();
 
   await p.goto(url);

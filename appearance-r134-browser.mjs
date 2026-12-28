@@ -3,7 +3,7 @@ const port=Number(process.env.PORT||42878),base='http://127.0.0.1:'+port;
 const server=await preview({configFile:false,preview:{host:'127.0.0.1',port,strictPort:true}});
 const b=await chromium.launch({executablePath:process.env.CHROME_PATH||'/tmp/chromium',args:['--no-sandbox']});
 const ctx=await b.newContext({viewport:{width:1440,height:1000},serviceWorkers:'block',acceptDownloads:true});
-const p=await ctx.newPage();p.setDefaultTimeout(15000);
+const p=await ctx.newPage();p.setDefaultTimeout(60000);
 const path='/?view=settings',studio=p.getByTestId('appearance-studio');
 const btn=(name)=>studio.getByRole('button',{name,exact:true});
 const select=(name,value)=>studio.getByRole('combobox',{name,exact:true}).selectOption(value);

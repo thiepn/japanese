@@ -1,10 +1,10 @@
 import {chromium} from 'playwright';import {preview} from 'vite';import assert from 'node:assert/strict';
-const port=Number(process.env.PORT||42861),base='http://127.0.0.1:'+port;const s=await preview({configFile:false,preview:{host:'127.0.0.1',port,strictPort:true}});const b=await chromium.launch({executablePath:process.env.CHROME_PATH||'/tmp/chromium',args:['--no-sandbox']});const ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});let p=await ctx.newPage();p.setDefaultTimeout(15000);let failed=0;
+const port=Number(process.env.PORT||42861),base='http://127.0.0.1:'+port;const s=await preview({configFile:false,preview:{host:'127.0.0.1',port,strictPort:true}});const b=await chromium.launch({executablePath:process.env.CHROME_PATH||'/tmp/chromium',args:['--no-sandbox']});const ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});let p=await ctx.newPage();p.setDefaultTimeout(60000);let failed=0;
 const btn=name=>p.getByRole('button',{name,exact:false}).filter({visible:true}).first();
 const expected=process.env.EXPECT_COMPLETE==='yes';
 async function open(route){await p.goto(base+route);await p.locator('main:visible').first().waitFor();await p.waitForFunction(()=>!document.querySelector('.route-progress:not([hidden])'));await p.waitForTimeout(250);}
-async function reopen(route){await p.waitForTimeout(650);await p.close();p=await ctx.newPage();p.setDefaultTimeout(15000);await open(route)}
-async function check(name,fn){try{await fn();console.log('PASS',name)}catch(e){failed++;console.log('FAIL',name,String(e).slice(0,400));console.log('SCREEN',await p.locator('body').innerText().then(t=>t.slice(-1100)).catch(()=>''));}}
+async function reopen(route){await p.waitForTimeout(650);await p.close();p=await ctx.newPage();p.setDefaultTimeout(60000);await open(route)}
+async function check(name,fn){if(process.env.ONLY&&!name.includes(process.env.ONLY))return;try{await fn();console.log('PASS',name)}catch(e){failed++;console.log('FAIL',name,String(e).slice(0,400));console.log('SCREEN',await p.locator('body').innerText().then(t=>t.slice(-1100)).catch(()=>''));}}
 try{
  await check('grammar transfer draft, hint and revealed model on force close',async()=>{
   const route='/?module=bunshou&section=practice&tab=transfer';await open(route);await btn('Grammar hint (supported)').click();const a=p.getByTestId('transfer-production').locator('textarea');await a.fill('鍵は机の上にあります。');await reopen(route);

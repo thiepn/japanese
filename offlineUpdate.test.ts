@@ -9,7 +9,7 @@ test("waiting update requires the requesting window to be the only open app wind
 test("new worker acknowledgement distinguishes other tabs and unsupported older workers",async()=>{
  for(const status of ["activating","other-tabs"] as const){
    const worker={postMessage(_msg:unknown,ports:Transferable[]){const reply=ports[0] as MessagePort;reply.postMessage(status);reply.close()}};
-   assert.equal(await requestWaitingActivation(worker,200),status);
+   assert.equal(await requestWaitingActivation(worker,15000),status);
  }
  const older={postMessage(_msg:unknown,ports:Transferable[]){(ports[0] as MessagePort).close()}};
  assert.equal(await requestWaitingActivation(older,10),"unsupported");

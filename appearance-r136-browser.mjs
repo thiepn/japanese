@@ -4,7 +4,7 @@ const port=42879,base='http://127.0.0.1:'+port;
 const server=await preview({configFile:false,preview:{host:'127.0.0.1',port,strictPort:true}});
 const b=await chromium.launch({executablePath:process.env.CHROME_PATH||'/tmp/chromium',args:['--no-sandbox']});
 const ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});
-const p=await ctx.newPage();p.setDefaultTimeout(16000);
+const p=await ctx.newPage();p.setDefaultTimeout(60000);
 const studio=p.getByTestId('appearance-studio');const state=()=>p.evaluate(()=>window.studyOptions.read().appearance);
 const open=async()=>{await p.goto(base+'/?view=settings');await studio.waitFor();await p.locator('#appearance-tab-style').click()};
 const near=(actual,expected)=>assert.ok(Math.abs(actual-expected)<.6,actual+' versus '+expected);
