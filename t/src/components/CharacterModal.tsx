@@ -167,12 +167,12 @@ export const CharacterModal: React.FC = () => {
     >
       <div
         ref={dialogRef}
-        className="app-card max-h-[90vh] w-full max-w-2xl overflow-y-auto p-6 shadow-2xl"
+        className="app-card max-h-[calc(100dvh-2rem)] min-w-0 w-full max-w-2xl overflow-y-auto p-4 sm:p-6 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Header */}
-        <div className="flex items-start justify-between gap-4 border-b border-slate-200 pb-4 dark:border-slate-800">
-          <div className="flex items-center gap-4">
+        <div className="flex flex-wrap min-w-0 items-start justify-between gap-3 border-b border-slate-200 pb-4 dark:border-slate-800">
+          <div className="flex flex-wrap min-w-0 items-center gap-3">
             <div
               lang="ja"
               className={`jp-genkoyoshi-cell flex h-20 w-20 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-5xl text-slate-900 dark:border-slate-700 dark:bg-[#1A2232] dark:text-slate-50 ${FONT_CLASS[font]}`}
@@ -202,7 +202,7 @@ export const CharacterModal: React.FC = () => {
             </div>
           </div>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
             {prevKana && (
               <button
                 type="button"

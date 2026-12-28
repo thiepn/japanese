@@ -4,6 +4,7 @@ import expandedContextualWords from '../engine/kanjiR76Words.json';
 import completeContextualWords from '../engine/kanjiR78Words.json';
 import { AudioButton } from './AudioButton';
 import React, { useEffect, useMemo, useState } from 'react';
+import { ReferenceModal } from './ReferenceModal';
 import { CheckCircle2, AlertTriangle, Plus, Sparkles, X, Columns2 } from 'lucide-react';
 import { useKotoba } from '../context/KotobaContext';
 import { contentService } from '../services/contentLoader';
@@ -137,18 +138,8 @@ export const KanjiDetailModal: React.FC = () => {
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
-      role="dialog" data-reference-detail="" data-reference-id={kanji.id}
-      aria-modal="true"
-      aria-label={`Kanji ${kanji.literal}`}
-      onClick={() => setInspectedKanjiLiteral(null)}
-    >
-      <div
-        className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-xl border border-[#E5E1D9] bg-white p-6 shadow-2xl dark:border-[#2C313E] dark:bg-[#1A1D24]"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="flex items-start justify-between gap-4 border-b border-[#E5E1D9] pb-4 dark:border-[#2C313E]">
+    <ReferenceModal label={`Kanji ${kanji.literal}`} entityId={kanji.id} onClose={() => setInspectedKanjiLiteral(null)} wide>
+        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#E5E1D9] pb-4 dark:border-[#2C313E]">
           <div className="flex items-center gap-4">
             <div className="flex h-20 w-20 items-center justify-center rounded-xl border border-[#E5E1D9] bg-[#F9F8F6] dark:border-[#2C313E] dark:bg-[#222630]">
               <span lang="ja" className="font-jp text-5xl font-bold text-[#1C1B19] dark:text-[#F2F0EC]">
@@ -191,6 +182,7 @@ export const KanjiDetailModal: React.FC = () => {
           <button
             type="button"
             onClick={() => setInspectedKanjiLiteral(null)}
+              data-reference-close=""
             aria-label={t.common.close}
             className="rounded-lg border border-[#E5E1D9] p-2 text-[#5C5952] hover:bg-[#F2EFEA] dark:border-[#2C313E] dark:text-[#A4A9B4]"
           >
@@ -731,7 +723,6 @@ export const KanjiDetailModal: React.FC = () => {
                 : 'Not yet scheduled'}
           </div>
         </div>
-      </div>
-    </div>
+    </ReferenceModal>
   );
 };

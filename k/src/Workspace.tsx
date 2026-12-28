@@ -58,6 +58,8 @@ export const KotobaWorkspace = ({
     if (new URLSearchParams(location.search).get("module") === "kotoba")
       history.replaceState({ ...history.state, wordTab: activeTab }, "");
   }, [activeTab]);
+  const routeVisit = useRef({ path, count: 0 });
+  if (routeVisit.current.path !== path) routeVisit.current = { path, count: routeVisit.current.count + 1 };
   const isOnline = useOnlineStatus();
   const isKo = preferences.uiLanguage === "ko";
   const totalDue = plan.dueVocabTargets.length + plan.dueKanjiTargets.length;
@@ -73,7 +75,7 @@ export const KotobaWorkspace = ({
     if (!ready || !preferences.onboardingCompleted) return;
 
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.isComposing) return;
+      if (e.isComposing || e.defaultPrevented || document.querySelector("dialog[open]")) return;
 
       // Cmd/Ctrl + K always toggles Command Palette (except during active study if desired; allow everywhere except when dialog blocks)
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
@@ -244,7 +246,7 @@ export const KotobaWorkspace = ({
       ) : activeTab === "academy" ? (
         <AcademyView key={path} path={path} />
       ) : activeTab === "dictionary" ? (
-        <DictionaryView />
+        <DictionaryView path={path} visit={routeVisit.current.count} />
       ) : activeTab === "immersion" ? (
         <ImmersionView />
       ) : activeTab === "practice" ? (
@@ -286,7 +288,7 @@ export const KotobaWorkspace = ({
                 : "mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-6 pb-20 md:pb-10"
             }
           >
-            {view}
+            {key === routeKey && activeTab === "dictionary" ? <DictionaryView path={path} visit={routeVisit.current.count} /> : view}
           </main>
         </React.Activity>
       ))}

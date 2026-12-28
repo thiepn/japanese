@@ -6,7 +6,6 @@ import {
   BASIC_KATAKANA,
   CORE_KANA_UNITS,
   ESSENTIAL_EXTENDED_KATAKANA,
-  KANA_BY_CHAR,
   KANA_BY_ID,
   MODIFIED_HIRAGANA,
   MODIFIED_KATAKANA,
@@ -576,27 +575,17 @@ export function buildCustomPrompt(params: {
   const fontStyle = pickFontStyle(fontMode, rng);
   const promptKey = `cp:${promptIndex}:${type}:${kana.id}:${Math.floor(rng() * 1e6)}`;
 
-  // 1. Real Word Reading (filtered strictly to selected kana)
-  if (type === 'word_reading' && matchingWords.length > 0) {
-    const relatedWords = matchingWords.filter(
-      (w) => w.kana.includes(kana.char) && w.id !== lastWordId
-    );
-    const pool =
-      relatedWords.length > 0
-        ? relatedWords
-        : matchingWords.filter((w) => w.id !== lastWordId);
-    const word = (pool.length > 0 ? pool : matchingWords)[
-      Math.floor(rng() * (pool.length > 0 ? pool.length : matchingWords.length))
-    ];
-    const primaryKana =
-      word.targetKanaIds.find((id) => KANA_BY_ID[id]) ??
-      KANA_BY_CHAR[segmentMorae(word.kana)[0]]?.id ??
-      kana.id;
-
+  // 1. Word reading must actually exercise the chosen kana. Do not attribute
+  // a word to its first character or silently replace a due retry target.
+  if (type === 'word_reading' && matchingWords.some(w => segmentMorae(w.kana).includes(kana.char))) {
+    const related = matchingWords.filter(w => segmentMorae(w.kana).includes(kana.char));
+    const nonRepeated = related.filter(w => w.id !== lastWordId);
+    const pool=nonRepeated.length ? nonRepeated : related;
+    const word=pool[Math.floor(rng()*pool.length)];
     return {
       promptKey,
       type: 'word_reading',
-      kanaId: primaryKana,
+      kanaId: kana.id,
       word,
       promptMain: word.kana,
       promptSub: {
@@ -768,7 +757,7 @@ function generateNextPrompt(session: CustomPracticeSession): {
   nextRequeueBuffer: RequeueItem[];
   nextSeedCounter: number;
 } {
-  const rng = createSeededRng(Date.now() ^ (session.seedCounter * 2654435761 + 17));
+  const rng = createSeededRng((session.seedCounter * 2654435761 + 17) >>> 0);
   const activePool =
     session.options.studioMode === 'learn' && session.unlockedLearnKanaIds.length > 0
       ? session.unlockedLearnKanaIds
@@ -802,10 +791,11 @@ function generateNextPrompt(session: CustomPracticeSession): {
   }
 
   const kana = KANA_BY_ID[chosenKanaId] ?? BASIC_HIRAGANA[0];
+  const activeWords=session.options.studioMode==='learn'?getMatchingCorpusWordsForKana(activePool):session.matchingWords;
   const usableTypes = resolveUsableExerciseTypes(session.options.exerciseTypes, {
     kana,
     audioAvailable: session.audioAvailable,
-    hasMatchingWords: session.matchingWords.length > 0,
+    hasMatchingWords: activeWords.some(word=>segmentMorae(word.kana).includes(kana.char)),
   });
 
   const chosenType =
@@ -817,7 +807,7 @@ function generateNextPrompt(session: CustomPracticeSession): {
     kanaId: chosenKanaId,
     type: chosenType,
     selectedKanaIds: activePool,
-    matchingWords: session.matchingWords,
+    matchingWords: activeWords,
     fontMode: session.options.fontMode,
     rng,
     promptIndex: session.promptIndex,
@@ -912,7 +902,7 @@ export function createCustomPracticeSession(params: {
     bestStreak: 0,
     lastKanaId: null,
     lastWordId: null,
-    seedCounter: params.seed ?? 1,
+    seedCounter: params.seed ?? (now.getTime() ^ Math.floor(Math.random() * 0x7fffffff)),
   };
 
   if (baseSession.phase === 'drilling') {

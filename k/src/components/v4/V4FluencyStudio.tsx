@@ -434,14 +434,16 @@ export const V4FluencyStudio: React.FC<V4FluencyStudioProps> = ({
               </h4>
               <p className="mt-1 text-xs text-[#5C5952] dark:text-[#A4A9B4]">
                 {isKo
-                  ? 'FSRS로 학습한 어휘가 24시간 이상 지난 뒤, 처음 보지 않은 새로운 Tatoeba 예문 문맥에서 전이 이해력을 점검합니다.'
-                  : 'Once your studied vocabulary has aged >24 hours in FSRS, fresh secondary Tatoeba contexts appear here to test real transfer.'}
+                  ? 'FSRS로 학습한 어휘가 24시간 이상 지난 뒤, 학습한 의미에 맞는 예문 문맥에서 전이 이해력을 점검합니다.'
+                  : 'Once your studied vocabulary has aged >24 hours in FSRS, eligible alternate contexts for the studied sense appear here to practice transfer.'}
               </p>
             </div>
           ) : (
             <div className="grid gap-3 md:grid-cols-2">
               {transferItems.map((item) => {
                 const isOpen = revealedTransfer.has(item.entry.id);
+                const sense=item.entry.senses.find(s=>s.index===item.senseIndex);
+                const german=preferences.uiLanguage==='de';
                 return (
                   <div
                     key={item.entry.id}
@@ -476,7 +478,7 @@ export const V4FluencyStudio: React.FC<V4FluencyStudioProps> = ({
                     </div>
                     {isOpen && (
                       <div className="mt-2.5 space-y-1 border-t border-[#E5E1D9] pt-2.5 text-xs dark:border-[#2C313E]">
-                        <p className="text-[#5C5952] dark:text-[#A4A9B4]">{item.exampleEn}</p>
+                        <p className="text-[#5C5952] dark:text-[#A4A9B4]">{isKo ? item.exampleKo || item.exampleEn : german ? item.exampleDe || item.exampleEn : item.exampleEn}</p>
                         <button
                           type="button"
                           onClick={() => onInspectWord(item.entry.id)}
@@ -485,8 +487,8 @@ export const V4FluencyStudio: React.FC<V4FluencyStudioProps> = ({
                           <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
                           {item.entry.primaryForm} ({item.entry.primaryReading}) —{' '}
                           {isKo
-                            ? item.entry.senses[0]?.ko?.[0] || item.entry.senses[0]?.en?.[0]
-                            : item.entry.senses[0]?.en?.[0]}
+                            ? sense?.ko?.[0] || sense?.en?.[0]
+                            : german ? sense?.de || sense?.en?.[0] : sense?.en?.[0]}
                         </button>
                       </div>
                     )}

@@ -1,4 +1,5 @@
 import React from 'react';
+import { ReferenceModal } from '../ReferenceModal';
 import { Keyboard, X } from 'lucide-react';
 
 interface KeyboardShortcutsModalProps {
@@ -39,18 +40,7 @@ export const KeyboardShortcutsModal: React.FC<KeyboardShortcutsModalProps> = ({
   ];
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
-      role="dialog"
-      aria-modal="true"
-      aria-label={isKo ? '키보드 단축키 안내' : 'Keyboard Shortcuts'}
-      data-testid="keyboard-shortcuts-modal"
-      onClick={onClose}
-    >
-      <div
-        className="max-h-[86vh] w-full max-w-2xl overflow-y-auto rounded-xl border border-[#E5E1D9] bg-white p-6 shadow-2xl dark:border-[#2C313E] dark:bg-[#1A1D24]"
-        onClick={(e) => e.stopPropagation()}
-      >
+    <ReferenceModal label={isKo ? '키보드 단축키 안내' : 'Keyboard Shortcuts'} testId="keyboard-shortcuts-modal" onClose={onClose}>
         <div className="flex items-center justify-between gap-3 border-b border-[#E5E1D9] pb-4 dark:border-[#2C313E]">
           <h2 className="flex items-center gap-2 font-display text-lg font-semibold text-[#1C1B19] dark:text-[#F2F0EC]">
             <Keyboard className="h-4 w-4 text-[#C83E2B] dark:text-[#E86F5B]" aria-hidden="true" />
@@ -59,6 +49,7 @@ export const KeyboardShortcutsModal: React.FC<KeyboardShortcutsModalProps> = ({
           <button
             type="button"
             onClick={onClose}
+            data-reference-close=""
             aria-label={isKo ? '닫기' : 'Close'}
             className="rounded-lg p-1.5 text-[#5C5952] hover:bg-[#F2EFEA] dark:text-[#A4A9B4] dark:hover:bg-[#222630]"
           >
@@ -103,7 +94,6 @@ export const KeyboardShortcutsModal: React.FC<KeyboardShortcutsModalProps> = ({
             </div>
           </div>
         </div>
-      </div>
-    </div>
+    </ReferenceModal>
   );
 };

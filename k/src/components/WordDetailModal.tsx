@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { ReferenceModal } from './ReferenceModal';
 import { ArrowLeftRight, Bookmark, EyeOff, Flag, GitBranch, Plus, Shuffle, X } from 'lucide-react';
 import { useKotoba } from '../context/KotobaContext';
 import {usageForLexeme} from '../data/collocationR115';
@@ -161,18 +162,8 @@ export const WordDetailModal: React.FC = () => {
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
-      role="dialog" data-reference-detail="" data-reference-id={entry?.id ?? inspectedWordId}
-      aria-modal="true"
-      aria-label={primaryForm}
-      onClick={() => setInspectedWordId(null)}
-    >
-      <div
-        className="max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-xl border border-[#E5E1D9] bg-white p-6 shadow-2xl dark:border-[#2C313E] dark:bg-[#1A1D24]"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="flex items-start justify-between gap-4 border-b border-[#E5E1D9] pb-4 dark:border-[#2C313E]">
+    <ReferenceModal label={primaryForm} entityId={entry?.id ?? inspectedWordId} onClose={() => setInspectedWordId(null)}>
+        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#E5E1D9] pb-4 dark:border-[#2C313E]">
           <div>
             <div className="flex flex-wrap items-baseline gap-3">
               <h2 lang="ja" className="font-jp jp-scaled text-3xl font-bold text-[#1C1B19] dark:text-[#F2F0EC]">
@@ -247,6 +238,7 @@ export const WordDetailModal: React.FC = () => {
             <button
               type="button"
               onClick={() => setInspectedWordId(null)}
+              data-reference-close=""
               aria-label={t.common.close}
               className="rounded-lg border border-[#E5E1D9] p-2 text-[#5C5952] hover:bg-[#F2EFEA] dark:border-[#2C313E] dark:text-[#A4A9B4] dark:hover:bg-[#222630]"
             >
@@ -893,14 +885,14 @@ export const WordDetailModal: React.FC = () => {
                 ? '정규 사전 데이터는 변경되지 않으며, 내 타이핑 복습 시에만 추가 정답으로 인정됩니다.'
                 : 'Never modifies canonical dictionary data; recognized transparently only during your typed recalls.'}
             </p>
-            <div className="mt-2 flex gap-2">
+            <div className="mt-2 flex flex-wrap gap-2">
               <input
                 type="text"
                 value={aliasInput}
                 onChange={(e) => setAliasInput(e.target.value)}
                 data-testid="personal-alias-input"
                 placeholder={isKo ? '예: 나만의 자연스러운 한국어·영어 뜻' : 'e.g. your preferred synonym gloss'}
-                className="flex-1 rounded border border-[#E5E1D9] bg-white px-2.5 py-1.5 text-xs text-[#1C1B19] dark:border-[#2C313E] dark:bg-[#1A1D24] dark:text-[#F2F0EC]"
+                className="min-w-0 flex-1 basis-32 rounded border border-[#E5E1D9] bg-white px-2.5 py-1.5 text-xs text-[#1C1B19] dark:border-[#2C313E] dark:bg-[#1A1D24] dark:text-[#F2F0EC]"
               />
               <button
                 type="button"
@@ -935,7 +927,7 @@ export const WordDetailModal: React.FC = () => {
                         : `Saved scoped personal alias "${val}" (sense 0 · meaning recall).`
                   );
                 }}
-                className="whitespace-nowrap rounded bg-[#27496D] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#1E3A57]"
+                className="min-h-10 shrink-0 whitespace-nowrap rounded bg-[#27496D] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#1E3A57]"
               >
                 {isKo ? '별칭 저장' : 'Save Alias'}
               </button>
@@ -953,7 +945,7 @@ export const WordDetailModal: React.FC = () => {
                         key={c.id}
                         className="inline-flex items-center gap-1.5 rounded border border-[#E5E1D9] bg-white px-2 py-0.5 text-xs text-[#1C1B19] dark:border-[#2C313E] dark:bg-[#1A1D24] dark:text-[#F2F0EC]"
                       >
-                        <span>{c.acceptedAliases.join(', ') || c.note}</span>
+                        <span className="min-w-0 break-words [overflow-wrap:anywhere]">{c.acceptedAliases.join(', ') || c.note}</span>
                         <span className="text-[10px] text-[#5C5952] dark:text-[#A4A9B4]">
                           {isLegacyUnscoped
                             ? isKo
@@ -976,7 +968,6 @@ export const WordDetailModal: React.FC = () => {
             )}
           </div>
         </div>
-      </div>
-    </div>
+    </ReferenceModal>
   );
 };

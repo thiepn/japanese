@@ -184,7 +184,7 @@ export const ConjugationDojoPanel: React.FC<ConjugationDojoPanelProps> = ({
           </p>
         </div>
 
-        <div className="inline-flex items-center p-1 bg-[#EFE9DC] dark:bg-slate-800 rounded-xl self-start md:self-center gap-1">
+        <div className="flex flex-wrap min-w-0 max-w-full items-center p-1 bg-[#EFE9DC] dark:bg-slate-800 rounded-xl self-start md:self-center gap-1">
           <button
             type="button"
             onClick={() => setSubMode('explorer')}

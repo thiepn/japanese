@@ -1,3 +1,4 @@
+import type { VocabularyImportResult } from '../storage/vocabImport';
 import type { ExerciseItem } from '../types/study';
 import type { LessonStyle } from "../engine/lessonMix";
 import { retainProgress } from '../engine/lessonRevision';
@@ -228,6 +229,7 @@ interface KotobaContextValue {
   addItemToDeck: (deckId: string, itemId: string, encounterContext?: { text: string; sourceTitle?: string }) => Promise<void>;
   upsertPersonalNote: (note: PersonalNote) => Promise<void>;
   addCustomVocab: (entry: CustomLexicalEntry, deckId?: string) => Promise<void>;
+  importVocabulary: (deckId: string, canonicalIds: string[], entries: CustomLexicalEntry[], enroll: boolean) => Promise<VocabularyImportResult>;
   upsertSavedText: (text: SavedPersonalText) => Promise<void>;
   removeSavedText: (id: string) => Promise<void>;
   submitContentFlag: (flag: Omit<ContentIssueFlag, 'id' | 'createdAt'>) => Promise<void>;
@@ -978,6 +980,28 @@ export const KotobaProvider: React.FC<{
     [addItemToDeck, repository]
   );
 
+  const importVocabulary = useCallback(async (deckId: string, canonicalIds: string[], entries: CustomLexicalEntry[], enroll: boolean) => {
+    const targets: MemoryTarget[] = [];
+    if (enroll) {
+      const selected = getProfileAbilities(preferences.learningProfile, preferences.handwritingEnabled).filter(a=>a.startsWith('vocab-')&&(a!=='vocab-listening'||audioAvailable));
+      const abilities: TargetAbility[] = selected.length ? selected : ['vocab-meaning'];
+      for (const entityId of new Set([...canonicalIds,...entries.map(x=>x.id)])) {
+        const entry = contentService.getAnyLexemeById(entityId), senseIndex = entry?.instructionSense ?? 0;
+        for (const ability of abilities) {
+          const target=createNewMemoryTarget({entityType:'lexeme',entityId,ability,senseIndex});
+          const sense=entry?.senses.find(s=>s.index===senseIndex);
+          if(sense){target.senseKind=sense.senseKind??(entry?.isReferencePromoted?'reference-aggregate':'curated');target.contentVersion=contentService.manifest?.contentVersion}
+          targets.push(target);
+        }
+      }
+    }
+    const result=await repository.commitVocabularyImport({deckId,canonicalIds,customEntries:entries,targets});
+    setPersonalDecks(prev=>prev.map(deck=>deck.id===result.deck.id?result.deck:deck));
+    setCustomVocab(prev=>[...prev,...result.customEntries.filter(x=>!prev.some(y=>y.id===x.id))]);
+    setMemoryTargets(prev=>[...prev,...result.targets.filter(x=>!prev.some(y=>y.id===x.id))]);
+    return result;
+  }, [repository, preferences.learningProfile, preferences.handwritingEnabled, audioAvailable]);
+
   const upsertSavedText = useCallback(async (text: SavedPersonalText) => {
     await repository.savePersonalText(text);
     setSavedTexts((prev) => {
@@ -1522,6 +1546,7 @@ export const KotobaProvider: React.FC<{
         addItemToDeck,
         upsertPersonalNote,
         addCustomVocab,
+        importVocabulary,
         upsertSavedText,
         removeSavedText,
         submitContentFlag,

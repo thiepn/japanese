@@ -66,7 +66,7 @@ const PRACTICAL_PHRASEBOOK = [
   },
 ];
 
-export const DictionaryView: React.FC = () => {
+export const DictionaryView: React.FC<{ path?: string; visit?: number }> = ({ path, visit }) => {
   const {
     t,
     preferences,
@@ -81,7 +81,7 @@ export const DictionaryView: React.FC = () => {
     activateEntityForStudy,
     upsertPersonalDeck,
     removePersonalDeck,
-    addCustomVocab,
+    importVocabulary,
     addItemToDeck,
     saveSmartCollection,
     deleteSmartCollection,
@@ -98,7 +98,28 @@ export const DictionaryView: React.FC = () => {
   const [dictIndexVersion, setDictIndexVersion] = useState(0);
   const [loadingRef, setLoadingRef] = useState(false);
 
-  const requestedId=React.useRef(new URLSearchParams(location.search).get('entity'));
+  const routeEntity = new URL(path ?? location.href, location.href).searchParams.get('entity');
+  const requestedId = React.useRef<string | null>(null);
+  const consumedVisit = React.useRef<number | string | undefined>(undefined);
+  const [requestSerial, setRequestSerial] = useState(0);
+  // The workspace retains DictionaryView instances. A new route visit must
+  // reopen its linked entity even if this instance consumed it earlier.
+  useEffect(() => {
+    const identity = visit ?? path ?? location.href;
+    if (consumedVisit.current === identity) return;
+    consumedVisit.current = identity;
+    requestedId.current = routeEntity;
+  }, [visit, path, routeEntity]);
+  useEffect(() => {
+    const repeat = (event: Event) => {
+      const id = (event as CustomEvent<string>).detail;
+      if (!id || id !== routeEntity) return;
+      requestedId.current = id;
+      setRequestSerial(n => n + 1);
+    };
+    window.addEventListener('japanese-reference-reopen', repeat);
+    return () => window.removeEventListener('japanese-reference-reopen', repeat);
+  }, [routeEntity]);
   useEffect(()=>{
     const id=requestedId.current;
     if(!id)return;
@@ -108,7 +129,7 @@ export const DictionaryView: React.FC = () => {
     requestedId.current=null;
     if(entry){setQuery(entry.primaryForm);setInspectedWordId(id)}
     else if(kanji){setQuery(kanji.literal);setInspectedKanjiLiteral(kanji.literal)}
-  },[getLexemeById,setInspectedWordId,setInspectedKanjiLiteral]);
+  },[getLexemeById,setInspectedWordId,setInspectedKanjiLiteral,visit,routeEntity,requestSerial]);
 
   // Resolve only the packs named by the identity index for this query.
   useEffect(()=>{
@@ -153,6 +174,10 @@ export const DictionaryView: React.FC = () => {
   const [importPreview, setImportPreview] = useState<MappedVocabImportRow[]>([]);
   const [importTargetDeckId, setImportTargetDeckId] = useState(personalDecks[0]?.id || 'deck-inbox');
   const [importNotice, setImportNotice] = useState<string | null>(null);
+  const importLock=React.useRef(false);
+  const [importBusy,setImportBusy]=useState(false);
+  const [importFailed,setImportFailed]=useState(false);
+  useEffect(()=>{setImportPreview([])},[importText,colMapping]);
 
   const loadFullRefDict = async () => {
     setLoadingRef(true);
@@ -317,51 +342,30 @@ export const DictionaryView: React.FC = () => {
       }
     }
     setImportPreview(parseVocabImportWithMapping(importText, colMapping, canonicalLookup, existingForms));
-    setImportNotice(null);
+    setImportNotice(null);setImportFailed(false);
   };
 
   const handleCommitImport = async () => {
-    let added = 0;
-    let linkedCanonical = 0;
-    let skippedDuplicates = 0;
-    const targetDeck = importTargetDeckId || personalDecks[0]?.id || 'deck-inbox';
-    for (const row of importPreview) {
-      if (row.error) continue;
-      if (row.isDuplicate) {
-        skippedDuplicates++;
-        continue;
+    if(importLock.current || !importPreview.some(row=>!row.error&&!row.isDuplicate)) return;
+    importLock.current=true;setImportBusy(true);setImportFailed(false);setImportNotice(null);
+    try {
+      const targetDeck=importTargetDeckId || personalDecks[0]?.id || 'deck-inbox';
+      const canonicalIds:string[]=[],entries:CustomLexicalEntry[]=[];
+      let skippedDuplicates=0;
+      for(const row of importPreview){
+        if(row.error)continue;
+        if(row.isDuplicate){skippedDuplicates++;continue;}
+        if(row.matchedCanonicalId)canonicalIds.push(row.matchedCanonicalId);
+        else entries.push({id:`custom:${Date.now()}-${Math.random().toString(36).slice(2,9)}`,primaryForm:row.form,primaryReading:row.reading||row.form,en:row.en?[row.en]:[],ko:row.ko?[row.ko]:[],notes:row.notes,tags:row.tags||[],createdAt:new Date().toISOString()});
       }
-      if (row.matchedCanonicalId) {
-        await addItemToDeck(targetDeck, row.matchedCanonicalId);
-        if (importEnrollFsrs) {
-          await activateEntityForStudy('lexeme', row.matchedCanonicalId);
-        }
-        linkedCanonical++;
-      } else {
-        const entry: CustomLexicalEntry = {
-          id: `custom:${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-          primaryForm: row.form,
-          primaryReading: row.reading || row.form,
-          en: row.en ? [row.en] : [],
-          ko: row.ko ? [row.ko] : [],
-          notes: row.notes,
-          tags: row.tags || [],
-          createdAt: new Date().toISOString(),
-        };
-        await addCustomVocab(entry, targetDeck);
-        if (importEnrollFsrs) {
-          await activateEntityForStudy('lexeme', entry.id);
-        }
-        added++;
-      }
-    }
-    setImportPreview([]);
-    setImportText('');
-    setImportNotice(
-      isKo
-        ? `완료: 정규 어휘 ${linkedCanonical}건 연결, 개인 어휘 ${added}건 추가, 중복 ${skippedDuplicates}건 건너뜀.`
-        : `Imported cleanly: ${linkedCanonical} canonical matches linked, ${added} custom entries created, ${skippedDuplicates} duplicates skipped.`
-    );
+      const result=await importVocabulary(targetDeck,canonicalIds,entries,importEnrollFsrs);
+      skippedDuplicates+=result.skipped;
+      setImportPreview([]);setImportText('');
+      setImportNotice(isKo?`완료: 정규 어휘 ${result.linkedCanonical}건 연결, 개인 어휘 ${result.customEntries.length}건 추가, 중복 ${skippedDuplicates}건 건너뜀.`:`Imported cleanly: ${result.linkedCanonical} canonical matches linked, ${result.customEntries.length} custom entries created, ${skippedDuplicates} duplicates skipped.`);
+    } catch {
+      setImportFailed(true);
+      setImportNotice(isKo?'가져오기를 저장하지 못했습니다. 새로고침 후 다시 시도하세요.':'Import could not be saved. Reload and retry.');
+    } finally {importLock.current=false;setImportBusy(false);}
   };
 
   const handleExportCsv = () => {
@@ -374,13 +378,14 @@ export const DictionaryView: React.FC = () => {
         const lex = getLexemeById(id);
         if (!lex) continue;
         const note = personalNotes.find((n) => n.entityId === id);
+        const custom = customVocab.find((entry)=>entry.id===id);
         rows.push({
           form: lex.primaryForm,
           reading: lex.primaryReading,
           en: lex.senses[lex.instructionSense??0]?.en?.join('; ') || '',
           ko: lex.senses[lex.instructionSense??0]?.ko?.join('; ') || '',
-          notes: note?.note,
-          tags: note?.tags || [deck.name],
+          notes: note?.note || custom?.notes,
+          tags: note?.tags?.length ? note.tags : custom?.tags?.length ? custom.tags : [deck.name],
           level: lex.level || 'reference',
         });
       }
@@ -1147,8 +1152,8 @@ export const DictionaryView: React.FC = () => {
 
       {/* ==================== 4. SAFE CSV / TSV / JSON IMPORT & EXPORT ==================== */}
       {subTab === 'import' && (
-        <div className="grid gap-6 lg:grid-cols-12">
-          <div className="rounded-xl border border-[#E5E1D9] bg-white p-6 dark:border-[#2C313E] dark:bg-[#1A1D24] lg:col-span-8">
+        <div className="grid min-w-0 grid-cols-1 gap-6 lg:grid-cols-12">
+          <div className="min-w-0 rounded-xl border border-[#E5E1D9] bg-white p-4 sm:p-6 dark:border-[#2C313E] dark:bg-[#1A1D24] lg:col-span-8">
             <h3 className="flex items-center gap-2 font-display text-lg font-semibold text-[#1C1B19] dark:text-[#F2F0EC]">
               <Upload className="h-4 w-4 text-[#27496D] dark:text-[#6B9FD4]" aria-hidden="true" />
               {t.dictionary.importTitle}
@@ -1239,6 +1244,7 @@ export const DictionaryView: React.FC = () => {
               <button
                 type="button"
                 onClick={handlePreviewImport}
+                disabled={importBusy}
                 className="rounded-lg bg-[#27496D] px-4 py-2 text-xs font-medium text-white hover:bg-[#1E3A57] dark:bg-[#6B9FD4] dark:text-[#111318]"
               >
                 {isKo ? '가져오기 미리보기' : 'Preview & Match'}
@@ -1248,6 +1254,7 @@ export const DictionaryView: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleCommitImport}
+                  disabled={importBusy || !importPreview.some(row=>!row.error&&!row.isDuplicate)}
                   className="rounded-lg bg-[#2E7D5B] px-4 py-2 text-xs font-medium text-white hover:bg-[#246348]"
                 >
                   {isKo
@@ -1258,7 +1265,7 @@ export const DictionaryView: React.FC = () => {
             </div>
 
             {importNotice && (
-              <p className="mt-3 rounded-lg bg-[#2E7D5B]/10 px-3 py-2 text-xs font-medium text-[#2E7D5B] dark:text-[#4EA87E]">
+              <p role="status" className={`mt-3 rounded-lg px-3 py-2 text-xs font-medium ${importFailed?"bg-rose-50 text-rose-800 dark:bg-rose-950 dark:text-rose-200":"bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#4EA87E]"}`}>
                 {importNotice}
               </p>
             )}
@@ -1304,7 +1311,7 @@ export const DictionaryView: React.FC = () => {
           </div>
 
           {/* Export Box */}
-          <div className="rounded-xl border border-[#E5E1D9] bg-white p-6 dark:border-[#2C313E] dark:bg-[#1A1D24] lg:col-span-4">
+          <div className="min-w-0 rounded-xl border border-[#E5E1D9] bg-white p-4 sm:p-6 dark:border-[#2C313E] dark:bg-[#1A1D24] lg:col-span-4">
             <h3 className="flex items-center gap-2 font-display text-lg font-semibold text-[#1C1B19] dark:text-[#F2F0EC]">
               <Download className="h-4 w-4 text-[#27496D] dark:text-[#6B9FD4]" aria-hidden="true" />
               {t.dictionary.exportTitle}

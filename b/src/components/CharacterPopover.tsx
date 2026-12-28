@@ -119,11 +119,11 @@ export const CharacterPopover: React.FC<CharacterPopoverProps> = ({
     >
       <div
         ref={dialogRef}
-        className="w-full max-w-lg bg-[#FCFBF7] dark:bg-[#141923] border border-[#DFD6C7] dark:border-slate-800 rounded-2xl shadow-xl p-6 max-h-[85vh] overflow-y-auto"
+        className="min-w-0 w-full max-w-lg bg-[#FCFBF7] dark:bg-[#141923] border border-[#DFD6C7] dark:border-slate-800 rounded-2xl shadow-xl p-4 sm:p-6 max-h-[calc(100dvh-2rem)] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#E6DEC8] dark:border-slate-800">
+        <div className="flex flex-wrap min-w-0 items-start justify-between gap-3 pb-4 border-b border-[#E6DEC8] dark:border-slate-800">
           <div>
             <div className="text-xs text-stone-500 dark:text-slate-400">
               <span>
@@ -135,7 +135,7 @@ export const CharacterPopover: React.FC<CharacterPopoverProps> = ({
                 )}
               </span>
             </div>
-            <div className="mt-1.5 flex items-baseline gap-3">
+            <div className="mt-1.5 flex flex-wrap min-w-0 items-baseline gap-3">
               <h2
                 lang="ja"
                 className="font-jp-serif text-3xl font-bold text-stone-900 dark:text-white"
@@ -153,7 +153,7 @@ export const CharacterPopover: React.FC<CharacterPopoverProps> = ({
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap min-w-0 items-center gap-2">
             <button
               type="button"
               onClick={() => setShowBrushStudio((prev) => !prev)}
@@ -193,7 +193,7 @@ export const CharacterPopover: React.FC<CharacterPopoverProps> = ({
         {showBrushStudio && (
           <div className="mt-4">
             {localizedKanjiDetails.length > 1 && (
-              <div className="mb-2 flex items-center gap-1.5 text-xs text-stone-500">
+              <div className="mb-2 flex flex-wrap min-w-0 items-center gap-1.5 text-xs text-stone-500">
                 <span>
                   {t3(
                     uiLanguage,

@@ -337,146 +337,111 @@ export interface ImportedVocabRow {
   error?: string;
 }
 
-/**
- * Parses safe CSV, TSV, JSON, or plain-text vocabulary lists.
- * Strips HTML tags and never executes imported markup.
- */
-export function parseVocabImportText(
-  rawText: string,
-  canonicalFormLookup: Map<string, string>
-): ImportedVocabRow[] {
-  const sanitized = rawText.replace(/<[^>]*>/g, '').trim();
-  if (!sanitized) return [];
-
-  if (sanitized.startsWith('[') || sanitized.startsWith('{')) {
-    try {
-      const parsed = JSON.parse(sanitized);
-      const arr = Array.isArray(parsed) ? parsed : Array.isArray(parsed.entries) ? parsed.entries : [];
-      return arr
-        .slice(0, 5000)
-        .map((item: Record<string, unknown>) => {
-          const form = String(item.form || item.primaryForm || item.japanese || '').trim();
-          const reading = String(item.reading || item.primaryReading || item.kana || form).trim();
-          const en = String(item.en || item.english || item.meaning || '').trim();
-          const ko = String(item.ko || item.korean || '').trim();
-          const notes = item.notes ? String(item.notes).trim() : undefined;
-          const tags = Array.isArray(item.tags) ? item.tags.map(String) : [];
-          return {
-            form,
-            reading,
-            en,
-            ko,
-            notes,
-            tags,
-            matchedCanonicalId: canonicalFormLookup.get(form),
-            error: !form || (!en && !ko) ? 'Missing Japanese form or meaning' : undefined,
-          };
-        });
-    } catch {
-      // Fall through to CSV/TSV
+/** Parse delimited records rather than splitting physical lines or quoted fields. */
+function parseDelimitedRecords(rawText: string, limit = 5001): { delimiter: string; rows: string[][]; malformed: boolean } {
+  const source = rawText.replace(/^\uFEFF/, '');
+  let inQuote = false, delimiter = ',';
+  for (let i = 0; i < source.length; i++) {
+    const c = source[i];
+    if (c === '"') {
+      if (inQuote && source[i + 1] === '"') i++;
+      else inQuote = !inQuote;
+    } else if (!inQuote && c === '\t') { delimiter = '\t'; break; }
+    else if (!inQuote && (c === '\r' || c === '\n')) break;
+  }
+  const rows: string[][] = [];
+  let row: string[] = [], cell = '', quoted = false, afterQuote = false, malformed = false;
+  const clean = (v: string) => v.replace(/<[^>]*>/g, '').trim();
+  const endCell = () => { row.push(clean(cell)); cell = ''; afterQuote = false; };
+  const endRow = () => { endCell(); if (row.some(Boolean)) rows.push(row); row = []; };
+  for (let i = 0; i < source.length && rows.length < limit; i++) {
+    const c = source[i];
+    if (quoted) {
+      if (c === '"' && source[i + 1] === '"') { cell += '"'; i++; }
+      else if (c === '"') { quoted = false; afterQuote = true; }
+      else cell += c;
+      continue;
     }
+    if (c === delimiter) endCell();
+    else if (c === '\r' || c === '\n') { if (c === '\r' && source[i+1] === '\n') i++; endRow(); }
+    else if (c === '"' && !cell.trim() && !afterQuote) { cell = ''; quoted = true; }
+    else if (afterQuote && /\s/.test(c)) continue;
+    else if (afterQuote || c === '"') { malformed = true; break; }
+    else cell += c;
   }
-
-  const lines = sanitized.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
-  const rows: ImportedVocabRow[] = [];
-  for (let i = 0; i < Math.min(lines.length, 5000); i++) {
-    const line = lines[i];
-    const sep = line.includes('\t') ? '\t' : ',';
-    const cols = line.split(sep).map((c) => c.replace(/^"|"$/g, '').trim());
-    if (i === 0 && /^(japanese|form|word|kanji)$/i.test(cols[0])) continue;
-    const form = cols[0] || '';
-    const reading = cols[1] || form;
-    const en = cols[2] || '';
-    const ko = cols[3] || '';
-    const notes = cols[4] || undefined;
-    const tags = cols[5] ? cols[5].split(';').map((t) => t.trim()).filter(Boolean) : [];
-    rows.push({
-      form,
-      reading,
-      en,
-      ko,
-      notes,
-      tags,
-      matchedCanonicalId: canonicalFormLookup.get(form),
-      error: !form || (!en && !ko) ? 'Requires Japanese form and English or Korean meaning' : undefined,
-    });
-  }
-  return rows;
+  if (quoted) malformed = true;
+  if (!malformed && rows.length < limit && (row.length || cell)) endRow();
+  return { delimiter, rows, malformed };
 }
 
 export interface CsvColumnMapping {
-  formCol: number;
-  readingCol: number;
-  enCol: number;
-  koCol: number;
-  notesCol: number;
-  tagsCol: number;
-  skipHeader: boolean;
+  formCol: number; readingCol: number; enCol: number; koCol: number; notesCol: number; tagsCol: number; skipHeader: boolean;
 }
+export interface MappedVocabImportRow extends ImportedVocabRow { isDuplicate: boolean; }
 
-export interface MappedVocabImportRow extends ImportedVocabRow {
-  isDuplicate: boolean;
-}
-
-/**
- * Splits a delimited CSV/TSV text safely into raw columns for interactive column-mapping preview.
- */
-export function parseDelimitedPreview(rawText: string, maxRows = 6): { delimiter: string; rows: string[][] } {
-  const sanitized = rawText.replace(/<[^>]*>/g, '').trim();
-  if (!sanitized) return { delimiter: ',', rows: [] };
-  const lines = sanitized.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
-  const delimiter = lines[0]?.includes('\t') ? '\t' : ',';
-  const rows = lines.slice(0, maxRows).map((line) =>
-    line.split(delimiter).map((c) => c.replace(/^"|"$/g, '').trim())
-  );
-  return { delimiter, rows };
-}
-
-/**
- * Parses CSV/TSV with user-selected column indices and detects duplicates against existing library + batch.
- */
-export function parseVocabImportWithMapping(
-  rawText: string,
-  mapping: CsvColumnMapping,
-  canonicalFormLookup: Map<string, string>,
-  existingForms: Set<string>
-): MappedVocabImportRow[] {
-  const sanitized = rawText.replace(/<[^>]*>/g, '').trim();
-  if (!sanitized) return [];
-  const lines = sanitized.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
-  const sep = lines[0]?.includes('\t') ? '\t' : ',';
-  const startIdx = mapping.skipHeader ? 1 : 0;
-  const seenInBatch = new Set<string>();
-  const out: MappedVocabImportRow[] = [];
-
-  for (let i = startIdx; i < Math.min(lines.length, 5000); i++) {
-    const cols = lines[i].split(sep).map((c) => c.replace(/^"|"$/g, '').trim());
-    const form = mapping.formCol >= 0 ? cols[mapping.formCol] || '' : '';
-    const reading = (mapping.readingCol >= 0 ? cols[mapping.readingCol] : '') || form;
-    const en = mapping.enCol >= 0 ? cols[mapping.enCol] || '' : '';
-    const ko = mapping.koCol >= 0 ? cols[mapping.koCol] || '' : '';
-    const notes = mapping.notesCol >= 0 && cols[mapping.notesCol] ? cols[mapping.notesCol] : undefined;
-    const tags =
-      mapping.tagsCol >= 0 && cols[mapping.tagsCol]
-        ? cols[mapping.tagsCol].split(';').map((t) => t.trim()).filter(Boolean)
-        : [];
-    const matchedCanonicalId = canonicalFormLookup.get(form);
-    const isDuplicate = Boolean(form && (existingForms.has(form) || seenInBatch.has(form)));
-    if (form) seenInBatch.add(form);
-
-    out.push({
-      form,
-      reading,
-      en,
-      ko,
-      notes,
-      tags,
-      matchedCanonicalId,
-      isDuplicate,
-      error: !form || (!en && !ko) ? 'Requires Japanese form and English or Korean meaning' : undefined,
+const DEFAULT_VOCAB_MAPPING: CsvColumnMapping = {formCol:0,readingCol:1,enCol:2,koCol:3,notesCol:4,tagsCol:5,skipHeader:false};
+const importClean = (value: unknown): string => {
+  if (Array.isArray(value)) return value.map(importClean).filter(Boolean).join('; ');
+  return typeof value === 'string' || typeof value === 'number' ? String(value).replace(/<[^>]*>/g, '').trim() : '';
+};
+const invalidImport = (error: string): ImportedVocabRow => ({ form:'', reading:'', en:'', ko:'', error });
+function isJsonImport(raw: string) { return /^[\[{]/.test(raw.trim()); }
+function jsonImport(raw: string): ImportedVocabRow[] {
+  try {
+    const parsed = JSON.parse(raw);
+    const arr = Array.isArray(parsed) ? parsed : parsed && Array.isArray(parsed.entries) ? parsed.entries : null;
+    if (!arr) return [invalidImport('JSON must be an array or an object with entries')];
+    return arr.slice(0,5000).map((item: unknown) => {
+      if (!item || typeof item !== 'object' || Array.isArray(item)) return invalidImport('Invalid JSON vocabulary entry');
+      const v = item as Record<string,unknown>;
+      const form = importClean(v.form ?? v.primaryForm ?? v.japanese), reading = importClean(v.reading ?? v.primaryReading ?? v.kana) || form;
+      const en = importClean(v.en ?? v.english ?? v.meaning), ko = importClean(v.ko ?? v.korean);
+      const notes = importClean(v.notes) || undefined;
+      const tags = Array.isArray(v.tags) ? v.tags.map(importClean).filter(Boolean) : importClean(v.tags).split(';').map(x=>x.trim()).filter(Boolean);
+      return {form,reading,en,ko,notes,tags,error:!form||(!en&&!ko)?'Requires Japanese form and English or Korean meaning':undefined};
     });
+  } catch { return [invalidImport('Invalid JSON vocabulary list')]; }
+}
+
+/** Interactive column mapping displays the same logical records the importer uses. */
+export function parseDelimitedPreview(rawText: string, maxRows = 6): { delimiter: string; rows: string[][] } {
+  if (isJsonImport(rawText)) return {delimiter:',',rows:[]};
+  const parsed = parseDelimitedRecords(rawText,maxRows);
+  return {delimiter:parsed.delimiter,rows:parsed.malformed?[]:parsed.rows};
+}
+
+export function parseVocabImportWithMapping(rawText: string, mapping: CsvColumnMapping, canonicalFormLookup: Map<string,string>, existingForms: Set<string>): MappedVocabImportRow[] {
+  let source: ImportedVocabRow[];
+  if (!rawText.trim()) return [];
+  if (isJsonImport(rawText)) source = jsonImport(rawText);
+  else {
+    const parsed = parseDelimitedRecords(rawText);
+    if (parsed.malformed) source = [invalidImport('Malformed quoted CSV/TSV field')];
+    else {
+      const header = parsed.rows[0]?.map(v=>v.toLowerCase()) ?? [];
+      const ownHeader = header[0]==='japanese' && header[1]==='reading' && header[2]==='english' && header[3]==='korean';
+      source = parsed.rows.slice(mapping.skipHeader||ownHeader?1:0,5001).slice(0,5000).map(cols=>{
+        const form = mapping.formCol>=0?cols[mapping.formCol]||'':'';
+        const reading = (mapping.readingCol>=0?cols[mapping.readingCol]:'')||form;
+        const en = mapping.enCol>=0?cols[mapping.enCol]||'':'', ko = mapping.koCol>=0?cols[mapping.koCol]||'':'';
+        const notes = mapping.notesCol>=0?cols[mapping.notesCol]||undefined:undefined;
+        const tags = mapping.tagsCol>=0?(cols[mapping.tagsCol]||'').split(';').map(t=>t.trim()).filter(Boolean):[];
+        return {form,reading,en,ko,notes,tags,error:!form||(!en&&!ko)?'Requires Japanese form and English or Korean meaning':undefined};
+      });
+    }
   }
-  return out;
+  const seen = new Set<string>();
+  return source.map(row=>{
+    const isDuplicate = !row.error && !!row.form && (existingForms.has(row.form)||seen.has(row.form));
+    if (!row.error && row.form) seen.add(row.form);
+    return {...row,matchedCanonicalId:canonicalFormLookup.get(row.form),isDuplicate};
+  });
+}
+
+/** Safe CSV/TSV/JSON import with standard column order. */
+export function parseVocabImportText(rawText:string, canonicalFormLookup:Map<string,string>): ImportedVocabRow[] {
+  const header = parseDelimitedPreview(rawText,1).rows[0];
+  return parseVocabImportWithMapping(rawText,{...DEFAULT_VOCAB_MAPPING,skipHeader:!!header&&/^(japanese|form|word|kanji)$/i.test(header[0]||'')},canonicalFormLookup,new Set()).map(({isDuplicate,...row})=>row);
 }
 
 export function exportVocabToCsv(

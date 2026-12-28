@@ -1,3 +1,4 @@
+import { prepareVocabularyImport, type VocabularyImportCommit, type VocabularyImportResult } from './vocabImport';
 /**
  * Replaceable Persistence Repository Interface & Standalone Adapters
  *
@@ -32,6 +33,7 @@ import { SCHEDULER_VERSION } from '../engine/fsrsEngine';
 import {
   clearAllRecordings,
   commitReviewTransaction,
+  commitVocabularyImport,
   createDefaultPreferences,
   deletePersonalDeckOnly,
   deletePersonalText,
@@ -98,6 +100,7 @@ export interface KotobaLearnerRepository {
   deletePersonalDeckOnly(deckId: string): Promise<void>;
   savePersonalNote(note: PersonalNote): Promise<void>;
   saveCustomVocab(entry: CustomLexicalEntry): Promise<void>;
+  commitVocabularyImport(input: VocabularyImportCommit): Promise<VocabularyImportResult>;
   savePersonalText(text: SavedPersonalText): Promise<void>;
   deletePersonalText(id: string): Promise<void>;
   saveContentFlag(flag: ContentIssueFlag): Promise<void>;
@@ -134,6 +137,7 @@ export function createStandaloneIndexedDbRepository(): KotobaLearnerRepository {
     deletePersonalDeckOnly,
     savePersonalNote,
     saveCustomVocab,
+    commitVocabularyImport,
     savePersonalText,
     deletePersonalText,
     saveContentFlag,
@@ -304,6 +308,15 @@ export function createInMemoryKotobaRepository(
 
     async saveCustomVocab(entry) {
       customVocab.set(entry.id, { ...entry });
+    },
+
+    async commitVocabularyImport(input) {
+      const result=prepareVocabularyImport(input,personalDecks.get(input.deckId),[...customVocab.values()],[...memoryTargets.values()]);
+      personalDecks.set(result.deck.id,result.deck);
+      for(const entry of result.customEntries)customVocab.set(entry.id,entry);
+      for(const target of result.targets)memoryTargets.set(target.id,target);
+      notify('deck');
+      return result;
     },
 
     async savePersonalText(text) {

@@ -60,7 +60,7 @@ const KotobaShell: React.FC = () => {
     if (!ready || !preferences.onboardingCompleted) return;
 
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.isComposing) return;
+      if (e.isComposing || e.defaultPrevented || document.querySelector("dialog[open]")) return;
 
       // Cmd/Ctrl + K always toggles Command Palette (except during active study if desired; allow everywhere except when dialog blocks)
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {

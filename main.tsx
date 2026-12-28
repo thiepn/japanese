@@ -496,6 +496,7 @@ async function boot() {
     if (next.origin !== location.origin) return;
     if (next.href === location.href) {
       if(pendingPath!==routePath()&&scenes.get(activeSlot)?.path!==routePath())void activate(true).catch(failure);
+      else if(next.searchParams.get("module")==="kotoba" && next.searchParams.get("section")==="dictionary" && next.searchParams.has("entity")) window.dispatchEvent(new CustomEvent("japanese-reference-reopen",{detail:next.searchParams.get("entity")}));
       return;
     }
     history.replaceState({ ...history.state, studyScroll: scrollY }, "");

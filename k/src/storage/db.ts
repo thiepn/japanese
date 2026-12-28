@@ -1,3 +1,4 @@
+import { prepareVocabularyImport, type VocabularyImportCommit } from './vocabImport';
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
 import type {
   AssessmentRecord,
@@ -448,6 +449,22 @@ export async function savePersonalNote(note: PersonalNote): Promise<void> {
 export async function saveCustomVocab(entry: CustomLexicalEntry): Promise<void> {
   const db = await getKotobaDB();
   await db.put('customVocab', entry);
+}
+
+/** Commit the custom entries, membership and optional new review targets together. */
+export async function commitVocabularyImport(input: VocabularyImportCommit) {
+  const db = await getKotobaDB();
+  const tx = db.transaction(['personalDecks','customVocab','memoryTargets'], 'readwrite');
+  try {
+    const [deck,custom,targets] = await Promise.all([tx.objectStore('personalDecks').get(input.deckId),tx.objectStore('customVocab').getAll(),tx.objectStore('memoryTargets').getAll()]);
+    const result = prepareVocabularyImport(input,deck,custom,targets);
+    await tx.objectStore('personalDecks').put(result.deck);
+    for (const entry of result.customEntries) await tx.objectStore('customVocab').put(entry);
+    for (const target of result.targets) await tx.objectStore('memoryTargets').put(target);
+    await tx.done;
+    broadcastUpdate('deck');
+    return result;
+  } catch (error) { try { tx.abort(); } catch {} await tx.done.catch(()=>{}); throw error; }
 }
 
 export async function savePersonalText(text: SavedPersonalText): Promise<void> {

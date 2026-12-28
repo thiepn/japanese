@@ -280,6 +280,9 @@ export const PracticeView: React.FC = () => {
   const [gamePicked, setGamePicked] = useState<number | null>(null);
   const [gameStartMs, setGameStartMs] = useState<number>(0);
   const [gameFinished, setGameFinished] = useState(false);
+  const gameLaunchLock=React.useRef(false),gamePickedLock=React.useRef(false),gameSavingLock=React.useRef(false);
+  const [gameBusy,setGameBusy]=useState(false);
+  const [gameError,setGameError]=useState<string>('');
 
   // --- Placement / Diagnostic Assessment State ---
   const [activeAssessment, setActiveAssessment] = useState<{
@@ -479,6 +482,14 @@ export const PracticeView: React.FC = () => {
 
   // ==================== GAMES ENGINE (PRESERVED + ENHANCED) ====================
   const buildGameQuestions = async (spec: GameSpec): Promise<GameQuestion[]> => {
+    if(spec.id==='compound-builder'){
+      return shuffle(UNSEEN_COMPOUND_CHALLENGES).map(item=>{
+        const labels=isKo?item.optionsKo:item.optionsEn;
+        const opts=shuffle(labels.map((label,index)=>({label,ok:index===item.correctIndex})));
+        return {prompt:item.compound,subPrompt:item.kanji.join(' · '),audioText:item.compound,audioReading:item.reading,options:opts.map(x=>x.label),correctIndex:opts.findIndex(x=>x.ok),explanation:isKo?item.noteKo:item.noteEn};
+      });
+    }
+
     const levelVocab = await ensureLevelLoaded(preferences.selectedLevel);
     const pool: LexicalEntry[] = levelVocab.length >= 20 ? levelVocab : await ensureLevelLoaded('A1');
     const pickedVocab = shuffle(pool).slice(0, 8);
@@ -508,10 +519,13 @@ export const PracticeView: React.FC = () => {
       });
     }
 
-    if (spec.id === 'practical-travel' && intelligence && intelligence.expressions.length >= 8) {
-      const sampled = shuffle(intelligence.expressions).slice(0, 6);
+    if (spec.id === 'practical-travel') {
+      const travelSituations=new Set(['travel','dining','shopping','directions','healthcare','emergencies','polite-requests','scn:conv-store','scn:cafe','scn:hotel-checkin','scn:izakaya','scn:restaurant-order','scn:clothing-shop','scn:clinic-visit','scn:pharmacy','scn:airport-checkin','scn:immigration','scn:train-transfer','scn:shinkansen','scn:directions','scn:taxi-ride','scn:sightseeing','scn:souvenirs','scn:lost-item']);
+      const travel=(intelligence?.expressions??[]).filter(x=>travelSituations.has(x.situation));
+      if(travel.length<2)return [];
+      const sampled = shuffle(travel).slice(0, 6);
       return sampled.map((ex) => {
-        const distractors = shuffle(intelligence.expressions.filter((x) => x.id !== ex.id)).slice(0, 3);
+        const distractors = shuffle(travel.filter((x) => x.id !== ex.id)).slice(0, 3);
         const opts = shuffle([
           { label: ex.ja, ok: true },
           ...distractors.map((d) => ({ label: d.ja, ok: false })),
@@ -531,15 +545,17 @@ export const PracticeView: React.FC = () => {
     if (spec.id === 'confusion-challenge' || spec.id === 'homophone-challenge') {
       const relevant = relations.filter((r) =>
         spec.id === 'homophone-challenge'
-          ? r.category === 'homophone' || r.category === 'near-synonym'
+          ? r.category === 'homophone'
           : true
       );
       const qs: GameQuestion[] = [];
       for (const g of shuffle(relevant)) {
         for (const item of g.items.slice(0, 2)) {
-          const distractors = shuffle(
-            relations.flatMap((x) => x.items).filter((x) => x.form !== item.form)
-          ).slice(0, 3);
+          const alternatives = spec.id==='homophone-challenge'
+            ? g.items.filter(x=>x.form!==item.form&&x.reading.normalize('NFKC')===item.reading.normalize('NFKC'))
+            : relations.flatMap(x=>x.items).filter(x=>x.form!==item.form);
+          const distractors=shuffle(alternatives).slice(0,3);
+          if(!distractors.length)continue;
           const opts = shuffle([
             { label: `${item.form} (${item.reading})`, ok: true },
             ...distractors.map((d) => ({ label: `${d.form} (${d.reading})`, ok: false })),
@@ -557,7 +573,7 @@ export const PracticeView: React.FC = () => {
         }
         if (qs.length >= 6) break;
       }
-      if (qs.length >= 4) return qs;
+      if (spec.id==='homophone-challenge'||qs.length>=4) return qs;
     }
 
     if (spec.id === 'hanja-bridge-game' || spec.id === 'kanji-detective') {
@@ -640,49 +656,48 @@ export const PracticeView: React.FC = () => {
   };
 
   const launchGame = async (spec: GameSpec) => {
-    if(spec.id==='context-puzzle'){setSubTab('context');return;}
-    const qs = await buildGameQuestions(spec);
-    setSubTab('games');
-    setActiveGame(spec);
-    setGameQuestions(qs);
-    setGameIdx(0);
-    setGameScore(0);
-    setGameCorrect(0);
-    setGamePicked(null);
-    setGameStartMs(Date.now());
-    setGameFinished(false);
+    if(gameLaunchLock.current||gameSavingLock.current)return;
+    if(spec.id==='context-puzzle'){if(document.documentElement.hasAttribute('data-unified'))window.japaneseNavigate('/?module=kotoba&section=practice&tab=context');else setSubTab('context');return;}
+    gameLaunchLock.current=true;setGameBusy(true);setGameError('');
+    try{
+      const raw=await buildGameQuestions(spec);
+      const qs=raw.flatMap(q=>{
+        const correct=q.options[q.correctIndex];
+        if(!correct||correct==='—')return [];
+        const norm=(v:string)=>v.normalize('NFKC').trim().toLocaleLowerCase();
+        const seen=new Set<string>();const options=q.options.filter((value,index)=>{
+          const key=norm(value);
+          if(!key||index!==q.correctIndex&&key===norm(correct)||seen.has(key))return false;
+          seen.add(key);return true;
+        });
+        const correctIndex=options.indexOf(correct);
+        return options.length>=2&&correctIndex>=0?[{...q,options,correctIndex}]:[];
+      });
+      if(!qs.length){setGameError(isKo?'연습 자료를 사용할 수 없습니다. 다시 시도하세요.':'This game could not load suitable questions. Retry.');return}
+      setSubTab('games');setActiveGame(spec);setGameQuestions(qs);setGameIdx(0);setGameScore(0);setGameCorrect(0);setGamePicked(null);setGameStartMs(Date.now());setGameFinished(false);gamePickedLock.current=false;
+    }catch{setGameError(isKo?'게임 자료를 불러오지 못했습니다. 다시 시도하세요.':'Could not load the game. Retry.')}
+    finally{gameLaunchLock.current=false;setGameBusy(false)}
   };
 
   const handleGamePick = (idx: number) => {
-    if (gamePicked !== null || !activeGame) return;
-    setGamePicked(idx);
-    const q = gameQuestions[gameIdx];
-    if (idx === q.correctIndex) {
-      setGameCorrect((c) => c + 1);
-      setGameScore((s) => s + (gameDifficulty === 'standard' ? 150 : 100));
-    }
+    if(gamePickedLock.current||gamePicked!==null||!activeGame||gameBusy)return;
+    gamePickedLock.current=true;setGamePicked(idx);
+    const q=gameQuestions[gameIdx];
+    if(idx===q.correctIndex){setGameCorrect(c=>c+1);setGameScore(s=>s+(gameDifficulty==='standard'?150:100))}
   };
 
   const handleGameNext = async () => {
-    if (!activeGame) return;
-    if (gameIdx + 1 < gameQuestions.length) {
-      setGameIdx((i) => i + 1);
-      setGamePicked(null);
-    } else {
-      setGameFinished(true);
-      const rec: GameResultRecord = {
-        id: `game-${Date.now()}`,
-        gameId: activeGame.id,
-        timestamp: new Date().toISOString(),
-        localDate: toLocalDateString(new Date()),
-        difficulty: gameDifficulty,
-        score: gameScore,
-        correctCount: gameCorrect,
-        totalCount: gameQuestions.length,
-        durationMs: Math.max(1000, Date.now() - gameStartMs),
-      };
-      await recordGameResult(rec);
+    if(!activeGame||!gamePickedLock.current||gameSavingLock.current)return;
+    if(gameIdx+1<gameQuestions.length){
+      gamePickedLock.current=false;
+      setGameIdx(i=>i+1);setGamePicked(null);return;
     }
+    gameSavingLock.current=true;setGameBusy(true);setGameError('');
+    try{
+      const rec:GameResultRecord={id:`game-${gameStartMs}-${activeGame.id}`,gameId:activeGame.id,timestamp:new Date().toISOString(),localDate:toLocalDateString(new Date()),difficulty:gameDifficulty,score:gameScore,correctCount:gameCorrect,totalCount:gameQuestions.length,durationMs:Math.max(1000,Date.now()-gameStartMs)};
+      await recordGameResult(rec);setGameFinished(true);
+    }catch{setGameError(isKo?'게임 결과를 저장하지 못했습니다. 새로고침 후 다시 시도하세요.':'Game result could not be saved. Reload and retry.')}
+    finally{gameSavingLock.current=false;setGameBusy(false)}
   };
 
   // ==================== PLACEMENT & DIAGNOSTIC ASSESSMENTS ====================
@@ -844,7 +859,7 @@ export const PracticeView: React.FC = () => {
           ] as [PracticeSubTab, string][];
   const choosePracticeTab=(id:PracticeSubTab)=>{
     if(id===subTab)return;
-    if(document.documentElement.hasAttribute("data-unified"))window.japaneseNavigate('/?module=kotoba&section=practice&tab='+id);
+    if(document.documentElement.hasAttribute("data-unified")){const next='/?module=kotoba&section=practice&tab='+id;if(location.pathname+location.search===next)setSubTab(id);else window.japaneseNavigate(next);}
     else setSubTab(id);
   };
   return (
@@ -1675,6 +1690,7 @@ export const PracticeView: React.FC = () => {
           </section>
 
           {/* 12 Educational Games */}
+          {gameError&&<div role="alert" className="rounded-xl border p-3 text-sm text-rose-700 dark:text-rose-300">{gameError}</div>}
           {!activeGame ? (
             <div className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
@@ -1733,6 +1749,7 @@ export const PracticeView: React.FC = () => {
                       <button
                         type="button"
                         data-testid={`play-game-${g.id}`}
+                        disabled={gameBusy}
                         onClick={() => launchGame(g)}
                         className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#27496D] px-3 py-2 text-xs font-medium text-white hover:bg-[#1E3A57] dark:bg-[#6B9FD4] dark:text-[#111318]"
                       >
@@ -1760,6 +1777,7 @@ export const PracticeView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setActiveGame(null)}
+                  disabled={gameBusy}
                   className="rounded-lg border border-[#E5E1D9] px-3 py-1.5 text-xs font-medium text-[#5C5952] hover:text-[#1C1B19] dark:border-[#2C313E]"
                 >
                   {t.common.close}
@@ -1822,6 +1840,7 @@ export const PracticeView: React.FC = () => {
                             key={idx}
                             type="button"
                             onClick={() => handleGamePick(idx)}
+                            disabled={gamePicked!==null||gameBusy}
                             className={`rounded-xl border p-3.5 text-left text-sm font-medium transition-colors ${
                               gamePicked === null
                                 ? 'border-[#E5E1D9] hover:border-[#27496D] dark:border-[#2C313E]'
@@ -1846,6 +1865,7 @@ export const PracticeView: React.FC = () => {
                         <button
                           type="button"
                           onClick={handleGameNext}
+                          disabled={gameBusy}
                           className="rounded-lg bg-[#C83E2B] px-4 py-2 text-xs font-medium text-white hover:bg-[#AE3120]"
                         >
                           {t.common.next}

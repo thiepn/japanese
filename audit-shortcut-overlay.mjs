@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';import {chromium} from 'playwright';import {preview} from 'vite';
+const s=await preview({configFile:false,preview:{host:'127.0.0.1',port:42963,strictPort:true}});
+const b=await chromium.launch({executablePath:process.env.CHROME_PATH||'/tmp/chromium',args:['--no-sandbox']});const p=await b.newPage({viewport:{width:1138,height:364},serviceWorkers:'block'});p.setDefaultTimeout(30000);
+try{
+ await p.goto('http://127.0.0.1:42963/?module=kotoba&section=dictionary');await p.waitForFunction(()=>!!window.japaneseHost?.K);
+ await p.evaluate(async()=>{let k=window.japaneseHost.K;await k.savePreferences({...((await k.loadFullState()).preferences),onboardingCompleted:true})});await p.reload();await p.getByTestId('dictionary-search-input').filter({visible:true}).first().waitFor({timeout:60000});await p.locator('body').click({position:{x:1,y:1}});
+ await p.keyboard.press('?');const guide=p.getByTestId('keyboard-shortcuts-modal');await guide.waitFor();assert.equal(await guide.evaluate(e=>e.contains(document.activeElement)),true);console.log('GUIDE_FOCUS PASS');await p.keyboard.press('Tab');assert.equal(await guide.evaluate(e=>e.contains(document.activeElement)) || await p.evaluate(()=>document.activeElement===document.body),true);console.log('GUIDE_TAB PASS');await p.keyboard.press('Escape');await guide.waitFor({state:'hidden'});console.log('GUIDE_ESCAPE_CLOSED PASS');
+ await p.getByTestId('global-search-trigger').filter({visible:true}).first().click();await p.locator('dialog.finder input').fill('食べる');await p.locator('dialog.finder [data-reference-id^="lex:"] button').first().click();const d=p.locator('[data-reference-detail]:visible');await d.waitFor();
+ await p.keyboard.press('?');assert.equal(await guide.count(),0);console.log('GUIDE_NOT_STACKED PASS');await p.keyboard.press('Control+k');assert.equal(await p.getByTestId('command-palette').count(),0);console.log('PALETTE_NOT_STACKED PASS');await p.keyboard.press('Escape');await d.waitFor({state:'hidden'});console.log('REFERENCE_ESCAPE PASS');
+}finally{await b.close();s.httpServer.close()}

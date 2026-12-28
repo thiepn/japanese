@@ -77,7 +77,7 @@ export const FuriganaText: React.FC<FuriganaTextProps> = ({
     <span className={`font-jp leading-[2.15] tracking-normal ${className}`}>
       {segments.map((seg, idx) => {
         const interactiveClass = onSelectSegment
-          ? 'hover:text-rose-600 dark:hover:text-rose-400 hover:underline decoration-rose-500/50 underline-offset-4 cursor-pointer rounded px-0.5 transition-colors'
+          ? 'hover:text-rose-600 dark:hover:text-rose-400 hover:underline decoration-rose-500/50 underline-offset-4 cursor-pointer rounded px-0.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2'
           : '';
 
         if (seg.reading && showFurigana) {
@@ -85,6 +85,14 @@ export const FuriganaText: React.FC<FuriganaTextProps> = ({
             <ruby
               key={idx}
               className={`jp-ruby ${interactiveClass}`}
+              role={onSelectSegment ? 'button' : undefined}
+              tabIndex={onSelectSegment ? 0 : undefined}
+              aria-label={onSelectSegment ? seg.text : undefined}
+              onKeyDown={onSelectSegment ? (e) => {
+                if (!e.nativeEvent.isComposing && !e.repeat && (e.key === 'Enter' || e.key === ' ')) {
+                  e.preventDefault(); e.stopPropagation(); onSelectSegment(seg);
+                }
+              } : undefined}
               onClick={
                 onSelectSegment
                   ? (e) => {
@@ -105,6 +113,14 @@ export const FuriganaText: React.FC<FuriganaTextProps> = ({
             <span
               key={idx}
               className={interactiveClass}
+              role="button"
+              tabIndex={0}
+              aria-label={seg.text}
+              onKeyDown={(e) => {
+                if (!e.nativeEvent.isComposing && !e.repeat && (e.key === 'Enter' || e.key === ' ')) {
+                  e.preventDefault(); e.stopPropagation(); onSelectSegment(seg);
+                }
+              }}
               onClick={(e) => {
                 e.stopPropagation();
                 onSelectSegment(seg);

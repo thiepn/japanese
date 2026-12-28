@@ -530,6 +530,7 @@ export const GamesView: React.FC<{
   const [totalAnswered, setTotalAnswered] = useState(0);
   const [feedback, setFeedback] = useState<{ ok: boolean; answer: string } | null>(null);
   const [finished, setFinished] = useState(false);
+  const [gameSaveStatus,setGameSaveStatus]=useState<'idle'|'saving'|'saved'|'failed'>('idle');
 
   // Match board state
   const [matchLeftSel, setMatchLeftSel] = useState<string | null>(null);
@@ -653,8 +654,9 @@ export const GamesView: React.FC<{
       if (finishedRef.current || !activeGameId) return;
       finishedRef.current = true;
       clearPendingTimeouts();
+      setGameSaveStatus('saving');
       setFinished(true);
-      await recordGameResult({
+      const saved = await recordGameResult({
         gameId: activeGameId,
         score: finalScore,
         correct,
@@ -663,6 +665,7 @@ export const GamesView: React.FC<{
         timed: timedMode && state.settings.enableTimedActivities,
         difficulty: timedMode ? 'challenge' : 'relaxed',
       });
+      setGameSaveStatus(saved?'saved':'failed');
     },
     [activeGameId, clearPendingTimeouts, recordGameResult, startedAt, timedMode, state.settings.enableTimedActivities]
   );
@@ -707,7 +710,7 @@ export const GamesView: React.FC<{
     setCorrectCount(0);
     setTotalAnswered(0);
     setFeedback(null);
-    setFinished(false);
+    setFinished(false);setGameSaveStatus('idle');
     setMatchLeftSel(null);
     setMatchedIds([]);
     setMatchMistakes(0);
@@ -1041,7 +1044,7 @@ export const GamesView: React.FC<{
       {finished ? (
         <div className="app-card space-y-5 p-8 text-center">
           <p className="text-xs font-semibold text-[#1F7A54] dark:text-[#4FD19B]">
-            {tr(locale, 'Game Complete', '게임 완료', 'Spiel abgeschlossen')}
+            {gameSaveStatus==='saving'?tr(locale,'Saving result…','결과 저장 중…','Ergebnis wird gespeichert…'):gameSaveStatus==='failed'?tr(locale,'Game result could not be saved','게임 결과를 저장하지 못했습니다','Spielergebnis konnte nicht gespeichert werden'):tr(locale, 'Game Complete', '게임 완료', 'Spiel abgeschlossen')}
           </p>
           <h2 className="font-sans text-3xl font-bold text-slate-900 dark:text-slate-50 tabular-nums">
             {score} {tr(locale, 'pts', '점', 'Pkt.')}
@@ -1055,6 +1058,7 @@ export const GamesView: React.FC<{
             <button
               type="button"
               onClick={() => launchGame(activeMeta.id)}
+              disabled={gameSaveStatus==='saving'}
               className="inline-flex items-center gap-1.5 rounded-xl bg-[#254E8A] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1D3F73] dark:bg-[#6EA3F2] dark:text-[#0B0F17] dark:hover:bg-[#86B4F6]"
             >
               <RotateCcw className="h-4 w-4" />
@@ -1063,6 +1067,7 @@ export const GamesView: React.FC<{
             <button
               type="button"
               onClick={exitGame}
+              disabled={gameSaveStatus==='saving'}
               className="rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 dark:border-slate-700/80 dark:bg-[#1A2232] dark:text-slate-200 dark:hover:bg-slate-800"
             >
               {t(locale, 'games.backArcade')}

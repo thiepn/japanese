@@ -305,7 +305,7 @@ interface AppContextValue {
     fontMode: FlashcardFontMode;
   }) => Promise<FlashcardDeck | null>;
   deleteFlashcardDeck: (id: string) => Promise<void>;
-  recordGameResult: (record: Omit<GameRecord, 'recordId' | 'playedAt' | 'localDate'>) => Promise<void>;
+  recordGameResult: (record: Omit<GameRecord, 'recordId' | 'playedAt' | 'localDate'>) => Promise<boolean>;
   toggleBookmark: (kanaId: string) => Promise<void>;
   saveKanaNote: (kanaId: string, text: string) => Promise<void>;
   dismissConfusion: (pairKey: string) => Promise<void>;
@@ -2170,11 +2170,12 @@ export const AppProvider: React.FC<{
         playedAt: now.toISOString(),
         localDate: toLocalDateKey(now),
       };
-      setState((prev) => ({ ...prev, games: [full, ...prev.games] }));
       try {
         await repoRef.current.saveGameRecord(full);
+        setState((prev) => ({ ...prev, games: [full, ...prev.games] }));
+        return true;
       } catch {
-        // ignore
+        return false;
       }
     },
     []

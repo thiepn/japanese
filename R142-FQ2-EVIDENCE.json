@@ -1,0 +1,1277 @@
+{
+  "baseline": "36af8166321f6712549c7fc94c4a3c264b9c41fc",
+  "releaseId": "25ef7017dddca4079f5f0d3c4b2da382697a829b61811d7366a37c15ccf2b7c7",
+  "defectGroupsRepaired": 25,
+  "gateCounts": {
+    "pass": 54,
+    "fail": 0,
+    "unverified": 0
+  },
+  "buildPassed": true,
+  "gateResults": [
+    {
+      "phase": "A01",
+      "name": "interaction-source-ledger",
+      "status": "PASS",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 24645,
+      "log": "verification/deep-audit/final/interaction-source-ledger.log"
+    },
+    {
+      "phase": "A12",
+      "name": "typecheck",
+      "status": "PASS",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 34793,
+      "log": "verification/deep-audit/final/typecheck.log"
+    },
+    {
+      "phase": "A02",
+      "name": "audit-repeat-reference",
+      "status": "PASS",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 52357,
+      "log": "verification/deep-audit/final/audit-repeat-reference.log"
+    },
+    {
+      "phase": "A07",
+      "name": "root-tests",
+      "status": "PASS",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 47659,
+      "log": "verification/deep-audit/final/root-tests.log"
+    },
+    {
+      "phase": "A08",
+      "name": "import-engine",
+      "status": "PASS",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 5032,
+      "log": "verification/deep-audit/final/import-engine.log"
+    },
+    {
+      "phase": "A11",
+      "name": "release-content",
+      "status": "PASS",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 8835,
+      "log": "verification/deep-audit/final/release-content.log"
+    },
+    {
+      "phase": "A11",
+      "name": "content-structure",
+      "status": "PASS",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 1283,
+      "log": "verification/deep-audit/final/content-structure.log"
+    },
+    {
+      "phase": "A11",
+      "name": "final-content-invariants",
+      "status": "PASS",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 3415,
+      "log": "verification/deep-audit/final/final-content-invariants.log"
+    },
+    {
+      "phase": "A05",
+      "name": "kana-engine",
+      "status": "PASS",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 4338,
+      "log": "verification/deep-audit/final/kana-engine.log"
+    },
+    {
+      "phase": "A02",
+      "name": "audit-shortcut-overlay",
+      "status": "PASS",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": null,
+      "log": "verification/deep-audit/shortcut-exact-retry.log",
+      "note": "Same exact build; test readiness corrected. Original timeout retained in previousAttempts."
+    },
+    {
+      "phase": "A02",
+      "name": "audit-overflow-probe",
+      "status": "PASS",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 37840,
+      "log": "verification/deep-audit/final/audit-overflow-probe.log"
+    },
+    {
+      "phase": "A02",
+      "name": "audit-kana-modal",
+      "status": "PASS",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 52602,
+      "log": "verification/deep-audit/final/audit-kana-modal.log"
+    },
+    {
+      "phase": "A02",
+      "name": "audit-reading-inspector",
+      "status": "PASS",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 42651,
+      "log": "verification/deep-audit/final/audit-reading-inspector.log"
+    },
+    {
+      "phase": "A08",
+      "name": "audit-dictionary-import",
+      "status": "PASS",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 22762,
+      "log": "verification/deep-audit/final/audit-dictionary-import.log"
+    },
+    {
+      "phase": "A08",
+      "name": "audit-import-fault",
+      "status": "PASS",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 25642,
+      "log": "verification/deep-audit/final/audit-import-fault.log"
+    },
+    {
+      "phase": "A06",
+      "name": "bunsho-engine",
+      "status": "PASS",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 228354,
+      "log": "verification/deep-audit/final/bunsho-engine.log"
+    },
+    {
+      "phase": "A05",
+      "name": "curriculum-flow",
+      "status": "PASS",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 50397,
+      "log": "verification/deep-audit/final/curriculum-flow.log"
+    },
+    {
+      "phase": "A06",
+      "name": "audit-delayed-transfer",
+      "status": "PASS",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 10766,
+      "log": "verification/deep-audit/final/audit-delayed-transfer.log"
+    },
+    {
+      "phase": "A03",
+      "name": "audit-context-game-return",
+      "status": "PASS",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 11216,
+      "log": "verification/deep-audit/final/audit-context-game-return.log"
+    },
+    {
+      "phase": "A02",
+      "name": "audit-reference-dialogs",
+      "status": "PASS",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 104510,
+      "log": "verification/deep-audit/final/audit-reference-dialogs.log"
+    },
+    {
+      "phase": "A02",
+      "name": "install-guide-browser",
+      "status": "PASS",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 40739,
+      "log": "verification/deep-audit/final/install-guide-browser.log"
+    },
+    {
+      "phase": "A05",
+      "name": "audit-games",
+      "status": "PASS",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 42941,
+      "log": "verification/deep-audit/final/audit-games.log"
+    },
+    {
+      "phase": "A08",
+      "name": "audit-game-fault",
+      "status": "PASS",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 16297,
+      "log": "verification/deep-audit/final/audit-game-fault.log"
+    },
+    {
+      "phase": "A05",
+      "name": "audit-kana-game",
+      "status": "PASS",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 20475,
+      "log": "verification/deep-audit/final/audit-kana-game.log"
+    },
+    {
+      "phase": "A08",
+      "name": "audit-kana-game-fault",
+      "status": "PASS",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 18108,
+      "log": "verification/deep-audit/final/audit-kana-game-fault.log"
+    },
+    {
+      "phase": "A05",
+      "name": "korean-flow",
+      "status": "PASS",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 50876,
+      "log": "verification/deep-audit/final/korean-flow.log"
+    },
+    {
+      "phase": "A05",
+      "name": "five-flow",
+      "status": "PASS",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 36406,
+      "log": "verification/deep-audit/final/five-flow.log"
+    },
+    {
+      "phase": "A06",
+      "name": "final-learning-browser",
+      "status": "PASS",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 28301,
+      "log": "verification/deep-audit/final/final-learning-browser.log"
+    },
+    {
+      "phase": "A06",
+      "name": "reading-flow",
+      "status": "PASS",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 51810,
+      "log": "verification/deep-audit/final/reading-flow.log"
+    },
+    {
+      "phase": "A06",
+      "name": "grammar-disclosure",
+      "status": "PASS",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 20212,
+      "log": "verification/deep-audit/final/grammar-disclosure.log"
+    },
+    {
+      "phase": "A07",
+      "name": "disclosure-flow",
+      "status": "PASS",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 91948,
+      "log": "verification/deep-audit/final/disclosure-flow.log"
+    },
+    {
+      "phase": "A07",
+      "name": "final-placement-browser",
+      "status": "PASS",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 20076,
+      "log": "verification/deep-audit/final/final-placement-browser.log"
+    },
+    {
+      "phase": "A06",
+      "name": "subtitle-flow",
+      "status": "PASS",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 8605,
+      "log": "verification/deep-audit/final/subtitle-flow.log"
+    },
+    {
+      "phase": "A03",
+      "name": "audit-interactions",
+      "status": "PASS",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 292606,
+      "log": "verification/deep-audit/final/audit-interactions.log"
+    },
+    {
+      "phase": "A07",
+      "name": "r138-session-browser",
+      "status": "PASS",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 37724,
+      "log": "verification/deep-audit/final/r138-session-browser.log"
+    },
+    {
+      "phase": "A03",
+      "name": "r138-practice-browser",
+      "status": "PASS",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 11040,
+      "log": "verification/deep-audit/final/r138-practice-browser.log"
+    },
+    {
+      "phase": "A08",
+      "name": "backup-browser",
+      "status": "PASS",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 14121,
+      "log": "verification/deep-audit/final/backup-browser.log"
+    },
+    {
+      "phase": "A08",
+      "name": "stress-kana-completion",
+      "status": "PASS",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 12954,
+      "log": "verification/deep-audit/final/stress-kana-completion.log"
+    },
+    {
+      "phase": "A08",
+      "name": "stress-kana-recovery",
+      "status": "PASS",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 12876,
+      "log": "verification/deep-audit/final/stress-kana-recovery.log"
+    },
+    {
+      "phase": "A08",
+      "name": "stress-draft-browser",
+      "status": "PASS",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 12969,
+      "log": "verification/deep-audit/final/stress-draft-browser.log"
+    },
+    {
+      "phase": "A08",
+      "name": "stress-bunsho-recovery",
+      "status": "PASS",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 41179,
+      "log": "verification/deep-audit/final/stress-bunsho-recovery.log"
+    },
+    {
+      "phase": "A09",
+      "name": "final-pack-recovery-browser",
+      "status": "PASS",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 15451,
+      "log": "verification/deep-audit/final/final-pack-recovery-browser.log"
+    },
+    {
+      "phase": "A09",
+      "name": "final-academy-pack-browser",
+      "status": "PASS",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 13534,
+      "log": "verification/deep-audit/final/final-academy-pack-browser.log"
+    },
+    {
+      "phase": "A09",
+      "name": "stress-corrupt-browser",
+      "status": "PASS",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 6844,
+      "log": "verification/deep-audit/final/stress-corrupt-browser.log"
+    },
+    {
+      "phase": "A04",
+      "name": "final-route-qualification",
+      "status": "PASS",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 191290,
+      "log": "verification/deep-audit/final/final-route-qualification.log"
+    },
+    {
+      "phase": "A09",
+      "name": "audit-r130-offline",
+      "status": "PASS",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 86915,
+      "log": "verification/deep-audit/final/audit-r130-offline.log"
+    },
+    {
+      "phase": "A04",
+      "name": "audit-r137-ui",
+      "status": "PASS",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 66635,
+      "log": "verification/deep-audit/final/audit-r137-ui.log"
+    },
+    {
+      "phase": "A09",
+      "name": "stress-quota-browser",
+      "status": "PASS",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 60885,
+      "log": "verification/deep-audit/final/stress-quota-browser.log"
+    },
+    {
+      "phase": "A04",
+      "name": "appearance-r134-browser",
+      "status": "PASS",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 43528,
+      "log": "verification/deep-audit/final/appearance-r134-browser.log"
+    },
+    {
+      "phase": "A04",
+      "name": "appearance-r136-browser",
+      "status": "PASS",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 15534,
+      "log": "verification/deep-audit/final/appearance-r136-browser.log"
+    },
+    {
+      "phase": "A04",
+      "name": "final-appearance-tail-browser",
+      "status": "PASS",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 17798,
+      "log": "verification/deep-audit/final/final-appearance-tail-browser.log"
+    },
+    {
+      "phase": "A03",
+      "name": "r141-navigation-browser",
+      "status": "PASS",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 23823,
+      "log": "verification/deep-audit/final/r141-navigation-browser.log"
+    },
+    {
+      "phase": "A10",
+      "name": "r142-mobile-loading-browser",
+      "status": "PASS",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 17285,
+      "log": "verification/deep-audit/final/r142-mobile-loading-browser.log"
+    },
+    {
+      "phase": "A10",
+      "name": "audit-performance",
+      "status": "PASS",
+      "exit": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 35760,
+      "log": "verification/deep-audit/final/audit-performance.log"
+    }
+  ],
+  "priorAttempts": [
+    {
+      "phase": "A02",
+      "name": "audit-shortcut-overlay",
+      "status": "FAIL",
+      "exit": 1,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 44519,
+      "log": "verification/deep-audit/final/audit-shortcut-overlay.log"
+    }
+  ],
+  "engineSuiteCounts": {
+    "root": {
+      "pass": 172,
+      "skip": 7,
+      "fail": 0
+    },
+    "bunsho": {
+      "pass": 156,
+      "skip": 0,
+      "fail": 0
+    },
+    "kana": {
+      "pass": 23,
+      "skip": 0,
+      "fail": 0
+    },
+    "importAndTransfer": {
+      "pass": 6,
+      "skip": 0,
+      "fail": 0
+    }
+  },
+  "coverage": {
+    "source": {
+      "trackedTsx": 148,
+      "importReachableTsx": 138,
+      "controls": 1975,
+      "importReachableControls": 1905,
+      "overlayTriggersAndContainers": 19,
+      "staticHrefRoutes": 0,
+      "limitations": "Counts source JSX sites, not unique runtime controls or branch coverage; imports can include dormant branches; dynamic lists require runtime enumeration."
+    },
+    "exactStaticMatches": 0,
+    "sourceStatus": {
+      "UNVERIFIED": 1931,
+      "RUNTIME_SEEN_NOT_INDIVIDUALLY_EXERCISED": 44
+    },
+    "routeLocaleInventories": 216,
+    "distinctRoutes": 72,
+    "tabAndDisclosureActions": 270,
+    "passedActions": 270,
+    "failedActions": 0,
+    "unverifiedActions": 0,
+    "enumeratedControlObservations": 38675,
+    "uniqueControlSignatures": 17944,
+    "limitations": "Runtime inventories include dynamic repeated controls; not unique feature count. Literal source test-ID matching is conservative; other end-to-end browser fixtures are separate evidence, not blanket coverage. Unverified source sites are not certified."
+  },
+  "routeMatrix": {
+    "routes": 72,
+    "observations": 432,
+    "failures": 0,
+    "unnamed": 0,
+    "errors": []
+  },
+  "contrast": {
+    "observations": 114,
+    "lowContrast": 0,
+    "unnamed": 0,
+    "overflow": 0,
+    "pageErrors": 0,
+    "smallInlineAttributionLinkObservations": 3
+  },
+  "offline": {
+    "verifiedFiles": 1110,
+    "completelyOfflineCoreRoutes": 11,
+    "twoVersionQuotaBytes": 57671680,
+    "interruptedDownloadResumed": true,
+    "cacheCorruptionRecovered": true,
+    "userDataMutated": false
+  },
+  "performance": {
+    "rows": [
+      {
+        "version": "baseline",
+        "round": 0,
+        "name": "today",
+        "kind": "page-launch",
+        "ms": 1214
+      },
+      {
+        "version": "baseline",
+        "round": 0,
+        "name": "context",
+        "kind": "page-launch",
+        "ms": 1484
+      },
+      {
+        "version": "baseline",
+        "round": 0,
+        "name": "dictionary",
+        "kind": "page-launch",
+        "ms": 1182
+      },
+      {
+        "version": "baseline",
+        "round": 0,
+        "name": "today",
+        "kind": "warm-route",
+        "ms": 220
+      },
+      {
+        "version": "baseline",
+        "round": 0,
+        "name": "context",
+        "kind": "warm-route",
+        "ms": 137
+      },
+      {
+        "version": "baseline",
+        "round": 0,
+        "name": "dictionary",
+        "kind": "warm-route",
+        "ms": 67
+      },
+      {
+        "version": "baseline",
+        "round": 0,
+        "name": "today",
+        "kind": "warm-route",
+        "ms": 127
+      },
+      {
+        "version": "baseline",
+        "round": 0,
+        "name": "context",
+        "kind": "warm-route",
+        "ms": 88
+      },
+      {
+        "version": "baseline",
+        "round": 0,
+        "name": "dictionary",
+        "kind": "warm-route",
+        "ms": 60
+      },
+      {
+        "version": "baseline",
+        "round": 0,
+        "name": "today",
+        "kind": "warm-route",
+        "ms": 52
+      },
+      {
+        "version": "baseline",
+        "round": 0,
+        "name": "context",
+        "kind": "warm-route",
+        "ms": 66
+      },
+      {
+        "version": "baseline",
+        "round": 0,
+        "name": "dictionary",
+        "kind": "warm-route",
+        "ms": 84
+      },
+      {
+        "version": "candidate",
+        "round": 0,
+        "name": "today",
+        "kind": "page-launch",
+        "ms": 2406
+      },
+      {
+        "version": "candidate",
+        "round": 0,
+        "name": "context",
+        "kind": "page-launch",
+        "ms": 1936
+      },
+      {
+        "version": "candidate",
+        "round": 0,
+        "name": "dictionary",
+        "kind": "page-launch",
+        "ms": 1108
+      },
+      {
+        "version": "candidate",
+        "round": 0,
+        "name": "today",
+        "kind": "warm-route",
+        "ms": 143
+      },
+      {
+        "version": "candidate",
+        "round": 0,
+        "name": "context",
+        "kind": "warm-route",
+        "ms": 80
+      },
+      {
+        "version": "candidate",
+        "round": 0,
+        "name": "dictionary",
+        "kind": "warm-route",
+        "ms": 81
+      },
+      {
+        "version": "candidate",
+        "round": 0,
+        "name": "today",
+        "kind": "warm-route",
+        "ms": 44
+      },
+      {
+        "version": "candidate",
+        "round": 0,
+        "name": "context",
+        "kind": "warm-route",
+        "ms": 60
+      },
+      {
+        "version": "candidate",
+        "round": 0,
+        "name": "dictionary",
+        "kind": "warm-route",
+        "ms": 38
+      },
+      {
+        "version": "candidate",
+        "round": 0,
+        "name": "today",
+        "kind": "warm-route",
+        "ms": 40
+      },
+      {
+        "version": "candidate",
+        "round": 0,
+        "name": "context",
+        "kind": "warm-route",
+        "ms": 50
+      },
+      {
+        "version": "candidate",
+        "round": 0,
+        "name": "dictionary",
+        "kind": "warm-route",
+        "ms": 56
+      },
+      {
+        "version": "candidate",
+        "round": 1,
+        "name": "today",
+        "kind": "page-launch",
+        "ms": 1112
+      },
+      {
+        "version": "candidate",
+        "round": 1,
+        "name": "context",
+        "kind": "page-launch",
+        "ms": 1448
+      },
+      {
+        "version": "candidate",
+        "round": 1,
+        "name": "dictionary",
+        "kind": "page-launch",
+        "ms": 915
+      },
+      {
+        "version": "candidate",
+        "round": 1,
+        "name": "today",
+        "kind": "warm-route",
+        "ms": 216
+      },
+      {
+        "version": "candidate",
+        "round": 1,
+        "name": "context",
+        "kind": "warm-route",
+        "ms": 73
+      },
+      {
+        "version": "candidate",
+        "round": 1,
+        "name": "dictionary",
+        "kind": "warm-route",
+        "ms": 45
+      },
+      {
+        "version": "candidate",
+        "round": 1,
+        "name": "today",
+        "kind": "warm-route",
+        "ms": 44
+      },
+      {
+        "version": "candidate",
+        "round": 1,
+        "name": "context",
+        "kind": "warm-route",
+        "ms": 545
+      },
+      {
+        "version": "candidate",
+        "round": 1,
+        "name": "dictionary",
+        "kind": "warm-route",
+        "ms": 93
+      },
+      {
+        "version": "candidate",
+        "round": 1,
+        "name": "today",
+        "kind": "warm-route",
+        "ms": 48
+      },
+      {
+        "version": "candidate",
+        "round": 1,
+        "name": "context",
+        "kind": "warm-route",
+        "ms": 44
+      },
+      {
+        "version": "candidate",
+        "round": 1,
+        "name": "dictionary",
+        "kind": "warm-route",
+        "ms": 38
+      },
+      {
+        "version": "baseline",
+        "round": 1,
+        "name": "today",
+        "kind": "page-launch",
+        "ms": 1204
+      },
+      {
+        "version": "baseline",
+        "round": 1,
+        "name": "context",
+        "kind": "page-launch",
+        "ms": 2652
+      },
+      {
+        "version": "baseline",
+        "round": 1,
+        "name": "dictionary",
+        "kind": "page-launch",
+        "ms": 1135
+      },
+      {
+        "version": "baseline",
+        "round": 1,
+        "name": "today",
+        "kind": "warm-route",
+        "ms": 201
+      },
+      {
+        "version": "baseline",
+        "round": 1,
+        "name": "context",
+        "kind": "warm-route",
+        "ms": 202
+      },
+      {
+        "version": "baseline",
+        "round": 1,
+        "name": "dictionary",
+        "kind": "warm-route",
+        "ms": 135
+      },
+      {
+        "version": "baseline",
+        "round": 1,
+        "name": "today",
+        "kind": "warm-route",
+        "ms": 25
+      },
+      {
+        "version": "baseline",
+        "round": 1,
+        "name": "context",
+        "kind": "warm-route",
+        "ms": 42
+      },
+      {
+        "version": "baseline",
+        "round": 1,
+        "name": "dictionary",
+        "kind": "warm-route",
+        "ms": 93
+      },
+      {
+        "version": "baseline",
+        "round": 1,
+        "name": "today",
+        "kind": "warm-route",
+        "ms": 24
+      },
+      {
+        "version": "baseline",
+        "round": 1,
+        "name": "context",
+        "kind": "warm-route",
+        "ms": 31
+      },
+      {
+        "version": "baseline",
+        "round": 1,
+        "name": "dictionary",
+        "kind": "warm-route",
+        "ms": 35
+      },
+      {
+        "version": "baseline",
+        "round": 2,
+        "name": "today",
+        "kind": "page-launch",
+        "ms": 1461
+      },
+      {
+        "version": "baseline",
+        "round": 2,
+        "name": "context",
+        "kind": "page-launch",
+        "ms": 997
+      },
+      {
+        "version": "baseline",
+        "round": 2,
+        "name": "dictionary",
+        "kind": "page-launch",
+        "ms": 1083
+      },
+      {
+        "version": "baseline",
+        "round": 2,
+        "name": "today",
+        "kind": "warm-route",
+        "ms": 299
+      },
+      {
+        "version": "baseline",
+        "round": 2,
+        "name": "context",
+        "kind": "warm-route",
+        "ms": 174
+      },
+      {
+        "version": "baseline",
+        "round": 2,
+        "name": "dictionary",
+        "kind": "warm-route",
+        "ms": 307
+      },
+      {
+        "version": "baseline",
+        "round": 2,
+        "name": "today",
+        "kind": "warm-route",
+        "ms": 152
+      },
+      {
+        "version": "baseline",
+        "round": 2,
+        "name": "context",
+        "kind": "warm-route",
+        "ms": 238
+      },
+      {
+        "version": "baseline",
+        "round": 2,
+        "name": "dictionary",
+        "kind": "warm-route",
+        "ms": 174
+      },
+      {
+        "version": "baseline",
+        "round": 2,
+        "name": "today",
+        "kind": "warm-route",
+        "ms": 234
+      },
+      {
+        "version": "baseline",
+        "round": 2,
+        "name": "context",
+        "kind": "warm-route",
+        "ms": 52
+      },
+      {
+        "version": "baseline",
+        "round": 2,
+        "name": "dictionary",
+        "kind": "warm-route",
+        "ms": 34
+      },
+      {
+        "version": "candidate",
+        "round": 2,
+        "name": "today",
+        "kind": "page-launch",
+        "ms": 781
+      },
+      {
+        "version": "candidate",
+        "round": 2,
+        "name": "context",
+        "kind": "page-launch",
+        "ms": 510
+      },
+      {
+        "version": "candidate",
+        "round": 2,
+        "name": "dictionary",
+        "kind": "page-launch",
+        "ms": 1119
+      },
+      {
+        "version": "candidate",
+        "round": 2,
+        "name": "today",
+        "kind": "warm-route",
+        "ms": 193
+      },
+      {
+        "version": "candidate",
+        "round": 2,
+        "name": "context",
+        "kind": "warm-route",
+        "ms": 198
+      },
+      {
+        "version": "candidate",
+        "round": 2,
+        "name": "dictionary",
+        "kind": "warm-route",
+        "ms": 151
+      },
+      {
+        "version": "candidate",
+        "round": 2,
+        "name": "today",
+        "kind": "warm-route",
+        "ms": 112
+      },
+      {
+        "version": "candidate",
+        "round": 2,
+        "name": "context",
+        "kind": "warm-route",
+        "ms": 164
+      },
+      {
+        "version": "candidate",
+        "round": 2,
+        "name": "dictionary",
+        "kind": "warm-route",
+        "ms": 208
+      },
+      {
+        "version": "candidate",
+        "round": 2,
+        "name": "today",
+        "kind": "warm-route",
+        "ms": 104
+      },
+      {
+        "version": "candidate",
+        "round": 2,
+        "name": "context",
+        "kind": "warm-route",
+        "ms": 138
+      },
+      {
+        "version": "candidate",
+        "round": 2,
+        "name": "dictionary",
+        "kind": "warm-route",
+        "ms": 114
+      }
+    ],
+    "summary": {
+      "baseline/page-launch/today": {
+        "n": 3,
+        "median": 1214,
+        "p95": 1461
+      },
+      "baseline/page-launch/context": {
+        "n": 3,
+        "median": 1484,
+        "p95": 2652
+      },
+      "baseline/page-launch/dictionary": {
+        "n": 3,
+        "median": 1135,
+        "p95": 1182
+      },
+      "baseline/warm-route/today": {
+        "n": 9,
+        "median": 152,
+        "p95": 299
+      },
+      "baseline/warm-route/context": {
+        "n": 9,
+        "median": 88,
+        "p95": 238
+      },
+      "baseline/warm-route/dictionary": {
+        "n": 9,
+        "median": 84,
+        "p95": 307
+      },
+      "candidate/page-launch/today": {
+        "n": 3,
+        "median": 1112,
+        "p95": 2406
+      },
+      "candidate/page-launch/context": {
+        "n": 3,
+        "median": 1448,
+        "p95": 1936
+      },
+      "candidate/page-launch/dictionary": {
+        "n": 3,
+        "median": 1108,
+        "p95": 1119
+      },
+      "candidate/warm-route/today": {
+        "n": 9,
+        "median": 104,
+        "p95": 216
+      },
+      "candidate/warm-route/context": {
+        "n": 9,
+        "median": 80,
+        "p95": 545
+      },
+      "candidate/warm-route/dictionary": {
+        "n": 9,
+        "median": 81,
+        "p95": 208
+      }
+    },
+    "limitations": "Local Chromium under current host contention, service worker blocked, mixed cold/warm HTTP cache; small sample, descriptive not physical-device certification."
+  },
+  "dependencyAuditSnapshot": {
+    "info": 0,
+    "low": 0,
+    "moderate": 4,
+    "high": 0,
+    "critical": 0,
+    "total": 4
+  },
+  "limits": [
+    "Source interaction sites are not unique reachable controls; individual action coverage incomplete.",
+    "Physical-device native install, voices, microphones, screen-reader hardware and all combinations of persisted learner states not certified.",
+    "Editorial sample is not independent linguistic certification.",
+    "Seven historical private fixtures were unavailable."
+  ],
+  "evidenceLogSha256": {
+    "interaction-source-ledger": "19813577f7829cc2c23106756f26d0bd62cb4c62dd58ea2273fb2fcce90f58a1",
+    "typecheck": "005fe13e84e4525d4c77124a903ba62ee15fd180c4feed77572e2473bbbff1c5",
+    "audit-repeat-reference": "bcf0ac17cb4b8d8a2a657c872322be2f05cc8ab5024e4ee40d63d4fde3f7c449",
+    "root-tests": "cd2922c7525964effd6c6bf9892ea2f11c9a0241905c438da701f12c7f514c25",
+    "import-engine": "8fcf073352fbaff51f56659de31fdce4a5da0e6961f7366e25b506da6e081c27",
+    "release-content": "c79dc495313398a89602b4f5f71f4cde3d7a9ec5ccbb91e0c9a3a6682bf922e2",
+    "content-structure": "b533ce6f009cf434fdddd983aeb6ca89e66c205014aacb1133c0b9ffdbcbb974",
+    "final-content-invariants": "6098ec138e01a330acc42033541c259dd3b088362d49ff22bccda404f7c21577",
+    "kana-engine": "71e415a68ccd5f0913d0f58f38d305907951924961ad7bf8e518ae553e4cbece",
+    "audit-shortcut-overlay": "b560f032e666724ce9562b768e47b66f6cfa55886fe9600e29310761c48e8039",
+    "audit-overflow-probe": "c7e476c71cb24fdeb61593b6a7e6ec8706a156faa8157893f4bec21344fbd2a8",
+    "audit-kana-modal": "b76b053cd97df8d1e9b0af9c4d4304d3bc85a9e0bad9f7b47cccd3f06f3ba900",
+    "audit-reading-inspector": "68dfa16b3a034999a74d12e58882430f5a77ad8dcf088af3c20c7c233e4e4691",
+    "audit-dictionary-import": "0b877d95769f0429b792ce3ca9d9efc6763aa45ac707145747b36c2902da4d67",
+    "audit-import-fault": "444016e78f5ac659543fe186860169e4471bcb94d0b004cc99b22ffd8f4fe3b1",
+    "bunsho-engine": "213382e1e03cd4e6d32b000777e5ddfc953f93e207252be6653710a9ace07f97",
+    "curriculum-flow": "9f896b60bf0dea94f5eb9e207455a26ad341eab940cdbb53afb06b8f136b0c7b",
+    "audit-delayed-transfer": "a16d0e97bf8e5e12944dfadefae1c330ff193ae76eadd3b00ce67ed5a2c04f49",
+    "audit-context-game-return": "0f650f7a148037cece34c00d1fc0d27ff7883f7a3cc6c284473ce7fbac437e00",
+    "audit-reference-dialogs": "e0024887505a5e27550f30886e77ca8b875196685f41702091d61b085add04a2",
+    "install-guide-browser": "e7917b3dea204428a6d91cee229225957e640a2d90efbdf07fad20f009f6a3b5",
+    "audit-games": "ca3332b094f45de19dee1d792bbfcb42976256619187fb3f4145a165b575b23b",
+    "audit-game-fault": "0cf51307f1c8c0b6a035c824af256386ef414e724a34b699048b83be15516ba5",
+    "audit-kana-game": "33dbf44e92402cd03d57bdbe742a67d51fc7b16e5b6a672baf5d8416c55da559",
+    "audit-kana-game-fault": "92a091f239ef02404a71fec873b1050ad05a06502f926e9716bb50fad08dad80",
+    "korean-flow": "5c1b81f5ab07ff753ed2a387ab622addca43a8365602d603a88dc0001880c053",
+    "five-flow": "a0d87bb598fdc719567deed8ab1b8d8f3d4766c7efda006843db9029df8cd712",
+    "final-learning-browser": "c7e1e4651fd73416697307fdebf963b4f975673c99e99bdabfa479ccfb585f79",
+    "reading-flow": "08e15e81e4feed96ba04e0e3d4a169935a46711e9ba3a029a482a86be7b69a03",
+    "grammar-disclosure": "5e3bb4905f38becaf7f9b7ffc1417ee723ec6ca8e91ccf8e8df40bf63e0e5b3f",
+    "disclosure-flow": "3da0374d617bde17ef1a028544f47e617e0335afddbb887898dfc42c87c84bdd",
+    "final-placement-browser": "0d174ceac696a239668cdff3cc7ab9a4111b34dbeef57251e69ef2f40d3becc9",
+    "subtitle-flow": "c854a425082e490275f9580ceedcaeafb67c153edc2fbc38687e2f4868839230",
+    "audit-interactions": "62fc8d473e51713b66b6a243672f3162185e806fa4f5e73ea91e8cbf6232a2b0",
+    "r138-session-browser": "fd5a4eaca702107cd2df37b9dbac3611ba1a85b513644a2b6237a69ef9f6db0b",
+    "r138-practice-browser": "3f34597b7abe9ddc2d999ccaee5ca2c1f7926445842031ce2470f2bd2d88af37",
+    "backup-browser": "ce4862a2edb504aa488778979593bf0bf5231a81207094f5901ef7cfac0c702b",
+    "stress-kana-completion": "f976d7a2e287c2a13baea009fd0aa5a9728facc950ace8e226ca6d8689490751",
+    "stress-kana-recovery": "734cd38aef367c622ef8a2b20b2178af7a34aed3b33d35327bed009e8fec5c59",
+    "stress-draft-browser": "69c57b19e65c25711ad1fdc6bf23b7600116725e7f9238a7cf895627f30cceca",
+    "stress-bunsho-recovery": "f689c350073e69294aba36252d92a87c59d61383facbc8ecd0ed09d7d063558a",
+    "final-pack-recovery-browser": "dd55985228afd501e5fef145f241c3df5e1fcc5ac81582bca7c02be9b22a8151",
+    "final-academy-pack-browser": "ad7430b5f93b7760dbe395aa459d994f7b6b20ab8b2ec443e821fc8027585fcb",
+    "stress-corrupt-browser": "d14594e2a2836ce5a80ac8c44983c26cc775c6935b8202056517da863523213e",
+    "final-route-qualification": "0fcd75e04b89f31c84f2773e81f8c03473fe5dd4ea2f840fc44f643a57ef832e",
+    "audit-r130-offline": "b72000e332984023fcb9dcceaf62c2e1d04d8b4433b65d0a0fb3f0aad70925af",
+    "audit-r137-ui": "53109ebee84b2b51d012f8f4f32be270ad9de34c6f62b8f7df103a8d70f8ed63",
+    "stress-quota-browser": "13567988792cb9ce1c995f9da54b408ed3f3833a24d13f69138e148475ce0b38",
+    "appearance-r134-browser": "3eb42ee48a29cd296a1f3311ef65c74c792d757cd9534ce511948557c02a6b94",
+    "appearance-r136-browser": "88d9f54e0ceb4896ea8810e2618ddec8caa822ee52268368c83943d98c626cdc",
+    "final-appearance-tail-browser": "da574752d452d210b2fc817c616c326b470a2527d25d9d5a7331195550dcd521",
+    "r141-navigation-browser": "d93d045a9d29dcb4c8ca60349d3b4692581d52e23d125de89742aa8672eaf5d8",
+    "r142-mobile-loading-browser": "73bbd453893e78474eff7760564a6f812fe8e3bb1ea20183dc0e575d4142198c",
+    "audit-performance": "822aa3df73a3cc7a260029547f2f8432ea3d25fb0f155542a91b5dab6a244998"
+  }
+}

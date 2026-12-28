@@ -1,0 +1,12 @@
+import {chromium} from 'playwright';import {preview} from 'vite';import assert from 'node:assert/strict';import {READING_ACADEMY_PASSAGES} from './b/src/data/readings.ts';
+const port=42967,s=await preview({configFile:false,preview:{host:'127.0.0.1',port,strictPort:true}});const b=await chromium.launch({executablePath:process.env.CHROME_PATH||'/tmp/chromium',args:['--no-sandbox']});const p=await b.newPage({viewport:{width:320,height:450},serviceWorkers:'block'});p.setDefaultTimeout(45000);
+try{
+ const passage=READING_ACADEMY_PASSAGES.find(x=>x.level==='A1.1');await p.goto('http://127.0.0.1:'+port+'/?module=bunshou&section=reading&entity='+encodeURIComponent(passage.id));const article=p.getByTestId('reading-detail-article');await article.waitFor();
+ const text=article.locator('[lang=ja].leading-loose').first();if(!await text.isVisible()){const start=p.getByRole('button',{name:/Read|Start reading/i}).filter({visible:true}).first();if(await start.isVisible())await start.click()}await text.waitFor();
+ const trigger=text.locator('.cursor-pointer').first();await trigger.waitFor();const sem=await trigger.evaluate(e=>({tag:e.tagName,role:e.getAttribute('role'),tabIndex:e.tabIndex}));console.log('READING_TRIGGER',sem);if(process.env.EXPECT_FIXED==='1'){assert.equal(sem.role,'button');assert.equal(sem.tabIndex,0);await trigger.focus();await p.keyboard.press('Enter')}else await trigger.click();
+ const d=p.getByRole('dialog',{name:/Character and vocabulary reference/i});await d.waitFor();await p.waitForTimeout(120);
+ const info=()=>d.evaluate(e=>{const panel=e.firstElementChild,r=panel.getBoundingClientRect();return {focus:e.contains(document.activeElement),width:panel.clientWidth,scroll:panel.scrollWidth,right:r.right,off:[...panel.querySelectorAll('button')].filter(x=>x.getBoundingClientRect().width&&x.getBoundingClientRect().right>r.right+1).map(x=>[x.getAttribute('aria-label')||x.textContent?.trim(),Math.round(x.getBoundingClientRect().right)])}});
+ const before=await info();console.log('READING_INSPECTOR',before);await d.getByRole('button',{name:/Brush/}).first().click();const brush=await info();console.log('BRUSH_OPEN',brush);
+ await p.keyboard.press('Escape');await d.waitFor({state:'hidden'});console.log('INSPECTOR_ESCAPE');
+ if(process.env.EXPECT_FIXED==='1')for(const x of [before,brush]){assert.equal(x.focus,true);assert.equal(x.scroll,x.width);assert.deepEqual(x.off,[])}
+}finally{await b.close();s.httpServer.close()}

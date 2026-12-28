@@ -839,6 +839,8 @@ export interface DelayedTransferItem {
   exampleJa: string;
   exampleEn: string;
   exampleKo: string;
+  exampleDe?: string;
+  senseIndex: number;
   daysSinceLastReview: number;
 }
 
@@ -861,8 +863,12 @@ export function buildDelayedTransferChallenges(
     if (daysSince < 1) continue; // Strictly delayed (>24h since last review)
     const entry = vocabById.get(t.entityId);
     if (!entry || !entry.examples || entry.examples.length === 0) continue;
-    // Prefer a secondary/alternative example for transfer if available!
-    const ex = entry.examples.length > 1 ? entry.examples[1] : entry.examples[0];
+    // Contextual transfer must stay on the exact graded sense. Prefer a new
+    // eligible example of that sense, not the next example of another meaning.
+    const senseIndex=t.senseIndex??entry.instructionSense??0;
+    const eligible=entry.examples.filter(e=>!e.referenceOnly&&(e.senseIndex??(entry.senses.length===1?entry.senses[0].index:-1))===senseIndex);
+    if(!eligible.length)continue;
+    const ex=eligible[1]??eligible[0];
     seenLex.add(t.entityId);
     out.push({
       target: t,
@@ -870,6 +876,8 @@ export function buildDelayedTransferChallenges(
       exampleJa: ex.ja,
       exampleEn: ex.en,
       exampleKo: ex.ko,
+      exampleDe: ex.de,
+      senseIndex,
       daysSinceLastReview: Math.round(daysSince * 10) / 10,
     });
     if (out.length >= limit) break;
