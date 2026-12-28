@@ -189,9 +189,11 @@ export const TopNav: React.FC<TopNavProps> = ({
         <button
           type="button"
           onClick={() => window.japaneseNavigate('/')}
-          className="font-display text-base sm:text-xl font-bold tracking-tight text-stone-900 dark:text-slate-100 whitespace-nowrap shrink-0 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C83E2B] cursor-pointer"
+          aria-label="THIEPN Japanese"
+          className="inline-flex items-center gap-1.5 sm:gap-2 font-display text-base sm:text-xl font-bold tracking-tight text-stone-900 dark:text-slate-100 whitespace-nowrap shrink-0 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C83E2B] cursor-pointer"
         >
-          THIEPN <span className="hidden sm:inline">Japanese</span>
+          <img src="/icon.svg" alt="" width="32" height="32" className="size-7 sm:size-8 rounded-lg shrink-0" />
+          <span>THIEPN <span className="hidden sm:inline md:hidden lg:inline">Japanese</span></span>
         </button>
 
         {/* Zone 2: Exact 5 Primary Destinations (Desktop & Tablet) */}

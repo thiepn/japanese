@@ -17,11 +17,15 @@ export default defineConfig({
         display: "standalone",
         theme_color: "#173f38",
         background_color: "#f8f6f0",
-        icons: [192, 512].map((n) => ({
-          src: "/pwa-" + n + "x" + n + ".png",
-          sizes: n + "x" + n,
-          type: "image/png",
-        })),
+        icons: [
+          ...[192, 512].map((n) => ({
+            src: "/pwa-" + n + "x" + n + ".png",
+            sizes: n + "x" + n,
+            type: "image/png",
+            purpose: "any",
+          })),
+          { src: "/pwa-maskable-512x512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+        ],
       },
       workbox: {
         ignoreURLParametersMatching: [/^v$/],

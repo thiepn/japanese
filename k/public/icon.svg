@@ -1,5 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Kotoba">
-  <rect width="512" height="512" rx="112" fill="#C83E2B"/>
-  <rect x="44" y="44" width="424" height="424" rx="82" fill="none" stroke="#F9F8F6" stroke-width="18" stroke-opacity="0.92"/>
-  <text x="256" y="330" text-anchor="middle" font-family="'Noto Sans JP', sans-serif" font-weight="700" font-size="238" fill="#F9F8F6">言</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="THIEPN Japanese: rising sun over an open book">
+  <defs>
+    <radialGradient id="ink" cx="50%" cy="18%" r="90%">
+      <stop offset="0" stop-color="#26343A"/>
+      <stop offset="1" stop-color="#10191E"/>
+    </radialGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#F47C5C"/>
+      <stop offset="1" stop-color="#D84B3D"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#ink)"/>
+  <circle cx="256" cy="187" r="76" fill="url(#sun)"/>
+  <path d="M121 232 Q192 212 248 258 V370 Q192 337 121 350Z" fill="#FFF2D9"/>
+  <path d="M391 232 Q320 212 264 258 V370 Q320 337 391 350Z" fill="#F2DDBB"/>
+  <path d="M151 262 Q192 251 224 272M151 295 Q192 284 224 305M361 262 Q320 251 288 272M361 295 Q320 284 288 305" fill="none" stroke="#B49B77" stroke-width="8" stroke-linecap="round"/>
 </svg>
