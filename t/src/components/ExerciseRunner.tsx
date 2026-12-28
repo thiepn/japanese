@@ -674,6 +674,7 @@ export const ExerciseRunner: React.FC = () => {
                     {currentItem.promptType === 'kana' || currentItem.promptType === 'script_pair' ? (
                       <div
                         lang="ja"
+                        data-study-prompt="kana-glyph"
                         className={`flex h-32 w-32 items-center justify-center rounded-2xl border border-slate-200 bg-white text-6xl font-medium tracking-wide text-slate-900 shadow-xs sm:h-36 sm:w-36 sm:text-7xl dark:border-slate-700/80 dark:bg-[#131924] dark:text-slate-50 ${FONT_CLASS[currentItem.fontStyle]}`}
                       >
                         {currentItem.promptMain}
@@ -681,6 +682,7 @@ export const ExerciseRunner: React.FC = () => {
                     ) : (
                       <div
                         lang={currentItem.promptType === 'romaji' ? undefined : 'ja'}
+                        data-study-prompt="kana-text"
                         className={`text-3xl font-medium tracking-wide text-slate-900 sm:text-4xl dark:text-slate-50 ${
                           currentItem.promptType === 'romaji'
                             ? 'font-display'
@@ -767,6 +769,7 @@ export const ExerciseRunner: React.FC = () => {
                 >
                   <div className="flex gap-2">
                     <input
+                      data-study-response="true"
                       ref={inputRef}
                       type="text"
                       value={typedInput}

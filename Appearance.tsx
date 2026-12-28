@@ -10,13 +10,13 @@ export type AppearanceStyle = {
   light: Choice; dark: Choice; scale: number; radius: number; density: "compact" | "comfortable" | "spacious";
   uiFont:"default"|"modern"|"editorial"|"system"|"mono";
   japaneseFont:"default"|"mincho"|"handwritten";
-  readingScale:number; width:"default"|"focus"|"wide"|"full";
+  readingScale:number; exerciseScale:number; responseScale:number; readingSpacing:"default"|"compact"|"relaxed"; readingMeasure:"default"|"focused"; width:"default"|"focus"|"wide"|"full";
   elevation:"default"|"flat"|"soft"|"raised"; borders:"default"|"strong";
   background:"plain"|"glow"|"dots"|"grid"|"washi";
 };
 export type SavedLook = {id:string;name:string;theme:"light"|"dark"|"system";style:AppearanceStyle};
 export type Appearance = AppearanceStyle & {savedLooks:SavedLook[];favorites:Record<Mode,string[]>;keepAccent:boolean};
-export const styleKeys=["scale","radius","density","uiFont","japaneseFont","readingScale","width","elevation","borders","background"] as const;
+export const styleKeys=["scale","radius","density","uiFont","japaneseFont","readingScale","exerciseScale","responseScale","readingSpacing","readingMeasure","width","elevation","borders","background"] as const;
 export const LOOK_LIMIT=12;
 const fields: Color[] = ["canvas", "card", "subtle", "ink", "muted", "border", "accent"];
 const palette = (canvas:string, card:string, subtle:string, ink:string, muted:string, border:string, accent:string):Palette =>
@@ -90,7 +90,7 @@ function normalizeStyle(raw:unknown):AppearanceStyle {
   return {light:choice("light"),dark:choice("dark"),scale:bounded(v.scale,0.85,1.3,1),radius:bounded(v.radius,0,2,1),density:oneOf(v.density,["compact","comfortable","spacious"],"comfortable"),
   uiFont:oneOf(v.uiFont,["default","modern","editorial","system","mono"],"default"),
   japaneseFont:oneOf(v.japaneseFont,["default","mincho","handwritten"],"default"),
-  readingScale:bounded(v.readingScale,.85,1.6,1),width:oneOf(v.width,["default","focus","wide","full"],"default"),
+  readingScale:bounded(v.readingScale,.85,1.6,1),exerciseScale:bounded(v.exerciseScale,.9,1.4,1),responseScale:bounded(v.responseScale,1,1.5,1),readingSpacing:oneOf(v.readingSpacing,["default","compact","relaxed"],"default"),readingMeasure:oneOf(v.readingMeasure,["default","focused"],"default"),width:oneOf(v.width,["default","focus","wide","full"],"default"),
   elevation:oneOf(v.elevation,["default","flat","soft","raised"],"default"),
   borders:oneOf(v.borders,["default","strong"],"default"),background:oneOf(v.background,["plain","glow","dots","grid","washi"],"plain")};
 }
@@ -167,6 +167,12 @@ export function applyAppearance(a:Appearance, mode:Mode) {
   root.dataset.appearanceElevation=a.elevation;
   root.dataset.appearanceBorders=a.borders;
   root.dataset.appearanceBackground=a.background;
+  root.dataset.appearanceReadingSpacing=a.readingSpacing;
+  root.dataset.appearanceReadingMeasure=a.readingMeasure;
+  root.toggleAttribute("data-appearance-exercise-scale",a.exerciseScale!==1);
+  root.style.setProperty("--appearance-exercise-scale",String(a.exerciseScale));
+  root.toggleAttribute("data-appearance-response-scale",a.responseScale!==1);
+  root.style.setProperty("--appearance-response-scale",String(a.responseScale));
   root.toggleAttribute("data-appearance-reading-scale",a.readingScale!==1);
   root.style.setProperty("--appearance-reading-scale",String(a.readingScale));
   root.toggleAttribute("data-appearance-roundness",a.radius!==1);
@@ -220,8 +226,10 @@ function HexEditor({value,label,onChange}:{value:string;label:string;onChange:(v
  const commit=()=>{const next=draft.trim().startsWith("#")?draft.trim():"#"+draft.trim();if(isHex(next)){if(next.toLowerCase()!==value.toLowerCase())onChange(next);setDraft(next.toUpperCase())}else setDraft(value.toUpperCase())};
  return <input className="appearance-hex" type="text" aria-label={label} inputMode="text" spellCheck={false} maxLength={7} value={draft} onChange={e=>setDraft(e.target.value)} onBlur={commit} onKeyDown={e=>{if(e.key==="Enter"){e.preventDefault();e.currentTarget.blur()}}}/>;
 }
-type SelectKey="density"|"uiFont"|"japaneseFont"|"width"|"elevation"|"borders"|"background";
+type SelectKey="readingSpacing"|"readingMeasure"|"density"|"uiFont"|"japaneseFont"|"width"|"elevation"|"borders"|"background";
 const layoutOptions:Record<SelectKey,{label:string;options:ReadonlyArray<readonly[string,string]>}>={
+ readingSpacing:{label:"Passage line spacing|지문 줄 간격|Zeilenabstand im Lesetext",options:[["default","Original|기본|Original"],["compact","Compact|좁게|Kompakt"],["relaxed","Relaxed|넓게|Großzügig"]]},
+ readingMeasure:{label:"Reading column|읽기 너비|Lesespalte",options:[["default","Original|기본|Original"],["focused","Focused|집중|Fokussiert"]]},
  density:{label:"Layout density|배치 밀도|Layoutdichte",options:[["compact","Compact|좁게|Kompakt"],["comfortable","Comfortable|기본|Komfortabel"],["spacious","Spacious|넓게|Großzügig"]]},
  uiFont:{label:"Interface typeface|인터페이스 글꼴|Oberflächenschrift",options:[["default","Original|기본|Original"],["modern","Modern sans|모던 고딕|Moderne Sans"],["editorial","Editorial serif|세리프|Editorial Serif"],["system","System|시스템|System"],["mono","Monospace|고정폭|Festbreit"]]},
  japaneseFont:{label:"Japanese typeface|일본어 글꼴|Japanische Schrift",options:[["default","Sans / Gothic|고딕|Sans / Gothic"],["mincho","Mincho / Serif|명조|Mincho / Serif"],["handwritten","Handwritten / Klee|손글씨|Handschrift / Klee"]]},
@@ -245,6 +253,7 @@ export function AppearancePanel({lang,theme,appearance,onSave}:{lang:UiLanguage;
   const [query,setQuery]=useState("");
   const [tab,setTab]=useState<"themes"|"style"|"looks">("themes");
   const tabs=[["themes","Themes|테마|Themen"],["style","Style & layout|스타일과 배치|Stil & Layout"],["looks","My looks|나만의 테마|Meine Looks"]] as const;
+  const [previewKind,setPreviewKind]=useState<"lesson"|"exercise"|"reading">("lesson");
   const [rename,setRename]=useState<{id:string;name:string}|null>(null);
   const [updateId,setUpdateId]=useState<string|null>(null);
   const [resetPending,setResetPending]=useState(false);
@@ -269,10 +278,10 @@ export function AppearancePanel({lang,theme,appearance,onSave}:{lang:UiLanguage;
     catch{setNotice(l("This is not a valid THIEPN Japanese theme file.|올바른 THIEPN Japanese 테마 파일이 아닙니다.|Keine gültige THIEPN-Japanese-Themendatei."));}
     finally{if(fileInput.current)fileInput.current.value="";}
   };
-  const settingsSelect=(key:SelectKey)=><label key={key} className="appearance-setting"><span>{l(layoutOptions[key].label)}</span><select aria-label={l(layoutOptions[key].label)} value={appearance[key]} onChange={e=>change({...current(),[key]:e.target.value} as Appearance)}>{layoutOptions[key].options.map(([id,label])=><option key={id} value={id}>{l(label)}</option>)}</select></label>;
-  const slider=(key:"scale"|"radius"|"readingScale",label:string,min:number,max:number,step:number)=><label className="appearance-setting"><span>{l(label)} <output>{Math.round(appearance[key]*100)}%</output></span><input type="range" aria-label={l(label)} min={min} max={max} step={step} value={appearance[key]} onChange={e=>change({...current(),[key]:Number(e.target.value)})}/></label>;
+  const settingsSelect=(key:SelectKey)=><label key={key} className="appearance-setting"><span>{l(layoutOptions[key].label)}</span><select aria-label={l(layoutOptions[key].label)} value={appearance[key]} onChange={e=>{if(key==="readingSpacing"||key==="readingMeasure")setPreviewKind("reading");change({...current(),[key]:e.target.value} as Appearance)}}>{layoutOptions[key].options.map(([id,label])=><option key={id} value={id}>{l(label)}</option>)}</select></label>;
+  const slider=(key:"scale"|"radius"|"readingScale"|"exerciseScale"|"responseScale",label:string,min:number,max:number,step:number)=><label className="appearance-setting"><span>{l(label)} <output>{Math.round(appearance[key]*100)}%</output></span><input type="range" aria-label={l(label)} min={min} max={max} step={step} value={appearance[key]} onChange={e=>{if(key==="readingScale")setPreviewKind("reading");if(key==="exerciseScale"||key==="responseScale")setPreviewKind("exercise");change({...current(),[key]:Number(e.target.value)})}}/></label>;
   return <section className="appearance-panel" data-testid="appearance-studio" aria-label={l("Appearance Studio|테마 설정|Design-Studio")}>
-    <div className="appearance-heading"><div><h2>{l("Appearance Studio|테마 설정|Design-Studio")}</h2><p>{l("Make Japanese feel like your own study space.|나만의 일본어 학습 공간을 꾸며 보세요.|Gestalte deinen eigenen japanischen Lernraum.")}</p></div><button type="button" className="appearance-reset" onClick={()=>setResetPending(x=>!x)}>{l("Reset style|스타일 초기화|Design zurücksetzen")}</button></div>
+    <div className="appearance-heading"><div><h2>{l("Appearance Studio|테마 설정|Design-Studio")}</h2></div><button type="button" className="appearance-reset" onClick={()=>setResetPending(x=>!x)}>{l("Reset style|스타일 초기화|Design zurücksetzen")}</button></div>
     {resetPending&&<div className="appearance-reset-confirm" role="group" aria-label={l("Confirm style reset|스타일 초기화 확인|Design zurücksetzen bestätigen")}><p>{l("Restore the original display style? Your saved looks and favorites stay.|기본 스타일로 되돌릴까요? 저장한 테마와 즐겨찾기는 유지됩니다.|Originaldesign wiederherstellen? Looks und Favoriten bleiben erhalten.")}</p><button type="button" className="appearance-reset" onClick={reset}>{l("Confirm reset|초기화 확인|Zurücksetzen bestätigen")}</button><button type="button" className="appearance-reset" onClick={()=>setResetPending(false)}>{l("Cancel|취소|Abbrechen")}</button></div>}
     <div className="appearance-tabbar" role="tablist" aria-label={l("Appearance sections|테마 설정 탭|Designbereiche")}>{tabs.map(([id,label],i)=><button type="button" key={id} id={"appearance-tab-"+id} role="tab" aria-selected={tab===id} aria-controls={"appearance-panel-"+id} tabIndex={tab===id?0:-1} onClick={()=>setTab(id)} onKeyDown={e=>{const next=e.key==="ArrowRight"?(i+1)%tabs.length:e.key==="ArrowLeft"?(i+tabs.length-1)%tabs.length:e.key==="Home"?0:e.key==="End"?tabs.length-1:-1;if(next>=0){e.preventDefault();setTab(tabs[next][0]);document.getElementById("appearance-tab-"+tabs[next][0])?.focus()}}}>{l(label)}{id==="looks"&&appearance.savedLooks.length>0&&<small>{appearance.savedLooks.length}</small>}</button>)}</div>
     <div className="appearance-studio-body"><aside className="appearance-sidebar">
@@ -281,12 +290,14 @@ export function AppearancePanel({lang,theme,appearance,onSave}:{lang:UiLanguage;
     </div>
     <div className="appearance-preview appearance-hero-preview" style={{backgroundColor:active.canvas,color:active.ink,borderColor:active.border,backgroundImage:textureFor(appearance.background,active.accent)}}>
       <div className="appearance-preview-top"><span style={{color:active.muted}}>{l("Live preview|미리보기|Vorschau")}</span><strong>{selected.name}</strong></div>
+      <div className="appearance-preview-switch" role="group" aria-label={l("Preview type|미리보기 종류|Vorschautyp")}>{([["lesson","Lesson|학습|Lektion"],["exercise","Exercise|연습|Übung"],["reading","Reading|읽기|Lesen"]] as const).map(([id,label])=><button type="button" key={id} aria-pressed={previewKind===id} onClick={()=>setPreviewKind(id)}>{l(label)}</button>)}</div>
       <article style={{background:active.card,borderColor:active.border,borderRadius:16*appearance.radius,boxShadow:shadowFor(appearance.elevation,edit)}}>
-        <small style={{color:active.muted}}>{l("Today's lesson|오늘의 학습|Heutige Lektion")} · A2</small>
+        {previewKind==="exercise"?<><small style={{color:active.muted}}>{l("Translate into Japanese|일본어로 번역|Ins Japanische übersetzen")}</small><h4 className="appearance-exercise-sample" style={{fontSize:24*appearance.exerciseScale}}>{l("I study every day.|매일 공부합니다.|Ich lerne jeden Tag.")}</h4><div className="appearance-response-sample" lang="ja" style={{fontSize:16*appearance.responseScale,background:active.subtle,borderColor:active.border}}>毎日勉強します。</div><span className="appearance-preview-action" style={{background:active.accent,color:contrast("#ffffff",active.accent)>contrast("#000000",active.accent)?"#ffffff":"#000000",borderRadius:10*appearance.radius}}>{l("Check answer|답안 확인|Antwort prüfen")}</span></>:previewKind==="reading"?<><small style={{color:active.muted}}>{l("Reading passage|읽기 지문|Lesetext")}</small><p lang="ja" className="appearance-reading-sample" style={{fontSize:19.2*appearance.readingScale,lineHeight:appearance.readingSpacing==="compact"?1.65:appearance.readingSpacing==="relaxed"?2.35:1.85,maxWidth:appearance.readingMeasure==="focused"?"14em":undefined,color:active.ink}}>朝早く起きて、駅まで歩きました。今日は友達と京都へ行きます。</p></>:<><small style={{color:active.muted}}>{l("Today's lesson|오늘의 학습|Heutige Lektion")} · A2</small>
         <h4 className="appearance-japanese-sample" style={{fontSize:24*appearance.readingScale}}>日本語を勉強しています。</h4>
         <p style={{color:active.muted}}>{l("I'm studying Japanese.|일본어를 공부하고 있어요.|Ich lerne Japanisch.")}</p>
         <div className="appearance-preview-progress"><span style={{background:active.subtle}}><i style={{background:active.accent}}/></span><b>60%</b></div>
         <span className="appearance-preview-action" style={{background:active.accent,color:contrast("#ffffff",active.accent)>contrast("#000000",active.accent)?"#ffffff":"#000000",borderRadius:10*appearance.radius}}>{l("Continue|계속|Weiter")}</span>
+      </>}
       </article>
     </div>
     <div className="appearance-status-card"><div><span>{l("Active palette|현재 팔레트|Aktive Palette")}</span><b>{selected.name} · {displayLabel(edit)}</b></div><div><span>{l("Text contrast|텍스트 대비|Textkontrast")}</span><b>{Math.min(contrast(active.ink,active.canvas),contrast(active.ink,active.card),contrast(active.muted,active.canvas),contrast(active.muted,active.card),contrast(active.muted,active.subtle),contrast(active.ink,active.subtle)).toFixed(1)}:1</b></div>{lowContrast&&fixInk&&fixMuted&&<button type="button" className="appearance-reset" onClick={()=>{const a=current();const p=getPalette(a,edit),ink=textForSurfaces(p.ink,[p.canvas,p.card,p.subtle]),muted=textForSurfaces(p.muted,[p.canvas,p.card,p.subtle]);if(ink&&muted)change(setPaletteColor(setPaletteColor(a,edit,"ink",ink),edit,"muted",muted))}}>{l("Improve text contrast|텍스트 대비 개선|Textkontrast verbessern")}</button>}{lowContrast&&(!fixInk||!fixMuted)&&<p role="status">{l("These surfaces need more similar brightness for a single readable text color.|하나의 텍스트 색을 쓰려면 배경 밝기를 비슷하게 맞추세요.|Die Flächen benötigen ähnlichere Helligkeiten für eine gemeinsame lesbare Schriftfarbe.")}</p>}</div>
@@ -312,6 +323,10 @@ export function AppearancePanel({lang,theme,appearance,onSave}:{lang:UiLanguage;
     </details>
     </div><div id="appearance-panel-style" role="tabpanel" aria-labelledby="appearance-tab-style" hidden={tab!=="style"}><details className="appearance-custom" open><summary>{l("Typography & reading|글꼴 및 읽기|Typografie & Lesen")}</summary>
       <div className="appearance-layout">{slider("scale","Text size|글자 크기|Textgröße",.85,1.3,.05)}{settingsSelect("uiFont")}{settingsSelect("japaneseFont")}{slider("readingScale","Japanese passage size|일본어 지문 크기|Japanische Textgröße",.85,1.6,.05)}</div>
+    </details>
+    <details className="appearance-custom" open><summary>{l("Study readability|학습 가독성|Lesbarkeit beim Lernen")}</summary>
+      <div className="appearance-study-presets" role="group" aria-label={l("Study display presets|학습 화면 프리셋|Lernanzeige-Vorlagen")}>{([["Standard|기본|Standard",1,1,1,"default","default"],["Large print|큰 글씨|Große Schrift",1.3,1.35,1.3,"relaxed","focused"],["Compact reader|간결한 읽기|Kompakter Lesemodus",1,.95,1,"compact","default"]] as const).map(([label,exerciseScale,readingScale,responseScale,readingSpacing,readingMeasure])=><button key={label} type="button" className="appearance-reset" aria-pressed={appearance.exerciseScale===exerciseScale&&appearance.readingScale===readingScale&&appearance.responseScale===responseScale&&appearance.readingSpacing===readingSpacing&&appearance.readingMeasure===readingMeasure} onClick={()=>{setPreviewKind("reading");change({...current(),exerciseScale,readingScale,responseScale,readingSpacing,readingMeasure})}}>{l(label)}</button>)}</div>
+      <div className="appearance-layout">{slider("exerciseScale","Exercise prompt size|연습 문항 크기|Aufgabentextgröße",.9,1.4,.05)}{slider("responseScale","Answer input size|답안 입력 글자 크기|Antwortschriftgröße",1,1.5,.05)}{settingsSelect("readingSpacing")}{settingsSelect("readingMeasure")}</div>
     </details>
     <details className="appearance-custom" open><summary>{l("Layout & atmosphere|배치 및 분위기|Layout & Atmosphäre")}</summary>
       <div className="appearance-layout">{slider("radius","Corner roundness|모서리 둥글기|Eckenradius",0,2,.25)}{settingsSelect("density")}{settingsSelect("width")}{settingsSelect("elevation")}{settingsSelect("borders")}{settingsSelect("background")}</div>

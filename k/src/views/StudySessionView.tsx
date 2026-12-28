@@ -1436,6 +1436,7 @@ export const StudySessionView: React.FC = () => {
         <div className="mt-6 text-center">
           <div
             lang={current.family.startsWith('production') || current.family === 'spoken-self-assess' ? preferences.uiLanguage : 'ja'}
+            data-study-prompt={current.promptMain.length > 14 ? "word-long" : "word-short"}
             className={`font-jp jp-scaled font-bold text-[#1C1B19] dark:text-[#F2F0EC] ${
               current.promptMain.length > 14 ? 'text-2xl leading-relaxed' : 'text-4xl sm:text-5xl'
             }`}

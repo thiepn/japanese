@@ -106,3 +106,15 @@ test("contrast adjustment succeeds only when a text color can reach all requeste
  assert.equal(textForSurfaces("#222222",["#ffffff","#eeeeee"]),"#222222");
  assert.equal(textForSurfaces("#777777",["#000000","#777777","#ffffff"]),null);
 });
+
+test("study readability preferences migrate, bound, and round-trip independently in saved looks",()=>{
+ const original=normalizeAppearance(null);
+ assert.equal(original.exerciseScale,1);assert.equal(original.responseScale,1);assert.equal(original.readingSpacing,"default");assert.equal(original.readingMeasure,"default");
+ const a=normalizeAppearance({...original,exerciseScale:5,responseScale:-1,readingSpacing:"relaxed",readingMeasure:"focused"});
+ assert.equal(a.exerciseScale,1.4);assert.equal(a.responseScale,1);
+ const saved=saveLook(a,"dark","Readable","readable").savedLooks[0];
+ const restored=applyLook(original,saved);
+ assert.equal(restored.exerciseScale,1.4);assert.equal(restored.readingSpacing,"relaxed");assert.equal(restored.readingMeasure,"focused");
+ assert.deepEqual(parseLook(serializeLook(restored,"dark")).style,saved.style);
+ assert.equal(normalizeAppearance({readingSpacing:"oops",readingMeasure:"no"}).readingSpacing,"default");
+});

@@ -50,3 +50,11 @@ test("renaming and replacing the same saved look merge while a deleted look cann
  const deleted={...base,appearance:{...base.appearance,savedLooks:[]}};
  const stale=mergeProfile(deleted,base,{appearance:changed},base.appearance);assert.equal(stale.appearance.savedLooks.length,0);
 });
+
+test("concurrent study readability edits preserve independently changed preferences",()=>{
+ const base={appearance:normalizeAppearance(null),theme:"system"};
+ const fresh={...base,appearance:{...base.appearance,exerciseScale:1.3,readingSpacing:"relaxed" as const}};
+ const merged=mergeProfile(fresh,base,{appearance:{...base.appearance,responseScale:1.4,readingMeasure:"focused"}},base.appearance);
+ assert.equal(merged.appearance.exerciseScale,1.3);assert.equal(merged.appearance.responseScale,1.4);
+ assert.equal(merged.appearance.readingSpacing,"relaxed");assert.equal(merged.appearance.readingMeasure,"focused");
+});
