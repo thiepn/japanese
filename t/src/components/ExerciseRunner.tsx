@@ -1,3 +1,4 @@
+import {checkpointReadyToComplete} from '../engine/sessionCompletion';
 import {normalizeKanaCardDraft} from '../engine/cardDraft';
 import {useDisclosure,AssistanceNotice} from '../../../disclosure';
 import {LessonMeter,ReturnToPlan} from "../../../Learning"
@@ -188,6 +189,13 @@ export const ExerciseRunner: React.FC = () => {
     document.addEventListener('visibilitychange',hide);
     return()=>{clearTimeout(timer);document.removeEventListener('visibilitychange',hide)};
   },[activeSession?.sessionId,activeSession?.currentIndex,currentItem?.id,typedInput,selectedTiles,hintsShown,revealed,awaitingRating,hasAttemptedCurrent,evalResult,submitting,isComposing,saveActiveCardDraft]);
+  const allCommitted=checkpointReadyToComplete(activeSession);
+  const completionAttempt=useRef<string|null>(null);
+  useEffect(()=>{
+    if(!allCommitted||!activeSession||submitting||isSubmittingRef.current||completionAttempt.current===activeSession.sessionId)return;
+    completionAttempt.current=activeSession.sessionId;
+    void completeCurrentSession(activeSession).catch(()=>setSaveFailed(true));
+  },[allCommitted,activeSession,submitting,completeCurrentSession]);
   if (!activeSession || !currentItem) return null;
   const exitWithDraft=async()=>{
     if(isSubmittingRef.current)return;
@@ -245,14 +253,6 @@ export const ExerciseRunner: React.FC = () => {
         setLastCommittedEventId(reviewEvent.eventId);
       }
 
-      if (isFinished) {
-        await completeCurrentSession({
-          ...nextCheckpoint,
-          committedEventIds: reviewEvent
-            ? [...nextCheckpoint.committedEventIds, reviewEvent.eventId]
-            : nextCheckpoint.committedEventIds,
-        });
-      }
     }catch{setSaveFailed(true)}
     finally {
       isSubmittingRef.current = false;
@@ -340,7 +340,7 @@ export const ExerciseRunner: React.FC = () => {
   // Scoped keyboard shortcuts via stable ref (disabled inside inputs/IME and whenever overlays are open)
   const keyHandlerRef = useRef<(e: KeyboardEvent) => void>(() => {});
   keyHandlerRef.current = (e: KeyboardEvent) => {
-    if (paused || commandPaletteOpen || inspectedKanaId || isSubmittingRef.current) return;
+    if (allCommitted || paused || commandPaletteOpen || inspectedKanaId || isSubmittingRef.current) return;
     if (e.metaKey || e.ctrlKey || e.altKey || isComposing) return;
     const tag = (document.activeElement?.tagName ?? '').toUpperCase();
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
@@ -439,6 +439,10 @@ export const ExerciseRunner: React.FC = () => {
     return () => window.removeEventListener('keydown', listener);
   }, []);
 
+  if(allCommitted)return <section data-testid="kana-finalizing" className="mx-auto max-w-3xl px-4 py-8 space-y-4">
+    <h2 className="text-xl font-bold">{tr(locale,"All answers recorded","모든 답변이 저장됨","Alle Antworten erfasst")}</h2>
+    {saveFailed?<><p role="alert">{tr(locale,"Answers are retained. The session summary could not be saved; reopen to finish without grading again.","답변은 보존되었습니다. 완료 기록을 저장하지 못했습니다. 다시 열면 재채점 없이 완료됩니다.","Antworten bleiben erhalten. Abschluss konnte nicht gespeichert werden; öffne die Sitzung erneut, ohne nochmals zu bewerten.")}</p><button className="min-h-11 rounded-xl border px-4 py-2" onClick={()=>location.reload()}>{tr(locale,"Reopen and finish","다시 열고 완료","Erneut öffnen und abschließen")}</button></>:<p role="status">{tr(locale,"Saving session summary…","완료 기록 저장 중…","Sitzungsabschluss wird gespeichert…")}</p>}
+  </section>;
   return (
     <div className="r89-foundations-session mx-auto max-w-3xl px-4 py-6 sm:px-6">
       {aid.seen && <AssistanceNotice/>}{saveFailed&&<p role="alert">{tr(locale,"Progress was not saved. Reload saved progress before continuing.","진도가 저장되지 않았습니다. 계속하기 전에 저장된 진도를 다시 불러오세요.","Fortschritt wurde nicht gespeichert. Lade den gespeicherten Stand vor dem Weiterlernen.")}</p>}

@@ -359,6 +359,10 @@ export function createInMemoryFoundationsRepository(
     },
 
     async completeSession({ session, lessonProgress, assessment }) {
+      if(snapshot.sessions.some(s=>s.sessionId===session.sessionId)){
+        if(snapshot.activeCheckpoint?.sessionId===session.sessionId){snapshot={...snapshot,activeCheckpoint:null};bump()}
+        return;
+      }
       snapshot = {
         ...snapshot,
         activeCheckpoint:

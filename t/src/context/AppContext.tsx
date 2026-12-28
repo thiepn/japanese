@@ -1,3 +1,4 @@
+import {checkpointReadyToComplete} from '../engine/sessionCompletion';
 import { KANA_BY_ID as hostKana } from '../data/kanaInventory';
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { getLessonById, getLessonsForPath } from '../data/curriculum';
@@ -1631,6 +1632,7 @@ export const AppProvider: React.FC<{
   );
 
   const completeCurrentSession = useCallback(async (finalCheckpoint: SessionCheckpoint) => {
+    if(!checkpointReadyToComplete(finalCheckpoint)||stateRef.current.activeCheckpoint?.sessionId!==finalCheckpoint.sessionId)throw Error("Incomplete or changed session");
     audioPortRef.current.stop();
     const current = stateRef.current;
     const now = new Date();
@@ -1650,7 +1652,8 @@ export const AppProvider: React.FC<{
       new Set(results.filter((r) => r.outcome === 'incorrect' || r.outcome === 'revealed').map((r) => r.kanaId))
     );
 
-    const completedRecord: CompletedSessionRecord = {
+    const existingCompletion=current.sessions.find(s=>s.sessionId===finalCheckpoint.sessionId);
+    const completedRecord: CompletedSessionRecord = existingCompletion??{
       sessionId: finalCheckpoint.sessionId,
       purpose: finalCheckpoint.purpose,
       lessonId: finalCheckpoint.lessonId,
@@ -1671,7 +1674,7 @@ export const AppProvider: React.FC<{
     const scorePct = scoredDenom > 0 ? Math.round(((independentCorrect + assistedCorrect) / scoredDenom) * 100) : 100;
 
     let lessonProgress: LessonProgressRecord | undefined;
-    if (finalCheckpoint.lessonId) {
+    if (finalCheckpoint.lessonId && !existingCompletion) {
       const prevL = current.lessons[finalCheckpoint.lessonId];
       lessonProgress = {
         lessonId: finalCheckpoint.lessonId,
@@ -1684,7 +1687,7 @@ export const AppProvider: React.FC<{
     }
 
     let assessment: AssessmentRecord | undefined;
-    if (finalCheckpoint.purpose === 'assessment' && finalCheckpoint.assessmentScope) {
+    if (finalCheckpoint.purpose === 'assessment' && finalCheckpoint.assessmentScope && !existingCompletion) {
       const testedKanaIds = Array.from(new Set(finalCheckpoint.items.map((i) => i.kanaId)));
       const firstAttemptCorrect = results.filter(
         (r) => r.isFirstAttempt && (r.outcome === 'correct' || r.outcome === 'alternative_valid') && r.hintsUsed.length === 0
@@ -1706,7 +1709,7 @@ export const AppProvider: React.FC<{
       }
 
       assessment = {
-        assessmentId: makeId('asmt_rec'),
+        assessmentId: 'asmt_rec:'+finalCheckpoint.sessionId,
         scope: finalCheckpoint.assessmentScope,
         completedAt: nowIso,
         localDate,
@@ -1724,6 +1727,8 @@ export const AppProvider: React.FC<{
       };
     }
 
+    // Finalize durable storage before showing the learner a successful summary.
+    await repoRef.current.completeSession({ session: completedRecord, lessonProgress, assessment });
     activeSessionRef.current = null;
     activeSessionLiveMsRef.current = 0;
     setActiveSession(null);
@@ -1737,7 +1742,7 @@ export const AppProvider: React.FC<{
     const completedState: LearnerStateSnapshot = {
       ...stateRef.current,
       activeCheckpoint: null,
-      sessions: [completedRecord, ...stateRef.current.sessions],
+      sessions: existingCompletion ? stateRef.current.sessions : [completedRecord, ...stateRef.current.sessions],
       lessons: lessonProgress
         ? { ...stateRef.current.lessons, [lessonProgress.lessonId]: lessonProgress }
         : stateRef.current.lessons,
@@ -1746,11 +1751,6 @@ export const AppProvider: React.FC<{
     stateRef.current = completedState;
     setState(completedState);
 
-    try {
-      await repoRef.current.completeSession({ session: completedRecord, lessonProgress, assessment });
-    } catch {
-      // ignore
-    }
   }, []);
 
   const undoReviewEvent = useCallback(async (eventId: string): Promise<boolean> => {

@@ -411,12 +411,13 @@ export async function completeSessionTx(params: {
 }): Promise<void> {
   const db = await getDatabase();
   const tx = db.transaction(['sessions', 'lessons', 'assessments', 'checkpoints', 'meta'], 'readwrite');
-  await tx.objectStore('sessions').put(params.session);
+  const alreadyCompleted=await tx.objectStore('sessions').get(params.session.sessionId);
   await tx.objectStore('checkpoints').delete(params.session.sessionId);
-  if (params.lessonProgress) {
+  if (!alreadyCompleted) await tx.objectStore('sessions').put(params.session);
+  if (!alreadyCompleted && params.lessonProgress) {
     await tx.objectStore('lessons').put(params.lessonProgress);
   }
-  if (params.assessment) {
+  if (!alreadyCompleted && params.assessment) {
     await tx.objectStore('assessments').put(params.assessment);
   }
   const rev = await bumpMeta(tx as never);
