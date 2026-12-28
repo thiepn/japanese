@@ -1,0 +1,19 @@
+.r140-shortcuts{margin:1rem 0;padding:1rem;border:1px solid var(--stroke);border-radius:var(--appearance-radius,14px);background:var(--paper);color:var(--ink)}
+.r140-shortcut-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}.r140-shortcut-head h2,.r140-shortcut-head h3{margin:0}.r140-shortcut-head h2{font-size:1.1rem}.r140-shortcut-head h3{font-size:.95rem}
+.r140-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:8px;margin-bottom:8px}.r140-shortcut{display:flex;min-width:0;align-items:stretch;border:1px solid var(--stroke);border-radius:var(--appearance-radius,12px);background:var(--card)}
+.r140-shortcut a{display:flex;flex:1;min-width:0;align-items:center;gap:9px;padding:8px;color:var(--ink);text-decoration:none;min-height:48px}.r140-shortcut a strong{flex:1;overflow-wrap:anywhere;font-size:.9rem}.r140-shortcut a>span{font-size:1.1rem;color:var(--appearance-accent-text)}.r140-shortcut a svg{flex:none}
+.r140-pin{flex:none;width:44px;min-height:44px;display:grid;place-items:center;color:var(--appearance-accent-text);border:0;border-radius:8px;background:transparent;cursor:pointer}.r140-pin[aria-pressed=false]{color:var(--muted,var(--ink))}.r140-pin:disabled{opacity:.5;cursor:not-allowed}.r140-pin:hover:not(:disabled),.r140-shortcut a:hover{background:var(--soft,var(--paper))}
+.r140-manage{display:flex;gap:8px;align-items:end;margin:8px 0;flex-wrap:wrap}.r140-manage label{display:grid;gap:4px;flex:1;min-width:0}.r140-manage select,.r141-goal-select{min-height:44px;background:var(--card);color:var(--ink);border:1px solid var(--stroke);border-radius:8px;padding:8px;max-width:100%;width:100%}
+.r140-card-wrap{display:flex;border:1px solid var(--stroke);border-radius:12px;align-items:stretch;background:var(--paper);min-width:0}.r140-card-wrap .r95-card{flex:1;border:0;background:transparent;padding-inline-end:4px}.r140-card-wrap .r140-pin{align-self:center}.r140-card-wrap:hover{border-color:var(--appearance-accent)}
+.r141-goal-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}.r141-goal-row label{display:grid;gap:4px;flex:1;min-width: min(220px,100%)}.r141-goal-row label span{font-size:.875rem;font-weight:650}
+/* Shortcuts immediately follow the main learning action on a phone. */
+.journey-top>.r140-shortcuts{grid-column:1/-1;margin:0}
+.r140-pin{min-width:44px;max-width:44px;flex:0 0 44px;box-sizing:border-box}
+.r140-card-wrap .r95-card{min-width:0;flex:1 1 0}
+@media(max-width:650px){.journey-top>.r140-shortcuts{grid-column:1;order:1}.journey-top>.journey-goal{order:2}}
+html[data-unified] #root main .r140-pin{height:44px;min-height:44px}
+/* Fast intra-app transitions should not flash a loading indicator. */
+.route-progress:not([hidden]){animation:r139-route-appear 0s 140ms both}
+@keyframes r139-route-appear{from{opacity:0}to{opacity:1}}
+.r141-goal-row label.r141-mobile-skill{display:none}
+@media(max-width:580px){.r141-goal-row label.r141-mobile-skill{display:grid}.r95-practice-catalog .r95-filter{display:none}}

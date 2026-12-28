@@ -1,4 +1,5 @@
 import React, {useEffect,useState} from "react";
+import {StudyShortcuts} from "./StudyShortcuts";
 import { ArrowRight, BookOpen, ChevronRight, Clock3, Play, RotateCw, Target, Compass } from "lucide-react";
 import type { UiLanguage } from "./t/src/convergence/sharedContract";
 import { launchDailyRound } from "./RoundBar";
@@ -50,6 +51,15 @@ export function DailyJourney({report, lang, resumes, paths}:{
  if(focused[0])cards.push(focused[0]);
  cards.push(...newLessons.slice(1),...focused.slice(1));
  const blocks=allocateSession(minutes,cards),primary=blocks[0],lookup=(key:string)=>cards.find(c=>c.key===key)!;
+ const suggestedHref=primary?lookup(primary.key).href:undefined;
+ // Warm just the recommended activity after the Today plan has rendered, never
+ // all academies or optional audio packs. Respect connection/data-saving policy.
+ useEffect(()=>{
+  if(!suggestedHref||!window.japaneseWarmRoute)return;
+  let idle:number|undefined;
+  const timer=window.setTimeout(()=>{if(typeof window.requestIdleCallback==="function")idle=window.requestIdleCallback(()=>window.japaneseWarmRoute?.(suggestedHref));else window.japaneseWarmRoute?.(suggestedHref)},1200);
+  return()=>{window.clearTimeout(timer);if(idle!==undefined)window.cancelIdleCallback?.(idle)};
+ },[suggestedHref]);
  const launch=(card:Card)=>card.kind==="review"?void startReview():card.href&&go(card.href);
  const min=l("min|분|Min.");
  const remainder=minutes-blocks.reduce((n,x)=>n+x.minutes,0);
@@ -67,6 +77,7 @@ export function DailyJourney({report, lang, resumes, paths}:{
     <small>{l("Only kana and vocabulary/kanji time is recorded.|가나·어휘·한자 시간만 기록됩니다.|Nur Kana- und Wortschatz-/Kanji-Zeit wird erfasst.")}</small>
     <div className="journey-goal-foot"><span>{l("Areas practiced today|오늘 연습 영역|Heute geübte Bereiche")}</span><strong>{today} / 7</strong></div>
    </aside>
+   <StudyShortcuts lang={lang}/>
   </div>
   {blocks.length>1&&<div className="r118-up-next"><h3>{l("Then, if time allows|시간이 남으면|Danach, wenn Zeit bleibt")}</h3>{blocks.slice(1).map(block=>{const card=lookup(block.key),Icon=symbols[card.kind];return <button className="r118-agenda-row" type="button" key={card.key} disabled={busy} onClick={()=>launch(card)}><Icon size={19}/><span><strong>{card.title}</strong><small>{card.detail}</small></span><b>{block.minutes} {min}</b><ChevronRight size={16}/></button>})}</div>}
   {blocks.length>0&&<p className="r118-plan-note">{l("Suggested time blocks, not timed sessions. Return here to refresh the plan after studying.|권장 시간 배분이며 타이머가 아닙니다. 학습 후 돌아오면 계획이 갱신됩니다.|Empfohlene Zeitblöcke, keine Zeitlimits. Nach der Übung wird der Plan hier aktualisiert.")}{blocks.some(x=>x.kind==="review"&&x.minutes<plan.estimate)?" "+l("Pause reviews when your time is up; remaining cards stay due.|시간이 되면 복습을 멈추세요. 남은 카드는 복습 대기로 유지됩니다.|Pausiere die Wiederholung bei Zeitende; übrige Karten bleiben fällig."):""}{remainder>0?" "+remainder+" "+min+" "+l("unallocated|미배정|nicht verplant"):""}</p>}

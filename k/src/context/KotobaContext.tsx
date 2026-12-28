@@ -434,7 +434,7 @@ export const KotobaProvider: React.FC<{
     }
     (async () => {
       try {
-        const [core, snap] = await Promise.all([contentService.initCore(), refreshFromStorage()]);
+        const [[core], snap] = await Promise.all([contentService.prepareStudyCore(), refreshFromStorage()]);
         if (!mounted) return;
         setManifest(core.manifest);
         setCurriculum(core.curriculum);

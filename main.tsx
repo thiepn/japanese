@@ -1,3 +1,5 @@
+import {recordStudyVisit} from './studyShortcuts';
+import {contentService} from './k/src/services/contentLoader';
 import {recoverCurrentApp} from './releaseRecovery';
 import {stopNativeWord} from "./k/src/services/nativeWordAudio";
 import {registerOffline} from "./offlineInstall";
@@ -34,7 +36,8 @@ import "./fonts.css";
 declare global {
   interface Window {
     japaneseLookup: (q: string) => Promise<unknown>;
-    japaneseNavigate: (url: string) => void;
+    japaneseNavigate: (url: string, options?:{restoreTop?:number}) => void;
+    japaneseWarmRoute?: (url:string)=>void;
     japaneseHost?: Awaited<ReturnType<typeof connect>>;
   }
 }
@@ -51,9 +54,8 @@ async function boot() {
   store.K = { ...store.K };
   store.B = { ...store.B };
   window.japaneseHost = store;
-  const previously = await d.get("state", "profile");
-  const settings = (await store.T.loadState()).settings;
-  const wordSettings = (await store.K.loadFullState()).preferences;
+  const [previously,kanaState,wordState] = await Promise.all([d.get("state","profile"),store.T.loadState(),store.K.loadFullState()]);
+  const settings=kanaState.settings,wordSettings=wordState.preferences;
   let answer = wordSettings.learningLanguage;
   let budget = settings.dailyGoalMinutes;
   let lastWordBudget = wordSettings.dailyStudyMinutes;
@@ -449,17 +451,64 @@ async function boot() {
     const foundation = params.get("module")==="foundations" || (!params.has("module") && !params.has("view") && location.hash && location.hash!=="#main-content");
     return location.pathname + location.search + (foundation && location.hash!=="#main-content" ? location.hash : "");
   }
-  function navigate(url: string) {
+  function navigate(url: string,options?:{restoreTop?:number}) {
     const next = new URL(url, location.href);
     if (next.origin !== location.origin) return;
-    if (next.href === location.href) return;
+    if (next.href === location.href) {
+      if(scenes.get(activeSlot)?.path!==routePath())void activate(true).catch(failure);
+      return;
+    }
     history.replaceState({ ...history.state, studyScroll: scrollY }, "");
     const previous=new URLSearchParams(location.search);
-    const studyFromPractice=previous.get("view")==="practice"&&!previous.has("module")?history.state?.practiceBrowse:undefined;
-    history.pushState({ studyScroll: 0, studyFrom: location.pathname + location.search + location.hash, ...(studyFromPractice?{studyFromPractice}: {}) }, "", next);
+    const studyFromPractice=previous.get("view")==="practice"&&!previous.has("module")?{...history.state?.practiceBrowse,scroll:scrollY}:previous.has("module")?history.state?.studyFromPractice:undefined;
+    const studyFromCurriculum=previous.get("view")==="learn"&&!previous.has("module")?{...history.state?.curriculumBrowse,scroll:scrollY}:previous.has("module")?history.state?.studyFromCurriculum:undefined;
+    history.pushState({ studyScroll: Number.isFinite(options?.restoreTop)?Math.max(0,options!.restoreTop!):0, studyFrom: location.pathname + location.search + location.hash, ...(studyFromPractice?{studyFromPractice}: {}), ...(studyFromCurriculum?{studyFromCurriculum}: {}) }, "", next);
     void activate(true).catch(failure);
   }
   window.japaneseNavigate = navigate;
+  type WarmKey="k"|"b"|"t";
+  const warmPromises=new Map<WarmKey,Promise<unknown>>();
+  function loadModule(key:WarmKey){
+    const old=warmPromises.get(key);
+    if(old)return old;
+    const load=key==="k"?Promise.all([import("./k/src/module"),import("./k/src/Workspace")]):key==="b"?Promise.all([import("./b/src/convergence/createBunshoModule"),import("./b/src/Workspace")]):import("./t/src/Workspace");
+    const task=load.catch(error=>{warmPromises.delete(key);throw error});
+    warmPromises.set(key,task);return task;
+  }
+  const domainKey=(url:string):WarmKey|undefined=>{
+    const domain=new URL(url,location.href).searchParams.get("module");
+    return domain==="kotoba"?"k":domain==="bunshou"||domain==="bunsho"?"b":domain==="foundations"?"t":undefined;
+  };
+  function canWarm(){
+    const conn=(navigator as Navigator & {connection?:{saveData?:boolean;effectiveType?:string;type?:string}}).connection;
+    return document.visibilityState==="visible"&&navigator.onLine&&!conn?.saveData&&!["slow-2g","2g","3g"].includes(conn?.effectiveType??"")&&conn?.type!=="cellular";
+  }
+  let warmingContent:Promise<unknown>|undefined;
+  function warmRoute(url:string){
+    if(!canWarm())return;
+    const key=domainKey(url);if(!key)return;
+    void loadModule(key).catch(()=>{});
+    // A recommended or explicitly targeted Kotoba route prepares required static content.
+    if(key==="k"&&!warmingContent){
+      contentService.configure({baseUrl:"/",manageCaches:false});
+      warmingContent=contentService.prepareStudyCore().catch(()=>{warmingContent=undefined});
+    }
+  }
+  window.japaneseWarmRoute=warmRoute;
+  function warmLink(event:Event){
+    const target=event.target instanceof Element?event.target.closest("a[href]"):null;
+    if(!(target instanceof HTMLAnchorElement))return;
+    const url=new URL(target.href);if(url.origin===location.origin&&url.pathname==="/")warmRoute(url.href);
+  }
+  let hoverTimer:ReturnType<typeof setTimeout>|undefined;
+  document.addEventListener("pointerover",event=>{
+    if(event.pointerType!=="mouse")return;
+    clearTimeout(hoverTimer);
+    hoverTimer=setTimeout(()=>warmLink(event),120);
+  },{passive:true});
+  document.addEventListener("pointerout",()=>clearTimeout(hoverTimer),{passive:true});
+  document.addEventListener("focusin",warmLink);
+  document.addEventListener("pointerdown",warmLink,{passive:true});
   // Shared keyboard behavior for legacy academy tabs. Components with their
   // own tab keyboard handler (Appearance Studio) take precedence.
   document.addEventListener("keydown", event=>{
@@ -496,7 +545,7 @@ async function boot() {
       u.pathname === "/" &&
       (["kotoba", "bunshou", "bunsho", "foundations"].includes(
         u.searchParams.get("module") ?? "",
-      ) ||
+      ) || ["today","learn","practice","review","library","settings","progress"].includes(u.searchParams.get("view")??"") ||
         (active !== "t" && !u.search && !u.hash))
     ) {
       event.preventDefault();
@@ -525,6 +574,7 @@ async function boot() {
   async function activate(explicitNavigation=false) {
     const token = ++serial;
     progress.hidden = false;
+    progress.setAttribute("aria-label",lang==="ko"?"불러오는 중":lang==="de"?"Wird geladen":"Loading");
     const restoreTop = scenes.get(activeSlot)?.path === routePath() ? scrollY : typeof history.state?.studyScroll === "number" ? history.state.studyScroll : undefined;
     const restore = () => {
       if (token === serial && restoreTop!==undefined) window.scrollTo(0, restoreTop);
@@ -562,17 +612,7 @@ async function boot() {
     if (old) old.top = scrollY;
     advanceAudioGeneration();
     audio.stop();
-    const warm =
-      key === "k"
-        ? Promise.all([import("./k/src/module"), import("./k/src/Workspace")])
-        : key === "b"
-          ? Promise.all([
-              import("./b/src/convergence/createBunshoModule"),
-              import("./b/src/Workspace"),
-            ])
-          : key === "t"
-            ? import("./t/src/Workspace")
-            : null;
+    const warm=key==="home"?null:loadModule(key);
     await Promise.all([store.flush(), warm]);
     if (token !== serial) return;
     if (key === "k" || key === "b") await store.shareTexts(key);
@@ -766,6 +806,7 @@ async function boot() {
       scenes.set(slot, scene);
     }
     active = key;
+    recordStudyVisit(path);
     document.documentElement.dataset.workspace = key;
     document.body.className = "study-body";
     document.title = "THIEPN Japanese";

@@ -688,7 +688,10 @@ export async function connect() {
   }
   // Share only explicit learner saves. Keep source IDs and local reading progress
   // separate. Never infer a vocabulary sense or activate a review from a save.
+  const lastTextScan:Partial<Record<"k"|"b",string>>={};
   async function shareTexts(to: "k" | "b") {
+    const tag=[rev.t,rev.k,rev.b].join('/');
+    if(lastTextScan[to]===tag)return;
     const state = br.load(),
       words = await kr.loadFullState();
     const prefix = "thiepn:shared:";
@@ -742,7 +745,7 @@ export async function connect() {
     const additions = sources.filter(
       (x) => x.text.trim() && !seen.has(x.id) && !existing.has(x.id),
     );
-    if (!additions.length) return;
+    if (!additions.length) {lastTextScan[to]=tag;return;}
     if (to === "b") {
       B.save({
         ...state,

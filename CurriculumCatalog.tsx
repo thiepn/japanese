@@ -18,11 +18,11 @@ function Link({href,children,className}:React.PropsWithChildren<{href:string;cla
 function norm(s:string){return s.normalize("NFKC").toLocaleLowerCase().trim();}
 export function CurriculumCatalog({path,lang}:{path:Path;lang:UiLanguage}){
   const l=(s:string)=>s.split("|")[lang==="ko"?1:lang==="de"?2:0];
-  const state=history.state?.curriculumBrowse;
-  const [level,setLevel]=useState<LevelId>(()=>ALL_LEVELS.find(x=>x===state?.level)||ALL_LEVELS.find(x=>x===new URLSearchParams(location.search).get("level"))||path.focus);
-  const [query,setQuery]=useState<string>(()=>typeof state?.query==="string"?state.query:"");
-  const [scope,setScope]=useState<boolean>(()=>state?.scope===true);
-  const [filter,setFilter]=useState<Filter>(()=>["all","unstarted","unfinished","studied"].includes(state?.filter)?state.filter:"all");
+  const params=new URLSearchParams(location.search),state=history.state?.curriculumBrowse;
+  const [level,setLevel]=useState<LevelId>(()=>ALL_LEVELS.find(x=>x===params.get("level"))||ALL_LEVELS.find(x=>x===state?.level)||path.focus);
+  const [query,setQuery]=useState<string>(()=>params.get("search")??(typeof state?.query==="string"?state.query:""));
+  const [scope,setScope]=useState<boolean>(()=>params.has("scope")?params.get("scope")==="all":state?.scope===true);
+  const [filter,setFilter]=useState<Filter>(()=>["all","unstarted","unfinished","studied"].includes(params.get("progress")??state?.filter)?(params.get("progress")??state?.filter):"all");
   useEffect(()=>{
     const params=new URLSearchParams(location.search);
     if(!params.has("module")&&params.get("view")==="learn")history.replaceState({...history.state,curriculumBrowse:{level,query,scope,filter}},"");
@@ -61,7 +61,7 @@ export function CurriculumCatalog({path,lang}:{path:Path;lang:UiLanguage}){
     </article>)}</div>
     <div className="catalog-heading"><h2>{l("Course units|과정 단원|Kurseinheiten")}</h2><span>{visible.length}/{CURRICULUM_UNITS.length} {l("units|단원|Einheiten")}</span></div>
     <div className="catalog-filters">
-      <label className="catalog-search"><Search size={18}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder={l("Search topics, titles or grammar…|주제, 제목, 문법 검색…|Themen, Titel oder Grammatik suchen…")} aria-label={l("Search course units|과정 단원 검색|Kurseinheiten suchen")}/>{query&&<button type="button" onClick={()=>setQuery("")} aria-label={l("Clear search|검색 초기화|Suche löschen")}>×</button>}</label>
+      <label className="catalog-search"><Search size={18}/><input value={query} maxLength={150} onChange={e=>setQuery(e.target.value)} placeholder={l("Search topics, titles or grammar…|주제, 제목, 문법 검색…|Themen, Titel oder Grammatik suchen…")} aria-label={l("Search course units|과정 단원 검색|Kurseinheiten suchen")}/>{query&&<button type="button" onClick={()=>setQuery("")} aria-label={l("Clear search|검색 초기화|Suche löschen")}>×</button>}</label>
       <select aria-label={l("Unit progress filter|단원 진도 필터|Einheiten nach Fortschritt filtern")} value={filter} onChange={e=>setFilter(e.target.value as Filter)}>
         <option value="all">{l("All progress|전체 진도|Alle")}</option><option value="unstarted">{l("Not started|시작 전|Nicht begonnen")}</option><option value="unfinished">{l("Unfinished|미완료|Offen")}</option><option value="studied">{l("All sentences studied|모든 문장 학습|Alle Sätze gelernt")}</option>
       </select>

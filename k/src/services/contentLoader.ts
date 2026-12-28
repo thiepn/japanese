@@ -256,16 +256,30 @@ class KotobaContentService {
     return (await resp.json()) as T;
   }
 
-  async initCore(): Promise<{
+  private manifestPending?:Promise<ContentManifest>;
+  private async ensureManifest(){
+    if(this.manifest)return this.manifest;
+    return this.manifestPending??=this.fetchManifestFresh().then(value=>this.manifest=value).finally(()=>{this.manifestPending=undefined});
+  }
+
+  private corePending?:Promise<{manifest:ContentManifest;curriculum:CurriculumData;kanji:KanjiEntry[];relations:ComparisonGroup[];intelligence:IntelligencePack}>;
+  initCore(){
+    return this.corePending??=this.readCore().finally(()=>{this.corePending=undefined});
+  }
+
+  async prepareStudyCore(){
+    await this.ensureManifest();
+    return Promise.all([this.initCore(),this.loadVocabLevel('A1')]);
+  }
+
+  private async readCore(): Promise<{
     manifest: ContentManifest;
     curriculum: CurriculumData;
     kanji: KanjiEntry[];
     relations: ComparisonGroup[];
     intelligence: IntelligencePack;
   }> {
-    if (!this.manifest) {
-      this.manifest = await this.fetchManifestFresh();
-    }
+    const manifest=await this.ensureManifest();
     const [curriculum, kanji, relations, intelligence] = await Promise.all([
       this.curriculum ? Promise.resolve(this.curriculum) : this.fetchJsonCached<CurriculumData>('data/curriculum.json'),
       this.kanjiList.length
@@ -289,7 +303,7 @@ class KotobaContentService {
     }
     this.relations = relations;
     this.intelligence = intelligence;
-    return { manifest: this.manifest, curriculum, kanji, relations, intelligence };
+    return { manifest, curriculum, kanji, relations, intelligence };
   }
 
   async loadVocabLevel(level: CEFRLevel): Promise<LexicalEntry[]> {

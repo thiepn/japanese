@@ -61,3 +61,24 @@ export function filterPractice(group:PracticeGroup|'all',query:string){
  const tokens=normalize(query).split(/\s+/).filter(Boolean);
  return practiceEntries.filter(e=>(group==='all'||e.group===group)&&tokens.every(token=>normalize([e.title,e.detail,e.keywords,e.glyph,e.academy,practiceGroups.find(g=>g.id===e.group)?.title].join(' ')).includes(token)));
 }
+
+export const practiceGoals=[
+ {id:'all',title:'All learning goals|모든 학습 목표|Alle Lernziele'},
+ {id:'recall',title:'Remember words & characters|단어와 문자 기억|Wörter & Zeichen behalten'},
+ {id:'conversation',title:'Handle everyday conversations|일상 대화하기|Alltagsgespräche führen'},
+ {id:'understand',title:'Understand spoken & written Japanese|일본어 듣고 읽기|Japanisch hören & lesen'},
+ {id:'express',title:'Express myself in Japanese|일본어로 표현하기|Mich auf Japanisch ausdrücken'},
+ {id:'check',title:'Check my level & weak spots|실력과 약점 확인|Niveau & Schwächen prüfen'},
+] as const;
+export type PracticeGoal=typeof practiceGoals[number]['id'];
+const goalIds:Record<Exclude<PracticeGoal,'all'>,string[]>={
+ recall:['kana','kana-games','hanja','active-kanji','context','sprint','natural-collocations','collocation','transitivity','word-audio','games','word-recovery','leech','kana-recovery','dictation'],
+ conversation:['speaking','pragmatics','register','listenrespond','spontaneous','guided-dialogue','conversation','branching','fluency','journey','natural-collocations','forge','writing','listening'],
+ understand:['retell','listening-depth','listening','dictation','word-audio','listenrespond','context','natural-collocations','journey','shadowing'],
+ express:['transfer','forge','extended-writing','writing','sentence','scramble','grammar','speaking','shadowing','register','spontaneous','guided-dialogue','fluency','retell','journey','active-kanji'],
+ check:['checkpoint','placement','assessments','mixed','workout5','workout10','workout20','word-recovery','leech','mistake-clinic','kana-recovery','active-kanji']
+};
+export function normalizePracticeGoal(value:unknown):PracticeGoal{
+ return practiceGoals.find(x=>x.id===value)?.id??'all';
+}
+export function matchesPracticeGoal(id:string,goal:PracticeGoal){return goal==='all'||goalIds[goal].includes(id)}

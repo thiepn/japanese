@@ -31,6 +31,22 @@ type Report = Awaited<
   ReturnType<NonNullable<Window["japaneseHost"]>["summary"]>
 >;
 const go = (path: string) => window.japaneseNavigate(path);
+function returnToOverview(page:string){
+  const state=history.state;
+  const saved=page==="practice"?state?.studyFromPractice:page==="learn"?state?.studyFromCurriculum:undefined;
+  if(!saved){go(destination(page));return;}
+  const params=new URLSearchParams({view:page});
+  if(typeof saved.query==="string")params.set("search",saved.query.slice(0,150));
+  if(page==="practice"){
+    params.set("skill",typeof saved.group==="string"?saved.group:"all");
+    params.set("goal",typeof saved.goal==="string"?saved.goal:"all");
+  }else{
+    if(typeof saved.level==="string")params.set("level",saved.level);
+    params.set("scope",saved.scope===true?"all":"level");
+    params.set("progress",typeof saved.filter==="string"?saved.filter:"all");
+  }
+  window.japaneseNavigate("/?"+params.toString(),{restoreTop:typeof saved.scroll==="number"?saved.scroll:0});
+}
 export const destination = (page: string) =>
   page === "today" ? "/" : "/?view=" + page;
 const K = "/?module=kotoba&section=",
@@ -115,7 +131,7 @@ export function SharedBar({
       {new URLSearchParams(location.search).has("module") && !new URLSearchParams(location.search).has("round") && (
         <nav className="r82-context-nav" aria-label={text(lang)("Activity navigation|학습 이동|Lernnavigation")}>
           {page==="today"&&<button type="button" onClick={()=>go("/")}>{text(lang)("‹ Today|‹ 오늘|‹ Heute")}</button>}
-          {["learn","practice","review","library","settings"].includes(page)&&<button type="button" onClick={()=>{const restore=history.state?.studyFromPractice;if(page==="practice"&&restore){const params=new URLSearchParams({view:"practice"});if(typeof restore.group==="string"&&restore.group!=="all")params.set("skill",restore.group);if(typeof restore.query==="string"&&restore.query)params.set("search",restore.query.slice(0,150));go("/?"+params.toString());}else go(destination(page));}}>{text(lang)(page==="learn"?"Curriculum|교육 과정|Kursübersicht":page==="practice"?"Practice catalog|연습 목록|Übungskatalog":page==="review"?"Review overview|복습 개요|Wiederholungsübersicht":page==="library"?"Library overview|보관함 개요|Bibliotheksübersicht":"Settings overview|설정 개요|Einstellungsübersicht")}</button>}
+          {["learn","practice","review","library","settings"].includes(page)&&<button type="button" onClick={()=>returnToOverview(page)}>{text(lang)(page==="learn"?"Curriculum|교육 과정|Kursübersicht":page==="practice"?"Practice catalog|연습 목록|Übungskatalog":page==="review"?"Review overview|복습 개요|Wiederholungsübersicht":page==="library"?"Library overview|보관함 개요|Bibliotheksübersicht":"Settings overview|설정 개요|Einstellungsübersicht")}</button>}
           {s && s.resumable.length>0 && <button type="button" onClick={()=>go("/?view=today&unfinished=1")}>{text(lang)("Unfinished sessions|중단된 학습|Offene Sitzungen")} <strong>{s.resumable.length}</strong></button>}
         </nav>
       )}
@@ -719,7 +735,7 @@ export function CompassPage({ page }: { page: string }) {
           <Tiles list={settings.slice(0, 3)} />
           <h2>{l("Progress|진도|Fortschritt")}</h2>
           <Tiles list={[["歩","Progress & goals|진도와 목표|Fortschritt & Ziele","All academies · study history|전체 아카데미 · 학습 기록|Alle Akademien · Lernverlauf","/?view=progress"],...settings.slice(3)]} />
-          <p className="jp-status">C05.1 R138 · 0.5.1</p>
+          <p className="jp-status">C05.1 R141 · 0.5.1</p>
           <p className="jp-status">
             {installed && <CheckCircle2 size={16} />}
             {installed
