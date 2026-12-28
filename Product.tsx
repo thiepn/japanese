@@ -1,4 +1,5 @@
-import {fetchReleaseData} from './releaseRecovery';
+import {fetchReleaseData,currentRelease} from './releaseRecovery';
+import {parseOfflineIndex,shellAssets} from './offlineCore';
 import {inspectOffline, registerOffline, type OfflineInventory} from "./offlineInstall";
 import {requestWaitingActivation} from "./offlineUpdate";
 import {NativeWordSettings} from "./NativeWordSettings";
@@ -360,7 +361,16 @@ function Offline({ lang }: { lang: UiLanguage }) {
       if(!target){setWaiting(false);set(l("No waiting update. Check for updates.|대기 중인 업데이트가 없습니다. 업데이트를 확인하세요.|Kein ausstehendes Update. Prüfe auf Updates."));return;}
       await window.japaneseHost!.flush();
       sw.addEventListener("controllerchange",reload);
-      const outcome=await requestWaitingActivation(target);
+      // When this page has already loaded the new deployment online, retain
+      // the predecessor's executable shell while giving the waiting worker a
+      // safe opportunity to reclaim obsolete non-shell bytes before activation.
+      let context:import('./offlineUpdate').ActivationContext|undefined;
+      const release=currentRelease();
+      if(release)try{
+        const response=await fetch('/offline-index.json',{cache:'no-store'});
+        if(response.ok){const old=parseOfflineIndex(await response.json());if(old.releaseId!==release)context={pageReleaseId:release,protectedShellHashes:shellAssets(old).map(a=>a.sha256)};}
+      }catch{}
+      const outcome=await requestWaitingActivation(target,15000,context);
       if(outcome==="activating"){
         // Don't reload until the new worker owns this page.
         if(!reloading)timer=setTimeout(()=>{cleanup();setRetrying(false);set(l("Close all Japanese app tabs and reopen to finish updating.|일본어 앱 탭을 모두 닫았다가 다시 열어 업데이트를 완료하세요.|Schließe alle Japanisch-App-Tabs und öffne die App erneut."));},10000);

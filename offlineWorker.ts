@@ -1,5 +1,5 @@
 /// <reference lib="webworker" />
-import {assetKey,cacheNameR128,offlineIndexPath,legacyCache,shellAssets,acquireAsset,acquireChunkedAsset,decodedAsset,compactCachedAsset,canCompact,codecHeader,type Index} from './offlineCore';
+import {assetKey,cacheNameR128,offlineIndexPath,legacyCache,shellAssets,acquireAsset,acquireChunkedAsset,decodedAsset,compactCachedAsset,canCompact,codecHeader,runtimeIntegrityRequired,pruneObsoleteContent,type Index} from './offlineCore';
 import {onlineDocument} from './offlineNavigation';
 import {mayActivateWaitingWorker} from './offlineUpdate';
 declare const __OFFLINE_INDEX__:Index;
@@ -20,6 +20,10 @@ worker.addEventListener('install',event=>{
 worker.addEventListener('activate',event=>event.waitUntil((async()=>{
  try{
   const cache=await caches.open(cacheNameR128),files=shellAssets(index);
+  // Only the newly activated worker may reclaim retired content. The waiting
+  // install must leave the older worker's assets intact. If another worker is
+  // already installing/waiting, leave its possible staged bytes alone.
+  try{await pruneObsoleteContent(cache,index,location.origin,()=>!worker.registration.installing&&!worker.registration.waiting)}catch{}
   const missing:typeof files=[];for(const a of files)if(!await cache.match(assetKey(a)))missing.push(a);
   if(missing.length){
    // The older worker is no longer active. Compact matching existing content
@@ -36,11 +40,23 @@ worker.addEventListener('message',event=>{
  if(event.data?.type!=='THIEPN_ACTIVATE_WHEN_ALONE'||!event.ports[0])return;
  const reply=event.ports[0];
  event.waitUntil((async()=>{
-  const clients=await worker.clients.matchAll({type:'window',includeUncontrolled:true});
-  const source=event.source;
-  if(!mayActivateWaitingWorker(source&&'id' in source?source.id:undefined,clients)){reply.postMessage('other-tabs');return;}
-  reply.postMessage('activating');
+  const source=event.source,requester=source&&'id' in source?source.id:undefined;
+  const alone=async()=>mayActivateWaitingWorker(requester,await worker.clients.matchAll({type:'window',includeUncontrolled:true}));
+  if(!await alone()){reply.postMessage('other-tabs');return;}
+  // At a tight quota the browser may be unable to activate a waiting worker
+  // until old bytes are reclaimed. This is permitted only on explicit apply
+  // from the new release itself, alone, after the host flushed its state.
+  // Preserve the old shell in case activation is interrupted.
+  const protectedHashes=event.data?.protectedShellHashes;
+  if(index.releaseId&&event.data?.pageReleaseId===index.releaseId&&Array.isArray(protectedHashes)&&protectedHashes.length>0&&protectedHashes.length<=200&&protectedHashes.every((hash:unknown)=>typeof hash==='string'&&/^[a-f0-9]{64}$/.test(hash))){
+   try{
+    const cache=await caches.open(cacheNameR128);
+    await pruneObsoleteContent(cache,index,location.origin,async()=>!worker.registration.installing&&await alone(),protectedHashes);
+   }catch{}
+  }
+  if(!await alone()){reply.postMessage('other-tabs');return;}
   await worker.skipWaiting();
+  reply.postMessage('activating');
  })().catch(()=>reply.postMessage('unsupported')));
 });
 worker.addEventListener('fetch',event=>{
@@ -54,12 +70,16 @@ worker.addEventListener('fetch',event=>{
  event.respondWith((async()=>{
   if(request.mode==='navigate'){const live=await onlineDocument(request);if(live)return live;}
   try{
-   const cache=await caches.open(cacheNameR128);
-   const hit=await cache.match(assetKey(asset));
-   // Only verified data are written under content-addressed keys. Explicit
-   // repair rechecks all bytes; avoid hashing every font request at runtime.
-   if(hit)return decodedAsset(hit);
-   const legacy=await legacyCache();
+   let cache:Cache|undefined,legacy:Cache|undefined;
+   try{cache=await caches.open(cacheNameR128)}catch{}
+   // A corrupt cached JS/HTML/JSON/CSS file can prevent learning from opening.
+   // The verified acquisition path checks these bytes even on a cache hit,
+   // then replaces damaged data when online. Noncritical media use the fast
+   // path; explicit offline verification still checks every file.
+   if(cache&&!runtimeIntegrityRequired(asset)){
+    try{const hit=await cache.match(assetKey(asset));if(hit)return decodedAsset(hit)}catch{}
+   }
+   try{legacy=await legacyCache()}catch{}
    const parts=chunked.get(asset.url);
    return parts?await acquireChunkedAsset(cache,asset,parts,legacy,undefined,true,true):await acquireAsset(cache,asset,legacy,undefined,true,true);
   }catch{return new Response('Offline asset unavailable. Reconnect and resume offline download.',{status:503,headers:{'Content-Type':'text/plain'}})}

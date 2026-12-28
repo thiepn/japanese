@@ -41,6 +41,22 @@ export function parseOfflineIndex(input:unknown):Index{
 // substantially larger than their transfer size. Store an internal gzip body
 // with a private marker and reconstruct the original response before serving.
 export const codecHeader='x-thiepn-offline-codec';
+// Runtime checks focus on executable code and mutable structured data. Fonts
+// and photos are checked during explicit offline qualification and on download.
+export function runtimeIntegrityRequired(a:Asset){return /\.(html|js|css|json|webmanifest)$/.test(a.url)}
+export async function pruneObsoleteContent(cache:Cache,index:Index,origin:string,mayPrune:()=>boolean|Promise<boolean>=()=>true,protectedHashes:readonly string[]=[]){
+ const keys=new Set([...index.files.map(a=>a.sha256),...protectedHashes].map(sha=>new URL("/__thiepn_offline_v2__/"+sha,origin).href));
+ let removed=0;
+ for(const request of await cache.keys()){
+  const url=new URL(request.url);
+  // Never remove different origins, unexpected keys, or matching current bytes.
+  // The caller opens only cacheNameR128 after worker activation.
+  if(url.origin!==origin||url.search||url.hash||!/^\/__thiepn_offline_v2__\/[a-f0-9]{64}$/.test(url.pathname)||keys.has(url.href))continue;
+  if(!await mayPrune())break;
+  if(await cache.delete(request))removed++;
+ }
+ return removed;
+}
 export function canCompact(a:Asset){return a.size>=4096&&/\.(json|js|css|html|svg|txt|webmanifest)$/.test(a.url)&&typeof CompressionStream!=='undefined'&&typeof DecompressionStream!=='undefined'}
 export function decodedAsset(response:Response):Response{
  if(response.headers.get(codecHeader)!=='gzip-v1')return response;
@@ -72,15 +88,19 @@ export async function legacyCache(){
 }
 // Runtime cache persistence must never prevent serving an already verified
 // online response. Explicit downloads retain strict persistence semantics.
-export async function saveRuntimeAsset(cache:Cache,a:Asset,response:Response,compact=false,optionalSave=false){
- try{await cacheVerifiedAsset(cache,a,response,compact)}
+async function optionalMatch(cache:Cache|undefined,key:string,optional:boolean){
+ try{return await cache?.match(key)}
+ catch(e){if(!optional)throw e;return undefined}
+}
+export async function saveRuntimeAsset(cache:Cache|undefined,a:Asset,response:Response,compact=false,optionalSave=false){
+ try{if(!cache)throw Error('Offline cache unavailable');await cacheVerifiedAsset(cache,a,response,compact)}
  catch(error){if(!optionalSave)throw error}
 }
-export async function acquireAsset(cache:Cache,a:Asset,legacy?:Cache,signal?:AbortSignal,compact=false,optionalSave=false){
+export async function acquireAsset(cache:Cache|undefined,a:Asset,legacy?:Cache,signal?:AbortSignal,compact=false,optionalSave=false){
  const key=assetKey(a);
- const existing=await cache.match(key);
+ const existing=await optionalMatch(cache,key,optionalSave);
  if(await validAsset(existing,a))return decodedAsset(existing!);
- const previous=await legacy?.match(legacyKey(a));
+ const previous=await optionalMatch(legacy,legacyKey(a),optionalSave);
  if(await validAsset(previous,a)){
   if(signal?.aborted)throw new DOMException('Cancelled','AbortError');
   await saveRuntimeAsset(cache,a,previous!,compact,optionalSave);return decodedAsset(previous!);
@@ -110,11 +130,11 @@ export function packedResponse(asset:PackedAsset,bytes:ArrayBuffer){
 
 // Fetch one immutable transport object without a query string, verify each
 // part before assembly and verify the complete file before any cache write.
-export async function acquireChunkedAsset(cache:Cache,a:Asset,entry:ChunkedAsset,legacy?:Cache,signal?:AbortSignal,compact=false,optionalSave=false){
+export async function acquireChunkedAsset(cache:Cache|undefined,a:Asset,entry:ChunkedAsset,legacy?:Cache,signal?:AbortSignal,compact=false,optionalSave=false){
  const key=assetKey(a);
- const current=await cache.match(key);
+ const current=await optionalMatch(cache,key,optionalSave);
  if(await validAsset(current,a))return decodedAsset(current!);
- const old=await legacy?.match(legacyKey(a));
+ const old=await optionalMatch(legacy,legacyKey(a),optionalSave);
  if(await validAsset(old,a)){
   if(signal?.aborted)throw new DOMException('Cancelled','AbortError');
   await saveRuntimeAsset(cache,a,old!,compact,optionalSave);return decodedAsset(old!);

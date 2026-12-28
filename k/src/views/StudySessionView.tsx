@@ -503,6 +503,52 @@ export const StudySessionView: React.FC = () => {
     void saveSessionCheckpoint(buildCheckpoint(0,stats)).catch(()=>{savedLaunch.current=false;setCheckpointFailed(true)})
   },[items])
   const [checkpointFailed,setCheckpointFailed]=useState(false)
+  // Persist the current unanswered/unrated card as well as the graded queue.
+  // A tab close or device interruption must not discard typed work or erase
+  // the fact that feedback, hints or the model answer were already shown.
+  const draftSave=useRef({key:'',fingerprint:'',support:''});
+  useEffect(()=>{
+    if(!current||finished||savingAnswer||savingLock.current||isComposing)return;
+    const key=sessionId+":"+currentIndex+":"+current.id;
+    if(draftSave.current.key!==key){
+      // This render can still contain the prior card's controlled input.
+      // The card reset/restore effect runs first; wait for its next render.
+      draftSave.current={key,fingerprint:'',support:''};return;
+    }
+    if(completedCard.current===key)return;
+    const snapshot=buildCheckpoint(currentIndex,stats,false);
+    const draft=snapshot.cardDraft;
+    if(!draft)return;
+    const meaningful=!!(draft.input||draft.optionId||draft.revealedHints?.length||draft.hintDisclosed||
+      draft.openedDictionary||draft.playedReadingAudio||draft.revealedWithoutAnswer||draft.revealed||
+      draft.selfAssessed||draft.result||draft.handwritingPaths?.length);
+    if(!meaningful&&!draftSave.current.fingerprint)return;
+    const fingerprint=JSON.stringify(draft);
+    if(fingerprint===draftSave.current.fingerprint)return;
+    const support=JSON.stringify([draft.revealedHints,draft.hintDisclosed,draft.openedDictionary,
+      draft.playedReadingAudio,draft.revealedWithoutAnswer,draft.revealed,draft.selfAssessed,draft.result]);
+    const disclosed=!!(draft.revealedHints?.length||draft.hintDisclosed||draft.openedDictionary||
+      draft.playedReadingAudio||draft.revealedWithoutAnswer||draft.revealed||draft.selfAssessed||draft.result);
+    const save=()=>{
+      // The repository serializes writes. Never enqueue an old draft after a
+      // grading transaction, navigation to the next card or an undo.
+      if(draftSave.current.key!==key||draftSave.current.fingerprint===fingerprint||
+        savingLock.current||completedCard.current===key)return;
+      draftSave.current={key,fingerprint,support};
+      void saveSessionCheckpoint({...snapshot,updatedAt:new Date().toISOString()}).catch(()=>{
+        if(draftSave.current.key===key&&draftSave.current.fingerprint===fingerprint)
+          draftSave.current={key,fingerprint:'',support:''};
+        setCheckpointFailed(true);
+      });
+    };
+    const timer=window.setTimeout(save,disclosed&&support!==draftSave.current.support?0:250);
+    // Try to flush immediately when the browser backgrounds the page.
+    const background=()=>{if(document.visibilityState==='hidden')save()};
+    document.addEventListener('visibilitychange',background);
+    return ()=>{clearTimeout(timer);document.removeEventListener('visibilitychange',background)};
+  },[sessionId,currentIndex,current?.id,typedInput,selectedOptionId,revealedHints,hintDisclosed,openedDictionaryOnCard,
+    playedReadingAudioOnCard,revealedWithoutAnswerOnCard,revealedAnswer,selfAssessmentUsed,evalResult,handwritingPaths,
+    aid.seen,finished,savingAnswer,isComposing,practiceOnly,items,stats,saveSessionCheckpoint]);
   const advanceCard = async (overrideStats?: typeof stats, isDiscoverCard = false) => {
     const useStats = overrideStats || stats;
     const nextExposed = new Set(exposedEntitiesInSession);

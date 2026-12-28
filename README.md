@@ -1,4 +1,4 @@
-# THIEPN Japanese · C05.1 R130 (0.5.1)
+# THIEPN Japanese · C05.1 R131 (0.5.1)
 
 [Open the learning app](https://japanese.thiepn.dev/)
 
