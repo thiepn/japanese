@@ -2253,7 +2253,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
                               : isCorrect
                               ? 'bg-emerald-600 border-emerald-600 text-white'
                               : isPicked
-                              ? 'bg-[#C83E2B] border-[#C83E2B] text-white'
+                              ? 'r137-answer-incorrect bg-[#C83E2B] border-[#C83E2B] text-white'
                               : 'bg-stone-100 dark:bg-stone-800 border-stone-200 dark:border-stone-700 text-stone-400'
                           }`}
                         >

@@ -1,0 +1,68 @@
+/* R137. Unified host chrome and controls; use semantic colors only for feedback. */
+html[data-unified] #root :is([data-testid="top-nav-header"],[data-testid="mobile-bottom-nav"]) [aria-current="page"]{
+ color:var(--appearance-accent-text);border-color:var(--appearance-accent-text);
+}
+html[data-unified] #root [data-testid="settings-utility-button"][aria-current="page"]{background:var(--appearance-tint);}
+html[data-unified] #root [data-testid="ui-language-toggle"] svg:first-child{color:var(--appearance-accent-text);}
+html[data-unified] #root [data-testid="top-nav-header"] :is([data-testid="global-search-trigger"],[data-testid="settings-utility-button"]){min-width:44px;min-height:44px;}
+html[data-unified] #root [data-testid="top-nav-header"]{box-shadow:0 1px 0 var(--appearance-border);}
+html[data-unified] #root main h1:not(.text-white){font-family:var(--font-display);font-size:clamp(25px,3vw,34px);line-height:1.25;overflow-wrap:anywhere;margin-block:0 .45rem;}
+
+/* Same palette on the old paper cards and newer hosted academy screens. */
+html[data-unified]:not(.dark) #root :is([class~="bg-[#FCFBF7]"],[class~="bg-[#FFFEFA]"],[class~="bg-[#FAF6EE]"]){background-color:var(--appearance-card);}
+html[data-unified]:not(.dark) #root :is([class~="bg-[#F9F8F6]"],[class~="bg-[#F7F3EB]"],[class~="bg-[#F8F5EF]"]){background-color:var(--appearance-canvas);}
+html[data-unified]:not(.dark) #root :is([class~="bg-[#F6F1E6]"],[class~="bg-[#EFE9DC]"],[class~="bg-[#F2EFEA]"],[class~="bg-[#F3ECE0]"],[class~="bg-[#EFE6D4]"]){background-color:var(--appearance-subtle);}
+html[data-unified]:not(.dark) #root :is([class~="bg-[#F6F1E6]/65"],[class~="bg-[#F6F1E6]/80"],[class~="bg-[#F6F1E6]/70"]){background-color:var(--appearance-subtle);}
+html[data-unified]:not(.dark) #root :is([class~="border-[#E5E1D9]"],[class~="border-[#DFD6C7]"],[class~="border-[#E2D9C5]"],[class~="border-[#E6DEC8]"],[class~="border-[#ECE4D4]"],[class~="border-[#E7DEC8]"]){border-color:var(--appearance-border);}
+html[data-unified]:not(.dark) #root :is([class~="text-[#1C1B19]"],[class~="text-[#1C1917]"]){color:var(--appearance-ink);}
+html[data-unified]:not(.dark) #root :is([class~="text-[#5C5952]"],.text-stone-400,.text-stone-500,.text-slate-400,.text-slate-500){color:var(--appearance-muted);}
+html.dark[data-unified] #root :is([class~="text-[#5C5952]"]):not([class*="dark:text-"]){color:var(--appearance-muted);}
+html.dark[data-unified] #root :is([class~="text-[#1C1B19]"]):not([class*="dark:text-"]){color:var(--appearance-ink);}
+html[data-unified][data-appearance-background="plain"] #root :is(.washi-canvas,.study-body,.activity-content){background-image:none;}
+
+/* Legacy primary actions used three unrelated brand colors and white children on light fills. */
+html[data-unified][data-appearance-density] #root main :is(button,a):is([class~="bg-[#254E8A]"],[class~="bg-[#27496D]"],[class~="bg-[#C83E2B]"]):not(.r137-answer-incorrect),
+html[data-unified][data-appearance-density] #root .jp-primary,
+html[data-unified][data-appearance-density] #root .round [data-testid="start-round"]{
+ background-color:var(--appearance-accent);color:var(--appearance-button-ink);border-color:var(--appearance-accent);
+}
+html[data-unified][data-appearance-density] #root main :is(button,a):is([class~="bg-[#254E8A]"],[class~="bg-[#27496D]"],[class~="bg-[#C83E2B]"]):not(.r137-answer-incorrect) :is(.text-white,.text-rose-100,[class~="dark:text-[#0B0F17]"],[class~="dark:text-[#111318]"]){color:inherit;}
+html[data-unified][data-appearance-density] #root main button[data-testid^="cefr-level-"][class~="bg-[#C83E2B]"]{background:var(--appearance-tint);color:var(--appearance-accent-text);border-color:var(--appearance-accent-text);}
+html[data-unified][data-appearance-density] #root main button.r137-answer-incorrect{background-color:#b91c1c;color:#fff;border-color:#b91c1c;}
+html[data-unified] #root main [role="tablist"]{border-radius:12px;}
+html[data-unified] #root main [role="tablist"] [role="tab"]{min-height:44px;white-space:normal;min-width:0;overflow-wrap:anywhere;}
+html[data-unified] #root main [role="tablist"] [role="tab"][aria-selected="true"]{background:var(--appearance-tint);color:var(--appearance-accent-text);border-color:var(--appearance-accent-text);}
+html[data-unified] #root .r137-section-picker{display:none;}
+html[data-unified] #root .r137-section-picker label{display:grid;gap:5px;color:var(--ink);font-weight:650;font-size:14px;}
+html[data-unified] #root .r137-section-picker select{width:100%;min-width:0;min-height:48px;background:var(--card);color:var(--ink);border:1px solid var(--stroke);border-radius:12px;padding:8px 32px 8px 12px;font:inherit;}
+html[data-unified] #root .r137-dictionary-tabs{gap:6px;}
+html[data-unified] #root .r137-dictionary-tabs button{padding:9px 13px;border-radius:10px;border:1px solid var(--stroke);background:var(--card);color:var(--muted);min-height:44px;white-space:normal;}
+html[data-unified] #root .r137-dictionary-tabs button[aria-selected="true"]{background:var(--appearance-tint);color:var(--appearance-accent-text);border-color:var(--appearance-accent-text);}
+html[data-unified] #root .r137-dictionary-tabs button span.absolute{display:none;}
+html[data-unified] #root .settings-tabs{padding:8px 16px;gap:6px;}
+html[data-unified] #root .settings-tabs a{min-height:44px;border:1px solid var(--stroke);background:var(--card);}
+html[data-unified] #root .settings-tabs a[aria-current="page"]{background:var(--appearance-tint);color:var(--appearance-accent-text);border-color:var(--appearance-accent-text);}
+html[data-unified] #root .r82-context-nav{padding-top:.25rem;padding-bottom:.25rem;}
+@media(max-width:650px){
+ html[data-unified] #root .r137-section-picker{display:block;}
+ html[data-unified] #root .r137-practice-tabs{display:none;}
+ html[data-unified] #root .settings-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;}
+ html[data-unified] #root .settings-tabs a{white-space:normal;text-align:center;overflow-wrap:anywhere;}
+ html[data-unified] #root main [role="tablist"]:not(.appearance-tabbar){flex-wrap:wrap;overflow-x:visible;max-width:100%;}
+ html[data-unified] #root main :is(button[aria-pressed],button[role="tab"],button[class~="rounded-lg"][class~="text-xs"],button[class~="rounded-xl"][class~="text-xs"]):not([class*="absolute"],[class*="h-5"],[class*="h-6"],[class*="h-7"]){min-height:36px;}
+ html[data-unified] #root main button[role="tab"]{min-height:44px;}
+ html[data-unified] #root main :is(button[aria-label],button[title])[class*="rounded"]:not([class*="absolute"],[class*="h-5"],[class*="h-6"],[class*="h-7"],[class*="inline-romaji"]){min-height:40px;}
+ html[data-unified] #root main button.font-jp[class*="hover:underline"]{min-height:32px;}
+}
+/* Keep warning/metadata red readable against the common light palette. */
+html[data-unified]:not(.dark) #root main :is([class~="text-[#C83E2B]"][class~="dark:text-rose-400"],[class~="text-[#D14334]"][class~="dark:text-[#F27B6D]"]){color:#a52c20;}
+html[data-unified] #root [data-testid="learn-view"]>.r137-grammar-page{max-width:none;padding:0;}
+@media(max-width:650px){
+ html[data-unified] #root main .r137-grammar-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;}
+ html[data-unified] #root main .r137-grammar-tabs button{justify-content:center;text-align:center;padding:8px 6px;}
+ html[data-unified] #root main .r137-grammar-tabs button svg{flex-shrink:0;}
+}
+@media(max-width:650px){
+ /* Small standalone filters, unit expanders and inspector actions are not inline prose. */
+ html[data-unified] #root main button:is([class~="text-[11px]"],[class~="text-xs"],[class~="font-mono-tabular"],[class~="hover:underline"]):not([class*="absolute"],[class*="h-5"],[class*="h-6"],[class*="h-7"],[class~="font-jp"],[class~="inline"]){min-height:36px;}
+}

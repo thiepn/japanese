@@ -114,7 +114,7 @@ export function SharedBar({
       {new URLSearchParams(location.search).has("module")&&<ActivityLinks lang={lang} />}
       {new URLSearchParams(location.search).has("module") && !new URLSearchParams(location.search).has("round") && (
         <nav className="r82-context-nav" aria-label={text(lang)("Activity navigation|학습 이동|Lernnavigation")}>
-          <button type="button" onClick={()=>go("/")}>{text(lang)("‹ Today|‹ 오늘|‹ Heute")}</button>
+          {page==="today"&&<button type="button" onClick={()=>go("/")}>{text(lang)("‹ Today|‹ 오늘|‹ Heute")}</button>}
           {["learn","practice","review","library","settings"].includes(page)&&<button type="button" onClick={()=>{const restore=history.state?.studyFromPractice;if(page==="practice"&&restore){const params=new URLSearchParams({view:"practice"});if(typeof restore.group==="string"&&restore.group!=="all")params.set("skill",restore.group);if(typeof restore.query==="string"&&restore.query)params.set("search",restore.query.slice(0,150));go("/?"+params.toString());}else go(destination(page));}}>{text(lang)(page==="learn"?"Curriculum|교육 과정|Kursübersicht":page==="practice"?"Practice catalog|연습 목록|Übungskatalog":page==="review"?"Review overview|복습 개요|Wiederholungsübersicht":page==="library"?"Library overview|보관함 개요|Bibliotheksübersicht":"Settings overview|설정 개요|Einstellungsübersicht")}</button>}
           {s && s.resumable.length>0 && <button type="button" onClick={()=>go("/?view=today&unfinished=1")}>{text(lang)("Unfinished sessions|중단된 학습|Offene Sitzungen")} <strong>{s.resumable.length}</strong></button>}
         </nav>
@@ -295,7 +295,7 @@ function ReviewLinks({ report, lang }: { report: Report; lang: UiLanguage }) {
 function SettingsLinks({ lang }: { lang: UiLanguage }) {
   const l = text(lang);
   return (
-    <nav className="activities settings-tabs">
+    <nav className="activities settings-tabs" aria-label={l("Settings sections|설정 영역|Einstellungsbereiche")}>
       {[
         [l("General|일반|Allgemein"), "/?view=settings"],
         [l(labels[0]), settings[0][3]],
@@ -306,11 +306,12 @@ function SettingsLinks({ lang }: { lang: UiLanguage }) {
           key={url}
           href={url}
           aria-current={
-            location.search === new URL(url, location.href).search
+            [...new URL(url, location.href).searchParams].every(([key,value])=>new URLSearchParams(location.search).get(key)===value)
               ? "page"
               : undefined
           }
           onClick={(e) => {
+            if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
             e.preventDefault();
             go(url);
           }}
@@ -718,7 +719,7 @@ export function CompassPage({ page }: { page: string }) {
           <Tiles list={settings.slice(0, 3)} />
           <h2>{l("Progress|진도|Fortschritt")}</h2>
           <Tiles list={[["歩","Progress & goals|진도와 목표|Fortschritt & Ziele","All academies · study history|전체 아카데미 · 학습 기록|Alle Akademien · Lernverlauf","/?view=progress"],...settings.slice(3)]} />
-          <p className="jp-status">C05.1 R136 · 0.5.1</p>
+          <p className="jp-status">C05.1 R137 · 0.5.1</p>
           <p className="jp-status">
             {installed && <CheckCircle2 size={16} />}
             {installed

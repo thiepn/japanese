@@ -1059,6 +1059,25 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
     });
   };
 
+  const practiceTabs = [
+              { id: 'sentences' as PracticeHubTab, icon: Keyboard, en: 'Sentences', ko: '문장 생산', de: 'Sätze' },
+              { id: 'grammar' as PracticeHubTab, icon: FileText, en: 'Grammar', ko: '문법 응용', de: 'Grammatik' },
+              { id: 'transfer' as PracticeHubTab, icon: FileText, en: 'Grammar transfer', ko: '문법 전이', de: 'Grammatiktransfer' },
+              { id: 'checkpoint' as PracticeHubTab, icon: ClipboardCheck, en: 'Checkpoints', ko: '실력 점검', de: 'Checkpoints' },
+              { id: 'journey' as PracticeHubTab, icon: Puzzle, en: 'Integrated journeys', ko: '통합 상황', de: 'Integrierte Situationen' },
+              { id: 'forge' as PracticeHubTab, icon: Puzzle, en: 'Sentence Forge', ko: '문장 제작소', de: 'Satzwerkstatt' },
+              { id: 'listening' as PracticeHubTab, icon: Ear, en: 'Listening', ko: '듣기·받아쓰기', de: 'Hören & Diktat' },
+              { id: 'speaking' as PracticeHubTab, icon: Mic, en: 'Speaking', ko: '말하기', de: 'Sprechen' },
+              { id: 'register' as PracticeHubTab, icon: MessageSquare, en: 'Register', ko: '문체·경어', de: 'Register' },
+              { id: 'listenrespond' as PracticeHubTab, icon: Ear, en: 'Listen & Respond', ko: '듣고 응답', de: 'Hören & Antworten' },
+              { id: 'application' as PracticeHubTab, icon: MessageSquare, en: 'Application', ko: '대화·발화', de: 'Dialoge & Sprechen' },
+              { id: 'mixed' as PracticeHubTab, icon: ClipboardCheck, en: 'Mixed & Assessments', ko: '통합 & 평가', de: 'Gemischt & Tests' },
+            ] as const;
+  const choosePracticeTab=(id:PracticeHubTab)=>{
+    if(id===activeTab)return;
+    if(document.documentElement.hasAttribute("data-unified"))window.japaneseNavigate('/?module=bunshou&section=practice&tab='+id+'&level='+encodeURIComponent(scopeLevel));
+    else setActiveTab(id);
+  };
   return (
     <div
       data-testid="practice-view"
@@ -1126,28 +1145,14 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
           </div>
         </div>
 
-        {/* 5 Skill-Group Tabs */}
+        <div className="r137-section-picker"><label>{t3(lang,"Practice area","연습 영역","Übungsbereich")}<select data-testid="r137-bunshou-practice-picker" value={activeTab} onChange={e=>choosePracticeTab(e.target.value as PracticeHubTab)}>{practiceTabs.map(t=><option key={t.id} value={t.id}>{t3(lang,t.en,t.ko,t.de)}</option>)}</select></label></div>
+        {/* Desktop skill tabs */}
         <div
           role="tablist"
           aria-label={t3(lang, 'Practice skill groups', '연습 영역', 'Übungsbereiche')}
-          className="inline-flex flex-wrap items-center p-1 bg-[#EFE9DC] dark:bg-slate-800 rounded-xl self-start gap-1"
+          className="r137-practice-tabs inline-flex flex-wrap items-center p-1 bg-[#EFE9DC] dark:bg-slate-800 rounded-xl self-start gap-1"
         >
-          {(
-            [
-              { id: 'sentences' as PracticeHubTab, icon: Keyboard, en: 'Sentences', ko: '문장 생산', de: 'Sätze' },
-              { id: 'grammar' as PracticeHubTab, icon: FileText, en: 'Grammar', ko: '문법 응용', de: 'Grammatik' },
-              { id: 'transfer' as PracticeHubTab, icon: FileText, en: 'Grammar transfer', ko: '문법 전이', de: 'Grammatiktransfer' },
-              { id: 'checkpoint' as PracticeHubTab, icon: ClipboardCheck, en: 'Checkpoints', ko: '실력 점검', de: 'Checkpoints' },
-              { id: 'journey' as PracticeHubTab, icon: Puzzle, en: 'Integrated journeys', ko: '통합 상황', de: 'Integrierte Situationen' },
-              { id: 'forge' as PracticeHubTab, icon: Puzzle, en: 'Sentence Forge', ko: '문장 제작소', de: 'Satzwerkstatt' },
-              { id: 'listening' as PracticeHubTab, icon: Ear, en: 'Listening', ko: '듣기·받아쓰기', de: 'Hören & Diktat' },
-              { id: 'speaking' as PracticeHubTab, icon: Mic, en: 'Speaking', ko: '말하기', de: 'Sprechen' },
-              { id: 'register' as PracticeHubTab, icon: MessageSquare, en: 'Register', ko: '문체·경어', de: 'Register' },
-              { id: 'listenrespond' as PracticeHubTab, icon: Ear, en: 'Listen & Respond', ko: '듣고 응답', de: 'Hören & Antworten' },
-              { id: 'application' as PracticeHubTab, icon: MessageSquare, en: 'Application', ko: '대화·발화', de: 'Dialoge & Sprechen' },
-              { id: 'mixed' as PracticeHubTab, icon: ClipboardCheck, en: 'Mixed & Assessments', ko: '통합 & 평가', de: 'Gemischt & Tests' },
-            ] as const
-          ).map((t) => {
+          {practiceTabs.map((t) => {
             const Icon = t.icon;
             const active = activeTab === t.id;
             return (
@@ -1157,7 +1162,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                 role="tab"
                 data-practice-tab={t.id}
                 aria-selected={active}
-                onClick={() => setActiveTab(t.id)}
+                onClick={() => choosePracticeTab(t.id)}
                 className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors cursor-pointer ${
                   active
                     ? 'bg-[#FCFBF7] dark:bg-slate-900 text-stone-900 dark:text-white shadow-xs'

@@ -158,6 +158,7 @@ export const LearnView: React.FC<LearnViewProps> = ({
       className="max-w-6xl mx-auto px-4 sm:px-6 py-7 md:py-9 pb-24 md:pb-16 space-y-6"
     >
 
+      {(activeSection==="sentences"||activeSection==="courses")&&<h1>{activeSection==="sentences"?t3(lang,"Sentence Academy","문장 아카데미","Satz-Akademie"):t3(lang,"Courses","과정","Kurse")}</h1>}
       {/* SECTION 1: COURSES & 112 UNIT WORKSPACES */}
       {activeSection === 'courses' && (
         <div className="space-y-6">

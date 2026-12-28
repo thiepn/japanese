@@ -342,9 +342,10 @@ export const AcademyView: React.FC<{path?:string}> = ({path=location.pathname+lo
 
   return (
     <div className="space-y-6">
+      {subTab!=="kanji"&&<h1>{isKo?"어휘 아카데미":preferences.uiLanguage==="de"?"Wortschatz-Akademie":"Vocabulary Academy"}</h1>}
       {/* Sub-navigation: Vocabulary, Kanji, Word Families, Compounds & Inference, Familiarity Triage */}
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E1D9] pb-4 dark:border-[#2C313E]">
-        <div className="flex flex-wrap items-center gap-5" role="tablist">
+        <div className="flex flex-wrap items-center gap-5" role="tablist" aria-label={isKo?"어휘 영역":preferences.uiLanguage==="de"?"Wortschatzbereiche":"Vocabulary areas"}>
           {(
             [
               ['vocab', t.academy.vocabTab, 'academy-tab-vocab'],
@@ -842,9 +843,9 @@ export const AcademyView: React.FC<{path?:string}> = ({path=location.pathname+lo
                 <p className="text-xs font-medium uppercase tracking-widest text-[#E5DFD3]">
                   {isKo ? '공식 상용한자 전수 수록 · 2,136자 · KanjiVG 필순' : 'Exact 2,136 Official Jōyō Kanji · 100% KanjiVG Strokes'}
                 </p>
-                <h2 className="mt-1 font-display text-2xl font-semibold text-white">
+                <h1 className="mt-1 font-display text-2xl font-semibold text-white">
                   {t.academy.kanjiTab}
-                </h2>
+                </h1>
                 <p className="mt-1 max-w-xl text-xs leading-relaxed text-[#E5E1D9]">
                   {t.academy.handwritingDisabledNote}
                 </p>

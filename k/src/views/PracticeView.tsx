@@ -825,32 +825,38 @@ export const PracticeView: React.FC = () => {
     [analytics.dailyActivity14d]
   );
 
-  return (
-    <div className="space-y-6">
-      {/* Sub-tabs (V4 Practice, Fluency & Analytics workspaces) */}
-      <div className="skill-switcher" role="group" aria-label={t.nav.practice}>
-        {(
-          [
+  const practiceTabs = [
             ['sprint', isKo?'집중 연습':preferences.uiLanguage==='de'?'Übungssprint':'Practice Sprint'],
             ['active-kanji', isKo?'한자 능동 연습':preferences.uiLanguage==='de'?'Aktives Kanji-Training':'Active kanji'],
             ['context', isKo?'문맥 어휘':preferences.uiLanguage==='de'?'Wortschatz im Kontext':'Contextual vocabulary'],
-            ['collocations', isKo ? '연어' : 'Collocations'],
-            ['scramble', isKo ? '문장 조립' : 'Sentence Scramble'],
-            ['transitivity', isKo ? '자·타동사 짝' : 'Transitivity Pairs'],
-            ['leech', isKo ? '취약 구조실' : 'Leech Rescue'],
-            ['scenarios', isKo ? '분기 대화 · 상황 (60)' : 'Scenarios & Branching'],
-            ['fluency', isKo ? '능동 유창성 스튜디오' : 'Fluency Studio'],
-            ['listening', isKo ? '청해 · 모라 · 피치' : 'Audio, Mora & Pitch'],
-            ['hanja', isKo ? '한자어 랩' : 'Hanja Lab'],
-            ['games', isKo ? '재활 · 게임' : 'Rehab & Games'],
+            ['collocations', isKo?'연어':preferences.uiLanguage==='de'?'Kollokationen':'Collocations'],
+            ['scramble', isKo?'문장 조립':preferences.uiLanguage==='de'?'Satzbau':'Sentence Scramble'],
+            ['transitivity', isKo?'자·타동사 짝':preferences.uiLanguage==='de'?'Transitivitätspaare':'Transitivity Pairs'],
+            ['leech', isKo?'취약 구조실':preferences.uiLanguage==='de'?'Schwierige Wörter':'Leech Rescue'],
+            ['scenarios', isKo?'분기 대화 · 상황 (60)':preferences.uiLanguage==='de'?'Situationen & Dialoge':'Scenarios & Branching'],
+            ['fluency', isKo?'능동 유창성 스튜디오':preferences.uiLanguage==='de'?'Flüssiges Sprechen':'Fluency Studio'],
+            ['listening', isKo?'청해 · 모라 · 피치':preferences.uiLanguage==='de'?'Audio, Mora & Tonhöhe':'Audio, Mora & Pitch'],
+            ['hanja', isKo?'한자어 랩':preferences.uiLanguage==='de'?'Hanja-Labor':'Hanja Lab'],
+            ['games', isKo?'재활 · 게임':preferences.uiLanguage==='de'?'Wiederholung & Spiele':'Rehab & Games'],
             ['assessments', t.practice.assessmentsTab],
-            ['analytics', isKo ? '지식 맵 · 예측' : 'Knowledge Map'],
-          ] as [PracticeSubTab, string][]
-        ).map(([id, label]) => (
+            ['analytics', isKo?'지식 맵 · 예측':preferences.uiLanguage==='de'?'Wissenskarte':'Knowledge Map'],
+          ] as [PracticeSubTab, string][];
+  const choosePracticeTab=(id:PracticeSubTab)=>{
+    if(id===subTab)return;
+    if(document.documentElement.hasAttribute("data-unified"))window.japaneseNavigate('/?module=kotoba&section=practice&tab='+id);
+    else setSubTab(id);
+  };
+  return (
+    <div className="space-y-6">
+      {/* Sub-tabs (V4 Practice, Fluency & Analytics workspaces) */}
+      <h1>{isKo?"어휘·한자 연습":preferences.uiLanguage==="de"?"Wortschatz- & Kanji-Übungen":"Vocabulary & kanji practice"}</h1>
+      <div className="r137-section-picker"><label>{isKo?"연습 영역":preferences.uiLanguage==="de"?"Übungsbereich":"Practice area"}<select data-testid="r137-kotoba-practice-picker" value={subTab} onChange={e=>choosePracticeTab(e.target.value as PracticeSubTab)}>{practiceTabs.map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label></div>
+      <div className="skill-switcher r137-practice-tabs" role="group" aria-label={t.nav.practice}>
+        {practiceTabs.map(([id, label]) => (
           <button
             key={id}
             type="button"
-            onClick={() => setSubTab(id)}
+            onClick={() => choosePracticeTab(id)}
             aria-pressed={subTab===id} data-testid={`practice-tab-${id}`}
             className={`relative pb-1.5 text-sm font-semibold transition-colors whitespace-nowrap ${
               subTab === id

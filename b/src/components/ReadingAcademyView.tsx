@@ -711,16 +711,10 @@ export const ReadingAcademyView: React.FC<ReadingAcademyViewProps> = ({
       {/* Header */}
       <header className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-[#DFD6C7] dark:border-slate-800">
         <div>
+          <h1 className="font-display text-3xl font-bold text-stone-900 dark:text-white">
+            {t3(lang, 'Reading Academy', '독해 아카데미', 'Leseakademie')}
+          </h1>
           <div className="flex flex-wrap items-center gap-2 text-xs text-stone-500 dark:text-slate-400">
-            <span className="font-semibold text-[#C83E2B] dark:text-rose-400">
-              {t3(
-                lang,
-                '読解道場 · Reading Academy (A1.1 – C1.2)',
-                '読解道場 · 독해 아카데미 (A1.1 – C1.2)',
-                '読解道場 · Leseakademie (A1.1 – C1.2)'
-              )}
-            </span>
-            <span aria-hidden="true">·</span>
             <span className="font-mono-tabular">
               {t3(
                 lang,
@@ -730,17 +724,6 @@ export const ReadingAcademyView: React.FC<ReadingAcademyViewProps> = ({
               )}
             </span>
           </div>
-          <h1 className="mt-2 font-display text-3xl font-bold text-stone-900 dark:text-white">
-            {t3(lang, 'Reading Academy', '독해 아카데미', 'Leseakademie')}
-          </h1>
-          <p className="mt-1.5 text-sm text-stone-600 dark:text-slate-400 max-w-2xl">
-            {t3(
-              lang,
-              'Read connected Japanese dialogues, journals, workplace emails, essays, and literary prose across all 10 courses. Click any word to inspect kanji, shadow aloud with timed pauses, or mine sentences into your personal deck.',
-              '10개 전 과정의 일본어 대화, 일기, 업무 이메일, 에세이, 문학 산문을 읽어 보세요. 단어를 클릭해 한자·조사를 분석하고, 섀도잉 음성으로 따라 읽거나 마음에 드는 문장을 개인 서재로 채굴할 수 있습니다.',
-              'Lies zusammenhängende japanische Dialoge, Tagebücher, Berufs-E-Mails, Essays und literarische Prosa in allen 10 Kursen. Klicke auf ein Wort, um Kanji zu untersuchen, sprich im Shadowing laut nach oder sammle Sätze in dein persönliches Deck.'
-            )}
-          </p>
         </div>
 
         {/* Independent Reading Course Focus Selector & Personal Import Trigger */}

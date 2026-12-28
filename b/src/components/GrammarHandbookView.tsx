@@ -422,19 +422,18 @@ export const GrammarHandbookView: React.FC<GrammarHandbookViewProps> = ({
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-7 md:py-10 pb-24 md:pb-16">
+    <div className="r137-grammar-page max-w-6xl mx-auto px-4 sm:px-6 py-7 md:py-10 pb-24 md:pb-16">
       {/* Page Header */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 pb-6 border-b border-[#DFD6C7] dark:border-slate-800">
         <div>
+          <h1 className="font-display text-3xl font-bold text-stone-900 dark:text-white">
+            {t3(lang, {
+              en: 'Grammar Academy',
+              ko: '문법 아카데미',
+              de: 'Grammatik-Akademie',
+            })}
+          </h1>
           <div className="flex flex-wrap items-center gap-2 text-xs text-stone-500 dark:text-slate-400">
-            <span className="font-semibold text-[#C83E2B] dark:text-rose-400">
-              {t3(lang, {
-                en: '文法道場 · Grammar Academy (A1.1 – C1.2)',
-                ko: '文法道場 · 문법 아카데미 (A1.1 – C1.2)',
-                de: '文法道場 · Grammatik-Akademie (A1.1 – C1.2)',
-              })}
-            </span>
-            <span aria-hidden="true">·</span>
             <span>
               {t3(lang, {
                 en: `${GRAMMAR_ACADEMY_LESSONS.length} Core Lessons · ${GRAMMAR_TARGET_INVENTORY.length} Targets (G001–G420) · ${EXTENDED_GRAMMAR_COMPARISONS.length} Contrasts · Grammar SRS`,
@@ -443,20 +442,6 @@ export const GrammarHandbookView: React.FC<GrammarHandbookViewProps> = ({
               })}
             </span>
           </div>
-          <h1 className="mt-2 font-display text-3xl font-bold text-stone-900 dark:text-white">
-            {t3(lang, {
-              en: 'Grammar Academy',
-              ko: '문법 아카데미',
-              de: 'Grammatik-Akademie',
-            })}
-          </h1>
-          <p className="mt-1.5 text-sm text-stone-600 dark:text-slate-400 max-w-2xl">
-            {t3(lang, {
-              en: 'Master Japanese syntax systematically from A1 foundations to C1 discourse nuance, compare tricky grammar pairs, drill verb/adjective inflections, and review grammar with independent SRS.',
-              ko: 'A1 기초 문형부터 C1 고급 담화 뉘앙스까지 일본어 문법을 체계적으로 익히고, 혼동되는 문법 쌍을 대조하며, 동사·형용사 활용과 독립 문법 SRS 복습을 훈련하세요.',
-              de: 'Beherrsche japanische Grammatik systematisch von A1-Grundlagen bis zu C1-Diskursnuancen, vergleiche knifflige Musterpaare, trainiere Konjugationen und wiederhole mit eigenständigem Grammatik-SRS.',
-            })}
-          </p>
         </div>
 
         {/* Generalized Language Bridge Toggle & Grammar Course Focus */}
@@ -515,7 +500,7 @@ export const GrammarHandbookView: React.FC<GrammarHandbookViewProps> = ({
           ko: '문법 아카데미 섹션',
           de: 'Bereiche der Grammatik-Akademie',
         })}
-        className="mt-5 inline-flex items-center p-1 bg-[#EFE9DC] dark:bg-slate-800 rounded-xl gap-1 max-w-full overflow-x-auto"
+        className="r137-grammar-tabs mt-5 inline-flex items-center p-1 bg-[#EFE9DC] dark:bg-slate-800 rounded-xl gap-1 max-w-full overflow-x-auto"
       >
         <button
           type="button"

@@ -397,14 +397,15 @@ export const DictionaryView: React.FC = () => {
 
   return (
     <div className="space-y-6">
+      <h1>{isKo?"사전":preferences.uiLanguage==="de"?"Wörterbuch":"Dictionary"}</h1>
       {/* Sub-tabs */}
-      <div className="flex flex-wrap items-center gap-6 border-b border-[#E5E1D9] pb-4 dark:border-[#2C313E]">
+      <div role="tablist" aria-label={isKo?"사전 영역":preferences.uiLanguage==="de"?"Wörterbuchbereiche":"Dictionary sections"} className="r137-dictionary-tabs flex flex-wrap items-center gap-6 border-b border-[#E5E1D9] pb-4 dark:border-[#2C313E]">
         {(
           [
             ['search', t.dictionary.dictTab],
             ['compare', t.dictionary.compareTab],
-            ['library', isKo ? '단어장·스마트 컬렉션' : 'Decks & Smart Collections'],
-            ['notebook', isKo ? '개인 어휘 노트북' : 'Lexical Notebook'],
+            ['library', isKo ? '단어장·스마트 컬렉션' : preferences.uiLanguage==='de'?'Decks & intelligente Sammlungen':'Decks & Smart Collections'],
+            ['notebook', isKo ? '개인 어휘 노트북' : preferences.uiLanguage==='de'?'Wortschatznotizbuch':'Lexical Notebook'],
             ['import', t.dictionary.importExportTab],
           ] as [DictSubTab, string][]
         ).map(([id, label]) => (
@@ -412,7 +413,7 @@ export const DictionaryView: React.FC = () => {
             key={id}
             type="button"
             onClick={() => setSubTab(id)}
-            data-testid={`dict-tab-${id}`}
+            role="tab" aria-selected={subTab===id} data-testid={`dict-tab-${id}`}
             className={`relative whitespace-nowrap pb-2 text-sm font-semibold transition-colors ${
               subTab === id
                 ? 'text-[#C83E2B] dark:text-[#E86F5B]'

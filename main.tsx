@@ -12,6 +12,7 @@ import "./b/src/workspace.css";
 import "./study.css";
 import "./product.css";
 import "./appearance.css";
+import "./ui-consistency.css";
 import { flushSync } from "react-dom";
 import React from "react";
 import { createRoot } from "react-dom/client";
@@ -459,6 +460,20 @@ async function boot() {
     void activate(true).catch(failure);
   }
   window.japaneseNavigate = navigate;
+  // Shared keyboard behavior for legacy academy tabs. Components with their
+  // own tab keyboard handler (Appearance Studio) take precedence.
+  document.addEventListener("keydown", event=>{
+    if(event.defaultPrevented||event.altKey||event.ctrlKey||event.metaKey||!["ArrowLeft","ArrowRight","Home","End"].includes(event.key))return;
+    const target=event.target instanceof HTMLElement?event.target.closest<HTMLElement>('[role="tab"]'):null;
+    const group=target?.closest('[role="tablist"]');
+    if(!target||!group)return;
+    const tabs=Array.from(group.querySelectorAll<HTMLElement>('[role="tab"]')).filter(tab=>tab.getClientRects().length&&!tab.matches(':disabled,[aria-disabled="true"]'));
+    const index=tabs.indexOf(target);
+    if(index<0||tabs.length<2)return;
+    const next=tabs[event.key==="Home"?0:event.key==="End"?tabs.length-1:(index+(event.key==="ArrowRight"?1:-1)+tabs.length)%tabs.length];
+    event.preventDefault();next.focus();next.click();
+  });
+
   window.addEventListener("unhandledrejection", (event) => {
     if (event.reason?.name === "QuotaExceededError") failure(event.reason);
   });
