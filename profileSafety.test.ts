@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {test} from "node:test";
-import {normalizeAppearance,setPaletteColor,selectPreset,saveLook} from "./Appearance";
+import {normalizeAppearance,setPaletteColor,selectPreset,saveLook,toggleFavorite,renameLook,updateLook} from "./Appearance";
 import {mergeProfile} from "./profileSafety";
 test("stale tab language or audio save cannot reset appearance",()=>{
  const base={appearance:normalizeAppearance(null),theme:"system",uiLanguage:"en",voiceURI:""};
@@ -30,4 +30,23 @@ test("independent advanced settings and saved look changes merge across tabs",()
  assert.equal(merged.appearance.width,"wide");assert.equal(merged.appearance.background,"dots");assert.equal(merged.appearance.japaneseFont,"mincho");assert.deepEqual(new Set(merged.appearance.savedLooks.map(x=>x.id)),new Set(["a","b"]));
  const removed=mergeProfile(merged,base,{appearance:{...fresh.appearance,savedLooks:[]}},fresh.appearance);
  assert.deepEqual(removed.appearance.savedLooks.map(x=>x.id),["b"]);
+});
+
+test("stale independent favorite edits and accent policy merge without replacing either mode",()=>{
+ const base={appearance:normalizeAppearance(null),theme:"system"};
+ const a=toggleFavorite(base.appearance,"dark","neon-black"),b=toggleFavorite(base.appearance,"light","kyoto");
+ const merged=mergeProfile({...base,appearance:a},base,{appearance:{...b,keepAccent:false}},base.appearance);
+ assert.deepEqual(merged.appearance.favorites,{dark:["neon-black"],light:["kyoto"]});assert.equal(merged.appearance.keepAccent,false);
+ const removed=mergeProfile(merged,base,{appearance:toggleFavorite(a,"dark","neon-black")},a);
+ assert.deepEqual(removed.appearance.favorites,{dark:[],light:["kyoto"]});assert.equal(removed.appearance.keepAccent,false);
+});
+
+test("renaming and replacing the same saved look merge while a deleted look cannot reappear",()=>{
+ const base={appearance:saveLook(normalizeAppearance(null),"light","Reader","reader"),theme:"light"};
+ const newer={...base,appearance:renameLook(base.appearance,"reader","Night reader")};
+ const changed=updateLook({...base.appearance,width:"wide"},"reader","dark");
+ const combined=mergeProfile(newer,base,{appearance:changed},base.appearance);
+ assert.equal(combined.appearance.savedLooks[0].name,"Night reader");assert.equal(combined.appearance.savedLooks[0].style.width,"wide");assert.equal(combined.appearance.savedLooks[0].theme,"dark");
+ const deleted={...base,appearance:{...base.appearance,savedLooks:[]}};
+ const stale=mergeProfile(deleted,base,{appearance:changed},base.appearance);assert.equal(stale.appearance.savedLooks.length,0);
 });

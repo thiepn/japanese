@@ -15,7 +15,7 @@ export type AppearanceStyle = {
   background:"plain"|"glow"|"dots"|"grid"|"washi";
 };
 export type SavedLook = {id:string;name:string;theme:"light"|"dark"|"system";style:AppearanceStyle};
-export type Appearance = AppearanceStyle & {savedLooks:SavedLook[]};
+export type Appearance = AppearanceStyle & {savedLooks:SavedLook[];favorites:Record<Mode,string[]>;keepAccent:boolean};
 export const styleKeys=["scale","radius","density","uiFont","japaneseFont","readingScale","width","elevation","borders","background"] as const;
 export const LOOK_LIMIT=12;
 const fields: Color[] = ["canvas", "card", "subtle", "ink", "muted", "border", "accent"];
@@ -102,13 +102,28 @@ export function normalizeAppearance(raw:unknown): Appearance {
   savedLooks.push({id:item.id,name:item.name.trim().slice(0,48),theme:oneOf(item.theme,["light","dark","system"],"system"),style:normalizeStyle(item.style)});
   if(savedLooks.length===LOOK_LIMIT)break;
  }
- return {...s,savedLooks};
+ const favorites:Record<Mode,string[]>={light:[],dark:[]};
+ for(const mode of ["light","dark"] as const){const values=v.favorites?.[mode];if(Array.isArray(values))favorites[mode]=[...new Set(values.filter(id=>typeof id==="string"&&presets[mode].some(p=>p.id===id)))];}
+ return {...s,savedLooks,favorites,keepAccent:v.keepAccent!==false};
 }
 export function saveLook(a:Appearance,theme:string,name:string,id:string):Appearance{
  const title=name.trim().slice(0,48);if(!title||!/^[-a-zA-Z0-9_]{1,80}$/.test(id)||a.savedLooks.length>=LOOK_LIMIT||a.savedLooks.some(x=>x.id===id))return a;
  return {...a,savedLooks:[{id,name:title,theme:oneOf(theme,["light","dark","system"],"system"),style:normalizeStyle(a)},...a.savedLooks]};
 }
-export function applyLook(a:Appearance,look:SavedLook):Appearance{return {...normalizeStyle(look.style),savedLooks:a.savedLooks};}
+export function withStyle(a:Appearance,style:unknown):Appearance{return {...normalizeStyle(style),savedLooks:a.savedLooks,favorites:a.favorites,keepAccent:a.keepAccent};}
+export function applyLook(a:Appearance,look:SavedLook):Appearance{return withStyle(a,look.style);}
+export function toggleFavorite(a:Appearance,mode:Mode,id:string):Appearance{
+ if(!presets[mode].some(p=>p.id===id))return a;
+ const list=a.favorites[mode],next=list.includes(id)?list.filter(x=>x!==id):[...list,id];return {...a,favorites:{...a.favorites,[mode]:next}};
+}
+export function renameLook(a:Appearance,id:string,name:string):Appearance{
+ const next=name.trim().slice(0,48);if(!next||!a.savedLooks.some(x=>x.id===id))return a;
+ return {...a,savedLooks:a.savedLooks.map(x=>x.id===id?{...x,name:next}:x)};
+}
+export function updateLook(a:Appearance,id:string,theme:string):Appearance{
+ if(!a.savedLooks.some(x=>x.id===id))return a;
+ return {...a,savedLooks:a.savedLooks.map(x=>x.id===id?{...x,theme:oneOf(theme,["light","dark","system"],"system"),style:normalizeStyle(a)}:x)};
+}
 export function serializeLook(a:Appearance,theme:string):string{return JSON.stringify({format:"thiepn-japanese-appearance",version:1,theme:oneOf(theme,["light","dark","system"],"system"),style:normalizeStyle(a)},null,2);}
 export function parseLook(text:string):{theme:SavedLook["theme"];style:AppearanceStyle}{
  if(text.length>64000)throw Error("Theme file too large");
@@ -132,9 +147,14 @@ function readable(accent:string, bg:string) {
   for(let i=1;i<=20;i++){ const value=mix(accent,destination,i/20);if(contrast(value,bg)>=4.5)return value; }
   return destination;
 }
+export function textForSurfaces(ink:string,backgrounds:string[]):string|null{
+ if(backgrounds.every(bg=>contrast(ink,bg)>=4.5))return ink;
+ for(let i=1;i<=100;i++)for(const end of ["#000000","#ffffff"]){const color=mix(ink,end,i/100);if(backgrounds.every(bg=>contrast(color,bg)>=4.5))return color;}
+ return null;
+}
 export function applyAppearance(a:Appearance, mode:Mode) {
   const root=document.documentElement, p=getPalette(a,mode), custom=a[mode].preset!==presets[mode][0].id||Object.keys(a[mode].colors).some(x=>x!=="accent");
-  const accent=readable(p.accent,p.card), buttonInk=contrast("#ffffff",p.accent)>contrast("#000000",p.accent)?"#ffffff":"#000000";
+  const accent=textForSurfaces(p.accent,[p.card,p.canvas])??readable(p.accent,p.card), buttonInk=contrast("#ffffff",p.accent)>contrast("#000000",p.accent)?"#ffffff":"#000000";
   root.classList.toggle("dark",mode==="dark");
   root.dataset.appearanceMode=mode;
   root.style.colorScheme=mode;
@@ -178,7 +198,7 @@ const names:Record<Color,string>={canvas:"Background|배경|Hintergrund",card:"C
 export function selectPreset(a:Appearance, mode:Mode, id:string):Appearance {
   if(!presets[mode].some(p=>p.id===id))return a;
   if(a[mode].preset===id)return a;
-  const accent=a[mode].colors.accent;
+  const accent=a.keepAccent?a[mode].colors.accent:undefined;
   return {...a,[mode]:{preset:id,colors:accent?{accent}:{}}};
 }
 export function setPaletteColor(a:Appearance,mode:Mode,key:Color,value?:string):Appearance {
@@ -221,29 +241,43 @@ export function AppearancePanel({lang,theme,appearance,onSave}:{lang:UiLanguage;
   const color=(key:Color,value:string)=>change(setPaletteColor(current(),edit,key,value));
   const displayLabel=(v:string)=>l(v==="light"?"Light|라이트|Hell":v==="dark"?"Dark|다크|Dunkel":"System|시스템|System");
   const override=appearance[edit].colors.accent;
-  const [collection,setCollection]=useState<"all"|Preset["collection"]>("all");
+  const [collection,setCollection]=useState<"all"|"favorites"|Preset["collection"]>("all");
+  const [query,setQuery]=useState("");
+  const [tab,setTab]=useState<"themes"|"style"|"looks">("themes");
+  const tabs=[["themes","Themes|테마|Themen"],["style","Style & layout|스타일과 배치|Stil & Layout"],["looks","My looks|나만의 테마|Meine Looks"]] as const;
+  const [rename,setRename]=useState<{id:string;name:string}|null>(null);
+  const [updateId,setUpdateId]=useState<string|null>(null);
+  const [resetPending,setResetPending]=useState(false);
+  const favoriteIds=appearance.favorites[edit];
+  const shown=presets[edit].filter(p=>(collection==="all"||collection==="favorites"&&favoriteIds.includes(p.id)||p.collection===collection)&&(!query.trim()||p.name.toLowerCase().includes(query.trim().toLowerCase())||p.id.includes(query.trim().toLowerCase())));
+  const fixInk=textForSurfaces(active.ink,[active.canvas,active.card,active.subtle]),fixMuted=textForSurfaces(active.muted,[active.canvas,active.card,active.subtle]);
+  const lowContrast=fixInk!==active.ink||fixMuted!==active.muted;
+  const activateLook=(look:SavedLook)=>{setCollection("all");setQuery("");void onSave({theme:look.theme,appearance:applyLook(current(),look)});};
   const [name,setName]=useState("");
   const [notice,setNotice]=useState("");
   const [removeId,setRemoveId]=useState<string|null>(null);
   const fileInput=useRef<HTMLInputElement>(null);
-  const shown=presets[edit].filter(p=>collection==="all"||p.collection===collection);
-  const swatch=(p:Palette)=><span className="appearance-swatch" aria-hidden="true" style={{background:p.canvas,borderColor:p.border,color:p.ink}}><span style={{background:p.card,borderColor:p.border}}>日本語<i style={{background:p.accent}} /></span><span style={{background:p.subtle}}/></span>;
-  const reset=()=>{void onSave({appearance:{...normalizeAppearance(null),savedLooks:current().savedLooks},theme:"system"});setNotice(l("Style reset. Saved looks kept.|설정을 초기화했습니다. 저장한 테마는 유지됩니다.|Design zurückgesetzt. Gespeicherte Looks bleiben erhalten."));};
+
+  const swatch=(p:Palette)=><span className="appearance-swatch appearance-mini" aria-hidden="true" style={{background:p.canvas,borderColor:p.border,color:p.ink}}><span className="appearance-mini-top" style={{color:p.muted}}><b>日本語</b><i style={{background:p.accent}}/></span><span className="appearance-mini-card" style={{background:p.card,borderColor:p.border}}><b>あ · 文</b><span style={{background:p.subtle}}><i style={{background:p.accent}}/></span></span><span className="appearance-mini-palette"><i style={{background:p.canvas,borderColor:p.border}}/><i style={{background:p.subtle}}/><i style={{background:p.accent}}/></span></span>;
+  const reset=()=>{setResetPending(false);void onSave({appearance:withStyle(current(),null),theme:"system"});setNotice(l("Style reset. Saved looks kept.|설정을 초기화했습니다. 저장한 테마는 유지됩니다.|Design zurückgesetzt. Gespeicherte Looks bleiben erhalten."));};
   const exportCurrent=()=>{
     const url=URL.createObjectURL(new Blob([serializeLook(current(),window.studyOptions.read().theme)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="thiepn-japanese-theme.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   };
   const importCurrent=async(file:File|undefined)=>{
     if(!file)return;
-    try{if(file.size>64000)throw Error("too large");const v=parseLook(await file.text());await onSave({appearance:{...v.style,savedLooks:current().savedLooks},theme:v.theme});setNotice(l("Theme imported.|테마를 가져왔습니다.|Thema importiert."));}
+    try{if(file.size>64000)throw Error("too large");const v=parseLook(await file.text());await onSave({appearance:withStyle(current(),v.style),theme:v.theme});setNotice(l("Theme imported.|테마를 가져왔습니다.|Thema importiert."));}
     catch{setNotice(l("This is not a valid THIEPN Japanese theme file.|올바른 THIEPN Japanese 테마 파일이 아닙니다.|Keine gültige THIEPN-Japanese-Themendatei."));}
     finally{if(fileInput.current)fileInput.current.value="";}
   };
   const settingsSelect=(key:SelectKey)=><label key={key} className="appearance-setting"><span>{l(layoutOptions[key].label)}</span><select aria-label={l(layoutOptions[key].label)} value={appearance[key]} onChange={e=>change({...current(),[key]:e.target.value} as Appearance)}>{layoutOptions[key].options.map(([id,label])=><option key={id} value={id}>{l(label)}</option>)}</select></label>;
   const slider=(key:"scale"|"radius"|"readingScale",label:string,min:number,max:number,step:number)=><label className="appearance-setting"><span>{l(label)} <output>{Math.round(appearance[key]*100)}%</output></span><input type="range" aria-label={l(label)} min={min} max={max} step={step} value={appearance[key]} onChange={e=>change({...current(),[key]:Number(e.target.value)})}/></label>;
   return <section className="appearance-panel" data-testid="appearance-studio" aria-label={l("Appearance Studio|테마 설정|Design-Studio")}>
-    <div className="appearance-heading"><div><h2>{l("Appearance Studio|테마 설정|Design-Studio")}</h2><p>{l("Make Japanese feel like your own study space.|나만의 일본어 학습 공간을 꾸며 보세요.|Gestalte deinen eigenen japanischen Lernraum.")}</p></div><button type="button" className="appearance-reset" onClick={reset}>{l("Reset style|스타일 초기화|Design zurücksetzen")}</button></div>
+    <div className="appearance-heading"><div><h2>{l("Appearance Studio|테마 설정|Design-Studio")}</h2><p>{l("Make Japanese feel like your own study space.|나만의 일본어 학습 공간을 꾸며 보세요.|Gestalte deinen eigenen japanischen Lernraum.")}</p></div><button type="button" className="appearance-reset" onClick={()=>setResetPending(x=>!x)}>{l("Reset style|스타일 초기화|Design zurücksetzen")}</button></div>
+    {resetPending&&<div className="appearance-reset-confirm" role="group" aria-label={l("Confirm style reset|스타일 초기화 확인|Design zurücksetzen bestätigen")}><p>{l("Restore the original display style? Your saved looks and favorites stay.|기본 스타일로 되돌릴까요? 저장한 테마와 즐겨찾기는 유지됩니다.|Originaldesign wiederherstellen? Looks und Favoriten bleiben erhalten.")}</p><button type="button" className="appearance-reset" onClick={reset}>{l("Confirm reset|초기화 확인|Zurücksetzen bestätigen")}</button><button type="button" className="appearance-reset" onClick={()=>setResetPending(false)}>{l("Cancel|취소|Abbrechen")}</button></div>}
+    <div className="appearance-tabbar" role="tablist" aria-label={l("Appearance sections|테마 설정 탭|Designbereiche")}>{tabs.map(([id,label],i)=><button type="button" key={id} id={"appearance-tab-"+id} role="tab" aria-selected={tab===id} aria-controls={"appearance-panel-"+id} tabIndex={tab===id?0:-1} onClick={()=>setTab(id)} onKeyDown={e=>{const next=e.key==="ArrowRight"?(i+1)%tabs.length:e.key==="ArrowLeft"?(i+tabs.length-1)%tabs.length:e.key==="Home"?0:e.key==="End"?tabs.length-1:-1;if(next>=0){e.preventDefault();setTab(tabs[next][0]);document.getElementById("appearance-tab-"+tabs[next][0])?.focus()}}}>{l(label)}{id==="looks"&&appearance.savedLooks.length>0&&<small>{appearance.savedLooks.length}</small>}</button>)}</div>
+    <div className="appearance-studio-body"><aside className="appearance-sidebar">
     <div className="appearance-mode" role="group" aria-label={l("Display mode|화면 모드|Anzeigemodus")}>
-      {(["light","dark","system"] as const).map(v=><button type="button" key={v} aria-pressed={theme===v} onClick={()=>{setCollection("all");void onSave({theme:v});}}>{displayLabel(v)}</button>)}
+      {(["light","dark","system"] as const).map(v=><button type="button" key={v} aria-pressed={theme===v} onClick={()=>{setCollection("all");setQuery("");void onSave({theme:v});}}>{displayLabel(v)}</button>)}
     </div>
     <div className="appearance-preview appearance-hero-preview" style={{backgroundColor:active.canvas,color:active.ink,borderColor:active.border,backgroundImage:textureFor(appearance.background,active.accent)}}>
       <div className="appearance-preview-top"><span style={{color:active.muted}}>{l("Live preview|미리보기|Vorschau")}</span><strong>{selected.name}</strong></div>
@@ -255,12 +289,19 @@ export function AppearancePanel({lang,theme,appearance,onSave}:{lang:UiLanguage;
         <span className="appearance-preview-action" style={{background:active.accent,color:contrast("#ffffff",active.accent)>contrast("#000000",active.accent)?"#ffffff":"#000000",borderRadius:10*appearance.radius}}>{l("Continue|계속|Weiter")}</span>
       </article>
     </div>
-    <div className="appearance-subheading"><h3>{l("Theme library|테마 모음|Themenbibliothek")}</h3><span className="appearance-current">{selected.name}{theme==="system"?" · "+displayLabel(edit):""}</span></div>
-    <div className="appearance-collections" role="group" aria-label={l("Theme collections|테마 컬렉션|Themensammlungen")}>{([["all","All|전체|Alle"],["classic","Classic|클래식|Klassisch"],["nature","Nature|자연|Natur"],["atmosphere","Atmosphere|분위기|Atmosphäre"]] as const).map(([id,label])=><button type="button" key={id} aria-pressed={collection===id} onClick={()=>setCollection(id)}>{l(label)}</button>)}</div>
-    <div className="appearance-grid" role="group" aria-label={l("Theme library|테마 모음|Themenbibliothek")}>{shown.map(p=><button type="button" key={p.id} data-testid={"theme-"+p.id} className="appearance-preset" aria-pressed={appearance[edit].preset===p.id} onClick={()=>change(selectPreset(current(),edit,p.id))}>
+    <div className="appearance-status-card"><div><span>{l("Active palette|현재 팔레트|Aktive Palette")}</span><b>{selected.name} · {displayLabel(edit)}</b></div><div><span>{l("Text contrast|텍스트 대비|Textkontrast")}</span><b>{Math.min(contrast(active.ink,active.canvas),contrast(active.ink,active.card),contrast(active.muted,active.canvas),contrast(active.muted,active.card),contrast(active.muted,active.subtle),contrast(active.ink,active.subtle)).toFixed(1)}:1</b></div>{lowContrast&&fixInk&&fixMuted&&<button type="button" className="appearance-reset" onClick={()=>{const a=current();const p=getPalette(a,edit),ink=textForSurfaces(p.ink,[p.canvas,p.card,p.subtle]),muted=textForSurfaces(p.muted,[p.canvas,p.card,p.subtle]);if(ink&&muted)change(setPaletteColor(setPaletteColor(a,edit,"ink",ink),edit,"muted",muted))}}>{l("Improve text contrast|텍스트 대비 개선|Textkontrast verbessern")}</button>}{lowContrast&&(!fixInk||!fixMuted)&&<p role="status">{l("These surfaces need more similar brightness for a single readable text color.|하나의 텍스트 색을 쓰려면 배경 밝기를 비슷하게 맞추세요.|Die Flächen benötigen ähnlichere Helligkeiten für eine gemeinsame lesbare Schriftfarbe.")}</p>}</div>
+    {!!appearance.savedLooks.length&&<div className="appearance-quick"><h3>{l("Quick switch|빠른 전환|Schnellwechsel")}</h3>{appearance.savedLooks.slice(0,3).map(look=><button className="appearance-quick-look" type="button" key={look.id} onClick={()=>activateLook(look)}><span style={{background:getPalette(look.style,look.theme==="system"?edit:look.theme).accent}} aria-hidden="true"/>{look.name}</button>)}<button type="button" className="appearance-reset" onClick={()=>setTab("looks")}>{l("Manage looks|테마 관리|Looks verwalten")}</button></div>}
+    </aside><div className="appearance-workbench">
+    <div id="appearance-panel-themes" role="tabpanel" aria-labelledby="appearance-tab-themes" hidden={tab!=="themes"}>
+        <div className="appearance-subheading"><h3>{l("Theme library|테마 모음|Themenbibliothek")}</h3><span className="appearance-current">{selected.name}{theme==="system"?" · "+displayLabel(edit):""}</span></div>
+    <div className="appearance-search"><input aria-label={l("Search themes|테마 검색|Themen suchen")} type="search" value={query} placeholder={l("Find a theme…|테마 검색…|Thema finden…")} onChange={e=>setQuery(e.target.value)}/><span role="status">{shown.length}/{presets[edit].length}</span></div>
+    <div className="appearance-collections" role="group" aria-label={l("Theme collections|테마 컬렉션|Themensammlungen")}>{([["all","All|전체|Alle"],["classic","Classic|클래식|Klassisch"],["nature","Nature|자연|Natur"],["atmosphere","Atmosphere|분위기|Atmosphäre"],["favorites","Favorites|즐겨찾기|Favoriten"]] as const).map(([id,label])=><button type="button" key={id} aria-pressed={collection===id} onClick={()=>setCollection(id)}>{l(label)}</button>)}</div>
+    <div className="appearance-grid" role="group" aria-label={l("Theme library|테마 모음|Themenbibliothek")}>{shown.map(p=><div key={p.id} className="appearance-theme-card"><button type="button" data-testid={"theme-"+p.id} className="appearance-preset" aria-pressed={appearance[edit].preset===p.id} onClick={()=>change(selectPreset(current(),edit,p.id))}>
         {swatch(p.palette)}<span className="appearance-preset-name">{p.name}{appearance[edit].preset===p.id&&<span aria-hidden="true">✓</span>}</span>
-      </button>)}</div>
-    {override&&<p className="appearance-hint">{l("Your custom accent is retained when switching palettes. Use Theme default to see the preset's own accent.|테마를 바꿔도 직접 선택한 강조색은 유지됩니다. 테마 기본색을 눌러 원래 색을 사용하세요.|Dein eigener Akzent bleibt beim Themenwechsel erhalten. Mit Themenstandard nutzt du die Originalfarbe.")}</p>}
+      </button><button type="button" className="appearance-favorite" aria-label={l("Favorite theme|즐겨찾기|Lieblingsthema")+" "+p.name} aria-pressed={favoriteIds.includes(p.id)} title={l("Favorite theme|즐겨찾기|Lieblingsthema")+" "+p.name} onClick={()=>change(toggleFavorite(current(),edit,p.id))}>{favoriteIds.includes(p.id)?"★":"☆"}</button></div>)}</div>
+    {!shown.length&&<div className="appearance-empty"><p>{l(collection==="favorites"&&!query?"Star any theme to keep it here.|별표를 눌러 테마를 저장하세요.|Markiere ein Thema mit einem Stern.":"No themes match this search.|검색 결과가 없습니다.|Keine passenden Themen.")}</p><button type="button" className="appearance-reset" onClick={()=>{setCollection("all");setQuery("")}}>{l("Show all themes|모든 테마 보기|Alle Themen anzeigen")}</button></div>}
+    <label className="appearance-keep-accent"><span>{l("Keep my accent when switching themes|테마를 바꿔도 강조색 유지|Eigenen Akzent beim Wechsel behalten")}</span><input type="checkbox" checked={appearance.keepAccent} onChange={e=>change({...current(),keepAccent:e.target.checked})}/></label>
+    {override&&<p className="appearance-hint">{l("Custom accent active. Theme default restores the preset's original color.|직접 선택한 강조색을 사용 중입니다. 테마 기본색을 눌러 원래 색을 사용하세요.|Eigener Akzent aktiv. Themenstandard nutzt die Originalfarbe.")}</p>}
     <div className="appearance-subheading"><h3>{l("Accent color|강조색|Akzentfarbe")}</h3><button type="button" className="appearance-reset" disabled={!override} onClick={()=>change(setPaletteColor(current(),edit,"accent"))}>{l("Theme default|테마 기본색|Themenstandard")}</button></div>
     <div className="appearance-accents" role="group" aria-label={l("Accent colors|강조색|Akzentfarben")}>{accents.map(([label,value])=><button type="button" key={label} title={label} aria-label={label} aria-pressed={active.accent.toLowerCase()===value} onClick={()=>color("accent",value)}><span aria-hidden="true" style={{background:value,color:contrast("#ffffff",value)>contrast("#000000",value)?"#ffffff":"#000000"}}>{active.accent.toLowerCase()===value?"✓":""}</span></button>)}</div>
     <div className="appearance-color-row"><span>{l("Custom accent|직접 선택|Eigener Akzent")}</span><HexEditor label={l("Accent HEX|강조색 HEX|Akzent HEX")} value={active.accent} onChange={v=>color("accent",v)}/><input type="color" aria-label={l("Custom accent|직접 선택|Eigener Akzent")} value={active.accent} onChange={e=>color("accent",e.target.value)}/></div>
@@ -269,19 +310,20 @@ export function AppearancePanel({lang,theme,appearance,onSave}:{lang:UiLanguage;
       <p className="appearance-contrast" role="status">{contrast(active.ink,active.canvas)<4.5||contrast(active.ink,active.card)<4.5||contrast(active.muted,active.card)<4.5||contrast(active.muted,active.canvas)<4.5?l("Low text contrast. Choose a more readable text color.|글자 대비가 낮습니다. 더 읽기 쉬운 색상을 선택하세요.|Geringer Textkontrast. Wähle eine besser lesbare Farbe."):l("Canvas and card text contrast is at least 4.5:1.|배경과 카드의 텍스트 대비가 4.5:1 이상입니다.|Textkontrast auf Hintergrund und Karten mindestens 4,5:1.")}</p>
       <button type="button" className="appearance-reset" onClick={()=>{const a=current();change({...a,[edit]:{...a[edit],colors:{}}})}}>{l("Reset palette colors|색상 초기화|Palettenfarben zurücksetzen")}</button>
     </details>
-    <details className="appearance-custom" open><summary>{l("Typography & reading|글꼴 및 읽기|Typografie & Lesen")}</summary>
+    </div><div id="appearance-panel-style" role="tabpanel" aria-labelledby="appearance-tab-style" hidden={tab!=="style"}><details className="appearance-custom" open><summary>{l("Typography & reading|글꼴 및 읽기|Typografie & Lesen")}</summary>
       <div className="appearance-layout">{slider("scale","Text size|글자 크기|Textgröße",.85,1.3,.05)}{settingsSelect("uiFont")}{settingsSelect("japaneseFont")}{slider("readingScale","Japanese passage size|일본어 지문 크기|Japanische Textgröße",.85,1.6,.05)}</div>
     </details>
     <details className="appearance-custom" open><summary>{l("Layout & atmosphere|배치 및 분위기|Layout & Atmosphäre")}</summary>
       <div className="appearance-layout">{slider("radius","Corner roundness|모서리 둥글기|Eckenradius",0,2,.25)}{settingsSelect("density")}{settingsSelect("width")}{settingsSelect("elevation")}{settingsSelect("borders")}{settingsSelect("background")}</div>
     </details>
-    <section className="appearance-saved"><div className="appearance-subheading"><h3>{l("My looks|나만의 테마|Meine Looks")}</h3><small>{appearance.savedLooks.length}/{LOOK_LIMIT}</small></div>
+    </div><section id="appearance-panel-looks" role="tabpanel" aria-labelledby="appearance-tab-looks" hidden={tab!=="looks"} className="appearance-saved"><div className="appearance-subheading"><h3>{l("My looks|나만의 테마|Meine Looks")}</h3><small>{appearance.savedLooks.length}/{LOOK_LIMIT}</small></div>
       <p>{l("Save your entire light and dark style, including typography and layout. No study data is included.|라이트·다크 테마와 글꼴, 배치를 함께 저장하세요. 학습 데이터는 포함되지 않습니다.|Speichere Hell- und Dunkeldesign samt Schrift und Layout. Keine Lerndaten enthalten.")}</p>
       <div className="appearance-save-row"><input type="text" aria-label={l("Look name|테마 이름|Look-Name")} placeholder={l("e.g. Midnight study|예: 밤 공부|z. B. Nachtlernen")} maxLength={48} value={name} onChange={e=>setName(e.target.value)}/><button type="button" className="appearance-reset" disabled={!name.trim()||appearance.savedLooks.length>=LOOK_LIMIT} onClick={()=>{change(saveLook(current(),window.studyOptions.read().theme,name,crypto.randomUUID()));setName("");}}>{l("Save current look|현재 테마 저장|Aktuellen Look speichern")}</button></div>
-      <div className="appearance-saved-grid">{appearance.savedLooks.map(look=><div className="appearance-saved-card" key={look.id}>{swatch(getPalette(look.style,look.theme==="system"?edit:look.theme))}<strong>{look.name}</strong><small>{displayLabel(look.theme)}</small><div><button type="button" className="appearance-reset" onClick={()=>{setCollection("all");void onSave({theme:look.theme,appearance:applyLook(current(),look)})}}>{l("Apply|적용|Anwenden")}</button><button type="button" className="appearance-reset" onClick={()=>setRemoveId(removeId===look.id?null:look.id)}>{l("Remove|삭제|Entfernen")}</button></div>{removeId===look.id&&<div role="group" className="appearance-confirm"><button type="button" className="appearance-reset" onClick={()=>{const a=current();change({...a,savedLooks:a.savedLooks.filter(x=>x.id!==look.id)});setRemoveId(null)}}>{l("Confirm remove|삭제 확인|Entfernen bestätigen")}</button><button type="button" className="appearance-reset" onClick={()=>setRemoveId(null)}>{l("Cancel|취소|Abbrechen")}</button></div>}</div>)}</div>
+      <div className="appearance-saved-grid">{appearance.savedLooks.map(look=><div className="appearance-saved-card" key={look.id}>{swatch(getPalette(look.style,look.theme==="system"?edit:look.theme))}<strong>{look.name}</strong><small>{displayLabel(look.theme)} · {presets[look.theme==="dark"?"dark":look.theme==="light"?"light":edit].find(p=>p.id===look.style[look.theme==="dark"?"dark":look.theme==="light"?"light":edit].preset)?.name}</small><div><button type="button" className="appearance-reset" onClick={()=>activateLook(look)}>{l("Apply|적용|Anwenden")}</button><button type="button" className="appearance-reset" onClick={()=>{setRename({id:look.id,name:look.name});setUpdateId(null);setRemoveId(null)}}>{l("Rename|이름 변경|Umbenennen")}</button><button type="button" className="appearance-reset" onClick={()=>{setUpdateId(look.id);setRename(null);setRemoveId(null)}}>{l("Update from current|현재 설정으로 갱신|Mit aktuellem Design aktualisieren")}</button><button type="button" className="appearance-reset" onClick={()=>setRemoveId(removeId===look.id?null:look.id)}>{l("Remove|삭제|Entfernen")}</button></div>{rename?.id===look.id&&<div className="appearance-confirm"><input aria-label={l("New look name|새 테마 이름|Neuer Look-Name")} maxLength={48} value={rename.name} onChange={e=>setRename({...rename,name:e.target.value})}/><button type="button" className="appearance-reset" disabled={!rename.name.trim()} onClick={()=>{change(renameLook(current(),look.id,rename.name));setRename(null)}}>{l("Save name|이름 저장|Name speichern")}</button><button type="button" className="appearance-reset" onClick={()=>setRename(null)}>{l("Cancel|취소|Abbrechen")}</button></div>}{updateId===look.id&&<div className="appearance-confirm"><p>{l("Replace this look with the current appearance?|이 테마를 현재 설정으로 교체할까요?|Diesen Look mit dem aktuellen Design ersetzen?")}</p><button type="button" className="appearance-reset" onClick={()=>{change(updateLook(current(),look.id,window.studyOptions.read().theme));setUpdateId(null)}}>{l("Confirm update|갱신 확인|Aktualisierung bestätigen")}</button><button type="button" className="appearance-reset" onClick={()=>setUpdateId(null)}>{l("Cancel|취소|Abbrechen")}</button></div>}{removeId===look.id&&<div role="group" className="appearance-confirm"><button type="button" className="appearance-reset" onClick={()=>{const a=current();change({...a,savedLooks:a.savedLooks.filter(x=>x.id!==look.id)});setRemoveId(null)}}>{l("Confirm remove|삭제 확인|Entfernen bestätigen")}</button><button type="button" className="appearance-reset" onClick={()=>setRemoveId(null)}>{l("Cancel|취소|Abbrechen")}</button></div>}</div>)}</div>
       <div className="appearance-transfer"><button type="button" className="appearance-reset" onClick={exportCurrent}>{l("Export theme|테마 내보내기|Thema exportieren")}</button><button type="button" className="appearance-reset" onClick={()=>fileInput.current?.click()}>{l("Import theme|테마 가져오기|Thema importieren")}</button><input ref={fileInput} type="file" accept=".json,application/json" hidden onChange={e=>void importCurrent(e.target.files?.[0])}/></div>
-      {notice&&<p role="status">{notice}</p>}
     </section>
+    </div></div>
+    {notice&&<p role="status" className="appearance-notice">{notice}</p>}
   </section>;
 }
 function textureFor(background:AppearanceStyle["background"],accent:string){switch(background){

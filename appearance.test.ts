@@ -1,6 +1,6 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import {applyAppearance,getPalette,normalizeAppearance,presets,resolvedMode,selectPreset,setPaletteColor,accents,contrast,saveLook,applyLook,serializeLook,parseLook,LOOK_LIMIT} from "./Appearance";
+import {applyAppearance,getPalette,normalizeAppearance,presets,resolvedMode,selectPreset,setPaletteColor,accents,contrast,saveLook,applyLook,serializeLook,parseLook,LOOK_LIMIT,toggleFavorite,renameLook,updateLook,textForSurfaces,withStyle} from "./Appearance";
 
 test("all preset IDs remain selectable with independent light and dark accents",()=>{
   let a=normalizeAppearance(null);
@@ -82,4 +82,27 @@ test("save, switch, and restore a full look without losing other looks; bounded 
  assert.throws(()=>parseLook('{"format":"other"}'));assert.throws(()=>parseLook(" ".repeat(64001)));
  for(let i=0;i<20;i++)a=saveLook(a,"system","Look "+i,"id-"+i);
  assert.equal(a.savedLooks.length,LOOK_LIMIT);assert.deepEqual(normalizeAppearance(JSON.parse(JSON.stringify(a))),a);
+});
+
+test("favorites are bounded to known mode IDs and independent of saved style",()=>{
+ let a=normalizeAppearance({favorites:{light:["kyoto","kyoto","amoled","invalid"],dark:["neon-black"]},keepAccent:false});
+ assert.deepEqual(a.favorites,{light:["kyoto"],dark:["neon-black"]});assert.equal(a.keepAccent,false);
+ a=toggleFavorite(a,"dark","royal-black");assert.deepEqual(a.favorites.dark,["neon-black","royal-black"]);
+ a=toggleFavorite(a,"light","kyoto");assert.deepEqual(a.favorites.light,[]);
+ a=setPaletteColor(a,"dark","accent","#f97316");a=selectPreset(a,"dark","royal-black");
+ assert.equal(a.dark.colors.accent,undefined);assert.equal(getPalette(a,"dark").accent,"#b5a2ff");
+ const restored=withStyle(a,null);assert.deepEqual(restored.favorites,a.favorites);assert.equal(restored.keepAccent,false);
+});
+test("rename and update preserve look identity, library and discovery preferences",()=>{
+ let a=saveLook(normalizeAppearance(null),"light","Reader","reader-id");
+ a=toggleFavorite(a,"dark","neon-black");a=renameLook(a,"reader-id","Late night");
+ a=updateLook({...a,width:"wide"},"reader-id","dark");
+ const l=a.savedLooks[0];assert.equal(l.id,"reader-id");assert.equal(l.name,"Late night");assert.equal(l.theme,"dark");assert.equal(l.style.width,"wide");
+ const b=applyLook(a,l);assert.deepEqual(b.favorites.dark,["neon-black"]);assert.equal(b.savedLooks.length,1);
+});
+test("contrast adjustment succeeds only when a text color can reach all requested surfaces",()=>{
+ const repaired=textForSurfaces("#bbbbbb",["#ffffff","#f5f5f5","#eeeeee"]);
+ assert.ok(repaired);for(const bg of ["#ffffff","#f5f5f5","#eeeeee"])assert.ok(contrast(repaired,bg)>=4.5);
+ assert.equal(textForSurfaces("#222222",["#ffffff","#eeeeee"]),"#222222");
+ assert.equal(textForSurfaces("#777777",["#000000","#777777","#ffffff"]),null);
 });
