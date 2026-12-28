@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import {shortcutForPath} from "../../studyShortcuts";
 import {
   AlertCircle,
   BookOpen,
@@ -191,8 +192,20 @@ export const KotobaWorkspace = ({
   const remembered = useRef(new Map<string, React.ReactNode>());
   const studyOrigin = useRef(path);
   if (!activeStudy) studyOrigin.current = path;
-  if (!ready)
-    return <progress className="route-progress" aria-label="Loading" />;
+  if (!ready) {
+    const lang=document.documentElement.lang;
+    const localized=(s:string)=>s.split("|")[lang==="ko"?1:lang==="de"?2:0]||s.split("|")[0];
+    const title=shortcutForPath(path)?.title??"Vocabulary & kanji|어휘와 한자|Wortschatz & Kanji";
+    return <main className="jp-page r142-word-loading" aria-busy="true">
+      <h1>{localized(title)}</h1>
+      <div className="r142-loading-card">
+        <progress className="route-progress" aria-hidden="true"/>
+        <span className="r142-loading-spinner" aria-hidden="true"/>
+        <p role="status">{localized("Loading learning material…|학습 자료 불러오는 중…|Lernmaterial wird geladen…")}</p>
+        <div className="r142-loading-lines" aria-hidden="true"><i/><i/><i/></div>
+      </div>
+    </main>;
+  }
   if (loadError) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#F9F8F6] p-6 dark:bg-[#111318]">

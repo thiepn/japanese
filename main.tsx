@@ -15,6 +15,7 @@ import "./study.css";
 import "./product.css";
 import "./appearance.css";
 import "./ui-consistency.css";
+import "./route-loading.css";
 import { flushSync } from "react-dom";
 import React from "react";
 import { createRoot } from "react-dom/client";
@@ -45,7 +46,33 @@ const root = createRoot(document.getElementById("root")!);
 document.documentElement.dataset.unified = "true";
 window.addEventListener("vite:preloadError", (e) => reportStudyError((e as Event & {payload?:unknown}).payload ?? "Error loading dynamically imported module"));
 window.addEventListener("storageError", (e) => reportStudyError((e as CustomEvent).detail));
+type WarmKey="k"|"b"|"t";
+const warmPromises=new Map<WarmKey,Promise<unknown>>();
+function loadModule(key:WarmKey){
+  const old=warmPromises.get(key);
+  if(old)return old;
+  const load=key==="k"?Promise.all([import("./k/src/module"),import("./k/src/Workspace")]):key==="b"?Promise.all([import("./b/src/convergence/createBunshoModule"),import("./b/src/Workspace")]):import("./t/src/Workspace");
+  const task=load.catch(error=>{warmPromises.delete(key);throw error});
+  warmPromises.set(key,task);return task;
+}
+const domainKey=(url:string):WarmKey|undefined=>{
+  const domain=new URL(url,location.href).searchParams.get("module");
+  return domain==="kotoba"?"k":domain==="bunshou"||domain==="bunsho"?"b":domain==="foundations"?"t":undefined;
+};
+let pendingWordContent:Promise<unknown>|undefined;
+function prepareRequiredWordContent(){
+  if(pendingWordContent)return pendingWordContent;
+  contentService.configure({baseUrl:"/",manageCaches:false});
+  // This is the one required core for a requested Kotoba destination, not an
+  // optional pack. The provider shares its requests and remains responsible
+  // for displaying a real loading error if the content cannot be opened.
+  const task=contentService.prepareStudyCore().finally(()=>{if(pendingWordContent===task)pendingWordContent=undefined});
+  pendingWordContent=task;
+  return task;
+}
 async function boot() {
+  const initialModule=domainKey(location.href);
+  if(initialModule){void loadModule(initialModule).catch(()=>{});if(initialModule==="k")void prepareRequiredWordContent().catch(()=>{});}
   const store = await connect(),
     d = await db;
   // Decorate a facade. Assigning methods on a persistence proxy would
@@ -341,13 +368,26 @@ async function boot() {
     audioPort: ta,
   };
   history.scrollRestoration = "manual";
+  let pendingPath:string|undefined;
   const progress = document.createElement("progress");
   progress.className = "route-progress";
   progress.hidden = true;
   progress.setAttribute("aria-label", "Loading");
   document.body.append(progress);
+  const loadingStatus=document.createElement("div");
+  loadingStatus.className="r142-route-status";
+  loadingStatus.setAttribute("role","status");
+  loadingStatus.setAttribute("aria-live","polite");
+  loadingStatus.hidden=true;
+  document.body.append(loadingStatus);
+  let statusTimer:ReturnType<typeof setTimeout>|undefined;
+  function clearRouteStatus(){
+    clearTimeout(statusTimer);
+    loadingStatus.hidden=true;loadingStatus.textContent="";
+    document.getElementById("learning-content")?.removeAttribute("aria-busy");
+  }
   window.addEventListener("storageError", () => {
-    progress.hidden = true;
+    progress.hidden = true;clearRouteStatus();
   });
   window.addEventListener("preferences", () => {
     if (active === "home") void activate().catch(failure);
@@ -455,7 +495,7 @@ async function boot() {
     const next = new URL(url, location.href);
     if (next.origin !== location.origin) return;
     if (next.href === location.href) {
-      if(scenes.get(activeSlot)?.path!==routePath())void activate(true).catch(failure);
+      if(pendingPath!==routePath()&&scenes.get(activeSlot)?.path!==routePath())void activate(true).catch(failure);
       return;
     }
     history.replaceState({ ...history.state, studyScroll: scrollY }, "");
@@ -466,33 +506,16 @@ async function boot() {
     void activate(true).catch(failure);
   }
   window.japaneseNavigate = navigate;
-  type WarmKey="k"|"b"|"t";
-  const warmPromises=new Map<WarmKey,Promise<unknown>>();
-  function loadModule(key:WarmKey){
-    const old=warmPromises.get(key);
-    if(old)return old;
-    const load=key==="k"?Promise.all([import("./k/src/module"),import("./k/src/Workspace")]):key==="b"?Promise.all([import("./b/src/convergence/createBunshoModule"),import("./b/src/Workspace")]):import("./t/src/Workspace");
-    const task=load.catch(error=>{warmPromises.delete(key);throw error});
-    warmPromises.set(key,task);return task;
-  }
-  const domainKey=(url:string):WarmKey|undefined=>{
-    const domain=new URL(url,location.href).searchParams.get("module");
-    return domain==="kotoba"?"k":domain==="bunshou"||domain==="bunsho"?"b":domain==="foundations"?"t":undefined;
-  };
   function canWarm(){
     const conn=(navigator as Navigator & {connection?:{saveData?:boolean;effectiveType?:string;type?:string}}).connection;
     return document.visibilityState==="visible"&&navigator.onLine&&!conn?.saveData&&!["slow-2g","2g","3g"].includes(conn?.effectiveType??"")&&conn?.type!=="cellular";
   }
-  let warmingContent:Promise<unknown>|undefined;
   function warmRoute(url:string){
     if(!canWarm())return;
     const key=domainKey(url);if(!key)return;
     void loadModule(key).catch(()=>{});
     // A recommended or explicitly targeted Kotoba route prepares required static content.
-    if(key==="k"&&!warmingContent){
-      contentService.configure({baseUrl:"/",manageCaches:false});
-      warmingContent=contentService.prepareStudyCore().catch(()=>{warmingContent=undefined});
-    }
+    if(key==="k")void prepareRequiredWordContent().catch(()=>{});
   }
   window.japaneseWarmRoute=warmRoute;
   function warmLink(event:Event){
@@ -555,7 +578,7 @@ async function boot() {
   window.addEventListener(
     "popstate",
     (e) => {
-      if (scenes.get(activeSlot)?.path === routePath()) return;
+      if (!pendingPath && scenes.get(activeSlot)?.path === routePath()) return;
       e.stopImmediatePropagation();
       const state = e.state, expected=routePath();
       void activate().then(()=>{
@@ -573,7 +596,16 @@ async function boot() {
     | undefined;
   async function activate(explicitNavigation=false) {
     const token = ++serial;
+    pendingPath=routePath();
+    clearRouteStatus();
     progress.hidden = false;
+    document.getElementById("learning-content")?.setAttribute("aria-busy","true");
+    statusTimer=setTimeout(()=>{
+      if(token!==serial)return;
+      loadingStatus.textContent=lang==="ko"?"학습 활동 여는 중…":lang==="de"?"Lernaktivität wird geöffnet…":"Opening activity…";
+      loadingStatus.hidden=false;
+    },180);
+    try {
     progress.setAttribute("aria-label",lang==="ko"?"불러오는 중":lang==="de"?"Wird geladen":"Loading");
     const restoreTop = scenes.get(activeSlot)?.path === routePath() ? scrollY : typeof history.state?.studyScroll === "number" ? history.state.studyScroll : undefined;
     const restore = () => {
@@ -612,6 +644,7 @@ async function boot() {
     if (old) old.top = scrollY;
     advanceAudioGeneration();
     audio.stop();
+    if(key==="k")void prepareRequiredWordContent().catch(()=>{});
     const warm=key==="home"?null:loadModule(key);
     await Promise.all([store.flush(), warm]);
     if (token !== serial) return;
@@ -844,6 +877,7 @@ async function boot() {
         main.focus({ preventScroll: true });
       }
     }
+    } finally {if(token===serial){pendingPath=undefined;progress.hidden=true;clearRouteStatus();}}
   }
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (theme === "system") applyAppearance(appearance, resolvedMode(theme)); });
   await activate();
