@@ -1,7 +1,7 @@
 import {AnswerComparison,FeedbackNote} from '../../../LessonFeedback';
 import {getClozeFeedbackR96} from '../data/clozeFeedbackR96';
 import {useDisclosure,AssistanceNotice} from '../../../disclosure';
-import {LessonMeter,ReturnToPlan} from "../../../Learning"
+import {LessonMeter,ReturnToPlan,SessionAnchor} from "../../../Learning"
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   BookOpen,
@@ -1658,21 +1658,8 @@ export const StudyView: React.FC<StudyViewProps> = ({
         <div className="flex flex-wrap items-center gap-2 font-mono-tabular">
           {currentSentence ? (
             <>
-              <span className="font-semibold text-stone-900 dark:text-slate-100">
-                {t3(
-                  lang,
-                  `Card ${currentIndex + 1} / ${totalCardsInQueue}`,
-                  `카드 ${currentIndex + 1} / ${totalCardsInQueue}`,
-                  `Karte ${currentIndex + 1} / ${totalCardsInQueue}`
-                )}
-              </span>
-              <span aria-hidden="true">·</span>
-              <span>
-                {t3(lang, `${remainingCards} left`, `${remainingCards}개 남음`, `noch ${remainingCards}`)}
-              </span>
               {currentUnit && (
                 <>
-                  <span aria-hidden="true">·</span>
                   <span className="font-sans font-medium text-stone-700 dark:text-slate-300">
                     {t3(
                       lang,
@@ -1738,7 +1725,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
         <div className="mt-4">
           {/* THE KYOTO WASHI FLASHCARD */}
           <div
-            data-testid="flashcard-surface"
+            data-testid="flashcard-surface" data-revealed={hasRevealedOnce}
             onTouchStart={handleTouchStart}
             onTouchMove={handleTouchMove}
             onTouchCancel={handleTouchCancel}
@@ -1748,12 +1735,12 @@ export const StudyView: React.FC<StudyViewProps> = ({
             <WagaraPattern
               pattern="asanoha"
               opacity={0.032}
-              className="text-stone-900 dark:text-slate-200"
+              className="r138-flashcard-motif text-stone-900 dark:text-slate-200"
             />
-            <ShojiCornerFrames />
+            <ShojiCornerFrames className="r138-flashcard-motif" />
 
             {/* Card Top Utility Row */}
-            <div className="relative z-10 flex items-center justify-between gap-4">
+            <div className="r138-card-toolbar relative z-10 flex items-center justify-between gap-4">
               <div className="text-xs text-stone-500 dark:text-slate-400 font-mono-tabular flex items-center gap-2">
                 <HankoSeal
                   text={cardFace === 'front' ? '表' : '解'}
@@ -1782,7 +1769,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
                 )}
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="r138-card-utilities flex items-center gap-2">
                 {cardFace === 'front' &&
                   appState.settings.furiganaMode === 'reveal_on_demand' && (
                     <button
@@ -1906,6 +1893,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
               {cardFace === 'back' ? (
                 /* BACK SIDE: Strict Single-Language Translation + Optional Comparison + Word & Particle Chips */
                 <div className="w-full max-w-2xl flex flex-col items-center">
+                  <SessionAnchor stageKey={currentIndex}/>
                   {(() => {
                     const trLang = appState.settings.translationLanguage;
                     if (trLang === 'hidden') {
@@ -1985,157 +1973,6 @@ export const StudyView: React.FC<StudyViewProps> = ({
                     />
                   </div>
 
-                  {/* Direct Card-Back Color-Coded Word & Particle Breakdown Chips */}
-                  {showBreakdownDrawer && sentenceBreakdown && (
-                    <div
-                      data-testid="card-breakdown-drawer"
-                      className="mt-6 pt-5 border-t border-[#E6DEC8] dark:border-slate-800/90 w-full text-left"
-                    >
-                      <div className="flex items-center justify-between gap-2 mb-2.5">
-                        <span className="text-[11px] font-semibold uppercase tracking-wider text-stone-500 dark:text-slate-400">
-                          {t3(
-                            lang,
-                            '言霊分解 · Word & Particle Structure (Click any chip to inspect)',
-                            '言霊分解 · 단어 및 조사 구조 (칩을 눌러 상세 확인)',
-                            '言霊分解 · Wort- & Partikelstruktur (Element zum Prüfen anklicken)'
-                          )}
-                        </span>
-                        <span className="text-[11px] text-[#C83E2B] dark:text-rose-400 font-semibold">
-                          {t3(lang, '朱色 Vermilion = Particle', '朱色 주홍색 = 조사', '朱色 Zinnoberrot = Partikel')}
-                        </span>
-                      </div>
-
-                      <div className="flex flex-wrap gap-2">
-                        {sentenceBreakdown.tokens.map((tok, i) => (
-                          <button
-                            key={`${tok.surface}-${i}`}
-                            type="button"
-                            onClick={() =>
-                              setInspectorData(
-                                inspectTokenOrCharacter(
-                                  tok.surface,
-                                  tok.reading,
-                                  currentSentence.id
-                                )
-                              )
-                            }
-                            className={`text-left px-3 py-1.5 rounded-xl border transition-colors cursor-pointer ${
-                              tok.kind === 'particle'
-                                ? 'bg-rose-50/90 dark:bg-rose-950/50 border-[#C83E2B]/50 dark:border-rose-800/80 hover:border-[#C83E2B]'
-                                : 'bg-[#F6F1E6] dark:bg-slate-900 border-[#DFD6C7] dark:border-slate-800 hover:border-stone-400'
-                            }`}
-                          >
-                            <div className="flex items-baseline gap-1.5">
-                              <span
-                                lang="ja"
-                                className={`font-jp-serif text-sm font-bold ${
-                                  tok.kind === 'particle'
-                                    ? 'text-[#C83E2B] dark:text-rose-300'
-                                    : 'text-stone-900 dark:text-white'
-                                }`}
-                              >
-                                {tok.surface}
-                              </span>
-                              {tok.reading && (
-                                <span className="font-jp text-xs text-stone-500 dark:text-slate-400">
-                                  ({tok.reading})
-                                </span>
-                              )}
-                            </div>
-                            {tok.note && (
-                              <div className="mt-0.5 text-[11px] text-stone-600 dark:text-slate-400">
-                                {tok.note}
-                              </div>
-                            )}
-                          </button>
-                        ))}
-                      </div>
-
-                      {/* 1-Line Grammar Pattern Formula, Register & Language Structural Bridge */}
-                      <div className="mt-3 pt-2.5 border-t border-[#E6DEC8] dark:border-slate-800/70 space-y-2.5 text-xs text-stone-600 dark:text-slate-400">
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                            <span className="font-semibold text-stone-800 dark:text-slate-200">
-                              {t3(lang, 'Pattern:', '문형:', 'Muster:')}
-                            </span>
-                            <span className="font-jp">
-                              {currentGrammarNote
-                                ? currentGrammarNote.patternFormula
-                                : currentSentence.grammarTags.map((g) => localizeGrammarTag(g, lang)).join(' · ')}
-                            </span>
-                            {currentSentence.register && (
-                              <>
-                                <span aria-hidden="true">·</span>
-                                <span className="font-medium text-stone-700 dark:text-slate-300">
-                                  {t3(
-                                    lang,
-                                    `Register: ${localizeRegister(currentSentence.register, lang)}`,
-                                    `문체: ${localizeRegister(currentSentence.register, lang)}`,
-                                    `Register: ${localizeRegister(currentSentence.register, lang)}`
-                                  )}
-                                </span>
-                              </>
-                            )}
-                            {currentSentence.isAnchor && (
-                              <>
-                                <span aria-hidden="true">·</span>
-                                <span className="font-semibold text-[#C83E2B] dark:text-rose-400">
-                                  {t3(lang, 'Anchor Sentence', '핵심 대표 문장', 'Ankersatz')}
-                                </span>
-                              </>
-                            )}
-                          </div>
-                          <div className="flex items-center gap-3">
-                            {currentLanguageBridge && (
-                              <button
-                                type="button"
-                                onClick={() => setShowBridgeInLab((v) => !v)}
-                                className="font-semibold text-indigo-700 dark:text-indigo-400 hover:underline cursor-pointer"
-                              >
-                                {showBridgeInLab
-                                  ? t3(lang, `Hide ${bridgeName}`, `${bridgeName} 숨기기`, `${bridgeName} ausblenden`)
-                                  : bridgeName}
-                              </button>
-                            )}
-                            {currentUnit && onOpenUnitGrammar && (
-                              <button
-                                type="button"
-                                onClick={() => onOpenUnitGrammar(currentUnit.id)}
-                                className="font-semibold text-[#C83E2B] dark:text-rose-400 hover:underline cursor-pointer"
-                              >
-                                {t3(lang, 'Open Grammar Guide →', '문법 가이드 열기 →', 'Grammatikleitfaden öffnen →')}
-                              </button>
-                            )}
-                          </div>
-                        </div>
-
-                        {showBridgeInLab && currentLanguageBridge && (
-                          <div className="p-2.5 rounded-xl bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-200/80 dark:border-indigo-900/60 text-xs text-stone-700 dark:text-slate-200">
-                            <span
-                              lang={lang}
-                              className="font-semibold text-indigo-800 dark:text-indigo-300 mr-1.5"
-                            >
-                              {bridgeName} ·
-                            </span>
-                            <span lang={lang}>{currentLanguageBridge}</span>
-                          </div>
-                        )}
-
-                        <div className="pt-2">
-                          <SentenceLabPanel
-                            sentence={currentSentence}
-                            showFurigana={shouldShowFurigana}
-                            uiLanguage={lang}
-                            defaultKoreanOpen={showBridgeInLab}
-                            onInspectToken={(text, reading) =>
-                              setInspectorData(inspectTokenOrCharacter(text, reading))
-                            }
-                            onOpenUnitGrammar={onOpenUnitGrammar}
-                          />
-                        </div>
-                      </div>
-                    </div>
-                  )}
                 </div>
               ) : practiceFormat === 'listening_first' ? (
                 /* FRONT SIDE — LISTENING FIRST DICTATION MODE */
@@ -3282,33 +3119,14 @@ export const StudyView: React.FC<StudyViewProps> = ({
                   <span>
                     {t3(
                       lang,
-                      'Stamp your Hanko evaluation below (1–4)',
-                      '아래 도장 평가 버튼(1–4)으로 기억 정도를 기록하세요',
-                      'Wähle unten deine Hanko-Bewertung (1–4)'
+                      'Rate your recall (1–4)',
+                      '기억 난이도를 평가하세요 (1–4)',
+                      'Bewerte deinen Abruf (1–4)'
                     )}
                   </span>
                 )}
               </div>
 
-              {hasRevealedOnce && (
-                <button
-                  type="button"
-                  onClick={() => setShowBreakdownDrawer((v) => !v)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold text-stone-700 dark:text-stone-200 bg-[#EFE9DC] dark:bg-stone-800 hover:bg-[#E5DEC9] dark:hover:bg-stone-700 rounded-lg transition-colors cursor-pointer"
-                >
-                  <Sparkles className="w-3.5 h-3.5 text-[#C83E2B] dark:text-rose-400" />
-                  <span>
-                    {showBreakdownDrawer
-                      ? t3(lang, 'Hide Word & Particle Chips (B)', '단어·조사 분해 숨기기 (B)', 'Wort- & Partikelbausteine ausblenden (B)')
-                      : t3(lang, 'Show Word & Particle Chips (B)', '단어·조사 분해 보기 (B)', 'Wort- & Partikelbausteine zeigen (B)')}
-                  </span>
-                  {showBreakdownDrawer ? (
-                    <ChevronUp className="w-3.5 h-3.5" />
-                  ) : (
-                    <ChevronDown className="w-3.5 h-3.5" />
-                  )}
-                </button>
-              )}
             </div>
           </div>
 
@@ -3321,7 +3139,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
                 type="button"
                 onClick={handleRevealAnswer}
                 disabled={productionReview&&practiceFormat==='dictation'&&!listeningInputReady&&Boolean(typedInput.trim())}
-                className="w-full py-4 px-6 bg-stone-900 hover:bg-stone-800 dark:bg-[#C83E2B] dark:hover:bg-[#B03221] text-white font-semibold text-base rounded-xl shadow-xs transition-colors cursor-pointer"
+                className="r138-reveal w-full py-4 px-6 bg-stone-900 hover:bg-stone-800 dark:bg-[#C83E2B] dark:hover:bg-[#B03221] text-white font-semibold text-base rounded-xl shadow-xs transition-colors cursor-pointer"
               >
                 {practiceFormat === 'typed_recall' || practiceFormat === 'dictation'
                   ? t3(
@@ -3361,9 +3179,10 @@ export const StudyView: React.FC<StudyViewProps> = ({
                 </button>
               </div>
             ) : (
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div className="r138-ratings grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <button
                   type="button"
+                  data-review-rating="again"
                   onClick={() => handleGrade('again')}
                   className="py-3 px-4 bg-[#FCFBF7] dark:bg-slate-900 border border-[#DFD6C7] dark:border-slate-800 hover:border-[#C83E2B] dark:hover:border-rose-500 rounded-xl transition-colors cursor-pointer flex flex-col items-center gap-1"
                 >
@@ -3386,6 +3205,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
                 <button
                   type="button"
                   disabled={failedProduction||aid.seen}
+                  data-review-rating="hard"
                   onClick={() => handleGrade('hard')}
                   className="py-3 px-4 bg-[#FCFBF7] dark:bg-slate-900 border border-[#DFD6C7] dark:border-slate-800 hover:border-amber-600 dark:hover:border-amber-500 rounded-xl transition-colors cursor-pointer flex flex-col items-center gap-1"
                 >
@@ -3408,6 +3228,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
                 <button
                   type="button"
                   disabled={failedProduction||aid.seen}
+                  data-review-rating="good"
                   onClick={() => handleGrade('good')}
                   className="py-3 px-4 bg-[#FCFBF7] dark:bg-slate-900 border border-[#DFD6C7] dark:border-slate-800 hover:border-emerald-600 dark:hover:border-emerald-500 rounded-xl transition-colors cursor-pointer flex flex-col items-center gap-1"
                 >
@@ -3430,6 +3251,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
                 <button
                   type="button"
                   disabled={failedProduction||aid.seen}
+                  data-review-rating="easy"
                   onClick={() => handleGrade('easy')}
                   className="py-3 px-4 bg-[#FCFBF7] dark:bg-slate-900 border border-[#DFD6C7] dark:border-slate-800 hover:border-sky-600 dark:hover:border-sky-500 rounded-xl transition-colors cursor-pointer flex flex-col items-center gap-1"
                 >
@@ -3450,6 +3272,180 @@ export const StudyView: React.FC<StudyViewProps> = ({
                 </button>
               </div>
             )}
+
+            {hasRevealedOnce&&cardFace==='back'&&<section className="r138-breakdown r138-feedback">
+              {hasRevealedOnce && (
+                <button
+                  type="button"
+                  onClick={() => setShowBreakdownDrawer((v) => !v)}
+                  aria-expanded={showBreakdownDrawer} aria-controls="r138-sentence-breakdown"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold text-stone-700 dark:text-stone-200 bg-[#EFE9DC] dark:bg-stone-800 hover:bg-[#E5DEC9] dark:hover:bg-stone-700 rounded-lg transition-colors cursor-pointer"
+                >
+                  <Sparkles className="w-3.5 h-3.5 text-[#C83E2B] dark:text-rose-400" />
+                  <span>
+                    {showBreakdownDrawer
+                      ? t3(lang, 'Hide Word & Particle Chips (B)', '단어·조사 분해 숨기기 (B)', 'Wort- & Partikelbausteine ausblenden (B)')
+                      : t3(lang, 'Show Word & Particle Chips (B)', '단어·조사 분해 보기 (B)', 'Wort- & Partikelbausteine zeigen (B)')}
+                  </span>
+                  {showBreakdownDrawer ? (
+                    <ChevronUp className="w-3.5 h-3.5" />
+                  ) : (
+                    <ChevronDown className="w-3.5 h-3.5" />
+                  )}
+                </button>
+              )}
+                  {/* Direct Card-Back Color-Coded Word & Particle Breakdown Chips */}
+                  {showBreakdownDrawer && sentenceBreakdown && (
+                    <div
+                      id="r138-sentence-breakdown" data-testid="card-breakdown-drawer"
+                      className="mt-6 pt-5 border-t border-[#E6DEC8] dark:border-slate-800/90 w-full text-left"
+                    >
+                      <div className="flex items-center justify-between gap-2 mb-2.5">
+                        <span className="text-[11px] font-semibold uppercase tracking-wider text-stone-500 dark:text-slate-400">
+                          {t3(
+                            lang,
+                            '言霊分解 · Word & Particle Structure (Click any chip to inspect)',
+                            '言霊分解 · 단어 및 조사 구조 (칩을 눌러 상세 확인)',
+                            '言霊分解 · Wort- & Partikelstruktur (Element zum Prüfen anklicken)'
+                          )}
+                        </span>
+                        <span className="text-[11px] text-[#C83E2B] dark:text-rose-400 font-semibold">
+                          {t3(lang, '朱色 Vermilion = Particle', '朱色 주홍색 = 조사', '朱色 Zinnoberrot = Partikel')}
+                        </span>
+                      </div>
+
+                      <div className="flex flex-wrap gap-2">
+                        {sentenceBreakdown.tokens.map((tok, i) => (
+                          <button
+                            key={`${tok.surface}-${i}`}
+                            type="button"
+                            onClick={() =>
+                              setInspectorData(
+                                inspectTokenOrCharacter(
+                                  tok.surface,
+                                  tok.reading,
+                                  currentSentence.id
+                                )
+                              )
+                            }
+                            className={`text-left px-3 py-1.5 rounded-xl border transition-colors cursor-pointer ${
+                              tok.kind === 'particle'
+                                ? 'bg-rose-50/90 dark:bg-rose-950/50 border-[#C83E2B]/50 dark:border-rose-800/80 hover:border-[#C83E2B]'
+                                : 'bg-[#F6F1E6] dark:bg-slate-900 border-[#DFD6C7] dark:border-slate-800 hover:border-stone-400'
+                            }`}
+                          >
+                            <div className="flex items-baseline gap-1.5">
+                              <span
+                                lang="ja"
+                                className={`font-jp-serif text-sm font-bold ${
+                                  tok.kind === 'particle'
+                                    ? 'text-[#C83E2B] dark:text-rose-300'
+                                    : 'text-stone-900 dark:text-white'
+                                }`}
+                              >
+                                {tok.surface}
+                              </span>
+                              {tok.reading && (
+                                <span className="font-jp text-xs text-stone-500 dark:text-slate-400">
+                                  ({tok.reading})
+                                </span>
+                              )}
+                            </div>
+                            {tok.note && (
+                              <div className="mt-0.5 text-[11px] text-stone-600 dark:text-slate-400">
+                                {tok.note}
+                              </div>
+                            )}
+                          </button>
+                        ))}
+                      </div>
+
+                      {/* 1-Line Grammar Pattern Formula, Register & Language Structural Bridge */}
+                      <div className="mt-3 pt-2.5 border-t border-[#E6DEC8] dark:border-slate-800/70 space-y-2.5 text-xs text-stone-600 dark:text-slate-400">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                            <span className="font-semibold text-stone-800 dark:text-slate-200">
+                              {t3(lang, 'Pattern:', '문형:', 'Muster:')}
+                            </span>
+                            <span className="font-jp">
+                              {currentGrammarNote
+                                ? currentGrammarNote.patternFormula
+                                : currentSentence.grammarTags.map((g) => localizeGrammarTag(g, lang)).join(' · ')}
+                            </span>
+                            {currentSentence.register && (
+                              <>
+                                <span aria-hidden="true">·</span>
+                                <span className="font-medium text-stone-700 dark:text-slate-300">
+                                  {t3(
+                                    lang,
+                                    `Register: ${localizeRegister(currentSentence.register, lang)}`,
+                                    `문체: ${localizeRegister(currentSentence.register, lang)}`,
+                                    `Register: ${localizeRegister(currentSentence.register, lang)}`
+                                  )}
+                                </span>
+                              </>
+                            )}
+                            {currentSentence.isAnchor && (
+                              <>
+                                <span aria-hidden="true">·</span>
+                                <span className="font-semibold text-[#C83E2B] dark:text-rose-400">
+                                  {t3(lang, 'Anchor Sentence', '핵심 대표 문장', 'Ankersatz')}
+                                </span>
+                              </>
+                            )}
+                          </div>
+                          <div className="flex items-center gap-3">
+                            {currentLanguageBridge && (
+                              <button
+                                type="button"
+                                onClick={() => setShowBridgeInLab((v) => !v)}
+                                className="font-semibold text-indigo-700 dark:text-indigo-400 hover:underline cursor-pointer"
+                              >
+                                {showBridgeInLab
+                                  ? t3(lang, `Hide ${bridgeName}`, `${bridgeName} 숨기기`, `${bridgeName} ausblenden`)
+                                  : bridgeName}
+                              </button>
+                            )}
+                            {currentUnit && onOpenUnitGrammar && (
+                              <button
+                                type="button"
+                                onClick={() => onOpenUnitGrammar(currentUnit.id)}
+                                className="font-semibold text-[#C83E2B] dark:text-rose-400 hover:underline cursor-pointer"
+                              >
+                                {t3(lang, 'Open Grammar Guide →', '문법 가이드 열기 →', 'Grammatikleitfaden öffnen →')}
+                              </button>
+                            )}
+                          </div>
+                        </div>
+
+                        {showBridgeInLab && currentLanguageBridge && (
+                          <div className="p-2.5 rounded-xl bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-200/80 dark:border-indigo-900/60 text-xs text-stone-700 dark:text-slate-200">
+                            <span
+                              lang={lang}
+                              className="font-semibold text-indigo-800 dark:text-indigo-300 mr-1.5"
+                            >
+                              {bridgeName} ·
+                            </span>
+                            <span lang={lang}>{currentLanguageBridge}</span>
+                          </div>
+                        )}
+
+                        <div className="pt-2">
+                          <SentenceLabPanel
+                            sentence={currentSentence}
+                            showFurigana={shouldShowFurigana}
+                            uiLanguage={lang}
+                            defaultKoreanOpen={showBridgeInLab}
+                            onInspectToken={(text, reading) =>
+                              setInspectorData(inspectTokenOrCharacter(text, reading))
+                            }
+                            onOpenUnitGrammar={onOpenUnitGrammar}
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  )}
+            </section>}
 
             {/* Keyboard Shortcut Reference */}
             <div className="mt-3.5 hidden sm:flex items-center justify-center gap-3 text-xs text-stone-500 dark:text-slate-400">

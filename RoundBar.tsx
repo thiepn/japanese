@@ -1,3 +1,4 @@
+import "./session-polish.css";
 import React, { useEffect, useState } from "react";
 import { begin, progress, type Round } from "./round";
 import { db, today, failure } from "./repository";
@@ -61,11 +62,20 @@ export function RoundBar({
   const state = round ? progress(round, report.all, report.rows) : null;
   const group = Number(params.get("batch")),
     left = state?.pending.length ?? 0;
+  const transitioning=Boolean(round&&state&&id===round.id&&!atHome&&!state.pending.includes(group));
+  const summary=Boolean(round&&state&&!left&&atHome&&params.get("summary")===round.id);
   function go(session: Round, i: number) {
     const u = new URL(paths[i], location.href);
     u.searchParams.set("round", session.id);
     u.searchParams.set("batch", String(i));
     window.japaneseNavigate(u.href);
+  }
+  async function advanceRound(){
+    if(!round||!state||!transitioning)return;
+    const path=location.href;
+    try{await window.japaneseHost!.flush();if(location.href!==path)return;
+      if(state.pending.length)go(round,Math.min(...state.pending));else window.japaneseNavigate("/?view=review&summary="+round.id);
+    }catch(e){failure(e);}
   }
   useEffect(() => {
     if (
@@ -117,12 +127,12 @@ export function RoundBar({
   )
     return null;
   return (
-    <section className="round" data-testid="round" data-round={round?.id}>
+    <section className={summary?"round r138-round-summary":"round"} data-testid="round" data-round={round?.id}>
       {state && round && (
         <>
           <strong>
             {left
-              ? l("Daily review|오늘의 복습|Tageswiederholung")
+              ? l("Daily review|오늘의 복습|Tageswiederholung")+(id&&Number.isInteger(group)&&labels[group]?" · "+l(labels[group]):"")
               : l("Session summary|학습 요약|Zusammenfassung")}
           </strong>
           <progress
@@ -154,6 +164,8 @@ export function RoundBar({
               {l("Pause|일시 정지|Pause")}
             </button>
           )}
+          {transitioning&&<div className="r138-round-actions" role="status"><span>{left?l("Next:|다음:|Weiter:")+" "+l(labels[Math.min(...state.pending)]):l("Review batch finished|복습 묶음 완료|Wiederholungsrunde beendet")}</span><button type="button" onClick={()=>void advanceRound()}>{left?l("Continue now|지금 계속|Jetzt fortsetzen"):l("View summary|요약 보기|Zusammenfassung anzeigen")}</button></div>}
+          {summary&&<div className="r138-round-actions"><button type="button" className="r138-round-primary" onClick={()=>window.japaneseNavigate("/")}>{l("Continue today’s plan|오늘 학습 계속|Tagesplan fortsetzen")}</button><button type="button" onClick={()=>window.japaneseNavigate("/?view=review")}>{l("Review overview|복습 개요|Wiederholungsübersicht")}</button></div>}
         </>
       )}
       {atHome && !left && report.rows.length > 0 && (

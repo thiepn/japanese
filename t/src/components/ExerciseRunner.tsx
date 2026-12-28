@@ -1,7 +1,7 @@
 import {checkpointReadyToComplete} from '../engine/sessionCompletion';
 import {normalizeKanaCardDraft} from '../engine/cardDraft';
 import {useDisclosure,AssistanceNotice} from '../../../disclosure';
-import {LessonMeter,ReturnToPlan} from "../../../Learning"
+import {LessonMeter,ReturnToPlan,SessionAnchor} from "../../../Learning"
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertCircle,
@@ -452,9 +452,7 @@ export const ExerciseRunner: React.FC = () => {
             {pickLocalized(locale, activeSession.title)} ·{' '}
             {activeSession.modifySchedule ? t(locale, 'session.scheduleOn') : t(locale, 'session.scheduleOff')}
           </p>
-          <p className="mt-0.5 text-sm font-semibold text-slate-900 dark:text-slate-50 tabular-nums">
-            {activeSession.currentIndex + 1} / {activeSession.items.length}
-          </p>
+
         </div>
 
         <div className="r89-study-tools flex flex-wrap items-center gap-2">
@@ -474,7 +472,7 @@ export const ExerciseRunner: React.FC = () => {
             className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 dark:border-slate-700/80 dark:bg-[#1A2232] dark:text-slate-200 dark:hover:bg-slate-800"
           >
             {paused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
-            {paused ? t(locale, 'common.resume') : t(locale, 'session.pause')}
+            {paused?t(locale,'common.resume'):new URLSearchParams(location.search).has('round')?tr(locale,'Pause card','문항 일시 정지','Karte pausieren'):t(locale,'session.pause')}
           </button>
           <button
             type="button"
@@ -538,7 +536,8 @@ export const ExerciseRunner: React.FC = () => {
           </div>
         </div>
       ) : (
-        <div className="app-card mt-6 p-6 sm:p-8">
+        <div className="app-card r138-question-card mt-6 p-6 sm:p-8">
+          {!evalResult&&!revealed&&<SessionAnchor kind="question" stageKey={activeSession.currentIndex}/>}
           {/* Exercise Instruction */}
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
             <span className="font-semibold">
@@ -992,7 +991,8 @@ export const ExerciseRunner: React.FC = () => {
 
               {/* FEEDBACK & ADAPTIVE REMEDIATION PANEL */}
               {(evalResult || (currentItem.answerInterface === 'self_assessment' && revealed)) && (
-                <div className="space-y-4 border-t border-slate-200 pt-5 dark:border-slate-800">
+                <div className="r138-feedback space-y-4 border-t border-slate-200 pt-5 dark:border-slate-800">
+                  <SessionAnchor stageKey={activeSession.currentIndex}/>
                   {evalResult && (
                     <div
                       className={`rounded-xl border p-4 ${
@@ -1008,7 +1008,7 @@ export const ExerciseRunner: React.FC = () => {
                           <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" />
                         )}
                         <div className="space-y-1">
-                          <p className="text-sm font-semibold">
+                          <p role="status" className="text-sm font-semibold">
                             {pickLocalized(locale, evalResult.feedback)}
                           </p>
                           <p className="text-xs opacity-90">
@@ -1019,6 +1019,7 @@ export const ExerciseRunner: React.FC = () => {
                     </div>
                   )}
 
+                  {evalResult&&currentItem.answerInterface==='typed_input'&&<div className="r138-answer-pair"><div><span>{tr(locale,"Your answer","내 답안","Deine Antwort")}</span><strong>{evalResult.normalizedInput||"—"}</strong></div><div><span>{tr(locale,"Expected answer","기대 정답","Erwartete Antwort")}</span><strong>{[...new Set(currentItem.expectedAnswers)].slice(0,4).join(" · ")}</strong></div></div>}
                   {currentItem.answerInterface === 'self_assessment' && revealed && (
                     <div className="rounded-xl border border-[#254E8A]/20 bg-[#EFF5FF] p-4 text-center dark:border-[#6EA3F2]/25 dark:bg-[#6EA3F2]/15">
                       <p className="font-display text-2xl font-bold text-[#254E8A] dark:text-[#6EA3F2]">
@@ -1078,7 +1079,7 @@ export const ExerciseRunner: React.FC = () => {
                       <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                         {t(locale, 'session.ratingPrompt')}
                       </p>
-                      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                      <div className="r138-ratings grid grid-cols-2 gap-2 sm:grid-cols-4">
                         {previews.map((p) => {
                           const isErrorLocked =
                             evalResult && !evalResult.isPass && p.rating > 1;
@@ -1096,6 +1097,7 @@ export const ExerciseRunner: React.FC = () => {
                           return (
                             <button
                               key={p.rating}
+                              data-review-rating={["","again","hard","good","easy"][p.rating]}
                               type="button"
                               disabled={disabled}
                               onClick={() =>

@@ -1,3 +1,4 @@
+import {LessonMeter,SessionAnchor} from '../../../Learning';
 import {useDisclosure,AssistanceNotice} from '../../../disclosure';
 import React, { useMemo, useState, useRef, useEffect } from 'react';
 import { ResumableSessionCheckpoint } from '../utils/navigation';
@@ -217,7 +218,7 @@ export const ReviewHubView: React.FC<ReviewHubViewProps> = ({
   const [error,setError] = useState(false);
   const commitLock = useRef<string|null>(null);
   const runnerRef = useRef<HTMLElement|null>(null);
-  useEffect(()=>{if(grammarSessionActive)runnerRef.current?.scrollIntoView({block:'start'});},[grammarSessionActive]);
+
   const activeGrammarQueue = queue.filter(id=>grammarById.has(id)&&!appState.grammarRecords?.[id]?.suspended&&revisions[id]===revisionOf(id));
   const currentGrammarId = activeGrammarQueue[0];
   const [draftCard,setDraftCard] = useState(initialQueue[0]);
@@ -303,7 +304,8 @@ export const ReviewHubView: React.FC<ReviewHubViewProps> = ({
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 md:py-10 pb-24 md:pb-16 space-y-7">
+    <div className={grammarSessionActive?"r138-grammar-session max-w-3xl mx-auto px-4 sm:px-6 py-5 space-y-4":"max-w-6xl mx-auto px-4 sm:px-6 py-8 md:py-10 pb-24 md:pb-16 space-y-7"}>
+      {!grammarSessionActive&&<>
       {/* Header */}
       <header className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-[#DFD6C7] dark:border-slate-800">
         <div>
@@ -588,9 +590,12 @@ export const ReviewHubView: React.FC<ReviewHubViewProps> = ({
         </div>
       </section>
 
+      </>}
       {/* Inline FSRS-4.5 Grammar Review Runner */}
       {grammarSessionActive && currentGrammar && (
-        <section ref={runnerRef} className="scroll-mt-20 bg-[#FCFBF7] dark:bg-[#141923] border-2 border-[#C83E2B]/40 dark:border-rose-700/50 rounded-2xl p-4 sm:p-6 space-y-5 shadow-sm">
+        <section ref={runnerRef} data-testid="r138-grammar-session" className="r138-question-card scroll-mt-20 bg-[var(--card)] border border-[var(--stroke)] rounded-2xl p-4 sm:p-6 space-y-4">
+          <LessonMeter index={gradedCount+skippedCount} total={gradedCount+skippedCount+activeGrammarQueue.length}/>
+          {!revealed&&<SessionAnchor kind="question" stageKey={currentGrammar.id}/>}
           <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E7DEC8] dark:border-slate-800">
             <div className="flex items-center gap-2 text-xs">
               <span className="font-mono-tabular font-bold text-[#C83E2B] dark:text-rose-400">
@@ -608,11 +613,7 @@ export const ReviewHubView: React.FC<ReviewHubViewProps> = ({
                   de: `${gradedCount} bewertet · ${activeGrammarQueue.length} verbleibend · ${currentGrammar.level}`,
                 })}
               </span>
-              {currentGrammarRec?.fsrs && (
-                <span className="font-mono-tabular text-[11px] px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300">
-                  S={currentGrammarRec.fsrs.stability.toFixed(1)}{t3(lang, { en: 'd', ko: '일', de: 'T' })} · D={currentGrammarRec.fsrs.difficulty.toFixed(1)}
-                </span>
-              )}
+
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <button type="button" className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--stroke)]" onClick={()=>setGrammarSessionActive(false)}><PauseCircle className="w-4 h-4" />{t3(lang,'Pause batch','복습 일시정지','Sitzung pausieren')}</button>
@@ -659,21 +660,21 @@ export const ReviewHubView: React.FC<ReviewHubViewProps> = ({
           <div className="space-y-2">
             <div className="text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-slate-400">
               {t3(lang, {
-                en: 'Recall Pattern, Formation & Usage Distinction',
-                ko: '문형·접속 규칙·용법 구분 떠올리기',
-                de: 'Muster, Bildung und Gebrauchsnuance abrufen',
+                en: revealed?'Pattern, formation & usage':'Recall pattern, formation & usage',
+                ko: revealed?'문형·접속 규칙·용법':'문형·접속 규칙·용법 떠올리기',
+                de: revealed?'Muster, Bildung und Gebrauch':'Muster, Bildung und Gebrauch abrufen',
               })}
             </div>
             <h2 className="font-display text-2xl font-bold text-stone-900 dark:text-white">
               {currentGrammar.title}{aid.seen && <AssistanceNotice/>}
             </h2>
-            <p className="text-sm text-stone-600 dark:text-slate-300">
+            {!revealed&&<p className="text-sm text-stone-600 dark:text-slate-300">
               {t3(lang, {
                 en: 'Before revealing, mentally recall the Japanese structure, attachment rule, and an example sentence.',
                 ko: '정답을 확인하기 전에 일본어 문형, 접속 규칙, 그리고 예문 한 문장을 머릿속으로 떠올려 보세요.',
                 de: 'Rufe dir vor dem Aufdecken die japanische Struktur, die Bildungsregel und einen Beispielsatz im Kopf ab.',
               })}
-            </p>
+            </p>}
           </div>
 
           {!revealed || draftCard!==currentGrammarId ? (
@@ -684,7 +685,7 @@ export const ReviewHubView: React.FC<ReviewHubViewProps> = ({
               <button
                 type="button"
                 onClick={() => setRevealed(true)}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-stone-900 dark:bg-white text-white dark:text-stone-950 text-sm font-semibold hover:bg-stone-800 cursor-pointer"
+                className="r138-reveal inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-stone-900 dark:bg-white text-white dark:text-stone-950 text-sm font-semibold hover:bg-stone-800 cursor-pointer"
               >
                 <Eye className="w-4 h-4" />
                 <span>
@@ -697,7 +698,8 @@ export const ReviewHubView: React.FC<ReviewHubViewProps> = ({
               </button>
             </div>
           ) : (
-            <div className="space-y-4">
+            <div className="r138-feedback space-y-4">
+              <SessionAnchor stageKey={currentGrammar.id}/>
               {grammarDraft.trim()&&<div className="rounded-xl border border-[var(--stroke)] p-3 space-y-1"><div className="text-xs text-[var(--muted)] font-semibold">{t3(lang,'Your recall (self-check, not automatically graded)','나의 답안 (자동 채점이 아닌 자기 평가)','Dein Abruf (Selbstprüfung, keine automatische Bewertung)')}</div><p className="whitespace-pre-wrap break-words" lang="ja">{grammarDraft}</p></div>}
               <div className="p-4 rounded-xl bg-[#F6F1E6] dark:bg-slate-900 border border-[#DFD6C7] dark:border-slate-800 space-y-2">
                 <div className="font-jp text-lg font-bold text-stone-900 dark:text-white">
@@ -772,7 +774,7 @@ export const ReviewHubView: React.FC<ReviewHubViewProps> = ({
                     </>
                   )}
                 </div>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <div className="r138-ratings grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                   {(
                     [
                       {
@@ -803,6 +805,7 @@ export const ReviewHubView: React.FC<ReviewHubViewProps> = ({
                   ).filter(btn=>!aid.seen||btn.grade==='again').map((btn) => (
                     <button
                       key={btn.grade}
+                      data-review-rating={btn.grade}
                       type="button"
                       onClick={() => handleCommitGrammarGrade(btn.grade)}
                       className={`p-3 rounded-xl border bg-white dark:bg-slate-900 text-left transition-colors cursor-pointer ${btn.cls}`}
@@ -856,6 +859,7 @@ export const ReviewHubView: React.FC<ReviewHubViewProps> = ({
         </section>
       )}
 
+      {!grammarSessionActive&&<>
       {/* Clear State */}
       {totalDue === 0 && !grammarSessionActive && (
         <section className="p-8 rounded-2xl bg-[#FCFBF7] dark:bg-[#141923] border border-[#DFD6C7] dark:border-slate-800 text-center space-y-3">
@@ -1398,6 +1402,7 @@ export const ReviewHubView: React.FC<ReviewHubViewProps> = ({
           )}
         </section>
       )}
+      </>}
     </div>
   );
 };

@@ -719,7 +719,7 @@ export function CompassPage({ page }: { page: string }) {
           <Tiles list={settings.slice(0, 3)} />
           <h2>{l("Progress|진도|Fortschritt")}</h2>
           <Tiles list={[["歩","Progress & goals|진도와 목표|Fortschritt & Ziele","All academies · study history|전체 아카데미 · 학습 기록|Alle Akademien · Lernverlauf","/?view=progress"],...settings.slice(3)]} />
-          <p className="jp-status">C05.1 R137 · 0.5.1</p>
+          <p className="jp-status">C05.1 R138 · 0.5.1</p>
           <p className="jp-status">
             {installed && <CheckCircle2 size={16} />}
             {installed

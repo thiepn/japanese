@@ -4,7 +4,7 @@ import { ReviewHandwritingPad } from "../components/ReviewHandwritingPad";
 import "../components/reviewStudio.css";
 import { buildLessonMix, buildPracticeMix } from "../engine/lessonMix";
 import {useDisclosure,AssistanceNotice} from '../../../disclosure';
-import {LessonMeter,ReturnToPlan} from "../../../Learning"
+import {LessonMeter,ReturnToPlan,SessionAnchor} from "../../../Learning"
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Archive,
@@ -1215,7 +1215,6 @@ export const StudySessionView: React.FC = () => {
     );
   }
 
-  const progressPct = Math.round(((currentIndex + 1) / items.length) * 100);
 
   const furiganaShortLabel: Record<FuriganaMode, string> = {
     always: isKo ? '루비:항상' : 'Ruby: All',
@@ -1249,10 +1248,8 @@ export const StudySessionView: React.FC = () => {
 
         <div className="flex items-center gap-2.5 text-xs text-[#5C5952] dark:text-[#A4A9B4]">
           {!zenMode && <span className="hidden sm:inline">{isKo ? activeStudy.titleKo : activeStudy.titleEn}</span>}
-          {!zenMode && <span className="hidden sm:inline" aria-hidden="true">·</span>}
-          <span className="font-mono-nums font-semibold text-[#1C1B19] dark:text-[#F2F0EC]">
-            {currentIndex + 1} / {items.length}
-          </span>
+
+
           {wrapUpApplied !== null && (
             <span className="font-mono-nums text-[11px] font-medium text-[#C83E2B] dark:text-[#E86F5B]">
               · {isKo ? `마무리 ${remainingCards}장 남음` : `Wrap-up: ${remainingCards} left`}
@@ -1339,24 +1336,6 @@ export const StudySessionView: React.FC = () => {
             </div>
           )}
 
-          {/* Zen Focus Mode Toggle */}
-          <button
-            type="button"
-            onClick={toggleZenMode}
-            data-testid="study-zen-toggle"
-            aria-label={l("Focus mode","집중 모드","Fokusmodus")}
-            aria-pressed={zenMode}
-            title={isKo ? '젠 집중 모드 (Shift+Z)' : 'Toggle Zen Focus Mode (Shift+Z)'}
-            className={`inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-xs font-medium ${
-              zenMode
-                ? 'border-[#27496D] bg-[#27496D] text-white dark:bg-[#6B9FD4] dark:text-[#111318]'
-                : 'border-[#E5E1D9] bg-white text-[#5C5952] hover:text-[#1C1B19] dark:border-[#2C313E] dark:bg-[#1A1D24] dark:text-[#A4A9B4]'
-            }`}
-          >
-            {zenMode ? <Minimize2 className="h-3.5 w-3.5" aria-hidden="true" /> : <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />}
-            <span className="hidden sm:inline">{isKo ? '집중' : 'Zen'}</span>
-          </button>
-
           {!zenMode && (
             <label className="r89-no-schedule hidden cursor-pointer items-center gap-1.5 pl-1 text-xs text-[#5C5952] dark:text-[#A4A9B4] md:inline-flex">
               <input
@@ -1372,7 +1351,7 @@ export const StudySessionView: React.FC = () => {
         </div>
       </div>
 
-      <LessonMeter index={currentIndex} total={items.length} />
+      <LessonMeter index={currentIndex} total={items.length} focusState={zenMode} onToggleFocus={toggleZenMode} toggleTestId="study-zen-toggle"/>
       {undoBanner && (
         <div className="mb-4 rounded-lg border border-[#E5E1D9] bg-[#F2EFEA] px-3.5 py-2 text-xs font-medium text-[#1C1B19] dark:border-[#2C313E] dark:bg-[#222630] dark:text-[#F2F0EC]">
           {undoBanner}
@@ -1380,7 +1359,8 @@ export const StudySessionView: React.FC = () => {
       )}
 
       {/* Main Study Card */}
-      <div className="rounded-xl border border-[#E5E1D9] bg-white p-6 dark:border-[#2C313E] dark:bg-[#1A1D24] sm:p-8">
+      <div className="r138-question-card rounded-xl border border-[#E5E1D9] bg-white p-6 dark:border-[#2C313E] dark:bg-[#1A1D24] sm:p-8">
+        {!revealedAnswer&&<SessionAnchor kind="question" stageKey={currentIndex}/>}
         <div className="flex items-center justify-between gap-2 text-xs text-[#5C5952] dark:text-[#A4A9B4]">
           <span>
             {current.family==="vocab-discover"?t.study.discoverStage:current.family==="sentence-cloze-typed"?(isKo?"문맥 직접 완성":preferences.uiLanguage==="de"?"Lückentext eintippen":"Type in context"):current.family.includes("listening")?(isKo?"듣기":preferences.uiLanguage==="de"?"Hören":"Listen"):current.family.includes("reading")?(isKo?"독음 회상":preferences.uiLanguage==="de"?"Lesung abrufen":"Reading recall"):current.family.includes("production")?(isKo?"일본어 산출":preferences.uiLanguage==="de"?"Japanisch bilden":"Japanese production"):current.family.includes("cloze")?t.study.contextStage:t.study.recallStage}
@@ -1726,7 +1706,8 @@ export const StudySessionView: React.FC = () => {
 
             {/* Post-Evaluation Feedback & FSRS Rating Bar */}
             {revealedAnswer && evalResult && (
-              <div className="space-y-4 border-t border-[#E5E1D9] pt-4 dark:border-[#2C313E]">
+              <div className="r138-feedback space-y-4 border-t border-[#E5E1D9] pt-4 dark:border-[#2C313E]">
+                <SessionAnchor stageKey={currentIndex}/>
                 <div
                   className={`rounded-lg p-4 ${
                     responseOutcome() === 'correct' && !evalResult.requiresSelfAssess
@@ -1814,6 +1795,51 @@ export const StudySessionView: React.FC = () => {
                 </div>
 
                 <ReviewAnswerDetails item={current} matched={evalResult.status==='correct'?evalResult.matchedAnswer:undefined} confused={evalResult.confusedWithEntityId?getLexemeById(evalResult.confusedWithEntityId):undefined} answer={selectedOptionId?current.options?.find(o=>o.id===selectedOptionId)?.label||"":typedInput} lang={lang} entry={current.entityType==='lexeme'?getLexemeById(current.entityId):undefined} kanji={current.entityType==='kanji'?contentService.kanjiById.get(current.entityId)||contentService.kanjiByLiteral.get(current.entityId):undefined}/>
+                {/* Uncertain Meaning Self-Assessment Gate */}
+                {evalResult.requiresSelfAssess && (
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#E5E1D9] p-3 dark:border-[#2C313E]">
+                    <span className="text-xs font-medium">{t.study.selfAssessPrompt} · {l("Self-check does not count as independent recall.","자가 평가는 독립 회상으로 기록되지 않습니다.","Selbstbewertung zählt nicht als selbstständiger Abruf.")}</span>
+                    <div className="flex gap-2">
+                      <button
+                        type="button"
+                        onClick={()=>{setSelfAssessmentUsed(true);setEvalResult({...evalResult,status:'correct',suggestedRating:'Hard',requiresSelfAssess:false});}}
+                        className="inline-flex items-center gap-1 rounded bg-[#2E7D5B] px-3 py-1.5 text-xs font-semibold text-white"
+                      >
+                        <Check className="h-3.5 w-3.5" />
+                        {t.study.markCorrect}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setEvalResult({
+                            ...evalResult,
+                            status: 'incorrect',
+                            suggestedRating: 'Again',
+                            requiresSelfAssess: false,
+                          })
+                        }
+                        className="inline-flex items-center gap-1 rounded bg-[#C83E2B] px-3 py-1.5 text-xs font-semibold text-white"
+                      >
+                        <RotateCcw className="h-3.5 w-3.5" />
+                        {t.study.markIncorrect}
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {/* Preview only the ratings that the actual evidence policy will commit. */}
+                {!evalResult.requiresSelfAssess && (()=>{
+                  const policies=(['Again','Hard','Good','Easy'] as FSRSRatingName[]).map(r=>policyFor(r));
+                  const actual=[...new Set(policies.flatMap(p=>p.scheduledEligible&&p.eligibleRating?[p.eligibleRating]:[]))];
+                  const policy=policyFor('Good');
+                  const note=!actual.length?l("Practice recorded; review schedule unchanged.","연습 기록 · 복습 일정 유지","Übung erfasst; Wiederholungsplan unverändert."):actual.length===1&&actual[0]==='Again'?l("Incorrect or disclosed answer: Again.","오답 또는 정답 공개: Again","Falsch oder aufgedeckt: Again."):policy.countsAsIndependent?l("Choose how difficult the recall was.","회상 난이도를 선택하세요.","Wähle, wie schwierig der Abruf war."):l("Assisted or self-checked; no independent recall credit.","보조 또는 자가 평가 · 독립 회상으로 기록되지 않음","Unterstützt oder selbstbewertet; kein selbstständiger Abruf.");
+                  const labels={Again:t.study.again,Hard:t.study.hard,Good:t.study.good,Easy:t.study.easy};
+                  return <div className="space-y-2"><p className="r84-rating-note">{note}</p>
+                    {!actual.length?<button type="button" disabled={savingAnswer} className="journey-main-action w-full" onClick={()=>void handleCommitOutcome("Good")}>{savingAnswer?l("Saving…","저장 중…","Speichert…"):l("Continue","다음 활동","Weiter")}</button>:<div className="r84-rating-grid r138-ratings">
+                      {actual.map(r=><button key={r} type="button" data-rating={r} data-review-rating={r.toLowerCase()} disabled={savingAnswer} onClick={()=>void handleCommitOutcome(r)}><span>{labels[r]}</span>{intervalPreviews&&<small>{intervalPreviews[r].intervalLabel}</small>}</button>)}
+                    </div>}
+                  </div>;
+                })()}
                 {/* Post-Reveal Rotating Example Context Switcher */}
                 {current.entityType === 'lexeme' && (() => {
                   const source = getLexemeById(current.entityId);
@@ -1825,7 +1851,7 @@ export const StudySessionView: React.FC = () => {
                   const activeEx = lex.examples[activeIdx];
                   return (
                     <div className="rounded-lg border border-[#E5E1D9] bg-[#F9F8F6] px-3.5 py-2.5 dark:border-[#2C313E] dark:bg-[#222630]">
-                      <div className="flex items-start justify-between gap-2">
+                      <div className="r138-context-example flex items-start justify-between gap-2">
                         <div className="min-w-0 flex-1">
                           <p lang="ja" className="font-jp text-sm text-[#1C1B19] dark:text-[#F2F0EC]">
                             {activeEx.ja}
@@ -1897,51 +1923,6 @@ export const StudySessionView: React.FC = () => {
                   {micError && <span className="w-full text-[#C83E2B]">{micError}</span>}
                 </div>
 
-                {/* Uncertain Meaning Self-Assessment Gate */}
-                {evalResult.requiresSelfAssess && (
-                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#E5E1D9] p-3 dark:border-[#2C313E]">
-                    <span className="text-xs font-medium">{t.study.selfAssessPrompt} · {l("Self-check does not count as independent recall.","자가 평가는 독립 회상으로 기록되지 않습니다.","Selbstbewertung zählt nicht als selbstständiger Abruf.")}</span>
-                    <div className="flex gap-2">
-                      <button
-                        type="button"
-                        onClick={()=>{setSelfAssessmentUsed(true);setEvalResult({...evalResult,status:'correct',suggestedRating:'Hard',requiresSelfAssess:false});}}
-                        className="inline-flex items-center gap-1 rounded bg-[#2E7D5B] px-3 py-1.5 text-xs font-semibold text-white"
-                      >
-                        <Check className="h-3.5 w-3.5" />
-                        {t.study.markCorrect}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setEvalResult({
-                            ...evalResult,
-                            status: 'incorrect',
-                            suggestedRating: 'Again',
-                            requiresSelfAssess: false,
-                          })
-                        }
-                        className="inline-flex items-center gap-1 rounded bg-[#C83E2B] px-3 py-1.5 text-xs font-semibold text-white"
-                      >
-                        <RotateCcw className="h-3.5 w-3.5" />
-                        {t.study.markIncorrect}
-                      </button>
-                    </div>
-                  </div>
-                )}
-
-                {/* Preview only the ratings that the actual evidence policy will commit. */}
-                {!evalResult.requiresSelfAssess && (()=>{
-                  const policies=(['Again','Hard','Good','Easy'] as FSRSRatingName[]).map(r=>policyFor(r));
-                  const actual=[...new Set(policies.flatMap(p=>p.scheduledEligible&&p.eligibleRating?[p.eligibleRating]:[]))];
-                  const policy=policyFor('Good');
-                  const note=!actual.length?l("Practice recorded; review schedule unchanged.","연습 기록 · 복습 일정 유지","Übung erfasst; Wiederholungsplan unverändert."):actual.length===1&&actual[0]==='Again'?l("Incorrect or disclosed answer: Again.","오답 또는 정답 공개: Again","Falsch oder aufgedeckt: Again."):policy.countsAsIndependent?l("Choose how difficult the recall was.","회상 난이도를 선택하세요.","Wähle, wie schwierig der Abruf war."):l("Assisted or self-checked; no independent recall credit.","보조 또는 자가 평가 · 독립 회상으로 기록되지 않음","Unterstützt oder selbstbewertet; kein selbstständiger Abruf.");
-                  const labels={Again:t.study.again,Hard:t.study.hard,Good:t.study.good,Easy:t.study.easy};
-                  return <div className="space-y-2"><p className="r84-rating-note">{note}</p>
-                    {!actual.length?<button type="button" disabled={savingAnswer} className="journey-main-action w-full" onClick={()=>void handleCommitOutcome("Good")}>{savingAnswer?l("Saving…","저장 중…","Speichert…"):l("Continue","다음 활동","Weiter")}</button>:<div className="r84-rating-grid">
-                      {actual.map(r=><button key={r} type="button" data-rating={r} disabled={savingAnswer} onClick={()=>void handleCommitOutcome(r)}><span>{labels[r]}</span>{intervalPreviews&&<small>{intervalPreviews[r].intervalLabel}</small>}</button>)}
-                    </div>}
-                  </div>;
-                })()}
               </div>
             )}
           </div>
