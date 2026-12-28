@@ -333,6 +333,16 @@ export type SessionPurpose =
   | 'practice_no_schedule'
   | 'assessment';
 
+export interface KanaCardDraft {
+  itemId:string;
+  typedInput:string;
+  selectedTiles:number[];
+  hintsShown:number;
+  revealed:boolean;
+  awaitingRating:boolean;
+  hasAttempted:boolean;
+  result?:{outcome:EvaluationOutcome;isPass:boolean;normalizedInput:string;confusedWithKanaId?:string;feedback:LocalizedText};
+}
 export interface SessionCheckpoint {
   sessionId: string;
   purpose: SessionPurpose;
@@ -344,6 +354,7 @@ export interface SessionCheckpoint {
   activeMs: number;
   items: ExerciseItem[];
   currentIndex: number;
+  cardDraft?: KanaCardDraft;
   completedItemIds: string[];
   committedEventIds: string[];
   results: {

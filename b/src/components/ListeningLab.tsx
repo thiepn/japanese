@@ -19,11 +19,13 @@ const skillNames:Record<Skill,Localized>={
   intent:{en:'Speaker intention',ko:'화자 의도',de:'Absicht'},
   action:{en:'Next action',ko:'다음 행동',de:'Nächste Handlung'}
 };
-type Props={lang:UiLanguage; level:LevelId; rate:number; voice?:string; progress?:Record<string,{independentCorrect:boolean;attempts?:number}>; onRecord?: (r:PracticeActivityRecord)=>void};
-export const ListeningLab:React.FC<Props> = ({lang,level,rate,voice,progress,onRecord}) => {
+import type {ResumableSessionCheckpoint} from '../utils/navigation';
+type LabDraft={course:LevelId;index:number;heard:boolean;revealed:boolean;picked:number|null;assisted:boolean;seed:string;seen:string[];dictation:string;dictationOpen:boolean};
+type Props={checkpoint?:ResumableSessionCheckpoint;onSave?:(cp:ResumableSessionCheckpoint)=>void;onClear?:(id:string)=>void;lang:UiLanguage; level:LevelId; rate:number; voice?:string; progress?:Record<string,{independentCorrect:boolean;attempts?:number}>; onRecord?: (r:PracticeActivityRecord)=>void};
+export const ListeningLab:React.FC<Props> = ({lang,level,rate,voice,progress,onRecord,checkpoint,onSave,onClear}) => {
   const l=(en:string,ko:string,de:string)=>t3(lang,en,ko,de);
   const params=new URLSearchParams(location.search),draftKey=useRef('lab:'+String(params.get('listen')??params.get('level')??level)).current;
-  const [prior]=useState(()=>{const d=readListeningDraft<{course:LevelId;index:number;heard:boolean;revealed:boolean;picked:number|null;assisted:boolean;seed:string;seen:string[];dictation:string;dictationOpen:boolean}>(draftKey);return d&&ALL_LEVELS.includes(d.course)&&Number.isInteger(d.index)&&d.index>=0&&d.index<bank.filter(x=>x.level===d.course).length&&typeof d.seed==='string'&&Array.isArray(d.seen)&&[null,0,1,2,3].includes(d.picked)?d:undefined;});
+  const [prior]=useState(()=>{const saved=checkpoint?.listeningState as {key:string;state:LabDraft}|undefined;const d=(saved&&(saved.key===draftKey||params.get('resumeListening')==='1')?saved.state:undefined)??readListeningDraft<LabDraft>(draftKey);return d&&ALL_LEVELS.includes(d.course)&&Number.isInteger(d.index)&&d.index>=0&&d.index<bank.filter(x=>x.level===d.course).length&&typeof d.seed==='string'&&Array.isArray(d.seen)&&d.seen.every(x=>typeof x==='string')&&typeof d.dictation==='string'&&[null,0,1,2,3].includes(d.picked)?d:undefined;});
   const [open,setOpen]=useState(()=>new URLSearchParams(location.search).get("lab")==="1");
   const [course,setCourse]=useState<LevelId>(()=>prior?.course??(bank.find(x=>x.id===new URLSearchParams(location.search).get("listen"))?.level||ALL_LEVELS.find(x=>x===new URLSearchParams(location.search).get("level"))||level));
   const firstUnfinished=(list:ListeningItem[])=>Math.max(0,list.findIndex(x=>!progress?.[x.id]?.independentCorrect));
@@ -50,7 +52,7 @@ export const ListeningLab:React.FC<Props> = ({lang,level,rate,voice,progress,onR
   const timer=useRef<ReturnType<typeof setTimeout>|null>(null);
   const items=bank.filter(x=>x.level===course);
   const item=items[index%items.length];
-  useEffect(()=>saveListeningDraft(draftKey,{course,index,heard,revealed,picked,assisted:assistedResult,seed,seen:[...modelSeen.current],dictation,dictationOpen}),[draftKey,course,index,heard,revealed,picked,assistedResult,seed,dictation,dictationOpen]);
+  useEffect(()=>{const state={course,index,heard,revealed,picked,assisted:assistedResult,seed,seen:[...modelSeen.current],dictation,dictationOpen};saveListeningDraft(draftKey,state);if(open&&(heard||revealed||picked!==null||dictation||dictationOpen||state.seen.length))onSave?.({id:'active-listening-lab',kind:'reading',level:course,updatedAt:new Date().toISOString(),titleEn:'Listening Lab',titleKo:'듣기 연습',titleDe:'Hörlabor',listeningState:{key:draftKey,state}});},[draftKey,course,index,heard,revealed,picked,assistedResult,seed,dictation,dictationOpen,open,onSave]);
   useEffect(()=>{let active=true;const pack=findListeningPack(item.id);setSource('device');if(pack)void recordingAvailable(pack,item.script).then(ok=>{if(active&&ok)setSource('recording')});return()=>{active=false}},[item.id]);
   const title=(x:ListeningItem,n:number)=>x.title?.[lang]||l('Situation '+(n+1),'상황 '+(n+1),'Situation '+(n+1));
   const completed=items.filter(x=>progress?.[x.id]?.independentCorrect).length;
@@ -63,7 +65,7 @@ export const ListeningLab:React.FC<Props> = ({lang,level,rate,voice,progress,onR
     timer.current=null;started.current=false;cancelSpeech();setPlaying(false);
   };
   const reset=()=>{
-    stop();setHeard(false);setRevealed(false);setPicked(null);setAssistedResult(false);setNotice('');
+    onClear?.('active-listening-lab');stop();setHeard(false);setRevealed(false);setPicked(null);setAssistedResult(false);setNotice('');
     setSeed(createAttemptSeed('listening-lab'));submitted.current=false;setDictation('');setDictationOpen(false);
   };
   const choose=(i:number)=>{reset();setIndex(i);};

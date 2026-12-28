@@ -213,6 +213,7 @@ interface AppContextValue {
   logStudyTimerToRoutine: () => Promise<{ target: StudyTimerTarget; minutes: number } | null>;
   activeSession: SessionCheckpoint | null;
   setLiveSessionActiveMs: (ms: number) => void;
+  saveActiveCardDraft:(sessionId:string,index:number,draft:SessionCheckpoint["cardDraft"])=>Promise<void>;
   lastSummary: CompletedSessionSummary | null;
   clearLastSummary: () => void;
   inspectedKanaId: string | null;
@@ -487,6 +488,14 @@ export const AppProvider: React.FC<{
     activeSessionLiveMsRef.current = Math.max(0, ms);
   }, []);
 
+  const saveActiveCardDraft=useCallback(async(sessionId:string,index:number,draft:SessionCheckpoint["cardDraft"])=>{
+    const running=activeSessionRef.current;
+    if(!running||running.sessionId!==sessionId||running.currentIndex!==index||!draft||running.items[index]?.id!==draft.itemId||running.completedItemIds.includes(draft.itemId))return;
+    const stamped:SessionCheckpoint={...running,cardDraft:draft,activeMs:Math.max(running.activeMs,activeSessionLiveMsRef.current),updatedAt:new Date().toISOString()};
+    activeSessionRef.current=stamped;stateRef.current={...stateRef.current,activeCheckpoint:stamped};
+    setActiveSession(stamped);setState(prev=>({...prev,activeCheckpoint:stamped}));
+    await repoRef.current.saveCheckpoint(stamped);
+  },[]);
   const autoPauseActiveSessionIfNeeded = useCallback(() => {
     const running = activeSessionRef.current;
     if (!running) return;
@@ -1418,16 +1427,13 @@ export const AppProvider: React.FC<{
       activeMs: Math.max(updatedCheckpoint.activeMs, activeSessionLiveMsRef.current),
       updatedAt: new Date().toISOString(),
     };
+    try { await repoRef.current.saveCheckpoint(stamped); }
+    catch(error){if(repoRef.current.kind==='host-supplied')throw error}
     activeSessionRef.current = null;
     activeSessionLiveMsRef.current = 0;
     setActiveSession(null);
     stateRef.current = { ...stateRef.current, activeCheckpoint: stamped };
     setState((prev) => ({ ...prev, activeCheckpoint: stamped }));
-    try {
-      await repoRef.current.saveCheckpoint(stamped);
-    } catch {
-      // ignore
-    }
   }, []);
 
   const commitExerciseAttempt = useCallback(
@@ -1584,11 +1590,6 @@ export const AppProvider: React.FC<{
           : stateRef.current.confusions,
         activeCheckpoint: updatedCheckpoint,
       };
-      activeSessionRef.current = updatedCheckpoint;
-      stateRef.current = nextState;
-      setActiveSession(updatedCheckpoint);
-      setState(nextState);
-
       try {
         await repoRef.current.commitReview({
           target: updatedTarget,
@@ -1597,9 +1598,15 @@ export const AppProvider: React.FC<{
           confusionUpdate,
           checkpoint: updatedCheckpoint,
         });
-      } catch {
-        // continue gracefully in memory fallback
+      } catch(error) {
+        // The embedded host is durable and revision checked. A conflict must
+        // not advance the card, produce evidence, or report a successful save.
+        if(repoRef.current.kind==='host-supplied')throw error;
       }
+      activeSessionRef.current = updatedCheckpoint;
+      stateRef.current = nextState;
+      setActiveSession(updatedCheckpoint);
+      setState(nextState);
 
       if (evidenceSinkRef.current) {
         const evidenceEvent = reviewEvent
@@ -2454,6 +2461,7 @@ export const AppProvider: React.FC<{
       logStudyTimerToRoutine,
       activeSession,
       setLiveSessionActiveMs,
+      saveActiveCardDraft,
       lastSummary,
       clearLastSummary: () => setLastSummary(null),
       inspectedKanaId,
@@ -2546,6 +2554,7 @@ export const AppProvider: React.FC<{
       logStudyTimerToRoutine,
       activeSession,
       setLiveSessionActiveMs,
+      saveActiveCardDraft,
       lastSummary,
       inspectedKanaId,
       audioCapabilities,

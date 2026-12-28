@@ -1647,7 +1647,7 @@ export default function App() {
         return;
       }
       if (cp.kind === 'grammar_practice') {
-        setPracticeTab(cp.id === 'active-forge' ? 'forge' : 'grammar');
+        setPracticeTab(cp.id === 'active-forge' ? 'forge' : cp.id.startsWith('active-transfer-') ? 'transfer' : cp.id.startsWith('active-journey-') ? 'journey' : 'grammar');
         if (cp.level) setPracticeInitLevel(cp.level);
         setAssessmentInitTab(undefined);
         setAssessmentInitUnitId(undefined);

@@ -351,7 +351,7 @@ export async function connect() {
           glyph: x.kind === "reading" ? "読" : x.kind === "dialogue" ? "話" : "文",
           title: {en:x.titleEn,ko:x.titleKo,de:x.titleDe || x.titleEn},
           detail: x.level || "",
-          href: "/?module=bunshou&section=resume&checkpoint=" + encodeURIComponent(x.id),
+          href: x.id==="active-listening-lab" || x.id==="active-listening-depth" ? "/?module=bunshou&section=reading&lab=1&resumeListening=1&level="+encodeURIComponent(x.level??"")+(x.id==="active-listening-depth"?"&depth=1&depthQuestion="+encodeURIComponent(String((x.listeningState as {key?:string}|undefined)?.key??"").slice(6)):"") : "/?module=bunshou&section=resume&checkpoint=" + encodeURIComponent(x.id),
           updatedAt:x.updatedAt
         })),
       ].sort((a,b) => String(b.updatedAt).localeCompare(String(a.updatedAt))),

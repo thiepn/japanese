@@ -6,13 +6,18 @@ import {createAttemptSeed,getOptionPermutation} from '../utils/optionPermutation
 import {speakJapaneseSentence,cancelSpeech,isAudioGenerationCurrent} from '../utils/audio';
 import {t3} from '../utils/i18n';
 import {JapaneseTextarea} from './JapaneseInput';
+import type {ResumableSessionCheckpoint} from '../utils/navigation';
 const panel='rounded-2xl border p-4 sm:p-6 space-y-4',button='inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold disabled:opacity-45';
 const paper={background:'var(--paper)',color:'var(--ink)',borderColor:'var(--stroke)'},card={background:'var(--card)',color:'var(--ink)',borderColor:'var(--stroke)'},accent={background:'var(--appearance-accent)',color:'var(--appearance-button-ink)',borderColor:'var(--appearance-accent)'};
-type Props={appState:PersistedAppState;lang:UiLanguage;level:LevelId;onRecord?:(r:PracticeActivityRecord)=>void;mode:'transfer'|'journey'};
-type ProdProps={task:Production;lang:UiLanguage;speaking?:boolean;hint?:string;onDone:(assisted:boolean)=>void};
-function Produce({task,lang,speaking=false,hint,onDone}:ProdProps){
+type Props={appState:PersistedAppState;lang:UiLanguage;level:LevelId;onRecord?:(r:PracticeActivityRecord)=>void;mode:'transfer'|'journey';onSave?:(cp:ResumableSessionCheckpoint)=>void;onClear?:(id:string)=>void};
+type ActivityDraft={kind:'produce';draft:string;showHint:boolean;revealed:boolean;spoken:boolean}|{kind:'objective';picked:number|null;heard:boolean;transcript:boolean;rate:number};
+type JourneyDraft={selected:string;seed:string;results:JourneyOutcome[];draft:ActivityDraft|null};
+type ProdProps={task:Production;lang:UiLanguage;speaking?:boolean;hint?:string;initial?:ActivityDraft|null;onDraft?:(d:ActivityDraft)=>void;onDone:(assisted:boolean)=>void};
+function Produce({task,lang,speaking=false,hint,initial,onDraft,onDone}:ProdProps){
  const l=(en:string,ko:string,de:string)=>t3(lang,en,ko,de);
- const [draft,setDraft]=useState(''),[showHint,setShowHint]=useState(false),[revealed,setRevealed]=useState(false),[spoken,setSpoken]=useState(false);
+ const prior=initial?.kind==='produce'?initial:undefined;
+ const [draft,setDraft]=useState(prior?.draft??''),[showHint,setShowHint]=useState(!!prior?.showHint),[revealed,setRevealed]=useState(!!prior?.revealed),[spoken,setSpoken]=useState(!!prior?.spoken);
+ useEffect(()=>{onDraft?.({kind:'produce',draft,showHint,revealed,spoken})},[draft,showHint,revealed,spoken,onDraft]);
  const lock=useRef(false);
  return <div className="space-y-4" data-testid="transfer-production">
   <p className="text-base font-semibold">{task.prompt[lang]}</p>
@@ -32,10 +37,12 @@ function Produce({task,lang,speaking=false,hint,onDone}:ProdProps){
   </div>}
  </div>;
 }
-function Objective({item,step,lang,seed,voice,onDone}:{item:Journey;step:'reading'|'listening'|'vocabulary';lang:UiLanguage;seed:string;voice?:string;onDone:(r:JourneyOutcome)=>void}){
+function Objective({item,step,lang,seed,voice,initial,onDraft,onDone}:{item:Journey;step:'reading'|'listening'|'vocabulary';lang:UiLanguage;seed:string;voice?:string;initial?:ActivityDraft|null;onDraft?:(d:ActivityDraft)=>void;onDone:(r:JourneyOutcome)=>void}){
  const l=(en:string,ko:string,de:string)=>t3(lang,en,ko,de);
  const task=step==='reading'?item.reading:step==='listening'?item.listening:item.vocabulary;
- const [picked,setPicked]=useState<number|null>(null),[heard,setHeard]=useState(false),[transcript,setTranscript]=useState(false),[playing,setPlaying]=useState(false),[error,setError]=useState(''),[rate,setRate]=useState(.9);
+ const prior=initial?.kind==='objective'?initial:undefined;
+ const [picked,setPicked]=useState<number|null>(prior?.picked??null),[heard,setHeard]=useState(!!prior?.heard),[transcript,setTranscript]=useState(!!prior?.transcript),[playing,setPlaying]=useState(false),[error,setError]=useState(''),[rate,setRate]=useState(prior?.rate??.9);
+ useEffect(()=>{onDraft?.({kind:'objective',picked,heard,transcript,rate})},[picked,heard,transcript,rate,onDraft]);
  const token=useRef<number|null>(null),timer=useRef<ReturnType<typeof setTimeout>|null>(null),lock=useRef(false);
  const clear=()=>{if(timer.current!==null)clearTimeout(timer.current);timer.current=null;};
  const stop=()=>{clear();if(token.current!==null&&isAudioGenerationCurrent(token.current))cancelSpeech();token.current=null;};
@@ -78,23 +85,40 @@ export function TransferJourneyStudio(props:Props){
  if(props.mode==='journey'&&item&&(step==='reading'||step==='listening'||step==='vocabulary'))return <JourneyRecovery {...props} item={item} step={step}/>;
  return <FullTransferJourneyStudio {...props}/>;
 }
-function FullTransferJourneyStudio({appState,lang,level,onRecord,mode}:Props){
+function FullTransferJourneyStudio({appState,lang,level,onRecord,mode,onSave,onClear}:Props){
  const l=(en:string,ko:string,de:string)=>t3(lang,en,ko,de),history=appState.practiceHistory??[];
  const transferItems=transferBank.filter(x=>x.level===level),journeyItems=journeyBank.filter(x=>x.level===level);
  const historyFor=(id:string)=>history.filter(r=>r.format==='grammar_transfer'&&r.itemId===id&&r.outcomes.self_assessed===1).sort((a,b)=>b.completedAt.localeCompare(a.completedAt));
  const recent=recentTransferTarget(history);
  const ordered=()=>[...transferItems].sort((a,b)=>Number(!!historyFor(a.id).length)-Number(!!historyFor(b.id).length)||(recent.get(b.targetId)??'').localeCompare(recent.get(a.targetId)??'')||(historyFor(a.id)[0]?.completedAt??'').localeCompare(historyFor(b.id)[0]?.completedAt??'')||a.id.localeCompare(b.id));
- const q=new URLSearchParams(location.search);
- const [selected,setSelected]=useState(()=>mode==='transfer'?(transferItems.find(i=>i.id===q.get('transferItem'))??ordered()[0]).id:(journeyItems.find(i=>i.id===q.get('journeyItem'))??journeyItems[0]).id);
- const [seed,setSeed]=useState(()=>createAttemptSeed(mode)),[results,setResults]=useState<JourneyOutcome[]>([]),[done,setDone]=useState(false);
+ const q=new URLSearchParams(location.search),checkpointId='active-'+mode+'-'+level;
+ const requested=q.get(mode==='transfer'?'transferItem':'journeyItem');
+ const [prior]=useState(()=>{
+  const state=(appState.sessionCheckpoints?.[checkpointId] as ResumableSessionCheckpoint|undefined)?.transferJourneyState as JourneyDraft|undefined,items=mode==='transfer'?transferItems:journeyItems;
+  if(!state||!items.some(i=>i.id===state.selected)||requested&&requested!==state.selected||typeof state.seed!=='string'||state.seed.length>200||!Array.isArray(state.results)||state.results.length>=journeySteps.length||mode==='transfer'&&state.results.length||!state.results.every((r,i)=>r.step===journeySteps[i]&&['correct','incorrect','self_assessed'].includes(r.outcome)&&typeof r.assisted==='boolean')||history.some(r=>r.id.startsWith(state.seed+':'+state.selected+':')||r.id===state.seed+':'+state.selected))return undefined;
+  const d=state.draft;
+  let draft:ActivityDraft|null=null;
+  if(d?.kind==='produce')draft={kind:'produce',draft:typeof d.draft==='string'?d.draft.slice(0,2000):'',showHint:d.showHint===true,revealed:d.revealed===true,spoken:d.spoken===true};
+  if(d?.kind==='objective')draft={kind:'objective',picked:Number.isInteger(d.picked)&&Number(d.picked)>=0&&Number(d.picked)<4?d.picked:null,heard:d.heard===true,transcript:d.transcript===true,rate:[.7,.9,1].includes(d.rate)?d.rate:.9};
+  return {...state,draft};
+ });
+ const [selected,setSelected]=useState(()=>prior?.selected??(mode==='transfer'?(transferItems.find(i=>i.id===requested)??ordered()[0]).id:(journeyItems.find(i=>i.id===requested)??journeyItems[0]).id));
+ const [seed,setSeed]=useState(()=>prior?.seed??createAttemptSeed(mode)),[results,setResults]=useState<JourneyOutcome[]>(prior?.results??[]),[done,setDone]=useState(false);
+ const [activityDraft,setActivityDraft]=useState<ActivityDraft|null>(prior?.draft??null);
+ useEffect(()=>{
+  if(done)return;
+  const d=activityDraft,meaningful=results.length>0||(d?.kind==='produce'&&(d.draft||d.showHint||d.revealed||d.spoken))||(d?.kind==='objective'&&(d.picked!==null||d.heard||d.transcript));
+  if(!meaningful){onClear?.(checkpointId);return;}
+  onSave?.({id:checkpointId,kind:'grammar_practice',level,updatedAt:new Date().toISOString(),titleEn:mode==='transfer'?'Grammar transfer':'Integrated journey',titleKo:mode==='transfer'?'문법 전이 연습':'통합 상황 연습',titleDe:mode==='transfer'?'Grammatiktransfer':'Integrierte Situation',currentIndex:results.length,completedCount:results.length,transferJourneyState:{selected,seed,results,draft:activityDraft}});
+ },[selected,seed,results,activityDraft,done,onSave]);
  const [savedAssisted,setSavedAssisted]=useState(false);
  const lock=useRef(false);
- const reset=(id=selected)=>{setSelected(id);setSeed(createAttemptSeed(mode));setResults([]);setDone(false);setSavedAssisted(false);lock.current=false;};
+ const reset=(id=selected)=>{setSelected(id);setSeed(createAttemptSeed(mode));setResults([]);setActivityDraft(null);setDone(false);setSavedAssisted(false);lock.current=false;onClear?.(checkpointId);};
  const tf=transferItems.find(i=>i.id===selected)??ordered()[0],journey=journeyItems.find(i=>i.id===selected)??journeyItems[0];
  const activeStep=journeySteps[results.length];
  const stepNames:Record<JourneyStep,string>={reading:l('Reading','읽기','Lesen'),listening:l('Listening','듣기','Hören'),vocabulary:l('Vocabulary','어휘','Wortschatz'),writing:l('Writing','쓰기','Schreiben'),speaking:l('Speaking','말하기','Sprechen')};
- const finishTransfer=(assisted:boolean)=>{if(lock.current)return;lock.current=true;onRecord?.({id:seed+':'+tf.id,format:'grammar_transfer',completedAt:new Date().toISOString(),level,itemId:tf.id,targetIds:[tf.targetId],totalItems:1,outcomes:{self_assessed:1},assistedCount:Number(assisted)});setSavedAssisted(assisted);setDone(true);};
- const advance=(result:JourneyOutcome)=>{if(result.step!==activeStep||lock.current)return;const next=[...results,result];setResults(next);if(next.length===journeySteps.length){lock.current=true;for(const record of journeyRecords(journey.id,seed,level,next,new Date().toISOString()))onRecord?.(record);setDone(true);}};
+ const finishTransfer=(assisted:boolean)=>{if(lock.current)return;lock.current=true;onRecord?.({id:seed+':'+tf.id,format:'grammar_transfer',completedAt:new Date().toISOString(),level,itemId:tf.id,targetIds:[tf.targetId],totalItems:1,outcomes:{self_assessed:1},assistedCount:Number(assisted)});setSavedAssisted(assisted);setDone(true);onClear?.(checkpointId);};
+ const advance=(result:JourneyOutcome)=>{if(result.step!==activeStep||lock.current)return;const next=[...results,result];setResults(next);setActivityDraft(null);if(next.length===journeySteps.length){lock.current=true;for(const record of journeyRecords(journey.id,seed,level,next,new Date().toISOString()))onRecord?.(record);setDone(true);onClear?.(checkpointId);}};
  const items=mode==='transfer'?transferItems:journeyItems;
  const completed=items.filter(i=>mode==='transfer'?historyFor(i.id).length:journeyCompletion(history,i.id)).length;
  return <section className={panel} style={card} data-testid={mode==='transfer'?'grammar-transfer-r107':'integrated-journey-r108'}>
@@ -105,12 +129,12 @@ function FullTransferJourneyStudio({appState,lang,level,onRecord,mode}:Props){
    <h3 className="text-lg font-semibold">{l('Practice saved','연습 저장됨','Übung gespeichert')}</h3>
    {mode==='transfer'?<p>{savedAssisted?l('Self-reviewed with grammar hint','문법 힌트 사용 후 자기 검토','Selbstprüfung mit Grammatikhilfe'):l('Self-reviewed without a grammar hint','문법 힌트 없이 자기 검토','Selbstprüfung ohne Grammatikhilfe')}</p>:<><p>{results.filter(x=>x.outcome==='correct').length}/3 {l('objective answers correct','객관식 정답','objektive Antworten richtig')} · 2 {l('responses self-reviewed','응답 자기 검토','Antworten selbst geprüft')}</p><p>{results.filter(x=>x.assisted).length} {l('supported activities','도움 받은 활동','unterstützte Aktivitäten')}</p></>}
    <button className={button} style={accent} onClick={()=>reset(mode==='transfer'?(ordered().find(x=>x.id!==tf.id)??tf).id:journey.id)}>{mode==='transfer'?l('Next situation','다음 상황','Nächste Situation'):l('Repeat journey','상황 다시 연습','Situation wiederholen')}</button>
-  </div>:mode==='transfer'?<Produce key={seed} task={tf} lang={lang} hint={transferTargetById.get(tf.targetId)?.form} onDone={finishTransfer}/>:<div className="space-y-4">
+  </div>:mode==='transfer'?<Produce key={seed} task={tf} lang={lang} hint={transferTargetById.get(tf.targetId)?.form} initial={activityDraft} onDraft={setActivityDraft} onDone={finishTransfer}/>:<div className="space-y-4">
    <p>{journey.context[lang]}</p>
    <ol className="flex flex-wrap gap-2 text-sm" aria-label={l('Journey stages','상황 단계','Situationsschritte')}>{journeySteps.map((s,i)=><li key={s} className="rounded-lg border px-3 py-2" style={s===activeStep?accent:paper} aria-current={s===activeStep?'step':undefined}>{i+1}. {stepNames[s]}{i<results.length?' ✓':''}</li>)}</ol>
    {results.length>0&&<details className="rounded-xl border p-3" style={paper}><summary>{l('Revisit written notice','안내문 다시 보기','Hinweis erneut lesen')}</summary><p lang="ja" className="font-jp mt-2">{journey.reading.text}</p></details>}
-   {activeStep==='reading'||activeStep==='listening'||activeStep==='vocabulary'?<Objective key={seed+':'+activeStep} item={journey} step={activeStep} lang={lang} seed={seed} voice={appState.settings.preferredVoiceURI} onDone={advance}/>:activeStep&&<Produce key={seed+':'+activeStep} task={journey[activeStep]} lang={lang} speaking={activeStep==='speaking'} onDone={assisted=>advance({step:activeStep,outcome:'self_assessed',assisted})}/>}
+   {activeStep==='reading'||activeStep==='listening'||activeStep==='vocabulary'?<Objective key={seed+':'+activeStep} item={journey} step={activeStep} lang={lang} seed={seed} voice={appState.settings.preferredVoiceURI} initial={activityDraft} onDraft={setActivityDraft} onDone={advance}/>:activeStep&&<Produce key={seed+':'+activeStep} task={journey[activeStep]} lang={lang} speaking={activeStep==='speaking'} initial={activityDraft} onDraft={setActivityDraft} onDone={assisted=>advance({step:activeStep,outcome:'self_assessed',assisted})}/>}
   </div>}
-  {!done&&<details className="text-sm"><summary>{l('Restart activity','연습 다시 시작','Übung neu starten')}</summary><p className="my-2">{l('Incomplete attempts are not saved.','완료하지 않은 시도는 저장되지 않습니다.','Unvollständige Versuche werden nicht gespeichert.')}</p><button className={button} style={paper} onClick={()=>reset()}>{l('Restart','다시 시작','Neu starten')}</button></details>}
+  {!done&&<details className="text-sm"><summary>{l('Restart activity','연습 다시 시작','Übung neu starten')}</summary><p className="my-2">{l('Restart discards this unfinished draft.','다시 시작하면 미완성 초안이 삭제됩니다.','Neustart verwirft diesen offenen Entwurf.')}</p><button className={button} style={paper} onClick={()=>reset()}>{l('Restart','다시 시작','Neu starten')}</button></details>}
  </section>
 }

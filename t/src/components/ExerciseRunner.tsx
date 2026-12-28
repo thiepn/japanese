@@ -1,3 +1,4 @@
+import {normalizeKanaCardDraft} from '../engine/cardDraft';
 import {useDisclosure,AssistanceNotice} from '../../../disclosure';
 import {LessonMeter,ReturnToPlan} from "../../../Learning"
 import React, { useEffect, useMemo, useRef, useState } from 'react';
@@ -29,6 +30,7 @@ import type {
   FsrsRatingValue,
   JapaneseFontStyle,
   SessionCheckpoint,
+  KanaCardDraft,
 } from '../domain/types';
 import { evaluateExerciseAnswer, type EvaluationResult } from '../engine/evaluator';
 import {
@@ -56,6 +58,7 @@ export const ExerciseRunner: React.FC = () => {
     state,
     activeSession,
     setLiveSessionActiveMs,
+    saveActiveCardDraft,
     commandPaletteOpen,
     inspectedKanaId,
     audioCapabilities,
@@ -88,6 +91,7 @@ export const ExerciseRunner: React.FC = () => {
   const activeMsRef = useRef(activeSession?.activeMs ?? 0);
   const isSubmittingRef = useRef(false);
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const [saveFailed,setSaveFailed]=useState(false);
 
   const currentItem = activeSession ? activeSession.items[activeSession.currentIndex] : null;
   const currentKana = currentItem ? KANA_BY_ID[currentItem.kanaId] : null;
@@ -125,6 +129,13 @@ export const ExerciseRunner: React.FC = () => {
     setHasAttemptedCurrent(false);
     setQuestionStartMs(Date.now());
     setUndoBanner(null);
+    const saved=currentItem&&normalizeKanaCardDraft(activeSession?.cardDraft,currentItem);
+    if(saved){
+      setTypedInput(saved.typedInput);setSelectedTiles(saved.selectedTiles);setHintsShown(saved.hintsShown);
+      setRevealed(saved.revealed);setHasAttemptedCurrent(saved.hasAttempted);setEvalResult(saved.result??null);
+      if(saved.awaitingRating){setAwaitingRating(true);void loadPreviews()}
+      return;
+    }
 
     if (currentItem && currentItem.answerInterface === 'typed_input') {
       window.setTimeout(() => inputRef.current?.focus(), 60);
@@ -158,7 +169,30 @@ export const ExerciseRunner: React.FC = () => {
   }, [hintsShown, revealed]);
 
   const aid=useDisclosure(currentItem?.kanaId??'',currentItem?.skill??'',activeSession?.sessionId??'',currentItem?.expectedAnswers??[])
+  const makeDraft=():KanaCardDraft|undefined=>currentItem?{itemId:currentItem.id,typedInput,selectedTiles,hintsShown,revealed,awaitingRating,hasAttempted:hasAttemptedCurrent,result:evalResult??undefined}:undefined;
+  const draftState=useRef({key:'',fingerprint:'',support:''});
+  useEffect(()=>{
+    if(!activeSession||!currentItem||isSubmittingRef.current||submitting||isComposing)return;
+    const key=activeSession.sessionId+':'+activeSession.currentIndex+':'+currentItem.id,draft=makeDraft()!;
+    if(draftState.current.key!==key){draftState.current={key,fingerprint:'',support:''};return}
+    if(activeSession.completedItemIds.includes(currentItem.id))return;
+    if(!draft.typedInput&&!draft.selectedTiles.length&&!draft.hintsShown&&!draft.revealed&&!draft.result&&!draftState.current.fingerprint)return;
+    const fingerprint=JSON.stringify(draft),support=JSON.stringify([draft.hintsShown,draft.revealed,draft.result,draft.awaitingRating]);
+    const save=()=>{
+      if(isSubmittingRef.current||draftState.current.key!==key||draftState.current.fingerprint===fingerprint)return;
+      draftState.current={key,fingerprint,support};
+      void saveActiveCardDraft(activeSession.sessionId,activeSession.currentIndex,draft).catch(()=>{setSaveFailed(true);if(draftState.current.key===key)draftState.current.fingerprint=''});
+    };
+    const timer=window.setTimeout(save,(draft.revealed||draft.hintsShown||draft.result)&&support!==draftState.current.support?0:250);
+    const hide=()=>{if(document.visibilityState==='hidden')save()};
+    document.addEventListener('visibilitychange',hide);
+    return()=>{clearTimeout(timer);document.removeEventListener('visibilitychange',hide)};
+  },[activeSession?.sessionId,activeSession?.currentIndex,currentItem?.id,typedInput,selectedTiles,hintsShown,revealed,awaitingRating,hasAttemptedCurrent,evalResult,submitting,isComposing,saveActiveCardDraft]);
   if (!activeSession || !currentItem) return null;
+  const exitWithDraft=async()=>{
+    if(isSubmittingRef.current)return;
+    try{await pauseAndExitSession({...activeSession,activeMs:activeMsRef.current,cardDraft:makeDraft()})}catch{setSaveFailed(true)}
+  };
 
   const progressPct = Math.round(((activeSession.currentIndex + 1) / activeSession.items.length) * 100);
 
@@ -168,7 +202,7 @@ export const ExerciseRunner: React.FC = () => {
     ratingOverride?: FsrsRatingValue;
     confusedWithKanaId?: string;
   }) => {
-    if (isSubmittingRef.current) return;
+    if (isSubmittingRef.current||activeSession.completedItemIds.includes(currentItem.id)) return;
     isSubmittingRef.current = true;
     setSubmitting(true);
     try {
@@ -178,6 +212,7 @@ export const ExerciseRunner: React.FC = () => {
 
       const nextCheckpoint: SessionCheckpoint = {
         ...activeSession,
+        cardDraft:undefined,
         activeMs: activeMsRef.current,
         currentIndex: isFinished ? activeSession.currentIndex : nextIndex,
         completedItemIds: [...activeSession.completedItemIds, currentItem.id],
@@ -218,7 +253,8 @@ export const ExerciseRunner: React.FC = () => {
             : nextCheckpoint.committedEventIds,
         });
       }
-    } finally {
+    }catch{setSaveFailed(true)}
+    finally {
       isSubmittingRef.current = false;
       setSubmitting(false);
     }
@@ -405,7 +441,7 @@ export const ExerciseRunner: React.FC = () => {
 
   return (
     <div className="r89-foundations-session mx-auto max-w-3xl px-4 py-6 sm:px-6">
-      {aid.seen && <AssistanceNotice/>}
+      {aid.seen && <AssistanceNotice/>}{saveFailed&&<p role="alert">{tr(locale,"Progress was not saved. Reload saved progress before continuing.","진도가 저장되지 않았습니다. 계속하기 전에 저장된 진도를 다시 불러오세요.","Fortschritt wurde nicht gespeichert. Lade den gespeicherten Stand vor dem Weiterlernen.")}</p>}
       <div className="r89-study-tools flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4 dark:border-slate-800">
         <div className="min-w-0">
           <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
@@ -439,7 +475,7 @@ export const ExerciseRunner: React.FC = () => {
           <button
             type="button"
             onClick={() =>
-              void pauseAndExitSession({ ...activeSession, activeMs: activeMsRef.current })
+              void exitWithDraft()
             }
             className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-50 hover:text-slate-900 dark:border-slate-700/80 dark:bg-[#1A2232] dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
           >
@@ -489,7 +525,7 @@ export const ExerciseRunner: React.FC = () => {
             <button
               type="button"
               onClick={() =>
-                void pauseAndExitSession({ ...activeSession, activeMs: activeMsRef.current })
+                void exitWithDraft()
               }
               className="rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 dark:border-slate-700/80 dark:bg-[#1A2232] dark:text-slate-200 dark:hover:bg-slate-800"
             >
@@ -1030,7 +1066,7 @@ export const ExerciseRunner: React.FC = () => {
                   )}
 
                   {/* Interval Preview Rating Bar OR Simple Next */}
-                  {awaitingRating && previews.length > 0 ? (
+                  {awaitingRating && previews.length===0 ? <p role="status">{tr(locale,"Loading review intervals…","복습 간격 불러오는 중…","Wiederholungsintervalle werden geladen…")}</p> : awaitingRating && previews.length > 0 ? (
                     <div className="space-y-2.5">
                       <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                         {t(locale, 'session.ratingPrompt')}

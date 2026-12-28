@@ -259,6 +259,10 @@ export interface ResumableSessionCheckpoint {
   } | null;
   /** Sentence Forge native resumable practice state, validated by its own component. */
   forgeState?: unknown;
+  /** Exact unfinished grammar-transfer/integrated journey state. */
+  transferJourneyState?: unknown;
+  /** Durable script/listening practice draft. */
+  listeningState?: unknown;
   grammarReviewIds?: string[];
   grammarReviewRevisions?: Record<string,number>;
   grammarReviewSkipped?: number;
