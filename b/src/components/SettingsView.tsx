@@ -1121,9 +1121,9 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             <p className="mt-1 text-xs text-stone-600 dark:text-slate-400">
               {t3(
                 lang,
-                `Install Bunshō (文章) on your home screen or desktop for full offline study of all ${CURRICULUM_MANIFEST.totalSentences.toLocaleString(intlLocale)} A1–C1 sentences, ${CURRICULUM_MANIFEST.totalGrammarLessons} grammar lessons (${CURRICULUM_MANIFEST.totalGrammarTargets} targets), ${CURRICULUM_MANIFEST.totalReadings} graded readings, and Shodō calligraphy without an internet connection.`,
-                `홈 화면이나 데스크톱에 Bunshō (文章)를 설치하면 인터넷 연결 없이도 A1–C1 문장 ${CURRICULUM_MANIFEST.totalSentences.toLocaleString(intlLocale)}개, 문법 강의 ${CURRICULUM_MANIFEST.totalGrammarLessons}개(목표 ${CURRICULUM_MANIFEST.totalGrammarTargets}개), 단계별 독해 ${CURRICULUM_MANIFEST.totalReadings}편, 서예(書道) 연습을 오프라인으로 학습할 수 있습니다.`,
-                `Installiere Bunshō (文章) auf deinem Startbildschirm oder Desktop, um alle ${CURRICULUM_MANIFEST.totalSentences.toLocaleString(intlLocale)} A1–C1-Sätze, ${CURRICULUM_MANIFEST.totalGrammarLessons} Grammatiklektionen (${CURRICULUM_MANIFEST.totalGrammarTargets} Lernziele), ${CURRICULUM_MANIFEST.totalReadings} abgestuften Lesetexte und Shodō-Kalligrafie vollständig offline zu lernen.`
+                `Install THIEPN Japanese on your home screen or desktop for full offline study of all ${CURRICULUM_MANIFEST.totalSentences.toLocaleString(intlLocale)} A1–C1 sentences, ${CURRICULUM_MANIFEST.totalGrammarLessons} grammar lessons (${CURRICULUM_MANIFEST.totalGrammarTargets} targets), ${CURRICULUM_MANIFEST.totalReadings} graded readings, and Shodō calligraphy without an internet connection.`,
+                `홈 화면이나 데스크톱에 THIEPN Japanese를 설치하면 인터넷 연결 없이도 A1–C1 문장 ${CURRICULUM_MANIFEST.totalSentences.toLocaleString(intlLocale)}개, 문법 강의 ${CURRICULUM_MANIFEST.totalGrammarLessons}개(목표 ${CURRICULUM_MANIFEST.totalGrammarTargets}개), 단계별 독해 ${CURRICULUM_MANIFEST.totalReadings}편, 서예(書道) 연습을 오프라인으로 학습할 수 있습니다.`,
+                `Installiere THIEPN Japanese auf deinem Startbildschirm oder Desktop, um alle ${CURRICULUM_MANIFEST.totalSentences.toLocaleString(intlLocale)} A1–C1-Sätze, ${CURRICULUM_MANIFEST.totalGrammarLessons} Grammatiklektionen (${CURRICULUM_MANIFEST.totalGrammarTargets} Lernziele), ${CURRICULUM_MANIFEST.totalReadings} abgestuften Lesetexte und Shodō-Kalligrafie vollständig offline zu lernen.`
               )}
             </p>
           </div>

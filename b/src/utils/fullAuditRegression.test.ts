@@ -303,7 +303,7 @@ test('UI audit fixes are preserved across App, PracticeView, TopNav, StudyView, 
 
   const pwaSrc = readSrc('src/components/PWAInstallPrompt.tsx');
   assert.ok(
-    pwaSrc.includes("e.key === 'Escape'") && pwaSrc.includes('onClick={() => setShowGuideModal(false)}'),
+    pwaSrc.includes('dialog.showModal()') && pwaSrc.includes('onClose={() => setShowGuideModal(false)}') && pwaSrc.includes('e.target === e.currentTarget'),
     'PWA install guide modal must support Escape and backdrop click to close'
   );
 });

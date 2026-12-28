@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Download, Smartphone, WifiOff, X } from 'lucide-react';
 import { UiLanguage } from '../types/curriculum';
 import { t3 } from '../utils/i18n';
@@ -22,7 +22,8 @@ export function usePWAInstall() {
     setIsInstalled(isStandalone);
 
     const userAgent = window.navigator.userAgent.toLowerCase();
-    const isIOSDevice = /iphone|ipad|ipod/.test(userAgent);
+    const isIOSDevice = /iphone|ipad|ipod/.test(userAgent) ||
+      (window.navigator.platform === "MacIntel" && window.navigator.maxTouchPoints > 1);
     setIsIOS(isIOSDevice);
 
     const handleBeforeInstallPrompt = (e: Event) => {
@@ -46,12 +47,18 @@ export function usePWAInstall() {
 
   const install = async () => {
     if (!deferredPrompt) return false;
-    await deferredPrompt.prompt();
-    const { outcome } = await deferredPrompt.userChoice;
-    if (outcome === 'accepted') {
-      setIsInstalled(true);
-      setDeferredPrompt(null);
-      return true;
+    // A browser install event can only be prompted once, even after dismissal.
+    const prompt = deferredPrompt;
+    setDeferredPrompt(null);
+    try {
+      await prompt.prompt();
+      const { outcome } = await prompt.userChoice;
+      if (outcome === 'accepted') {
+        setIsInstalled(true);
+        return true;
+      }
+    } catch {
+      // A consumed or unavailable native prompt falls back to manual instructions.
     }
     return false;
   };
@@ -98,16 +105,10 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
   const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
   const [showGuideModal, setShowGuideModal] = useState(false);
 
+  const guideRef = useRef<HTMLDialogElement>(null);
   useEffect(() => {
-    if (!showGuideModal) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        setShowGuideModal(false);
-      }
-    };
-    window.addEventListener('keydown', onKeyDown, true);
-    return () => window.removeEventListener('keydown', onKeyDown, true);
+    const dialog = guideRef.current;
+    if (showGuideModal && dialog && !dialog.open) dialog.showModal();
   }, [showGuideModal]);
 
   if (isInstalled) {
@@ -145,9 +146,9 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
               ? t3(uiLanguage, 'Install App', '앱 설치', 'App installieren')
               : t3(
                   uiLanguage,
-                  'Install Bunshō App (アプリ)',
-                  'Bunshō 앱 설치 (アプリ)',
-                  'Bunshō-App installieren (アプリ)'
+                  'Install THIEPN Japanese App (アプリ)',
+                  'THIEPN Japanese 앱 설치 (アプリ)',
+                  'THIEPN Japanese-App installieren (アプリ)'
                 )}
           </span>
         </button>
@@ -174,22 +175,21 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
       )}
 
       {showGuideModal && (
-        <div
-          role="dialog"
+        <dialog
+          ref={guideRef}
+          data-testid="pwa-install-guide"
+          onClose={() => setShowGuideModal(false)}
           aria-modal="true"
           aria-label={t3(
             uiLanguage,
-            'Install Bunshō as an Offline App',
-            'Bunshō 오프라인 앱 설치 안내',
-            'Bunshō als Offline-App installieren'
+            'Install THIEPN Japanese as an Offline App',
+            'THIEPN Japanese 오프라인 앱 설치 안내',
+            'THIEPN Japanese als Offline-App installieren'
           )}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4"
-          onClick={() => setShowGuideModal(false)}
+          className="fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-md max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain rounded-2xl bg-[#FCFBF7] dark:bg-[#141923] border border-[#DFD6C7] dark:border-slate-800 p-0 shadow-xl backdrop:bg-black/55"
+          onClick={(e) => { if (e.target === e.currentTarget) guideRef.current?.close(); }}
         >
-          <div
-            className="w-full max-w-md rounded-2xl bg-[#FCFBF7] dark:bg-[#141923] border border-[#DFD6C7] dark:border-slate-800 p-6 shadow-xl"
-            onClick={(e) => e.stopPropagation()}
-          >
+          <div className="p-4 sm:p-6">
             <div className="flex items-start justify-between gap-3">
               <div>
                 <div className="text-[11px] font-bold uppercase tracking-wider text-[#C83E2B] dark:text-rose-400">
@@ -203,22 +203,22 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
                 <h3 className="mt-1 font-display text-lg font-bold text-stone-900 dark:text-white">
                   {t3(
                     uiLanguage,
-                    'Install Bunshō (文章) on Your Device',
-                    '기기에 Bunshō (文章) 앱 설치하기',
-                    'Bunshō (文章) auf deinem Gerät installieren'
+                    'Install THIEPN Japanese on Your Device',
+                    '기기에 THIEPN Japanese 앱 설치하기',
+                    'THIEPN Japanese auf deinem Gerät installieren'
                   )}
                 </h3>
               </div>
               <button
                 type="button"
-                onClick={() => setShowGuideModal(false)}
+                onClick={() => guideRef.current?.close()}
                 aria-label={t3(
                   uiLanguage,
                   'Close install instructions',
                   '설치 안내 닫기',
                   'Installationsanleitung schließen'
                 )}
-                className="p-1.5 rounded-lg text-stone-500 hover:bg-stone-100 dark:hover:bg-slate-800 cursor-pointer"
+                className="shrink-0 min-h-11 min-w-11 flex items-center justify-center rounded-lg text-stone-500 hover:bg-stone-100 dark:hover:bg-slate-800 cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -267,21 +267,20 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
                 <p className="mt-1">
                   {uiLanguage === 'ko' ? (
                     <>
-                      브라우저 주소창의 <strong>Bunshō 설치</strong> 아이콘을 클릭하거나 브라우저
-                      메뉴에서 <strong>앱 설치</strong>를 선택하면 오프라인 전용 창으로 실행할 수
-                      있습니다.
+                      설치를 지원하는 브라우저에서는 주소창의 설치 아이콘을 누르거나 메뉴에서
+                      <strong>앱 설치</strong>를 선택하세요. 이 옵션이 없으면 브라우저에서 계속 학습할 수 있습니다.
                     </>
                   ) : uiLanguage === 'de' ? (
                     <>
-                      Klicke in der Adressleiste auf <strong>Bunshō installieren</strong> (oder wähle
-                      im Browsermenü <strong>App installieren</strong>), um Bunshō in einem eigenen
-                      offlinefähigen Fenster zu nutzen.
+                      Wenn dein Browser die Installation unterstützt, nutze das Installationssymbol in der
+                      Adressleiste oder wähle im Menü <strong>App installieren</strong>. Ist beides nicht verfügbar,
+                      kannst du im Browser weiterlernen.
                     </>
                   ) : (
                     <>
-                      Click the <strong>Install Bunshō</strong> icon in the browser address bar (or
-                      open the browser menu and choose <strong>Install App</strong>) to launch in a
-                      dedicated offline-capable window.
+                      If your browser supports installation, use the install icon in the address bar or
+                      choose <strong>Install App</strong> from the browser menu. If neither is available,
+                      you can continue studying in the browser.
                     </>
                   )}
                 </p>
@@ -290,13 +289,13 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
 
             <button
               type="button"
-              onClick={() => setShowGuideModal(false)}
-              className="mt-5 w-full py-2.5 rounded-xl bg-[#C83E2B] hover:bg-[#B03322] text-white text-xs font-bold transition-colors cursor-pointer"
+              onClick={() => guideRef.current?.close()}
+              className="mt-5 w-full min-h-11 py-2.5 rounded-xl bg-[#C83E2B] hover:bg-[#B03322] text-white text-xs font-bold transition-colors cursor-pointer"
             >
               {t3(uiLanguage, 'Got It (閉じる)', '확인 (閉じる)', 'Verstanden (閉じる)')}
             </button>
           </div>
-        </div>
+        </dialog>
       )}
     </>
   );

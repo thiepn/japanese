@@ -1,4 +1,4 @@
-# THIEPN Japanese · C05.1 R142-FQ1 (0.5.1)
+# THIEPN Japanese · C05.1 R142-FQ1.1 (0.5.1)
 
 [Open the learning app](https://japanese.thiepn.dev/)
 
