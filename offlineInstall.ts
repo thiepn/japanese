@@ -1,4 +1,4 @@
-import {currentEntry,entryMatches} from './releaseRecovery';
+import {currentEntry,currentRelease,entryMatches} from './releaseRecovery';
 import {assetKey,cacheNameR128,legacyKey,legacyCache,validAsset,acquireAsset,acquireChunkedAsset,cacheVerifiedAsset,compactCachedAsset,canCompact,codecHeader,retrievePack,packedResponse,parseOfflineIndex,offlineIndexPath,type Index} from './offlineCore';
 export {parseOfflineIndex,offlineIndexPath} from './offlineCore';
 let registration:Promise<ServiceWorkerRegistration|undefined>|undefined;
@@ -28,7 +28,7 @@ async function loadIndex(legacy:Cache|undefined){
 export type OfflineInventory={total:number;present:number;totalBytes:number;presentBytes:number;verified?:number;cachedIndex:boolean;resumable?:boolean;failed?:number;cancelled?:boolean;release?:string;failureReason?:"quota"|"download";failureDetail?:string};
 export async function inspectOffline(verify=false,repair=false,onProgress?:(value:OfflineInventory)=>void,signal?:AbortSignal):Promise<OfflineInventory>{
  const legacy=await legacyCache(),{index,raw,cached}=await loadIndex(legacy),modern=index.schema===2,compact=modern&&index.codec==="gzip-v1";
- if(typeof document!=="undefined"&&!entryMatches(index,currentEntry()))throw Error("Release changed; finish session and reopen");
+ if(typeof document!=="undefined"&&!entryMatches(index,currentEntry(),currentRelease()))throw Error("Release changed; finish session and reopen");
  const cache=modern?await caches.open(cacheNameR128):legacy;
  const key=modern?assetKey:legacyKey;
  const state:OfflineInventory={total:index.files.length,present:0,totalBytes:index.files.reduce((n,a)=>n+a.size,0),presentBytes:0,cachedIndex:cached,resumable:modern,release:index.files.find(a=>a.url==='index.html')?.sha256,...(verify?{verified:0}:{})};

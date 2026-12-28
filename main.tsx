@@ -343,8 +343,7 @@ async function boot() {
   progress.hidden = true;
   progress.setAttribute("aria-label", "Loading");
   document.body.append(progress);
-  window.addEventListener("vite:preloadError", (e) => reportStudyError((e as Event & {payload?:unknown}).payload ?? "Error loading dynamically imported module"));
-window.addEventListener("storageError", () => {
+  window.addEventListener("storageError", () => {
     progress.hidden = true;
   });
   window.addEventListener("preferences", () => {
@@ -413,7 +412,7 @@ window.addEventListener("storageError", () => {
                   ? "settings"
                   : section === "review"
                     ? "review"
-                    : (["practice", "workout", "games"].includes(section) || (section==="reading"&&(params.has("retell")||params.has("lab"))))
+                    : (["practice", "workout", "games", "weakness"].includes(section) || (section==="reading"&&(params.has("retell")||params.has("lab"))))
                       ? "practice"
                       : ["dictionary", "immersion"].includes(section)
                         ? "library"

@@ -1216,14 +1216,14 @@ export const PracticeView: React.FC = () => {
             )}
           </section>
 
-          {/* Curated Standard Tokyo Pitch Contrast Trainer (24 verified groups) */}
+          {/* Curated Tokyo pitch reference */}
           <section className="rounded-xl border border-[#E5E1D9] bg-white p-6 space-y-5 dark:border-[#2C313E] dark:bg-[#1A1D24]">
             <div>
               <h2 className="flex items-center gap-2 font-display text-lg font-semibold text-[#1C1B19] dark:text-[#F2F0EC]">
                 <Volume2 className="h-4 w-4 text-[#27496D] dark:text-[#6B9FD4]" aria-hidden="true" />
                 {isKo
-                  ? `모라 대조 (40) · 검증 표준 도쿄 피치 (${intelligence?.pitchContrasts.length || 100}쌍)`
-                  : `Mora Contrasts (40) & Verified Standard Tokyo Pitch (${intelligence?.pitchContrasts.length || 100} Groups)`}
+                  ? `모라 대조 (${v4Specialized?.moraDrills.length ?? 0}) · 도쿄 피치 참고 (${intelligence?.pitchContrasts.length ?? 0}쌍)`
+                  : `Mora contrasts (${v4Specialized?.moraDrills.length ?? 0}) & Tokyo pitch reference (${intelligence?.pitchContrasts.length ?? 0})`}
               </h2>
             </div>
 

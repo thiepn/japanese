@@ -3,7 +3,7 @@ export type PackedAsset={url:string;offset:number;size:number;sha256:string};
 export type OfflinePack={url:string;size:number;sha256:string;entries:PackedAsset[]};
 export type TransportPart={url:string;size:number;sha256:string};
 export type ChunkedAsset={url:string;parts:TransportPart[]};
-export type Index={schema:1|2;files:Asset[];shell?:string[];packs?:OfflinePack[];chunked?:ChunkedAsset[];codec?:"gzip-v1"};
+export type Index={schema:1|2;files:Asset[];shell?:string[];packs?:OfflinePack[];chunked?:ChunkedAsset[];codec?:"gzip-v1";releaseId?:string};
 export const cacheNameR128='thiepn-japanese-offline-content-v2';
 export const offlineIndexPath='/offline-index.json';
 export const legacyKey=(a:Asset)=>a.revision?'/'+a.url+'?__WB_REVISION__='+encodeURIComponent(a.revision):'/'+a.url;
@@ -11,6 +11,7 @@ export const assetKey=(a:Asset)=>'/__thiepn_offline_v2__/'+a.sha256;
 export const hex=async(bytes:ArrayBuffer)=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
 export function parseOfflineIndex(input:unknown):Index{
  const x=input as Index;
+ if(x?.releaseId!==undefined&&!/^[a-f0-9]{64}$/.test(x.releaseId))throw Error('Invalid release identity');
  if(x?.codec!==undefined&&x.codec!=='gzip-v1')throw Error('Unsupported offline codec');
  if(![1,2].includes(x?.schema)||!Array.isArray(x.files)||!x.files.length||x.files.some(a=>!a||typeof a.url!=='string'||!/^[-\w./]+$/.test(a.url)||a.url.startsWith('/')||a.url.split('/').some(s=>!s||s==='..'||s==='.')||!(a.revision===null||typeof a.revision==='string')||!Number.isSafeInteger(a.size)||a.size<0||!(/^[a-f0-9]{64}$/).test(a.sha256))||new Set(x.files.map(a=>a.url)).size!==x.files.length)throw Error('Invalid offline index');
  if(x.shell!==undefined&&(!Array.isArray(x.shell)||!x.shell.includes("index.html")||x.shell.some(url=>!x.files.some(a=>a.url===url))))throw Error("Invalid offline shell");

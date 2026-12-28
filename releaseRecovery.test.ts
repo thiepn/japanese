@@ -7,6 +7,10 @@ import {acquireAsset,acquireChunkedAsset,assetKey} from './offlineCore';
 test('a cached HTML entry is recognized and a fresh build is not confused with it',()=>{
  assert.equal(entryMatches({files:[{url:'assets/index-old.js'}]},'/assets/index-old.js'),true);
  assert.equal(entryMatches({files:[{url:'assets/index-old.js'}]},'/assets/index-new.js'),false);
+ const sameEntry={files:[{url:'assets/index-old.js'}],releaseId:'a'.repeat(64)};
+ assert.equal(entryMatches(sameEntry,'/assets/index-old.js','a'.repeat(64)),true);
+ assert.equal(entryMatches(sameEntry,'/assets/index-old.js','b'.repeat(64)),false);
+ assert.equal(entryMatches({files:sameEntry.files},'/assets/index-old.js','a'.repeat(64)),false);
  const url=new URL(recoveryDestination('https://japanese.thiepn.dev/?view=review#saved',123));
  assert.equal(url.origin,'https://japanese.thiepn.dev');
  assert.equal(url.searchParams.get('repair'),'123');

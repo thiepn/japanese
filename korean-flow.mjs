@@ -55,7 +55,7 @@ try {
     const visible = async (text) => p.getByText(text).first().waitFor();
 
     await p.goto(url);
-    await visible("Next up");
+    await visible("YOUR NEXT STEP");
     await p.evaluate(async (word) => {
       const h = window.japaneseHost;
       const k = await h.K.loadFullState();

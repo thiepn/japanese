@@ -68,7 +68,7 @@ try {
     const visible = async (text) => p.getByText(text).first().waitFor();
 
     await p.goto(url);
-    await visible("Next up");
+    await visible("YOUR NEXT STEP");
     await p.evaluate(
       async ([kana, word, kanji]) => {
         const h = window.japaneseHost;

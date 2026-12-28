@@ -56,7 +56,7 @@ try {
 
     if(level==='B2')await p.route('**/vocab-b2.json*',r=>r.fulfill({status:503,body:'Unavailable'}))
     await p.goto(url);
-    await visible("Next up");
+    await visible("YOUR NEXT STEP");
     await p.evaluate(async (word) => {
       const h = window.japaneseHost;
       const k = await h.K.loadFullState();
@@ -71,8 +71,9 @@ try {
     await p.evaluate(() => window.japaneseNavigate("/?view=review"));
     await p.getByTestId("start-round").click();
     if(level==='B2'){
-      const retry=p.getByRole('button',{name:/Review content unavailable/})
+      const retry=p.getByRole('button',{name:/Start review batch/})
       await retry.waitFor()
+      await retry.isEnabled() || await p.waitForFunction(() => [...document.querySelectorAll('main button')].some(b=>b.textContent.includes('Start review batch')&&!b.disabled))
       assert.equal(await p.evaluate(async()=> (await window.japaneseHost.K.loadFullState()).reviewEvents.length),0)
       await p.unroute('**/vocab-b2.json*')
       await retry.click()

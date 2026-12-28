@@ -38,7 +38,7 @@ export const FoundationsWorkspace: React.FC<{section?:string}> = ({section}) => 
       const pairs=Object.values(state.confusions).filter(c=>!c.dismissed&&c.errorCount>c.resolvedCount&&(!requestedPair||c.pairKey===requestedPair)).sort((a,b)=>(b.errorCount-b.resolvedCount)-(a.errorCount-a.resolvedCount)||b.lastErrorAt.localeCompare(a.lastErrorAt)).slice(0,4);
       const ids=[...new Set(pairs.flatMap(c=>[c.expectedId,c.chosenId]))];
       if(ids.length)void startAdaptiveSession({purpose:'weakness',customKanaIds:ids,maxItems:8,modifySchedule:false});
-      else if(requestedPair)setPairUnavailable(true);
+      else setPairUnavailable(true);
     }
   },[loading,activeSession,state.activeCheckpoint]);
   const locale = state.settings.locale;
@@ -53,7 +53,7 @@ export const FoundationsWorkspace: React.FC<{section?:string}> = ({section}) => 
       </a>
 
       <OfflineAndUpdateBanners />
-      {pairUnavailable&&!activeSession&&<div className="jp-page"><p role="status">{tr(locale,"That kana pair no longer has an open error.","해당 가나 쌍의 미해결 오답이 없습니다.","Für dieses Kana-Paar liegt kein offener Fehler mehr vor.")}</p><button type="button" className="r74-return" onClick={()=>window.japaneseNavigate("/?view=today")}>{tr(locale,"Back to today","오늘 학습으로","Zurück zu Heute")}</button></div>}
+      {pairUnavailable&&!activeSession&&<div className="jp-page"><p role="status">{(new URLSearchParams(location.search).has("pair")?tr(locale,"That kana pair no longer has an open error.","해당 가나 쌍의 미해결 오답이 없습니다.","Für dieses Kana-Paar liegt kein offener Fehler mehr vor."):tr(locale,"No unresolved kana mistakes to practice.","복습할 미해결 가나 오답이 없습니다.","Keine offenen Kana-Fehler zum Üben."))}</p><button type="button" className="r74-return" onClick={()=>window.japaneseNavigate("/?view=today")}>{tr(locale,"Back to today","오늘 학습으로","Zurück zu Heute")}</button></div>}
 
 
       {audioNotice && !activeSession && (

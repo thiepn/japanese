@@ -3,6 +3,24 @@ import {createHash} from 'node:crypto';
 import {build} from 'esbuild';
 const index=JSON.parse(await readFile('dist/offline-index.json','utf8'));
 if(index.schema!==2||!index.files.some(a=>a.url==='index.html'))throw Error('Missing release index');
+const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
+const htmlAsset=index.files.find(a=>a.url==='index.html');
+const baseHtml=(await readFile('dist/index.html','utf8')).replace(/<meta name="thiepn-release" content="[a-f0-9]{64}">/g,'');
+index.releaseId=digest(JSON.stringify(index.files.map(a=>[a.url,a.url==='index.html'?digest(baseHtml):a.sha256]).sort((a,b)=>a[0].localeCompare(b[0]))));
+const html=baseHtml.replace('</head>','<meta name="thiepn-release" content="'+index.releaseId+'"></head>');
+if(html===baseHtml)throw Error('Could not embed release identity');
+await writeFile('dist/index.html',html);htmlAsset.sha256=digest(html);htmlAsset.size=Buffer.byteLength(html);htmlAsset.revision=htmlAsset.sha256;
+// Vite's hashed static imports are in the generated ES module prelude.
+const byUrl=new Map(index.files.map(a=>[a.url,a])),shell=new Set(index.shell);
+async function includeModule(url){
+ if(shell.has(url)||!byUrl.has(url))return;
+ shell.add(url);
+ const source=await readFile('dist/'+url,'utf8');
+ for(const m of source.matchAll(/(?:from|import)\s*["']\.\/([^"']+\.js)["']/g))await includeModule('assets/'+m[1]);
+}
+const pathChunk=index.files.find(a=>/^assets\/learningPath-.*\.js$/.test(a.url));
+if(!pathChunk)throw Error('Missing required Today learning-path chunk');
+await includeModule(pathChunk.url);index.shell=[...shell];
 // Transport every non-shell asset in bounded immutable blobs. Large assets
 // are split into separately verified parts, then reassembled and checked.
 const limit=4*1048576,chunked=[],packs=[],small=index.files.filter(a=>a.size>0&&a.size<=limit&&!index.shell.includes(a.url));

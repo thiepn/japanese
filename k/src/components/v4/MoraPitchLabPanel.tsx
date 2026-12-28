@@ -110,12 +110,12 @@ export const MoraPitchLabPanel: React.FC<MoraPitchLabPanelProps> = ({
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
+        <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2">
           <button
             type="button"
             data-testid="lab-tab-mora"
             onClick={() => setSection('mora')}
-            className={`whitespace-nowrap rounded-lg px-3.5 py-2 text-xs font-medium ${
+            className={`max-w-full whitespace-normal rounded-lg px-3.5 py-2 text-xs font-medium ${
               section === 'mora'
                 ? 'bg-[#27496D] text-white dark:bg-[#6B9FD4] dark:text-[#111318]'
                 : 'border border-[#E5E1D9] bg-white text-[#5C5952] dark:border-[#2C313E] dark:bg-[#1A1D24] dark:text-[#A4A9B4]'
@@ -127,22 +127,22 @@ export const MoraPitchLabPanel: React.FC<MoraPitchLabPanelProps> = ({
             type="button"
             data-testid="lab-tab-pitch"
             onClick={() => setSection('pitch')}
-            className={`whitespace-nowrap rounded-lg px-3.5 py-2 text-xs font-medium ${
+            className={`max-w-full whitespace-normal rounded-lg px-3.5 py-2 text-xs font-medium ${
               section === 'pitch'
                 ? 'bg-[#27496D] text-white dark:bg-[#6B9FD4] dark:text-[#111318]'
                 : 'border border-[#E5E1D9] bg-white text-[#5C5952] dark:border-[#2C313E] dark:bg-[#1A1D24] dark:text-[#A4A9B4]'
             }`}
           >
             {isKo
-              ? `검증 도쿄 표준어 피치 (${pitchGroups.length})`
-              : `Verified Tokyo Pitch Contrasts (${pitchGroups.length})`}
+              ? `도쿄 표준어 피치 참고 (${pitchGroups.length})`
+              : `Tokyo pitch reference (${pitchGroups.length})`}
           </button>
         </div>
 
         <p className="text-[11px] text-[#5C5952] dark:text-[#A4A9B4]">
           {isKo
-            ? '피치 정보는 검증된 도쿄 표준어 대조군만 수록하며 추측 생성하지 않습니다.'
-            : 'Standard Tokyo pitch accents are curated exclusively for attested contrast sets — never fabricated.'}
+            ? '도쿄 표준어 피치 참고 자료입니다. 외부 전문가 검증을 거치지 않았습니다.'
+            : 'Curated Tokyo pitch references; not independently verified.'}
         </p>
       </div>
 
