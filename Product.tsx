@@ -1,3 +1,4 @@
+import {fetchReleaseData} from './releaseRecovery';
 import {inspectOffline, registerOffline, type OfflineInventory} from "./offlineInstall";
 import {requestWaitingActivation} from "./offlineUpdate";
 import {NativeWordSettings} from "./NativeWordSettings";
@@ -38,7 +39,7 @@ const local = (lang: string) => (s: string) =>
 type Row = [string, string, string, string];
 let prepared: Promise<Row[]> | undefined;
 function ordinary() {
-  return (prepared ??= fetch("/ordinary.json")
+  return (prepared ??= fetchReleaseData("/ordinary.json")
     .then((r) => {
       if (!r.ok) throw Error(r.statusText);
       return r.json();

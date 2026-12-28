@@ -69,14 +69,20 @@ export async function legacyCache(){
  const name=(await caches.keys()).find(n=>n.startsWith('workbox-precache')&&n.endsWith(location.origin+'/'));
  return name?await caches.open(name):undefined;
 }
-export async function acquireAsset(cache:Cache,a:Asset,legacy?:Cache,signal?:AbortSignal,compact=false){
+// Runtime cache persistence must never prevent serving an already verified
+// online response. Explicit downloads retain strict persistence semantics.
+export async function saveRuntimeAsset(cache:Cache,a:Asset,response:Response,compact=false,optionalSave=false){
+ try{await cacheVerifiedAsset(cache,a,response,compact)}
+ catch(error){if(!optionalSave)throw error}
+}
+export async function acquireAsset(cache:Cache,a:Asset,legacy?:Cache,signal?:AbortSignal,compact=false,optionalSave=false){
  const key=assetKey(a);
  const existing=await cache.match(key);
  if(await validAsset(existing,a))return decodedAsset(existing!);
  const previous=await legacy?.match(legacyKey(a));
  if(await validAsset(previous,a)){
   if(signal?.aborted)throw new DOMException('Cancelled','AbortError');
-  await cacheVerifiedAsset(cache,a,previous!,compact);return decodedAsset(previous!);
+  await saveRuntimeAsset(cache,a,previous!,compact,optionalSave);return decodedAsset(previous!);
  }
  if(signal?.aborted)throw new DOMException('Cancelled','AbortError');
  // Explicit query bypasses both legacy Workbox routing and the new worker.
@@ -84,7 +90,7 @@ export async function acquireAsset(cache:Cache,a:Asset,legacy?:Cache,signal?:Abo
  if(!await validAsset(fetched,a))throw Error('Asset integrity or download failed: '+a.url);
  if(signal?.aborted)throw new DOMException('Cancelled','AbortError');
  // A verified response is committed independently, never as an all-or-nothing pack.
- await cacheVerifiedAsset(cache,a,fetched,compact);return fetched;
+ await saveRuntimeAsset(cache,a,fetched,compact,optionalSave);return fetched;
 }
 export function shellAssets(index:Index){return index.shell?index.files.filter(a=>index.shell!.includes(a.url)):index.files.filter(a=>a.url==='index.html'||/\.(js|css|webmanifest)$/.test(a.url)||/^pwa-\d+x\d+\.png$/.test(a.url))}
 
@@ -103,14 +109,14 @@ export function packedResponse(asset:PackedAsset,bytes:ArrayBuffer){
 
 // Fetch one immutable transport object without a query string, verify each
 // part before assembly and verify the complete file before any cache write.
-export async function acquireChunkedAsset(cache:Cache,a:Asset,entry:ChunkedAsset,legacy?:Cache,signal?:AbortSignal,compact=false){
+export async function acquireChunkedAsset(cache:Cache,a:Asset,entry:ChunkedAsset,legacy?:Cache,signal?:AbortSignal,compact=false,optionalSave=false){
  const key=assetKey(a);
  const current=await cache.match(key);
  if(await validAsset(current,a))return decodedAsset(current!);
  const old=await legacy?.match(legacyKey(a));
  if(await validAsset(old,a)){
   if(signal?.aborted)throw new DOMException('Cancelled','AbortError');
-  await cacheVerifiedAsset(cache,a,old!,compact);return decodedAsset(old!);
+  await saveRuntimeAsset(cache,a,old!,compact,optionalSave);return decodedAsset(old!);
  }
  const bytes=new Uint8Array(a.size);let offset=0;
  for(const part of entry.parts){
@@ -124,5 +130,5 @@ export async function acquireChunkedAsset(cache:Cache,a:Asset,entry:ChunkedAsset
  const response=packedResponse({url:a.url,offset:0,size:a.size,sha256:a.sha256},bytes.buffer);
  if(!await validAsset(response,a))throw Error('Split asset full integrity mismatch: '+a.url);
  if(signal?.aborted)throw new DOMException('Cancelled','AbortError');
- await cacheVerifiedAsset(cache,a,response,compact);return response;
+ await saveRuntimeAsset(cache,a,response,compact,optionalSave);return response;
 }

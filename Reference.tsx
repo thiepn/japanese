@@ -1,3 +1,4 @@
+import {fetchReleaseData} from './releaseRecovery';
 import { conjugateLexeme } from "./k/src/engine/deinflect";
 import React, { useEffect, useState } from "react";
 import { contentService } from "./k/src/services/contentLoader";
@@ -19,7 +20,7 @@ type Links = {
 };
 let links: Promise<Links> | undefined;
 const getLinks = () =>
-  (links ??= fetch("/connections.json")
+  (links ??= fetchReleaseData("/connections.json")
     .then((r) => r.json())
     .catch((e) => {
       links = undefined;

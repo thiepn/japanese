@@ -1,3 +1,4 @@
+import {fetchReleaseData} from './releaseRecovery';
 import { deinflect } from "./k/src/engine/deinflect";
 import type { KotobaCanonicalLexicalService } from "./k/src/module";
 import type {
@@ -12,7 +13,7 @@ let ready: Promise<void> | undefined;
 function initialize() {
   return (ready ??= Promise.all([
     contentService.initCore(),
-    fetch("/locator.json")
+    fetchReleaseData("/locator.json")
       .then((r) => r.json())
       .then((rows: Row[]) => {
         for (const row of rows)

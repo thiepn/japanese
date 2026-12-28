@@ -1,3 +1,4 @@
+import {recoverCurrentApp} from './releaseRecovery';
 import {stopNativeWord} from "./k/src/services/nativeWordAudio";
 import {registerOffline} from "./offlineInstall";
 import { applyAppearance, normalizeAppearance, resolvedMode, type Appearance } from "./Appearance";
@@ -38,6 +39,7 @@ declare global {
 }
 const root = createRoot(document.getElementById("root")!);
 document.documentElement.dataset.unified = "true";
+window.addEventListener("vite:preloadError", (e) => reportStudyError((e as Event & {payload?:unknown}).payload ?? "Error loading dynamically imported module"));
 window.addEventListener("storageError", (e) => reportStudyError((e as CustomEvent).detail));
 async function boot() {
   const store = await connect(),
@@ -341,7 +343,8 @@ async function boot() {
   progress.hidden = true;
   progress.setAttribute("aria-label", "Loading");
   document.body.append(progress);
-  window.addEventListener("storageError", () => {
+  window.addEventListener("vite:preloadError", (e) => reportStudyError((e as Event & {payload?:unknown}).payload ?? "Error loading dynamically imported module"));
+window.addEventListener("storageError", () => {
     progress.hidden = true;
   });
   window.addEventListener("preferences", () => {
@@ -789,15 +792,10 @@ async function boot() {
   }
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (theme === "system") applyAppearance(appearance, resolvedMode(theme)); });
   await activate();
-  if (import.meta.env.PROD && "serviceWorker" in navigator) {
-    // Let the first route and its recommendations initiate their own requests
-    // before the full offline catalogue begins background precaching.
-    const register=()=>void registerOffline();
-    if ("requestIdleCallback" in window) window.requestIdleCallback(register,{timeout:3000});
-    else setTimeout(register,500);
-  }
+
 }
+if(import.meta.env.PROD&&"serviceWorker" in navigator)void registerOffline();
 boot().catch((error) => {
   console.error(error);
-  root.render(<main role="alert" style={{maxWidth:560,margin:"3rem auto",padding:"1rem"}}><h1>THIEPN Japanese</h1><p>Could not open the learning app. Reconnect and retry; do not clear your site data.</p><button type="button" style={{border:"1px solid currentColor",padding:"12px",borderRadius:8}} onClick={()=>location.reload()}>Reload app</button><details><summary>Technical details</summary><pre style={{whiteSpace:"pre-wrap",overflowWrap:"anywhere"}}>{String(error)}</pre></details></main>);
+  root.render(<main role="alert" style={{maxWidth:560,margin:"3rem auto",padding:"1rem"}}><h1>THIEPN Japanese</h1><p>Could not open the learning app. Reconnect and retry; do not clear your site data.</p><button type="button" style={{border:"1px solid currentColor",padding:"12px",borderRadius:8}} onClick={()=>void recoverCurrentApp().catch(reportStudyError)}>Open latest version</button><details><summary>Technical details</summary><pre style={{whiteSpace:"pre-wrap",overflowWrap:"anywhere"}}>{String(error)}</pre></details></main>);
 });

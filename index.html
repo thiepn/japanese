@@ -1,1 +1,15 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>THIEPN Japanese</title><link rel="icon" href="/icon.svg"></head><body><div id="root">日本語 · THIEPN</div><script type="module" src="/main.tsx"></script></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>THIEPN Japanese</title><link rel="icon" href="/icon.svg"><script>
+(function(){
+ function recover(){
+  var url=new URL(location.href);url.searchParams.set('repair',Date.now());location.replace(url.href);
+ }
+ function show(event){
+  if(document.documentElement.dataset.unified==='true')return;
+  if(event.target&&event.target.tagName!=='SCRIPT'&&event.target.tagName!=='LINK')return;
+  var root=document.getElementById('root');if(!root)return;
+  root.textContent='The app could not load. Reconnect and open the latest version.';
+  var button=document.createElement('button');button.textContent='Open latest version';button.style.cssText='display:block;margin:16px 0;padding:12px';button.onclick=recover;root.appendChild(button);
+ }
+ window.addEventListener('error',show,true);
+})();
+</script></head><body><div id="root">日本語 · THIEPN</div><script type="module" src="/main.tsx"></script></body></html>

@@ -1,3 +1,4 @@
+import {fetchReleaseData} from '../../../releaseRecovery';
 import type {
   CEFRLevel,
   ComparisonGroup,
@@ -191,7 +192,7 @@ class KotobaContentService {
   private async fetchManifestFresh(): Promise<ContentManifest> {
     const url = this.resolveUrl('data/manifest.json');
     try {
-      const resp = await fetch(url, { cache: 'no-store' });
+      const resp = await fetchReleaseData(url, { cache: 'no-store' });
       if (resp.ok) {
         const data = (await resp.json()) as ContentManifest;
         // Cache latest manifest inside versioned cache for offline fallback
@@ -242,7 +243,7 @@ class KotobaContentService {
         if (cached) {
           return (await cached.json()) as T;
         }
-        const resp = await fetch(url);
+        const resp = await fetchReleaseData(url);
         if (!resp.ok) throw new Error(`HTTP ${resp.status} for ${relativePath}`);
         cache.put(url, resp.clone()).catch(() => {});
         return (await resp.json()) as T;
@@ -250,7 +251,7 @@ class KotobaContentService {
         // Fallback to direct fetch if Cache API unavailable
       }
     }
-    const resp = await fetch(url);
+    const resp = await fetchReleaseData(url);
     if (!resp.ok) throw new Error(`Failed to fetch content pack: ${relativePath}`);
     return (await resp.json()) as T;
   }
@@ -695,7 +696,7 @@ class KotobaContentService {
       onProgress?.(i, packs.length, p.labelEn);
       const url = this.resolveUrl(p.path, version);
       try {
-        const resp = await fetch(url);
+        const resp = await fetchReleaseData(url);
         if (resp.ok) {
           const buf = await resp.arrayBuffer();
           let digestOk = true;
