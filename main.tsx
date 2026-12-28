@@ -145,7 +145,7 @@ async function boot() {
       if (patch.voiceURI !== undefined) {voiceURI=patch.voiceURI;Object.assign(changes,{voiceURI});}
       if (patch.voiceSpeed !== undefined){voiceSpeed=patch.voiceSpeed||undefined;Object.assign(changes,{voiceSpeed});}
       if (patch.appearance){
-        before=patch.theme==="system"?undefined:appearance;
+        before=appearance;
         appearance=normalizeAppearance(patch.appearance);changes.appearance=appearance;
       }
       if (patch.theme && ["light","dark","system"].includes(patch.theme)){theme=patch.theme;changes.theme=theme;}

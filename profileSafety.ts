@@ -1,4 +1,4 @@
-import {normalizeAppearance,type Appearance, type Mode, type Color} from "./Appearance";
+import {normalizeAppearance,styleKeys,type Appearance, type Mode, type Color} from "./Appearance";
 
 // Apply only user-edited settings to the latest durable profile. Untouched
 // fields and the other mode's palette must survive writes from older tabs.
@@ -17,10 +17,13 @@ export function mergeAppearanceChanges(durable:unknown,before:Appearance,after:A
       if(value===undefined)delete next[mode].colors[key];else next[mode].colors[key]=value;
     }
   }
-  if(before.scale!==after.scale)next.scale=after.scale;
-  if(before.radius!==after.radius)next.radius=after.radius;
-  if(before.density!==after.density)next.density=after.density;
-  return next;
+  for(const key of styleKeys)if(before[key]!==after[key])Object.assign(next,{[key]:after[key]});
+  const prior=new Map(before.savedLooks.map(x=>[x.id,x])),updated=new Map(after.savedLooks.map(x=>[x.id,x]));
+  const removed=new Set([...prior.keys()].filter(id=>!updated.has(id)));
+  const changes=after.savedLooks.filter(x=>JSON.stringify(prior.get(x.id))!==JSON.stringify(x));
+  const changedIds=new Set(changes.map(x=>x.id));
+  next.savedLooks=[...changes,...next.savedLooks.filter(x=>!removed.has(x.id)&&!changedIds.has(x.id))];
+  return normalizeAppearance(next);
 }
 export function mergeProfile<T extends {appearance:Appearance}>(durable:Partial<T>|undefined,defaults:T,patch:Partial<T>,before?:Appearance):T{
   const next={...defaults,...durable,...patch};
