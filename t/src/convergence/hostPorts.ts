@@ -16,6 +16,7 @@ import {
   inspectAudioCapabilities,
   speakJapanese,
   stopJapaneseAudio,
+  subscribeJapaneseVoices,
 } from '../services/audio';
 import { playGameSfx } from '../services/gameSfx';
 import { isRecordingSupported, startLocalRecording } from '../services/recorder';
@@ -57,6 +58,7 @@ export function createStandaloneAudioPort(): AudioPort {
         onStart: request.onStart,
         onEnd: request.onEnd,
         onError: request.onError,
+        onCancel: request.onCancel,
       });
     },
 
@@ -69,13 +71,7 @@ export function createStandaloneAudioPort(): AudioPort {
     },
 
     subscribeCapabilitiesChanged(listener: () => void): () => void {
-      if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
-        return () => {};
-      }
-      window.speechSynthesis.addEventListener?.('voiceschanged', listener);
-      return () => {
-        window.speechSynthesis.removeEventListener?.('voiceschanged', listener);
-      };
+      return subscribeJapaneseVoices(listener);
     },
   };
 }

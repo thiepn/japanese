@@ -1,3 +1,4 @@
+import { subscribeJapaneseVoices } from '../../../t/src/services/audio';
 import React, { useEffect, useRef, useState } from 'react';
 import { CURRICULUM_MANIFEST } from '../data/curriculumManifest';
 import {
@@ -84,13 +85,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
 
   useEffect(() => {
     setAudioInfo(getAudioStatus(appState.settings.preferredVoiceURI));
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      const handleVoices = () => {
-        setAudioInfo(getAudioStatus(appState.settings.preferredVoiceURI));
-      };
-      window.speechSynthesis.addEventListener?.('voiceschanged', handleVoices);
-      return () => window.speechSynthesis.removeEventListener?.('voiceschanged', handleVoices);
-    }
+    return subscribeJapaneseVoices(() => setAudioInfo(getAudioStatus(appState.settings.preferredVoiceURI)));
   }, [appState.settings.preferredVoiceURI]);
 
   const handleSelectUiLanguage = (nextUi: UiLanguage) => {

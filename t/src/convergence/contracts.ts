@@ -215,6 +215,7 @@ export interface AudioSpeakRequest {
   onStart?: () => void;
   onEnd?: () => void;
   onError?: (reason: string) => void;
+  onCancel?: () => void;
 }
 
 export interface AudioCapabilitySnapshot {

@@ -5,35 +5,51 @@ export interface AudioCapabilities {
   sourceLabel: 'device_tts' | 'unavailable';
 }
 
+function synth(): SpeechSynthesis | undefined {
+  return typeof window === 'undefined' ? undefined : window.speechSynthesis;
+}
+export function japaneseVoices(): SpeechSynthesisVoice[] {
+  try { return (synth()?.getVoices() ?? []).filter(v => /^ja(?:[-_]|$)/i.test(v.lang)); }
+  catch { return []; }
+}
 export function inspectAudioCapabilities(): AudioCapabilities {
-  if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
-    return { supported: false, hasJapaneseVoice: false, japaneseVoices: [], sourceLabel: 'unavailable' };
-  }
-  const voices = window.speechSynthesis.getVoices();
-  const jp = voices
-    .filter((v) => v.lang.toLowerCase().startsWith('ja'))
-    .map((v) => ({
-      voiceURI: v.voiceURI,
-      name: v.name,
-      lang: v.lang,
-      localService: v.localService,
-    }));
+  const voices = japaneseVoices();
+  return { supported: !!synth(), hasJapaneseVoice: voices.length > 0,
+    japaneseVoices: voices.map(({voiceURI,name,lang,localService})=>({voiceURI,name,lang,localService})),
+    sourceLabel: voices.length ? 'device_tts' : 'unavailable' };
+}
 
-  return {
-    supported: true,
-    hasJapaneseVoice: jp.length > 0,
-    japaneseVoices: jp,
-    sourceLabel: jp.length > 0 ? 'device_tts' : 'unavailable',
+// Some Android/PWA engines never fire voiceschanged, including after returning
+// from device settings. Poll only while subscribed; read fresh on every tap.
+export function subscribeJapaneseVoices(listener: () => void): () => void {
+  const speech = synth();
+  if (!speech) return () => {};
+  let previous = JSON.stringify(inspectAudioCapabilities());
+  const refresh = () => {
+    const current = JSON.stringify(inspectAudioCapabilities());
+    if (current !== previous) { previous = current; listener(); }
+  };
+  speech.addEventListener?.('voiceschanged', refresh);
+  window.addEventListener?.('focus', refresh);
+  window.addEventListener?.('pageshow', refresh);
+  if (typeof document !== 'undefined') document.addEventListener('visibilitychange', refresh);
+  const timer = setInterval(() => {
+    if (typeof document === 'undefined' || !document.hidden) refresh();
+  }, 750);
+  return () => {
+    clearInterval(timer);
+    speech.removeEventListener?.('voiceschanged', refresh);
+    window.removeEventListener?.('focus', refresh);
+    window.removeEventListener?.('pageshow', refresh);
+    if (typeof document !== 'undefined') document.removeEventListener('visibilitychange', refresh);
   };
 }
 
+let active: { cancel: () => void } | undefined;
 export function stopJapaneseAudio(): void {
-  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
-  try {
-    window.speechSynthesis.cancel();
-  } catch {
-    // ignore browser speechSynthesis cancellation quirks
-  }
+  const hadActive = !!active;
+  active?.cancel();
+  try { const speech = synth(); if (hadActive || speech?.speaking || speech?.pending) speech?.cancel(); } catch { /* unavailable engine */ }
 }
 
 export interface SpeakOptions {
@@ -43,57 +59,68 @@ export interface SpeakOptions {
   onStart?: () => void;
   onEnd?: () => void;
   onError?: (reason: string) => void;
+  onCancel?: () => void;
+  rateBounds?: readonly [number,number];
 }
 
-/**
- * Plays Japanese text via device Web Speech API cleanly:
- * - Cancels overlapping previous utterances before speaking.
- * - Never pretends unavailable TTS succeeded.
- * - Preserves pitch & avoids distortion when slowing playback slightly.
- */
+// Always invoke speak synchronously from the interaction, never wait for
+// asynchronous voice enumeration (which can discard mobile user activation).
+// Explicit Japanese voices only: no misleading English pronunciation.
 export function speakJapanese(text: string, opts: SpeakOptions = {}): boolean {
-  if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
-    opts.onError?.('Speech synthesis is unavailable in this browser.');
+  const speech = synth();
+  if (!speech || typeof SpeechSynthesisUtterance === 'undefined') {
+    opts.onError?.('Speech synthesis is unavailable in this browser.'); return false;
+  }
+  if (!text.trim()) { opts.onError?.('No Japanese text to play.'); return false; }
+  stopJapaneseAudio();
+  const voices = japaneseVoices();
+  const chosen = voices.find(v=>v.voiceURI===opts.preferredVoiceUri) ??
+    voices.find(v=>v.localService) ?? voices[0];
+  if (!chosen) {
+    opts.onError?.('No Japanese voice detected. Install Japanese device speech, refresh voices, and tap again.');
     return false;
   }
-
-  const voices = window.speechSynthesis.getVoices();
-  const jpVoices = voices.filter((v) => v.lang.toLowerCase().startsWith('ja'));
-
-  if (jpVoices.length === 0) {
-    // An empty voice list is not confirmation of a Japanese voice.
-    opts.onError?.('No Japanese (ja-JP) voice is available yet on this device.');
-    return false;
-  }
-
+  // Hold a strong reference to the current utterance, and settle all terminal
+  // states including native engines that never dispatch start/end.
+  let utter: SpeechSynthesisUtterance;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  let finished = false, started=false;
+  const finish = (kind: 'end'|'error'|'cancel', reason = '') => {
+    if (finished) return;
+    finished = true; clearTimeout(timer);
+    if (active === owner) active = undefined;
+    if (utter) utter.onstart = utter.onend = utter.onerror = null;
+    if (kind === 'end') opts.onEnd?.();
+    else if (kind === 'cancel') opts.onCancel?.();
+    else opts.onError?.(reason);
+  };
+  const owner = { cancel: () => finish('cancel') };
+  const timeout = (reason: string) => {
+    // Clear the owner before cancel: synchronous interrupted events are stale.
+    finish('error', reason);
+    if (!active) try { speech.cancel(); } catch {}
+  };
   try {
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = 'ja-JP';
-    utterance.rate = Math.min(1.2, Math.max(0.65, opts.rate ?? 0.9));
-    utterance.volume = Math.min(1, Math.max(0, opts.volume ?? 0.9));
-    utterance.pitch = 1.0;
-
-    const chosen =
-      (opts.preferredVoiceUri && jpVoices.find((v) => v.voiceURI === opts.preferredVoiceUri)) ||
-      jpVoices.find((v) => v.localService) ||
-      jpVoices[0];
-    if (chosen) {
-      utterance.voice = chosen;
-    }
-
-    utterance.onstart = () => opts.onStart?.();
-    utterance.onend = () => opts.onEnd?.();
-    utterance.onerror = (ev) => {
-      const code = (ev as SpeechSynthesisErrorEvent | undefined)?.error;
-      if (code === 'canceled' || code === 'interrupted') return;
-      opts.onError?.('Audio playback could not complete on this device.');
+    utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'ja-JP'; utter.voice = chosen;
+    const [minRate,maxRate]=opts.rateBounds??[0.65,1.2];
+    utter.rate = Math.min(maxRate, Math.max(minRate, opts.rate ?? 0.9));
+    utter.volume = Math.min(1, Math.max(0, opts.volume ?? 0.9));
+    utter.pitch = 1;
+    active = owner;
+    utter.onstart = () => {
+      if (finished||started) return;
+      started=true;clearTimeout(timer);
+      timer = setTimeout(()=>timeout('Japanese speech did not finish. Tap to retry.'), Math.max(30000, text.length * 650 / utter.rate));
+      opts.onStart?.();
     };
-
-    window.speechSynthesis.speak(utterance);
-    return true;
+    utter.onend = () => started ? finish('end') : finish('error','Japanese speech ended without a playback-start event. Tap to retry.');
+    utter.onerror = ev => finish('error', 'Japanese speech failed (' + (ev.error || 'unknown') + '). Tap to retry or check device speech settings.');
+    timer = setTimeout(()=>timeout('Japanese speech did not start. Tap to retry or check device speech settings.'), 6000);
+    if (speech.paused) speech.resume();
+    speech.speak(utter);
+    return !finished;
   } catch {
-    opts.onError?.('Audio playback failed in this browser.');
-    return false;
+    finish('error','Audio playback failed in this browser.'); return false;
   }
 }
