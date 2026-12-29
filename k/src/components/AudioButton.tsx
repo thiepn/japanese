@@ -48,7 +48,7 @@ export const AudioButton: React.FC<AudioButtonProps> = ({
     setSpeaking(ok);
   };
 
-  const recording = native && <button type="button" className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs" style={{borderColor:'var(--stroke)',color:'var(--ink)'}} title={nativeError?l('Recording unavailable; retry or use device speech.','녹음 재생 실패. 다시 시도하거나 기기 음성을 사용하세요.','Aufnahme nicht verfügbar. Erneut versuchen oder Gerätestimme nutzen.'):nativeLabel} aria-label={nativeLabel+': '+reading} aria-busy={nativePlaying} onClick={e=>{e.stopPropagation();getActiveAudioPort().stop();onPlay?.();setNativeError(false);setNativePlaying(true);void playNativeWord(native,preferences.audioSpeed,preferences.audioVolume,()=>setNativePlaying(false),()=>{setNativePlaying(false);setNativeError(true)})}}><Mic className="w-3.5 h-3.5" aria-hidden="true"/><span>{nativeError?l('Retry','다시 시도','Erneut'):nativePlaying?l('Playing…','재생 중…','Wiedergabe…'):l('Native','원어민','Original')}</span></button>;
+  const recording = native && <button type="button" className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs" style={{borderColor:'var(--stroke)',color:'var(--ink)'}} title={nativeError?l('Recording unavailable; retry or use generated audio.','녹음 재생 실패. 다시 시도하거나 생성 음성을 사용하세요.','Aufnahme nicht verfügbar. Erneut versuchen oder generierte Stimme nutzen.'):nativeLabel} aria-label={nativeLabel+': '+reading} aria-busy={nativePlaying} onClick={e=>{e.stopPropagation();getActiveAudioPort().stop();onPlay?.();setNativeError(false);setNativePlaying(true);void playNativeWord(native,preferences.audioSpeed,preferences.audioVolume,()=>setNativePlaying(false),()=>{setNativePlaying(false);setNativeError(true)})}}><Mic className="w-3.5 h-3.5" aria-hidden="true"/><span>{nativeError?l('Retry','다시 시도','Erneut'):nativePlaying?l('Playing…','재생 중…','Wiedergabe…'):l('Native','원어민','Original')}</span></button>;
 
   if (!audioAvailable) {
     if(recording)return <span className="inline-flex flex-wrap gap-1">{recording}</span>;
@@ -85,7 +85,7 @@ export const AudioButton: React.FC<AudioButtonProps> = ({
     <span className="inline-flex flex-wrap gap-1 items-center">{recording}<button
       type="button"
       onClick={handlePlay}
-      aria-label={`${native?l('Device speech','기기 음성','Gerätestimme'):t.common.playAudio}: ${reading || text}`} title={native?l('Device speech','기기 음성','Gerätestimme'):undefined}
+      aria-label={`${native?l('Play pronunciation','발음 재생','Aussprache abspielen'):t.common.playAudio}: ${reading || text}`} title={native?l('Play pronunciation','발음 재생','Aussprache abspielen'):undefined}
       className={`inline-flex items-center gap-1.5 rounded-lg border border-[#E5E1D9] bg-white text-[#1C1B19] transition-colors hover:border-[#C83E2B] hover:text-[#C83E2B] dark:border-[#2C313E] dark:bg-[#222630] dark:text-[#F2F0EC] dark:hover:border-[#E45A45] whitespace-nowrap shrink-0 ${
         isSm ? 'px-2.5 py-1.5 text-xs' : 'px-3 py-2 text-sm'
       } ${speaking ? 'border-[#C83E2B] text-[#C83E2B] dark:border-[#E45A45] dark:text-[#E45A45]' : ''}`}

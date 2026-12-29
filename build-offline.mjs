@@ -20,7 +20,8 @@ async function includeModule(url){
 }
 const pathChunk=index.files.find(a=>/^assets\/learningPath-.*\.js$/.test(a.url));
 if(!pathChunk)throw Error('Missing required Today learning-path chunk');
-await includeModule(pathChunk.url);index.shell=[...shell];
+await includeModule(pathChunk.url);if(byUrl.has('pronunciation-worker-v2.js'))shell.add('pronunciation-worker-v2.js');
+index.shell=[...shell];
 // Transport every non-shell asset in bounded immutable blobs. Large assets
 // are split into separately verified parts, then reassembled and checked.
 const limit=4*1048576,chunked=[],packs=[],small=index.files.filter(a=>a.size>0&&a.size<=limit&&!index.shell.includes(a.url));

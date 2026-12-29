@@ -1,7 +1,8 @@
 import {recordStudyVisit} from './studyShortcuts';
 import {contentService} from './k/src/services/contentLoader';
 import {recoverCurrentApp} from './releaseRecovery';
-import {stopNativeWord} from "./k/src/services/nativeWordAudio";
+import {unlockIndependentAudio} from "./t/src/services/independentAudio";
+import {findNativeWord,playNativeWord,stopNativeWord} from "./k/src/services/nativeWordAudio";
 import {registerOffline} from "./offlineInstall";
 import { applyAppearance, normalizeAppearance, resolvedMode, type Appearance } from "./Appearance";
 import { advanceAudioGeneration } from './b/src/utils/audio';
@@ -235,6 +236,7 @@ async function boot() {
     ta: typeof speech = {
       ...speech,
       speak(request) {
+        stopNativeWord();
         return speech.speak({
           ...request,
           preferredVoiceUri: voiceURI || request.preferredVoiceUri,
@@ -253,7 +255,7 @@ async function boot() {
     speak(text, o) {
       stopNativeWord();
       if (o?.lang && o.lang !== "ja-JP") return native.speak(text, o);
-      return ta.speak({
+      const generated=()=>ta.speak({
         text: o?.reading || text,
         rate: o?.rate,
         volume: o?.volume,
@@ -261,6 +263,13 @@ async function boot() {
         onError: o?.onError,
         onCancel: o?.onCancel,
       });
+      const recording=findNativeWord(text,o?.reading);
+      if(!recording)return generated();
+      // Prefer the exact verified native reading. Unlock the independent player
+      // during this tap so an unavailable recording can fall back after fetch.
+      ta.stop();unlockIndependentAudio();
+      void playNativeWord(recording,voiceSpeed??o?.rate??1,o?.volume??1,()=>o?.onEnd?.(),()=>{generated()},()=>o?.onCancel?.(),4000);
+      return true;
     },
   };
   let seq = 0;

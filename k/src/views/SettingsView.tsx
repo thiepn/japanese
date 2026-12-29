@@ -400,10 +400,10 @@ export const SettingsView: React.FC = () => {
                   {jaVoices.length > 0
                     ? isKo
                       ? `자동 기본 일본어 음성 (${audioStatus.voiceName || 'ja-JP'})`
-                      : `Auto Default Japanese Voice (${audioStatus.voiceName || 'ja-JP'})`
+                      : `Fallback Japanese Voice (${audioStatus.voiceName || 'ja-JP'})`
                     : isKo
                       ? '설치된 일본어 음성 없음'
-                      : 'No Japanese voice installed'}
+                      : 'No fallback device voice installed'}
                 </option>
                 {jaVoices.map((v) => (
                   <option key={v.voiceURI} value={v.voiceURI}>
@@ -459,8 +459,8 @@ export const SettingsView: React.FC = () => {
           {audioStatus.status === 'ja-voice-ready' ? (
             <p>
               {isKo
-                ? `음성 엔진 상태: 기기 일본어(ja-JP) TTS 사용 가능 (${audioStatus.voiceName || 'ja-JP'}, 감지된 음성 ${audioStatus.voiceCount}종). 번들 인간 스튜디오 녹음은 포함되지 않았습니다.`
-                : `Audio status: Device Web Speech Japanese (ja-JP) TTS ready (${audioStatus.voiceName || 'ja-JP'}, ${audioStatus.voiceCount} voice(s) detected). No bundled human studio recordings are included.`}
+                ? `음성 엔진 상태: 일본어 발음 사용 가능 (${audioStatus.voiceName || 'ja-JP'}, 감지된 음성 ${audioStatus.voiceCount}종). 번들 인간 스튜디오 녹음은 포함되지 않았습니다.`
+                : `Audio status: Japanese pronunciation ready (${audioStatus.voiceName || 'ja-JP'}, ${audioStatus.voiceCount} voice(s) detected). Native recordings are available separately where licensed.`}
             </p>
           ) : audioStatus.status === 'voices-loading' ? (
             <p>

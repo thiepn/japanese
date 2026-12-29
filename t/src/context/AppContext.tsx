@@ -775,7 +775,7 @@ export const AppProvider: React.FC<{
     (text: string, overrides?: { rate?: number }) => {
       setAudioNotice(null);
       const ok = audioPortRef.current.speak({
-        text,
+        text: text==='は'?'ハ':text==='へ'?'ヘ':text==='っ'?'きって':text==='ッ'?'カップ':text==='ー'?'コーヒー':text,
         lang: 'ja-JP',
         rate: overrides?.rate ?? stateRef.current.settings.audioSpeed,
         volume: stateRef.current.settings.audioVolume,

@@ -50,7 +50,7 @@ export default defineConfig({
           },
         ],
         maximumFileSizeToCacheInBytes: 150000000,
-        globIgnores: ["**/native-audio/**","**/offline-index.json"],
+        globIgnores: ["**/native-audio/**","**/pronunciation-v2/**","**/offline-index.json"],
         globPatterns: [
           "**/*.{html,css,js,jpg,jpeg,webp,png,svg,json,txt,webmanifest,woff2}",
         ],

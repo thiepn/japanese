@@ -619,6 +619,17 @@ export const LEARNING_ROADMAPS: LearningGoalRoadmap[] = [
 
 export const AUDIO_PROVENANCE_MANIFEST: AudioAssetManifestEntry[] = [
   {
+    assetId: 'audio-strategy-independent-v2',
+    kanaOrText: 'Japanese curriculum and custom Japanese text',
+    intendedPronunciation: 'Generated Japanese reference speech via Open JTalk / HTS',
+    source: 'On-device WebAssembly synthesis with optional offline dictionary and voice pack',
+    sourceType: 'generated_reference',
+    license: 'Open JTalk / HTS BSD; WASM glue MIT; dictionary BSD; Mei CC BY 3.0',
+    attribution: 'MMDAgent Project Team, Nagoya Institute of Technology (2009–2013); Open JTalk and HTS contributors',
+    offlineEligible: true,
+    verificationStatus: 'device_dependent',
+  },
+  {
     assetId: 'audio-strategy-device-tts',
     kanaOrText: 'All 208 core kana, 28 extended katakana & practice corpus',
     intendedPronunciation: 'Japanese (ja-JP) speech synthesis via Web Speech API',
