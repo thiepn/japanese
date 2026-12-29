@@ -1,3 +1,4 @@
+import { primeRecordingElement, playVerifiedBlob } from '../../../t/src/services/recordingPlayback';
 import manifest from '../data/nativeListeningR124.json';
 import {advanceAudioGeneration,cancelSpeech,isAudioGenerationCurrent,speakJapaneseSentence} from './audio';
 import type {UiLanguage} from '../types/curriculum';
@@ -67,9 +68,9 @@ export const spokenTurn=(line:string)=>line.replace(/^[^：:\n]{1,12}[：:]\s*/,
 export function playListening(id:string,script:string,turn:number|undefined,rate:number,lang:UiLanguage,voice:string|undefined,onStart:()=>void,onEnd:()=>void,onError:(s:string)=>void,onSource:(s:'recording'|'device')=>void){
  cancelSpeech();
  const token=advanceAudioGeneration();
- let cancelled=false,audio:HTMLAudioElement|undefined,url:string|undefined,speechToken:number|undefined;
+ let cancelled=false,audio:HTMLAudioElement|undefined,cleanup:(()=>void)|undefined,speechToken:number|undefined;
  const active=()=>!cancelled&&isAudioGenerationCurrent(speechToken??token);
- const dispose=()=>{if(audio){audio.pause();audio.removeAttribute('src');audio.load();audio=undefined;}if(url){URL.revokeObjectURL(url);url=undefined;}};
+ const dispose=()=>{cleanup?.();cleanup=undefined;if(audio){audio.pause();audio.removeAttribute('src');audio.load();audio=undefined;}};
  const fail=()=>{if(active())onError(lang==='ko'?'일본어 음성을 재생할 수 없습니다. 다시 시도하거나 대본을 사용하세요.':lang==='de'?'Japanische Wiedergabe nicht möglich. Erneut versuchen oder das Transkript nutzen.':'Japanese audio could not play. Retry or use the transcript.');};
  const fallback=()=>{
   if(!active())return;
@@ -84,14 +85,18 @@ export function playListening(id:string,script:string,turn:number|undefined,rate
  };
  const pack=findListeningPack(id);
  if(!pack)fallback();
- else void recording(pack,script,turn).then(blob=>{
-  if(!active())return;
-  if(!blob){fallback();return;}
-  onSource('recording');url=URL.createObjectURL(blob);audio=new Audio(url);audio.playbackRate=Math.max(.6,Math.min(1.4,rate));
-  audio.onplaying=()=>{if(active())onStart();};
-  audio.onended=()=>{if(active()){dispose();onEnd();}};
-  audio.onerror=()=>{dispose();fail();};
-  void audio.play().catch(()=>{dispose();fail();});
- }).catch(()=>fallback());
+ else {
+  audio=primeRecordingElement();
+  void recording(pack,script,turn).then(blob=>{
+   if(!active()){dispose();return;}
+   if(!blob){fallback();return;}
+   let started=false;
+   onSource('recording');
+   cleanup=playVerifiedBlob(audio!,blob,Math.max(.6,Math.min(1.4,rate)),1,
+     ()=>{if(active()){started=true;onStart();}},
+     ()=>{if(active()){dispose();onEnd();}},
+     ()=>{if(active()){if(started){dispose();fail();}else fallback();}else dispose();});
+  }).catch(()=>fallback());
+ }
  return ()=>{cancelled=true;dispose();if(isAudioGenerationCurrent(speechToken??token))cancelSpeech();};
 }

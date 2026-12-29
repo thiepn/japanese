@@ -24,6 +24,7 @@ export const AudioButton: React.FC<AudioButtonProps> = ({
   const { preferences, audioAvailable, audioStatus, t } = useKotoba();
   const [speaking, setSpeaking] = useState(false);
   const [nativePlaying,setNativePlaying]=useState(false),[nativeError,setNativeError]=useState(false);
+  const [speechError,setSpeechError]=useState(false);
   const native=findNativeWord(text,reading);
   const l=(en:string,ko:string,de:string)=>preferences.uiLanguage==='ko'?ko:preferences.uiLanguage==='de'?de:en;
   const nativeLabel=l('Native recording','원어민 녹음','Originalaufnahme');
@@ -33,17 +34,18 @@ export const AudioButton: React.FC<AudioButtonProps> = ({
   const handlePlay = (e: React.MouseEvent) => {
     e.stopPropagation();
     if (!audioAvailable) return;
+    setSpeechError(false);
     stopNativeWord();
     onPlay?.();
-    setSpeaking(true);
     const ok = getActiveAudioPort().speak(text, {
       reading,
       rate: preferences.audioSpeed,
       volume: preferences.audioVolume,
       onEnd: () => setSpeaking(false),
-      onError: () => setSpeaking(false),
+      onError: () => {setSpeaking(false);setSpeechError(true);},
+      onCancel: () => setSpeaking(false),
     });
-    if (!ok) setSpeaking(false);
+    setSpeaking(ok);
   };
 
   const recording = native && <button type="button" className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs" style={{borderColor:'var(--stroke)',color:'var(--ink)'}} title={nativeError?l('Recording unavailable; retry or use device speech.','녹음 재생 실패. 다시 시도하거나 기기 음성을 사용하세요.','Aufnahme nicht verfügbar. Erneut versuchen oder Gerätestimme nutzen.'):nativeLabel} aria-label={nativeLabel+': '+reading} aria-busy={nativePlaying} onClick={e=>{e.stopPropagation();getActiveAudioPort().stop();onPlay?.();setNativeError(false);setNativePlaying(true);void playNativeWord(native,preferences.audioSpeed,preferences.audioVolume,()=>setNativePlaying(false),()=>{setNativePlaying(false);setNativeError(true)})}}><Mic className="w-3.5 h-3.5" aria-hidden="true"/><span>{nativeError?l('Retry','다시 시도','Erneut'):nativePlaying?l('Playing…','재생 중…','Wiedergabe…'):l('Native','원어민','Original')}</span></button>;
@@ -90,6 +92,7 @@ export const AudioButton: React.FC<AudioButtonProps> = ({
     >
       <Volume2 className={isSm ? 'h-3.5 w-3.5' : 'h-4 w-4'} aria-hidden="true" />
       {label && <span>{label}</span>}
+      {speechError&&<span role="status">{l("Retry audio","음성 다시 시도","Ton erneut versuchen")}</span>}
     </button></span>
   );
 };

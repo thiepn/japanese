@@ -1,3 +1,4 @@
+import { japaneseVoices, speakJapanese, stopJapaneseAudio, subscribeJapaneseVoices } from '../../../t/src/services/audio';
 import type { AudioCapabilitySnapshot, AudioPort } from '../contracts/unifiedContract';
 
 /**
@@ -39,6 +40,7 @@ export interface SpeakOptions {
   lang?: 'ja-JP' | 'en-US' | 'ko-KR';
   onEnd?: () => void;
   onError?: () => void;
+  onCancel?: () => void;
 }
 
 export interface HandsFreePlaybackItem {
@@ -132,7 +134,8 @@ class AudioService {
     this.initialized = true;
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       const load = () => {
-        const list = window.speechSynthesis.getVoices();
+        let list: SpeechSynthesisVoice[] = [];
+        try { list = window.speechSynthesis.getVoices(); } catch {}
         if (list.length > 0) {
           this.voices = list;
           this.voicesLoadedOnce = true;
@@ -141,10 +144,10 @@ class AudioService {
         }
       };
       load();
-      window.speechSynthesis.onvoiceschanged = load;
+      window.speechSynthesis.addEventListener?.('voiceschanged', load);
       setTimeout(() => {
         if (!this.voicesLoadedOnce && typeof window !== 'undefined' && 'speechSynthesis' in window) {
-          this.voices = window.speechSynthesis.getVoices();
+          try { this.voices = window.speechSynthesis.getVoices(); } catch { this.voices = []; }
           this.voicesLoadedOnce = true;
           this.resolveActiveVoice();
           this.emitStatus();
@@ -186,16 +189,12 @@ class AudioService {
 
   getJapaneseVoices(): JapaneseVoiceOption[] {
     this.ensureInitialized();
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window && this.voices.length === 0) {
-      const list = window.speechSynthesis.getVoices();
-      if (list.length > 0) {
-        this.voices = list;
-        this.voicesLoadedOnce = true;
-        this.resolveActiveVoice();
-      }
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      try { this.voices = window.speechSynthesis.getVoices(); } catch { this.voices = []; }
+      if (this.voices.length) this.voicesLoadedOnce = true;
+      this.resolveActiveVoice();
     }
-    return this.voices
-      .filter((v) => v.lang.toLowerCase().startsWith('ja'))
+    return japaneseVoices()
       .map((v) => ({
         voiceURI: v.voiceURI,
         name: v.name,
@@ -235,7 +234,9 @@ class AudioService {
   subscribeVoiceChanges(cb: (status: AudioStatusInfo) => void): () => void {
     this.ensureInitialized();
     this.listeners.add(cb);
+    const unsubscribe = subscribeJapaneseVoices(() => cb(this.getStatus()));
     return () => {
+      unsubscribe();
       this.listeners.delete(cb);
     };
   }
@@ -267,21 +268,19 @@ class AudioService {
       options.onError?.();
       return false;
     }
-    if (lang === 'ja-JP' && !this.hasJapaneseVoice()) {
-      options.onError?.();
-      return false;
-    }
+    if (lang === 'ja-JP') return speakJapanese(content, {
+      preferredVoiceUri: this.preferredVoiceURI, rate: options.rate ?? 1, volume: options.volume ?? 1, rateBounds:[.5,1.5],
+      onEnd: options.onEnd, onError: options.onError, onCancel: options.onCancel,
+    });
     try {
-      window.speechSynthesis.cancel();
+      stopJapaneseAudio();
       const utter = new SpeechSynthesisUtterance(content);
       utter.lang = lang;
       utter.rate = Math.max(0.5, Math.min(1.5, options.rate ?? 1.0));
       if (options.volume !== undefined) {
         utter.volume = Math.max(0, Math.min(1, options.volume));
       }
-      if (lang === 'ja-JP' && this.jaVoice) {
-        utter.voice = this.jaVoice;
-      } else if (lang !== 'ja-JP') {
+      {
         const prefix = lang.slice(0, 2).toLowerCase();
         const match = this.voices.find((v) => v.lang.toLowerCase().startsWith(prefix));
         if (match) utter.voice = match;
@@ -304,6 +303,7 @@ class AudioService {
         volume,
         onEnd: () => resolve(true),
         onError: () => resolve(false),
+        onCancel: () => resolve(false),
       });
       if (!ok) resolve(false);
     });
@@ -364,7 +364,7 @@ class AudioService {
   stop(): void {
     this.sequenceAbortToken++;
     if (this.isSpeechSupported()) {
-      window.speechSynthesis.cancel();
+      stopJapaneseAudio();
     }
   }
 
@@ -408,6 +408,7 @@ export function createStandaloneAudioPort(): AudioPort {
         lang: options?.lang === 'de-DE' ? 'en-US' : options?.lang,
         onEnd: options?.onEnd,
         onError: options?.onError,
+        onCancel: options?.onCancel,
       }),
     speakAsync: (text, lang, rate, volume) => audioService.speakAsync(text, lang, rate, volume),
     stop: () => audioService.stop(),

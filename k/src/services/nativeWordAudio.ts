@@ -1,3 +1,4 @@
+import { primeRecordingElement, playVerifiedBlob } from '../../../t/src/services/recordingPlayback';
 import manifest from '../data/nativeWordR127.json';
 
 export const levels = ['A1','A2','B1','B2','C1'] as const;
@@ -66,24 +67,27 @@ export async function removeWordPack(level:WordLevel){
  await Promise.all(wordPack(level).map(w=>cache.delete(nativeWordUrl(w))));
 }
 let active:{cancel:()=>void}|null=null;
+// One bounded, verified retry buffer; no unverified media is ever played.
+let prepared:{url:string;hash:string;blob:Blob}|undefined;
 export function stopNativeWord(){active?.cancel()}
-export async function playNativeWord(word:NativeWord,rate:number,volume:number,onEnd:()=>void,onError:()=>void){
+export async function playNativeWord(word:NativeWord,rate:number,volume:number,onEnd:()=>void,onError:(reason?:string)=>void){
  stopNativeWord();
- const abort=new AbortController(),audio=new Audio();
- let objectUrl:string|undefined,finished=false;
- const finish=(error=false)=>{
-  if(finished)return;finished=true;abort.abort();audio.pause();audio.removeAttribute('src');
-  if(objectUrl)URL.revokeObjectURL(objectUrl);
+ const abort=new AbortController(),key=nativeWordUrl(word);
+ let finished=false,dispose:(()=>void)|undefined;
+ const ready=prepared?.url===key&&prepared.hash===word.hash?prepared.blob:undefined;
+ const audio=ready?new Audio():primeRecordingElement();
+ const timer=setTimeout(()=>finish(true,'Recording download timed out. Retry.'),15000);
+ const finish=(error=false,reason?:string)=>{
+  if(finished)return;finished=true;clearTimeout(timer);abort.abort();
+  if(dispose)dispose();else{audio.pause();audio.removeAttribute('src');audio.load();}
   if(active===owner)active=null;
-  error?onError():onEnd();
+  error?onError(reason):onEnd();
  };
  const owner={cancel:()=>finish()};active=owner;
  try{
-  const blob=await loadNativeWord(word,abort.signal);
+  const blob=ready??await loadNativeWord(word,abort.signal);
   if(finished)return;
-  objectUrl=URL.createObjectURL(blob);audio.src=objectUrl;
-  audio.playbackRate=Math.min(2,Math.max(0.5,rate||1));audio.volume=Math.max(0,Math.min(1,volume));
-  audio.onended=()=>finish();audio.onerror=()=>finish(true);
-  await audio.play();
- }catch{if(!finished)finish(true)}
+  clearTimeout(timer);prepared={url:key,hash:word.hash,blob};
+  dispose=playVerifiedBlob(audio,blob,Math.min(2,Math.max(0.5,rate||1)),Math.max(0,Math.min(1,volume)),()=>{},()=>finish(),error=>finish(true,(error as Error)?.name==='NotAllowedError'?'Playback blocked. Tap Native again.':'Recording unavailable. Retry or use device speech.'));
+ }catch{if(!finished)finish(true,'Recording unavailable. Retry or use device speech.')}
 }

@@ -1,3 +1,4 @@
+import { japaneseVoices, speakJapanese, stopJapaneseAudio } from '../../../t/src/services/audio';
 import type { AudioServicePort } from '../convergence/contract';
 import { UiLanguage } from '../types/curriculum';
 import { t3 } from './i18n';
@@ -98,13 +99,7 @@ export function cancelSpeech(): number {
     }
     return token;
   }
-  if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-    try {
-      window.speechSynthesis.cancel();
-    } catch {
-      // ignore speech synthesis cancellation errors
-    }
-  }
+  stopJapaneseAudio();
   return token;
 }
 
@@ -231,22 +226,7 @@ export function playJapaneseChime(kind: JapaneseChimeKind, enabled: boolean = tr
 }
 
 export function getAvailableJapaneseVoices(): SpeechSynthesisVoice[] {
-  if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
-    return [];
-  }
-  try {
-    const voices = window.speechSynthesis.getVoices();
-    if (!voices || voices.length === 0) return [];
-
-    return voices.filter(
-      (v) =>
-        v.lang.toLowerCase().startsWith('ja') ||
-        v.lang.toLowerCase().includes('jp') ||
-        v.name.toLowerCase().includes('japanese')
-    );
-  } catch {
-    return [];
-  }
+  return japaneseVoices();
 }
 
 function findBestJapaneseVoice(preferredVoiceURI?: string): SpeechSynthesisVoice | null {
@@ -323,7 +303,7 @@ export function getAudioStatus(preferredVoiceURI?: string): AudioStatus {
   }
   ensureVoicesListenerRegistered();
   const jpVoices = getAvailableJapaneseVoices();
-  const voice = findBestJapaneseVoice(preferredVoiceURI) || cachedVoice;
+  const voice = findBestJapaneseVoice(preferredVoiceURI);
   return {
     supported: true,
     hasJapaneseVoice: Boolean(voice),
@@ -375,71 +355,6 @@ export function speakJapaneseSentence(
     }
   }
 
-  if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
-    onError?.(
-      t3(lang, {
-        en: 'Browser speech synthesis is not available in this environment.',
-        ko: '이 브라우저 환경에서는 음성 합성을 사용할 수 없습니다.',
-        de: 'Die Sprachsynthese des Browsers ist in dieser Umgebung nicht verfügbar.',
-      })
-    );
-    return token;
-  }
-
-  try {
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = 'ja-JP';
-    utterance.rate = Math.max(0.6, Math.min(1.4, rate));
-
-    const voice = findBestJapaneseVoice(preferredVoiceURI);
-    if (!voice) {
-      onError?.(t3(lang, {en:'No Japanese device voice is available.',ko:'일본어 기기 음성을 사용할 수 없습니다.',de:'Keine japanische Gerätestimme verfügbar.'}));
-      return token;
-    }
-    utterance.voice = voice;
-
-    utterance.onstart = () => {
-      if (!isAudioGenerationCurrent(token)) return;
-      onStart?.();
-    };
-    utterance.onend = () => {
-      if (!isAudioGenerationCurrent(token)) return;
-      onEnd?.();
-    };
-    utterance.onerror = (ev) => {
-      if (!isAudioGenerationCurrent(token)) return;
-      const errCode = (ev as SpeechSynthesisErrorEvent | undefined)?.error;
-      // Browser fires 'canceled' or 'interrupted' during normal cancellation; do not show an error toast for explicit cancels
-      if (errCode === 'canceled' || errCode === 'interrupted') {
-        return;
-      }
-      onError?.(
-        errCode
-          ? t3(lang, {
-              en: `Japanese speech audio could not play (${errCode}).`,
-              ko: `일본어 음성을 재생할 수 없습니다 (${errCode}).`,
-              de: `Japanische Sprachausgabe konnte nicht abgespielt werden (${errCode}).`,
-            })
-          : t3(lang, {
-              en: 'Japanese speech audio could not play on this device.',
-              ko: '이 기기에서 일본어 음성을 재생할 수 없습니다.',
-              de: 'Japanische Sprachausgabe konnte auf diesem Gerät nicht abgespielt werden.',
-            })
-      );
-    };
-
-    window.speechSynthesis.speak(utterance);
-  } catch {
-    if (isAudioGenerationCurrent(token)) {
-      onError?.(
-        t3(lang, {
-          en: 'Unable to play Japanese speech audio on this device.',
-          ko: '이 기기에서 일본어 음성을 재생할 수 없습니다.',
-          de: 'Japanische Sprachausgabe kann auf diesem Gerät nicht abgespielt werden.',
-        })
-      );
-    }
-  }
+  speakJapanese(text, { rate, rateBounds:[.6,1.4], preferredVoiceUri: preferredVoiceURI, onStart, onEnd, onError: reason=>onError?.(t3(lang,{en:reason,ko:"일본어 음성을 재생할 수 없습니다. 다시 시도하거나 기기 음성 설정을 확인하세요.",de:"Japanische Sprachausgabe fehlgeschlagen. Erneut versuchen oder Gerätestimme prüfen."})) });
   return token;
 }

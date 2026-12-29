@@ -185,7 +185,7 @@ async function boot() {
       if (Object.keys(patch).some(k => k !== "appearance" && k !== "theme")) window.dispatchEvent(new Event("preferences"));
     },
     stop: () => audio.stop(),
-    play: () => ta.speak({ text: "日本語を勉強しています。" }),
+    play: (onStart?:()=>void,onEnd?:()=>void,onError?:(reason:string)=>void) => ta.speak({ text: "日本語を勉強しています。",onStart,onEnd,onError,onCancel:()=>onError?.("Playback stopped.") }),
   };
   const wrap = (repo: any, method: string, field: string) => {
     const save = repo[method];
@@ -259,6 +259,7 @@ async function boot() {
         volume: o?.volume,
         onEnd: o?.onEnd,
         onError: o?.onError,
+        onCancel: o?.onCancel,
       });
     },
   };

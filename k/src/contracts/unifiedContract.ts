@@ -284,6 +284,7 @@ export interface AudioSpeakRequest {
   lang?: 'ja-JP' | 'en-US' | 'ko-KR' | 'de-DE';
   onEnd?: () => void;
   onError?: () => void;
+  onCancel?: () => void;
 }
 
 export interface AudioPort {
