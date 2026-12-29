@@ -70,24 +70,24 @@ let active:{cancel:()=>void}|null=null;
 // One bounded, verified retry buffer; no unverified media is ever played.
 let prepared:{url:string;hash:string;blob:Blob}|undefined;
 export function stopNativeWord(){active?.cancel()}
-export async function playNativeWord(word:NativeWord,rate:number,volume:number,onEnd:()=>void,onError:(reason?:string)=>void){
+export async function playNativeWord(word:NativeWord,rate:number,volume:number,onEnd:()=>void,onError:(reason?:string)=>void,onCancel?:()=>void,timeoutMs=15000){
  stopNativeWord();
  const abort=new AbortController(),key=nativeWordUrl(word);
  let finished=false,dispose:(()=>void)|undefined;
  const ready=prepared?.url===key&&prepared.hash===word.hash?prepared.blob:undefined;
  const audio=ready?new Audio():primeRecordingElement();
- const timer=setTimeout(()=>finish(true,'Recording download timed out. Retry.'),15000);
- const finish=(error=false,reason?:string)=>{
+ const timer=setTimeout(()=>finish(true,'Recording download timed out. Retry.'),timeoutMs);
+ const finish=(error=false,reason?:string,cancelled=false)=>{
   if(finished)return;finished=true;clearTimeout(timer);abort.abort();
   if(dispose)dispose();else{audio.pause();audio.removeAttribute('src');audio.load();}
   if(active===owner)active=null;
-  error?onError(reason):onEnd();
+  cancelled&&onCancel?onCancel():error?onError(reason):onEnd();
  };
- const owner={cancel:()=>finish()};active=owner;
+ const owner={cancel:()=>finish(false,undefined,true)};active=owner;
  try{
   const blob=ready??await loadNativeWord(word,abort.signal);
   if(finished)return;
   clearTimeout(timer);prepared={url:key,hash:word.hash,blob};
-  dispose=playVerifiedBlob(audio,blob,Math.min(2,Math.max(0.5,rate||1)),Math.max(0,Math.min(1,volume)),()=>{},()=>finish(),error=>finish(true,(error as Error)?.name==='NotAllowedError'?'Playback blocked. Tap Native again.':'Recording unavailable. Retry or use device speech.'));
- }catch{if(!finished)finish(true,'Recording unavailable. Retry or use device speech.')}
+  dispose=playVerifiedBlob(audio,blob,Math.min(2,Math.max(0.5,rate||1)),Math.max(0,Math.min(1,volume)),()=>{},()=>finish(),error=>finish(true,(error as Error)?.name==='NotAllowedError'?'Playback blocked. Tap Native again.':'Recording unavailable. Retry or use generated audio.'));
+ }catch{if(!finished)finish(true,'Recording unavailable. Retry or use generated audio.')}
 }

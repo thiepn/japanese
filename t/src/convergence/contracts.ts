@@ -222,7 +222,7 @@ export interface AudioCapabilitySnapshot {
   supported: boolean;
   hasJapaneseVoice: boolean;
   japaneseVoices: { voiceURI: string; name: string; lang: string; localService: boolean }[];
-  sourceLabel: "device_tts" | "host_audio" | "unavailable";
+  sourceLabel: "independent_audio" | "device_tts" | "host_audio" | "unavailable";
 }
 
 export interface AudioPort {

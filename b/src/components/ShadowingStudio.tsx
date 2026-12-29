@@ -33,7 +33,7 @@ function ShadowRound({item,lang,voice,onDone,onNext}:{item:ShadowItem;lang:UiLan
  useEffect(()=>()=>{generation.current++;speechGeneration.current++;clearSpeech();if(token.current!==null&&isAudioGenerationCurrent(token.current))cancelSpeech();clearRec();controller.current?.stop();controller.current=null;if(clipUrl.current)URL.revokeObjectURL(clipUrl.current);},[]);
  const play=(text:string,kind:'full'|'chunk'|'reference'='reference',num=-1)=>{
   if(micBusy.current)return;audio.current?.pause();stopSpeech();setNotice('');
-  if(!getAudioStatus(voice).hasJapaneseVoice){setNotice(l('No Japanese voice available. Install a device voice or use text-only rehearsal.','일본어 음성이 없습니다. 기기 음성을 설치하거나 텍스트 연습을 하세요.','Keine japanische Stimme verfügbar. Installiere eine Gerätestimme oder übe nur mit Text.'));return;}
+  if(!getAudioStatus(voice).hasJapaneseVoice){setNotice(l('No Japanese voice available. Download the pronunciation pack or use text-only rehearsal.','일본어 음성이 없습니다. 발음 팩을 다운로드하거나 텍스트 연습을 하세요.','Keine japanische Stimme verfügbar. Lade das Aussprachepaket herunter oder übe nur mit Text.'));return;}
   const g=speechGeneration.current;let started=false;setPlaying(true);
   const finish=()=>{clearSpeech();setPlaying(false);token.current=null};
   token.current=speakJapaneseSentence(text,rate,()=>{if(g===speechGeneration.current)started=true},()=>{if(g!==speechGeneration.current)return;finish();if(started){if(kind==='full')setHeard(true);if(kind==='chunk')setHeardChunks(xs=>xs.includes(num)?xs:[...xs,num]);}else setNotice(l('Playback not confirmed.','재생 확인 불가.','Wiedergabe nicht bestätigt.'));},msg=>{if(g===speechGeneration.current){finish();setNotice(msg)}},voice,lang);

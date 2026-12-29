@@ -4,6 +4,7 @@ import {parseOfflineIndex,shellAssets} from './offlineCore';
 import {inspectOffline, registerOffline, type OfflineInventory} from "./offlineInstall";
 import {requestWaitingActivation} from "./offlineUpdate";
 import {NativeWordSettings} from "./NativeWordSettings";
+import {PronunciationPackSettings} from "./PronunciationPackSettings";
 import {AudioPackSettings} from "./AudioPackSettings";
 import {ProgressPortability} from "./ProgressPortability";
 import { AppearancePanel, type Appearance } from "./Appearance";
@@ -469,7 +470,7 @@ export function Preferences({ lang }: { lang: UiLanguage }) {
         {l("Audio and pronunciation|오디오 및 발음|Audio und Aussprache")}
       </h2>
       <label>
-        {l("Japanese voice|일본어 음성|Japanische Stimme")}
+        {l("Device voice (fallback)|기기 음성 (예비)|Gerätestimme (Ersatz)")}
         <select
           value={voices.some(v=>v.voiceURI===options.voiceURI)?options.voiceURI:""}
           onChange={(e) => save({ voiceURI: e.target.value })}
@@ -496,12 +497,13 @@ export function Preferences({ lang }: { lang: UiLanguage }) {
         </select>
       </label>
       <div>
-        <button onClick={()=>{refresh();setTestStatus(l("Checking playback…|재생 확인 중…|Wiedergabe wird geprüft…"));api.play(()=>setTestStatus(l("Playing Japanese device speech|일본어 기기 음성 재생 중|Japanische Gerätestimme läuft")),()=>setTestStatus(l("Playback ended|재생 종료|Wiedergabe beendet")),reason=>setTestStatus(lang==="en"?reason:l("Audio playback failed. Retry or check device speech settings.|음성 재생 실패. 다시 시도하거나 기기 음성 설정을 확인하세요.|Wiedergabe fehlgeschlagen. Erneut versuchen oder Gerätestimme prüfen.")));}}>▶ {l("Test Japanese audio|일본어 음성 테스트|Japanischen Ton testen")}</button>
+        <button onClick={()=>{refresh();setTestStatus(l("Checking playback…|재생 확인 중…|Wiedergabe wird geprüft…"));api.play(()=>setTestStatus(l("Playing Japanese audio|일본어 음성 재생 중|Japanische Aussprache läuft")),()=>setTestStatus(l("Playback ended|재생 종료|Wiedergabe beendet")),reason=>setTestStatus(lang==="en"?reason:l("Audio playback failed. Retry or download the pronunciation pack.|음성 재생 실패. 다시 시도하거나 발음 팩을 다운로드하세요.|Wiedergabe fehlgeschlagen. Erneut versuchen oder Aussprachepaket herunterladen.")));}}>▶ {l("Test Japanese audio|일본어 음성 테스트|Japanischen Ton testen")}</button>
         <button onClick={()=>{api.stop();setTestStatus('')}}>■ {l("Stop|중지|Stopp")}</button>
         <button onClick={refresh}>{l("Refresh voices|음성 새로고침|Stimmen aktualisieren")}</button>
       </div>
-      {!voices.length&&<p>{l("No Japanese device voice detected. Install Japanese text-to-speech in device settings, then return and refresh.|일본어 기기 음성이 없습니다. 기기 설정에서 일본어 음성을 설치한 뒤 새로고침하세요.|Keine japanische Gerätestimme erkannt. Installiere Japanisch in den Geräteeinstellungen und aktualisiere die Stimmen.")}</p>}
+      {!voices.length&&<p>{l("No fallback device voice detected. Generated Japanese audio does not require one.|예비 기기 음성이 없지만 생성 음성에는 필요하지 않습니다.|Keine Ersatz-Gerätestimme gefunden. Generierte Aussprache benötigt keine.")}</p>}
       {testStatus&&<p role="status">{testStatus}</p>}
+      <PronunciationPackSettings lang={lang}/>
       <Offline lang={lang} />
       <NativeWordSettings lang={lang}/>
       <AudioPackSettings lang={lang}/>

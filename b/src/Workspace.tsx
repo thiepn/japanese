@@ -1,3 +1,4 @@
+import {inspectAudioCapabilities} from '../../t/src/services/audio';
 import { updateListeningProgress, normalizeListeningProgress } from './utils/listeningProgress';
 import { updateGrammarTargetProgress } from './utils/grammarTargetProgress';
 import {ALL_SENTENCES} from './data/sentences'
@@ -1609,7 +1610,7 @@ export function BunshoWorkspace({repository,section,emit,createController}:{crea
   const [outsideDue,setOutsideDue]=useState(0);
   useEffect(()=>{
     let current=true;
-    const update=()=>{void window.japaneseHost?.workload(window.speechSynthesis?.getVoices().some(v=>v.lang.startsWith('ja'))??false).then(rows=>{if(current)setOutsideDue(rows.filter(r=>r.sourceApp!=='bunsho').length)})};
+    const update=()=>{void window.japaneseHost?.workload(inspectAudioCapabilities().hasJapaneseVoice).then(rows=>{if(current)setOutsideDue(rows.filter(r=>r.sourceApp!=='bunsho').length)})};
     update();window.addEventListener('learner',update);
     return ()=>{current=false;window.removeEventListener('learner',update)};
   },[]);

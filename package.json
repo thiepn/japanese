@@ -4,8 +4,8 @@
   "version": "0.5.1",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "node fonts.mjs && node crosswalk.mjs && node --import tsx prepare.mjs && vite build && node build-offline.mjs",
+    "dev": "node scripts/prepare-pronunciation.mjs && vite",
+    "build": "node scripts/prepare-pronunciation.mjs && node fonts.mjs && node crosswalk.mjs && node --import tsx prepare.mjs && vite build && node build-offline.mjs",
     "check": "tsc --noEmit",
     "check:release": "node --import tsx release-check.mjs",
     "qualify:final": "node scripts/final-qualification.mjs",
@@ -18,7 +18,9 @@
     "smoke:c04": "node journeys.mjs && node review-flow.mjs && node reader-flow.mjs && node c04-smoke.mjs && node unified-flow.mjs",
     "test:c05": "node --import tsx k/c05-lexical.mjs && node --import tsx disclosure-flow.mjs && node grammar-disclosure.mjs && node backup-browser.mjs && node viewport-flow.mjs && node subtitle-flow.mjs && node --import tsx reading-flow.mjs",
     "test:five": "node --import tsx five-flow.mjs",
-    "test:isolation": "cd b && node --import tsx --test --test-name-pattern \"held-out assessment isolation\" src/utils/bunsho27.test.ts"
+    "test:isolation": "cd b && node --import tsx --test --test-name-pattern \"held-out assessment isolation\" src/utils/bunsho27.test.ts",
+    "prepare:pronunciation": "node scripts/prepare-pronunciation.mjs",
+    "qualify:audio": "node scripts/qualify-audio-2.mjs"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.3.2",
@@ -31,15 +33,18 @@
     "@fontsource/shippori-mincho": "^5.3.1",
     "@tailwindcss/vite": "^4.3.3",
     "@vitejs/plugin-react": "^6.1.1",
+    "fflate": "0.8.2",
     "idb": "^8.0.4",
     "lucide-react": "^0.546.0",
     "motion": "^12.23.24",
+    "openjtalk.js": "3.0.6",
     "react": "^19.0.1",
     "react-dom": "^19.0.1",
     "ts-fsrs": "6.0.0",
     "vite": "^8.3.0",
     "vite-plugin-pwa": "^2.0.0",
-    "wanakana": "^5.3.1"
+    "wanakana": "^5.3.1",
+    "wasm_open_jtalk": "0.0.1"
   },
   "devDependencies": {
     "@types/node": "^22.14.0",

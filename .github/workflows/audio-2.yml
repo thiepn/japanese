@@ -1,0 +1,36 @@
+name: Independent Japanese audio
+on:
+  pull_request:
+    paths:
+      - '**/*audio*'
+      - '**/*Audio*'
+      - '**/*pronunciation*'
+      - 'package*.json'
+      - 'vite.config.ts'
+      - 'build-offline.mjs'
+      - '.github/workflows/audio-2.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run test
+      - run: npm run build
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: npm run qualify:audio
+        env:
+          AUDIO_WEBKIT: ${{ matrix.browser == 'webkit' && '1' || '0' }}

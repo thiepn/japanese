@@ -273,7 +273,7 @@ export interface AudioCapabilitySnapshot {
   hasJapaneseVoice: boolean;
   voiceName: string | null;
   voiceCount: number;
-  sourceKind: 'device-tts' | 'host-audio' | 'unavailable';
+  sourceKind: 'independent-audio' | 'device-tts' | 'host-audio' | 'unavailable';
 }
 
 export interface AudioSpeakRequest {

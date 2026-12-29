@@ -1,3 +1,4 @@
+import {inspectAudioCapabilities} from './t/src/services/audio';
 import { PracticeCatalog } from './PracticeCatalog';
 import {practiceEntries} from './practiceCatalogData';
 import { PracticeRecommendations } from './PracticeRecommendations';
@@ -70,9 +71,7 @@ const labels = [
   "Grammar|문법|Grammatik",
   "Sentences|문장|Sätze",
 ];
-const voice = () =>
-  window.speechSynthesis?.getVoices().some((v) => v.lang.startsWith("ja")) ??
-  false;
+const voice = () => inspectAudioCapabilities().hasJapaneseVoice;
 const StudyReportContext=createContext<Report|undefined>(undefined);
 export function StudyReportProvider({children}:React.PropsWithChildren){
   const [data,set]=useState<Report>();

@@ -1,8 +1,9 @@
+import { independentSupported, startIndependent } from './independentAudio';
 export interface AudioCapabilities {
   supported: boolean;
   hasJapaneseVoice: boolean;
   japaneseVoices: { voiceURI: string; name: string; lang: string; localService: boolean }[];
-  sourceLabel: 'device_tts' | 'unavailable';
+  sourceLabel: 'independent_audio' | 'device_tts' | 'unavailable';
 }
 
 function synth(): SpeechSynthesis | undefined {
@@ -14,9 +15,10 @@ export function japaneseVoices(): SpeechSynthesisVoice[] {
 }
 export function inspectAudioCapabilities(): AudioCapabilities {
   const voices = japaneseVoices();
-  return { supported: !!synth(), hasJapaneseVoice: voices.length > 0,
+  const independent=independentSupported();
+  return { supported: independent || !!synth(), hasJapaneseVoice: independent || voices.length > 0,
     japaneseVoices: voices.map(({voiceURI,name,lang,localService})=>({voiceURI,name,lang,localService})),
-    sourceLabel: voices.length ? 'device_tts' : 'unavailable' };
+    sourceLabel: independent ? 'independent_audio' : voices.length ? 'device_tts' : 'unavailable' };
 }
 
 // Some Android/PWA engines never fire voiceschanged, including after returning
@@ -66,7 +68,7 @@ export interface SpeakOptions {
 // Always invoke speak synchronously from the interaction, never wait for
 // asynchronous voice enumeration (which can discard mobile user activation).
 // Explicit Japanese voices only: no misleading English pronunciation.
-export function speakJapanese(text: string, opts: SpeakOptions = {}): boolean {
+function speakDeviceJapanese(text: string, opts: SpeakOptions = {}): boolean {
   const speech = synth();
   if (!speech || typeof SpeechSynthesisUtterance === 'undefined') {
     opts.onError?.('Speech synthesis is unavailable in this browser.'); return false;
@@ -122,5 +124,30 @@ export function speakJapanese(text: string, opts: SpeakOptions = {}): boolean {
     return !finished;
   } catch {
     finish('error','Audio playback failed in this browser.'); return false;
+  }
+}
+
+// Generated reference speech first; the device voice is only a fallback.
+export function speakJapanese(text:string,opts:SpeakOptions={}):boolean {
+  if(!independentSupported())return speakDeviceJapanese(text,opts);
+  if(!text.trim()){opts.onError?.('No Japanese text to play.');return false}
+  stopJapaneseAudio();
+  let cancel:()=>void=()=>{};
+  const owner={cancel:()=>cancel()};
+  active=owner;
+  try {
+    cancel=startIndependent(text,opts,(kind,reason)=>{
+      if(active!==owner)return;
+      active=undefined;
+      if(kind==='end')opts.onEnd?.();
+      else if(kind==='cancel')opts.onCancel?.();
+      else if(japaneseVoices().length&&!reason?.includes('Playback blocked'))speakDeviceJapanese(text,opts);
+      else opts.onError?.(reason||'Independent Japanese audio unavailable.');
+    });
+    return true;
+  }catch{
+    if(active===owner)active=undefined;
+    if(japaneseVoices().length)return speakDeviceJapanese(text,opts);
+    opts.onError?.('Independent audio could not start. Tap to retry.');return false;
   }
 }

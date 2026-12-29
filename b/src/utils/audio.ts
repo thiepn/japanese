@@ -1,4 +1,4 @@
-import { japaneseVoices, speakJapanese, stopJapaneseAudio } from '../../../t/src/services/audio';
+import { inspectAudioCapabilities, japaneseVoices, speakJapanese, stopJapaneseAudio } from '../../../t/src/services/audio';
 import type { AudioServicePort } from '../convergence/contract';
 import { UiLanguage } from '../types/curriculum';
 import { t3 } from './i18n';
@@ -293,6 +293,7 @@ export function getAudioStatus(preferredVoiceURI?: string): AudioStatus {
       isDelegatingAudio = false;
     }
   }
+  if(inspectAudioCapabilities().sourceLabel==='independent_audio')return {supported:true,hasJapaneseVoice:true,voiceName:'Open JTalk (Mei)',availableVoices:inspectAudioCapabilities().japaneseVoices};
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
     return {
       supported: false,
@@ -355,6 +356,6 @@ export function speakJapaneseSentence(
     }
   }
 
-  speakJapanese(text, { rate, rateBounds:[.6,1.4], preferredVoiceUri: preferredVoiceURI, onStart, onEnd, onError: reason=>onError?.(t3(lang,{en:reason,ko:"일본어 음성을 재생할 수 없습니다. 다시 시도하거나 기기 음성 설정을 확인하세요.",de:"Japanische Sprachausgabe fehlgeschlagen. Erneut versuchen oder Gerätestimme prüfen."})) });
+  speakJapanese(text, { rate, rateBounds:[.6,1.4], preferredVoiceUri: preferredVoiceURI, onStart, onEnd, onError: reason=>onError?.(t3(lang,{en:reason,ko:"일본어 음성을 재생할 수 없습니다. 다시 시도하거나 오디오 팩을 다운로드하세요.",de:"Japanische Sprachausgabe fehlgeschlagen. Erneut versuchen oder Audiopaket herunterladen."})) });
   return token;
 }

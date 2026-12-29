@@ -9,6 +9,7 @@ try{
   try{
    const page=await ctx.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
    await page.addInitScript(()=>{
+    Object.defineProperty(window,'Worker',{value:undefined,configurable:true});
     const calls=[];window.audioFixture={voices:[],calls,mode:'success'};
     const speech=Object.assign(new EventTarget(),{
       getVoices:()=>window.audioFixture.voices,paused:false,pending:false,speaking:false,cancel(){},resume(){},
@@ -29,7 +30,7 @@ try{
    const calls=await page.evaluate(()=>window.audioFixture.calls);assert.equal(calls.length,1);assert.equal(calls[0].voice,'ja');assert.equal(calls[0].lang,'ja-JP');assert.equal(calls[0].activation,true);
    await page.evaluate(()=>{window.audioFixture.mode='blocked'});await test.tap();await page.getByText(/Japanese speech failed \(not-allowed\)/).waitFor();
    await page.evaluate(()=>{window.audioFixture.mode='success'});await test.tap();await page.getByText('Playback ended',{exact:true}).waitFor();
-   await page.evaluate(()=>{window.audioFixture.voices=[];window.dispatchEvent(new Event('pageshow'));});await page.getByText(/No Japanese device voice detected/).waitFor();
+   await page.evaluate(()=>{window.audioFixture.voices=[];window.dispatchEvent(new Event('pageshow'));});await page.getByText(/No fallback device voice detected/).waitFor();
    assert.deepEqual(errors,[]);
    console.log(name+': Chromium touch emulation PASS (mocked device speech; delayed enumeration, activation, error, retry, pageshow).');
   }finally{await ctx.close();}

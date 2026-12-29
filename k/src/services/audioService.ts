@@ -1,4 +1,4 @@
-import { japaneseVoices, speakJapanese, stopJapaneseAudio, subscribeJapaneseVoices } from '../../../t/src/services/audio';
+import { inspectAudioCapabilities, japaneseVoices, speakJapanese, stopJapaneseAudio, subscribeJapaneseVoices } from '../../../t/src/services/audio';
 import type { AudioCapabilitySnapshot, AudioPort } from '../contracts/unifiedContract';
 
 /**
@@ -30,7 +30,7 @@ export interface SpeechCapabilityStatus {
   hasJapaneseVoice: boolean;
   voiceCount: number;
   activeVoiceName: string | null;
-  sourceKind: 'device-tts' | 'unavailable';
+  sourceKind: 'independent-audio' | 'device-tts' | 'unavailable';
 }
 
 export interface SpeakOptions {
@@ -132,7 +132,7 @@ class AudioService {
   ensureInitialized(): void {
     if (this.initialized) return;
     this.initialized = true;
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+    if (typeof window !== 'undefined' && !!window.speechSynthesis) {
       const load = () => {
         let list: SpeechSynthesisVoice[] = [];
         try { list = window.speechSynthesis.getVoices(); } catch {}
@@ -146,7 +146,7 @@ class AudioService {
       load();
       window.speechSynthesis.addEventListener?.('voiceschanged', load);
       setTimeout(() => {
-        if (!this.voicesLoadedOnce && typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        if (!this.voicesLoadedOnce && typeof window !== 'undefined' && !!window.speechSynthesis) {
           try { this.voices = window.speechSynthesis.getVoices(); } catch { this.voices = []; }
           this.voicesLoadedOnce = true;
           this.resolveActiveVoice();
@@ -189,7 +189,7 @@ class AudioService {
 
   getJapaneseVoices(): JapaneseVoiceOption[] {
     this.ensureInitialized();
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+    if (typeof window !== 'undefined' && !!window.speechSynthesis) {
       try { this.voices = window.speechSynthesis.getVoices(); } catch { this.voices = []; }
       if (this.voices.length) this.voicesLoadedOnce = true;
       this.resolveActiveVoice();
@@ -212,6 +212,7 @@ class AudioService {
   }
 
   getStatus(): AudioStatusInfo {
+    if(inspectAudioCapabilities().sourceLabel==='independent_audio')return {status:'ja-voice-ready',hasJapaneseVoice:true,voiceName:'Open JTalk (Mei)',voiceCount:this.getJapaneseVoices().length};
     if (!this.isSpeechSupported()) {
       return { status: 'unsupported', hasJapaneseVoice: false, voiceName: null, voiceCount: 0 };
     }
@@ -244,27 +245,27 @@ class AudioService {
   getCapabilityStatus(): SpeechCapabilityStatus {
     const st = this.getStatus();
     return {
-      supported: this.isSpeechSupported(),
+      supported: inspectAudioCapabilities().supported,
       hasJapaneseVoice: st.hasJapaneseVoice,
       voiceCount: st.voiceCount,
       activeVoiceName: st.voiceName,
-      sourceKind: st.hasJapaneseVoice ? 'device-tts' : 'unavailable',
+      sourceKind: inspectAudioCapabilities().sourceLabel==='independent_audio'?'independent-audio':st.hasJapaneseVoice ? 'device-tts' : 'unavailable',
     };
   }
 
   isSpeechSupported(): boolean {
-    return typeof window !== 'undefined' && 'speechSynthesis' in window;
+    return typeof window !== 'undefined' && !!window.speechSynthesis;
   }
 
   hasJapaneseVoice(): boolean {
-    return this.getJapaneseVoices().length > 0;
+    return inspectAudioCapabilities().hasJapaneseVoice;
   }
 
   speak(text: string, options: SpeakOptions = {}): boolean {
     this.ensureInitialized();
     const lang = options.lang ?? 'ja-JP';
     const content = (options.reading && lang === 'ja-JP' ? options.reading : text).trim();
-    if (!this.isSpeechSupported() || !content) {
+    if ((!this.isSpeechSupported() && lang!=='ja-JP') || !content) {
       options.onError?.();
       return false;
     }
@@ -363,9 +364,7 @@ class AudioService {
 
   stop(): void {
     this.sequenceAbortToken++;
-    if (this.isSpeechSupported()) {
-      stopJapaneseAudio();
-    }
+    stopJapaneseAudio();
   }
 
   stopSpeaking(): void {
@@ -382,13 +381,13 @@ let hostAudioPortOverride: AudioPort | null = null;
  */
 export function createStandaloneAudioPort(): AudioPort {
   return {
-    isSpeechSupported: () => audioService.isSpeechSupported(),
+    isSpeechSupported: () => inspectAudioCapabilities().supported,
     hasJapaneseVoice: () => audioService.hasJapaneseVoice(),
     getStatus: (): AudioCapabilitySnapshot => {
       const st = audioService.getStatus();
       return {
         ...st,
-        sourceKind: st.hasJapaneseVoice ? 'device-tts' : 'unavailable',
+        sourceKind: inspectAudioCapabilities().sourceLabel==='independent_audio'?'independent-audio':st.hasJapaneseVoice ? 'device-tts' : 'unavailable',
       };
     },
     getJapaneseVoices: () => audioService.getJapaneseVoices(),
@@ -397,7 +396,7 @@ export function createStandaloneAudioPort(): AudioPort {
       audioService.subscribeVoiceChanges((st) =>
         cb({
           ...st,
-          sourceKind: st.hasJapaneseVoice ? 'device-tts' : 'unavailable',
+          sourceKind: inspectAudioCapabilities().sourceLabel==='independent_audio'?'independent-audio':st.hasJapaneseVoice ? 'device-tts' : 'unavailable',
         })
       ),
     speak: (text, options) =>
